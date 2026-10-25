@@ -1,5 +1,19 @@
 # Decisiones de diseño y técnicas
 
+## 2026-10-25 · Curiosidades, símbolos y leyendas (novedad para después del lanzamiento)
+**Elegido**
+- Tres tipos con rótulo propio: **Símbolo**, **Tradición** («lo que se cuenta», nunca como hecho) y **Historia** (suceso con fecha). Cada entrada lleva hermandad, texto con palabras propias y al menos una fuente con URL que no sea solo Wikipedia; el build descarta lo que no cumple y lo avisa en consola.
+- Datos en `tools/sources/curiosidades/<capital>.json` + `glosario.json`; la cita de prueba de cada fuente va a `_evidencias.json` (en `.gitignore`: es texto de terceros y solo sirve para revisar). Tubería: lote investigado → `tools/curiosidades/importar.mjs` → `tools/curiosidades/comprobar.mjs` (la fuente responde, contiene la cita y el texto no copia 8 palabras seguidas).
+- Código en un módulo aparte (`site/curiosidades.mjs`) con pocos enganches en `build.mjs`, para no chocar con las sesiones que trabajan a la vez en la portada, las marchas y Málaga.
+- Web: sección «Curiosidades» en la ficha (tras «Historia»), página `/curiosidades/` con los filtros de capital y tipo de los demás directorios, y `/curiosidades/simbolos/` (glosario). La primera aparición de cada término del glosario en un texto enlaza a su definición (subrayado de puntos en oro).
+- Portada: solo el hueco de la «curiosidad del día». Días pares, una curiosidad documentada marcada como destacada; impares, el dato calculado de siempre. Se añade el rótulo del tipo y «Todas las curiosidades».
+- Entradas a la sección: pie («Archivo»), hoja «Más» y el buscador (los títulos de las curiosidades encuentran su hermandad). No se toca la barra de navegación (está ajustada a 7 enlaces entre 960 y 1280 px).
+
+**Descartado**
+- Wikipedia como única fuente: sirve de pista; hace falta otra fuente que diga lo mismo.
+- Explicaciones genéricas de símbolos dentro de las curiosidades: van al glosario; la curiosidad tiene que ser propia de esa hermandad.
+- Un enlace nuevo en la cabecera y un mosaico nuevo en la portada: la portada es de otra sesión.
+
 ## 2026-10-24 · Decisiones de Pablo sobre la auditoría integral
 - **Mutilado de Málaga** (`mutilado-clemencia-malaga`): se queda como víspera del Sábado de Pasión. Sustituye a la decisión de octubre de no añadirla (`MALAGA-VERIFICACION.md`).
 - **Marchas del foro de Patrimonio Musical (2008):** visibles como «sin verificar»; cada una se intenta confirmar en otra fuente y pasa a «verificada» con su fuente.
