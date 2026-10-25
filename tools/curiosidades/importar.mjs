@@ -9,7 +9,7 @@ const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const DIR = path.join(RAIZ, 'tools', 'sources', 'curiosidades');
 const D = JSON.parse(fs.readFileSync(path.join(RAIZ, 'portal-cofrade', 'data', 'portal.json'), 'utf8'));
 const HERM = Object.fromEntries(D.hermandades.map((h) => [h.slug, h]));
-const CAMPOS = ['id', 'hermandad', 'tipo', 'titulo', 'texto', 'resumen', 'fecha', 'simbolos', 'destacada', 'fuentes'];
+const CAMPOS = ['id', 'hermandad', 'tipo', 'titulo', 'texto', 'resumen', 'fecha', 'simbolos', 'destacada', 'fuentes', 'pendiente'];
 fs.mkdirSync(DIR, { recursive: true });
 const fEv = path.join(DIR, '_evidencias.json');
 const EVID = fs.existsSync(fEv) ? JSON.parse(fs.readFileSync(fEv, 'utf8')) : {};

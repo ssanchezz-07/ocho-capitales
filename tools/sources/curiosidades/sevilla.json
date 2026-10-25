@@ -1,0 +1,694 @@
+[
+ {
+  "id": "la-paz-primera-salida-prestada",
+  "hermandad": "la-paz-sevilla",
+  "tipo": "suceso",
+  "titulo": "Una primera salida hecha con pasos prestados",
+  "texto": "La Paz hizo su primera estación de penitencia el Domingo de Ramos de 1940 con más de 150 nazarenos y casi todo prestado. El Señor de la Victoria salió en el paso de una hermandad de Alcalá de Guadaíra, y para la Virgen fue la hermandad de los Gitanos la que cedió palio, candelería, varales y faldones. Hasta las flores del palio las pagaron los vecinos del Porvenir.",
+  "resumen": "La Paz debutó en 1940 con el paso del Señor prestado desde Alcalá de Guadaíra y el palio de la Virgen cedido por los Gitanos.",
+  "fecha": "1940-03-17",
+  "simbolos": [
+   "palio"
+  ],
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelapaz.org/nuestra-historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-paz-misterio-segunda-estacion",
+  "hermandad": "la-paz-sevilla",
+  "tipo": "simbolo",
+  "titulo": "Jesús esperando a que le carguen la cruz",
+  "texto": "El misterio de Jesús de la Victoria no muestra al Señor caminando con la cruz, sino el instante previo: aguarda en el atrio de la casa de Pilatos a que se la carguen, que es la segunda estación del Vía Crucis. La hermandad subraya que ninguna otra cofradía sevillana representa esa escena. La idea partió de una estampa que guardaba uno de los fundadores, Manuel Robles.",
+  "resumen": "El misterio de La Paz representa la segunda estación del Vía Crucis, una escena que la hermandad presenta como única en Sevilla.",
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelapaz.org/nuestra-historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-paz-incendio-1979",
+  "hermandad": "la-paz-sevilla",
+  "tipo": "suceso",
+  "titulo": "La vela que quemó el rostro de la Virgen",
+  "texto": "En la Cuaresma de 1979, durante el quinario del Señor de la Victoria, una vela se desprendió del altar y prendió las ropas de la Virgen de la Paz. Las llamas dañaron gravemente su mejilla derecha. El catedrático Francisco Arquillo la restauró en la propia casa de la hermandad y terminó el 31 de marzo, a tiempo para la Semana Santa.",
+  "resumen": "En 1979 una vela del altar prendió las ropas de la Virgen de la Paz y le quemó la mejilla derecha; se restauró antes de Semana Santa.",
+  "fecha": "1979",
+  "simbolos": [
+   "cirio"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelapaz.org/nuestra-historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-amargura-coronacion-1954",
+  "hermandad": "la-amargura-sevilla",
+  "tipo": "suceso",
+  "titulo": "La primera dolorosa de cofradía coronada en Sevilla",
+  "texto": "El 21 de noviembre de 1954, siendo papa Pío XII, el cardenal Pedro Segura impuso la corona canónica a la Virgen de la Amargura. La hermandad recuerda que fue la primera imagen de una cofradía de penitencia sevillana en recibir esa distinción. Tras imponerle la corona, el cardenal le regaló la cruz pectoral que llevaba puesta y se la colocó allí mismo.",
+  "resumen": "La Virgen de la Amargura, coronada en 1954, fue la primera de una hermandad de penitencia de Sevilla; el cardenal Segura le dio su cruz pectoral.",
+  "fecha": "1954-11-21",
+  "simbolos": [
+   "corona"
+  ],
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.amargura.org/titulares/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.amargura.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-amargura-dialogo-san-juan",
+  "hermandad": "la-amargura-sevilla",
+  "tipo": "simbolo",
+  "titulo": "San Juan señala el camino a la Virgen",
+  "texto": "En el palio de la Amargura, San Juan acompaña a la Virgen en su camino hacia el Calvario y le dirige palabras de consuelo, con ambos brazos indicando por dónde seguir. Ambas tallas forman un solo conjunto: en 1763 Benito de Hita y Castillo dio a la Virgen un cuerpo nuevo para colocarla en actitud de diálogo con el San Juan que él mismo había hecho. Por eso el santo aparece con un pie adelantado, como si caminara.",
+  "resumen": "En el palio de la Amargura, San Juan conversa con la Virgen y le señala el camino; Hita y Castillo adaptó la postura de ella en 1763.",
+  "fuentes": [
+   {
+    "url": "https://www.amargura.org/titulares/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-amargura-silencio-blanco",
+  "hermandad": "la-amargura-sevilla",
+  "tipo": "simbolo",
+  "titulo": "Por qué la llaman «el Silencio Blanco»",
+  "texto": "A comienzos del siglo XX las juntas de la Amargura quisieron una cofradía de recogimiento y fijaron el blanco para túnicas y capirotes en todo el cortejo. De esa disciplina y de ese color nace el apodo con el que se la conoce, «el Silencio Blanco». Sobre el antifaz, los nazarenos llevan como distintivo la cruz de Malta, que es la de San Juan Bautista.",
+  "resumen": "La Amargura es «el Silencio Blanco» por sus túnicas y capirotes blancos y su cortejo de recogimiento, con la cruz de Malta en el antifaz.",
+  "simbolos": [
+   "antifaz",
+   "capirote"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.amargura.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.amargura.org/heraldica/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "san-gonzalo-incendio-1977",
+  "hermandad": "san-gonzalo-sevilla",
+  "tipo": "suceso",
+  "titulo": "El incendio del Viernes Santo de 1977",
+  "texto": "De madrugada, el Viernes Santo 8 de abril de 1977, ardió el altar de la Virgen de la Salud, donde se había montado el monumento para los oficios. El fuego hizo perder la imagen titular de entonces. Luis Ortega Bru talló la Virgen actual, aprovechando las manos de la anterior, obra de Antonio Eslava.",
+  "resumen": "En 1977 un incendio en San Gonzalo destruyó la Virgen de la Salud; Ortega Bru hizo la actual con las manos de la antigua.",
+  "fecha": "1977-04-08",
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddesangonzalo.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "san-gonzalo-cristo-que-habla",
+  "hermandad": "san-gonzalo-sevilla",
+  "tipo": "simbolo",
+  "titulo": "Un Cristo con la boca abierta ante Caifás",
+  "texto": "El Soberano Poder representa el momento en que Caifás pregunta a Jesús si es el Hijo de Dios y él responde «Yo soy». Ortega Bru lo talló entre 1975 y 1976 con la boca entreabierta, dejando ver dientes y lengua, para que se vea que está hablando. La hermandad destaca también que su cuerpo en movimiento rompe con la postura frontal habitual de los cautivos.",
+  "resumen": "El Cristo de San Gonzalo, de Ortega Bru, tiene la boca entreabierta: está respondiendo «Yo soy» ante Caifás.",
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddesangonzalo.es/nuestro-padre-jesus-en-su-soberano-poder/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "san-gonzalo-coronacion-2017",
+  "hermandad": "san-gonzalo-sevilla",
+  "tipo": "suceso",
+  "titulo": "Coronada en los 75 años de la hermandad",
+  "texto": "La Virgen de la Salud fue coronada canónicamente el 14 de octubre de 2017 en la Catedral de Sevilla. La ceremonia coincidió con el 75 aniversario de la hermandad, fundada en 1942 en la parroquia trianera de San Gonzalo. Es la misma imagen que Ortega Bru tuvo que tallar tras el incendio de 1977.",
+  "resumen": "La Virgen de la Salud de San Gonzalo fue coronada en la Catedral el 14 de octubre de 2017, en el 75 aniversario de la hermandad.",
+  "fecha": "2017-10-14",
+  "simbolos": [
+   "corona"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddesangonzalo.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "el-cerro-centurion",
+  "hermandad": "el-cerro-sevilla",
+  "tipo": "simbolo",
+  "titulo": "El centurión que reconoce al Hijo de Dios",
+  "texto": "Cuando el Cerro hizo su primera estación a la Catedral, el Martes Santo de 1989, estrenó una escena que no existía en la Semana Santa de Sevilla: la conversión del centurión. El misterio muestra al soldado romano que, al ver morir al Cristo del Desamparo y Abandono, proclama que aquel hombre era Hijo de Dios.",
+  "resumen": "El Cerro llevó en 1989 a Sevilla un misterio inédito: el centurión que, ante Cristo muerto, reconoce que era Hijo de Dios.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.doloresdelcerro.com/historia.php",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "el-cerro-coronacion-templo",
+  "hermandad": "el-cerro-sevilla",
+  "tipo": "suceso",
+  "titulo": "Coronada el día que se dedicó su nueva iglesia",
+  "texto": "El deterioro de la vieja parroquia obligó en 1991 a salir desde San Sebastián y acabó en su derribo; las obras del templo nuevo empezaron en enero de 1999. El 15 de septiembre de 2002, fiesta de los Dolores, Carlos Amigo coronó canónicamente a la Virgen en la misma misa en la que dedicó la nueva iglesia del barrio.",
+  "resumen": "La Virgen de los Dolores del Cerro fue coronada el 15 de septiembre de 2002 en la misma ceremonia en que se dedicó su nueva parroquia.",
+  "fecha": "2002-09-15",
+  "simbolos": [
+   "corona"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.doloresdelcerro.com/historia.php",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "el-cerro-cristo-diputacion",
+  "hermandad": "el-cerro-sevilla",
+  "tipo": "suceso",
+  "titulo": "Un crucificado prestado por la Diputación",
+  "texto": "El Cristo del Desamparo y Abandono no fue encargado por la hermandad. El 7 de febrero de 1981 la Diputación de Sevilla firmó su cesión: era un crucificado de su propiedad que estaba depositado en la iglesia de San Gil, y pasó al Cerro solo para recibir culto en la parroquia de los Dolores.",
+  "resumen": "El Cristo del Desamparo y Abandono del Cerro es propiedad de la Diputación de Sevilla, que lo cedió para su culto en 1981.",
+  "fecha": "1981-02-07",
+  "fuentes": [
+   {
+    "url": "https://www.doloresdelcerro.com/historia.php",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-candelaria-real-madrid",
+  "hermandad": "la-candelaria-sevilla",
+  "tipo": "suceso",
+  "titulo": "El Real Madrid, hermano honorario de una cofradía",
+  "texto": "Entre las distinciones que la Candelaria repartió a mediados del siglo XX figura una llamativa: el nombramiento del Real Madrid como hermano honorario, gestionado a través de su hermano Perico Chicote. En esos años también hizo hermano mayor honorario al presidente del Cabildo de Tenerife, porque la Virgen de Candelaria es la patrona de Canarias.",
+  "resumen": "La hermandad de la Candelaria nombró hermano honorario al Real Madrid en 1963, gracias a su hermano Perico Chicote.",
+  "fecha": "1963",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelacandelaria.com/seccion.php?Id=1",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-candelaria-subterraneo",
+  "hermandad": "la-candelaria-sevilla",
+  "tipo": "leyenda",
+  "titulo": "La Virgen que apareció bajo los cimientos",
+  "texto": "Según relatan los papeles de la parroquia de San Nicolás, hacia 1492 apareció enterrada una imagen de la Virgen con el Niño al abrir los cimientos del templo. Por ese hallazgo se la llamó del Soterraño o del Subterráneo. Es titular de la sacramental desde 1631 y, tras la fusión de 1977, también de la hermandad de la Candelaria.",
+  "resumen": "Se cuenta que la Virgen del Subterráneo, cotitular de la Candelaria, apareció hacia 1492 bajo los cimientos de San Nicolás.",
+  "fecha": "1492",
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelacandelaria.com/seccion.php?Id=8",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.hermandaddelacandelaria.com/seccion.php?Id=3",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-candelaria-jardines-murillo",
+  "hermandad": "la-candelaria-sevilla",
+  "tipo": "suceso",
+  "titulo": "Patrona de los jardineros por cruzar Murillo",
+  "texto": "Desde su fundación, la cofradía pasa de noche por los Jardines de Murillo. Por ese motivo, el servicio municipal de Parques y Jardines de Sevilla adoptó en 1967 a la Virgen de la Candelaria como copatrona, junto a San Isidro Labrador. Antes, en 1954, ya había sido nombrada patrona del sindicato de agua, gas y electricidad.",
+  "resumen": "Por su paso nocturno por los Jardines de Murillo, Parques y Jardines de Sevilla hizo copatrona a la Virgen de la Candelaria en 1967.",
+  "fecha": "1967",
+  "simbolos": [
+   "candelaria"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelacandelaria.com/seccion.php?Id=1",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "san-bernardo-hermandad-toreros",
+  "hermandad": "san-bernardo-sevilla",
+  "tipo": "simbolo",
+  "titulo": "Por qué la llaman la Hermandad de los Toreros",
+  "texto": "San Bernardo es conocida como la Hermandad de los Toreros por los muchos diestros que han figurado entre sus hermanos. La vinculación arrancó con Curro Cúchares, que con otros vecinos tomó las riendas de la cofradía tras su decadencia de 1813; luego la reorganizó su hijo. Por su nómina pasaron después El Tato, Pepete, los Bienvenida, Antonio Ordóñez o Diego Puerta.",
+  "resumen": "San Bernardo es «la Hermandad de los Toreros»: Curro Cúchares la levantó en el siglo XIX y por ella pasaron Pepete u Ordóñez.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddesanbernardo.com/nuestra-historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "san-bernardo-saya-pepete",
+  "hermandad": "san-bernardo-sevilla",
+  "tipo": "suceso",
+  "titulo": "La saya cosida con un traje de luces",
+  "texto": "La Virgen del Refugio actual, de Sebastián Santos, sustituyó a la destruida en 1936 y se bendijo el 1 de enero de 1939. Ese día estrenó una saya confeccionada con el traje de torear de José Claro, Pepete, diestro del barrio muerto joven y muy devoto de ella; la donaron sus familiares. La cruz de su corona se hizo con joyas regaladas por la esposa del escritor Alejandro Pérez Lugín.",
+  "resumen": "La Virgen del Refugio de San Bernardo estrenó en 1939 una saya hecha con el traje de luces del torero Pepete.",
+  "fecha": "1939-01-01",
+  "simbolos": [
+   "saya"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddesanbernardo.com/imagenes-titulares/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "san-bernardo-cristo-misma-cruz",
+  "hermandad": "san-bernardo-sevilla",
+  "tipo": "suceso",
+  "titulo": "Un Cristo que encajó en la cruz del perdido",
+  "texto": "En julio de 1936 la iglesia de San Bernardo fue saqueada y sus imágenes ardieron, entre ellas el crucificado titular. En enero de 1938 el cardenal Segura cedió a la hermandad un Cristo de la Escuela de Cristo de la Natividad. La hermandad cuenta que se clavó en la cruz del desaparecido sin tener que modificar los agujeros, por la coincidencia de medidas entre ambas tallas.",
+  "resumen": "El Cristo de la Salud de San Bernardo, cedido en 1938, se clavó en la cruz del destruido en 1936 sin tocar los agujeros.",
+  "fecha": "1938",
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddesanbernardo.com/imagenes-titulares/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.hermandaddesanbernardo.com/nuestra-historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "siete-palabras-hora-de-la-cruz",
+  "hermandad": "siete-palabras-sevilla",
+  "tipo": "suceso",
+  "titulo": "Salir a la hora en que murió Cristo",
+  "texto": "Los años en que llovió el Miércoles Santo (1882, 1890, 1893 y 1909), la cofradía no renunció a salir: trasladó su estación a la mañana del Viernes Santo. Lo hizo de doce a tres de la tarde, para que coincidiera con las horas en que, según los Evangelios, Cristo estuvo en la cruz y pronunció las Siete Palabras.",
+  "resumen": "Cuando llovía el Miércoles Santo, Siete Palabras salía el Viernes Santo de 12 a 15 h, las horas en que Cristo estuvo crucificado.",
+  "fecha": "1882",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://siete-palabras.com/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "siete-palabras-virgen-cabeza",
+  "hermandad": "siete-palabras-sevilla",
+  "tipo": "suceso",
+  "titulo": "Una Virgen rescatada del olvido para el palio",
+  "texto": "Para estrenar paso de palio en su IV centenario, la hermandad buscó una dolorosa y eligió una figura que Emilio Pizarro había tallado en el siglo XIX para un paso alegórico del Sagrado Corazón que nunca llegó a salir. Estaba sin culto, con la cara agrietada y la nariz dañada. Manuel Escamilla la restauró y se bendijo el 30 de diciembre de 1956 como Nuestra Señora de la Cabeza.",
+  "resumen": "La Virgen de la Cabeza de Siete Palabras era una figura olvidada de un paso que nunca salió; se restauró y bendijo en 1956.",
+  "fecha": "1956-12-30",
+  "simbolos": [
+   "palio"
+  ],
+  "fuentes": [
+   {
+    "url": "https://siete-palabras.com/nuestra-senora-de-la-cabeza/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://siete-palabras.com/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "siete-palabras-cirios-1797",
+  "hermandad": "siete-palabras-sevilla",
+  "tipo": "suceso",
+  "titulo": "Fueron a por unos cirios y salvaron la cofradía",
+  "texto": "A finales del siglo XVIII la cofradía llevaba décadas sin procesionar y en plena decadencia. En 1797 varios hermanos de la Congregación de Luz y Vela entraron en su capilla del Carmen solo para recoger unos cirios guardados allí, se fijaron en las imágenes y decidieron reorganizarla. Las reglas que redactaron, aprobadas al año siguiente, ya citan como titular al Cristo de las Siete Palabras.",
+  "resumen": "En 1797 unos cofrades que fueron a recoger cirios a su capilla vieron las imágenes y reorganizaron la hermandad de Siete Palabras.",
+  "fecha": "1797",
+  "simbolos": [
+   "cirio"
+  ],
+  "fuentes": [
+   {
+    "url": "https://siete-palabras.com/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "montesion-pleito-rosario",
+  "hermandad": "montesion-sevilla",
+  "tipo": "suceso",
+  "titulo": "El pleito por llamarse del Rosario",
+  "texto": "La hermandad del Rosario del convento dominico de San Pablo demandó a Montesión por entender que solo ella podía usar ese título. El provisor del arzobispado falló el 27 de agosto de 1587 que Montesión se llamara de los Cinco Misterios Dolorosos y Oración en el Huerto. Dos años después, su secretario, que también lo era de Felipe II, consiguió con mediación del rey la carta patente del Rosario.",
+  "resumen": "En 1587 Montesión perdió un pleito por el título del Rosario; en 1589 lo recuperó gracias al secretario de Felipe II.",
+  "fecha": "1587-08-27",
+  "fuentes": [
+   {
+    "url": "https://hermandaddemontesion.com/vinculacion-de-la-familia-real-y-la-hermandad-de-monte-sion",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "montesion-coronacion-lluvia",
+  "hermandad": "montesion-sevilla",
+  "tipo": "suceso",
+  "titulo": "Una coronación que acabó refugiada de la lluvia",
+  "texto": "La Virgen del Rosario fue coronada el 31 de octubre de 2004 en la Catedral por el cardenal Carlos Amigo. Por la noche emprendió el regreso a su capilla de la calle Feria, pero la lluvia obligó a resguardarla en la iglesia de la Anunciación, sede del Valle. Terminó el camino a las diez de la mañana del 1 de noviembre.",
+  "resumen": "La Virgen del Rosario de Montesión, coronada en 2004, tuvo que refugiarse de la lluvia en la Anunciación y volvió al día siguiente.",
+  "fecha": "2004-10-31",
+  "simbolos": [
+   "corona"
+  ],
+  "fuentes": [
+   {
+    "url": "https://hermandaddemontesion.com/salidas-extraordinarias",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "montesion-patronos-barcos",
+  "hermandad": "montesion-sevilla",
+  "tipo": "simbolo",
+  "titulo": "La cofradía de los patronos de barcos",
+  "texto": "Cuando Carlos III suprimió en 1783 las hermandades gremiales, en Sevilla siguió viva la relación de cada cofradía con un oficio. La de Montesión quedó asociada a los patronos de barcos, igual que la Estrella a los cargadores del puerto o la Esperanza de Triana a los marineros.",
+  "resumen": "Montesión fue tradicionalmente la cofradía de los patronos de barcos de Sevilla, un vínculo que sobrevivió a la supresión de los gremios.",
+  "fuentes": [
+   {
+    "url": "https://hermandaddemontesion.com/vinculacion-de-la-familia-real-y-la-hermandad-de-monte-sion",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "el-gran-poder-venia-macarena",
+  "hermandad": "el-gran-poder-sevilla",
+  "tipo": "suceso",
+  "titulo": "La venia del Gran Poder a la Macarena",
+  "texto": "Después de un choque en la Semana Santa de 1902 por el orden de paso en la Madrugá, el arzobispo Marcelo Spínola promovió en 1903 una concordia entre el Gran Poder y la Macarena para fijar que el Señor vaya delante. Desde entonces, una diputación de hermanos del Gran Poder acude a pedir la venia a la Macarena, primero en San Gil y hoy en la Basílica de la Esperanza.",
+  "resumen": "Desde la concordia de 1903, el Gran Poder envía cada año a sus hermanos a pedir la venia a la Macarena para ir delante en la Madrugá.",
+  "fecha": "1903",
+  "fuentes": [
+   {
+    "url": "https://www.gran-poder.es/corporacion/sintesis-cronologica/siglo-xx/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.gran-poder.es/corporacion/historia-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "el-gran-poder-atentado-2010",
+  "hermandad": "el-gran-poder-sevilla",
+  "tipo": "suceso",
+  "titulo": "El día que le arrancaron un brazo al Señor",
+  "texto": "El 20 de junio de 2010 la imagen del Gran Poder sufrió un ataque en su basílica en el que se le arrancó un brazo. El imaginero Luis Álvarez Duarte hizo una restauración de urgencia y el Señor volvió al culto cinco días después, el 25 de junio, con un besamanos multitudinario.",
+  "resumen": "El 20 de junio de 2010 un ataque arrancó un brazo al Gran Poder; Álvarez Duarte lo restauró y volvió al culto el 25.",
+  "fecha": "2010-06-20",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.gran-poder.es/corporacion/sintesis-cronologica/siglo-xxi/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "el-gran-poder-contrato-mesa",
+  "hermandad": "el-gran-poder-sevilla",
+  "tipo": "suceso",
+  "titulo": "El contrato que confirmó a Juan de Mesa",
+  "texto": "En 1925 el investigador Heliodoro Sancho Corbacho halló el contrato de 1620 por el que se encargaba a Juan de Mesa la talla del Señor del Gran Poder y la de su San Juan. Casi medio siglo después, en 1972, al restaurar el San Juan apareció en su interior un documento que fechaba su terminación el 31 de agosto de 1620.",
+  "resumen": "En 1925 apareció el contrato que prueba que Juan de Mesa talló el Gran Poder en 1620; en 1972, otro documento dentro del San Juan.",
+  "fecha": "1925",
+  "fuentes": [
+   {
+    "url": "https://www.gran-poder.es/corporacion/sintesis-cronologica/siglo-xx/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-carreteria-virgen-de-la-luz",
+  "hermandad": "la-carreteria-sevilla",
+  "tipo": "leyenda",
+  "titulo": "La luz que salía de una alcantarilla",
+  "texto": "Cuenta la tradición de la hermandad que a mediados del siglo XVI un tonelero llamado Pedro Luis vio, con unos jóvenes, un resplandor sin explicación en las alcantarillas que unían el arroyo Tagarete con el Guadalquivir, en la zona que va de la Torre del Oro a la capilla de hoy. Allí encontró una pequeña Virgen de gloria, la rescató y la llamó de la Luz por aquel brillo. Ese hallazgo dio origen a la cofradía de los toneleros.",
+  "resumen": "Cuenta la tradición que un tonelero halló una Virgen guiado por una luz en una alcantarilla del Arenal: así nació la Virgen de la Luz de la Carretería.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://hermandaddelacarreteria.org/inicios/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://hermandaddelacarreteria.org/maria-santisima-de-la-luz/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-carreteria-tres-necesidades",
+  "hermandad": "la-carreteria-sevilla",
+  "tipo": "simbolo",
+  "titulo": "Escalera, sábana y sepulcro: las Tres Necesidades",
+  "texto": "El misterio de la Carretería alude a las tres cosas que necesitó la Virgen al pie de la cruz para enterrar a su Hijo: escaleras para bajarlo, que llevan José de Arimatea y Nicodemo; una sábana, que sostienen las tres Marías; y un sepulcro, que llegó a ir en el paso y se retiró porque tapaba la escena. Por eso el pueblo la llamó «las Tres Necesidades», además de «los Toneleros» por su gremio y «la Carretería» por su barrio.",
+  "resumen": "El misterio de la Carretería muestra las Tres Necesidades de la Virgen al pie de la cruz: escaleras, sábana y sepulcro.",
+  "simbolos": [
+   "escalera",
+   "sudario"
+  ],
+  "fuentes": [
+   {
+    "url": "https://hermandaddelacarreteria.org/titulo/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-carreteria-pepe-botella",
+  "hermandad": "la-carreteria-sevilla",
+  "tipo": "suceso",
+  "titulo": "La cofradía que salió para José Bonaparte",
+  "texto": "En 1810, con Sevilla ocupada por los franceses, el gobierno de José I Bonaparte pidió que la Carretería hiciera estación el Viernes Santo por la tarde para que la viera el nuevo rey. La hermandad salió, acompañada solo por el Prendimiento y el Gran Poder: el resto de cofradías de la ciudad se negó a hacerlo.",
+  "resumen": "En 1810 la Carretería salió en procesión a petición de José Bonaparte; casi todas las demás cofradías de Sevilla se negaron.",
+  "fecha": "1810",
+  "fuentes": [
+   {
+    "url": "https://hermandaddelacarreteria.org/siglo-xix/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-sagrada-mortaja-santa-marina-1936",
+  "hermandad": "la-sagrada-mortaja-sevilla",
+  "tipo": "suceso",
+  "titulo": "Del incendio de Santa Marina a la Paz",
+  "texto": "La hermandad era dueña desde 1676 de su capilla en la iglesia de Santa Marina. En julio de 1936 el templo ardió y tuvo que buscar otro sitio: un decreto del cardenal Ilundáin de 10 de noviembre de ese año la llevó a la iglesia del extinguido convento de Santa María de la Paz, que estaba cerrada al culto. En 1966 se autorizó el cambio de propiedad de una capilla por la otra.",
+  "resumen": "La Sagrada Mortaja perdió su capilla de Santa Marina en el incendio de 1936 y se instaló en el antiguo convento de la Paz.",
+  "fecha": "1936",
+  "fuentes": [
+   {
+    "url": "https://repositorio.iaph.es/bitstream/11532/353074/1/35_2005_E_INF_DIAG_PASO_VIRGEN_PIEDAD_IGLESIA_PAZ_SEVILLA.pdf",
+    "medio": "Instituto Andaluz del Patrimonio Histórico (informe técnico del paso)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-sagrada-mortaja-miercoles-1860",
+  "hermandad": "la-sagrada-mortaja-sevilla",
+  "tipo": "suceso",
+  "titulo": "El año que la Mortaja salió en Miércoles Santo",
+  "texto": "La Sagrada Mortaja hace su estación de penitencia cada Viernes Santo con el mismo paso de misterio desde su origen. Hubo una única excepción documentada: en 1860 salió el Miércoles Santo, y no se conoce el motivo.",
+  "resumen": "La Sagrada Mortaja sale cada Viernes Santo, salvo en 1860, cuando por razones desconocidas hizo su estación el Miércoles Santo.",
+  "fecha": "1860",
+  "fuentes": [
+   {
+    "url": "https://repositorio.iaph.es/bitstream/11532/353074/1/35_2005_E_INF_DIAG_PASO_VIRGEN_PIEDAD_IGLESIA_PAZ_SEVILLA.pdf",
+    "medio": "Instituto Andaluz del Patrimonio Histórico (informe técnico del paso)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-soledad-de-san-lorenzo-primer-palio",
+  "hermandad": "la-soledad-de-san-lorenzo-sevilla",
+  "tipo": "suceso",
+  "titulo": "El primer palio documentado de Sevilla",
+  "texto": "La Soledad sacó en 1606 un palio nuevo de terciopelo negro, con bordados en oro, plata y sedas de colores. La hermandad lo presenta como la primera obra de ese tipo documentada por completo entre las cofradías sevillanas. En 1692 lo sustituyó otro hecho enteramente en plata.",
+  "resumen": "La Soledad de San Lorenzo estrenó en 1606 el primer palio documentado por completo de las cofradías de Sevilla.",
+  "fecha": "1606",
+  "simbolos": [
+   "palio"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelasoledad.org/hermandad/historia/hermandad-de-la-soledad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-soledad-de-san-lorenzo-maestranza",
+  "hermandad": "la-soledad-de-san-lorenzo-sevilla",
+  "tipo": "suceso",
+  "titulo": "La cofradía que fundó la Real Maestranza",
+  "texto": "Cuando se creó la Real Maestranza de Caballería de Sevilla en 1670, once de sus veintisiete fundadores ocupaban cargos en la junta de la Soledad. Durante siglos los mismos nobles gobernaron ambas instituciones. Desde 1938 la Maestranza es hermano mayor honorario y una representación suya preside cada año el paso de la Virgen.",
+  "resumen": "Once de los 27 fundadores de la Real Maestranza (1670) dirigían la Soledad de San Lorenzo, que hoy preside cada año la Maestranza.",
+  "fecha": "1670",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelasoledad.org/hermandad/historia/real-maestranza-de-caballeria/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-soledad-de-san-lorenzo-sobre-caridad",
+  "hermandad": "la-soledad-de-san-lorenzo-sevilla",
+  "tipo": "suceso",
+  "titulo": "Sobres de caridad a los pies de la Virgen",
+  "texto": "La Soledad fue pionera del llamado sobre de la caridad, que creó en 1963 su hermano mayor José de Rueda. Cada Sábado Santo los hermanos entregan un donativo en un sobre y todos se reúnen en una bolsa que procesiona a los pies de la Virgen. Lo recaudado va a la bolsa de caridad de la hermandad.",
+  "resumen": "Desde 1963 la Soledad de San Lorenzo lleva a los pies de la Virgen una bolsa con los sobres de caridad de sus hermanos.",
+  "fecha": "1963",
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelasoledad.org/cofradia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.hermandaddelasoledad.org/hermandad/historia/hermandad-de-la-soledad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "pino-montano-origen-escolar",
+  "hermandad": "pino-montano-sevilla",
+  "tipo": "suceso",
+  "titulo": "Una cofradía que nació en un colegio público",
+  "texto": "La hermandad empezó en el curso 1981-1982 en el colegio Félix Rodríguez de la Fuente: un profesor de Pretecnología, Juan Manuel Plaza, hizo con sus alumnos dos pequeñas imágenes de papel encolado y sus pasos. Salieron por el barrio el Viernes de Dolores de 1982, pero él había muerto un mes antes. En 1986 el colegio pidió al grupo que se marchara por ser una actividad religiosa en un centro público.",
+  "resumen": "La hermandad de Pino Montano nació en 1982 en un colegio público, con imágenes de papel que un profesor hizo con sus alumnos.",
+  "fecha": "1982",
+  "fuentes": [
+   {
+    "url": "https://hermandadpinomontano.es/historia-de-nuestra-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "pino-montano-incendio-1994",
+  "hermandad": "pino-montano-sevilla",
+  "tipo": "suceso",
+  "titulo": "La vela que obligó a tallar una nueva Virgen",
+  "texto": "La noche del 21 de septiembre de 1994 una vela incendió el oratorio de la agrupación y dañó gravemente a la Virgen del Amor, una talla en terracota que había hecho Fernando Castejón con catorce años. Aunque se restauró, quedó en mal estado y el mismo escultor talló en cedro la imagen actual, bendecida el 1 de abril de 1998.",
+  "resumen": "Un incendio en 1994 dañó a la Virgen del Amor de Pino Montano; su escultor, Castejón, talló la actual en 1998.",
+  "fecha": "1994-09-21",
+  "simbolos": [
+   "cirio"
+  ],
+  "fuentes": [
+   {
+    "url": "https://hermandadpinomontano.es/historia-de-nuestra-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "la-milagrosa-dieciocho-anos",
+  "hermandad": "la-milagrosa-sevilla",
+  "tipo": "suceso",
+  "titulo": "Dieciocho años para rescatar a una dolorosa",
+  "texto": "La Milagrosa nació en 1998 con un propósito concreto: devolver al culto una dolorosa del Rosario que se había regalado a la parroquia de Ciudad Jardín en los años sesenta. El grupo pasó por agrupación de fieles y en 2008 incorporó al Señor de la Esperanza en el Puente Cedrón. El decreto que la erigió como hermandad de penitencia, la décima de las Vísperas, lleva fecha del 11 de noviembre de 2015.",
+  "resumen": "La Milagrosa nació en 1998 para devolver al culto una dolorosa olvidada y fue erigida cofradía de Vísperas en noviembre de 2015.",
+  "fecha": "2015-11-11",
+  "fuentes": [
+   {
+    "url": "https://elcorreoweb.es/sevilla/palacio-aprueba-la-hermandad-de-la-milagrosa-en-ciudad-jardin-KD1072194",
+    "medio": "El Correo de Andalucía",
+    "nivel": "prensa"
+   }
+  ]
+ }
+]

@@ -1,0 +1,2457 @@
+[
+ {
+  "id": "zamarrilla-bandolero",
+  "hermandad": "zamarrilla-malaga",
+  "tipo": "leyenda",
+  "titulo": "El bandolero que se escondió bajo el manto",
+  "texto": "Cuenta la tradición que un bandido de Igualeja apodado «Zamarrilla», huyendo de la Justicia, entró en la ermita del Campillo de la Trinidad y se ocultó bajo el manto de la Dolorosa sin que los guardias lograran encontrarlo. En señal de gratitud prendió con su puñal una rosa blanca del altar en el pecho de la Virgen, y la flor fue enrojeciendo hasta quedar teñida de rojo; arrepentido, habría pasado el resto de su vida en un convento. Por eso la Virgen de la Amargura luce una rosa roja atravesada por un puñal y sus nazarenos llevan una rosa bordada en el pecho. La propia hermandad advierte que no hay referencias escritas a la leyenda hasta la posguerra y que la rosa aparece en la imagen a finales de los años veinte.",
+  "resumen": "Cuenta la tradición que un bandolero se escondió bajo el manto de la Virgen de Zamarrilla y que la rosa blanca que le ofreció se tiñó de rojo.",
+  "simbolos": [
+   "manto"
+  ],
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.zamarrilla.es/la-leyenda-de-zamarrilla/",
+    "medio": "Web oficial de la Hermandad de Zamarrilla",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/zamarrilla/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "zamarrilla-bandolero-real",
+  "hermandad": "zamarrilla-malaga",
+  "tipo": "suceso",
+  "titulo": "El Zamarrilla que sí existió, fusilado en 1851",
+  "texto": "Detrás de la leyenda hay un personaje real: Cristóbal Ruiz Bermúdez, natural de Igualeja y apodado «Zamarrilla», que a mediados del siglo XIX encabezó una partida en la Serranía de Ronda. Tras huir de España fue detenido en Tánger, desembarcado en Tarifa el 30 de septiembre de 1851 y conducido a Málaga, donde un consejo de guerra lo condenó a muerte; fue fusilado en su pueblo natal. La hermandad aclara que no consta que tuviera vínculo alguno con los hechos que narra la leyenda.",
+  "resumen": "El bandolero que da nombre a la leyenda de Zamarrilla existió: Cristóbal Ruiz Bermúdez, de Igualeja, condenado y fusilado en 1851.",
+  "fecha": "1851",
+  "fuentes": [
+   {
+    "url": "https://www.zamarrilla.es/la-leyenda-de-zamarrilla/",
+    "medio": "Web oficial de la Hermandad de Zamarrilla",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "zamarrilla-coronacion",
+  "hermandad": "zamarrilla-malaga",
+  "tipo": "suceso",
+  "titulo": "Coronada y primera dolorosa con Medalla de la Ciudad",
+  "texto": "El obispo Antonio Dorado coronó canónicamente a María Santísima de la Amargura el 25 de octubre de 2003, en una ceremonia celebrada en la Catedral. Semanas antes, el pleno municipal acordó por unanimidad concederle la Medalla de la Ciudad, la primera otorgada a una dolorosa de Málaga. Para la ocasión se estrenaron nueve marchas dedicadas y un nuevo trono de orfebrería.",
+  "resumen": "La Virgen de la Amargura de Zamarrilla fue coronada el 25 de octubre de 2003 y fue la primera dolorosa con la Medalla de la Ciudad de Málaga.",
+  "fecha": "2003-10-25",
+  "simbolos": [
+   "corona",
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.zamarrilla.es/coronacion/",
+    "medio": "Web oficial de la Hermandad de Zamarrilla",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/zamarrilla/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "el-rico-presos-carlos-iii",
+  "hermandad": "el-rico-malaga",
+  "tipo": "leyenda",
+  "titulo": "Los presos que sacaron a El Rico en procesión",
+  "texto": "Según las crónicas que recoge la cofradía, en tiempos de Carlos III una epidemia dejó a Málaga sin fuerzas para celebrar sus procesiones, y los reclusos de la cárcel, menos afectados por la enfermedad, se amotinaron para sacar a Jesús El Rico después de que el alcaide se lo negara. Se cuenta que todos volvieron a prisión como habían prometido y que uno regresó al día siguiente con una reliquia, la cabeza de San Juan Bautista degollado, junto a cuya cama sanó un compañero enfermo. Conmovido, el rey habría concedido el privilegio de liberar a un preso cada año durante la procesión. Esa cabeza de San Juan volvió a los pies del Nazareno en 1997, tras 68 años de ausencia.",
+  "resumen": "Se cuenta que unos presos se amotinaron para sacar a El Rico durante una epidemia y que Carlos III premió el gesto liberando a un reo cada año.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://cofradiaelrico.com/historia/",
+    "medio": "Web oficial de la Cofradía de El Rico",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/el-rico/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "el-rico-indulto",
+  "hermandad": "el-rico-malaga",
+  "tipo": "suceso",
+  "titulo": "Un indulto cada Miércoles Santo, anotado desde 1940",
+  "texto": "El privilegio de El Rico sigue vigente: cada año el Consejo de Ministros aprueba el indulto de un recluso, que queda en libertad ante el Nazareno durante la procesión del Miércoles Santo; hoy el acto se celebra en la plaza del Obispo. Desde 1940 todas las liberaciones se recogen en un Libro de Actas de cuero repujado, realizado por Carmen Sánchez Padilla, que se lleva en el cortejo.",
+  "resumen": "Cada Miércoles Santo la cofradía de El Rico libera a un preso indultado por el Consejo de Ministros, y lo anota en un libro de actas desde 1940.",
+  "fecha": "1940",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/el-rico/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://cofradiaelrico.com/historia/",
+    "medio": "Web oficial de la Cofradía de El Rico",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "el-rico-capirotes-habichuela",
+  "hermandad": "el-rico-malaga",
+  "tipo": "simbolo",
+  "titulo": "Los últimos capirotes «de habichuela» de Málaga",
+  "texto": "Entre todas las cofradías malagueñas, solo El Rico mantiene en sus filas de nazarenos los antiguos capirotes conocidos como «de habichuela». Los penitentes del Señor visten terciopelo morado y los de la Virgen terciopelo azul, ambos con cíngulo dorado, mientras que los cargos llevan capa blanca con el escudo de Santiago sobre el hombro.",
+  "resumen": "La cofradía de El Rico es la única de Málaga que mantiene entre sus nazarenos los antiguos capirotes «de habichuela».",
+  "simbolos": [
+   "capirote"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/el-rico/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "vineros-llave-sagrario",
+  "hermandad": "vineros-malaga",
+  "tipo": "simbolo",
+  "titulo": "El Nazareno que lleva la llave del Sagrario",
+  "texto": "Cada Jueves Santo, Nuestro Padre Jesús Nazareno de Viñeros sale a la calle empuñando con la diestra la llave del Sagrario de Santa Catalina, el templo donde tiene su sede. La hermandad, que es sacramental, debe este privilegio a una concesión del papa Pío VI a finales del siglo XVIII.",
+  "resumen": "El Nazareno de Viñeros sale cada Jueves Santo con la llave del Sagrario en la mano, un privilegio concedido por el papa Pío VI.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/vineros/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "http://correonistas.es/hermandad/historia",
+    "medio": "Web oficial de la Hermandad de Viñeros",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "vineros-uvas-mosto",
+  "hermandad": "vineros-malaga",
+  "tipo": "suceso",
+  "titulo": "Una hermandad del gremio del vino que bendice mosto",
+  "texto": "Viñeros nació vinculada al gremio de los vinateros y, hasta comienzos del siglo XX, protegía a los trabajadores de la uva y la pasa con asistencia y enterramientos. Ese lazo sigue vivo: desde 1978 celebra cada año la bendición de las uvas y el mosto, acompañada desde agosto de ese año por un pregón que exalta la relación entre la hermandad y la vid. En 1967 había tomado además como titular a San Lorenzo Mártir, patronazgo al que se sumaron los viticultores y vinicultores de Málaga.",
+  "resumen": "Viñeros, hermandad nacida del gremio del vino de Málaga, celebra desde 1978 la bendición de las uvas y el mosto.",
+  "fecha": "1978",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/vineros/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "http://correonistas.es/hermandad/historia",
+    "medio": "Web oficial de la Hermandad de Viñeros",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "vineros-tres-nazarenos",
+  "hermandad": "vineros-malaga",
+  "tipo": "suceso",
+  "titulo": "Tres Nazarenos de Viñeros desde la quema de 1931",
+  "texto": "El Nazareno que procesiona hoy es el tercero con esa advocación. El primero, anónimo y presente desde la fundación en 1615, ardió en mayo de 1931 junto con la iglesia de la Merced; el segundo, de Adrián Risueño, salió desde 1949 hasta que sus daños estructurales obligaron a retirarlo, y su busto aún recibe culto en la hermandad. El actual, de Francisco Buiza, se bendijo en 1976, y la Virgen del Traspaso y Soledad es igualmente la tercera talla de su advocación.",
+  "resumen": "El Nazareno de Viñeros es la tercera talla con ese nombre: la primera ardió en 1931 y la segunda se retiró por daños en 1975.",
+  "fecha": "1931-05-12",
+  "fuentes": [
+   {
+    "url": "http://correonistas.es/hermandad/nuestros-titulares",
+    "medio": "Web oficial de la Hermandad de Viñeros",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/vineros/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "descendimiento-doble-venia",
+  "hermandad": "descendimiento-malaga",
+  "tipo": "simbolo",
+  "titulo": "La cofradía que pide la venia dos veces",
+  "texto": "Además de la venia obligatoria ante la tribuna principal del recorrido oficial, el cortejo del Descendimiento se para ante el Ayuntamiento de Málaga y solicita, de forma simbólica, permiso a la corporación municipal. La Agrupación de Cofradías la señala como la singularidad de esta hermandad del Viernes Santo.",
+  "resumen": "El Descendimiento de Málaga pide la venia dos veces el Viernes Santo: en la tribuna oficial y, de forma simbólica, ante el Ayuntamiento.",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/descendimiento/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "descendimiento-1931-refundacion",
+  "hermandad": "descendimiento-malaga",
+  "tipo": "suceso",
+  "titulo": "Un misterio del siglo XVII perdido dos veces",
+  "texto": "El misterio del Descendimiento ya procesionaba en Málaga en 1648 junto a la Virgen de las Angustias, aunque su rastro se pierde en 1683. Recuperada en 1925 en la iglesia de la Merced, la hermandad se quedó sin imágenes ni enseres tras los asaltos de 1931 y dejó de funcionar. En 1976 un grupo de jóvenes rescató aquellas advocaciones, y el grupo escultórico actual, comenzado por Luis Ortega Bru y terminado por su hijo tras su muerte, se bendijo en 1988.",
+  "resumen": "El Descendimiento de Málaga procesionaba ya en 1648, desapareció dos veces y lo recuperaron unos jóvenes en 1976.",
+  "fecha": "1931",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/descendimiento/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "piedad-brazo-1931",
+  "hermandad": "piedad-malaga",
+  "tipo": "suceso",
+  "titulo": "El brazo que un niño salvó de la hoguera",
+  "texto": "En los sucesos de mayo de 1931, al bajar el grupo de la Piedad por la escalinata de la iglesia de la Merced, la imagen cayó al suelo: el Cristo perdió su brazo derecho y la Virgen, un trozo del pie derecho. Francisco Palma Burgos, hijo del escultor y entonces con 13 años, los recogió y huyó a su casa con ellos escondidos entre la ropa, mientras el resto ardía en una hoguera ante el templo. En 1941, al rehacer el conjunto, el propio Palma Burgos incorporó esos fragmentos a la nueva talla.",
+  "resumen": "En 1931 un niño de 13 años, Palma Burgos, salvó de la hoguera el brazo del Cristo de la Piedad; hoy forma parte del grupo actual.",
+  "fecha": "1931",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://piedadmalaga.com/historia/",
+    "medio": "Web oficial de la Real Hermandad de la Piedad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/piedad/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "piedad-firma-padre",
+  "hermandad": "piedad-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una obra firmada con el nombre del padre",
+  "texto": "El grupo actual de la Piedad es obra de Francisco Palma Burgos, pero reproduce con fidelidad el modelo que su padre, Francisco Palma García, había realizado en 1927 y que se perdió en 1931. Por respeto a la idea original, el hijo renunció a introducir su propia creación y firmó la talla con el nombre de su padre.",
+  "resumen": "El grupo de la Piedad de Málaga lo talló Palma Burgos, pero lleva la firma de su padre, autor del modelo original destruido en 1931.",
+  "fuentes": [
+   {
+    "url": "https://piedadmalaga.com/titulares/",
+    "medio": "Web oficial de la Real Hermandad de la Piedad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/piedad/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "piedad-carteros",
+  "hermandad": "piedad-malaga",
+  "tipo": "suceso",
+  "titulo": "La cofradía que nació entre cuatro carteros",
+  "texto": "La hermandad surgió en la primavera de 1926 de la charla de cuatro carteros que esperaban en la estación de ferrocarril el correo de Madrid. Uno de ellos, Eduardo Cebreros, contagió la idea al escultor Francisco Palma García en una tertulia del Café Madrid; fue el escultor quien propuso la Piedad, porque echaba de menos esa advocación en Málaga, y la dibujó allí mismo a lápiz. Al reorganizarse en 1940, la hermandad hizo hermano mayor honorario al máximo responsable de Correos y Telégrafos.",
+  "resumen": "La Real Hermandad de la Piedad de Málaga nació en 1926 de la idea de cuatro carteros que esperaban el correo en la estación.",
+  "fecha": "1926-06-11",
+  "fuentes": [
+   {
+    "url": "https://piedadmalaga.com/historia/",
+    "medio": "Web oficial de la Real Hermandad de la Piedad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/piedad/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "cautivo-tunica-blanca",
+  "hermandad": "cautivo-malaga",
+  "tipo": "simbolo",
+  "titulo": "Por qué el Cautivo viste túnica blanca",
+  "texto": "José Martín Simón talló al Cautivo en 1939 como un Ecce Homo cubierto solo con el paño de pureza. El Obispado de Málaga no aceptó una imagen tan descubierta, de modo que se le vistió con la túnica blanca que acabó convirtiéndose en su seña de identidad. Fue bendecido el 19 de marzo de 1939, y los nazarenos de su sección también visten de raso blanco.",
+  "resumen": "El Cautivo de Málaga se talló como un Ecce Homo con solo el paño de pureza; el Obispado no lo admitió y por eso viste túnica blanca.",
+  "fecha": "1939",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/cautivo/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "cautivo-virgen-escondida",
+  "hermandad": "cautivo-malaga",
+  "tipo": "suceso",
+  "titulo": "La primera Trinidad, oculta en un patio",
+  "texto": "La cofradía nació el 26 de abril de 1934, cuando un grupo de jóvenes trinitarios se reunió en un aula de la Escuela del Ave María para dar culto a una Virgen de la Trinidad comprada en un anticuario. Durante la Guerra Civil esa imagen permaneció escondida en el patio de la vivienda de José Carrasco Castilla, uno de sus fundadores. Fue titular hasta 1968, cuando la reemplazó la actual Virgen de la Trinidad, tallada por Francisco Buiza en 1963.",
+  "resumen": "La primera Virgen de la Trinidad, origen de la cofradía del Cautivo, pasó la Guerra Civil escondida en el patio de un fundador.",
+  "fecha": "1936",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/cautivo/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "cautivo-coronacion-trinidad",
+  "hermandad": "cautivo-malaga",
+  "tipo": "suceso",
+  "titulo": "La Virgen de la Trinidad, coronada en 2000",
+  "texto": "La Iglesia de Málaga coronó canónicamente a María Santísima de la Trinidad el 21 de octubre de 2000. La cofradía ostentaba ya desde 1989 el título de Real, concedido por el rey Juan Carlos I. Además de su salida del Lunes Santo, cada Sábado de Pasión el traslado de sus imágenes por la Trinidad reúne a miles de devotos que lanzan claveles al trono del Cautivo.",
+  "resumen": "La Virgen de la Trinidad, de la cofradía del Cautivo de Málaga, fue coronada canónicamente el 21 de octubre de 2000.",
+  "fecha": "2000-10-21",
+  "simbolos": [
+   "corona",
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/cautivo/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "crucifixion-munecas",
+  "hermandad": "crucifixion-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un crucificado clavado por las muñecas",
+  "texto": "El Cristo de la Crucifixión, tallado por José Manuel Bonilla Cornejo en 1993, tiene tres clavos que le atraviesan las muñecas, y no las palmas, para fijarlo al madero. La hermandad lo presenta como un modo de reflejar con fidelidad cómo se ejecutaba realmente la crucifixión, y la solución deja además libres los dedos y las palmas como recurso expresivo.",
+  "resumen": "El Cristo de la Crucifixión de Málaga está clavado por las muñecas y no por las manos, como se ejecutaba realmente el suplicio.",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/crucifixion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://crucifixion.es/patrimonio/santisimo-cristo-de-la-crucifixion/",
+    "medio": "Web oficial de la Hermandad de la Crucifixión",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "crucifixion-salida-prueba",
+  "hermandad": "crucifixion-malaga",
+  "tipo": "suceso",
+  "titulo": "Una procesión de prueba para entrar en la Agrupación",
+  "texto": "La hermandad pidió ingresar en la Agrupación de Cofradías en 1990, pero la solicitud se rechazó por un defecto de forma. Cuando volvió a intentarlo en 1992, la Agrupación le exigió primero una salida procesional de prueba. Después de su primera salida un Lunes Santo, en 1993, su ingreso definitivo se aprobó a finales de ese mismo año, el de la bendición del Cristo de la Crucifixión.",
+  "resumen": "La Crucifixión de Málaga tuvo que hacer una procesión de prueba en 1993 antes de ser admitida en la Agrupación de Cofradías.",
+  "fecha": "1993",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/crucifixion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "salud-tronos-rodillas",
+  "hermandad": "salud-malaga",
+  "tipo": "simbolo",
+  "titulo": "Tronos que salen de rodillas de San Pablo",
+  "texto": "El acceso al templo de San Pablo, en la Trinidad, es tan reducido para los tronos de la Salud que los portadores deben sacarlos del templo de rodillas. Es el rasgo que la Agrupación de Cofradías destaca como singularidad de esta hermandad del Domingo de Ramos.",
+  "resumen": "Los portadores de la hermandad de la Salud de Málaga sacan sus tronos de rodillas porque no caben por la puerta de San Pablo.",
+  "simbolos": [
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/salud/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "salud-escudo-ancla-pelicano",
+  "hermandad": "salud-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un ancla y un pelícano en el escudo",
+  "texto": "El escudo de la hermandad, diseñado en 1987 por Jesús Castellanos sobre una idea del imaginero Antonio Dubé de Luque, gira en torno a una cruz cuyo travesaño remata en la base de un ancla, emblema de esperanza que remite a su Cristo titular. En la parte inferior aparece un pelícano, ave que según la antigua simbología cristiana alimenta a sus crías con su sangre, como imagen del amor de Cristo. Lo completan una M y una A entrelazadas bajo una corona, por el Ave María, y el monograma JHS.",
+  "resumen": "El escudo de la hermandad de la Salud de Málaga une un ancla, por la esperanza, y un pelícano, símbolo del Gran Amor de Cristo.",
+  "fecha": "1987",
+  "simbolos": [
+   "ancla",
+   "pelicano",
+   "corona"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelasalud.org/el-escudo-corporativo/",
+    "medio": "Web oficial de la Hermandad de la Salud",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "salud-virgen-dentro",
+  "hermandad": "salud-malaga",
+  "tipo": "suceso",
+  "titulo": "La primera Virgen de la Salud, dentro de otra",
+  "texto": "La titular original de la hermandad, obra de Antonio Dubé de Luque, se bendijo en 1982. Cuando Luis Álvarez Duarte talló la nueva titular, presentada el 27 de enero de 1989, la original no se desechó: quedó alojada en el interior de la nueva imagen, en su pecho.",
+  "resumen": "La Virgen de la Salud de Málaga guarda en su interior la primera imagen de la titular, tallada por Dubé de Luque en 1982.",
+  "fecha": "1989-01-27",
+  "fuentes": [
+   {
+    "url": "https://www.hermandaddelasalud.org/breve-historia/",
+    "medio": "Web oficial de la Hermandad de la Salud",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/salud/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "mediadora-abrazo-cruz",
+  "hermandad": "mediadora-malaga",
+  "tipo": "simbolo",
+  "titulo": "El nazareno que abraza la cruz antes de cargarla",
+  "texto": "Nuestro Padre Jesús Nazareno Redentor del Mundo, tallado por José Antonio Navarro Arteaga en 2013, muestra a Cristo en el momento en que abraza la cruz, justo antes de echársela al hombro camino del Calvario. La hermandad interpreta ese gesto como la aceptación de su muerte por la salvación de todos y presenta la cruz como estandarte de victoria, no como instrumento de suplicio. La Agrupación de Cofradías subraya que ningún otro nazareno recoge esta escena del Evangelio.",
+  "resumen": "El Redentor del Mundo de la Mediadora, en Málaga, es un nazareno que abraza la cruz en el instante previo a cargarla.",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/mediadora-de-la-salvacion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "http://www.hermandadmediadora.es/titulares/",
+    "medio": "Web oficial de la Hermandad de la Mediadora",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "nueva-esperanza-ingreso-agrupacion",
+  "hermandad": "nueva-esperanza-malaga",
+  "tipo": "suceso",
+  "titulo": "Varias negativas antes de entrar en la Agrupación",
+  "texto": "La hermandad surgió en una barriada levantada en los años setenta por la constructora Nueva Esperanza, a raíz de una reunión en la peña del mismo nombre. Con la meta de entrar en la Agrupación de Cofradías, en 1991 llevó su procesión hasta la ermita de Zamarrilla y en 1993 recorrió el itinerario oficial, pero su ingreso se rechazó varias veces. No fue admitida hasta 1997, con el visto bueno del obispo y de la junta de la Agrupación; hoy su salida supera las 12 horas en la calle.",
+  "resumen": "Nueva Esperanza recorrió el itinerario oficial de Málaga en 1993, pero no la admitieron en la Agrupación de Cofradías hasta 1997.",
+  "fecha": "1997",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/nueva-esperanza/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "lagrimas-y-favores-incendio-1980",
+  "hermandad": "lagrimas-y-favores-malaga",
+  "tipo": "suceso",
+  "titulo": "La Virgen perdida en el incendio de 1980",
+  "texto": "La advocación de Lágrimas y Favores recibía culto en la parroquia de San Juan desde el siglo XVIII, en una talla de autor desconocido. Esa imagen desapareció en 1980 en el incendio de la capilla de la Exaltación, donde estaba colocada. Antonio Dubé de Luque talló la actual, bendecida el 21 de marzo de 1982, el mismo año en que pasó a figurar como titular en los estatutos de las Fusionadas.",
+  "resumen": "La primitiva Virgen de Lágrimas y Favores, del siglo XVIII, se perdió en un incendio en 1980; la actual es de Dubé de Luque (1982).",
+  "fecha": "1980",
+  "fuentes": [
+   {
+    "url": "https://cofradiasfusionadas.org/maria-santisima-de-lagrimas-y-favores/",
+    "medio": "Web oficial de las Reales Cofradías Fusionadas",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/lagrimas-y-favores-fusionadas/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "lagrimas-y-favores-banderas",
+  "hermandad": "lagrimas-y-favores-malaga",
+  "tipo": "suceso",
+  "titulo": "La fundación solidaria que impulsó Antonio Banderas",
+  "texto": "El actor malagueño Antonio Banderas es mayordomo de la Virgen de Lágrimas y Favores y procesiona con ella el Domingo de Ramos. En 2010 promovió dentro de las Fusionadas la Fundación Lágrimas y Favores, que financia becas universitarias, cuidados a enfermos terminales con Cudeca y ayudas a familias a través de Cáritas parroquial. Sus fondos proceden sobre todo de una cena benéfica el Viernes de Dolores y de la gala Starlite de Marbella, y sus estatutos impiden destinarlos al patrimonio de la cofradía.",
+  "resumen": "Antonio Banderas, mayordomo de Lágrimas y Favores, impulsó en 2010 una fundación que reparte millones en becas y ayudas sociales.",
+  "fecha": "2010",
+  "fuentes": [
+   {
+    "url": "https://cofradiasfusionadas.org/lagrimas/",
+    "medio": "Web oficial de las Reales Cofradías Fusionadas",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.elespanol.com/corazon/bluper/20260328/no-solo-sevilla-procesion-domingo-ramos-antonio-banderas-no-falta-cita-hace-anos/1003744186445_0.html",
+    "medio": "El Español",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "mutilado-clemencia-1936",
+  "hermandad": "mutilado-clemencia-malaga",
+  "tipo": "suceso",
+  "titulo": "El crucificado que el Papa permitió venerar mutilado",
+  "texto": "En 1936, durante el asalto e incendio de la iglesia del Sagrario, un hombre subido a una escalera intentó destrozar a hachazos el crucificado del siglo XVIII que remataba el retablo y le cortó la pierna derecha y el pie izquierdo; después se contaron entre 16 y 18 impactos de bala en la cruz, ninguno en la imagen. Rescatada entre los escombros, la talla dio origen en 1939 a una cofradía formada por excombatientes mutilados en la guerra. El papa Pío XII autorizó que se venerase tal como había quedado, sin restaurarla.",
+  "resumen": "El Cristo del Mutilado de Málaga perdió una pierna y un pie en 1936 y Pío XII permitió que se venerase así, sin restaurarlo.",
+  "fecha": "1936",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://dialnet.unirioja.es/descarga/articulo/3278296.pdf",
+    "medio": "Marion Reder Gadow (Universidad de Málaga), «Una imagen controvertida de la Semana Santa malagueña: el Cristo de los Mutilados» (artículo académico, Dialnet)",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "mutilado-clemencia-restauracion",
+  "hermandad": "mutilado-clemencia-malaga",
+  "tipo": "suceso",
+  "titulo": "Las piernas que devolvieron al Mutilado a la calle",
+  "texto": "La cofradía, nacida como hermandad militar, dejó de procesionar a mediados de los años setenta, y durante décadas se discutió si el Cristo debía restaurarse, condición que el Obispado ponía para su vuelta. En 2016 la hermandad incorporó como titular a María Santísima de la Divina Providencia y en 2018 encargó al imaginero Juan Manuel Miñarro reponer las piernas de la talla. Ya restaurado y con el título de Cristo de la Clemencia, volvió a hacer estación de penitencia en la Catedral en 2022, 46 años después.",
+  "resumen": "Tras décadas de polémica, el Cristo del Mutilado de Málaga recuperó sus piernas y volvió a la Catedral en 2022 como Cristo de la Clemencia.",
+  "fecha": "2018",
+  "fuentes": [
+   {
+    "url": "https://www.vozpopuli.com/espana/andalucia/piden-sancionen-expresiones-franquistas-semana-santa-malaga.html",
+    "medio": "Vozpópuli",
+    "nivel": "prensa"
+   },
+   {
+    "url": "https://elitinerario.es/el-cristo-de-la-clemencia-volvera-a-las-calles-de-malaga-el-sabado-de-pasion/",
+    "medio": "El Itinerario",
+    "nivel": "prensa"
+   },
+   {
+    "url": "https://dialnet.unirioja.es/descarga/articulo/3278296.pdf",
+    "medio": "Marion Reder Gadow (Universidad de Málaga), artículo académico (Dialnet)",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "buen-camino-gamarra-libro",
+  "hermandad": "buen-camino-gamarra-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una dolorosa con un libro, pensada para un colegio",
+  "texto": "Nuestra Purísima Madre del Buen Camino, tallada en 2017 por José María Ruiz Montes, sostiene un libro en la mano izquierda. El grupo parroquial explica que alude a la oración y a la obediencia, pero también a la enseñanza, porque la imagen recibe culto en la capilla del colegio Gamarra, de las Hijas de Jesús. En el corazón con puñal de su pecho se grabaron dos frases de la fundadora de la congregación, Santa Cándida María de Jesús, y su anagrama.",
+  "resumen": "La Virgen del Buen Camino de Gamarra lleva un libro en la mano en alusión a la enseñanza: recibe culto en la capilla de un colegio.",
+  "fuentes": [
+   {
+    "url": "https://buencaminogamarra.com/dolorosa/",
+    "medio": "Web oficial del Grupo Parroquial del Buen Camino",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "buen-camino-gamarra-advocacion",
+  "hermandad": "buen-camino-gamarra-malaga",
+  "tipo": "simbolo",
+  "titulo": "Buen Camino, una advocación heredada de los jesuitas",
+  "texto": "El grupo parroquial sostiene que el título de su dolorosa no tiene igual entre las de España. «Purísima» remite a la devoción a la Inmaculada en el colegio y en la congregación, cuya fundadora llamaba así a la Virgen, y a la cercana parroquia de la Purísima. «Buen Camino» procede de la Madonna della Strada, la primera imagen venerada por los jesuitas, cuya devoción sigue viva en la iglesia del Gesù de Roma.",
+  "resumen": "El nombre de la Virgen del Buen Camino de Gamarra viene de la Madonna della Strada, la primera imagen venerada por los jesuitas.",
+  "fuentes": [
+   {
+    "url": "https://buencaminogamarra.com/dolorosa-advocacion/",
+    "medio": "Web oficial del Grupo Parroquial del Buen Camino",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "dulce-nombre-perro-franciscano",
+  "hermandad": "dulce-nombre-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un perro que no aparece en el Evangelio",
+  "texto": "En el misterio de las Negaciones de San Pedro que acompaña a Jesús de la Soledad figura desde 2017 un perro tallado por Antonio Bernal. La Agrupación de Cofradías aclara que el animal no pertenece al relato evangélico de la escena: se incluyó por la identidad franciscana de la hermandad, que tiene a San Francisco de Asís entre sus titulares.",
+  "resumen": "El perro del misterio del Dulce Nombre no sale en el Evangelio: alude a la identidad franciscana de la hermandad.",
+  "fecha": "2017",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/dulce-nombre/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://dulcenombre.net/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "dulce-nombre-la-chivata",
+  "hermandad": "dulce-nombre-malaga",
+  "tipo": "simbolo",
+  "titulo": "«La Chivata», la mujer que delató a Pedro",
+  "texto": "En 2005 subieron por primera vez al trono del Dulce Nombre las tallas de San Pedro y de la mujer que lo acusa, obras de Antonio Bernal. A esa figura los hermanos la llaman con cariño «La Chivata». Años después la hermandad aprobó añadir el gallo que cierra la escena de las Negaciones, previsto para estrenarse en 2014.",
+  "resumen": "En el misterio del Dulce Nombre, la mujer que acusa a San Pedro es conocida cariñosamente como «La Chivata».",
+  "fecha": "2005",
+  "simbolos": [
+   "gallo"
+  ],
+  "fuentes": [
+   {
+    "url": "https://dulcenombre.net/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/dulce-nombre/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "dulce-nombre-cruz-tau",
+  "hermandad": "dulce-nombre-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una cruz guía con forma de tau",
+  "texto": "Desde 2010 la cruz guía que abre el cortejo del Dulce Nombre tiene forma de tau, signo propio de los franciscanos. Es una más de las huellas de San Francisco de Asís en la cofradía: los nazarenos del Señor anudan su cíngulo con tres nudos franciscanos y el hábito es de color marrón.",
+  "resumen": "La cruz guía del Dulce Nombre tiene forma de tau, el signo franciscano, en honor a San Francisco de Asís.",
+  "fecha": "2010",
+  "simbolos": [
+   "cruz-guia",
+   "cingulo"
+  ],
+  "fuentes": [
+   {
+    "url": "https://dulcenombre.net/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/dulce-nombre/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "humildad-y-paciencia-calavera-salamandra",
+  "hermandad": "humildad-y-paciencia-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una salamandra, arena de Getsemaní y piedra del Calvario",
+  "texto": "El Cristo de la Humildad y Paciencia, de José María Ruiz Montes (bendecido en 2022), apoya el pie derecho sobre una calavera de cuya cuenca derecha sale una salamandra pintada en negro y amarillo. Bajo el otro pie lleva engastado un trozo de roca del Calvario de Jerusalén con una inscripción del Salmo 118 sobre la piedra rechazada que acaba siendo angular. En las heridas de codo y rodillas se mezcló arena del Huerto de Getsemaní.",
+  "resumen": "El Cristo de Humildad y Paciencia pisa una calavera con una salamandra y lleva bajo el pie una piedra del Calvario de Jerusalén.",
+  "fecha": "2022",
+  "simbolos": [
+   "calavera"
+  ],
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.humildadypaciencia.org/titulares/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/humildad-y-paciencia/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "humildad-y-paciencia-corazon-ancla",
+  "hermandad": "humildad-y-paciencia-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un corazón y un ancla para Dolores y Esperanza",
+  "texto": "Los hombres de trono de la Virgen visten túnica de color carmelita con un emblema bordado que traduce en imágenes el nombre de su titular. El corazón atravesado por un puñal alude a los Dolores y el ancla, a la Esperanza. La ficha de la Agrupación añade que el bordado incluye tres azucenas.",
+  "resumen": "En las túnicas de los hombres de trono de Humildad y Paciencia, un corazón traspasado y un ancla resumen «Dolores y Esperanza».",
+  "fecha": "2004",
+  "simbolos": [
+   "ancla"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.humildadypaciencia.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/humildad-y-paciencia/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "humildad-y-paciencia-cristo-primitivo-1931",
+  "hermandad": "humildad-y-paciencia-malaga",
+  "tipo": "suceso",
+  "titulo": "El Cristo de 1634 que ardió en San Agustín",
+  "texto": "La advocación procede de una hermandad fundada en 1634 como filial de la Concepción en el convento de San Luis el Real, que se extinguió con la desamortización de 1835. Tras pasar por otros templos, su imagen del Cristo quedó en la iglesia de San Agustín, donde fue destruida en la quema de iglesias de mayo de 1931. La cofradía actual recuperó el título en los años ochenta, pero no volvió a tener un Cristo de esta advocación hasta 2007.",
+  "resumen": "La primitiva imagen del Cristo de la Humildad y Paciencia, de una hermandad de 1634, ardió en San Agustín en mayo de 1931.",
+  "fecha": "1931",
+  "fuentes": [
+   {
+    "url": "https://www.humildadypaciencia.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/humildad-y-paciencia/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "gitanos-nombre-popular",
+  "hermandad": "gitanos-malaga",
+  "tipo": "simbolo",
+  "titulo": "Por qué a la Columna la llaman «los Gitanos»",
+  "texto": "En 1799 el gremio de herreros, formado sobre todo por gitanos, asumió el patronazgo de la hermandad y encargó por concurso la talla de Jesús atado a la columna. En 1924, tras una década sin salir, unos 150 nazarenos gitanos acompañaron al Señor y la prensa ya hablaba de la «Cofradía de los Gitanos». Desde los años veinte el pueblo calé le canta y le baila en su procesión del Lunes Santo.",
+  "resumen": "El apodo de «los Gitanos» viene del gremio de herreros gitanos que tomó en 1799 el patronazgo de la Columna de Málaga.",
+  "fecha": "1799",
+  "simbolos": [
+   "columna"
+  ],
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://cofradiadelacolumna.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/columna-gitanos/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "gitanos-brazo-peluca",
+  "hermandad": "gitanos-malaga",
+  "tipo": "leyenda",
+  "titulo": "Un brazo y una peluca rumbo a Cataluña",
+  "texto": "El Cristo de Valdivieso ardió en la hoguera encendida ante la iglesia de la Merced en mayo de 1931, aunque vecinos y hermanos trataron de sacarlo del fuego. Cuenta la tradición que no todo se perdió: según se relata, un brazo y la peluca de la imagen habrían acabado en tierras catalanas. La propia hermandad lo presenta como leyenda; lo único documentado que se salvó fueron cuatro angelitos de la peana, guardados en casa de una benefactora.",
+  "resumen": "Se cuenta que un brazo y la peluca del Cristo de los Gitanos, quemado en 1931, acabaron en Cataluña.",
+  "fecha": "1931",
+  "fuentes": [
+   {
+    "url": "https://cofradiadelacolumna.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "gitanos-juan-vargas",
+  "hermandad": "gitanos-malaga",
+  "tipo": "suceso",
+  "titulo": "Un escultor gitano para el Cristo de los Gitanos",
+  "texto": "Tras descartar una primera talla de 1939, que hoy recibe culto en Canillas de Aceituno, la hermandad encargó en 1942 el nuevo Cristo a Juan Vargas Cortés, escultor malagueño de etnia gitana. Para la cofradía tuvo un sentido especial que un artista de su propio pueblo le devolviera su imagen titular. En su primera salida, la gente quiso llevar al escultor a hombros hasta dentro de los Santos Mártires.",
+  "resumen": "El Cristo de la Columna de Málaga es obra del gitano Juan Vargas (1942), a quien el público quiso llevar a hombros.",
+  "fecha": "1942",
+  "fuentes": [
+   {
+    "url": "https://cofradiadelacolumna.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/columna-gitanos/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "estudiantes-gaudeamus-igitur",
+  "hermandad": "estudiantes-malaga",
+  "tipo": "simbolo",
+  "titulo": "Traje de chaqueta y Gaudeamus igitur",
+  "texto": "La hermandad se reorganizó en 1945 por iniciativa de alumnos del colegio de San Agustín, y en 1946 su Cristo salió llevado por setenta estudiantes con traje negro. De ese origen académico viene que sus hombres de trono sigan vistiendo traje de chaqueta. Cada Lunes Santo suena el cántico estudiantil Gaudeamus igitur y en la plaza del Obispo se celebra un acto con la Universidad de Málaga.",
+  "resumen": "Por su origen estudiantil, los hombres de trono de Estudiantes visten traje de chaqueta y la procesión suena a Gaudeamus igitur.",
+  "fecha": "1946",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/estudiantes/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://cofradiaestudiantes.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "estudiantes-pecado-mortal",
+  "hermandad": "estudiantes-malaga",
+  "tipo": "suceso",
+  "titulo": "La hermandad del Pecado Mortal y su campanilla",
+  "texto": "La advocación del Coronado de Espinas viene de una hermandad fundada en 1650 en el hospital de Santa Ana, nacida para socorrer a los enfermos tras la peste de 1648 y 1649 y llamada del Pecado Mortal. Sus hermanos recorrían Málaga cada noche con una campanilla, pidiendo limosna para encargar misas por la conversión de los pecadores. Aquella corporación decayó y se da por desaparecida tras el asalto a Santa Ana en 1936; los estudiantes la recuperaron en 1945.",
+  "resumen": "Estudiantes recupera una hermandad de 1650, «del Pecado Mortal», que pedía limosna de noche con una campanilla.",
+  "fecha": "1650",
+  "fuentes": [
+   {
+    "url": "https://cofradiaestudiantes.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/estudiantes/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "estrella-santo-domingo-1931",
+  "hermandad": "humillacion-y-estrella-malaga",
+  "tipo": "suceso",
+  "titulo": "El trono salvado del incendio de Santo Domingo",
+  "texto": "En la quema de mayo de 1931 el fuego arrasó el interior de Santo Domingo, en El Perchel, y la hermandad perdió sus imágenes y buena parte de sus bienes. José Benítez Oliver, que en 1922 había hecho el primer trono del Señor, logró rescatar ese trono y algunos enseres. Tras la guerra, en 1942, Francisco Palma Burgos talló el Cristo que procesiona hoy.",
+  "resumen": "La Humillación y Estrella perdió sus imágenes en el incendio de Santo Domingo de 1931; José Benítez Oliver salvó el trono.",
+  "fecha": "1931-05-11",
+  "simbolos": [
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/estrella/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "salesianos-tercera-palabra",
+  "hermandad": "salesianos-malaga",
+  "tipo": "simbolo",
+  "titulo": "«Ahí tienes a tu madre», escena inédita en Málaga",
+  "texto": "Los exalumnos del colegio de San Bartolomé, de los salesianos, que fundaron la hermandad eligieron un pasaje que ninguna cofradía malagueña representaba: Cristo en la cruz, a punto de morir, encomienda a su Madre al discípulo amado. Es la tercera palabra, y por eso el grupo de Manuel Carmona reúne al Cristo de las Penas, a la Virgen del Auxilio, que lo mira llorando, y a San Juan. El nombre del Cristo se tomó de una devoción del siglo XVII en la parroquia de San Pedro.",
+  "resumen": "El misterio de Salesianos muestra la tercera palabra de Cristo, cuando encomienda su Madre a San Juan, escena inédita en Málaga.",
+  "fuentes": [
+   {
+    "url": "https://www.hermandadsalesianos.es/hermandad/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.hermandadsalesianos.es/?page_id=133",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/salesianos/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "salesianos-reliquia-don-bosco",
+  "hermandad": "salesianos-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una reliquia de Don Bosco en el trono",
+  "texto": "San Juan Bosco es titular de la hermandad desde su fundación, propuesto a los hermanos como modelo de vida. Desde 1992 el frontal del trono lleva un relicario de plata de ley con un pequeño fragmento de hueso del santo, obra del orfebre sevillano Manuel de los Ríos. Así el fundador de los salesianos acompaña cada Miércoles Santo al Cristo de las Penas.",
+  "resumen": "El trono de Salesianos lleva desde 1992 un relicario con un fragmento de hueso de San Juan Bosco.",
+  "fecha": "1992",
+  "simbolos": [
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.hermandadsalesianos.es/patrimonio/reliquia-de-san-juan-bosco/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "sangre-cristo-hallado-en-el-mar",
+  "hermandad": "sangre-malaga",
+  "tipo": "leyenda",
+  "titulo": "El Cristo que surgió del mar en la tormenta",
+  "texto": "Cuenta la tradición, recogida por Diego Vázquez Otero en Tradiciones Malagueñas, que a finales del siglo XV una jábega malagueña fue sorprendida por un temporal lejos de la costa. Según se relata, un rayo de sol señaló sobre las olas la imagen de un crucificado, el mar se calmó a medida que se acercaban y, al subirla a la barca, la llaga del costado manaba sangre. Los pescadores desembarcaron gritando «¡El Cristo de la Sangre!», y la archicofradía ve en este relato una posible explicación de su origen.",
+  "resumen": "Cuenta la tradición que el Cristo de la Sangre de Málaga apareció en el mar ante unos pescadores, con la llaga del costado sangrando.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://archicofradiadelasangre.es/leyenda-del-cristo/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "sangre-clavos-cristo-primitivo",
+  "hermandad": "sangre-malaga",
+  "tipo": "suceso",
+  "titulo": "Los clavos rescatados de la hoguera de la Merced",
+  "texto": "El primitivo Cristo de la Sangre ardió en mayo de 1931 en la hoguera levantada ante la iglesia de la Merced. Una niña, enviada por la criada de su familia, recogió entre las cenizas varios clavos de la cruz, que la familia conservó durante décadas, incluso tras emigrar a Brasil. Un nieto de aquella casa los devolvió a la archicofradía en el Jueves de Pasión de 2024, el 21 de marzo: entre ellos, el clavo que fijaba el INRI y varios de la corona.",
+  "resumen": "En 2024 volvieron a la Sangre de Málaga clavos del Cristo quemado en 1931, guardados por una familia durante 93 años.",
+  "fecha": "2024-03-21",
+  "simbolos": [
+   "inri",
+   "corona-espinas"
+  ],
+  "fuentes": [
+   {
+    "url": "https://archicofradiadelasangre.es/reliquias-cristo-primitivo/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "sangre-cruz-sudario",
+  "hermandad": "sangre-malaga",
+  "tipo": "simbolo",
+  "titulo": "La Cruz Sudario de los Setenta y Dos Hermanos",
+  "texto": "En la sección del Cristo de la Sangre procesiona la llamada «Cruz Sudario»: una cruz de troncos rugosos con un lienzo de color hueso y un pergamino oscuro con el INRI en oro. Representa a la antigua hermandad filial del Santo Sudario, la de los «Setenta y Dos Hermanos», cuyas reglas ya fijaban cómo llevar la cruz y el lienzo. Cada 2 de noviembre, día de los Fieles Difuntos, se expone en la parroquia.",
+  "resumen": "La «Cruz Sudario» de la Sangre de Málaga representa a la antigua hermandad filial de los Setenta y Dos Hermanos del Santo Sudario.",
+  "simbolos": [
+   "sudario",
+   "inri"
+  ],
+  "fuentes": [
+   {
+    "url": "https://archicofradiadelasangre.es/santo-sudario/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sangre/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "santa-cruz-quita-sangres",
+  "hermandad": "santa-cruz-malaga",
+  "tipo": "simbolo",
+  "titulo": "El quita sangres, una bandera que barre el suelo",
+  "texto": "Entre las insignias de la Santa Cruz figura el «quita sangres», una bandera negra que se lleva arrastrando por el suelo. Según la hermandad, simboliza que va recogiendo la sangre derramada por Cristo. La confeccionó la propia albacería de la cofradía en el año 2000.",
+  "resumen": "La Santa Cruz de Málaga lleva el «quita sangres», una bandera negra que arrastra por el suelo para recoger simbólicamente la sangre de Cristo.",
+  "fecha": "2000",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://santacruzmalaga.org/patrimonio-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "santa-cruz-madera-del-templo",
+  "hermandad": "santa-cruz-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una cruz hecha con la madera de su iglesia",
+  "texto": "La Santa Cruz que da nombre a la hermandad, venerada en la cripta de San Felipe Neri, la talló José Ortiz en 1986 con madera del propio templo. Esa cruz vacía es la clave de su iconografía: la Dolorosa titular procesiona en soledad a su pie, una vez retirado el cuerpo de Cristo.",
+  "resumen": "La cruz titular de la Santa Cruz se hizo en 1986 con madera del propio templo de San Felipe Neri.",
+  "fecha": "1986",
+  "fuentes": [
+   {
+    "url": "https://santacruzmalaga.org/patrimonio-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/santa-cruz/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "santa-cruz-sabado-santo",
+  "hermandad": "santa-cruz-malaga",
+  "tipo": "suceso",
+  "titulo": "Quiso salir el Sábado Santo y sigue en Jueves",
+  "texto": "Los estatutos de la Santa Cruz contemplan la procesión el Sábado Santo, y en 2007 los hermanos votaron salir ese día. Sin embargo, como el Sábado Santo es una jornada sin celebraciones litúrgicas, la hermandad sigue saliendo el Jueves Santo, el día que se le asignó al entrar en la Agrupación en 2001.",
+  "resumen": "La Santa Cruz aprobó en 2007 salir el Sábado Santo, como dicen sus estatutos, pero sigue procesionando el Jueves Santo.",
+  "fecha": "2007",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/santa-cruz/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "misericordia-el-chiquito",
+  "hermandad": "misericordia-malaga",
+  "tipo": "simbolo",
+  "titulo": "«El Chiquito», que de pie mediría 1,80",
+  "texto": "A Jesús de la Misericordia, talla de José Navas-Parejo de 1944, se le conoce popularmente como «El Chiquito». Representa una de las caídas camino del Calvario, y esa postura hace que la imagen parezca pequeña. Según la Agrupación de Cofradías, si se irguiera alcanzaría 1,80 metros de altura.",
+  "resumen": "A Jesús de la Misericordia lo llaman «El Chiquito» porque, al estar caído, parece pequeño: de pie mediría 1,80 metros.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/misericordia/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "misericordia-1931",
+  "hermandad": "misericordia-malaga",
+  "tipo": "suceso",
+  "titulo": "Dos Cristos perdidos y una Virgen salvada",
+  "texto": "En los sucesos de 1931 la cofradía del Carmen, en El Perchel, perdió sus dos imágenes de Cristo. Se salvó la dolorosa del siglo XVIII, que desde 1926 se llamaba Nuestra Señora del Gran Poder y que Luis Álvarez Duarte transformó a fondo en 1979. La reconstrucción llegó en 1944 con el nuevo Nazareno de José Navas-Parejo.",
+  "resumen": "La Misericordia perdió sus dos Cristos en 1931, pero se salvó la dolorosa del siglo XVIII, hoy Virgen del Gran Poder.",
+  "fecha": "1931",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/misericordia/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "dolores-de-san-juan-dolorosa-de-mena",
+  "hermandad": "dolores-de-san-juan-malaga",
+  "tipo": "suceso",
+  "titulo": "La Dolorosa de Pedro de Mena que se perdió",
+  "texto": "La primera Virgen de los Dolores de la hermandad era obra de Pedro de Mena y se adquirió en 1675. Desapareció en los sucesos de mayo de 1931. En 1941 la hermandad recibió como regalo del anticuario Antonio Pons y Rodríguez de Verger la imagen actual, una dolorosa dieciochesca que se atribuye a los Asensio de la Cerda.",
+  "resumen": "Los Dolores de San Juan perdieron en 1931 su Dolorosa de Pedro de Mena; la actual la donó un anticuario en 1941.",
+  "fecha": "1931",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/dolores-de-san-juan/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "dolores-de-san-juan-motete-hermanas-cruz",
+  "hermandad": "dolores-de-san-juan-malaga",
+  "tipo": "suceso",
+  "titulo": "El motete improvisado de las Hermanas de la Cruz",
+  "texto": "En 1978 la hermandad volvió a procesionar el Viernes Santo y pisó por primera vez el recorrido oficial, con su estilo austero y en silencio. Al pasar ante el convento de las Hermanas de la Cruz, en la plaza de Arriola, las religiosas le cantaron un motete improvisado. De aquel momento arranca el vínculo que la cofradía mantiene con esa comunidad.",
+  "resumen": "En 1978, al pasar los Dolores de San Juan ante su convento, las Hermanas de la Cruz les cantaron un motete improvisado.",
+  "fecha": "1978",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/dolores-de-san-juan/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "sepulcro-soledad-hiniesta-gitanos",
+  "hermandad": "santo-sepulcro-malaga",
+  "tipo": "suceso",
+  "titulo": "La Virgen que devolvieron dos hermandades sevillanas",
+  "texto": "La Virgen de la Soledad la talló el malagueño José Merino Román para la Hiniesta de Sevilla, que no la quiso por no ser una copia exacta de su imagen perdida. En 1935 la adquirió la hermandad sevillana de los Gitanos, que la bendijo en San Román como su Virgen de las Angustias y, pasada la Semana Santa, se la devolvió al escultor. El Sepulcro de Málaga, que había perdido sus titulares en 1936, firmó su compra el 11 de abril de 1938.",
+  "resumen": "La Soledad del Sepulcro de Málaga se hizo para la Hiniesta de Sevilla y fue unos días la Virgen de los Gitanos sevillanos.",
+  "fecha": "1938-04-11",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.hermandadsepulcro.org/corporacion/titulares/virgen/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sepulcro/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "sepulcro-cofradia-oficial",
+  "hermandad": "santo-sepulcro-malaga",
+  "tipo": "suceso",
+  "titulo": "Cofradía oficial de Málaga sin nombramiento alguno",
+  "texto": "El Santo Sepulcro nunca recibió un nombramiento formal, pero por uso y costumbre pasó a ser la cofradía oficial de la ciudad. En su primera salida, en 1898, ya la acompañó una comisión municipal, y en 1899 el Ayuntamiento acordó asistir en corporación y costear parte de los gastos. Esa presencia del consistorio bajo mazas solo se interrumpió en etapas concretas, como entre 1912 y 1915, con mayoría republicano-socialista.",
+  "resumen": "El Santo Sepulcro es la cofradía oficial de Málaga por costumbre: el Ayuntamiento la acompaña en corporación desde 1899.",
+  "fecha": "1899",
+  "fuentes": [
+   {
+    "url": "https://www.hermandadsepulcro.org/corporacion/historia/nacimiento/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.hermandadsepulcro.org/corporacion/historia/esplendor/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sepulcro/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "sepulcro-armada",
+  "hermandad": "santo-sepulcro-malaga",
+  "tipo": "suceso",
+  "titulo": "La Armada, hermano mayor honorario desde 1943",
+  "texto": "En 1943 la Armada Española fue nombrada hermano mayor honorario del Santo Sepulcro. Desde entonces una amplia representación de la Marina acompaña la procesión del Viernes Santo, encabezada durante décadas por el mando de Marina de la plaza junto a jefes y oficiales de los barcos fondeados ese día en el puerto.",
+  "resumen": "Desde 1943 la Armada es hermano mayor honorario del Santo Sepulcro de Málaga y desfila en su procesión del Viernes Santo.",
+  "fecha": "1943",
+  "fuentes": [
+   {
+    "url": "https://www.hermandadsepulcro.org/corporacion/historia/postguerra/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sepulcro/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "pollinica-nombre-asnito",
+  "hermandad": "pollinica-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una cofradía con nombre de burrita",
+  "texto": "El nombre popular de la cofradía no se refiere a Jesús, sino al animal que lo lleva en la escena: el pequeño asno al que Málaga llama «la Pollinica». En la salida de 1911, la imagen, que se atribuía a las hijas de Pedro de Mena, avanzó sobre una plataforma con ruedas de la que se tiraba con un cordel. La pollina que procesiona hoy es obra de Antonio Castillo Ariza (1949).",
+  "resumen": "La Pollinica de Málaga debe su nombre popular al pequeño asno sobre el que Jesús entra en Jerusalén en su misterio.",
+  "fecha": "1911",
+  "fuentes": [
+   {
+    "url": "https://cofradiapollinicamalaga.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/pollinica/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "pollinica-ninos-hebreos",
+  "hermandad": "pollinica-malaga",
+  "tipo": "simbolo",
+  "titulo": "Niños vestidos de hebreos desde el siglo XVIII",
+  "texto": "Ya en el siglo XVIII el cortejo de la Entrada en Jerusalén llevaba delante del paso un tramo de niños que hacían de hebreos y representaban la llegada de Jesús a la ciudad. Ese carácter infantil se ha mantenido: hoy los niños con atuendo hebreo y palmas abren camino al trono del Señor, y según la Agrupación más del 70 % de quienes salen en la procesión son menores. Por eso se la conoce como la «escuela cofrade».",
+  "resumen": "Más del 70 % del cortejo de la Pollinica de Málaga son niños, muchos vestidos de hebreos y con palmas, una costumbre que viene del siglo XVIII.",
+  "simbolos": [
+   "palma"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/pollinica/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://cofradiapollinicamalaga.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "pollinica-salida-matinal",
+  "hermandad": "pollinica-malaga",
+  "tipo": "suceso",
+  "titulo": "La cofradía que madrugó para abrir el Domingo",
+  "texto": "En 1982, tras un proceso en el que llegó a salir de la Agrupación durante un año, la Pollinica consiguió procesionar por la mañana y pasó así a inaugurar el Domingo de Ramos malagueño; ese mismo día se instaló en la iglesia de San Agustín, que la propia cofradía había rehabilitado para reabrirla. Detrás de estos cambios estuvo Jesús Saborido, que en los años noventa presidiría la Agrupación de Cofradías.",
+  "resumen": "En 1982 la Pollinica de Málaga logró salir por la mañana para inaugurar el Domingo de Ramos y se trasladó a San Agustín.",
+  "fecha": "1982",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/pollinica/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://cofradiapollinicamalaga.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "humildad-servitas-blancos",
+  "hermandad": "humildad-malaga",
+  "tipo": "simbolo",
+  "titulo": "Los «servitas blancos» del barrio de la Victoria",
+  "texto": "Hasta comienzos del siglo XX a los penitentes de la Humildad se les conocía como los «servitas blancos». La hermandad explica el apodo por el orden ejemplar con que desfilaban; la Agrupación lo atribuye a un recogimiento parecido al de la Orden Tercera que procesiona el Viernes Santo. Hoy sus nazarenos llevan túnica y capirote blancos, ceñidos con esparto y con el emblema de la Merced en el pecho.",
+  "resumen": "Los nazarenos de la Humildad de Málaga fueron llamados «los servitas blancos» por el orden y el recogimiento de su procesión.",
+  "fuentes": [
+   {
+    "url": "https://hermandaddelahumildad.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/humildad/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "humildad-penitencia-1696",
+  "hermandad": "humildad-malaga",
+  "tipo": "suceso",
+  "titulo": "Descalzos y con una soga al cuello",
+  "texto": "En 1696 los hermanos de la Humildad acordaron salir en procesión la noche del Jueves Santo para recorrer los sagrarios. Según la historia de la hermandad, iban con túnica de lienzo crudo y sin calzado, llevaban una soga atada al cuello y a la cintura y una corona de espinas en la cabeza, y portaban un cirio en una mano y un rosario en la otra.",
+  "resumen": "En 1696 los hermanos de la Humildad de Málaga procesionaban descalzos, con soga al cuello y corona de espinas, visitando los sagrarios.",
+  "fecha": "1696-04-04",
+  "simbolos": [
+   "corona-espinas",
+   "cirio"
+  ],
+  "fuentes": [
+   {
+    "url": "https://hermandaddelahumildad.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "humildad-1931-reorganizacion",
+  "hermandad": "humildad-malaga",
+  "tipo": "suceso",
+  "titulo": "Arrasada en 1931, recuperada medio siglo después",
+  "texto": "La antigua imagen de Jesús de la Humildad seguía en la iglesia de Santiago cuando llegaron los disturbios de mayo de 1931: el templo quedó destrozado y con él desapareció la hermandad. No se reorganizó hasta finales de los años setenta, impulsada por Juan Casielles y Juan Quintana; las nuevas imágenes recibieron la bendición en 1983 en el Santuario de la Victoria y la cofradía volvió a la calle en 1984.",
+  "resumen": "La Humildad de Málaga desapareció con la destrucción de la iglesia de Santiago en 1931 y no volvió a procesionar hasta 1984.",
+  "fecha": "1931",
+  "fuentes": [
+   {
+    "url": "https://hermandaddelahumildad.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/humildad/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "prendimiento-hermandad-trabajadores",
+  "hermandad": "prendimiento-malaga",
+  "tipo": "simbolo",
+  "titulo": "El «Patrono de los trabajadores» de Capuchinos",
+  "texto": "Reorganizada en 1948 por asentadores del mercado y hombres de trono, la cofradía es conocida como la «Hermandad de los trabajadores». Un oficio de la Delegación Provincial de Sindicatos fechado el 4 de febrero de 1955 llegó a llamar al Señor del Prendimiento patrono de los trabajadores de la provincia. La propia hermandad aclara que ese título nunca tuvo reconocimiento canónico y que hay que leerlo en el contexto de la época.",
+  "resumen": "El Prendimiento de Málaga es la «Hermandad de los trabajadores»: en 1955 un oficio sindical llamó a su Cristo patrono de los obreros.",
+  "fecha": "1955-02-04",
+  "fuentes": [
+   {
+    "url": "https://www.prendimientoygranperdon.com/portal/sabias-que-el-senor-del-prendimiento-llego-a-ser-denominado-patrono-de-los-trabajadores/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.prendimientoygranperdon.com/portal/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/prendimiento/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "prendimiento-mujeres-traslado",
+  "hermandad": "prendimiento-malaga",
+  "tipo": "suceso",
+  "titulo": "Las primeras mujeres en el traslado a los tronos",
+  "texto": "En 1987 la hermandad del Prendimiento permitió que las mujeres participaran en el traslado de sus imágenes hasta los tronos procesionales, algo que hasta entonces no se hacía en Málaga. La cofradía lo considera un cambio de calado en el procesionismo de la ciudad, dentro de una década en la que jóvenes y mujeres renovaron su vida interna.",
+  "resumen": "En 1987 el Prendimiento de Málaga fue pionero al dejar que las mujeres participaran en el traslado de sus imágenes a los tronos.",
+  "fecha": "1987",
+  "simbolos": [
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.prendimientoygranperdon.com/portal/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "prendimiento-jmj-2011",
+  "hermandad": "prendimiento-malaga",
+  "tipo": "suceso",
+  "titulo": "El Prendimiento ante Benedicto XVI en Madrid",
+  "texto": "Con motivo de la Jornada Mundial de la Juventud de 2011, la imagen de Jesús del Prendimiento viajó a Madrid para representar a Málaga en el Vía Crucis que presidió el papa Benedicto XVI. Es una de las salidas más señaladas de la historia reciente de esta cofradía de Capuchinos.",
+  "resumen": "En 2011 Jesús del Prendimiento representó a Málaga en el Vía Crucis de la JMJ de Madrid presidido por Benedicto XVI.",
+  "fecha": "2011",
+  "fuentes": [
+   {
+    "url": "https://www.prendimientoygranperdon.com/portal/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/prendimiento/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "pasion-primer-trono-orfebreria",
+  "hermandad": "pasion-malaga",
+  "tipo": "suceso",
+  "titulo": "El primer trono de orfebrería que recorrió Málaga",
+  "texto": "El Lunes Santo de 1946 Jesús de la Pasión estrenó un trono del orfebre sevillano Manuel Seco Velasco, con rocalla sobre un alto basamento curvo y cuatro grandes faroles inspirados en los de la plaza Nueva de Sevilla. Según la archicofradía y la Agrupación, fue el primer trono de orfebrería que salió a las calles de Málaga, y su llegada causó un gran impacto en la ciudad.",
+  "resumen": "La Pasión de Málaga estrenó en 1946 el primer trono de orfebrería que procesionó por la ciudad, obra de Manuel Seco Velasco.",
+  "fecha": "1946-04-15",
+  "simbolos": [
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://archicofradiadelapasion.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/pasion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "pasion-primera-catedral",
+  "hermandad": "pasion-malaga",
+  "tipo": "suceso",
+  "titulo": "La primera cofradía que entró en la Catedral",
+  "texto": "El Lunes Santo de 1977, el 4 de abril, la Pasión sacó por primera vez su nuevo Nazareno, tallado por Luis Ortega Bru, y fue la primera hermandad autorizada a hacer estación de penitencia dentro de la Catedral de Málaga. El obispo Buxarrais le había permitido además rezar el Vía Crucis durante esa estación.",
+  "resumen": "En 1977 la Pasión fue la primera cofradía de Málaga autorizada a hacer estación de penitencia dentro de la Catedral.",
+  "fecha": "1977-04-04",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/pasion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://archicofradiadelapasion.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "pasion-origen-desagravio",
+  "hermandad": "pasion-malaga",
+  "tipo": "suceso",
+  "titulo": "Una cofradía nacida en desagravio por 1931",
+  "texto": "La Pasión no existía cuando ardieron iglesias y conventos de Málaga entre el 11 y el 12 de mayo de 1931. Fue Rafael Poyato quien, en 1934, decidió fundar una nueva cofradía en desagravio por aquellas persecuciones y para cubrir el hueco que habían dejado en las procesiones. Su cabildo constituyente se celebró en mayo de 1935, al cumplirse cuatro años de aquellos sucesos.",
+  "resumen": "La Pasión de Málaga nació en 1934 como desagravio por la quema de iglesias y conventos de mayo de 1931.",
+  "fecha": "1934",
+  "fuentes": [
+   {
+    "url": "https://archicofradiadelapasion.org/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/pasion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "penas-manto-flores",
+  "hermandad": "penas-malaga",
+  "tipo": "simbolo",
+  "titulo": "El manto de flores que se rehace cada año",
+  "texto": "Desde 1944 la Virgen de las Penas sale el Martes Santo con un manto de flores naturales en lugar de uno bordado. El primero se hizo bajo la dirección de Alfonso Cruz, jardinero mayor del Parque, y hoy lo confeccionan operarios municipales de Parques y Jardines: sobre una malla unida al trono forman una base de tallos de ciprés y encima pinchan las flores según el diseño que propone la cofradía, distinto cada año.",
+  "resumen": "Desde 1944 la Virgen de las Penas de Málaga luce un manto de flores naturales que los jardineros municipales rehacen cada Martes Santo.",
+  "fecha": "1944",
+  "simbolos": [
+   "manto"
+  ],
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/penas/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/169596/NOTAINFORMATIVA.pdf",
+    "medio": "Ayuntamiento de Málaga, nota de prensa municipal (4-4-2023)",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "sentencia-quemado-rio",
+  "hermandad": "sentencia-malaga",
+  "tipo": "suceso",
+  "titulo": "El misterio que ardió en el cauce del Guadalmedina",
+  "texto": "Un grupo de jóvenes fundó la Sentencia en marzo de 1929 en el templo de la Aurora María, a orillas del Guadalmedina. Su primer grupo escultórico, con el Señor tallado por José Rius en 1930, acabó quemado en el lecho del río durante los disturbios de mayo de 1931. Los cofrades se refugiaron después en la parroquia de San Pablo y encargaron una nueva imagen.",
+  "resumen": "El primer misterio de la Sentencia de Málaga fue quemado en el lecho del Guadalmedina el 12 de mayo de 1931.",
+  "fecha": "1931-05-12",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sentencia/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://hermandaddelasentencia.com/historia-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "sentencia-escondido-hinestrosa",
+  "hermandad": "sentencia-malaga",
+  "tipo": "suceso",
+  "titulo": "El Cristo que pasó la guerra escondido",
+  "texto": "La imagen actual de Jesús de la Sentencia se libró de la Guerra Civil porque la ocultaron en una vivienda de la calle Hinestrosa, a pocos pasos de la actual casa hermandad. Terminado el conflicto en Málaga, la hermandad se reorganizó en mayo de 1937 en la parroquia de Santiago.",
+  "resumen": "Jesús de la Sentencia de Málaga se salvó de la Guerra Civil oculto en una casa de la calle Hinestrosa.",
+  "fecha": "1936",
+  "fuentes": [
+   {
+    "url": "https://hermandaddelasentencia.com/historia-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sentencia/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "sentencia-virgen-inmaculada",
+  "hermandad": "sentencia-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una Dolorosa que nació como Inmaculada",
+  "texto": "María Santísima del Rosario en sus Misterios Dolorosos, atribuida al círculo de Gutiérrez de León (siglo XIX), no se talló como Dolorosa: era en origen una Inmaculada Concepción que se transformó para incorporarla a la Sentencia. Según la web de la hermandad, la Virgen que se sumó en 1938 procedía del altar doméstico de Emilia Villegas; Antonio Dubé de Luque la remodeló en 2003.",
+  "resumen": "La Virgen del Rosario de la Sentencia de Málaga fue concebida como Inmaculada y después transformada en Dolorosa.",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sentencia/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://hermandaddelasentencia.com/historia-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "paloma-paloma-1925",
+  "hermandad": "paloma-malaga",
+  "tipo": "leyenda",
+  "titulo": "La paloma que no se separó de la Virgen",
+  "texto": "Cuenta la tradición que en la procesión de 1925 alguien arrojó flores y palomas a la entonces Virgen de los Dolores, y que una de ellas se posó en sus manos y no se movió en todo el recorrido pese a los vaivenes del trono. Cuando la hermandad tuvo que estrenar imagen, un joven cofrade, Miguel Hermoso Puertas, propuso llamarla Paloma, y con ese nombre se bendijo en 1926. Desde entonces se sueltan palomas a su paso cada Miércoles Santo.",
+  "resumen": "Cuenta la tradición que en 1925 una paloma se posó en las manos de la Virgen y no la dejó en todo el recorrido; de ahí la Paloma de Málaga.",
+  "fecha": "1925",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://lapuenteylapaloma.com/maria-santisima-de-la-paloma/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://lapuenteylapaloma.com/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/paloma/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "paloma-callejero",
+  "hermandad": "paloma-malaga",
+  "tipo": "leyenda",
+  "titulo": "El Cristo de la Puente, apodado «el Callejero»",
+  "texto": "Según se relata, el Jueves Santo de 1868, con un clima social muy tenso, la hermandad sacó al Cristo de la Puente pese a todo y el cortejo se alargó hasta altas horas, por lo que el pueblo lo apodó «el Callejero». La propia hermandad matiza la leyenda: la revolución no llegó hasta septiembre y aquel día salieron otras cofradías. Sí admite que fue la que más veces procesionó en el siglo XIX.",
+  "resumen": "Se cuenta que el Cristo de la Puente de Málaga ganó el apodo de «el Callejero» por salir en 1868 y alargar su procesión hasta altas horas.",
+  "fecha": "1868",
+  "fuentes": [
+   {
+    "url": "https://lapuenteylapaloma.com/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "paloma-ayuntamiento-madrid",
+  "hermandad": "paloma-malaga",
+  "tipo": "suceso",
+  "titulo": "El alcalde de Madrid preside la Paloma",
+  "texto": "En 1944 la hermandad nombró hermano mayor honorario al Ayuntamiento de Madrid, y el Miércoles Santo de 1945 la corporación madrileña acudió por primera vez a la procesión. Desde entonces, salvo alguna excepción, el alcalde de Madrid o quien lo represente preside cada año el cortejo de la Virgen de la Paloma. En 1995 Madrid concedió a la imagen su Medalla de Honor.",
+  "resumen": "Desde 1945 el alcalde de Madrid o su representante preside cada Miércoles Santo la procesión de la Virgen de la Paloma en Málaga.",
+  "fecha": "1944",
+  "fuentes": [
+   {
+    "url": "https://lapuenteylapaloma.com/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/paloma/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "sagrada-cena-incendio-1969",
+  "hermandad": "sagrada-cena-malaga",
+  "tipo": "suceso",
+  "titulo": "Un cuarto de hora que lo calcinó todo",
+  "texto": "El 28 de diciembre de 1969, durante la misa de las once en su capilla junto a la estación de tren, un cortocircuito provocó un incendio que calcinó imágenes, tronos, túnicas y documentos. Al día siguiente la Agrupación acordó que todas las cofradías malagueñas regalarían una nueva Virgen de la Paz, que Luis Álvarez Duarte talló en unos dos meses. El grupo perdido había sobrevivido a 1931 y 1936.",
+  "resumen": "En 1969 un incendio calcinó el patrimonio de la Sagrada Cena de Málaga, y las demás cofradías le regalaron una nueva Virgen de la Paz.",
+  "fecha": "1969-12-28",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://sagradacena.org/origenes-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://sagradacena.org/maria-santisima-de-la-paz/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sagrada-cena/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "sagrada-cena-advocacion-paz",
+  "hermandad": "sagrada-cena-malaga",
+  "tipo": "simbolo",
+  "titulo": "Una Virgen llamada Paz en plena guerra",
+  "texto": "Cuando en 1938 la hermandad encargó su primera Virgen al escultor José Gabriel Martín Simón, se pensó en llamarla «de las Mercedes», por la mujer del marqués de la Foronda, benefactor de la cofradía. Con el final de la Guerra Civil ya cerca, se prefirió una advocación que recogiera el deseo de que acabara aquel enfrentamiento entre españoles: «de la Paz».",
+  "resumen": "La Virgen de la Sagrada Cena de Málaga se llama «de la Paz» porque el nombre se eligió en 1938, deseando el fin de la Guerra Civil.",
+  "fecha": "1938",
+  "fuentes": [
+   {
+    "url": "https://sagradacena.org/origenes-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sagrada-cena/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "sagrada-cena-titulo-real",
+  "hermandad": "sagrada-cena-malaga",
+  "tipo": "suceso",
+  "titulo": "Los ferroviarios que pidieron al rey ser Real",
+  "texto": "La Sagrada Cena la fundaron en 1924 trabajadores de la Compañía de Ferrocarriles Andaluces, y el ferrocarril ha marcado su historia. En 1927 Alfonso XIII y la reina Victoria Eugenia visitaron el Santuario de la Victoria; cuando el rey se acercó a orar ante el Señor de la Cena, la junta de gobierno, que aguardaba al pie del altar, le pidió el título de Real, concedido después por decreto.",
+  "resumen": "La Sagrada Cena de Málaga, fundada por ferroviarios, logró el título de Real tras pedírselo en persona a Alfonso XIII en 1927.",
+  "fecha": "1927",
+  "fuentes": [
+   {
+    "url": "https://sagradacena.org/origenes-de-la-hermandad/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/sagrada-cena/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "mena-legion",
+  "hermandad": "mena-malaga",
+  "tipo": "suceso",
+  "titulo": "Cómo la Legión adoptó al Cristo de Mena",
+  "texto": "La relación de Mena con la Legión arranca en los años veinte, cuando Málaga era puerto de paso hacia la guerra de Marruecos y atendía a legionarios heridos. Tras la procesión del Jueves Santo de 1925, a la que asistieron Primo de Rivera junto al jefe de la Legión, el cuerpo declaró en 1928, de forma oficiosa, al Cristo de la Buena Muerte como su protector. La primera unidad legionaria desembarcó en Málaga el Jueves Santo de 1930, y el nombramiento oficial llegó ya en el siglo XXI por decreto del arzobispo castrense.",
+  "resumen": "En 1928 la Legión declaró de forma oficiosa al Cristo de la Buena Muerte de Mena su protector; en 1930 desembarcó por primera vez en Málaga.",
+  "fecha": "1928",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://ejercito.defensa.gob.es/eu/Galerias/Descarga_pdf/Unidades/Almeria/brileg/LA_LEGION_Y_MENA.pdf",
+    "medio": "Ejército de Tierra, Brigada de la Legión («La Legión y Mena»)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/mena/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "mena-pierna-cristo",
+  "hermandad": "mena-malaga",
+  "tipo": "suceso",
+  "titulo": "Del Cristo de Pedro de Mena queda una pierna",
+  "texto": "El crucificado de Pedro de Mena, que dio a la Congregación su nombre popular, se perdió en el asalto a la iglesia de Santo Domingo en 1931. De aquella talla la hermandad conserva una pierna que salvó el imaginero Francisco Palma García. El Cristo de la Buena Muerte actual lo talló Francisco Palma Burgos en 1942, pero el nombre de «Mena» se mantuvo.",
+  "resumen": "La Congregación de Mena de Málaga conserva una pierna del Cristo de Pedro de Mena, destruido en 1931, salvada por Francisco Palma García.",
+  "fecha": "1931",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/mena/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "mena-fragata-1756",
+  "hermandad": "mena-malaga",
+  "tipo": "leyenda",
+  "titulo": "La fragata salvada y la misa de privilegio",
+  "texto": "Según se relata en la historia de la hermandad, en 1756 la Virgen de la Soledad intercedió para salvar a una fragata frente a la costa de Málaga, y por ello la cofradía obtuvo una misa de privilegio. Aquel episodio unió a la antigua Soledad de Santo Domingo con la Marina, un lazo que la Congregación conserva.",
+  "resumen": "Se cuenta que en 1756 la Virgen de la Soledad de Mena salvó a una fragata frente a Málaga; de ahí su vínculo con la Marina.",
+  "fecha": "1756",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/mena/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "monte-calvario-doce-hermanos",
+  "hermandad": "monte-calvario-malaga",
+  "tipo": "suceso",
+  "titulo": "Doce hermanos, como los apóstoles, cada viernes",
+  "texto": "El 25 de mayo de 1656 los frailes Mínimos entregaron la ermita y el monte a los terciarios de San Francisco de Paula. A cambio, doce de sus miembros, como los doce apóstoles, tenían que recorrer cada viernes del año la Vía Sacra rezando el Vía Crucis, guiados por un crucifijo. De ahí nació la hermandad del Santo Cristo del Calvario, cuyos penitentes iban el Viernes Santo a la Catedral con cruces al hombro en vez de cirios.",
+  "resumen": "En 1656 nació la hermandad del Monte Calvario de Málaga con un encargo: doce hermanos debían rezar el Vía Crucis cada viernes del año.",
+  "fecha": "1656-05-25",
+  "fuentes": [
+   {
+    "url": "https://montecalvario.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://montecalvario.es/ermita-del-monte-calvario/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/monte-calvario/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "monte-calvario-incendio-2006",
+  "hermandad": "monte-calvario-malaga",
+  "tipo": "suceso",
+  "titulo": "El fuego que alcanzó al Yacente en su ermita",
+  "texto": "El 26 de febrero de 2006 un incendio en la ermita del Monte Calvario dañó gravemente al Cristo Yacente y a Nuestra Señora de Fe y Consuelo. Las dos imágenes se llevaron de inmediato a Sevilla, al taller de Juan Manuel Miñarro, y ese Viernes Santo la cofradía solo pudo sacar a Santa María del Monte Calvario.",
+  "resumen": "En 2006 un incendio en la ermita del Monte Calvario de Málaga dañó gravemente al Cristo Yacente y a la Virgen de Fe y Consuelo.",
+  "fecha": "2006-02-26",
+  "fuentes": [
+   {
+    "url": "https://montecalvario.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/monte-calvario/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "monte-calvario-escudo",
+  "hermandad": "monte-calvario-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un lirio entre cardos en el escudo",
+  "texto": "El escudo de la hermandad, ideado por Juan Casielles en 1977, reúne tres ideas. La cruz potenzada del Santo Sepulcro alude al Cristo Yacente y a que el Calvario queda dentro de la basílica de Jerusalén; el «Charitas» radiante es el lema de los Mínimos de San Francisco de Paula; y la azucena entre cardos representa a la Virgen, según el Cantar de los Cantares.",
+  "resumen": "El escudo del Monte Calvario de Málaga une la cruz del Santo Sepulcro, el «Charitas» de los Mínimos y una azucena entre cardos por la Virgen.",
+  "fuentes": [
+   {
+    "url": "https://montecalvario.es/escudo/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "traslado-soledad-1931",
+  "hermandad": "traslado-malaga",
+  "tipo": "suceso",
+  "titulo": "La Soledad que Moreira talló de memoria",
+  "texto": "En la noche del 11 al 12 de mayo de 1931 asaltaron la parroquia de San Pablo y destruyeron la antigua Soledad, una dolorosa barroca arrodillada al pie de la cruz que la devoción popular atribuía a Pedro de Mena. Según se cuenta, la arrastraron hasta la orilla del Guadalmedina para quemarla, y los hermanos no lograron salvarla. Durante años rindieron culto a una gran fotografía suya, hasta que en 1945 se bendijo la que talló el joven Pedro Moreira, devoto de aquella imagen, recreando la perdida.",
+  "resumen": "La Soledad del Santo Traslado de Málaga, destruida en 1931, fue recreada en 1945 por Pedro Moreira a partir del recuerdo de la imagen perdida.",
+  "fecha": "1931-05-12",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://trasladoysoledad.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/santo-traslado/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "traslado-pebeteros",
+  "hermandad": "traslado-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un trono que perfuma de incienso la calle",
+  "texto": "El trono del Santo Traslado no lleva luces en las esquinas, sino cuatro pebeteros que van quemando incienso mientras el cortejo avanza por Málaga. La idea se estrenó en 1962 con el trono dorado de Pedro Pérez Hidalgo, que añadía cuatro ángeles al pie de los pebeteros; el trono actual, de Rafael Ruiz Liébana (2008), sigue las líneas del anterior.",
+  "resumen": "El trono del Santo Traslado de Málaga lleva en sus esquinas cuatro pebeteros que perfuman de incienso el recorrido.",
+  "fecha": "1962",
+  "simbolos": [
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/santo-traslado/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://trasladoysoledad.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "traslado-pastor-stefanus",
+  "hermandad": "traslado-malaga",
+  "tipo": "simbolo",
+  "titulo": "Stefanus, el pastor que salió de los apócrifos",
+  "texto": "El misterio del Traslado muestra a Cristo muerto llevado en un sudario hacia el sepulcro. Junto a José de Arimatea y Nicodemo aparece un personaje que no figura en los Evangelios: un pastor llamado Stefanus, tomado de los textos apócrifos. Lo incluyó Pedro Moreira en el grupo bendecido en 1951 y se mantiene en el nuevo conjunto de Israel Cornejo (2011).",
+  "resumen": "En el misterio del Santo Traslado de Málaga figura Stefanus, un pastor que no sale en los Evangelios sino en los textos apócrifos.",
+  "fecha": "1951",
+  "simbolos": [
+   "sudario"
+  ],
+  "fuentes": [
+   {
+    "url": "https://trasladoysoledad.es/historia/",
+    "medio": "Web oficial de la hermandad",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/santo-traslado/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "resucitado-capuz",
+  "hermandad": "resucitado-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un Resucitado con los brazos pegados al cuerpo",
+  "texto": "El Cristo Resucitado, titular de la propia Agrupación de Cofradías, es obra de José Capuz y salió por primera vez en 1946, en el 25 aniversario de la entidad. Se aparta del modelo habitual: mantiene los brazos junto al cuerpo, con una cruz dorada a modo de cetro en la izquierda y la derecha bendiciendo. Se eleva sobre una nube en la que el escultor puso dos palomas en vuelo para reforzar la idea de ascensión.",
+  "resumen": "El Resucitado de Málaga, de José Capuz (1946), rompe el modelo: brazos junto al cuerpo y dos palomas en la nube que lo eleva.",
+  "fecha": "1946",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/titulares/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga (Titulares)",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "resucitado-imagen-cister",
+  "hermandad": "resucitado-malaga",
+  "tipo": "suceso",
+  "titulo": "Un Resucitado prestado por las monjas del Císter",
+  "texto": "La Agrupación de Cofradías tomó al Cristo Resucitado como titular desde su fundación, el 21 de enero de 1921, para cerrar cada año el ciclo de la Pasión. En sus primeros veinticinco años no tuvo imagen propia: procesionaba una talla anónima del siglo XVII del monasterio cisterciense de El Atabal, que las monjas cedían cada Domingo de Resurrección hasta 1945.",
+  "resumen": "Hasta 1945 el Resucitado de Málaga era una talla del siglo XVII que las monjas del Císter prestaban cada año a la Agrupación.",
+  "fecha": "1921-01-21",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/titulares/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga (Titulares)",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "resucitado-reina-cielos",
+  "hermandad": "resucitado-malaga",
+  "tipo": "simbolo",
+  "titulo": "Reina de los Cielos, un nombre muy debatido",
+  "texto": "En 1992 la Agrupación encargó a Luis Álvarez Duarte una Virgen para acompañar al Resucitado, que se bendijo el 8 de diciembre de 1994. Antes de fijar su advocación se barajaron y descartaron nombres como Encarnación, Triunfo o Aurora. Al final se impuso Reina de los Cielos, propuesto desde el Obispado, un título que el historiador José Manuel Torres Ponce ve algo contradictorio porque hoy se entiende que el cielo es uno solo.",
+  "resumen": "La Virgen del Resucitado de Málaga pudo llamarse Encarnación, Triunfo o Aurora; acabó siendo Reina de los Cielos a propuesta del Obispado.",
+  "fecha": "1994",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/titulares/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga (Titulares)",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "salutacion-pano-veronica",
+  "hermandad": "salutacion-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un pintor distinto para la Santa Faz cada año",
+  "texto": "La Verónica que acompaña al Nazareno de la Salutación sostiene un lienzo con el rostro de Cristo que no es siempre el mismo: la hermandad encarga cada año su pintura a un artista diferente. La serie empieza en 1990 con Pilar López y reúne nombres como Jesús Castellanos (1993), Jorge Rando (2012), Eugenio Chicano (2015) o Antonio Dubé de Luque (2017), autor de la propia imagen de la Verónica.",
+  "resumen": "La Salutación encarga cada año a un artista distinto el paño con la Santa Faz que lleva su Verónica, una serie que arranca en 1990.",
+  "fecha": "1990",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/salutacion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://www.hermandadsalutacion.com/santa-faz/",
+    "medio": "Web oficial de la hermandad (Santa Faz)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "salutacion-testamento-1649",
+  "hermandad": "salutacion-malaga",
+  "tipo": "suceso",
+  "titulo": "Un testamento de 1649 como única huella antigua",
+  "texto": "Lo único que documenta una antigua cofradía de la Salutación en Málaga es el testamento que Ciriaco Sánchez y su esposa, Leonor Suárez, otorgaron en 1649: pedían sepultura en la iglesia de San Juan y se declaraban hermanos de una cofradía de ese nombre que salía de aquella parroquia el Miércoles Santo. Sobre ese documento, un grupo de cofrades decidió refundar la hermandad el Domingo de Ramos de 1984; el Obispado aprobó su erección en 1987.",
+  "resumen": "La Salutación de Málaga se refundó en 1984 a partir de una sola prueba: un testamento de 1649 que citaba a una cofradía con ese nombre.",
+  "fecha": "1649",
+  "fuentes": [
+   {
+    "url": "https://www.hermandadsalutacion.com/historia/",
+    "medio": "Web oficial de la hermandad (Historia)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/salutacion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "huerto-sardineta",
+  "hermandad": "huerto-malaga",
+  "tipo": "simbolo",
+  "titulo": "La sardineta, un fajín con forma de pez",
+  "texto": "El Señor del Huerto lleva ceñida la túnica con una sardineta, un fajín que la archicofradía considera seña propia. Según la hermandad, en origen era un adorno de los hábitos sacerdotales y terminaba en dos puntas que imitaban la silueta de un pez. Los nazarenos también la llevan a la cintura cada Domingo de Ramos, y la Pollinica la heredó por ser filial de la Oración en el Huerto.",
+  "resumen": "Los nazarenos del Huerto de Málaga llevan a la cintura la sardineta, un fajín de dos puntas en forma de pez que también luce su Cristo.",
+  "simbolos": [
+   "cingulo"
+  ],
+  "fuentes": [
+   {
+    "url": "https://archicofradiahuertoconcepcion.com/nuestro-padres-jesus-orando-en-el-huerto/",
+    "medio": "Web oficial de la archicofradía (Nuestro Padre Jesús Orando en el Huerto)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/huerto/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "huerto-olivareros-1756",
+  "hermandad": "huerto-malaga",
+  "tipo": "suceso",
+  "titulo": "Los olivareros que encargaron al Señor del Huerto",
+  "texto": "La imagen del Señor del Huerto nació de un encargo gremial: el 1 de noviembre de 1756 los aceiteros y olivareros de Málaga acordaron sustituir la talla antigua, ya deteriorada, por una nueva. El trabajo fue para el malagueño Fernando Ortiz, que cobró 4.225 reales de vellón por la hechura. Es la imagen que sigue saliendo cada Domingo de Ramos.",
+  "resumen": "El gremio de aceiteros y olivareros encargó en 1756 a Fernando Ortiz el Cristo del Huerto que Málaga sigue viendo el Domingo de Ramos.",
+  "fecha": "1756-11-01",
+  "fuentes": [
+   {
+    "url": "https://archicofradiahuertoconcepcion.com/cofradia-de-la-oracion-en-el-huerto/",
+    "medio": "Web oficial de la archicofradía (Cofradía de la Oración en el Huerto)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://archicofradiahuertoconcepcion.com/nuestro-padres-jesus-orando-en-el-huerto/",
+    "medio": "Web oficial de la archicofradía (Nuestro Padre Jesús Orando en el Huerto)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/huerto/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "dolores-del-puente-juan-valverde",
+  "hermandad": "dolores-del-puente-malaga",
+  "tipo": "leyenda",
+  "titulo": "El vecino asaltado que levantó la capilla del puente",
+  "texto": "Según relata la propia cofradía, a finales del siglo XVII un vecino llamado Juan Valverde sufrió el asalto de dos maleantes junto al puente de Santo Domingo, entonces uno de los rincones más peligrosos de Málaga. Cuenta la tradición que, tras salir sin daño, se encomendó a Dios y costeó en ese mismo sitio una capilla para un Crucificado del Perdón, con la idea de iluminar la calle Marqués y alejar de ella el pecado. De aquella capilla junto al puente arranca la cofradía.",
+  "resumen": "Se cuenta que un vecino asaltado junto al puente de Santo Domingo levantó allí la capilla del Perdón, germen de los Dolores del Puente.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://doloresdelpuente.es/capillas/",
+    "medio": "Web oficial de la cofradía (Capillas)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://doloresdelpuente.es/resena-historica/",
+    "medio": "Web oficial de la cofradía (Reseña histórica)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/dolores-del-puente/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "dolores-del-puente-tinosos",
+  "hermandad": "dolores-del-puente-malaga",
+  "tipo": "simbolo",
+  "titulo": "La Hermandad de los Tiñosos",
+  "texto": "El culto a esta Dolorosa llegó a la capilla del puente en 1747 con un rosario nocturno fundado por Martín Federico, un vecino que acogía a enfermos pobres. Aquel rosario fue conocido popularmente como la Hermandad de los Tiñosos, porque al parecer su fundador se dedicaba a curar la tiña y pedía limosna para ello. Como no tenía dónde colocar la imagen, obtuvo permiso para llevarla a la capilla del Crucificado del Perdón.",
+  "resumen": "La Virgen de los Dolores del Puente llegó en 1747 con un rosario apodado «de los Tiñosos», porque su fundador curaba la tiña.",
+  "fecha": "1747",
+  "fuentes": [
+   {
+    "url": "https://doloresdelpuente.es/resena-historica/",
+    "medio": "Web oficial de la cofradía (Reseña histórica)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://doloresdelpuente.es/capillas/",
+    "medio": "Web oficial de la cofradía (Capillas)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/dolores-del-puente/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "dolores-del-puente-dimas-gestas",
+  "hermandad": "dolores-del-puente-malaga",
+  "tipo": "simbolo",
+  "titulo": "Los dos ladrones, crucificados junto al Perdón",
+  "texto": "El trono del Cristo del Perdón es el único de la Semana Santa de Málaga que muestra a Dimas y Gestas clavados en sus cruces a ambos lados de Jesús, como narran los Evangelios. Las dos figuras las talló Suso de Marcos en 2000, el mismo escultor que había hecho el Crucificado en 1987.",
+  "resumen": "Los Dolores del Puente sacan el único misterio de Málaga con los dos ladrones, Dimas y Gestas, crucificados junto al Cristo.",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/dolores-del-puente/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "rocio-novia-de-malaga",
+  "hermandad": "rocio-malaga",
+  "tipo": "simbolo",
+  "titulo": "Por qué la llaman la Novia de Málaga",
+  "texto": "La Virgen del Rocío salió por primera vez el Martes Santo de 1931 vestida enteramente de blanco, y de aquella imagen nació el apodo de Novia de Málaga. La hermandad mantiene ese aspecto durante todo el año, con la única excepción de la fiesta de la Inmaculada, algo poco habitual en una dolorosa.",
+  "resumen": "La Virgen del Rocío es la «Novia de Málaga» desde que salió vestida de blanco en 1931, color que conserva casi todo el año.",
+  "fecha": "1931",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/rocio/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://www.eldebate.com/espana/andalucia/malaga/20260523/novia-malaga-patrona-lucena-salen-procesion-ocasion-verlas-alla-semana-santa_420037.html",
+    "medio": "El Debate",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "rocio-imagen-escondida",
+  "hermandad": "rocio-malaga",
+  "tipo": "suceso",
+  "titulo": "Una Virgen quemada y otra escondida en casas",
+  "texto": "La primera Virgen del Rocío, de Pío Mollar, se bendijo el 8 de marzo de 1931 y apenas dos meses después ardió en los asaltos del 11 y 12 de mayo. El mismo escultor terminó una segunda talla en 1935, pero la junta no se atrevió a bendecirla por la tensión política y varios hermanos la guardaron en sus domicilios durante la guerra. Fue bendecida por fin el Domingo de Ramos de 1938, el 10 de abril, en San Lázaro.",
+  "resumen": "La primera Virgen del Rocío ardió en mayo de 1931; la segunda, de 1935, pasó la guerra escondida en casas hasta su bendición en 1938.",
+  "fecha": "1938-04-10",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/rocio/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://cofradiadelrocio.com/la-virgen-del-rocio-y-su-llegada-a-la-hermandad-de-nuestro-padre-jesus-de-los-pasos-en-el-monte-calvario/",
+    "medio": "Web oficial de la cofradía (La Virgen del Rocío y su llegada a la Hermandad)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "rocio-clavel",
+  "hermandad": "rocio-malaga",
+  "tipo": "simbolo",
+  "titulo": "Un clavel para el Rocío",
+  "texto": "A mediados de los años setenta la hermandad apenas tenía dinero para adornar sus tronos, y su secretario, Manuel Sánchez Ballester, propuso pedir a los devotos que trajeran las flores. Desde entonces, cada Lunes Santo una larga fila sube por calle Victoria para dejar su clavel, y lo recogido sirve para exornar los tronos; la respuesta fue tal que sobraron flores para otras iglesias y cofradías. En 1982 la ofrenda se convirtió en acto oficial con su propio pregón.",
+  "resumen": "Cada Lunes Santo los devotos llevan claveles a la Novia de Málaga: así se adornan desde los años setenta los tronos de la cofradía del Rocío.",
+  "fecha": "1982",
+  "simbolos": [
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://cofradiadelrocio.com/historia-viva/un-clavel-para-el-rocio/",
+    "medio": "Web oficial de la cofradía (Un Clavel para El Rocío)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "rescate-medinaceli-1682",
+  "hermandad": "rescate-malaga",
+  "tipo": "suceso",
+  "titulo": "El Nazareno pagado a un sultán en 1682",
+  "texto": "La advocación del Rescate recuerda un episodio real: tras caer Mámora en manos del sultán Muley Ismail, sus imágenes cristianas fueron llevadas a Mequínez, y los trinitarios descalzos acordaron recuperarlas a cambio de dinero. En aquella redención, fechada con bastante seguridad el 28 de enero de 1682, se liberaron 211 cautivos y 17 imágenes, entre ellas un Jesús Nazareno que acabó en el convento trinitario de Madrid, el hoy conocido como Cristo de Medinaceli. Al calor de esa devoción y del convento trinitario de Málaga nació a finales del siglo XVII la hermandad.",
+  "resumen": "La hermandad del Rescate debe su nombre al Nazareno que los trinitarios recuperaron de manos del sultán en 1682, el actual Medinaceli.",
+  "fecha": "1682-01-28",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://cofradiadelrescate.es/origenes-de-la-hermandad-del-rescate/",
+    "medio": "Web oficial de la hermandad (Sus orígenes)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://cofradiadelrescate.es/sintesis-historica/",
+    "medio": "Web oficial de la hermandad (Síntesis histórica)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/rescate/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "rescate-colores-tunicas",
+  "hermandad": "rescate-malaga",
+  "tipo": "simbolo",
+  "titulo": "Unas túnicas pensadas para la foto en color",
+  "texto": "Los nazarenos del Rescate visten de raso rojo con capirote negro en la sección del Señor y de morado con capa gris en la de la Virgen, con capas amarillas para los cargos. Según la Agrupación de Cofradías, ese colorido se debe a la propuesta de una firma de fotografía que, hacia el final de la década de 1950, empezaba a vender carretes en color y buscaba presumir de imágenes vistosas. No siempre fue así: en su salida de 1924 la hermandad vestía los colores trinitarios, túnica azul y capirote rojo.",
+  "resumen": "El vivo colorido de los nazarenos del Rescate se debe, según la Agrupación, a una casa fotográfica que estrenaba carretes en color en los cincuenta.",
+  "simbolos": [
+   "capirote"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/rescate/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://cofradiadelrescate.es/la-hermandad-del-rescate-en-el-siglo-xx-i/",
+    "medio": "Web oficial de la hermandad (Siglo XX, I)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "fusionadas-animas-de-ciegos",
+  "hermandad": "fusionadas-malaga",
+  "tipo": "leyenda",
+  "titulo": "Maestros ciegos para no ver a las moriscas",
+  "texto": "Según relata la propia hermandad, el Cristo de Ánimas de Ciegos debe su nombre a los primeros años tras la conquista de Málaga en 1487. Se cuenta que, cuando los Reyes Católicos ofrecieron instrucción cristiana a la población musulmana, esta solo aceptó si quienes enseñaban a las mujeres eran ciegos y no podían verlas. Aquellos maestros invidentes, con el apoyo de los reyes, habrían fundado la cofradía, que primero se estableció en una ermita cerca del convento de la Victoria.",
+  "resumen": "Se cuenta que el Cristo de Ánimas de Ciegos de las Fusionadas nació de unos maestros ciegos que catequizaban a las mujeres moriscas tras 1487.",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://cofradiasfusionadas.org/historia/",
+    "medio": "Web oficial de las Reales Cofradías Fusionadas (Historia)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "fusionadas-incendio-1980",
+  "hermandad": "fusionadas-malaga",
+  "tipo": "suceso",
+  "titulo": "El incendio que calcinó la capilla de la Exaltación",
+  "texto": "El 21 de julio de 1980 un incendio en la capilla de la Exaltación redujo a cenizas el Crucificado de la Exaltación, San Juan Evangelista, la Virgen de Lágrimas y Favores y la del Mayor Dolor. Las Fusionadas, que habían superado 1931 con daños pero sin perder imágenes, tuvieron que rehacer buena parte de su patrimonio: la Agrupación de Cofradías encargó como compensación un nuevo Cristo de la Exaltación a Francisco Buiza, y Antonio Dubé de Luque talló el resto.",
+  "resumen": "Un incendio en julio de 1980 destruyó cuatro imágenes de las Fusionadas, que salvaron sus titulares en 1931 pero no ante el fuego.",
+  "fecha": "1980-07-21",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/fusionadas/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://cofradiasfusionadas.org/santisimo-cristo-de-la-veracruz-y-sangre-2/",
+    "medio": "Web oficial de las Reales Cofradías Fusionadas (Cristo de la Vera+Cruz)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "fusionadas-exaltacion-real-1863",
+  "hermandad": "fusionadas-malaga",
+  "tipo": "suceso",
+  "titulo": "Isabel II hizo Real a la Exaltación",
+  "texto": "La cofradía del Cristo de la Exaltación, una de las cuatro que acabaron formando las Fusionadas, recibió el título de Real Hermandad por una cédula firmada por Isabel II en Aranjuez el 9 de mayo de 1863. Medio siglo después, en 1913, fue la última en unirse al conjunto.",
+  "resumen": "La Exaltación, hoy parte de las Fusionadas de Málaga, es Real Hermandad por una cédula de Isabel II firmada en Aranjuez en 1863.",
+  "fecha": "1863-05-09",
+  "fuentes": [
+   {
+    "url": "https://cofradiasfusionadas.org/historia/",
+    "medio": "Web oficial de las Reales Cofradías Fusionadas (Historia)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "expiracion-guardia-civil",
+  "hermandad": "expiracion-malaga",
+  "tipo": "suceso",
+  "titulo": "La Guardia Civil, hermano mayor honorario desde 1938",
+  "texto": "En plena reconstrucción tras la quema de su templo, la junta de gobierno de la Expiración nombró a la Guardia Civil hermano mayor honorario; la aceptación llegó por escrito el 3 de mayo de 1938. La hermandad atribuye a Carlos Álvarez de Pablo un papel clave en esa unión, y el vínculo tuvo efectos prácticos: la lotería repartida por los cuarteles ayudó a financiar la renovación del patrimonio en los años siguientes.",
+  "resumen": "La Expiración de Málaga tiene a la Guardia Civil como hermano mayor honorario desde 1938, un vínculo que ayudó a costear su reconstrucción.",
+  "fecha": "1938-05-03",
+  "fuentes": [
+   {
+    "url": "https://www.expiracion.org/archicofradia/historia/",
+    "medio": "Web oficial de la archicofradía (Historia)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/expiracion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "expiracion-cabeza-1931",
+  "hermandad": "expiracion-malaga",
+  "tipo": "suceso",
+  "titulo": "Una cabeza y un trozo de brazo",
+  "texto": "En la quema de mayo de 1931 la parroquia de San Pedro fue asaltada: el Cristo quedó destrozado, aunque se recuperó su cabeza, que la hermandad todavía guarda. La cabeza de la Virgen de los Dolores se salvó escondida en casa de Rogelio López y la restauró meses después Francisco Palma García. En 1936 la Virgen volvió a esconderse, esta vez en casa de Antonio Dobladez, mientras el nuevo Cristo donado el año anterior fue destruido casi entero; de él solo se conserva un fragmento de brazo.",
+  "resumen": "De los Cristos que la Expiración perdió en 1931 y 1936 la hermandad conserva una cabeza y un trozo de brazo; su Virgen se salvó escondida.",
+  "fecha": "1931",
+  "fuentes": [
+   {
+    "url": "https://www.expiracion.org/archicofradia/historia/",
+    "medio": "Web oficial de la archicofradía (Historia)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/expiracion/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "expiracion-coronacion-1986",
+  "hermandad": "expiracion-malaga",
+  "tipo": "suceso",
+  "titulo": "La Dolorosa de San Pedro, coronada en 1986",
+  "texto": "La Virgen de los Dolores de la Expiración, talla del siglo XVIII que sobrevivió escondida a 1931 y 1936, fue coronada canónicamente en la Catedral de Málaga el 4 de octubre de 1986, siendo hermano mayor Adolfo Gustavo Díaz Rittwagen.",
+  "resumen": "La Virgen de los Dolores de la Expiración, salvada dos veces de la destrucción, fue coronada en la Catedral de Málaga el 4 de octubre de 1986.",
+  "fecha": "1986-10-04",
+  "simbolos": [
+   "corona"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.expiracion.org/archicofradia/historia/",
+    "medio": "Web oficial de la archicofradía (Historia)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "vera-cruz-restos-salvados",
+  "hermandad": "vera-cruz-malaga",
+  "tipo": "suceso",
+  "titulo": "Los restos ocultos que esquivaron el fuego",
+  "texto": "El Cristo de la Vera+Cruz, talla de la primera mitad del siglo XVI, quedó muy dañado en los años treinta y sus restos permanecieron ocultos en la trascapilla de la Exaltación. Según la hermandad, el hermano Javier Capelástegui los localizó a comienzos de los setenta, y ese hallazgo los libró del incendio del 21 de julio de 1980 que arrasó las demás imágenes de la capilla. En 1991 se decidió recomponerlo y devolverlo a la calle.",
+  "resumen": "El Cristo de la Vera+Cruz, el más antiguo que procesiona en Málaga, sobrevivió en restos ocultos que se libraron del incendio de 1980.",
+  "fecha": "1980-07-21",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://cofradiasfusionadas.org/santisimo-cristo-de-la-veracruz-y-sangre-2/",
+    "medio": "Web oficial de las Reales Cofradías Fusionadas (Cristo de la Vera+Cruz)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/veracruz-fusionadas/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "vera-cruz-silencio",
+  "hermandad": "vera-cruz-malaga",
+  "tipo": "simbolo",
+  "titulo": "El Crucificado más antiguo, en silencio",
+  "texto": "La Agrupación de Cofradías considera al Cristo de la Vera+Cruz la talla procesional más antigua de Málaga. Sale cada noche de Jueves Santo en silencio, acompañado por nazarenos de túnica negra y capirote verde con la cruz de San Juan bordada y cinturón de esparto. Durante años procesionó de madrugada y con estación en la Catedral, hasta que en 2015 pasó al recorrido oficial.",
+  "resumen": "La Vera+Cruz de Málaga saca en silencio cada Jueves Santo la talla procesional más antigua de la ciudad, del siglo XVI.",
+  "simbolos": [
+   "capirote"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/veracruz-fusionadas/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://cofradiasfusionadas.org/santisimo-cristo-de-la-veracruz-y-sangre-2/",
+    "medio": "Web oficial de las Reales Cofradías Fusionadas (Cristo de la Vera+Cruz)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "esperanza-bendicion-del-paso",
+  "hermandad": "esperanza-malaga",
+  "tipo": "simbolo",
+  "titulo": "El Nazareno que bendice Málaga cada Jueves Santo",
+  "texto": "Jesús del Paso toma su nombre de «El Paso», la representación de la Pasión que desde 1609 se escenificaba en la plaza principal y terminaba con la bendición de la imagen al pueblo. Aquel gesto sigue vivo: en la plaza de la Constitución, cada Jueves Santo, el trono gira para quedar frente a la Virgen de la Esperanza y, tras un soneto, un clarín y la Marcha Real, el Nazareno traza la señal de la cruz sobre la ciudad. El recorrido se alfombra de romero que la Virgen bendice a su paso.",
+  "resumen": "Cada Jueves Santo el Nazareno del Paso bendice Málaga en la plaza de la Constitución, herencia de una representación de la Pasión de 1609.",
+  "fecha": "1609",
+  "simbolos": [
+   "trono"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/esperanza/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://pasoyesperanza.es/bendicion/",
+    "medio": "Web oficial de la archicofradía (Bendición)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://pasoyesperanza.es/sintesis-historica/",
+    "medio": "Web oficial de la archicofradía (Síntesis histórica)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "esperanza-cabeza-1931",
+  "hermandad": "esperanza-malaga",
+  "tipo": "suceso",
+  "titulo": "Solo se salvó la cabeza de la Esperanza",
+  "texto": "En la quema de conventos del 12 de mayo de 1931 la archicofradía perdió casi todo su patrimonio, incluida la antigua imagen del Nazareno, conocida como «el Moreno». De la Virgen de la Esperanza se salvó la cabeza, que restauró Adrián Risueño y más tarde Luis Álvarez Duarte. El Nazareno actual lo talló Mariano Benlliure en 1935 y se bendijo en 1940.",
+  "resumen": "De la Esperanza de Málaga solo se salvó la cabeza en la quema de 1931; el antiguo Nazareno, «el Moreno», se perdió.",
+  "fecha": "1931-05-12",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/esperanza/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://pasoyesperanza.es/sintesis-historica/",
+    "medio": "Web oficial de la archicofradía (Síntesis histórica)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "esperanza-coronacion-1988",
+  "hermandad": "esperanza-malaga",
+  "tipo": "suceso",
+  "titulo": "Coronada en la plaza de la Constitución",
+  "texto": "El 18 de junio de 1988 la Esperanza recibió la coronación canónica en la plaza de la Constitución, la misma plaza donde cada Jueves Santo bendice el Nazareno del Paso. Le impuso la corona el nuncio en España, Mario Tagliaferri. Ese mismo año la archicofradía estrenó templo propio tras siglos en Santo Domingo, y en 1998 fue declarado basílica menor.",
+  "resumen": "La Esperanza de Málaga fue coronada en la plaza de la Constitución el 18 de junio de 1988 por el nuncio Mario Tagliaferri.",
+  "fecha": "1988-06-18",
+  "simbolos": [
+   "corona"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/esperanza/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   },
+   {
+    "url": "https://pasoyesperanza.es/sintesis-historica/",
+    "medio": "Web oficial de la archicofradía (Síntesis histórica)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "amor-escudo-agustino",
+  "hermandad": "amor-malaga",
+  "tipo": "simbolo",
+  "titulo": "El escudo agustino que la cofradía hizo suyo",
+  "texto": "La cofradía del Amor nació en torno al Cristo que veneraban las agustinas de la Victoria y desde su primera salida adoptó como propio el escudo de la Orden de San Agustín, que la Agrupación describe con águila bicéfala. Sus nazarenos lucen bordado un escudo llameante dedicado a San Agustín y ciñen la correa agustiniana. En 1931, al recibir el título de Real de Alfonso XIII, el escudo se completó con la corona real.",
+  "resumen": "Los nazarenos del Amor de Málaga llevan escudo y correa agustinos, herencia del convento de agustinas donde se veneraba su Cristo.",
+  "simbolos": [
+   "escapulario"
+  ],
+  "fuentes": [
+   {
+    "url": "https://www.amorycaridad.com/historia/",
+    "medio": "Web oficial de la cofradía (Historia)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/amor/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "amor-imagenes-tras-tabique",
+  "hermandad": "amor-malaga",
+  "tipo": "suceso",
+  "titulo": "El Cristo escondido tras un tabique del puerto",
+  "texto": "Aunque en mayo de 1931 los asaltantes no entraron en el santuario de la Victoria, un grupo de hermanos sacó el Cristo del Amor y la Dolorosa de su capilla por miedo a que ardieran. Carlos Tomassetti Caritat se los llevó a su casa, situada por su trabajo dentro del recinto del puerto, y allí los ocultó tras un tabique hasta que pasó el peligro. En 1936 la suerte fue desigual: la recién bendecida Virgen de la Caridad ardió, mientras el Cristo y la Dolorosa se salvaron escondidos en el Hospital Militar vecino.",
+  "resumen": "En 1931 un hermano del Amor escondió el Cristo y su Dolorosa tras un tabique de su casa en el puerto de Málaga para salvarlos.",
+  "fecha": "1931",
+  "destacada": true,
+  "fuentes": [
+   {
+    "url": "https://www.amorycaridad.com/historia/",
+    "medio": "Web oficial de la cofradía (Historia)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/amor/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "servitas-apagon",
+  "hermandad": "servitas-malaga",
+  "tipo": "simbolo",
+  "titulo": "La procesión que apaga las luces de Málaga",
+  "texto": "Cuando los Servitas recorren la ciudad la noche del Viernes Santo, el alumbrado de las calles se apaga a su paso. Sus miembros rezan la corona dolorosa durante la estación de penitencia y se alumbran con cirios de tres pabilos. No siempre fue tan oscuro: desde finales del siglo XIX y hasta hace poco la Virgen llevaba un halo de estrellas con luz propia.",
+  "resumen": "Las calles de Málaga apagan su alumbrado al paso de los Servitas, que rezan la corona dolorosa con cirios de tres pabilos.",
+  "simbolos": [
+   "cirio"
+  ],
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/servitas/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "servitas-unica-1937",
+  "hermandad": "servitas-malaga",
+  "tipo": "suceso",
+  "titulo": "La única procesión de 1937",
+  "texto": "En 1931 desapareció la Dolorosa que el conde de Buenavista había donado a la Orden Tercera en 1739, y su lugar lo ocupó otra dolorosa de Fernando Ortiz, según la Agrupación. En aquellos años difíciles la Virgen recibió culto en la Catedral, y en 1937 la de los Servitas fue la única procesión que se celebró en Málaga.",
+  "resumen": "En 1937, en plena Guerra Civil, la de los Servitas fue la única procesión que se celebró en Málaga, según la Agrupación de Cofradías.",
+  "fecha": "1937",
+  "fuentes": [
+   {
+    "url": "https://agrupaciondecofradias.com/hermandades/servitas/",
+    "medio": "Agrupación de Cofradías de Semana Santa de Málaga",
+    "nivel": "agrupacion"
+   }
+  ]
+ },
+ {
+  "id": "verdad-y-sagrario-virgen-filipina",
+  "hermandad": "verdad-y-sagrario-malaga",
+  "tipo": "suceso",
+  "titulo": "Una Virgen llegada de Filipinas con reliquia",
+  "texto": "La Virgen del Sagrario de Carranque es obra del escultor filipino Willy (Wilfredo) Tadeo Layug, de Betis (Pampanga). Según el diario Philippine Daily Inquirer, Layug talló y donó el busto como gesto de gratitud por la llegada del cristianismo a Filipinas casi 500 años antes, y lo cerró con un taco de madera procedente de una reliquia que había tocado la imagen original del Santo Niño de Cebú. El encargo lo hizo en 2019 el grupo de fieles de Jesús de la Verdad.",
+  "resumen": "La Virgen del Sagrario de Carranque la talló y donó un escultor filipino y guarda una reliquia ligada al Santo Niño de Cebú.",
+  "fecha": "2020",
+  "fuentes": [
+   {
+    "url": "https://newsinfo.inquirer.net/1235414",
+    "medio": "Philippine Daily Inquirer (2 de marzo de 2020)",
+    "nivel": "prensa"
+   },
+   {
+    "url": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/",
+    "medio": "Málaga Guía",
+    "nivel": "prensa"
+   }
+  ],
+  "pendiente": "el Philippine Daily Inquirer responde 403 a la comprobación; Málaga Guía solo confirma la autoría de Layug (2021)"
+ }
+]

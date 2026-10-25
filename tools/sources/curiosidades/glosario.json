@@ -1,0 +1,809 @@
+[
+ {
+  "id": "gallo",
+  "termino": "Gallo de San Pedro",
+  "patrones": [
+   "gallo",
+   "gallo de san pedro",
+   "negaciones de san pedro"
+  ],
+  "texto": "En los misterios de las Negaciones, el gallo remite al aviso que Jesús dio a Pedro: esa misma noche, antes del canto del ave, renegaría de él tres veces. Al oírlo cantar, Pedro recordó la advertencia, salió y lloró con amargura. Entre los siglos XIV y XV el gallo se sumó a los instrumentos de la Pasión (arma Christi).",
+  "fuentes": [
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/nuevo-testamento-mateo/#cap26",
+    "medio": "Evangelio según san Mateo, 26 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.ucm.es/bdiconografiamedieval/arma-christi",
+    "medio": "Base de datos digital de Iconografía Medieval (Universidad Complutense de Madrid), «Los Arma Christi», D. Lucía Gómez-Chacón, 2017",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "sudario",
+  "termino": "Sudario",
+  "patrones": [
+   "sudario",
+   "santo sudario",
+   "sábana santa"
+  ],
+  "texto": "Lienzo con el que se tapa la cara de un difunto o se amortaja su cuerpo. El Diccionario llama santo sudario a la tela con que José de Arimatea cubrió a Cristo al bajarlo de la cruz; san Marcos cuenta que lo envolvió en una sábana que había comprado. San Juan añade que, en el sepulcro vacío, el paño de la cabeza apareció enrollado y separado del resto de los lienzos.",
+  "fuentes": [
+   {
+    "url": "https://dle.rae.es/sudario",
+    "medio": "Diccionario de la lengua española (RAE), «sudario»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/marcos/#cap15",
+    "medio": "Evangelio según san Marcos, 15 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap20",
+    "medio": "Evangelio según san Juan, 20 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   }
+  ]
+ },
+ {
+  "id": "escalera",
+  "termino": "Escaleras del Descendimiento",
+  "patrones": [
+   "escalera",
+   "escaleras"
+  ],
+  "texto": "En las escenas del Descendimiento, José de Arimatea y Nicodemo sueltan los clavos y bajan el cuerpo de Cristo de la cruz, a veces apoyados en escaleras. Los evangelios solo dicen que lo bajaron; las escaleras pertenecen a la tradición artística y llegaron a figurar entre los instrumentos de la Pasión, junto al martillo y las tenazas.",
+  "fuentes": [
+   {
+    "url": "https://www.ucm.es/bdiconografiamedieval/descendimiento",
+    "medio": "Base de datos digital de Iconografía Medieval (Universidad Complutense de Madrid), «Descendimiento de la cruz», L. Rodríguez Peinado, 2011",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.ucm.es/bdiconografiamedieval/arma-christi",
+    "medio": "Base de datos digital de Iconografía Medieval (Universidad Complutense de Madrid), «Los Arma Christi», D. Lucía Gómez-Chacón, 2017",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/marcos/#cap15",
+    "medio": "Evangelio según san Marcos, 15 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   }
+  ]
+ },
+ {
+  "id": "calavera",
+  "termino": "Calavera del Gólgota",
+  "patrones": [
+   "calavera",
+   "calavera de adán"
+  ],
+  "texto": "Los evangelios llaman al lugar de la crucifixión Gólgota, que significa «de la Calavera». Según la leyenda, allí estaba enterrado Adán, y por eso el arte coloca un cráneo al pie de la cruz: relaciona el pecado del primer hombre con la muerte de Cristo que redime. Los evangelistas no nombran a Adán; es una elaboración posterior de los teólogos.",
+  "fuentes": [
+   {
+    "url": "https://www.ucm.es/data/cont/docs/621-2013-11-21-6.%20Crucifixi%C3%B3n.pdf",
+    "medio": "Revista Digital de Iconografía Medieval (UCM), vol. II, n.º 4, 2010: «La Crucifixión», L. Rodríguez Peinado",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap19",
+    "medio": "Evangelio según san Juan, 19 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   }
+  ]
+ },
+ {
+  "id": "inri",
+  "termino": "Cartela INRI",
+  "patrones": [
+   "inri"
+  ],
+  "texto": "Siglas latinas de Iesus Nazarenus Rex Iudaeorum, «Jesús Nazareno, Rey de los Judíos», que se leen en la cartela situada en lo alto de la cruz. San Juan relata que Pilato hizo escribir ese letrero en hebreo, latín y griego, y que se negó a cambiarlo cuando los sumos sacerdotes se lo pidieron.",
+  "fuentes": [
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap19",
+    "medio": "Evangelio según san Juan, 19 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.ucm.es/data/cont/docs/621-2013-11-21-6.%20Crucifixi%C3%B3n.pdf",
+    "medio": "Revista Digital de Iconografía Medieval (UCM), vol. II, n.º 4, 2010: «La Crucifixión», L. Rodríguez Peinado",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "columna",
+  "termino": "Columna de la Flagelación",
+  "patrones": [
+   "columna de la flagelación",
+   "atado a la columna",
+   "amarrado a la columna"
+  ],
+  "texto": "Los evangelios cuentan que Pilato mandó azotar a Jesús antes de entregarlo para crucificarlo, pero no dicen dónde lo ataron. La columna procede de la tradición y es uno de los instrumentos de la Pasión; en Roma, la iglesia de Santa Práxedes guarda la que se venera como columna de la Flagelación.",
+  "fuentes": [
+   {
+    "url": "https://www.ucm.es/bdiconografiamedieval/arma-christi",
+    "medio": "Base de datos digital de Iconografía Medieval (Universidad Complutense de Madrid), «Los Arma Christi», D. Lucía Gómez-Chacón, 2017",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap19",
+    "medio": "Evangelio según san Juan, 19 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/nuevo-testamento-mateo/#cap27",
+    "medio": "Evangelio según san Mateo, 27 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   }
+  ]
+ },
+ {
+  "id": "corona-espinas",
+  "termino": "Corona de espinas",
+  "patrones": [
+   "corona de espinas"
+  ],
+  "texto": "Según los evangelios, los soldados trenzaron una corona con espinas, la pusieron en la cabeza de Jesús y se mofaron de él saludándolo como rey de los judíos. En las imágenes del Crucificado aparece ceñida a su frente a partir del siglo XII, y en el XIII ya formaba parte de los instrumentos de la Pasión.",
+  "fuentes": [
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap19",
+    "medio": "Evangelio según san Juan, 19 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/nuevo-testamento-mateo/#cap27",
+    "medio": "Evangelio según san Mateo, 27 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.ucm.es/data/cont/docs/621-2013-11-21-6.%20Crucifixi%C3%B3n.pdf",
+    "medio": "Revista Digital de Iconografía Medieval (UCM), vol. II, n.º 4, 2010: «La Crucifixión», L. Rodríguez Peinado",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.ucm.es/bdiconografiamedieval/arma-christi",
+    "medio": "Base de datos digital de Iconografía Medieval (Universidad Complutense de Madrid), «Los Arma Christi», D. Lucía Gómez-Chacón, 2017",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "lanza",
+  "termino": "Lanzada de Longinos",
+  "patrones": [
+   "lanzada",
+   "longinos",
+   "lanza"
+  ],
+  "texto": "San Juan narra que, al comprobar que Jesús ya había muerto, un soldado le abrió el costado con su lanza y brotó sangre y agua. El evangelio no da su nombre: el de Longinos procede de un texto apócrifo, el Evangelio de Nicodemo. A partir del gótico, el soldado con la lanza se incorpora a las escenas del Calvario.",
+  "fuentes": [
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap19",
+    "medio": "Evangelio según san Juan, 19 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.ucm.es/data/cont/docs/621-2013-11-21-6.%20Crucifixi%C3%B3n.pdf",
+    "medio": "Revista Digital de Iconografía Medieval (UCM), vol. II, n.º 4, 2010: «La Crucifixión», L. Rodríguez Peinado",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "palma",
+  "termino": "Palmas del Domingo de Ramos",
+  "patrones": [
+   "palmas",
+   "palmeras",
+   "ramos de palmera"
+  ],
+  "texto": "Evocan la entrada de Jesús en Jerusalén. San Juan cuenta que la multitud salió a su encuentro con ramos de palmera y lo aclamó como rey de Israel, y san Mateo añade que algunos cortaban ramas de los árboles para alfombrar el camino. San Lucas sitúa la escena en la bajada del monte de los Olivos.",
+  "fuentes": [
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap12",
+    "medio": "Evangelio según san Juan, 12 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/nuevo-testamento-mateo/#cap21",
+    "medio": "Evangelio según san Mateo, 21 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/lucas/#cap19",
+    "medio": "Evangelio según san Lucas, 19 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   }
+  ]
+ },
+ {
+  "id": "cruz-guia",
+  "termino": "Cruz de guía",
+  "patrones": [
+   "cruz de guía",
+   "cruz de guia"
+  ],
+  "texto": "Insignia en forma de cruz que encabeza el cortejo y guía a la cofradía por las calles. Suele ir escoltada por dos o cuatro nazarenos con faroles.",
+  "fuentes": [
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.andalucia.org/eventos/semana-santa/terminos-de-semana-santa/",
+    "medio": "Términos de Semana Santa, web oficial de Turismo de Andalucía (Junta de Andalucía)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.gran-poder.es/wp-content/uploads/2014/11/Reglamento-Cofrad%C3%ADa.pdf",
+    "medio": "Reglamento de la Cofradía, Hermandad del Gran Poder (Sevilla)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "manto",
+  "termino": "Manto",
+  "patrones": [
+   "manto",
+   "mantos",
+   "manto de salida"
+  ],
+  "texto": "Vestidura amplia, normalmente bordada, que envuelve a la imagen de la Virgen desde la cabeza y cae hacia la parte trasera del paso. Junto con el palio, se considera una de las grandes obras de arte del bordado cofrade.",
+  "fuentes": [
+   {
+    "url": "https://dle.rae.es/manto",
+    "medio": "Diccionario de la lengua española (RAE), «manto»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "saya",
+  "termino": "Saya",
+  "patrones": [
+   "saya",
+   "sayas"
+  ],
+  "texto": "Vestido de la imagen de la Virgen, a modo de falda o túnica, que suele llevar ricos bordados y a veces pedrería. Forma conjunto con el manto.",
+  "fuentes": [
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://dle.rae.es/saya",
+    "medio": "Diccionario de la lengua española (RAE), «saya»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://es.catholic.net/op/articulos/23643/vocabulario-cofrade.html",
+    "medio": "Vocabulario cofrade, Hermandad de la Pasión de Córdoba (publicado en Catholic.net)",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "palio",
+  "termino": "Palio",
+  "patrones": [
+   "palio",
+   "palios",
+   "paso de palio"
+  ],
+  "texto": "Dosel de tela que cubre a la Virgen en su paso y se apoya en varales, de ordinario doce; de su techo cuelgan las bambalinas. Por extensión, se llama palio al paso de Virgen entero. El Diccionario lo define como el dosel bajo el que se lleva en procesión el Santísimo o una imagen.",
+  "fuentes": [
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.andalucia.org/eventos/semana-santa/terminos-de-semana-santa/",
+    "medio": "Términos de Semana Santa, web oficial de Turismo de Andalucía (Junta de Andalucía)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://dle.rae.es/palio",
+    "medio": "Diccionario de la lengua española (RAE), «palio»",
+    "nivel": "rae"
+   }
+  ]
+ },
+ {
+  "id": "trono",
+  "termino": "Trono (Málaga)",
+  "patrones": [
+   "trono",
+   "tronos",
+   "hombre de trono",
+   "hombres de trono"
+  ],
+  "texto": "En Málaga, las andas de las imágenes se llaman tronos y no pasos. Son mesas de gran tamaño, por lo común mayores que los pasos sevillanos, que cargan al hombro bajo los varales los hombres y mujeres de trono, hasta 250 en algunos casos y sin relevos. En Sevilla, en cambio, los costaleros llevan el paso con la nuca bajo las trabajaderas.",
+  "fuentes": [
+   {
+    "url": "https://www.andalucia.org/eventos/semana-santa/terminos-de-semana-santa/",
+    "medio": "Términos de Semana Santa, web oficial de Turismo de Andalucía (Junta de Andalucía)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.eldebate.com/espana/andalucia/20260401/sevilla-malaga-dualidad-semana-santa-andalucia-diferencias-hay-entre-paso-trono_398895.html",
+    "medio": "El Debate, J. Rodríguez González, 01-04-2026",
+    "nivel": "prensa"
+   },
+   {
+    "url": "https://dle.rae.es/paso",
+    "medio": "Diccionario de la lengua española (RAE), «paso»",
+    "nivel": "rae"
+   }
+  ]
+ },
+ {
+  "id": "cirio",
+  "termino": "Cirio",
+  "patrones": [
+   "cirio",
+   "cirios"
+  ],
+  "texto": "Vela de cera de buen tamaño y grosor. Es la luz que llevan los nazarenos en los tramos de la cofradía; en los pasos de palio, los cirios se disponen por tandas en la candelería.",
+  "fuentes": [
+   {
+    "url": "https://dle.rae.es/cirio",
+    "medio": "Diccionario de la lengua española (RAE), «cirio»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://es.catholic.net/op/articulos/23643/vocabulario-cofrade.html",
+    "medio": "Vocabulario cofrade, Hermandad de la Pasión de Córdoba (publicado en Catholic.net)",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "antifaz",
+  "termino": "Antifaz",
+  "patrones": [
+   "antifaz",
+   "antifaces"
+  ],
+  "texto": "Tela que oculta la cabeza y la cara de nazarenos y penitentes. El nazareno la lleva sobre el capirote; el penitente que carga una cruz la viste sin él.",
+  "fuentes": [
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://es.catholic.net/op/articulos/23643/vocabulario-cofrade.html",
+    "medio": "Vocabulario cofrade, Hermandad de la Pasión de Córdoba (publicado en Catholic.net)",
+    "nivel": "prensa"
+   },
+   {
+    "url": "https://dle.rae.es/antifaz",
+    "medio": "Diccionario de la lengua española (RAE), «antifaz»",
+    "nivel": "rae"
+   }
+  ]
+ },
+ {
+  "id": "capirote",
+  "termino": "Capirote",
+  "patrones": [
+   "capirote",
+   "capirotes"
+  ],
+  "texto": "Cono de cartón forrado de tela que el nazareno se pone en la cabeza y que queda cubierto por el antifaz. También los hay de malla de plástico. Los penitentes que portan cruces no lo llevan.",
+  "fuentes": [
+   {
+    "url": "https://dle.rae.es/capirote",
+    "medio": "Diccionario de la lengua española (RAE), «capirote»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.andalucia.org/eventos/semana-santa/terminos-de-semana-santa/",
+    "medio": "Términos de Semana Santa, web oficial de Turismo de Andalucía (Junta de Andalucía)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://es.catholic.net/op/articulos/23643/vocabulario-cofrade.html",
+    "medio": "Vocabulario cofrade, Hermandad de la Pasión de Córdoba (publicado en Catholic.net)",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "escapulario",
+  "termino": "Escapulario",
+  "patrones": [
+   "escapulario",
+   "escapularios"
+  ],
+  "texto": "Tira de tela con una abertura para la cabeza que cae sobre el pecho y la espalda; el Diccionario lo recoge como distintivo de varias órdenes religiosas. En el vocabulario cofrade designa una insignia bordada que pende desde los hombros sobre pecho y espalda.",
+  "fuentes": [
+   {
+    "url": "https://dle.rae.es/escapulario",
+    "medio": "Diccionario de la lengua española (RAE), «escapulario»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "cingulo",
+  "termino": "Cíngulo",
+  "patrones": [
+   "cíngulo",
+   "cíngulos",
+   "cingulo"
+  ],
+  "texto": "Cordón, de seda o de seda y oro, que el nazareno se ciñe a la cintura sobre la túnica; otras hermandades usan en su lugar un cinturón de esparto o abacá. En la liturgia, es también el cordón con borlas con que el sacerdote se ajusta el alba.",
+  "fuentes": [
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://dle.rae.es/c%C3%ADngulo",
+    "medio": "Diccionario de la lengua española (RAE), «cíngulo»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "simpecado",
+  "termino": "Simpecado",
+  "patrones": [
+   "simpecado",
+   "simpecados",
+   "sinpecado"
+  ],
+  "texto": "Insignia mariana propia de las procesiones andaluzas, que va delante de las cofradías de la Virgen. Su nombre viene del lema latino Sine labe concepta («sin pecado concebida»), que alude a la Inmaculada Concepción de María.",
+  "fuentes": [
+   {
+    "url": "https://dle.rae.es/simpecado",
+    "medio": "Diccionario de la lengua española (RAE), «simpecado»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "senatus",
+  "termino": "Senatus (SPQR)",
+  "patrones": [
+   "senatus",
+   "spqr"
+  ],
+  "texto": "Insignia en forma de estandarte que muestra las siglas SPQR, alusivas al Senado y al pueblo de Roma, como los estandartes de las legiones romanas. En el cortejo evoca el poder romano que intervino en la condena de Jesús.",
+  "fuentes": [
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://es.catholic.net/op/articulos/23643/vocabulario-cofrade.html",
+    "medio": "Vocabulario cofrade, Hermandad de la Pasión de Córdoba (publicado en Catholic.net)",
+    "nivel": "prensa"
+   },
+   {
+    "url": "https://www.gran-poder.es/wp-content/uploads/2014/11/Reglamento-Cofrad%C3%ADa.pdf",
+    "medio": "Reglamento de la Cofradía, Hermandad del Gran Poder (Sevilla)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "libro-reglas",
+  "termino": "Libro de reglas",
+  "patrones": [
+   "libro de reglas",
+   "libro de regla"
+  ],
+  "texto": "Las reglas son los estatutos que rigen una hermandad, y el libro que las recoge procesiona como una insignia más del cortejo. En el Gran Poder de Sevilla, por ejemplo, abre los últimos tramos de nazarenos de la Virgen, igual que el estandarte abre los del Señor.",
+  "fuentes": [
+   {
+    "url": "https://www.gran-poder.es/wp-content/uploads/2014/11/Reglamento-Cofrad%C3%ADa.pdf",
+    "medio": "Reglamento de la Cofradía, Hermandad del Gran Poder (Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://es.catholic.net/op/articulos/23643/vocabulario-cofrade.html",
+    "medio": "Vocabulario cofrade, Hermandad de la Pasión de Córdoba (publicado en Catholic.net)",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "bacalao",
+  "termino": "Bacalao (insignia)",
+  "patrones": [
+   "bacalao"
+  ],
+  "texto": "Nombre popular que recibe en Sevilla el estandarte corporativo de cada hermandad. En este sentido no tiene relación con el pescado propio de la Cuaresma, aunque comparta nombre con él.",
+  "fuentes": [
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "estandarte",
+  "termino": "Estandarte",
+  "patrones": [
+   "estandarte",
+   "estandartes"
+  ],
+  "texto": "Insignia de tela, por lo general alargada, sujeta por su borde superior a una vara horizontal que cuelga de un asta y forma con ella una cruz. Representa a la corporación y muestra su divisa; en las cofradías suele ir bordado, a menudo en oro y con la imagen del titular.",
+  "fuentes": [
+   {
+    "url": "https://dle.rae.es/estandarte",
+    "medio": "Diccionario de la lengua española (RAE), «estandarte»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "varal",
+  "termino": "Varal",
+  "patrones": [
+   "varal",
+   "varales"
+  ],
+  "texto": "Cada una de las barras verticales, de ordinario doce, que sostienen el techo del palio. En las andas, el Diccionario llama así también a los largueros laterales; en Málaga son las barras sobre las que los hombres de trono apoyan el hombro para llevarlo.",
+  "fuentes": [
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://dle.rae.es/varal",
+    "medio": "Diccionario de la lengua española (RAE), «varal»",
+    "nivel": "rae"
+   },
+   {
+    "url": "https://www.eldebate.com/espana/andalucia/20260401/sevilla-malaga-dualidad-semana-santa-andalucia-diferencias-hay-entre-paso-trono_398895.html",
+    "medio": "El Debate, J. Rodríguez González, 01-04-2026",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "candelaria",
+  "termino": "Candelería",
+  "patrones": [
+   "candelería",
+   "candelerías"
+  ],
+  "texto": "Conjunto de candeleros de distintas alturas colocados en gradas en la delantera del paso de palio, con un hueco central para que se vea a la Virgen. Sus cirios, dispuestos por tandas, iluminan el paso junto con los candelabros de entrevarales y de cola.",
+  "fuentes": [
+   {
+    "url": "https://visitasevilla.es/diccionario-cofrade-para-disfrutar-de-la-cuaresma/",
+    "medio": "Diccionario cofrade, Visita Sevilla (web oficial de turismo de Sevilla)",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://es.catholic.net/op/articulos/23643/vocabulario-cofrade.html",
+    "medio": "Vocabulario cofrade, Hermandad de la Pasión de Córdoba (publicado en Catholic.net)",
+    "nivel": "prensa"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "jarras",
+  "termino": "Jarras",
+  "patrones": [
+   "jarras",
+   "ánforas"
+  ],
+  "texto": "Recipientes de orfebrería, de plata o metal, donde se colocan las flores que adornan el paso. En Córdoba, por ejemplo, los pasos de palio las llevan en los costados y en la delantera, con piñas de claveles blancos, rosas o lirios.",
+  "fuentes": [
+   {
+    "url": "https://es.catholic.net/op/articulos/23643/vocabulario-cofrade.html",
+    "medio": "Vocabulario cofrade, Hermandad de la Pasión de Córdoba (publicado en Catholic.net)",
+    "nivel": "prensa"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "corona",
+  "termino": "Corona de la Virgen y coronación canónica",
+  "patrones": [
+   "coronación canónica",
+   "coronada canónicamente"
+  ],
+  "texto": "La corona es emblema de realeza y se coloca sobre la cabeza de las imágenes de Cristo y de la Virgen. La coronación canónica es el reconocimiento de la Iglesia que, mediante un rito solemne, proclama a María como reina al coronar una imagen concreta. La costumbre de coronar imágenes marianas comenzó en el siglo XVI, y el ritual vigente se publicó en 1981.",
+  "fuentes": [
+   {
+    "url": "https://www.architoledo.org/wp-content/uploads/2020/02/Carta-Coronacion-canonica-Orgaz.pdf",
+    "medio": "Carta pastoral sobre la coronación canónica de Ntra. Sra. del Socorro de Orgaz, Archidiócesis de Toledo",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "cordero",
+  "termino": "Cordero de Dios",
+  "patrones": [
+   "cordero",
+   "cordero de dios",
+   "agnus dei"
+  ],
+  "texto": "Símbolo de Cristo tomado del Evangelio de san Juan, donde el Bautista lo llama «Cordero de Dios», el que borra el pecado del mundo. Es uno de los símbolos cristológicos más habituales: en el arte paleocristiano aludía sobre todo a su martirio y muerte. En la figura del Agnus Dei aparece recostado y con el estandarte de la Resurrección.",
+  "fuentes": [
+   {
+    "url": "https://www.ucm.es/bdiconografiamedieval/cordero",
+    "medio": "Base de datos digital de Iconografía Medieval (Universidad Complutense de Madrid), «Cordero», H. Carvajal González, 2010",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap1",
+    "medio": "Evangelio según san Juan, 1 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.diocesisplasencia.org/cofradias/VOCABULARIO-COFRADE.pdf",
+    "medio": "Vocabulario cofrade, Diócesis de Plasencia (cursos de formación 2017-2018)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "pelicano",
+  "termino": "Pelícano",
+  "patrones": [
+   "pelícano",
+   "pelícanos",
+   "pelicano"
+  ],
+  "texto": "Según una antigua tradición, el pelícano se hiere el pecho con el pico para alimentar a sus crías con su propia sangre. Por eso el cristianismo lo tomó como imagen del sacrificio de Cristo y de la Eucaristía; santo Tomás de Aquino llama a Jesús «pelícano bueno» en el himno Adoro te devote. En Sevilla, a los pies del Cristo del Amor figura un pelícano tallado en 1694 por Francisco Antonio Ruiz Gijón.",
+  "fuentes": [
+   {
+    "url": "https://www.ewtnnews.com/es/mundo/el-pelicano-que-da-de-comer-a-sus-crias-con-su-sangre-simbolo-del-amor-en-la-semana-santa-sevillana",
+    "medio": "EWTN Noticias / ACI Prensa, A. Martínez-Bordiú, 14-04-2025",
+    "nivel": "prensa"
+   }
+  ]
+ },
+ {
+  "id": "ancla",
+  "termino": "Ancla de la Esperanza",
+  "patrones": [
+   "ancla",
+   "anclas"
+  ],
+  "texto": "Símbolo cristiano de la esperanza, tomado de la Carta a los Hebreos, que la compara con un ancla del alma, segura y firme. El papa Francisco lo explicó así: igual que el ancla mantiene sujeta la barca en medio del oleaje, la esperanza da seguridad al creyente.",
+  "fuentes": [
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/hebreos/#cap6",
+    "medio": "Carta a los Hebreos, 6 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.vatican.va/content/francesco/es/audiences/2017/documents/papa-francesco_20170531_udienza-generale.html",
+    "medio": "Papa Francisco, audiencia general del 31-05-2017 (vatican.va)",
+    "nivel": "oficial"
+   }
+  ]
+ },
+ {
+  "id": "dado",
+  "termino": "Dados de las vestiduras",
+  "patrones": [
+   "dados"
+  ],
+  "texto": "Recuerdan que, tras crucificar a Jesús, los soldados se repartieron su ropa y sortearon la túnica, que estaba tejida sin costura. Los evangelios hablan de echar suertes sin decir cómo; los dados son la forma en que el arte representó ese sorteo, y figuran entre los instrumentos de la Pasión desde finales de la Edad Media.",
+  "fuentes": [
+   {
+    "url": "https://www.ucm.es/bdiconografiamedieval/arma-christi",
+    "medio": "Base de datos digital de Iconografía Medieval (Universidad Complutense de Madrid), «Los Arma Christi», D. Lucía Gómez-Chacón, 2017",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/juan/#cap19",
+    "medio": "Evangelio según san Juan, 19 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/nuevo-testamento-mateo/#cap27",
+    "medio": "Evangelio según san Mateo, 27 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   }
+  ]
+ },
+ {
+  "id": "sol-luna",
+  "termino": "Sol y luna en el Calvario",
+  "patrones": [
+   "sol y luna",
+   "el sol y la luna"
+  ],
+  "texto": "Desde el siglo VI es frecuente que el arte sitúe el sol y la luna a ambos lados de la cruz. Su sentido simbólico parece aludir a la eternidad, aunque se han propuesto diversas interpretaciones. San Lucas cuenta además que, en las horas previas a la muerte de Jesús, el sol se oscureció y hubo tinieblas sobre toda la tierra.",
+  "fuentes": [
+   {
+    "url": "https://www.ucm.es/data/cont/docs/621-2013-11-21-6.%20Crucifixi%C3%B3n.pdf",
+    "medio": "Revista Digital de Iconografía Medieval (UCM), vol. II, n.º 4, 2010: «La Crucifixión», L. Rodríguez Peinado",
+    "nivel": "oficial"
+   },
+   {
+    "url": "https://www.conferenciaepiscopal.es/biblia/lucas/#cap23",
+    "medio": "Evangelio según san Lucas, 23 (Biblia de la Conferencia Episcopal Española)",
+    "nivel": "biblia"
+   }
+  ]
+ }
+]

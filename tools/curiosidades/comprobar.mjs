@@ -5,6 +5,8 @@
 // Uso: node tools/curiosidades/comprobar.mjs [capital] [--sin-red]
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { cargar } from '../../site/curiosidades.mjs';
 
@@ -26,6 +28,12 @@ async function leer(url) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
   try {
     const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36', 'accept-language': 'es-ES,es;q=0.9' } });
+    if (r.ok && (/application\/pdf/.test(r.headers.get('content-type') || '') || /\.pdf($|\?)/i.test(url))) {
+      // PDF: se pasa a texto con pdftotext (Git para Windows lo trae); sin él, queda para revisar a mano
+      const tmp = path.join(os.tmpdir(), 'curio-' + Date.now() + '.pdf'); fs.writeFileSync(tmp, Buffer.from(await r.arrayBuffer()));
+      const p = spawnSync('pdftotext', ['-enc', 'UTF-8', tmp, '-'], { encoding: 'utf8' }); fs.rmSync(tmp, { force: true });
+      return p.status === 0 ? { ok: true, pdf: true, html: p.stdout } : { ok: false, status: 'PDF sin pdftotext', html: '' };
+    }
     return { ok: r.ok, status: r.status, html: r.ok ? await r.text() : '' };
   } catch (e) { return { ok: false, status: e.name === 'AbortError' ? 'tiempo' : e.message, html: '' }; } finally { clearTimeout(t); }
 }
@@ -35,17 +43,21 @@ for (const a of avisos) console.log('DESCARTADA  ' + a);
 const sel = lista.filter((c) => !capital || c.ciudad === capital);
 let mal = 0; const filas = [];
 for (const c of sel) {
-  const ev = EVID[c.id] || {}; const f = c.fuentes[0];
+  const ev = EVID[c.id] || {};
   const problemas = [];
   if (!ev.evidencia) problemas.push('sin cita de prueba en _evidencias.json');
   if (!sinRed) {
-    const r = await leer(f.url);
-    if (!r.ok) problemas.push(`fuente no responde (${r.status}): revisar a mano`);
-    else {
-      const t = texto(r.html);
-      if (ev.evidencia && !norm(t).includes(norm(ev.evidencia).slice(0, 120))) problemas.push('la cita de prueba no aparece en la fuente');
-      const cp = copiadas(c.texto, t); if (cp.length) problemas.push(`copia 8+ palabras: «${cp[0]}»`);
+    // Se leen todas las fuentes: la cita tiene que estar en alguna y el texto no puede copiar de ninguna
+    const leidas = [];
+    for (const f of c.fuentes) {
+      const r = await leer(f.url);
+      if (r.ok) leidas.push(norm(r.pdf ? r.html : texto(r.html)));
+      else if (!ev.revisado) problemas.push(`no responde (${r.status}) ${f.url}`);
     }
+    // La cita puede venir recortada con «[...]»: cada trozo de 3 palabras o más tiene que estar en la misma página
+    const trozos = String(ev.evidencia || '').split(/\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…/).map(norm).filter((x) => x.split(' ').length >= 3);
+    if (trozos.length && !ev.revisado && !leidas.some((t) => trozos.every((x) => t.includes(x)))) problemas.push(leidas.length ? 'la cita de prueba no aparece en ninguna fuente' : 'ninguna fuente se pudo leer: revisar a mano');
+    for (const t of leidas) { const cp = ev.copia_ok ? [] : copiadas(c.texto, t); if (cp.length) { problemas.push(`copia 8+ palabras: «${cp[0]}»`); break; } }
   }
   if (problemas.length) mal++;
   filas.push(`${problemas.length ? 'REVISAR' : 'ok     '}  ${c.id}  ${problemas.join(' · ')}`);

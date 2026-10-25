@@ -29,7 +29,8 @@ export function cargar(dirDatos, HERM) {
   for (const f of archivos) {
     const arr = leer(path.join(dirDatos, f)); if (!Array.isArray(arr)) continue;
     for (const c of arr) {
-      const fallo = !c.id ? 'sin id' : ids.has(c.id) ? 'id repetido' : !HERM[c.hermandad] ? `hermandad desconocida «${c.hermandad}»` : !TIPOS[c.tipo] ? `tipo «${c.tipo}»`
+      // `pendiente`: investigada pero sin poder cotejar la fuente; no se publica hasta resolverlo
+      const fallo = c.pendiente ? `pendiente: ${c.pendiente}` : !c.id ? 'sin id' : ids.has(c.id) ? 'id repetido' : !HERM[c.hermandad] ? `hermandad desconocida «${c.hermandad}»` : !TIPOS[c.tipo] ? `tipo «${c.tipo}»`
         : !c.titulo || !c.texto ? 'sin título o texto' : !(c.fuentes || []).some((x) => urlOk(x.url)) ? 'sin fuente con URL'
           : (c.fuentes || []).every((x) => /wikipedia\.org/.test(x.url)) ? 'solo Wikipedia (vale como pista, no como fuente)'
             : c.tipo === 'suceso' && !fechaLarga(c.fecha) ? 'suceso sin fecha' : '';
@@ -70,7 +71,7 @@ export function crear(ctx) {
   }
   const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
   const fuentesHtml = (c) => `<p class="oc-curiosidad-src">Fuente: ${(c.fuentes || []).filter((x) => urlOk(x.url)).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.medio || host(x.url))}</a>`).join(' · ')}</p>`;
-  const etiqueta = (c) => { const T = TIPOS[c.tipo]; const f = fechaLarga(c.fecha); return `<p class="oc-curiosidad-tipo is-${c.tipo}"><span>${T.label}</span>${c.tipo === 'leyenda' ? `<small>${T.nota}</small>` : f ? `<small>${esc(f)}</small>` : ''}</p>`; };
+  const etiqueta = (c) => { const T = TIPOS[c.tipo]; const f = fechaLarga(c.fecha); return `<p class="oc-curiosidad-tipo is-${c.tipo}"><span>${T.label}</span>${c.tipo === 'leyenda' ? `<small>${T.nota}</small>` : c.tipo === 'suceso' && f ? `<small>${esc(f)}</small>` : ''}</p>`; };
 
   // Sección de la ficha de hermandad
   function deFicha(h) {
