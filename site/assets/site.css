@@ -1701,6 +1701,8 @@ main ol:not([class]) { padding-left: 1.4em; }
 .oc-glosa { color: inherit; text-decoration: underline dotted var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .oc-glosa:hover { color: var(--primary); text-decoration-style: solid; }
 /* Listado: misma fila que el resto de directorios, con el texto completo a la vista */
+/* Textos largos: una sola columna a medida de lectura, no la rejilla de tres de los directorios */
+.oc-entries.oc-curiosidades-lista { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
 .oc-curiosidades-lista .oc-curiosidad.is-fila { padding: 18px 0; }
 .oc-curiosidades-lista .oc-entry-meta { margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .oc-curiosidades-lista .oc-entry-meta a { color: var(--muted); font-weight: 500; }

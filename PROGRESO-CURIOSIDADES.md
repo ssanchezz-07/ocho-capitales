@@ -27,7 +27,7 @@ Rama: `claude/curiosidades-cee85c` (worktree propio). **No subir a `main` sin el
 | Subida a `main` | pendiente del sí de Pablo |
 
 ## Punto exacto para retomar
-1. Listado `/curiosidades/`: a 1440 px sale en la rejilla de 3 columnas de los directorios y los textos largos quedan apretados. Cambio pensado (no aplicado): en `site/assets/site.css`, antes de `.oc-curiosidades-lista .oc-curiosidad.is-fila`, añadir `.oc-entries.oc-curiosidades-lista { grid-template-columns: minmax(0, 1fr); max-width: 820px; }`.
+1. Listado `/curiosidades/` en una sola columna de 820 px (ya en `site.css`, commit de la pausa): falta compilar y mirarlo a 1440 y 390 px.
 2. Integrar los lotes 1, 2, 3 y 5 de Sevilla (o relanzarlos). Listas: `node -e` que reparte `D.hermandades` de Sevilla en 5 por `i % 5` (mismo criterio que Málaga en 4). Luego `node tools/curiosidades/comprobar.mjs sevilla` y corregir lo que marque (copias de 8 palabras: reescribir; nombres propios: `copia_ok` en `_evidencias.json`; fuentes que no responden: cotejar a mano y poner `revisado`, o marcar `pendiente`).
 3. Otras 6 capitales con el mismo encargo (Granada, Córdoba, Cádiz, Huelva, Almería, Jaén; la guía de Huelva trae hábitos y estrenos).
 4. Crítica de diseño y textos, revisión de 15 al azar, comprobación a 390 px, avisar a Pablo y pedir su sí para subir.
