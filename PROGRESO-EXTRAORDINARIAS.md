@@ -29,6 +29,13 @@ _Órdenes: `EQUIPO/ORDEN-rutas.md` (rutas-malaga · 2). Solo con fuente. Con iti
 - **Cádiz, Huelva y Jaén:** nada en el periodo. Lo de septiembre y octubre ya pasó, y lo de 2027 cae después de la Cuaresma.
 
 ## Pendientes
+- **PAUSA (2026-10-26, 22:40), punto exacto: imagen del Amparo (pedido de Pablo).**
+  - Comprobado: Hermandad de Nuestra Señora del **Amparo**, **mariana, de gloria**, sede en la Iglesia de Santa María Magdalena; fundada en 1735; Virgen del siglo XVI atribuida a Roque Balduque; procesiona cada año el segundo domingo de noviembre, no en Semana Santa (Wikipedia, «Hermandad de Nuestra Señora del Amparo»).
+  - Hecho, en un **commit local sin subir** de la rama `claude/rutas-malaga-a79e23`: foto de Commons «Nuestra Señora del Amparo (Roque de Balduque).jpg» (Jl FilpoC, CC BY-SA 4.0) procesada en `site/assets/img/h-amparo-sevilla-{160,480,960}.webp`, con su entrada en `site/data/imagenes.json` y `imagenes-nuevas.json` (procesada aparte para no tocar dos titulares pendientes de otras sesiones).
+  - Falta:
+    1. **oc-portada**, en `build.mjs`, bloque de extraordinarias: para una hermandad sin ficha, usar la imagen de `IMGX.hermandades[e.hermandad]` (por ejemplo, `{ nombre: e.nombre_hermandad, imagen: IMGX.hermandades[e.hermandad] && localImg('h', e.hermandad, IMGX.hermandades[e.hermandad]) }`).
+    2. Añadir su **crédito** en la página de créditos de imágenes (lo exige la licencia CC BY-SA).
+    3. Compilar, Playwright y subir.
 - **oc-portada:**
   - Mostrar en el plano las salidas con una sola hora: recorrido y salida, sin posición del cortejo.
   - Mostrar las de hermandades sin ficha (el Amparo; nombre en `nombre_hermandad`).
