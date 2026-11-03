@@ -12,3 +12,7 @@ compatibility_date = "2026-10-01"
 binding = "DB"
 database_name = "ocho-capitales"
 database_id = "9d88df7e-020c-4ad9-98eb-6e3ba8a136c6"
+
+# erCuñao con IA (functions/api/cunao.js): Workers AI, solo la parte gratuita de la cuenta (plan Free de Workers, sin cargos).
+[ai]
+binding = "AI"

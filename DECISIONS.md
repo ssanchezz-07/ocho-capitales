@@ -1,5 +1,23 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-03 · erCuñao: sin IA al máximo y con IA de Cloudflare mientras sea gratis (sesión erCuñao, orden de Pablo)
+Pablo (2-nov): «Mejora la 1 lo máximo posible y que se vaya actualizando conforme la página, y mete la 2; cuando acabe lo gratis, vaya la 1». Cambia lo del 15-oct («sin IA»).
+
+**Elegido.**
+- **Opción 1 (siempre, gratis).** El índice sale de `build.mjs` (`datosCunao`) en cada publicación, así que se actualiza solo. Núcleo `data/cunao.json` al abrir; por capital `data/cunao/<capital>.json` (recorridos, historia, pasos, hábito con su fuente, nombre oficial, marchas dedicadas con su formación, agenda de 90 días y noticias); catálogo de marchas en 27 trozos por la inicial del título (`data/cunao/m/<letra>.json`, unos 10 KB comprimidos cada uno) más `m/autores.json`. Solo se pide lo que la pregunta necesita: nada de los 6,4 MB de Marchas.
+- **Lo que entiende ahora:** franjas horarias («antes de las 19:00», «por la tarde», «entre las 16 y las 17»), primera y última en salir, orden de paso, duración en la calle, hábito, nombre oficial, hora oficial de carrera (nómina), agenda (cultos, extraordinarias), marchas por título, por compositor y por formación, repertorio de una banda, sinónimos (CCTT, AM, BM, cruz de guía) y datos que no hay («¿cuántos nazarenos?»), que reconoce sin inventar.
+- **Si no lo sabe:** lo dice y ofrece «Sugerir», que abre Colabora con la pregunta escrita.
+- **Batería:** `site/scripts/probar-cunao.mjs`, con lo esperado sacado de los datos (nunca a mano). Va en la red de seguridad: si falla, no se publica.
+- **Opción 2 (IA).** `functions/api/cunao.js` con Workers AI, modelo `@cf/google/gemma-4-26b-a4b-it` sin «pensar» (1,5 s, buen español, ~4-30 neuronas por respuesta). Solo entra cuando la opción 1 da una respuesta floja sobre una hermandad que sí ha reconocido. Redacta con la ficha en texto de esa hermandad (`data/cunao/h/<slug>.json`) y nada más.
+  - **Coste cero:** la cuenta está en el plan Free de Workers (comprobado el 3-nov: los modelos de pago devuelven «not available on the Workers Free plan»), así que al pasar de 10.000 neuronas al día Workers AI falla y no cobra. Además, tope propio de 8.000 neuronas al día y 40 preguntas por persona, contados en D1 (`ia_uso`, se crea sola).
+  - **Seguridad:** solo POST con JSON desde la propia web, tamaño máximo 2 KB, slugs validados, reglas en el mensaje de sistema, delimitadores que el visitante no puede cerrar y texto de salida sin enlaces ni formato; si cita una hora o un año que no está en los datos, se descarta y responde la opción 1.
+  - **Respaldo:** cualquier fallo, más de 8 s o el tope alcanzado → la opción 1, sin que se vea ningún error.
+
+**Descartado.**
+- Ejecutar el motor de la opción 1 en el servidor: con 10 ms de CPU por petición en el plan Free no da para cargar el índice entero.
+- Mandar a la IA todas las preguntas: la opción 1 es exacta en lo que sabe; la IA solo redacta donde la opción 1 se queda corta.
+- Modelos con «razonamiento» (GLM 4.7 Flash, Gemma con pensamiento): tardan más y gastan neuronas pensando.
+
 ## 2026-10-27 · Noticias: qué entra y cómo se presenta (oc-diseno, por orden de Pablo)
 Pablo: «hay noticias que no son del ecosistema cofrade, hay que perfeccionar qué tipo de info se mete y cómo acogerla».
 
