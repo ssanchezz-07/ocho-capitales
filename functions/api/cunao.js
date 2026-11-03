@@ -10,6 +10,7 @@
 const MODELO = '@cf/google/gemma-4-26b-a4b-it';
 const TOPE_NEURONAS = 8000;      // de las 10.000 gratis al día (se reinician a las 00:00 UTC)
 const POR_IP_DIA = 40;           // preguntas a la IA por persona y día
+const RESERVA = 60;              // neuronas que se apartan antes de cada llamada (el peor caso: ~4.000 tokens de entrada y 300 de salida ≈ 45)
 const ESPERA_MS = 7000;          // si la IA tarda más, responde la opción sin IA
 const MAX_CUERPO = 2048;
 // Precio de Gemma 4 26B en neuronas (Workers AI): 9.091 por millón de tokens de entrada y 27.273 por millón de salida
@@ -57,16 +58,22 @@ export function revisar(salida, fichas, extra = '') {
   return t;
 }
 
-async function contador(env, dia, clave) {
-  const q = () => env.DB.prepare('SELECT clave, n, neuronas FROM ia_uso WHERE dia = ? AND clave IN (?, ?)').bind(dia, 'total', clave).all();
-  try { return (await q()).results || []; }
+// Reservas atómicas: una sola sentencia suma solo si cabe y devuelve la fila; sin fila, no cabe. Así dos peticiones a la vez
+// no se saltan ni el límite por persona ni el tope diario (no hay «leer y luego escribir»).
+const SQL_PERSONA = 'INSERT INTO ia_uso (dia, clave, n, neuronas) VALUES (?, ?, 1, 0) ON CONFLICT (dia, clave) DO UPDATE SET n = ia_uso.n + 1 WHERE ia_uso.n < ? RETURNING n';
+const SQL_TOTAL = 'INSERT INTO ia_uso (dia, clave, n, neuronas) VALUES (?, \'total\', 1, ?) ON CONFLICT (dia, clave) DO UPDATE SET n = ia_uso.n + 1, neuronas = ia_uso.neuronas + excluded.neuronas WHERE ia_uso.neuronas + excluded.neuronas <= ? RETURNING neuronas';
+async function reserva(env, sql, args) {
+  const q = () => env.DB.prepare(sql).bind(...args).first();
+  try { return await q(); }
   catch (e) {
     if (!/no such table/i.test(String(e && e.message))) throw e;
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS ia_uso (dia TEXT NOT NULL, clave TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, neuronas REAL NOT NULL DEFAULT 0, PRIMARY KEY (dia, clave))').run();
-    return [];
+    return q();
   }
 }
-const suma = (env, dia, clave, n, neuronas) => env.DB.prepare('INSERT INTO ia_uso (dia, clave, n, neuronas) VALUES (?, ?, ?, ?) ON CONFLICT (dia, clave) DO UPDATE SET n = n + excluded.n, neuronas = neuronas + excluded.neuronas').bind(dia, clave, n, neuronas);
+// ajuste de la reserva con lo gastado de verdad (puede ser negativo); con el error 3036, el día queda cerrado
+const ajusta = (env, dia, delta) => env.DB.prepare('UPDATE ia_uso SET neuronas = MAX(0, neuronas + ?) WHERE dia = ? AND clave = \'total\'').bind(delta, dia);
+const cierra = (env, dia) => env.DB.prepare('UPDATE ia_uso SET neuronas = MAX(neuronas, ?) WHERE dia = ? AND clave = \'total\'').bind(TOPE_NEURONAS, dia);
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -88,11 +95,6 @@ export async function onRequestPost(context) {
     const dia = new Date().toISOString().slice(0, 10); // el cupo de Workers AI se reinicia a las 00:00 UTC
     const ip = request.headers.get('CF-Connecting-IP') || '';
     const clave = await huella(ip + '|' + (env.SAL || env.RESUMEN_TOKEN || 'ocho-capitales') + dia);
-    const filas = await contador(env, dia, clave);
-    const total = filas.find((x) => x.clave === 'total'), mia = filas.find((x) => x.clave === clave);
-    if (total && total.neuronas >= TOPE_NEURONAS) return r({ apagada: true });
-    if (mia && mia.n >= POR_IP_DIA) return r({ limite: true });
-
     // Fichas del portal (los mismos archivos estáticos de la web)
     const base = new URL(request.url);
     const leer = async (ruta) => { const x = await env.ASSETS.fetch(new URL(ruta, base)); return x.ok ? x.json() : null; };
@@ -101,8 +103,9 @@ export async function onRequestPost(context) {
     const ia = await leer('/data/cunao/ia.json').catch(() => null);
     const hoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
     const extra = ia ? JSON.stringify(ia) + ' ' + hoy : hoy;
-    // se apunta la pregunta antes de llamar a la IA: el límite por persona vale aunque la IA falle
-    await suma(env, dia, clave, 1, 0).run();
+    // se apuntan la pregunta y el peor gasto antes de llamar a la IA: valen aunque la IA falle o tarde
+    if (!(await reserva(env, SQL_PERSONA, [dia, clave, POR_IP_DIA]))) return r({ limite: true });
+    if (!(await reserva(env, SQL_TOTAL, [dia, RESERVA, TOPE_NEURONAS]))) return r({ apagada: true });
 
     let resp, error = null;
     const espera = Math.min(+env.IA_ESPERA_MS || ESPERA_MS, ESPERA_MS); // solo se puede acortar (pruebas)
@@ -114,14 +117,14 @@ export async function onRequestPost(context) {
     } catch (e) { error = String(e && e.message || e); }
     if (error) {
       // 3036: se acabó lo gratis de hoy → se cierra el grifo hasta mañana
-      if (/3036|daily free allocation|neurons/i.test(error)) context.waitUntil(suma(env, dia, 'total', 0, TOPE_NEURONAS).run());
+      if (/3036|daily free allocation|neurons/i.test(error)) context.waitUntil(cierra(env, dia).run());
       return r({ nose: true });
     }
     const msg = resp && resp.choices && resp.choices[0] && resp.choices[0].message;
     const salida = msg ? msg.content : resp && resp.response;
     const u = resp && resp.usage || {};
     const neuronas = +u.neurons || ((+u.prompt_tokens || 3000) * NEURONAS_ENTRADA + (+u.completion_tokens || 350) * NEURONAS_SALIDA);
-    context.waitUntil(env.DB.batch([suma(env, dia, 'total', 1, neuronas)]));
+    context.waitUntil(ajusta(env, dia, neuronas - RESERVA).run());
     const texto = revisar(salida, fichas, extra);
     if (!texto) return r({ nose: true });
     return r({ texto, enlaces: fichas.map((x) => ['Ver ' + x.n + ' (' + x.c + ')', x.u]) });
