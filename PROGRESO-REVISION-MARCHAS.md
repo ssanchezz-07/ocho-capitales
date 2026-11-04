@@ -3,7 +3,7 @@
 ## RETOMAR AQUÍ (2026-11-04, noche)
 **Fase 0 (fichas de bandas desde su web oficial), empezada con el sí de Pablo que pasó coordinación.** Las fases 1-4 del plan (`PLAN-REVISION-MARCHAS.md`) siguen esperando su «empieza».
 
-### Lote 1 · El Carmen de Málaga: hecho, sin commit, auditor en curso
+### Lote 1 · El Carmen de Málaga: PUBLICADO (774406b, 4-nov; auditor APTO; dudas contrastadas y corregidas con dos fuentes)
 - **Repertorio:** `tools/sources/repertorio-carmen-malaga.json`, con las 68 obras de https://bctcarmenmalaga.es/repertorio/.
   - 23 son propias, con dedicatoria y la marca `propia`; 45 son de otras bandas.
   - Si la marcha ya existía, la ficha mantiene su título y compositor, y la grafía de la web va en `como_en_web`. Así la banda solo se suma a «La toca» y no renombra nada.
