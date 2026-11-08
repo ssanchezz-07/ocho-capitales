@@ -65,7 +65,7 @@ function comprueba(p) {
       if (!marchasDe(h).some((x) => x[0] === norm(buena))) return 'título no dedicado a ' + h.slug; if (malas.some((m) => marchasDe(h).some((x) => x[0] === norm(m)))) return 'otro título también está dedicado'; return null;
     }
     case 'Cifras': { const c = PORTAL.capitales.find((x) => p.q.includes(x.nombre)); if (!p.explica.includes(c.cifra.corto)) return 'la explicación no es la cifra oficial'; if (String(c.cifra.n) !== buena) return 'cifra'; return null; }
-    case 'Nazarenos': case 'Titulares': case 'Recorridos': { if (h.nombre !== buena) return 'nombre'; const cs = p.op.map((n) => PORTAL.hermandades.filter((x) => x.nombre === n && x.ciudad === h.ciudad)); if (cs.some((l) => l.length !== 1)) return 'opción de otra capital o repetida'; if (p.op.some((n, i) => i !== p.ok && sinArt(n) === sinArt(buena))) return 'dos con el mismo nombre'; if (p.media.k === 'foto' && !p.credito) return 'foto sin crédito'; if (p.media.k === 'foto' && sinArt(buena).split(' ').filter((w) => w.length > 3).some((w) => (' ' + norm(p.media.leyenda) + ' ').includes(' ' + w + ' '))) return 'la leyenda de la foto dice la respuesta'; if (p.media.k === 'naz') { const nz = p.op.map((n) => (J.h.find((r) => r[1] === n && r[2] === h.ciudad) || [])[10]); if (nz.some((x) => !(x >= 0)) || nz.some((x, i) => i !== p.ok && x === nz[p.ok])) return 'nazareno sin hábito o igual al bueno'; if (nz.some((x, i) => i !== p.ok && casiIguales(x, nz[p.ok]))) return 'un nazareno de las malas se ve casi igual que el bueno'; } return null; }
+    case 'Nazarenos': case 'Titulares': case 'Recorridos': { if (h.nombre !== buena) return 'nombre'; const cs = p.op.map((n) => PORTAL.hermandades.filter((x) => x.nombre === n && x.ciudad === h.ciudad)); if (cs.some((l) => l.length !== 1)) return 'opción de otra capital o repetida'; if (p.op.some((n, i) => i !== p.ok && sinArt(n) === sinArt(buena))) return 'dos con el mismo nombre'; if (p.media.k === 'foto' && !p.credito) return 'foto sin crédito'; if (p.media.k === 'foto') { const VN = new Set('de del la las los el y e en con san santa santo nuestra nuestro senor senora jesus maria cristo virgen santisimo santisima hermandad cofradia cofradias real reales'.split(' ')), pal = (n) => sinArt(n).split(' ').filter((w) => w.length >= 3 && !VN.has(w)), ley = ' ' + norm(p.media.leyenda) + ' '; if (pal(buena).some((w) => ley.includes(' ' + w + ' '))) return 'la leyenda de la foto dice la respuesta'; if (p.op.some((o) => o !== buena && pal(o).some((w) => ley.includes(' ' + w + ' ')))) return 'la leyenda nombra una de las opciones'; } if (p.media.k === 'naz') { const nz = p.op.map((n) => (J.h.find((r) => r[1] === n && r[2] === h.ciudad) || [])[10]); if (nz.some((x) => !(x >= 0)) || nz.some((x, i) => i !== p.ok && x === nz[p.ok])) return 'nazareno sin hábito o igual al bueno'; if (nz.some((x, i) => i !== p.ok && casiIguales(x, nz[p.ok]))) return 'un nazareno de las malas se ve casi igual que el bueno'; } return null; }
     case 'Pistas': { if (CAPN[h.ciudad] !== buena) return 'capital'; const cn = Object.values(CAPN).map(norm); if (p.pistas.some((t) => cn.some((c) => norm(t).includes(c)))) return 'una pista dice la capital'; return null; }
     case 'El intruso': {
       const f = PORTAL.hermandades.find((x) => x.slug === p.h);
@@ -93,6 +93,13 @@ for (const juego of Object.keys(motor.JUEGOS)) {
       else ok++;
     }
   }
+}
+// todas las fotos: en cada capital, muchas partidas de «¿Qué hermandad es?» con foto, para que ninguna leyenda dé la respuesta
+for (const [c] of J.caps) for (let s = 1; s <= 120; s++) for (const p of motor.partida('adivina', s * 104729, { c, modo: 'foto' })) {
+  cuenta.set('adivina (todas las fotos) · ' + p.cat, (cuenta.get('adivina (todas las fotos) · ' + p.cat) || 0) + 1);
+  const e = comprueba(p);
+  if (e) { const k = 'adivina (todas las fotos) · ' + p.cat + ': ' + e; if (!fallos.has(k)) fallos.set(k, { n: 0, ej: p.q + ' → ' + p.op.join(' | ') + ' [' + p.ok + '] · ' + (p.media && p.media.leyenda) }); fallos.get(k).n++; }
+  else ok++;
 }
 // el reto diario: el mismo para todos el mismo día, distinto al siguiente
 const r1 = motor.partida('reto', motor.semillaDia('2026-11-08')), r2 = motor.partida('reto', motor.semillaDia('2026-11-08')), r3 = motor.partida('reto', motor.semillaDia('2026-11-09'));

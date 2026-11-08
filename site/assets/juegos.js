@@ -60,6 +60,9 @@
       return { op, ok: op.indexOf(buena) };
     }
     const deCap = (c) => H.filter((h) => h.c === c);
+    // las palabras que distinguen el nombre de una cofradía (sin artículos ni advocaciones comunes)
+    const VAC_NOM = new Set('de del la las los el y e en con san santa santo nuestra nuestro senor senora jesus maria cristo virgen santisimo santisima hermandad cofradia cofradias real reales'.split(' '));
+    const palabrasNombre = (n) => sinArt(n).split(' ').filter((w) => w.length >= 3 && !VAC_NOM.has(w));
     // jornadas que se solapan: la Madrugá es la noche del jueves al viernes; Córdoba y Cádiz juntan el Jueves Santo y la Madrugada
     const SOLAPA = { 'Jueves Santo y Madrugada': ['Jueves Santo', 'Madrugá', 'Viernes Santo'], 'Madrugá': ['Viernes Santo', 'Jueves Santo', 'Jueves Santo y Madrugada'], 'Viernes Santo': ['Madrugá', 'Jueves Santo y Madrugada'], 'Jueves Santo': ['Madrugá', 'Jueves Santo y Madrugada'], 'Viernes de Dolores': ['Sábado de Pasión', 'Vísperas'], 'Sábado de Pasión': ['Viernes de Dolores', 'Vísperas'], 'Vísperas': ['Viernes de Dolores', 'Sábado de Pasión'] };
     const solapan = (a, b) => a === b || (SOLAPA[a] || []).indexOf(b) >= 0 || (SOLAPA[b] || []).indexOf(a) >= 0;
@@ -167,8 +170,9 @@
       const o = opciones(z, h.n, cand.map((x) => x.n)); if (!o) return null;
       const QT = { naz: '¿De qué cofradía de ' + CAP.get(h.c).n + ' es este nazareno?', foto: '¿De qué cofradía de ' + CAP.get(h.c).n + ' es esta imagen?', ruta: 'Este es el recorrido de una cofradía de ' + CAP.get(h.c).n + (modo === 'ruta' && cand === mismoDia ? ' ' + artDia(h.d) : '') + '. ¿De cuál?' };
       const fo = modo === 'foto' ? J.fo[h.fo] : null;
-      const revela = fo && sinArt(h.n).split(' ').filter((w) => w.length > 3).some((w) => (' ' + norm(fo[1]) + ' ').indexOf(' ' + w + ' ') >= 0);
-      const leyenda = fo ? (revela ? 'Foto: de la propia hermandad (el crédito, al responder)' : 'Foto: ' + fo[1] + (fo[2] ? ' · ' + fo[2] : '')) : '';
+      const cr = fo ? ' ' + norm(fo[1] + ' ' + (fo[2] || '')) + ' ' : '', enCredito = (x) => palabrasNombre(x.n).some((w) => cr.indexOf(' ' + w + ' ') >= 0);
+      const revela = fo && enCredito(h), otra = fo && !revela && deCap(h.c).some((x) => x !== h && enCredito(x));
+      const leyenda = fo ? (revela ? 'Foto: de la propia hermandad (el crédito, al responder)' : otra ? 'Foto: de una hermandad de la capital (el crédito, al responder)' : 'Foto: ' + fo[1] + (fo[2] ? ' · ' + fo[2] : '')) : '';
       return { cat: { naz: 'Nazarenos', foto: 'Titulares', ruta: 'Recorridos' }[modo], q: QT[modo], ...o, media: { k: modo, i: h[campo], color: CAP.get(h.c).color, leyenda }, explica: modo === 'naz' ? 'Es el hábito ' + conCap(h, 'de') + ', dibujado con los colores que da su ficha.' : modo === 'ruta' ? 'Es el recorrido ' + conCap(h, 'de') + ' (último itinerario publicado). El punto marca la salida' + (J.ru[h.ru] && J.ru[h.ru].length > 3 ? ' y el rombo, la carrera oficial.' : '.') : 'Es ' + conCap(h) + '.', credito: fo ? { autor: fo[1], licencia: fo[2], url: fo[3] } : null, enlace: ficha(h), h: h.s };
     }
 
@@ -392,7 +396,8 @@
     if (k === 'sopa') return jugarSopa(f);
 
     cargar().then(() => {
-      const ps = motor.partida(k, f.seed, Object.assign({}, f, { sinRed: !!f.sinRed || navigator.onLine === false }));
+      f.sinRed = !!f.sinRed || navigator.onLine === false;
+      const ps = motor.partida(k, f.seed, Object.assign({}, f));
       if (!ps.length) { pantalla(cuñao('Con esa capital no me salen preguntas de este juego todavía. Prueba con otra.'), volver()); return; }
       const est = { k, f, ps, i: 0, ok: 0, res: [], puntos: 0 };
       try { history.pushState({ jg: 1 }, '', location.pathname + '#j=' + k); } catch (e) { }
@@ -497,7 +502,7 @@
     }
     if (est.f.rival != null) w.appendChild(el('p', 'oc-jg-rival', +est.f.rival === est.ok ? 'Empate con tu colega: ' + est.ok + ' a ' + est.ok + '.' : +est.f.rival < est.ok ? 'Le has ganado a tu colega, que sacó ' + est.f.rival + '.' : 'Tu colega sacó ' + est.f.rival + '. Esta vez gana él… o ella.'));
     // Reta a un amigo: un enlace con la misma semilla; sin cuentas ni datos personales
-    const q = new URLSearchParams({ j: est.k, s: String(est.f.seed), p: String(est.ok) }); if (est.f.c) q.set('c', est.f.c); if (est.f.nivel && est.k === 'trivial') q.set('n', est.f.nivel); if (est.f.modo && est.k === 'adivina') q.set('m', est.f.modo); if (navigator.onLine === false) q.set('x', '1');
+    const q = new URLSearchParams({ j: est.k, s: String(est.f.seed), p: String(est.ok) }); if (est.f.c) q.set('c', est.f.c); if (est.f.nivel && est.k === 'trivial') q.set('n', est.f.nivel); if (est.f.modo && est.k === 'adivina') q.set('m', est.f.modo); if (est.f.sinRed) q.set('x', '1');
     if (est.k === 'reto') q.set('d', hoyISO());
     const enlace = location.origin + BASE + 'juegos/#' + q.toString();
     const texto = (est.k === 'reto' ? 'Reto cofrade de hoy en Ocho Capitales: ' : INFO[est.k][0] + ' en Ocho Capitales: ') + est.ok + ' de ' + n + ' ' + est.res.map((x) => (x ? '🟩' : '🟥')).join('') + '. ¿Me superas?';
