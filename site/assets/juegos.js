@@ -141,7 +141,7 @@
       const o = opciones(z, h.n, cand.map((x) => x.n)); if (!o) return null;
       const QT = { naz: '¿De qué cofradía de ' + CAP.get(h.c).n + ' es este nazareno?', foto: '¿De qué cofradía de ' + CAP.get(h.c).n + ' es esta imagen?', ruta: 'Este es el recorrido de una cofradía de ' + CAP.get(h.c).n + (modo === 'ruta' && cand === mismoDia ? ' ' + artDia(h.d) : '') + '. ¿De cuál?' };
       const fo = modo === 'foto' ? J.fo[h.fo] : null;
-      return { cat: { naz: 'Nazarenos', foto: 'Titulares', ruta: 'Recorridos' }[modo], q: QT[modo], ...o, media: { k: modo, i: h[campo], color: CAP.get(h.c).color }, explica: modo === 'naz' ? 'Es el hábito ' + conCap(h, 'de') + ', dibujado con los colores que da su ficha.' : modo === 'ruta' ? 'Es el recorrido ' + conCap(h, 'de') + ' (último itinerario publicado). El punto marca la salida.' : 'Es ' + conCap(h) + '.', credito: fo ? { autor: fo[1], licencia: fo[2], url: fo[3] } : null, enlace: ficha(h), h: h.s };
+      return { cat: { naz: 'Nazarenos', foto: 'Titulares', ruta: 'Recorridos' }[modo], q: QT[modo], ...o, media: { k: modo, i: h[campo], color: CAP.get(h.c).color }, explica: modo === 'naz' ? 'Es el hábito ' + conCap(h, 'de') + ', dibujado con los colores que da su ficha.' : modo === 'ruta' ? 'Es el recorrido ' + conCap(h, 'de') + ' (último itinerario publicado). El punto marca la salida y el rombo, la carrera oficial.' : 'Es ' + conCap(h) + '.', credito: fo ? { autor: fo[1], licencia: fo[2], url: fo[3] } : null, enlace: ficha(h), h: h.s };
     }
 
     // ================= ¿De qué capital es? (ocho pistas, de la más difícil a la más fácil) =================
@@ -311,7 +311,7 @@
     const fig = el('figure', 'oc-jg-media is-' + m.k);
     if (m.k === 'naz') { fig.style.setProperty('--c', m.color); fig.innerHTML = '<svg viewBox="38 16 164 532" role="img" aria-label="Nazareno con los colores de su hábito">' + J.naz[m.i].replace(/§(\d+)/g, (x, n) => J.nd[+n]) + '</svg>'; }
     else if (m.k === 'foto') { const im = el('img'); im.src = BASE + J.fo[m.i][0]; im.alt = 'Imagen titular de la cofradía que hay que adivinar'; im.decoding = 'async'; fig.appendChild(im); }
-    else if (m.k === 'ruta') { fig.style.setProperty('--c', m.color); fig.innerHTML = '<svg viewBox="-6 -6 112 112" role="img" aria-label="Forma del recorrido de la cofradía"><path class="oc-jg-ruta" d="' + J.ru[m.i][0] + '"/><circle class="oc-jg-salida" cx="' + J.ru[m.i][1] + '" cy="' + J.ru[m.i][2] + '" r="3.2"/></svg>'; }
+    else if (m.k === 'ruta') { fig.style.setProperty('--c', m.color); fig.innerHTML = '<svg viewBox="-6 -6 112 112" role="img" aria-label="Forma del recorrido de la cofradía"><path class="oc-jg-ruta" d="' + J.ru[m.i][0] + '"/><circle class="oc-jg-salida" cx="' + J.ru[m.i][1] + '" cy="' + J.ru[m.i][2] + '" r="3.2"/>' + (J.ru[m.i].length > 3 ? '<rect class="oc-jg-co" x="' + (J.ru[m.i][3] - 2.6) + '" y="' + (J.ru[m.i][4] - 2.6) + '" width="5.2" height="5.2" transform="rotate(45 ' + J.ru[m.i][3] + ' ' + J.ru[m.i][4] + ')"/>' : '') + '</svg>'; fig.appendChild(el('figcaption', 'oc-jg-leyenda', J.ru[m.i].length > 3 ? '● salida · ◆ carrera oficial' : '● salida')); }
     return fig;
   }
   function jugar(k, f) {

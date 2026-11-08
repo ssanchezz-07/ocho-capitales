@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(DIR, 'dist', 'data');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const MUESTRA = +arg('--muestra', 0), bien = [];
 const N = +arg('--n', 2), SEM = +arg('--semilla', 7), SALIDA = arg('--salida', ''), TOPE = +arg('--tope', 0), VER = process.argv.includes('--ver');
 const D = JSON.parse(fs.readFileSync(path.join(DIST, 'cunao.json'), 'utf8'));
 const trozo = (k) => JSON.parse(fs.readFileSync(path.join(DIST, 'cunao', k + '.json'), 'utf8'));
@@ -94,12 +95,12 @@ for (const k of casos) {
     const sinEnlace = k.enlace && !r.enlaces.some((e) => e[1].startsWith(k.enlace) || (k.enlace === '/hermandad/' && /^\/hermandad\//.test(e[1])));
     const pt = (porTipo[k.tipo] ||= { ok: 0, mal: 0 });
     if (falta.length || sinEnlace || r.nose) { pt.mal++; dudosas.push({ tipo: k.tipo, estilo: est, q, esperado: k.esperado, enlace: k.enlace, falta, sinEnlace: !!sinEnlace, respuesta: r.texto.slice(0, 500), enlaces: r.enlaces.slice(0, 4) }); }
-    else { pt.ok++; ok++; }
+    else { pt.ok++; ok++; if (rnd() < MUESTRA) bien.push({ tipo: k.tipo, estilo: est, q, esperado: k.esperado, respuesta: r.texto.slice(0, 600), enlaces: r.enlaces.slice(0, 4) }); }
   }
 }
 console.log('Tipo · bien · dudosas');
 for (const [k, v] of Object.entries(porTipo).sort()) console.log('  ' + k.padEnd(15) + String(v.ok).padStart(5) + String(v.mal).padStart(6));
 if (VER) dudosas.slice(0, 40).forEach((d) => console.log('\n✗ [' + d.tipo + '/' + d.estilo + '] ' + d.q + '\n  esperaba: ' + d.esperado.join(' | ') + (d.sinEnlace ? ' + enlace ' + d.enlace : '') + '\n  R: ' + d.respuesta.replace(/\n/g, ' ¦ ').slice(0, 300)));
-if (SALIDA) fs.writeFileSync(SALIDA, JSON.stringify(dudosas, null, 1));
+if (SALIDA) { fs.writeFileSync(SALIDA, JSON.stringify(dudosas, null, 1)); if (MUESTRA) fs.writeFileSync(SALIDA.replace(/.json$/, '') + '-bien.json', JSON.stringify(bien, null, 1)); }
 console.log(`\n${ok} bien, ${dudosas.length} dudosas (de ${ok + dudosas.length}).`);
 process.exit(dudosas.length > TOPE ? 1 : 0);

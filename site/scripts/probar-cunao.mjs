@@ -303,11 +303,18 @@ console.log('— Auditoría 8-nov (bloque 1)');
   const ex = new Set((D.ex || []).map((x) => x[0] + '|' + x[2]));
   const otra = l.find((x) => ['procesion', 'extraordinaria', 'traslado', 'magna'].includes(x[2]) && ex.has(x[0] + '|' + x[5]) && !x[4]);
   if (otra) caso('A2 una salida de la agenda no se esconde tras la extraordinaria del mismo día', crearMotor(D, { base: '/', azar: (l_) => l_[0], hoy: () => otra[0], horaAhora: () => 12 }), '¿Qué sale hoy?', contiene(otra[3].slice(0, 30)));
-  caso('A3 en la agenda de erCuñao no entran titulares de prensa ni frases cortadas', motor(), '¿Qué sale hoy?', () => (l.some((x) => /(…|\.\.\.)\s*$/.test(x[3])) ? 'hay títulos cortados en agenda.json' : true));
+  caso('A3 en la agenda de erCuñao no entran titulares de prensa ni frases cortadas', motor(), '¿Qué sale hoy?', () => (l.some((x) => /(…|\.\.\.)\s*$/.test(x[3])) ? 'hay títulos cortados en agenda.json' : l.some((x) => /\b(cumple|cumplen|prepara|preparan|prev[eé]n?|organiza|organizan|celebrar[aá]n?|acompañar[aá]n?|anuncia|anuncian|continuar[aá]|tendr[aá]n?|ser[aá]n?|recorrer[aá]n?|vivir[aá]n?)(?![a-záéíóúñ])/i.test(x[3])) ? 'hay titulares de prensa en agenda.json' : true));
   caso('A5 más allá de la agenda lo dice, no afirma que no sale nadie', motor(), '¿qué sale el 20 de enero?', y(contiene('todavía no tengo la agenda'), noDice('no sale ninguna'))); }
 caso('A6 «kien compuso Amarguras?»', motor(), 'kien compuso Amarguras?', contiene('«Amarguras» es de'));
 caso('A9 «la O» no se queda en «O»', motor(), 'a que hora sale la o', noDice('«O»'));
 caso('A13 un emoji cortado no rompe nada', motor(), 'hola \uD800 macarena', (r, t) => (t ? true : 'sin texto'));
+
+console.log('— Juegos y página');
+caso('J1 «¿Echamos una partida?» lleva a los juegos', motor(), '¿Echamos una partida?', y(enlace(/\/juegos\/\?j=reto/), enlace(/\/juegos\/$/)));
+caso('J2 «me aburro esperando»', motor(), 'me aburro esperando', enlace(/\/juegos\//));
+caso('J3 «trivial» no es una hora', motor(), 'quiero jugar al trivial', noDice('sale el'));
+caso('J4 en plena jornada propone una partida', motor(fechas['Jueves Santo']), '¿Qué sale hoy en Sevilla?', (r) => (r.chips.some((c) => /partida/.test(c[0])) ? true : 'sin propuesta de partida'));
+caso('P1 en la ficha de una hermandad, «¿qué banda lleva?» es la suya', crearMotor(D, { base: '/', azar: (l) => l[0], paginaHerm: () => 'cautivo-malaga', pagina: () => 'malaga', hoy: () => '2026-11-08', horaAhora: () => 18 }), '¿Qué banda lleva?', contiene('La música del Cautivo (Málaga)'));
 
 console.log(`\n${ok} correctas, ${mal} fallidas (de ${ok + mal}).`);
 process.exit(mal ? 1 : 0);

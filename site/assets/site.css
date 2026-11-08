@@ -1995,7 +1995,7 @@ html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 
 /* ---------- Juegos de erCuñao (/juegos/): botones grandes para el pulgar, todo se parte en líneas ---------- */
 .oc-jg-head { margin-bottom: 12px; }
-.oc-jg { --jg-ok: #2f7565; --jg-mal: #a33a2e; max-width: 640px; min-height: 60vh; scroll-margin-top: 80px; }
+.oc-jg { --jg-ok: #2f7565; --jg-mal: #a33a2e; max-width: 640px; min-height: 60vh; scroll-margin-top: 80px; padding-bottom: 88px; }
 .oc-jg .oc-btn { white-space: normal; text-align: center; line-height: 1.2; }
 .oc-jg-cunao { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 16px; }
 .oc-jg-cunao svg { flex: none; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 0 0 2px #d9b560; }
@@ -2028,6 +2028,8 @@ html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 .oc-jg-media.is-ruta svg { width: min(78vw, 300px); height: auto; aspect-ratio: 1; padding: 10px; }
 .oc-jg-ruta { fill: none; stroke: #f0d79c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .oc-jg-salida { fill: #c9a14a; stroke: #13071d; stroke-width: 1; }
+.oc-jg-co { fill: #13071d; stroke: #f0d79c; stroke-width: 1.4; }
+.oc-jg-leyenda { width: 100%; padding: 0 12px 10px; color: #dcc7f4; font: 600 .78rem/1.2 var(--sans); text-align: center; }
 .oc-jg-pistas { margin: 0 0 10px; padding-left: 1.4em; display: grid; gap: 6px; line-height: 1.4; }
 .oc-jg-pistas li::marker { color: var(--gold-ink); font-weight: 700; }
 .oc-jg-mas { margin-bottom: 12px; }
