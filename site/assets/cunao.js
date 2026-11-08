@@ -55,7 +55,7 @@
     [/\bque (hora|ora) es la salida\b/g, 'a que hora sale'], [/\b(hora|ora) de salida\b/g, 'a que hora sale'], [/\bora\b/g, 'hora'],
     [/\bcofrade?ria\b/g, 'cofradia'], [/\bprocesiona(n)?\b/g, 'sale$1'], [/\bq\b/g, 'que'], [/\bxq\b|\bpq\b/g, 'porque'],
     [/\bbcyt\b|\bbct\b|\bcctt\b|\bcc tt\b|\bbcct\b/g, 'banda cornetas tambores'], [/\bam\b(?= )/g, 'agrupacion musical'], [/\bbm\b|\bbb mm\b/g, 'banda de musica'], [/\bsemana mayor\b/g, 'semana santa'],
-    [/\bcruz de guia\b/g, 'salida'], [/\bmadrugada del viernes\b/g, 'madruga'], [/\bnazarenitos?\b/g, 'nazarenos'], [/\bmusicas\b/g, 'musica'],
+    [/\bcruz de guia\b/g, 'salida'], [/\bc oficial\b/g, 'carrera oficial'], [/\bmadrugada del viernes\b/g, 'madruga'], [/\bnazarenitos?\b/g, 'nazarenos'], [/\bmusicas\b/g, 'musica'],
     [/\bque (marchas|marcha) (suena|suenan|lleva|llevan)\b/g, 'que marchas toca'],
   ];
   // Andaluz escrito y abreviaturas: solo palabras cortas que no admiten otra lectura (las largas las arregla «corrige» con variantes)
@@ -100,7 +100,7 @@
       const W = new Set(limpiaTok(toks(h.se)));
       const full = norm(sinApodo), core = full.replace(/^(la|el|los|las) /, '');
       const frases = [full, core].concat(apodos, apodos.map((a) => a.replace(/^(la|el|los|las) /, ''))).filter((f, i, a) => f.length >= 4 && a.indexOf(f) === i);
-      IDX.push({ h, F, M, W, frases });
+      IDX.push({ h, F, M, W, frases, nombre: new Set([full, core]) });
       for (const t of new Set([...F, ...M, ...W])) df.set(t, (df.get(t) || 0) + 1);
     }
     const idf = (t) => Math.log(N / (df.get(t) || N));
@@ -116,6 +116,7 @@
     H.forEach((h) => { anota(h.n); anota(h.t.map((t) => t[0]).join(' ')); anota(h.se); });
     I.forEach((x) => anota(x[1])); B.forEach((x) => anota(x[1])); D.capitales.forEach((c) => anota(c[1]));
     [...CLAVE, ...DIA_PAL].forEach((t) => { if (t.length >= 4) VOCAB.set(t, (VOCAB.get(t) || 0) + 50); });
+    'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ').forEach((t) => VOCAB.set(t, 60));
     const VOC = [...VOCAB.keys()];
     const conocida = (t) => t.length < 4 || /\d/.test(t) || STOP.has(t) || GENERICO.has(t) || VOCAB.has(t) || VOCAB.has(stem(t)) || STOP.has(stem(t));
     // una o dos variantes de pronunciación que den una palabra conocida («tayo» → «tallo», «esperansa» → «esperanza», «sebiya» → «sevilla»)
@@ -208,6 +209,7 @@
       n = n.split(' ').map((t) => (Object.prototype.hasOwnProperty.call(ANDALUZ, t) ? ANDALUZ[t] : t)).join(' ');
       const rawA = n;
       for (const [re, x] of SINONIMOS) n = n.replace(re, x);
+      const nLugar = n;
       // erratas: palabra a palabra contra el vocabulario del portal
       n = n.split(' ').map(corrige).join(' ');
       const e = { raw, rawA, t: n, usadas: new Set() };
@@ -245,8 +247,12 @@
       e.toks = n.split(' ').filter((t) => t && !e.usadas.has(t) && !CLAVE.has(t));
       e.toksB = n.split(' ').filter((t) => t && !e.usadas.has(t));
       // segmento de lugar: «pasa por X», «llega a X»
-      const pm = /\b(?:pasa|pasan|pasara|llega|llegan|esta|estara)\s+(?:por|a|en)\s+(?!donde\b)(.+)$/.exec(n) || /\b(?:ver(?:la|lo|las|los)?|veo)\s+(?:por|en)\s+(?!donde\b)(.+)$/.exec(n) || /\bpor\s+(?!donde\b)((?:la |el |los |las )?(?:calle |plaza |avenida |avda )?\w+(?: \w+){0,5})$/.exec(n);
-      if (pm && (e.intent === 'pasapor' || e.intent === 'hora' || e.intent === 'cerca')) { e.lugar = pm[1]; if (e.intent !== 'pasapor') e.intent = 'pasapor'; }
+      const pmEn = (x) => /\b(?:pasa|pasan|pasara|llega|llegan|esta|estara)\s+(?:por|a|en)\s+(?!donde\b)(.+)$/.exec(x) || /\b(?:ver(?:la|lo|las|los)?|veo)\s+(?:por|en)\s+(?!donde\b)(.+)$/.exec(x);
+      const porX = (x) => /\bpor\s+(?!donde\b)((?:la |el |los |las )?(?:calle |plaza |avenida |avda )?\w+(?: \w+){0,5})$/.exec(x);
+      const pm0 = pmEn(nLugar) || porX(nLugar), pm = pmEn(n) || porX(n);
+      e.lugarC = pm0 ? pm0[1] : pm ? pm[1] : null;
+      if (e.lugarC && /\b(pasa|pasan|pasara|llega|llegan)\b.*\bpor\b/.test(nLugar) && e.intent !== 'carrera' && !/\b(carrera|tribuna)\b/.test(e.lugarC || '')) e.intent = 'pasapor';
+      if (pm && (e.intent === 'pasapor' || e.intent === 'hora' || e.intent === 'cerca')) { e.lugar = pm0 ? pm0[1] : pm[1]; if (e.intent !== 'pasapor') e.intent = 'pasapor'; }
       return e;
     }
     function intencion(n) {
@@ -256,6 +262,7 @@
       if (T(/\b(quien eres|que eres|como te llamas|eres una? (ia|robot|bot|maquina))\b/)) return 'quien';
       if (T(/\b(que sabes( hacer)?|que puedes hacer|ayuda|ayudame|como funciona|que te puedo preguntar)\b/) || (T(/\binstrucciones\b/) && n.split(' ').length <= 3)) return 'ayuda';
       if (T(/\b(error|errores|equivocad\w*|sugerencia|sugerir|corregir|avisar de|aviso|un dato (esta )?mal|esta mal|falta (un|una|informacion|algo|el|la)\b|tengo una idea|enviar una sugerencia)/) && !T(/cuanto falta/)) return 'sugerencia';
+      if (T(/\bquien (lo |la |los |las |le )?(tallo|talla|esculpio|realizo|labro)\b/)) return 'autor';
       if (T(/\b(carrera oficial|tribuna)\b/) && T(/\b(llega|llegan|pasa|pasan|entra|entran|hora|cuando)\b/)) return 'carrera';
       if (T(/\b(extraordinari\w*|besamanos|besapies|via ?crucis|triduo|quinario|septenario|novena|traslados?|conciertos?|pregon|cartel|agenda|esta semana|este mes|proxim[oa]s? (dias|semanas|actos|cultos|salidas|procesiones)|cultos?)\b/) && !T(/\b(fin de semana|finde)\b/)) return 'agenda';
       if (T(/\b(cuanto|cuantos dias|cuantas semanas) (falta|faltan|queda|quedan)\b|\bcuenta atras\b|\bcuando (es|empieza|cae|sera|son|llega)\b(?!.*\b(sale|salen|pasa|entra)\b)|\bque (fecha|dia) (es|cae|empieza)\b|\ben que fecha\b/)) return 'falta';
@@ -303,7 +310,7 @@
           if (filtroCiudad && x.h.c !== filtroCiudad) continue;
           let s = 0, frase = null; const usadas = [];
           for (const t of new Set(q)) { const w = x.F.has(t) ? 1 : x.M.has(t) ? 0.7 : x.W.has(t) ? 0.35 : 0; if (w) { s += w * idf(t); usadas.push(t); } }
-          for (const f of x.frases) if (new RegExp('(^| )' + f + '( |$)').test(e.tSinDia != null ? e.tSinDia : e.t)) { s += f.indexOf(' ') > 0 && APODOS.some((a) => a[0] === f) ? 8 : 4; frase = f; break; }
+          for (const f of x.frases) if (new RegExp('(^| )' + f + '( |$)').test(e.tSinDia != null ? e.tSinDia : e.t)) { s += f.indexOf(' ') > 0 && APODOS.some((a) => a[0] === f) ? 8 : x.nombre.has(f) ? 5 : 4; frase = f; break; }
           if (s <= 0) continue;
           if (dias && (dias.indexOf(x.h.d) >= 0 || (x.h.x || []).some((v) => dias.indexOf(v[0]) >= 0))) s += 1;
           if (!filtroCiudad && ctx.ciudad === x.h.c) s += 0.4;
@@ -356,6 +363,8 @@
     }
     function cabecera(h, prep) { return nom(h, prep) + ' (' + nombreCiudad(h.c) + ')'; }
     const Cab = (h) => cap1(cabecera(h));
+    // el verbo concuerda con el nombre: «el Cautivo sale», «los Gitanos salen»
+    const V = (h, sing, plur) => (/^l[oa]s$/.test(articulo(h)[0]) ? plur : sing);
     // «Apunta, cuñao: el Cautivo…» (tras los dos puntos, en minúscula)
     const conPref = (h) => { const p = azar(PREF); return p ? p + cabecera(h) : Cab(h); };
     function enlacesHerm(h, conMapa) {
@@ -363,7 +372,8 @@
     }
     function respHerm(h, intent, e) {
       const r = Resp(), c = nombreCiudad(h.c);
-      const req = ['recorrido', 'pasapor', 'historia', 'pasos', 'marchas', 'habito', 'oficial', 'agenda'].indexOf(intent) >= 0;
+      const catedral = intent === 'carrera' && /\b(catedral|sicb|s i c b|estacion de penitencia)\b/.test((e && e.t) || '');
+      const req = ['recorrido', 'pasapor', 'historia', 'pasos', 'marchas', 'habito', 'oficial', 'agenda'].indexOf(intent) >= 0 || catedral;
       if (req && !tengoCiudad(h.c)) return necesita(h.c);
       const CD = CIUDADES[h.c];
       ctx.herm = h.s; ctx.ciudad = h.c; ctx.intent = intent; ctx.pend = null;
@@ -385,14 +395,14 @@
         case 'duracion': {
           if (h.r) {
             const ini = minutos(h.r[0]); let fin = minutos(h.r[2]); if (fin < ini) fin += 1440; const d = fin - ini;
-            if (d > 0) P(r, Cab(h) + ' está unas ' + Math.floor(d / 60) + ' h' + (d % 60 ? ' y ' + (d % 60) + ' min' : '') + ' en la calle: sale ' + horaTxt(h.r[0], h.r[1]) + ' y se recoge ' + horaTxt(h.r[2], h.r[3]) + ' (itinerario ' + (D.anio - 1) + ').');
+            if (d > 0) P(r, Cab(h) + V(h, ' está', ' están') + ' unas ' + Math.floor(d / 60) + ' h' + (d % 60 ? ' y ' + (d % 60) + ' min' : '') + ' en la calle: ' + V(h, 'sale ', 'salen ') + horaTxt(h.r[0], h.r[1]) + ' y se recoge ' + horaTxt(h.r[2], h.r[3]) + ' (itinerario ' + (D.anio - 1) + ').');
             else P(r, 'Con el itinerario que tengo no me salen las cuentas de cuánto está en la calle ' + cabecera(h) + '.');
           } else { P(r, 'No tengo la hora de recogida ' + cabecera(h, 'de') + ', así que no sé cuánto está en la calle.' + (sal ? ' Sale ' + art(h.d) + ' ' + sal + '.' : '')); r.flojo = true; }
           A(r, enlacesHerm(h, true)); break;
         }
         case 'orden': {
           const l = mismoDia(), i = l.indexOf(h);
-          P(r, Cab(h) + ' es la ' + (i + 1) + '.ª de las ' + l.length + ' cofradías ' + delDia(h.d) + ' en ' + c + ', en el orden de paso de la jornada' + (sal ? '. Sale ' + sal : '') + '.');
+          P(r, Cab(h) + V(h, ' es', ' son') + ' la ' + (i + 1) + '.ª de las ' + l.length + ' cofradías ' + delDia(h.d) + ' en ' + c + ', en el orden de paso de la jornada' + (sal ? '. Sale ' + sal : '') + '.');
           if (i > 0) P(r, 'Antes sale ' + l[i - 1].n + (l[i - 1].h ? ' (' + l[i - 1].h + ')' : '') + '.');
           if (i < l.length - 1) P(r, 'Después sale ' + l[i + 1].n + (l[i + 1].h ? ' (' + l[i + 1].h + ')' : '') + '.');
           A(r, enlacesHerm(h, true)); break;
@@ -409,7 +419,7 @@
           A(r, [['Ver el calendario', BASE + 'calendario/'], ['Ver la ficha', L.herm(h)]]); break;
         }
         case 'hora': case 'cuando': {
-          P(r, conPref(h) + ' sale ' + art(h.d) + (sal ? ' ' + sal : '') + (h.se ? ' desde ' + conArt(h.se) : '') + '.');
+          P(r, conPref(h) + V(h, ' sale ', ' salen ') + art(h.d) + (sal ? ' ' + sal : '') + (h.se ? ' desde ' + conArt(h.se) : '') + '.');
           if (!sal) P(r, 'La hora de salida aún no la tengo, y no me la voy a inventar.');
           else if (!h.h && h.r) P(r, 'La hora sale del itinerario de ' + (D.anio - 1) + '; cuando se publique el de ' + D.anio + ' se actualiza.');
           (h.x || []).forEach((x) => P(r, 'Además, ' + art(x[0]) + ' sale ' + (x[3] || 'una imagen') + (x[1] ? ' a las ' + x[1] : '') + (x[2] ? ' desde ' + conArt(x[2]) : '') + '.'));
@@ -417,12 +427,15 @@
           A(r, enlacesHerm(h, true)); break;
         }
         case 'sede': {
-          P(r, h.se ? 'La sede ' + cabecera(h, 'de') + ' es ' + conArt(h.se) + '. De allí sale ' + art(h.d) + (sal ? ' ' + sal : '') + '.' : 'No tengo apuntada la sede ' + cabecera(h, 'de') + '.');
+          P(r, h.se ? 'La sede ' + cabecera(h, 'de') + ' es ' + conArt(h.se) + '. De allí ' + V(h, 'sale ', 'salen ') + art(h.d) + (sal ? ' ' + sal : '') + '.' : 'No tengo apuntada la sede ' + cabecera(h, 'de') + '.');
           A(r, enlacesHerm(h, false)); break;
         }
         case 'autor': {
-          const sel = /\b(virgen|dolorosa|palio|maria|senora|ella)\b/.test(e.t) ? 'v' : /\b(cristo|senor|jesus|nazareno|crucificado|misterio|el)\b/.test(e.t) && /\b(cristo|senor|jesus|nazareno|crucificado|misterio)\b/.test(e.t) ? 'c' : null;
-          let ts = h.t.filter((t) => !sel || (sel === 'v') === RE_MARIANA.test(norm(t[0])));
+          const tSin = toks(e.t).filter((w) => !new Set(toks(h.n)).has(w)).join(' ');
+          const sel = /\b(virgen|dolorosa|palio|maria|senora|ella)\b/.test(tSin) ? 'v' : /\b(cristo|senor|jesus|nazareno|crucificado|misterio)\b/.test(tSin) ? 'c' : null;
+          const nomH = new Set(toks(h.n)), qT = new Set(toks(e.t).filter((w) => w.length > 3 && !nomH.has(w) && !STOP.has(w) && !CLAVE.has(w)));
+          const porNombre = h.t.map((t) => [t, toks(t[0]).filter((w) => qT.has(w) && !GENERICO.has(w)).length]).sort((a, b) => b[1] - a[1]);
+          let ts = porNombre.length && porNombre[0][1] >= 1 && (porNombre.length < 2 || porNombre[0][1] > porNombre[1][1]) ? [porNombre[0][0]] : h.t.filter((t) => !sel || (sel === 'v') === RE_MARIANA.test(norm(t[0])));
           if (!ts.length) ts = h.t;
           if (!ts.length) { P(r, 'No tengo apuntados los titulares ' + cabecera(h, 'de') + '.'); A(r, [['Ver la ficha', L.herm(h)]]); break; }
           P(r, (ts.length === 1 ? 'La imagen ' : 'Las imágenes ') + cabecera(h, 'de') + ':');
@@ -467,28 +480,30 @@
           if (!R) { P(r, 'No tengo el itinerario ' + cabecera(h, 'de') + ', así que no sé decirte por dónde pasa.'); break; }
           const hits = buscarLugar(R.p, e.lugar || '', h), sinHora = hits.length ? [] : buscarLugar((R.c || []).map((l) => ['', l, 0, 0]), e.lugar || '', h);
           if (sinHora.length) {
-            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + ' pasa por ' + bonito(sinHora[0][1]) + ' (' + art(h.d) + '). La hora de ese punto no está publicada.');
+            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(sinHora[0][1]) + ' (' + art(h.d) + '). La hora de ese punto no está publicada.');
           } else if (hits.length) {
-            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + ' pasa por ' + bonito(hits[0][1]) + ' ' + horaTxt(hits[0][0], hits[0][2]) + (hits.length > 1 ? ' y vuelve a pasar ' + hits.slice(1, 3).map((x) => horaTxt(x[0], x[2])).join(' y ') : '') + ' (' + art(h.d) + ').');
+            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(hits[0][1]) + ' ' + horaTxt(hits[0][0], hits[0][2]) + (hits.length > 1 ? ' y vuelve a pasar ' + hits.slice(1, 3).map((x) => horaTxt(x[0], x[2])).join(' y ') : '') + ' (' + art(h.d) + ').');
           } else {
             P(r, 'No veo «' + (e.lugar || 'ese sitio') + '» en el itinerario ' + cabecera(h, 'de') + '. Pasa por: ' + lista(resumirRuta(R.p).map((p) => bonito(p[1])).filter(Boolean).slice(0, 8)) + '.');
           }
           A(r, [['Verla en el mapa', L.calle(h.c, h.d)]]); break;
         }
         case 'carrera': {
-          if (h.hc) P(r, Cab(h) + ' llega a la carrera oficial' + (h.lc ? ' (' + bonito(h.lc) + ')' : '') + ' a las ' + h.hc + ', ' + art(h.d) + ', según el horario oficial de ' + (D.anio - 1) + '.');
-          else if (h.r && h.r[4]) P(r, cap1(nom(h)) + ' llega a ' + bonito(h.r[4]) + ' ' + horaTxt(h.r[5], h.r[6]) + ' (' + art(h.d) + ', itinerario ' + (D.anio - 1) + ').');
+          if (h.hc) P(r, Cab(h) + V(h, ' llega', ' llegan') + ' a la carrera oficial' + (h.lc ? ' (' + bonito(h.lc) + ')' : '') + ' a las ' + h.hc + ', ' + art(h.d) + ', según el horario oficial de ' + (D.anio - 1) + '.');
+          else if (h.r && h.r[4]) P(r, cap1(nom(h)) + V(h, ' llega', ' llegan') + ' a ' + bonito(h.r[4]) + ' ' + horaTxt(h.r[5], h.r[6]) + ' (' + art(h.d) + ', itinerario ' + (D.anio - 1) + ').');
           else if (h.r) P(r, 'En el itinerario ' + cabecera(h, 'de') + ' no tengo marcado el paso por carrera oficial. Sale ' + (sal || horaTxt(h.r[0], h.r[1])) + ' y se recoge ' + horaTxt(h.r[2], h.r[3]) + '.');
           else P(r, 'No tengo el itinerario ' + cabecera(h, 'de') + ', así que no sé a qué hora llega a la carrera oficial.');
+          // la estación de penitencia en la Catedral, si el itinerario la trae aparte de la carrera oficial (Málaga)
+          if (catedral && CD && CD.r[h.s]) { const pc = CD.r[h.s].p.find((x) => /catedral|s\.? ?i\.? ?c\.? ?b|estaci[oó]n de penitencia/i.test(x[1] || '')); if (pc && !(h.lc && /catedral/i.test(h.lc))) P(r, 'Y ' + V(h, 'pasa', 'pasan') + ' por ' + bonito(pc[1]) + ' ' + horaTxt(pc[0], pc[2]) + ' (itinerario ' + (CD.anio || '') + ').'); }
           A(r, enlacesHerm(h, true)); break;
         }
         case 'entrada': {
-          if (h.r) P(r, Cab(h) + ' se recoge ' + horaTxt(h.r[2], h.r[3]) + ', ' + art(h.d) + (minutos(h.r[2]) > 1440 ? ' (ya de madrugada)' : '') + '. Sale ' + (sal || horaTxt(h.r[0], h.r[1])) + '.');
+          if (h.r) P(r, Cab(h) + V(h, ' se recoge ', ' se recogen ') + horaTxt(h.r[2], h.r[3]) + ', ' + art(h.d) + (minutos(h.r[2]) > 1440 ? ' (ya de madrugada)' : '') + '. Sale ' + (sal || horaTxt(h.r[0], h.r[1])) + '.');
           else P(r, 'La hora de entrada ' + cabecera(h, 'de') + ' no la tengo. Sale ' + art(h.d) + (sal ? ' ' + sal : '') + '.');
           A(r, enlacesHerm(h, true)); break;
         }
         case 'cerca': {
-          if (D.mapa.indexOf(h.c) >= 0 && h.r) { P(r, Cab(h) + ' sale ' + art(h.d) + (sal ? ' ' + sal : '') + (h.se ? ' desde ' + conArt(h.se) : '') + '.'); P(r, 'En «En la calle» de ' + c + ' te marco dónde va a cada hora (es una estimación por el horario) y cómo llegar.'); A(r, [['Abrir el mapa', L.calle(h.c, h.d)], ['Ver la ficha', L.herm(h)]]); }
+          if (D.mapa.indexOf(h.c) >= 0 && h.r) { P(r, Cab(h) + V(h, ' sale ', ' salen ') + art(h.d) + (sal ? ' ' + sal : '') + (h.se ? ' desde ' + conArt(h.se) : '') + '.'); P(r, 'En «En la calle» de ' + c + ' te marco dónde va a cada hora (es una estimación por el horario) y cómo llegar.'); A(r, [['Abrir el mapa', L.calle(h.c, h.d)], ['Ver la ficha', L.herm(h)]]); }
           else { P(r, '' + cabecera(h, 'De') + ' no tengo el recorrido en el mapa. Sale ' + art(h.d) + (sal ? ' ' + sal : '') + (h.se ? ' desde ' + conArt(h.se) : '') + '.'); A(r, [['Ver la ficha', L.herm(h)]]); }
           break;
         }
@@ -517,7 +532,7 @@
           ctx.intent = 'info';
           // pregunta que no he entendido sobre una hermandad que sí conozco («¿por qué le llaman el Abuelo?»): respuesta floja
           if (e && e.intent == null && e.toks) { const x = IDX.find((i) => i.h.s === h.s), nom = new Set([...x.F, ...x.M, ...x.W]); if (e.toks.filter((t) => t.length > 3 && !STOP.has(t) && !GENERICO.has(t) && !nom.has(stem(t)) && t !== h.c).length >= 2) r.flojo = true; }
-          P(r, conPref(h) + ' sale ' + art(h.d) + (sal ? ' ' + sal : '') + (h.se ? ', desde ' + conArt(h.se) : '') + '.');
+          P(r, conPref(h) + V(h, ' sale ', ' salen ') + art(h.d) + (sal ? ' ' + sal : '') + (h.se ? ', desde ' + conArt(h.se) : '') + '.');
           if (h.t.length) P(r, 'Titulares: ' + lista(h.t.map((t) => t[0])) + '.');
           A(r, enlacesHerm(h, true).concat([h.w ? ['Su web', h.w] : null]));
         }
@@ -892,12 +907,18 @@
     const TROZOS_FALTAN = (ks) => ks.filter((k) => !MD['m/' + k]);
     // trozos que pueden tener el título: la inicial de cada palabra de la pregunta (sin las de la propia pregunta)
     function trozosPregunta(e) {
-      const ws = tokM(e.rawA || e.raw || e.t).filter((t) => !CLAVE.has(t) && !STOP.has(t) || /^\d/.test(t));
-      return [...new Set(ws.map((w) => (/[a-z]/.test(w[0]) ? w[0] : '0')))].slice(0, 8);
+      const ws = tokM(e.rawA || e.raw || e.t).filter((t) => !PAL_PREG.has(t) && !/^(quien|que|cual|de|la|el|es|marcha|compuso)$/.test(t));
+      return [...new Set(ws.map((w) => (/[a-z]/.test(w[0]) ? w[0] : '0')))].slice(0, 12);
     }
+    // primero tal como lo ha escrito; si no sale, con las erratas ya corregidas («Soeldad» → «Soledad»)
     function buscarTitulo(e) {
+      const r = buscarTitulo1(e);
+      return r.length || !e.rawA || e.rawA === e.t ? r : buscarTitulo1(Object.assign({}, e, { rawA: e.t }));
+    }
+    function buscarTitulo1(e) {
       const qt = new Set(tokM(e.rawA || e.raw || e.t)), qs = ' ' + tokM(e.rawA || e.raw || e.t).join(' ') + ' ';
-      const sig = [...qt].filter((t) => !PAL_PREG.has(t) && !STOP.has(t) && !CLAVE.has(t) && !(e.ciudad && t === norm(nombreCiudad(e.ciudad))));
+      const deLaPregunta = (t) => { const c = corrige(t); return PAL_PREG.has(t) || STOP.has(t) || CLAVE.has(t) || PAL_PREG.has(c) || CLAVE.has(c) || STOP.has(c); };
+      const sig = [...qt].filter((t) => !deLaPregunta(t) && !(e.ciudad && t === norm(nombreCiudad(e.ciudad))));
       const res = [];
       for (const k of trozosPregunta(e)) for (const m of MD['m/' + k] || []) {
         const tt = tokM(m[0].replace(/\(.*?\)/g, ' ')); if (!tt.length) continue;
@@ -907,6 +928,15 @@
         const cubre = sig.length ? sig.filter((t) => tt.indexOf(t) >= 0).length / sig.length : 1;
         if (cubre < 0.6) continue;
         res.push({ m, p: (dentro ? 10 : 0) + tt.length + cubre, exacto: cubre === 1 && k_ === tt.length });
+      }
+      // con una errata en el título («Soeldad de San Jerónimo»): el título más parecido a lo que va tras «marcha» o «compuso», a una o dos letras
+      if (!res.length) {
+        const m0 = /\b(?:marcha|compuso|compusieron|autor de|quien es)\s+(.+)$/.exec(tokM(e.rawA || e.raw || e.t).join(' '));
+        const frase = m0 ? m0[1].split(' ').filter((w) => !deLaPregunta(w) || w.length > 3).join(' ') : '';
+        if (frase.length >= 6) {
+          const max = Math.max(1, Math.min(3, Math.floor(frase.length / 7)));
+          for (const k of trozosPregunta(e)) for (const m of MD['m/' + k] || []) { const tt = tokM(m[0].replace(/\(.*?\)/g, ' ')).join(' '); if (Math.abs(tt.length - frase.length) <= max) { const d = distancia(tt, frase, max); if (d <= max) res.push({ m, p: 10 - d, exacto: true }); } }
+        }
       }
       res.sort((a, b) => b.p - a.p);
       const top = res.length ? res[0].p : 0;
@@ -1052,7 +1082,7 @@
 
       if (intent === 'falta' && e.toks.every((t) => /^\d{4}$/.test(t))) return respFalta(e);
       // imaginero con nombre y apellidos antes que las palabras sueltas de los titulares («¿De dónde era Antonio León Ortega?»)
-      if (intent !== 'autor') {
+      if (intent !== 'autor' && intent !== 'pasapor') {
         const im = I.map((x, i) => [i, norm(x[1])]).filter((x) => x[1].indexOf(' ') > 0 && new RegExp('(^| )' + x[1] + '( |$)').test(e.t)).sort((a, b) => b[1].length - a[1].length)[0];
         if (im) return respImag(im[0]);
       }
@@ -1066,9 +1096,9 @@
       // hermandad
       const bh = buscarHerm(e);
       // si el nombre que casa ya lleva una palabra de intención («El Vía Crucis», «La Cena»), la intención sale del resto de la pregunta
-      if (bh.elegida && bh.elegida.frase && intencion(bh.elegida.frase)) intent = intencion((' ' + e.t + ' ').replace(' ' + bh.elegida.frase + ' ', ' ').trim());
+      if (bh.elegida && bh.elegida.frase && intencion(bh.elegida.frase) && intent !== 'pasapor') { intent = intencion((' ' + e.t + ' ').replace(' ' + bh.elegida.frase + ' ', ' ').trim()); if (intent === 'pasapor' && !e.lugar) e.lugar = e.lugarC; }
       // «pasa por X»: si la hermandad solo sale de las palabras del lugar, es una búsqueda de lugar
-      if (intent === 'pasapor' && e.lugar && /\b(carrera|catedral|tribuna|estacion de penitencia)\b/.test(e.lugar)) { intent = 'carrera'; e.lugar = null; }
+      if (intent === 'pasapor' && e.lugar && /\b(carrera|tribuna)\b/.test(e.lugar) && !/\b(catedral|sicb|s i c b)\b/.test(e.lugar)) { intent = 'carrera'; e.lugar = null; }
       // «¿cuándo pasa la Macarena por la Campana?»: con varias Macarenas, manda la que tiene esa calle en su itinerario
       if (intent === 'pasapor' && bh.dudas && e.lugar) {
         const cs = [...new Set(bh.dudas.map((d) => d.h.c))].filter((c) => !tengoCiudad(c));
@@ -1119,7 +1149,7 @@
         const au = buscarAutor(e);
         if (intent === 'compositor' || !au.length) {
           if (falta.length) return necesitaVarios(falta.map((k) => 'm/' + k));
-          const t = buscarTitulo(e).filter((x) => tokM(x.m[0]).some((w) => !PAL_PREG.has(w) && !STOP.has(w)));
+          const t = buscarTitulo(e).filter((x) => /«|"/.test(e.raw || '') || tokM(x.m[0]).some((w) => !PAL_PREG.has(w) && !STOP.has(w)));
           if (t.length) return respMarchaTitulo(t);
         }
         if (au.length) {

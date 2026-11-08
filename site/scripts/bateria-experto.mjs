@@ -28,7 +28,7 @@ function pregunta(m, q) { let r = m.responder(q), n = 0; while (r.necesita && n+
 // ---- azar con semilla ----
 let s_ = SEM >>> 0; const rnd = () => { s_ = (s_ + 0x6d2b79f5) | 0; let t = Math.imul(s_ ^ (s_ >>> 15), 1 | s_); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const pick = (l) => l[Math.floor(rnd() * l.length)];
-const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\bde el\b/g, 'del').replace(/\ba el\b/g, 'al');
 const hhmm = (t) => { const x = /^(\d{1,2})[:.](\d{2})/.exec(t || ''); return x ? x[1].padStart(2, '0') + ':' + x[2] : ''; };
 
 // ---- cómo escribe la gente: sin tildes, con faltas, en andaluz, con sinónimos ----
@@ -51,15 +51,16 @@ for (const h of H) {
   const c = CAPN[h.ciudad], n = nombreDe(h), ficha = '/hermandad/' + h.slug + '/';
   const de = (x) => x + ' de ' + c;
   if (hhmm(h.hora)) caso('hora', pick(['¿A qué hora sale ' + de(n) + '?', 'hora de salida de ' + de(n), '¿Cuándo sale ' + de(n) + '?']), [hhmm(h.hora)], ficha);
-  caso('dia', pick(['¿Qué día sale ' + de(n) + '?', '¿Qué día procesiona ' + de(n) + '?']), [h.dia === 'Madrugá' ? 'Madrugá' : h.dia], ficha);
+  caso('dia', pick(['¿Qué día sale ' + de(n) + '?', '¿Qué día procesiona ' + de(n) + '?']), [h.dia === 'Jueves Santo y Madrugada' ? 'Jueves Santo (y la Madrugada)' : h.dia], ficha);
   if (h.sede) caso('sede', pick(['¿Cuál es la sede de ' + de(n) + '?', '¿De qué templo sale ' + de(n) + '?']), [h.sede.split(/[(,]/)[0].trim()], ficha);
   for (const t of (h.titulares || []).slice(0, 2)) if (t.imaginero) caso('autor', '¿Quién talló a ' + t.nombre.split(',')[0] + ' de ' + de(n) + '?', [t.imaginero], ficha);
   const ac = h.acompanamiento && h.acompanamiento.pasos || [];
-  if (ac.length) caso('banda', pick(['¿Qué banda lleva ' + de(n) + '?', '¿Qué música lleva ' + de(n) + '?']), [ac[0].bandas[0].nombre], ficha);
+  const hb = D.hermandades.find((x) => x.s === h.slug);
+  if (hb && hb.b && hb.b.length && hb.b[0][1].length) caso('banda', pick(['¿Qué banda lleva ' + de(n) + '?', '¿Qué música lleva ' + de(n) + '?']), [D.B[hb.b[0][1][0]][1]], ficha);
   const RR = R[h.ciudad] && R[h.ciudad].r[h.slug];
   if (RR) {
     caso('recorrido', pick(['¿Por dónde pasa ' + de(n) + '?', 'recorrido de ' + de(n), 'itinerario de ' + de(n)]), ['Recorrido'], '/en-la-calle/' + h.ciudad + '/');
-    const p = RR.p.filter((x, i) => i > 0 && i < RR.p.length - 1 && x[1] && x[2] && x[1].length > 5 && !/carrera|tribuna|catedral|campana/i.test(x[1]));
+    const p = RR.p.filter((x, i) => i > 0 && i < RR.p.length - 1 && x[1] && x[2] && x[1].length > 5 && !/carrera|tribuna|catedral|campana|^salida|^entrada|^recogida|estaci[oó]n|s\.i\.c/i.test(x[1]));
     if (p.length) { const x = pick(p); caso('pasapor', '¿A qué hora pasa ' + de(n) + ' por ' + x[1] + '?', [x[0]], '/en-la-calle/' + h.ciudad + '/'); }
   }
   if (h.hora_carrera) caso('carrera', '¿A qué hora llega ' + de(n) + ' a la carrera oficial?', [hhmm(h.hora_carrera)], ficha);
@@ -68,9 +69,9 @@ for (const h of H) {
   caso('titulares', '¿Cuáles son los titulares de ' + de(n) + '?', [(h.titulares || [])[0] ? h.titulares[0].nombre.split(',')[0].trim() : ''].filter(Boolean), ficha);
 }
 for (const c of PORTAL.capitales) {
-  caso('cuantas', pick(['¿Cuántas hermandades tiene ' + c.nombre + '?', '¿Cuántas cofradías salen en ' + c.nombre + '?']), [String(c.cifra.n)], '/semana-santa/' + c.slug + '/');
+  caso('cuantas', pick(['¿Cuántas hermandades tiene ' + c.nombre + '?', '¿Cuántas cofradías salen en ' + c.nombre + '?']), [c.cifra.corto], '/semana-santa/' + c.slug + '/');
   for (const d of [...new Set(H.filter((h) => h.ciudad === c.slug).map((h) => h.dia))]) {
-    const k = H.filter((h) => h.ciudad === c.slug && h.dia === d).length;
+    const k = H.filter((h) => h.ciudad === c.slug && h.dia === d).length + H.filter((h) => h.ciudad === c.slug).reduce((a, h) => a + (h.salidas || []).filter((x) => x.dia === d).length, 0);
     caso('jornada', '¿Qué sale el ' + d + ' en ' + c.nombre + '?', [k === 1 ? '1 cofradía' : k + ' cofradías'], '/hermandad/');
   }
 }
@@ -80,7 +81,7 @@ const veces = new Map(); MU.forEach((m) => veces.set(norm(m.titulo), (veces.get(
 const unicas = MU.filter((m) => m.autor && veces.get(norm(m.titulo)) === 1 && norm(m.titulo).split(' ').length >= 2);
 for (let k = 0; k < 150 && unicas.length; k++) { const m = pick(unicas); caso('marcha', pick(['¿Quién compuso «' + m.titulo + '»?', '¿De quién es la marcha ' + m.titulo + '?']), [m.autor.split(/ y |,/)[0].trim()], '/marcha/' + m.slug + '/'); }
 // extraordinarias de los próximos días
-for (const x of D.ex || []) caso('extraordinaria', '¿Qué sale el ' + new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(x[0] + 'T00:00:00Z')) + '?', [x[3]], '/en-la-calle/' + x[2] + '/');
+for (const x of (D.ex || []).filter((x) => x[0] >= HOY)) caso('extraordinaria', '¿Qué sale el ' + new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(x[0] + 'T00:00:00Z')) + '?', [x[3]], '/en-la-calle/' + x[2] + '/');
 
 // ---- pasar la batería ----
 const dudosas = []; let ok = 0; const porTipo = {};
