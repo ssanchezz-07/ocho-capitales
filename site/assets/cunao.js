@@ -248,9 +248,11 @@
       e.toksB = n.split(' ').filter((t) => t && !e.usadas.has(t));
       // segmento de lugar: «pasa por X», «llega a X»
       const pmEn = (x) => /\b(?:pasa|pasan|pasara|llega|llegan|esta|estara)\s+(?:por|a|en)\s+(?!donde\b)(.+)$/.exec(x) || /\b(?:ver(?:la|lo|las|los)?|veo)\s+(?:por|en)\s+(?!donde\b)(.+)$/.exec(x);
-      const porX = (x) => /\bpor\s+(?!donde\b)((?:la |el |los |las )?(?:calle |plaza |avenida |avda )?\w+(?: \w+){0,5})$/.exec(x);
+      // «¿a qué hora llega la Esperanza de Triana a la Campana?»: el lugar va tras el nombre, después de «a»
+      const porX = (x) => /\bpor\s+(?!donde\b)((?:la |el |los |las )?(?:calle |plaza |avenida |avda )?\w+(?: \w+){0,5})$/.exec(x) || /\b(?:llega|llegan|llegara)\b.*?\sa\s+(?!que\b)((?:la |el |los |las )?\w+(?: \w+){0,4})$/.exec(x);
       const pm0 = pmEn(nLugar) || porX(nLugar), pm = pmEn(n) || porX(n);
       e.lugarC = pm0 ? pm0[1] : pm ? pm[1] : null;
+      if (pm) e.antesLugar = n.slice(0, pm.index + pm[0].length - pm[1].length).trim();
       if (e.lugarC && /\b(pasa|pasan|pasara|llega|llegan)\b.*\bpor\b/.test(nLugar) && e.intent !== 'carrera' && !/\b(carrera|tribuna)\b/.test(e.lugarC || '')) e.intent = 'pasapor';
       if (pm && (e.intent === 'pasapor' || e.intent === 'hora' || e.intent === 'cerca')) { e.lugar = pm0 ? pm0[1] : pm[1]; if (e.intent !== 'pasapor') e.intent = 'pasapor'; }
       return e;
@@ -483,7 +485,7 @@
           if (sinHora.length) {
             P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(sinHora[0][1]) + ' (' + art(h.d) + '). La hora de ese punto no está publicada.');
           } else if (hits.length) {
-            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(hits[0][1]) + ' ' + horaTxt(hits[0][0], hits[0][2]) + (hits.length > 1 ? ' y vuelve a pasar ' + hits.slice(1, 3).map((x) => horaTxt(x[0], x[2])).join(' y ') : '') + ' (' + art(h.d) + ').');
+            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(hits[0][1]) + ' ' + horaTxt(hits[0][0], hits[0][2]) + (hits.length > 1 ? ' y vuelve a pasar ' + hits.slice(1, 3).map((x) => horaTxt(x[0], x[2])).join(' y ') : '') + ' (' + art(h.d) + (R.k && R.k !== 'paso' ? ', hora del ' + R.k : '') + ').');
           } else {
             P(r, 'No veo «' + (e.lugar || 'ese sitio') + '» en el itinerario ' + cabecera(h, 'de') + '. Pasa por: ' + lista(resumirRuta(R.p).map((p) => bonito(p[1])).filter(Boolean).slice(0, 8)) + '.');
           }
@@ -562,14 +564,16 @@
       const nombreH = new Set(toks(h ? h.n + ' ' + h.t.map((t) => t[0]).join(' ') : ''));
       const q = toks(lugar).filter((t) => t.length > 2 && !STOP.has(t) && !CLAVE.has(t) || t === 'campana' || t === 'catedral' || t === 'tribuna').filter((t) => !nombreH.has(t) || /^(campana|catedral|tribuna)$/.test(t)).map(stem);
       if (!q.length) return [];
+      const GEN_L = /^(plaza|pza|pl|calle|avenida|avda|paseo|puerta|ronda|carrera|oficial|templo|iglesia|parroquia)$/, qe = q.filter((t) => !GEN_L.test(t)), qq = qe.length ? qe : q, frase = q.join(' ');
       let best = 0; const res = [];
       p.forEach((x) => {
-        const lt = toks(x[1]).map(stem); let s = 0;
-        q.forEach((t) => { if (lt.indexOf(t) >= 0) s += 1; else if (t.length >= 5 && lt.some((w) => w.length >= 4 && distancia(t, w, 1) <= 1)) s += 0.8; });
+        const lt = toks(x[1]).map(stem); let s = lt.join(' ') === frase ? 0.5 : 0;
+        qq.forEach((t) => { if (lt.indexOf(t) >= 0) s += 1; else if (t.length >= 5 && lt.some((w) => w.length >= 4 && distancia(t, w, 1) <= 1)) s += 0.8; });
+        if (qe.length && q.length > qe.length) q.filter((t) => GEN_L.test(t)).forEach((t) => { if (lt.indexOf(t) >= 0) s += 0.1; });
         if (s > best) { best = s; res.length = 0; }
         if (s && s === best) res.push(x);
       });
-      return best >= Math.min(1, q.length * 0.5) ? res : [];
+      return best >= Math.min(1, qq.length * 0.6) ? res : [];
     }
     function respDia(dia, ciudad) {
       const r = Resp(), g = grupo(dia);
@@ -723,7 +727,7 @@
       ctx.imag = i; ctx.intent = 'imaginero';
       const cab = x[1] + (x[2] ? ' (' + x[2] + ')' : '') + (x[3] ? ', escuela ' + x[3] : '') + '.';
       if (x[4]) { P(r, cab); P(r, x[4]); }
-      P(r, (x[4] ? '' : cab + ' ') + 'En el portal tengo ' + obras.length + (obras.length === 1 ? ' obra suya' : ' obras suyas') + ' que procesionan' + (obras.length ? ':' : '.'));
+      P(r, (x[4] ? '' : cab + ' ') + 'En el portal tengo ' + obras.length + (obras.length === 1 ? ' obra suya que procesiona' : ' obras suyas que procesionan') + (obras.length ? ':' : '.'));
       if (obras.length) LI(r, obras.slice(0, 8).map((o) => ({ x: o.t[0], href: L.herm(o.h), sub: o.h.n + ' · ' + nombreCiudad(o.h.c) + (o.t[1] && /\d{4}/.test(o.t[1]) ? ' · ' + /\d{4}/.exec(o.t[1])[0] : '') })));
       if (obras.length > 8) P(r, 'Y ' + (obras.length - 8) + ' más en su ficha.');
       A(r, [['Ver su ficha', L.imag(x[0])]]);
@@ -909,13 +913,15 @@
     const TROZOS_FALTAN = (ks) => ks.filter((k) => !MD['m/' + k]);
     // trozos que pueden tener el título: la inicial de cada palabra de la pregunta (sin las de la propia pregunta)
     function trozosPregunta(e) {
-      const ws = tokM(e.rawA || e.raw || e.t).filter((t) => !PAL_PREG.has(t) && !/^(quien|que|cual|de|la|el|es|marcha|compuso)$/.test(t));
+      const ws = tokM(e.rawA || e.raw || e.t).filter((t) => !/^(quien|que|cual|de|la|el|es|compuso|compusieron|compositor|autor|toca|tocan|banda)$/.test(t));
       return [...new Set(ws.map((w) => (/[a-z]/.test(w[0]) ? w[0] : '0')))].slice(0, 12);
     }
     // primero tal como lo ha escrito; si no sale, con las erratas ya corregidas («Soeldad» → «Soledad»)
     function buscarTitulo(e) {
       const r = buscarTitulo1(e);
-      return r.length || !e.rawA || e.rawA === e.t ? r : buscarTitulo1(Object.assign({}, e, { rawA: e.t }));
+      if (r.some((x) => x.exacto) || !e.rawA || e.rawA === e.t) return r;
+      const r2 = buscarTitulo1(Object.assign({}, e, { rawA: e.t }));
+      return r2.some((x) => x.exacto) || !r.length ? r2 : r;
     }
     function buscarTitulo1(e) {
       const qt = new Set(tokM(e.rawA || e.raw || e.t)), qs = ' ' + tokM(e.rawA || e.raw || e.t).join(' ') + ' ';
@@ -923,7 +929,8 @@
       const sig = [...qt].filter((t) => !deLaPregunta(t) && !(e.ciudad && t === norm(nombreCiudad(e.ciudad))));
       const res = [];
       for (const k of trozosPregunta(e)) for (const m of MD['m/' + k] || []) {
-        const tt = tokM(m[0].replace(/\(.*?\)/g, ' ')); if (!tt.length) continue;
+        const ttE = tokM(m[0]), ttS = tokM(m[0].replace(/\(.*?\)/g, ' ')), entero = ttE.length > ttS.length && qs.indexOf(' ' + ttE.join(' ') + ' ') >= 0;
+        const tt = entero ? ttE : ttS; if (!tt.length) continue;
         const dentro = qs.indexOf(' ' + tt.join(' ') + ' ') >= 0;
         const k_ = tt.filter((t) => qt.has(t)).length;
         if (!dentro && k_ < tt.length) continue;
@@ -951,6 +958,7 @@
       const r = Resp(); ctx.intent = 'compositor';
       if (l.length === 1) {
         const m = l[0].m, a = autorDe(m);
+        if (!l[0].exacto) P(r, 'Con ese título exacto no la tengo, cuñao. La más parecida:');
         P(r, '«' + m[0] + '» es de ' + (a || 'autor desconocido en mis datos') + (m[2] ? ', de ' + m[2] : '') + (formDe(m) ? ', para ' + formDe(m) : '') + '.' + (dedicadaTxt(m) ? ' Está ' + dedicadaTxt(m) + '.' : ''));
         const au = MD['m/autores'][m[1]];
         A(r, [['Ver la marcha', L.marcha(m[5])], au && au[1] ? ['Más de ' + au[0], L.compositor(au[1])] : null]);
@@ -1103,7 +1111,12 @@
         const r = Resp(); P(r, '¿De qué capital?'); ctx.intent = 'antigua'; return preguntaCiudad(r, null, 'antigua');
       }
       // hermandad
-      const bh = buscarHerm(e);
+      let bh = buscarHerm(e);
+      // con «pasa por…», la hermandad se busca antes del lugar: el lugar puede llevar el nombre de otra («J. del Gran Poder», «Puerta del Perdón»)
+      if (intent === 'pasapor' && e.lugar && e.antesLugar) {
+        const ta = new Set(e.antesLugar.split(' ')), b2 = buscarHerm(Object.assign({}, e, { t: e.antesLugar, tSinDia: null, toks: e.toks.filter((t) => ta.has(t)) }));
+        if (b2.elegida || b2.dudas) bh = b2;
+      }
       // si el nombre que casa ya lleva una palabra de intención («El Vía Crucis», «La Cena»), la intención sale del resto de la pregunta
       if (bh.elegida && bh.elegida.frase && intencion(bh.elegida.frase) && intent !== 'pasapor') { intent = intencion((' ' + e.t + ' ').replace(' ' + bh.elegida.frase + ' ', ' ').trim()); if (intent === 'pasapor' && !e.lugar) e.lugar = e.lugarC; }
       // «pasa por X»: si la hermandad solo sale de las palabras del lugar, es una búsqueda de lugar
@@ -1161,7 +1174,7 @@
           const t = buscarTitulo(e).filter((x) => /«|"/.test(e.raw || '') || tokM(x.m[0]).some((w) => !PAL_PREG.has(w) && !STOP.has(w)));
           if (t.length) return respMarchaTitulo(t);
         }
-        if (au.length) {
+        if (au.length && !(intent === 'compositor' && /\b(compuso|compusieron|de quien es|autor de|quien escribio)\b/.test(e.t))) {
           const f2 = TROZOS_FALTAN(MD['m/autores'][au[0].i][2].split(''));
           if (f2.length) return necesitaVarios(f2.map((k) => 'm/' + k));
           return respMarchasAutor(au[0].i, e);

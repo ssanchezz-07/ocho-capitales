@@ -2230,7 +2230,7 @@ function datosCunao() {
   const hs = D.hermandades.map((h) => {
     const o = {
       s: h.slug, n: h.nombre, c: h.ciudad, d: h.dia, o: h.orden, h: hhmm(h.hora), se: h.sede || '', f: h.fundacion || '', w: h.web || '',
-      t: (h.titulares || []).map((t) => [t.nombre.split(',')[0].trim(), t.autor || '', t.imaginero && iIdx.has(imagSlug(t.imaginero)) ? iIdx.get(imagSlug(t.imaginero)) : -1]),
+      t: (h.titulares || []).map((t) => [titCorto(t.nombre), t.autor || '', t.imaginero && iIdx.has(imagSlug(t.imaginero)) ? iIdx.get(imagSlug(t.imaginero)) : -1]),
     };
     // Música: por paso si hay acompañamiento publicado; si no, la lista de bandas de la ficha
     const ac = h.acompanamiento && h.acompanamiento.pasos || [];
@@ -2338,6 +2338,8 @@ function datosCunao() {
 // Todas las preguntas las genera assets/juegos.js con estos datos, que son los de las fichas: nada escrito a mano.
 // Fila de hermandad: [slug, nombre, capital, jornada, hora, sede, año de fundación, titulares [nombre, autor, imaginero], bandas,
 // foto (índice en fo), nazareno (índice en naz), recorrido (índice en ru), orden, ¿sale otro día?]
+// el nombre del titular sin la nota de autoría («…, anónimo s. XVII»), pero entero si la coma es parte del nombre («Nuestro Padre Jesús, Divino Salvador, en su Prendimiento»)
+const titCorto = (n) => String(n || '').replace(/,\s*an[oó]nim.*$/i, '').trim();
 function datosJuegos() {
   const iIdx = new Map(D.imagineros.map((i, k) => [i.slug, k]));
   const fo = [], naz = [], ru = [];
@@ -2377,7 +2379,7 @@ function datosJuegos() {
   };
   const hs = D.hermandades.map((h, k) => {
     const fa = /\b(1[2-9]\d\d|20[0-2]\d)\b/.exec(h.fundacion || '');
-    const tit = (h.titulares || []).map((t) => [t.nombre.split(',')[0].trim(), t.autor || '', t.imaginero && iIdx.has(imagSlug(t.imaginero)) ? iIdx.get(imagSlug(t.imaginero)) : -1]);
+    const tit = (h.titulares || []).map((t) => [titCorto(t.nombre), t.autor || '', t.imaginero && iIdx.has(imagSlug(t.imaginero)) ? iIdx.get(imagSlug(t.imaginero)) : -1]);
     const ac = h.acompanamiento && h.acompanamiento.pasos || [];
     const bandas = [...new Set(ac.length ? ac.flatMap((p) => p.bandas.map((b) => b.nombre)) : (h.bandas_slugs || []).map((s) => BANDA[s] && BANDA[s].nombre).filter(Boolean))];
     return [h.slug, h.nombre, h.ciudad, h.dia, hhmmJ(h.hora), h.sede || '', fa ? +fa[1] : 0, tit, bandas, fotoDe(h), nazDe(h, k), rutaDe(h), h.orden || 0, (h.salidas || []).length ? 1 : 0];

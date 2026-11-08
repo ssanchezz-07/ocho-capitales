@@ -309,6 +309,15 @@ caso('A6 «kien compuso Amarguras?»', motor(), 'kien compuso Amarguras?', conti
 caso('A9 «la O» no se queda en «O»', motor(), 'a que hora sale la o', noDice('«O»'));
 caso('A13 un emoji cortado no rompe nada', motor(), 'hola \uD800 macarena', (r, t) => (t ? true : 'sin texto'));
 
+console.log('— Revisión independiente 8-nov (bloque 2)');
+caso('R1 el lugar con nombre de otra hermandad no cambia de hermandad', motor(), '¿A qué hora pasa la Soledad de San Lorenzo de Sevilla por J. del Gran Poder?', y(contiene('la Soledad de San Lorenzo pasa por'), noDice('Madrugá')));
+caso('R2 título con «marcha» dentro', motor(), '¿Quién compuso Marcha nº 21?', contiene('«Marcha nº 21» es de'));
+caso('R3 «La Música del Pueblo» no es un compositor «del Pueblo»', motor(), '¿De quién es la marcha La Música del Pueblo?', y(contiene('«La Música del Pueblo» es de'), noDice('tengo 5 marchas')));
+caso('R4 título con paréntesis', motor(), '¿Quién compuso «Matre Plorante (Filium Suum Manibus Tenet)»?', contiene('«Matre Plorante (Filium Suum Manibus Tenet)» es de'));
+caso('R5 con errata no da otra marcha parecida', motor(), '¿Quién compuso «Paz, Victroia y Porvenir»?', y(contiene('«Paz, Victoria y Porvenir» es de'), noDice('«Paz del Porvenir» es de')));
+caso('R6 «llega … a la Campana»', motor(), 'a qué hora llega la Esperanza de Triana a la Campana', contiene('la Esperanza de Triana pasa por Campana'));
+caso('R7 «una obra suya que procesiona»', motor(), '¿Quién es Diego de Aranda?', noDice('obra suya que procesionan'));
+
 console.log('— Juegos y página');
 if (D.juegos) {
 caso('J1 «¿Echamos una partida?» lleva a los juegos', motor(), '¿Echamos una partida?', y(enlace(/\/juegos\/\?j=reto/), enlace(/\/juegos\/$/)));
