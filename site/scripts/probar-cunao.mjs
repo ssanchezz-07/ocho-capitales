@@ -152,8 +152,9 @@ caso('C1 imaginero por nombre completo', motor(), '¿De dónde era Antonio León
 caso('C2 este fin de semana', motor(), '¿Hay alguna procesión este fin de semana?', y(contiene('fin de semana'), (r, t) => (/Buen Fin/.test(t) ? 'empareja con el Buen Fin' : true)));
 caso('C3 Semana Santa de otro año', motor(), '¿Cuándo es la Semana Santa de 2028?', contiene('2028', '9 de abril de 2028', '16 de abril de 2028'));
 caso('C4 Sábado de Pasión no es la hermandad de Pasión', motor(), 'El Sábado de Pasión en Sevilla', contiene('El Sábado de Pasión en Sevilla salen'));
-{ const fund = PORTAL.hermandades.filter((h) => h.ciudad === 'cordoba' && /\b\d{4}\b/.test(h.fundacion || '')).sort((a, b) => +/\d{4}/.exec(a.fundacion)[0] - +/\d{4}/.exec(b.fundacion)[0])[0];
-  caso('C5 la más antigua de Córdoba', motor(), '¿Cuál es la hermandad más antigua de Córdoba?', contiene('la más antigua de Córdoba es ' + fund.nombre)); }
+{ // solo cuentan las fundaciones que empiezan por el año («Siglo XVI (…1921)» no)
+  const fund = PORTAL.hermandades.filter((h) => h.ciudad === 'cordoba' && /^\s*\d{4}\b/.test(h.fundacion || '')).sort((a, b) => +/\d{4}/.exec(a.fundacion)[0] - +/\d{4}/.exec(b.fundacion)[0])[0];
+  caso('C5 la más antigua de Córdoba', motor(), '¿Cuál es la hermandad más antigua de Córdoba?', contiene('la más antigua de Córdoba es ' + fund.nombre.replace(/^(El|La|Los|Las) /, (x) => x.toLowerCase()))); }
 caso('C6 una curiosidad', motor(), 'Dime una curiosidad', (r, t) => (D.cu.some((k) => t.includes(k[0])) ? true : 'no da una curiosidad'));
 caso('C7 la Humillación de Cádiz', motor(), '¿Sale la Humillación de Cádiz?', contiene('Humillación (Piedad) (Cádiz)'));
 

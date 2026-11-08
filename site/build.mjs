@@ -2378,16 +2378,21 @@ function datosJuegos() {
     ru.push(['M' + n.map((p) => r1(p[0]) + ' ' + r1(p[1])).join('L'), r1(n[0][0]), r1(n[0][1])].concat(ico >= 0 ? [r1(pts[ico][0]), r1(pts[ico][1])] : [])); return ru.length - 1;
   };
   const hs = D.hermandades.map((h, k) => {
-    const fa = /\b(1[2-9]\d\d|20[0-2]\d)\b/.exec(h.fundacion || '');
-    const tit = (h.titulares || []).map((t) => [titCorto(t.nombre), t.autor || '', t.imaginero && iIdx.has(imagSlug(t.imaginero)) ? iIdx.get(imagSlug(t.imaginero)) : -1]);
+    // el año de fundación solo si el texto empieza por él («1590, resultado de la fusión…»); «Siglo XVI (…reorganizada en 1921)» no da año
+    const fa = /^\s*(1[2-9]\d\d|20[0-2]\d)\b/.exec(h.fundacion || '');
+    const tit = (h.titulares || []).map((t) => [titCorto(t.nombre), t.autor || '', t.imaginero && iIdx.has(imagSlug(t.imaginero)) ? iIdx.get(imagSlug(t.imaginero)) : -1, t.atrib || /atrib/i.test(t.autor || '') ? 1 : 0]);
     const ac = h.acompanamiento && h.acompanamiento.pasos || [];
     const bandas = [...new Set(ac.length ? ac.flatMap((p) => p.bandas.map((b) => b.nombre)) : (h.bandas_slugs || []).map((s) => BANDA[s] && BANDA[s].nombre).filter(Boolean))];
     return [h.slug, h.nombre, h.ciudad, h.dia, hhmmJ(h.hora), h.sede || '', fa ? +fa[1] : 0, tit, bandas, fotoDe(h), nazDe(h, k), rutaDe(h), h.orden || 0, (h.salidas || []).length ? 1 : 0];
   });
   // marchas dedicadas: hasta cuatro por hermandad (las que tienen ficha), para no cargar las 10.000 del catálogo
-  const m = []; for (const h of D.hermandades) (h.marchas || []).filter((x) => x.autor && x.titulo && x.est && x.est !== 'sin-verificar').map((x) => [x.titulo, x.autor, x.anio || '', h.slug, MARCHA_SLUG.get(h.slug + '|' + x.titulo + '|' + (x.autor || '')) || '']).sort((a, b) => (b[4] ? 1 : 0) - (a[4] ? 1 : 0)).slice(0, 4).forEach((x) => m.push(x));
-  const ci = Object.fromEntries(D.capitales.filter((c) => c.cifra && c.cifra.n).map((c) => [c.slug, [c.cifra.n, c.cifra.nombre || 'hermandades', /^(Agrupaci|Real Federaci|Federaci|Junta|Uni)/.test((c.cifra.fuente || [])[0] || '') ? 'la ' + c.cifra.fuente[0] : 'el ' + ((c.cifra.fuente || [])[0] || 'organismo oficial'), c.cifra.texto || '']]));
-  const json = JSON.stringify({ v: 1, caps: D.capitales.map((c) => [c.slug, c.nombre, c.color]), ci, I: D.imagineros.map((i) => [i.nombre, i.slug]), h: hs, m, fo, naz, nd, ru });
+  const m = []; for (const h of D.hermandades) (h.marchas || []).filter((x, _, todas) => x.autor && x.titulo && x.est && x.est !== 'sin-verificar' && todas.filter((y) => y.titulo.toLowerCase() === x.titulo.toLowerCase()).length === 1).map((x) => [x.titulo, x.autor, x.anio || '', h.slug, MARCHA_SLUG.get(h.slug + '|' + x.titulo + '|' + (x.autor || '')) || '']).sort((a, b) => (b[4] ? 1 : 0) - (a[4] ? 1 : 0)).slice(0, 4).forEach((x) => m.push(x));
+  const ci = Object.fromEntries(D.capitales.filter((c) => c.cifra && c.cifra.n).map((c) => [c.slug, [c.cifra.n, c.cifra.nombre || 'hermandades', c.cifra.corto || '', c.cifra.texto || '']]));
+  // huella corta (5 letras) de TODOS los títulos dedicados a cada hermandad: para que ninguna opción mala esté también dedicada a ella
+  const normJ = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const h5 = (t) => { let x = 2166136261; for (const ch of normJ(t)) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619); } return ((x >>> 0) % 60466176).toString(36).padStart(5, '0'); };
+  const dt = Object.fromEntries(D.hermandades.filter((h) => (h.marchas || []).length).map((h) => [h.slug, [...new Set(h.marchas.map((x) => h5(x.titulo)))].join('')]));
+  const json = JSON.stringify({ v: 1, caps: D.capitales.map((c) => [c.slug, c.nombre, c.color]), ci, I: D.imagineros.map((i) => [i.nombre, i.slug]), h: hs, m, dt, fo, naz, nd, ru });
   write('data/juegos.json', json);
   return createHash('sha256').update(json).digest('hex').slice(0, 10);
 }

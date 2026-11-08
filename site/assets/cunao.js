@@ -718,7 +718,8 @@
     // la más antigua de una capital, por el año de fundación que dan las fichas (solo las que traen año)
     function respAntigua(c) {
       const r = Resp(); ctx.ciudad = c; ctx.intent = 'antigua';
-      const l = H.filter((h) => h.c === c && /\b\d{4}\b/.test(h.f || '')).map((h) => ({ h, y: +/\b(\d{4})\b/.exec(h.f)[1] })).sort((a, b) => a.y - b.y);
+      // solo las fichas cuya fundación empieza por el año: «Siglo XVI (…reorganizada en 1921)» no se compara por 1921
+      const l = H.filter((h) => h.c === c && /^\s*\d{4}\b/.test(h.f || '')).map((h) => ({ h, y: +/^\s*(\d{4})\b/.exec(h.f)[1] })).sort((a, b) => a.y - b.y);
       if (!l.length) { P(r, 'De ' + nombreCiudad(c) + ' no tengo años de fundación con los que compararlas.'); return cerrar(r); }
       P(r, 'Por el año de fundación que dan sus fichas, la más antigua de ' + nombreCiudad(c) + ' es ' + nom(l[0].h) + ' (' + l[0].y + '). Las siguientes:');
       LI(r, l.slice(1, 5).map((x) => ({ x: x.h.n, href: L.herm(x.h), sub: String(x.y) })));

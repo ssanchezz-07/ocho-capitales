@@ -38,10 +38,15 @@
     }
     function nom(h, prep) { const [a, n] = articulo(h); return prep === 'de' && a === 'el' ? 'del ' + n : prep === 'a' && a === 'el' ? 'al ' + n : (prep ? prep + ' ' : '') + (a ? a + ' ' : '') + n; }
     const Nom = (h) => cap1(nom(h));
+    const V = (h, sing, plur) => (/^l[oa]s$/.test(articulo(h)[0]) ? plur : sing);
     const conCap = (h, prep) => nom(h, prep) + ' (' + CAP.get(h.c).n + ')';
     const ficha = (h) => ['Ver la ficha ' + nom(h, 'de'), BASE + 'hermandad/' + h.s + '/'];
     const M = (J.m || []).map((r) => ({ t: r[0], a: r[1], y: r[2], h: POR.get(r[3]) || null, s: r[4] })).filter((m) => m.h && m.a);
     M.forEach((m) => { m.k = norm(m.t); m.ka = norm(m.a); });
+    // todos los títulos dedicados a cada hermandad (huella de 5 letras, data/juegos.json «dt»), no solo los de la muestra
+    const h5 = (t) => { let x = 2166136261; for (const ch of norm(t)) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619); } return ((x >>> 0) % 60466176).toString(36).padStart(5, '0'); };
+    const DT = Object.fromEntries(Object.entries(J.dt || {}).map(([s, v]) => [s, new Set(v.match(/.{5}/g) || [])]));
+    const dedicadaA = (slug, t) => !!(DT[slug] && DT[slug].has(h5(t)));
     const DEDIC = new Set(M.map((m) => m.k + '|' + m.h.s)), POR_TIT = new Map(); M.forEach((m) => { if (!POR_TIT.has(m.k)) POR_TIT.set(m.k, []); POR_TIT.get(m.k).push(m); });
 
     // ---- utilidades sobre el azar ----
@@ -55,6 +60,12 @@
       return { op, ok: op.indexOf(buena) };
     }
     const deCap = (c) => H.filter((h) => h.c === c);
+    // dos nombres que son el mismo (o comparten persona): «Perfecto Artola» y «Perfecto Artola Prats»; «Banda de Música del Maestro Tejera»
+    // y «Banda de Música Maestro Tejera»; «A y B» y «B»
+    const VACIAS = new Set('de del la las el los y banda bandas musica municipal agrupacion asociacion cultural musico sociedad filarmonica juvenil cornetas tambores'.split(' '));
+    const tk = (s) => new Set(norm(s).split(' ').filter((w) => w && !VACIAS.has(w)));
+    const contiene = (a, b) => { for (const w of b) if (!a.has(w)) return false; return true; };
+    const mismo = (a, b) => { const x = tk(a), y = tk(b); if (!x.size || !y.size) return false; if (contiene(x, y) || contiene(y, x)) return true; const pa = norm(a).split(/ y |,/).map((s) => s.trim()).filter(Boolean), pb = norm(b).split(/ y |,/).map((s) => s.trim()).filter(Boolean); return pa.some((p) => pb.some((q) => { const u = tk(p), v = tk(q); return u.size && v.size && (contiene(u, v) || contiene(v, u)); })); };
 
     // ================= preguntas del Trivial =================
     // Cada generador devuelve { cat, q, op, ok, explica, enlace, media? } o null si con esa semilla no sale una buena.
@@ -66,8 +77,9 @@
       },
       dia(z, f) {
         const l = H.filter((h) => !h.x && DIAS.indexOf(h.d) >= 0 && (!f.c || h.c === f.c)); if (!l.length) return null;
-        const h = z.pick(l), o = opciones(z, h.d, DIAS.filter((d) => d !== h.d && d !== 'Jueves Santo y Madrugada' && d !== 'Vísperas')); if (!o) return null;
-        return { cat: 'Jornadas', q: '¿Qué día sale ' + conCap(h) + '?', ...o, explica: Nom(h) + ' sale ' + artDia(h.d) + (h.hora ? ' a las ' + h.hora : '') + '.', enlace: ficha(h), h: h.s };
+        const SOLAPA = { 'Jueves Santo y Madrugada': ['Jueves Santo', 'Madrugá', 'Viernes Santo'], 'Madrugá': ['Viernes Santo', 'Jueves Santo'], 'Viernes Santo': ['Madrugá'], 'Jueves Santo': ['Madrugá'], 'Viernes de Dolores': ['Sábado de Pasión'], 'Sábado de Pasión': ['Viernes de Dolores'] };
+        const h = z.pick(l), o = opciones(z, h.d, DIAS.filter((d) => d !== h.d && d !== 'Jueves Santo y Madrugada' && d !== 'Vísperas' && (SOLAPA[h.d] || []).indexOf(d) < 0)); if (!o) return null;
+        return { cat: 'Jornadas', q: '¿Qué día ' + V(h, 'sale ', 'salen ') + conCap(h) + '?', ...o, explica: Nom(h) + V(h, ' sale ', ' salen ') + artDia(h.d) + (h.hora ? ' a las ' + h.hora : '') + '.', enlace: ficha(h), h: h.s };
       },
       hora(z, f) {
         const l = H.filter((h) => h.hora && (!f.c || h.c === f.c)); if (!l.length) return null;
@@ -75,18 +87,18 @@
         // horas de otras cofradías de esa jornada, a más de 25 minutos de la buena (que no se confundan)
         const malas = H.filter((x) => x !== h && x.c === h.c && x.d === h.d && x.hora && Math.abs(minutos(x.hora) - v) >= 25).map((x) => x.hora);
         const o = opciones(z, h.hora, malas); if (!o) return null;
-        return { cat: 'Horarios', q: '¿A qué hora sale ' + conCap(h) + ' ' + artDia(h.d) + '?', ...o, explica: 'Sale a las ' + h.hora + ', según el último programa publicado.', enlace: ficha(h), h: h.s };
+        return { cat: 'Horarios', q: '¿A qué hora ' + V(h, 'sale ', 'salen ') + conCap(h) + ' ' + artDia(h.d) + '?', ...o, explica: V(h, 'Sale', 'Salen') + ' a las ' + h.hora + ', según el último programa publicado.', enlace: ficha(h), h: h.s };
       },
       sede(z, f) {
         const l = H.filter((h) => h.se && (!f.c || h.c === f.c)); if (!l.length) return null;
         const h = z.pick(l), malas = deCap(h.c).filter((x) => x.se && norm(x.se) !== norm(h.se)).map((x) => x.se);
         const o = opciones(z, h.se, malas); if (!o) return null;
-        return { cat: 'Templos', q: '¿Desde qué templo sale ' + conCap(h) + '?', ...o, explica: 'Sale desde ' + h.se + '.', enlace: ficha(h), h: h.s };
+        return { cat: 'Templos', q: '¿En qué templo tiene su sede ' + conCap(h) + '?', ...o, explica: 'Su sede es ' + h.se + '.', enlace: ficha(h), h: h.s };
       },
       imaginero(z, f) {
-        const l = []; H.forEach((h) => { if (!f.c || h.c === f.c) h.t.forEach((t) => { if (t[2] >= 0 && I[t[2]]) l.push([h, t]); }); }); if (!l.length) return null;
-        const [h, t] = z.pick(l), suyos = new Set(h.t.filter((x) => x[2] >= 0).map((x) => x[2]));
-        const malas = I.map((x, i) => [x, i]).filter(([, i]) => !suyos.has(i)).map(([x]) => x[0]);
+        const l = []; H.forEach((h) => { if (!f.c || h.c === f.c) h.t.forEach((t) => { if (t[2] >= 0 && I[t[2]] && !t[3]) l.push([h, t]); }); }); if (!l.length) return null;
+        const [h, t] = z.pick(l), suyos = new Set(h.t.filter((x) => x[2] >= 0).map((x) => x[2])), autoria = norm(h.t.map((x) => x[1]).join(' '));
+        const malas = I.map((x, i) => [x, i]).filter(([x, i]) => !suyos.has(i) && autoria.indexOf(norm(x[0])) < 0 && !norm(x[0]).split(' ').filter((w) => w.length > 4).some((w) => autoria.split(' ').indexOf(w) >= 0 && autoria.indexOf(norm(x[0]).split(' ').slice(-1)[0]) >= 0)).map(([x]) => x[0]);
         const o = opciones(z, I[t[2]][0], malas); if (!o) return null;
         return { cat: 'Imagineros', q: '¿Quién talló a ' + t[0] + ', ' + conCap(h, 'de') + '?', ...o, explica: t[0] + ': ' + (t[1] || I[t[2]][0]) + '.', enlace: ['Ver a ' + I[t[2]][0], BASE + 'imaginero/' + I[t[2]][1] + '/'], h: h.s };
       },
@@ -101,20 +113,20 @@
         const l = H.filter((h) => h.b.length && (!f.c || h.c === f.c)); if (!l.length) return null;
         const h = z.pick(l), suyas = new Set(h.b.map(norm));
         const malas = []; H.forEach((x) => x.b.forEach((b) => { if (!suyas.has(norm(b))) malas.push(b); }));
-        const o = opciones(z, z.pick(h.b), malas); if (!o) return null;
+        const o = opciones(z, z.pick(h.b), malas.filter((b) => !h.b.some((x) => mismo(x, b)))); if (!o) return null;
         return { cat: 'Bandas', q: '¿Cuál de estas bandas acompaña ' + conCap(h, 'a') + '?', ...o, explica: 'Con ' + nom(h) + ' van: ' + h.b.join(' · ') + '.', enlace: ficha(h), h: h.s };
       },
       compositor(z, f) {
         const l = M.filter((m) => !f.c || m.h.c === f.c); if (!l.length) return null;
         const m = z.pick(l), mismos = new Set(POR_TIT.get(m.k).map((x) => x.ka));
-        const malas = [...new Set(M.map((x) => x.a))].filter((a) => !mismos.has(norm(a)));
+        const malas = [...new Set(M.map((x) => x.a))].filter((a) => !mismos.has(norm(a)) && ![...POR_TIT.get(m.k)].some((x) => mismo(x.a, a)));
         const o = opciones(z, m.a, malas); if (!o) return null;
         return { cat: 'Marchas', q: '¿Quién compuso «' + m.t + '», dedicada ' + conCap(m.h, 'a') + '?', ...o, explica: '«' + m.t + '» es de ' + m.a + (m.y ? ' (' + m.y + ')' : '') + '.', enlace: m.s ? ['Ver la marcha', BASE + 'marcha/' + m.s + '/'] : ficha(m.h), h: m.h.s };
       },
       dedicada(z, f) {
         const l = M.filter((m) => !f.c || m.h.c === f.c); if (!l.length) return null;
         const m = z.pick(l), conEse = new Set(POR_TIT.get(m.k).map((x) => x.h.s));
-        const malas = deCap(m.h.c).filter((h) => !conEse.has(h.s)).map((h) => h.n);
+        const malas = deCap(m.h.c).filter((h) => !conEse.has(h.s) && !dedicadaA(h.s, m.t)).map((h) => h.n);
         const o = opciones(z, m.h.n, malas); if (!o) return null;
         return { cat: 'Marchas', q: '«' + m.t + '», de ' + m.a + ', está dedicada a una cofradía de ' + CAP.get(m.h.c).n + '. ¿A cuál?', ...o, explica: 'Está dedicada ' + conCap(m.h, 'a') + '.', enlace: m.s ? ['Ver la marcha', BASE + 'marcha/' + m.s + '/'] : ficha(m.h), h: m.h.s };
       },
@@ -123,25 +135,28 @@
         const c = z.pick(cs), ci = J.ci[c[0]], n = ci[0];
         const malas = [n - 9, n - 6, n - 4, n + 3, n + 5, n + 8, n + 12].filter((x) => x > 5).map(String);
         const o = opciones(z, String(n), malas); if (!o) return null;
-        return { cat: 'Cifras', q: '¿Cuántas ' + ci[1] + ' tiene ' + c[1] + ' (contando las de Vísperas)?', ...o, explica: ci[3] ? cap1(ci[3]) + '.' : c[1] + ': ' + n + ' ' + ci[1] + '.', enlace: ['Semana Santa de ' + c[1], BASE + 'semana-santa/' + c[0] + '/'] };
+        return { cat: 'Cifras', q: '¿Cuántas ' + ci[1] + ' tiene ' + c[1] + '?', ...o, explica: c[1] + ' tiene ' + (ci[2] || n + ' ' + ci[1]) + '.', enlace: ['Semana Santa de ' + c[1], BASE + 'semana-santa/' + c[0] + '/'] };
       },
     };
     const NIVEL = { facil: ['capital', 'dia', 'cifra', 'capital', 'dia'], media: ['hora', 'sede', 'antigua', 'dedicada', 'dia'], cofrade: ['imaginero', 'banda', 'compositor', 'dedicada', 'hora', 'antigua'] };
     NIVEL.mezcla = ['capital', 'dia', 'hora', 'sede', 'imaginero', 'antigua', 'banda', 'compositor', 'dedicada', 'cifra'];
 
     // ================= ¿Qué hermandad es? (por su nazareno, su titular o la forma de su recorrido) =================
+    // dos nazarenos que se ven casi iguales (mismas prendas y colores a menos de 60 de distancia en RGB): no van juntos en la misma pregunta
+    const colores = (i) => (J.naz[i].match(/#[0-9a-f]{6}/gi) || []).map((c) => [1, 3, 5].map((k) => parseInt(c.substr(k, 2), 16)));
+    const nazParecidos = (a, b) => { const x = colores(a), y = colores(b); return x.length === y.length && x.every((c, k) => Math.hypot(c[0] - y[k][0], c[1] - y[k][1], c[2] - y[k][2]) < 60); };
     function adivina(z, f, modo) {
       const campo = { naz: 'nz', foto: 'fo', ruta: 'ru' }[modo];
       const l = H.filter((h) => h[campo] >= 0 && h[campo] != null && (!f.c || h.c === f.c)); if (!l.length) return null;
       const h = z.pick(l);
       // las otras tres, de la misma capital (y de la misma jornada si se puede, que se parezcan); con su propio dibujo distinto
       // por el nazareno, solo otras con su hábito conocido y distinto: si no, podría valer más de una
-      let cand = deCap(h.c).filter((x) => x !== h && sinArt(x.n) !== sinArt(h.n) && !(modo === 'naz' && !(x.nz >= 0 && x.nz !== h.nz)));
+      let cand = deCap(h.c).filter((x) => x !== h && sinArt(x.n) !== sinArt(h.n) && !(modo === 'naz' && !(x.nz >= 0 && x.nz !== h.nz && !nazParecidos(x.nz, h.nz))));
       const mismoDia = cand.filter((x) => x.d === h.d); if (mismoDia.length >= 3 && modo !== 'naz') cand = mismoDia;
       const o = opciones(z, h.n, cand.map((x) => x.n)); if (!o) return null;
       const QT = { naz: '¿De qué cofradía de ' + CAP.get(h.c).n + ' es este nazareno?', foto: '¿De qué cofradía de ' + CAP.get(h.c).n + ' es esta imagen?', ruta: 'Este es el recorrido de una cofradía de ' + CAP.get(h.c).n + (modo === 'ruta' && cand === mismoDia ? ' ' + artDia(h.d) : '') + '. ¿De cuál?' };
       const fo = modo === 'foto' ? J.fo[h.fo] : null;
-      return { cat: { naz: 'Nazarenos', foto: 'Titulares', ruta: 'Recorridos' }[modo], q: QT[modo], ...o, media: { k: modo, i: h[campo], color: CAP.get(h.c).color }, explica: modo === 'naz' ? 'Es el hábito ' + conCap(h, 'de') + ', dibujado con los colores que da su ficha.' : modo === 'ruta' ? 'Es el recorrido ' + conCap(h, 'de') + ' (último itinerario publicado). El punto marca la salida y el rombo, la carrera oficial.' : 'Es ' + conCap(h) + '.', credito: fo ? { autor: fo[1], licencia: fo[2], url: fo[3] } : null, enlace: ficha(h), h: h.s };
+      return { cat: { naz: 'Nazarenos', foto: 'Titulares', ruta: 'Recorridos' }[modo], q: QT[modo], ...o, media: { k: modo, i: h[campo], color: CAP.get(h.c).color }, explica: modo === 'naz' ? 'Es el hábito ' + conCap(h, 'de') + ', dibujado con los colores que da su ficha.' : modo === 'ruta' ? 'Es el recorrido ' + conCap(h, 'de') + ' (último itinerario publicado). El punto marca la salida' + (J.ru[h.ru] && J.ru[h.ru].length > 3 ? ' y el rombo, la carrera oficial.' : '.') : 'Es ' + conCap(h) + '.', credito: fo ? { autor: fo[1], licencia: fo[2], url: fo[3] } : null, enlace: ficha(h), h: h.s };
     }
 
     // ================= ¿De qué capital es? (ocho pistas, de la más difícil a la más fácil) =================
@@ -152,7 +167,7 @@
       for (let k = 0; k < 20; k++) {
         const h = z.pick(l), P_ = [];
         if (h.f > 1000) P_.push('Se fundó en ' + h.f + '.');
-        h.t.forEach((t) => { if (t[2] >= 0 && I[t[2]] && !delata(t[0])) P_.push('Uno de sus titulares es obra de ' + I[t[2]][0] + '.'); });
+        h.t.forEach((t) => { if (t[2] >= 0 && I[t[2]] && !delata(t[0])) P_.push('Uno de sus titulares ' + (t[3] ? 'se atribuye a ' : 'es obra de ') + I[t[2]][0] + '.'); });
         if (h.b.length && !delata(h.b[0])) P_.push('La acompaña ' + h.b[0] + '.');
         h.t.forEach((t) => { if (!delata(t[0])) P_.push('Uno de sus titulares: ' + t[0] + '.'); });
         if (h.hora) P_.push('Sale ' + artDia(h.d) + ' a las ' + h.hora + '.'); else P_.push('Sale ' + artDia(h.d) + '.');
@@ -183,12 +198,12 @@
         return { cat: 'El intruso', q: 'En ' + CAP.get(c).n + ', tres salen ' + artDia(d) + ' y una no. ¿Cuál?', op: op.map((h) => h.n), ok: op.indexOf(fuera), explica: Nom(fuera) + ' sale ' + artDia(fuera.d) + '.', enlace: ficha(fuera), h: fuera.s };
       }
       // tres titulares del mismo imaginero y uno de otro
-      const por = new Map(); H.forEach((h) => { if (!f.c || h.c === f.c) h.t.forEach((t) => { if (t[2] >= 0) { if (!por.has(t[2])) por.set(t[2], []); por.get(t[2]).push([h, t]); } }); });
+      const por = new Map(); H.forEach((h) => { if (!f.c || h.c === f.c) h.t.forEach((t) => { if (t[2] >= 0 && !t[3]) { if (!por.has(t[2])) por.set(t[2], []); por.get(t[2]).push([h, t]); } }); });
       const ims = [...por.entries()].filter(([, l]) => new Set(l.map((x) => x[0].s)).size >= 3); if (!ims.length) return null;
       const [i, obras] = z.pick(ims), dentro = []; for (const x of z.mezcla(obras)) if (!dentro.some((y) => y[0] === x[0])) { dentro.push(x); if (dentro.length === 3) break; }
-      const fuera = z.pick(H.filter((h) => (!f.c || h.c === f.c) && !dentro.some((y) => y[0] === h) && h.t.some((t) => t[2] >= 0 && t[2] !== i) && !h.t.some((t) => t[2] === i)));
+      const fuera = z.pick(H.filter((h) => (!f.c || h.c === f.c) && !dentro.some((y) => y[0] === h) && h.t.some((t) => t[2] >= 0 && t[2] !== i && !t[3]) && !h.t.some((t) => t[2] === i || norm(t[1]).indexOf(norm(I[i][0])) >= 0)));
       if (!fuera) return null;
-      const tf = fuera.t.find((t) => t[2] >= 0 && t[2] !== i), rot = (t, h) => t + ' · ' + (unico(h) ? h.n : h.n + ' (' + CAP.get(h.c).n + ')'), items = dentro.map((x) => [rot(x[1][0], x[0]), x[0]]).concat([[rot(tf[0], fuera), fuera]]), op = z.mezcla(items);
+      const tf = fuera.t.find((t) => t[2] >= 0 && t[2] !== i && !t[3]), rot = (t, h) => t + ' · ' + (unico(h) ? h.n : h.n + ' (' + CAP.get(h.c).n + ')'), items = dentro.map((x) => [rot(x[1][0], x[0]), x[0]]).concat([[rot(tf[0], fuera), fuera]]), op = z.mezcla(items);
       return { cat: 'El intruso', q: 'Tres son obra de ' + I[i][0] + ' y una no. ¿Cuál?', op: op.map((x) => x[0]), ok: op.findIndex((x) => x[1] === fuera), explica: tf[0] + ' es de ' + I[tf[2]][0] + '.', enlace: ficha(fuera), h: fuera.s };
     }
 
@@ -210,7 +225,7 @@
       // las otras: del mismo compositor (si tiene) o de la misma capital; ninguna dedicada a esa cofradía
       let malas = M.filter((x) => x.a === m.a && x.h !== m.h).map((x) => x.t);
       if (malas.length < 3) malas = malas.concat(M.filter((x) => x.h.c === m.h.c && x.h !== m.h).map((x) => x.t));
-      malas = malas.filter((t) => !DEDIC.has(norm(t) + '|' + m.h.s));
+      malas = malas.filter((t) => !DEDIC.has(norm(t) + '|' + m.h.s) && !dedicadaA(m.h.s, t));
       const o = opciones(z, m.t, malas); if (!o) return null;
       return { cat: 'Marchas', q: 'La compuso ' + m.a + (m.y ? ' en ' + m.y : '') + ' y está dedicada ' + conCap(m.h, 'a') + '. ¿Cuál es?', ...o, explica: '«' + m.t + '», de ' + m.a + '.', enlace: m.s ? ['Ver la marcha', BASE + 'marcha/' + m.s + '/'] : ficha(m.h), h: m.h.s };
     }
@@ -218,7 +233,7 @@
     // ================= partidas =================
     const JUEGOS = {
       trivial: { n: 10, gen: (z, f) => G[z.pick(NIVEL[f.nivel] || NIVEL.mezcla)](z, f) },
-      adivina: { n: 8, gen: (z, f) => adivina(z, f, f.modo && f.modo !== 'mezcla' ? f.modo : z.pick(['naz', 'foto', 'ruta', 'ruta', 'naz'])) },
+      adivina: { n: 8, gen: (z, f) => adivina(z, f, f.modo && f.modo !== 'mezcla' && !(f.modo === 'foto' && f.sinRed) ? f.modo : z.pick(f.sinRed ? ['naz', 'ruta'] : ['naz', 'foto', 'ruta', 'ruta', 'naz'])) },
       pistas: { n: 5, gen: pistas },
       intruso: { n: 8, gen: intruso },
       antes: { n: 5, gen: quienAntes },
@@ -297,6 +312,9 @@
   const NO = ['Uy, casi. Bueno, casi no: era otra.', 'Esa te la apunto para la próxima, ¿eh?', 'No pasa nada: hasta el mejor costalero mete el pie.', 'Frío, frío. Mira la ficha y aprendes.', 'Te ha pillado la bulla, cuñao.', 'Esa no. Pero tranquilo, que queda Semana Santa.'];
   const FIN = [[1, 'Pleno. Tú no esperas a la cofradía: la cofradía te espera a ti.'], [0.8, 'Muy bien, cuñao. Casi me quitas el puesto.'], [0.5, 'Aprobado justo. Un par de tardes más de bulla y lo bordas.'], [0.25, 'Regulín. Date una vuelta por las fichas y me lo vuelves a intentar.'], [0, 'Tú has venido por el ambiente, ¿verdad? No pasa nada, aquí se aprende.']];
   const al = (l) => l[Math.floor(Math.random() * l.length)];
+  // región viva fija (fuera de lo que se repinta): lo que se escribe aquí lo leen los lectores de pantalla
+  const vivoEl = el('p', 'oc-sr'); vivoEl.setAttribute('aria-live', 'polite'); raizEl.after(vivoEl);
+  const vivo = (t) => { vivoEl.textContent = ''; setTimeout(() => { vivoEl.textContent = t; }, 60); };
   const INFO = {
     reto: ['El reto de hoy', 'Cinco preguntas, las mismas para todo el mundo. Vuelve mañana y no pierdas la racha.'],
     trivial: ['El Trivial de las Ocho', 'Diez preguntas de horarios, templos, imagineros, bandas y marchas. Tú eliges capital y nivel.'],
@@ -353,7 +371,7 @@
   function media(m) {
     const fig = el('figure', 'oc-jg-media is-' + m.k);
     if (m.k === 'naz') { fig.style.setProperty('--c', m.color); fig.innerHTML = '<svg viewBox="38 16 164 532" role="img" aria-label="Nazareno con los colores de su hábito">' + J.naz[m.i].replace(/§(\d+)/g, (x, n) => J.nd[+n]) + '</svg>'; }
-    else if (m.k === 'foto') { const im = el('img'); im.src = BASE + J.fo[m.i][0]; im.alt = 'Imagen titular de la cofradía que hay que adivinar'; im.decoding = 'async'; fig.appendChild(im); }
+    else if (m.k === 'foto') { const im = el('img'); im.src = BASE + J.fo[m.i][0]; im.alt = 'Imagen titular de la cofradía que hay que adivinar'; im.decoding = 'async'; fig.appendChild(im); const cr = J.fo[m.i]; fig.appendChild(el('figcaption', 'oc-jg-leyenda', 'Foto: ' + cr[1] + (cr[2] ? ' · ' + cr[2] : ''))); im.addEventListener('error', () => { im.replaceWith(el('p', 'oc-jg-sinfoto', 'La foto no carga (¿sin conexión?). Puedes contestar igual o pasar a la siguiente.')); }); }
     else if (m.k === 'ruta') { fig.style.setProperty('--c', m.color); fig.innerHTML = '<svg viewBox="-6 -6 112 112" role="img" aria-label="Forma del recorrido de la cofradía"><path class="oc-jg-ruta" d="' + J.ru[m.i][0] + '"/><circle class="oc-jg-salida" cx="' + J.ru[m.i][1] + '" cy="' + J.ru[m.i][2] + '" r="3.2"/>' + (J.ru[m.i].length > 3 ? '<rect class="oc-jg-co" x="' + (J.ru[m.i][3] - 2.6) + '" y="' + (J.ru[m.i][4] - 2.6) + '" width="5.2" height="5.2" transform="rotate(45 ' + J.ru[m.i][3] + ' ' + J.ru[m.i][4] + ')"/>' : '') + '</svg>'; fig.appendChild(el('figcaption', 'oc-jg-leyenda', J.ru[m.i].length > 3 ? '● salida · ◆ carrera oficial' : '● salida')); }
     return fig;
   }
@@ -361,10 +379,10 @@
     if (k === 'sopa') return jugarSopa(f);
 
     cargar().then(() => {
-      const ps = motor.partida(k, f.seed, f);
+      const ps = motor.partida(k, f.seed, Object.assign({ sinRed: navigator.onLine === false }, f));
       if (!ps.length) { pantalla(cuñao('Con esa capital no me salen preguntas de este juego todavía. Prueba con otra.'), volver()); return; }
       const est = { k, f, ps, i: 0, ok: 0, res: [], puntos: 0 };
-      try { history.pushState({ jg: 1 }, '', location.pathname + '?j=' + k); } catch (e) { }
+      try { history.pushState({ jg: 1 }, '', location.pathname + '#j=' + k); } catch (e) { }
       pregunta(est);
     }).catch(() => pantalla(cuñao('No me llegan las preguntas, cuñao. ¿Tienes conexión? Si ya habías entrado antes, recarga.'), volver()));
   }
@@ -373,7 +391,7 @@
     cargar().then(() => {
       const S = motor.sopa(f.seed, f);
       if (!S) { pantalla(cuñao('Con esa capital no me sale la sopa, cuñao. Prueba con otra.'), volver()); return; }
-      try { history.pushState({ jg: 1 }, '', location.pathname + '?j=sopa'); } catch (e) { }
+      try { history.pushState({ jg: 1 }, '', location.pathname + '#j=sopa'); } catch (e) { }
       const w = el('div', 'oc-jg-q'), t0 = Date.now();
       const cab = el('p', 'oc-jg-prog'); cab.appendChild(el('span', null, 'Sopa de letras · ' + S.n)); const cuenta = el('span', null, '0 de ' + S.palabras.length); cab.appendChild(cuenta); w.appendChild(cab);
       w.appendChild(el('h2', 'oc-jg-pregunta', 'Encuentra ' + S.palabras.length + ' cofradías de ' + S.n + '. Toca la primera letra y luego la última.'));
@@ -429,9 +447,10 @@
       if (p.pistas) w.querySelector('.oc-jg-mas').hidden = true;
       const pts = acierto ? (p.pistas ? Math.max(1, 9 - usadas) : 1) : 0;
       est.puntos += pts; if (acierto) est.ok++; est.res.push(acierto);
-      const fb = el('div', 'oc-jg-fb ' + (acierto ? 'is-ok' : 'is-mal')); fb.setAttribute('role', 'status');
+      const fb = el('div', 'oc-jg-fb ' + (acierto ? 'is-ok' : 'is-mal'));
       fb.appendChild(el('p', 'oc-jg-fb-t', (acierto ? al(SI) : al(NO)) + (p.pistas && acierto ? ' (+' + pts + ')' : '')));
       fb.appendChild(el('p', null, p.explica));
+      vivo((acierto ? 'Bien. ' : 'No. ') + p.explica);
       if (p.credito) { const c = el('p', 'oc-jg-cred'); const a = el('a', null, 'Foto: ' + p.credito.autor + (p.credito.licencia ? ' · ' + p.credito.licencia : '')); a.href = p.credito.url; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); fb.appendChild(c); }
       const acc = el('div', 'oc-jg-acc');
       if (p.enlace) { const a = el('a', 'oc-jg-link', p.enlace[0]); a.href = p.enlace[1]; acc.appendChild(a); }
@@ -467,7 +486,7 @@
     // Reta a un amigo: un enlace con la misma semilla; sin cuentas ni datos personales
     const q = new URLSearchParams({ j: est.k, s: String(est.f.seed), p: String(est.ok) }); if (est.f.c) q.set('c', est.f.c); if (est.f.nivel && est.k === 'trivial') q.set('n', est.f.nivel); if (est.f.modo && est.k === 'adivina') q.set('m', est.f.modo);
     if (est.k === 'reto') q.set('d', hoyISO());
-    const enlace = location.origin + BASE + 'juegos/?' + q.toString();
+    const enlace = location.origin + BASE + 'juegos/#' + q.toString();
     const texto = (est.k === 'reto' ? 'Reto cofrade de hoy en Ocho Capitales: ' : INFO[est.k][0] + ' en Ocho Capitales: ') + est.ok + ' de ' + n + ' ' + est.res.map((x) => (x ? '🟩' : '🟥')).join('') + '. ¿Me superas?';
     const acc = el('div', 'oc-jg-acc');
     const wa = el('a', 'oc-btn oc-jg-wa', 'Reta a un amigo por WhatsApp'); wa.href = 'https://wa.me/?text=' + encodeURIComponent(texto + ' ' + enlace); wa.target = '_blank'; wa.rel = 'noopener'; acc.appendChild(wa);
@@ -480,12 +499,13 @@
 
   // ---------- entrada: menú, juego directo (?j=) o reto de un amigo (?j=…&s=…&p=…) ----------
   addEventListener('popstate', () => { if (!history.state) cargar().then(menu); });
-  const qs = new URLSearchParams(location.search), j = qs.get('j');
+  // los parámetros van tras «#» (y se siguen entendiendo los enlaces antiguos con «?»)
+  const qs = new URLSearchParams(location.hash.slice(1) || location.search), j = qs.get('j');
   cargar().then(() => {
     if (j && INFO[j] && qs.get('s')) {
       const reto = j === 'reto', d = qs.get('d');
       // el reto diario de otro día ya no cuenta para la racha: se juega como partida suelta con su semilla
-      const f = { seed: reto && d ? motor.semillaDia(d) : +qs.get('s') >>> 0, c: qs.get('c') || '', nivel: qs.get('n') || 'mezcla', modo: qs.get('m') || 'mezcla', rival: qs.get('p') };
+      const f = { seed: reto && d ? motor.semillaDia(d) : +qs.get('s') >>> 0, c: qs.get('c') || '', nivel: qs.get('n') || 'mezcla', modo: qs.get('m') || 'mezcla', rival: /^\d{1,2}$/.test(qs.get('p') || '') && +qs.get('p') <= 10 ? +qs.get('p') : null };
       f.noCuenta = reto && d !== hoyISO(); const k = j;
       pantalla(cuñao('Te han retado, cuñao' + (f.rival != null ? ': tu colega sacó ' + f.rival + '. ' : '. ') + 'Mismas preguntas, a ver quién sabe más.'), (() => { const b = el('button', 'oc-btn', 'Acepto el reto'); b.type = 'button'; b.addEventListener('click', () => jugar(k, f)); return b; })(), volver());
     } else if (j && INFO[j]) (j === 'reto' ? jugar('reto', { seed: motorSemilla() }) : opcionesJuego(j));

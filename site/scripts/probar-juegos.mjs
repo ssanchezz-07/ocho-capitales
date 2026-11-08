@@ -30,8 +30,18 @@ const bandasDe = (h) => { const ac = h.acompanamiento && h.acompanamiento.pasos 
 const MU = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'tools', 'sources', 'marchas.json'), 'utf8')).marchas;
 const MDED = new Map(); MU.forEach((m) => { const d = m.dedicatoria; if (d && d.hermandad && d.estado !== 'sin-verificar') { if (!MDED.has(d.hermandad)) MDED.set(d.hermandad, []); MDED.get(d.hermandad).push([norm(m.titulo), norm(m.autor)]); } });
 const marchasDe = (h) => MDED.get(h.slug) || [];
-const fundacion = (h) => { const x = /\b(1[2-9]\d\d|20[0-2]\d)\b/.exec(h.fundacion || ''); return x ? +x[1] : 0; };
+const fundacion = (h) => { const x = /^\s*(1[2-9]\d\d|20[0-2]\d)\b/.exec(h.fundacion || ''); return x ? +x[1] : 0; };
 
+// la misma persona o la misma banda con otro nombre («Perfecto Artola» / «Perfecto Artola Prats»; «del Maestro Tejera» / «Maestro Tejera»)
+const VAC = new Set('de del la las el los y banda bandas musica municipal agrupacion asociacion cultural musico sociedad filarmonica juvenil cornetas tambores'.split(' '));
+const tks = (x) => new Set(norm(x).split(' ').filter((w) => w && !VAC.has(w)));
+const sub = (a, b) => [...b].every((w) => a.has(w));
+const igual = (a, b) => { const x = tks(a), y = tks(b); if (!x.size || !y.size) return false; if (sub(x, y) || sub(y, x)) return true; const pa = norm(a).split(/ y |,/), pb = norm(b).split(/ y |,/); return pa.some((u) => pb.some((v) => { const U = tks(u), W = tks(v); return U.size && W.size && (sub(U, W) || sub(W, U)); })); };
+// jornadas que se solapan (la Madrugá es la noche del jueves al viernes)
+const SOLAPA = { 'Jueves Santo y Madrugada': ['Jueves Santo', 'Madrugá', 'Viernes Santo'], 'Madrugá': ['Viernes Santo', 'Jueves Santo', 'Jueves Santo y Madrugada'], 'Viernes Santo': ['Madrugá'], 'Jueves Santo': ['Madrugá', 'Jueves Santo y Madrugada'] };
+// colores de un nazareno de juegos.json (para los casi iguales)
+const colNaz = (i) => (J.naz[i].match(/#[0-9a-f]{6}/gi) || []).map((c) => [1, 3, 5].map((k) => parseInt(c.substr(k, 2), 16)));
+const casiIguales = (a, b) => { const x = colNaz(a), y = colNaz(b); return x.length === y.length && x.every((c, k) => Math.hypot(c[0] - y[k][0], c[1] - y[k][1], c[2] - y[k][2]) < 60); };
 // comprobación independiente de cada tipo de pregunta: devuelve el texto del fallo, o null si está bien
 function comprueba(p) {
   const buena = p.op[p.ok], malas = p.op.filter((_, i) => i !== p.ok), h = p.h ? HP[p.h] : null;
@@ -41,20 +51,21 @@ function comprueba(p) {
   if (p.enlace && !/^\/(hermandad|marcha|imaginero|semana-santa|calendario)\//.test(p.enlace[1])) return 'enlace raro ' + p.enlace[1];
   switch (p.cat) {
     case 'Capitales': if (CAPN[h.ciudad] !== buena) return 'capital'; if (porNombre(h.nombre).length !== 1) return 'nombre repetido'; return null;
-    case 'Jornadas': if (h.dia !== buena || malas.includes(h.dia) || (h.salidas || []).length) return 'jornada'; return null;
+    case 'Jornadas': if (malas.some((m) => (SOLAPA[buena] || []).includes(m))) return 'una mala se solapa con la buena'; if (h.dia !== buena || malas.includes(h.dia) || (h.salidas || []).length) return 'jornada'; return null;
     case 'Horarios': if (hhmm(h.hora) !== buena || malas.includes(hhmm(h.hora))) return 'hora'; return null;
-    case 'Templos': if (h.sede !== buena || malas.some((m) => norm(m) === norm(h.sede))) return 'sede'; return null;
-    case 'Imagineros': { const im = imagDe(h); if (!im.includes(norm(buena))) return 'imaginero no es de ' + h.slug; if (malas.some((m) => im.includes(norm(m)))) return 'otra opción también talló a ' + h.slug; if (!(h.titulares || []).some((t) => p.q.includes(t.nombre.replace(/,\s*an[oó]nim.*$/i, '').trim()))) return 'titular de otra'; return null; }
+    case 'Templos': if (!/tiene su sede/.test(p.q)) return 'pregunta por la salida y no por la sede'; if (h.sede !== buena || malas.some((m) => norm(m) === norm(h.sede))) return 'sede'; return null;
+    case 'Imagineros': { const im = imagDe(h); const aut = norm((h.titulares || []).map((t) => t.autor || '').join(' ')); if (malas.some((m) => aut.includes(norm(m)))) return 'una mala sale en la autoría'; const tq = (h.titulares || []).find((t) => p.q.includes(t.nombre.replace(/,\s*an[oó]nim.*$/i, '').trim())); if (tq && (tq.atrib || /atrib/i.test(tq.autor || ''))) return 'talla atribuida dada como segura'; if (!im.includes(norm(buena))) return 'imaginero no es de ' + h.slug; if (malas.some((m) => im.includes(norm(m)))) return 'otra opción también talló a ' + h.slug; if (!(h.titulares || []).some((t) => p.q.includes(t.nombre.replace(/,\s*an[oó]nim.*$/i, '').trim()))) return 'titular de otra'; return null; }
     case 'Historia': { const hs = p.op.map((n) => PORTAL.hermandades.find((x) => x.nombre === n && CAPN[x.ciudad] && p.q.includes(CAPN[x.ciudad]))); if (hs.some((x) => !x || !fundacion(x))) return 'sin fundación'; const min = Math.min(...hs.map(fundacion)); if (fundacion(hs[p.ok]) !== min || hs.filter((x) => fundacion(x) === min).length !== 1) return 'antigua'; return null; }
-    case 'Bandas': { const b = bandasDe(h); if (!b.has(norm(buena))) return 'banda no va con ' + h.slug; if (malas.some((m) => b.has(norm(m)))) return 'otra banda también va'; return null; }
+    case 'Bandas': { if (malas.some((m) => igual(m, buena) || [...bandasDe(h)].some((x) => igual(x, m)))) return 'la misma banda con otro nombre'; const b = bandasDe(h); if (!b.has(norm(buena))) return 'banda no va con ' + h.slug; if (malas.some((m) => b.has(norm(m)))) return 'otra banda también va'; return null; }
     case 'Marchas': {
+      if (/¿Quién compuso/.test(p.q) && malas.some((m) => igual(m, buena))) return 'el mismo compositor con otro nombre';
       if (/¿Quién compuso/.test(p.q)) { const t = norm((/«(.+?)»/.exec(p.q) || [])[1]); const ms = marchasDe(h).filter((x) => x[0] === t); if (!ms.some((x) => x[1] === norm(buena))) return 'compositor'; if (malas.some((m) => ms.some((x) => x[1] === norm(m)))) return 'otro compositor también vale'; return null; }
       if (/dedicada a una cofrad/.test(p.q)) { const t = norm((/«(.+?)»/.exec(p.q) || [])[1]); if (!marchasDe(h).some((x) => x[0] === t) || h.nombre !== buena) return 'dedicatoria'; const otras = PORTAL.hermandades.filter((x) => malas.includes(x.nombre) && x.ciudad === h.ciudad); if (otras.some((x) => marchasDe(x).some((y) => y[0] === t))) return 'otra también la tiene dedicada'; return null; }
       // adivina la marcha: el título bueno está dedicado a h; los otros no
       if (!marchasDe(h).some((x) => x[0] === norm(buena))) return 'título no dedicado a ' + h.slug; if (malas.some((m) => marchasDe(h).some((x) => x[0] === norm(m)))) return 'otro título también está dedicado'; return null;
     }
-    case 'Cifras': { const c = PORTAL.capitales.find((x) => p.q.includes(x.nombre)); if (String(c.cifra.n) !== buena) return 'cifra'; return null; }
-    case 'Nazarenos': case 'Titulares': case 'Recorridos': { if (h.nombre !== buena) return 'nombre'; const cs = p.op.map((n) => PORTAL.hermandades.filter((x) => x.nombre === n && x.ciudad === h.ciudad)); if (cs.some((l) => l.length !== 1)) return 'opción de otra capital o repetida'; if (p.op.some((n, i) => i !== p.ok && sinArt(n) === sinArt(buena))) return 'dos con el mismo nombre'; if (p.media.k === 'foto' && !p.credito) return 'foto sin crédito'; if (p.media.k === 'naz') { const nz = p.op.map((n) => (J.h.find((r) => r[1] === n && r[2] === h.ciudad) || [])[10]); if (nz.some((x) => !(x >= 0)) || nz.some((x, i) => i !== p.ok && x === nz[p.ok])) return 'nazareno sin hábito o igual al bueno'; } return null; }
+    case 'Cifras': { const c = PORTAL.capitales.find((x) => p.q.includes(x.nombre)); if (!p.explica.includes(c.cifra.corto)) return 'la explicación no es la cifra oficial'; if (String(c.cifra.n) !== buena) return 'cifra'; return null; }
+    case 'Nazarenos': case 'Titulares': case 'Recorridos': { if (h.nombre !== buena) return 'nombre'; const cs = p.op.map((n) => PORTAL.hermandades.filter((x) => x.nombre === n && x.ciudad === h.ciudad)); if (cs.some((l) => l.length !== 1)) return 'opción de otra capital o repetida'; if (p.op.some((n, i) => i !== p.ok && sinArt(n) === sinArt(buena))) return 'dos con el mismo nombre'; if (p.media.k === 'foto' && !p.credito) return 'foto sin crédito'; if (p.media.k === 'naz') { const nz = p.op.map((n) => (J.h.find((r) => r[1] === n && r[2] === h.ciudad) || [])[10]); if (nz.some((x) => !(x >= 0)) || nz.some((x, i) => i !== p.ok && x === nz[p.ok])) return 'nazareno sin hábito o igual al bueno'; if (nz.some((x, i) => i !== p.ok && casiIguales(x, nz[p.ok]))) return 'un nazareno de las malas se ve casi igual que el bueno'; } return null; }
     case 'Pistas': { if (CAPN[h.ciudad] !== buena) return 'capital'; const cn = Object.values(CAPN).map(norm); if (p.pistas.some((t) => cn.some((c) => norm(t).includes(c)))) return 'una pista dice la capital'; return null; }
     case 'El intruso': {
       const f = PORTAL.hermandades.find((x) => x.slug === p.h);
