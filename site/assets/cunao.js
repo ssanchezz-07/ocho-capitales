@@ -186,7 +186,7 @@
     function diaEnCiudad(c, d) { const g = grupo(d); if (H.some((h) => h.c === c && h.d === d)) return d; const o = H.find((h) => h.c === c && g.indexOf(h.d) >= 0); return o ? o.d : d; }
 
     // ---- respuesta ----
-    function Resp() { return { partes: [], texto: '', enlaces: [], chips: [], necesita: null, accion: null }; }
+    function Resp() { return { partes: [], texto: '', enlaces: [], chips: [], necesita: null, accion: null, foto: null }; }
     const P = (r, x) => { r.partes.push({ t: 'p', x }); return r; };
     const LI = (r, items) => { r.partes.push({ t: 'lista', items }); return r; };
     const A = (r, l) => { l = l.filter(Boolean); if (l.length) r.partes.push({ t: 'acc', l }); return r; };
@@ -388,6 +388,8 @@
       const CD = CIUDADES[h.c];
       ctx.herm = h.s; ctx.ciudad = h.c; ctx.intent = intent; ctx.pend = null;
       r.ia = { h: [h.s] };
+      // la tarjeta de la respuesta: su miniatura (la misma de la web), su nombre y su ficha
+      if (h.im) r.foto = { src: h.im, foco: h.fo || '', nombre: h.n, sub: c + ' · ' + h.d, href: L.herm(h) };
       const sal = salidaTxt(h);
       const mismoDia = () => H.filter((x) => x.c === h.c && x.d === h.d).sort((a, b) => (a.o || 99) - (b.o || 99));
       switch (intent) {
