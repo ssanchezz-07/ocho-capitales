@@ -318,6 +318,10 @@ caso('R5 con errata no da otra marcha parecida', motor(), '¿Quién compuso «Pa
 caso('R6 «llega … a la Campana»', motor(), 'a qué hora llega la Esperanza de Triana a la Campana', contiene('la Esperanza de Triana pasa por Campana'));
 caso('R7 «una obra suya que procesiona»', motor(), '¿Quién es Diego de Aranda?', noDice('obra suya que procesionan'));
 
+caso('R8 «qué banda lleva … cuando pasa por la Campana» sigue siendo la banda', motor(), '¿Qué banda lleva la Macarena de Sevilla cuando pasa por la Campana?', y(contiene('La música de la Macarena (Sevilla)'), noDice('pasa por Campana a las')));
+caso('R9 «quién talló … que pasa por la Campana» sigue siendo el imaginero', motor(), '¿Quién talló la Macarena de Sevilla que pasa por la Campana?', contiene('de la Macarena (Sevilla)'));
+caso('R10 con una errata no da otra marcha como la pedida', motor(), '¿Quién compuso tus lágrimas nasarenas?', noDice('«Lágrimas Macarenas» es de'));
+
 console.log('— Juegos y página');
 if (D.juegos) {
 caso('J1 «¿Echamos una partida?» lleva a los juegos', motor(), '¿Echamos una partida?', y(enlace(/\/juegos\/\?j=reto/), enlace(/\/juegos\/$/)));

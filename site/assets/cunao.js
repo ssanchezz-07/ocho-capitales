@@ -253,7 +253,7 @@
       const pm0 = pmEn(nLugar) || porX(nLugar), pm = pmEn(n) || porX(n);
       e.lugarC = pm0 ? pm0[1] : pm ? pm[1] : null;
       if (pm) e.antesLugar = n.slice(0, pm.index + pm[0].length - pm[1].length).trim();
-      if (e.lugarC && /\b(pasa|pasan|pasara|llega|llegan)\b.*\bpor\b/.test(nLugar) && e.intent !== 'carrera' && !/\b(carrera|tribuna)\b/.test(e.lugarC || '')) e.intent = 'pasapor';
+      if (e.lugarC && ([null, 'hora', 'cuando', 'cerca', 'info', 'pasapor', 'agenda', 'imaginero'].indexOf(e.intent) >= 0 || (e.intent === 'autor' && !/\b(quien|tallo|hizo|imaginero|autor)\b/.test(e.antesLugar || ''))) && /\b(pasa|pasan|pasara|llega|llegan)\b.*\bpor\b/.test(nLugar) && e.intent !== 'carrera' && !/\b(carrera|tribuna)\b/.test(e.lugarC || '')) e.intent = 'pasapor';
       if (pm && (e.intent === 'pasapor' || e.intent === 'hora' || e.intent === 'cerca')) { e.lugar = pm0 ? pm0[1] : pm[1]; if (e.intent !== 'pasapor') e.intent = 'pasapor'; }
       return e;
     }
@@ -398,7 +398,7 @@
         case 'duracion': {
           if (h.r) {
             const ini = minutos(h.r[0]); let fin = minutos(h.r[2]); if (fin < ini) fin += 1440; const d = fin - ini;
-            if (d > 0) P(r, Cab(h) + V(h, ' está', ' están') + ' unas ' + Math.floor(d / 60) + ' h' + (d % 60 ? ' y ' + (d % 60) + ' min' : '') + ' en la calle: ' + V(h, 'sale ', 'salen ') + horaTxt(h.r[0], h.r[1]) + ' y se recoge ' + horaTxt(h.r[2], h.r[3]) + ' (itinerario ' + (D.anio - 1) + ').');
+            if (d > 0) P(r, Cab(h) + V(h, ' está', ' están') + ' unas ' + Math.floor(d / 60) + ' h' + (d % 60 ? ' y ' + (d % 60) + ' min' : '') + ' en la calle: ' + V(h, 'sale ', 'salen ') + horaTxt(h.r[0], h.r[1]) + V(h, ' y se recoge ', ' y se recogen ') + horaTxt(h.r[2], h.r[3]) + ' (itinerario ' + (D.anio - 1) + ').');
             else P(r, 'Con el itinerario que tengo no me salen las cuentas de cuánto está en la calle ' + cabecera(h) + '.');
           } else { P(r, 'No tengo la hora de recogida ' + cabecera(h, 'de') + ', así que no sé cuánto está en la calle.' + (sal ? ' Sale ' + art(h.d) + ' ' + sal + '.' : '')); r.flojo = true; }
           A(r, enlacesHerm(h, true)); break;
@@ -485,7 +485,7 @@
           if (sinHora.length) {
             P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(sinHora[0][1]) + ' (' + art(h.d) + '). La hora de ese punto no está publicada.');
           } else if (hits.length) {
-            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(hits[0][1]) + ' ' + horaTxt(hits[0][0], hits[0][2]) + (hits.length > 1 ? ' y vuelve a pasar ' + hits.slice(1, 3).map((x) => horaTxt(x[0], x[2])).join(' y ') : '') + ' (' + art(h.d) + (R.k && R.k !== 'paso' ? ', hora del ' + R.k : '') + ').');
+            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(hits[0][1]) + ' ' + horaTxt(hits[0][0], hits[0][2]) + (hits.length > 1 ? V(h, ' y vuelve a pasar ', ' y vuelven a pasar ') + hits.slice(1, 3).map((x) => horaTxt(x[0], x[2])).join(' y ') : '') + ' (' + art(h.d) + (R.k && R.k !== 'paso' ? ', hora del ' + R.k : '') + ').');
           } else {
             P(r, 'No veo «' + (e.lugar || 'ese sitio') + '» en el itinerario ' + cabecera(h, 'de') + '. Pasa por: ' + lista(resumirRuta(R.p).map((p) => bonito(p[1])).filter(Boolean).slice(0, 8)) + '.');
           }
@@ -494,7 +494,7 @@
         case 'carrera': {
           if (h.hc) P(r, Cab(h) + V(h, ' llega', ' llegan') + ' a la carrera oficial' + (h.lc ? ' (' + bonito(h.lc) + ')' : '') + ' a las ' + h.hc + ', ' + art(h.d) + ', según el horario oficial de ' + (D.anio - 1) + '.');
           else if (h.r && h.r[4]) P(r, cap1(nom(h)) + V(h, ' llega', ' llegan') + ' a ' + bonito(h.r[4]) + ' ' + horaTxt(h.r[5], h.r[6]) + ' (' + art(h.d) + ', itinerario ' + (D.anio - 1) + ').');
-          else if (h.r) P(r, 'En el itinerario ' + cabecera(h, 'de') + ' no tengo marcado el paso por carrera oficial. Sale ' + (sal || horaTxt(h.r[0], h.r[1])) + ' y se recoge ' + horaTxt(h.r[2], h.r[3]) + '.');
+          else if (h.r) P(r, 'En el itinerario ' + cabecera(h, 'de') + ' no tengo marcado el paso por carrera oficial. Sale ' + (sal || horaTxt(h.r[0], h.r[1])) + V(h, ' y se recoge ', ' y se recogen ') + horaTxt(h.r[2], h.r[3]) + '.');
           else P(r, 'No tengo el itinerario ' + cabecera(h, 'de') + ', así que no sé a qué hora llega a la carrera oficial.');
           // la estación de penitencia en la Catedral, si el itinerario la trae aparte de la carrera oficial (Málaga)
           if (catedral && CD && CD.r[h.s]) { const pc = CD.r[h.s].p.find((x) => /catedral|s\.? ?i\.? ?c\.? ?b|estaci[oó]n de penitencia/i.test(x[1] || '')); if (pc && !(h.lc && /catedral/i.test(h.lc))) P(r, 'Y ' + V(h, 'pasa', 'pasan') + ' por ' + bonito(pc[1]) + ' ' + horaTxt(pc[0], pc[2]) + ' (itinerario ' + (CD.anio || '') + ').'); }
@@ -943,8 +943,8 @@
         const m0 = /\b(?:marcha|compuso|compusieron|autor de|quien es)\s+(.+)$/.exec(tokM(e.rawA || e.raw || e.t).join(' '));
         const frase = m0 ? m0[1].split(' ').filter((w) => !deLaPregunta(w) || w.length > 3).join(' ') : '';
         if (frase.length >= 6) {
-          const max = Math.max(1, Math.min(3, Math.floor(frase.length / 7)));
-          for (const k of trozosPregunta(e)) for (const m of MD['m/' + k] || []) { const tt = tokM(m[0].replace(/\(.*?\)/g, ' ')).join(' '); if (Math.abs(tt.length - frase.length) <= max) { const d = distancia(tt, frase, max); if (d <= max) res.push({ m, p: 10 - d, exacto: true }); } }
+          const max = Math.max(1, Math.min(2, Math.floor(frase.length / 8)));
+          for (const k of trozosPregunta(e)) for (const m of MD['m/' + k] || []) { const tt = tokM(m[0].replace(/\(.*?\)/g, ' ')).join(' '); if (Math.abs(tt.length - frase.length) <= max) { const d = distancia(tt, frase, max); if (d <= max) res.push({ m, p: 10 - d, exacto: d === 0 }); } }
         }
       }
       res.sort((a, b) => b.p - a.p);

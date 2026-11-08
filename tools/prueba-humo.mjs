@@ -93,6 +93,15 @@ try {
       if (ancho === 390 && estado === 200) for (const e of await soltura(p, nombre)) errores.push(e);
       // el filtro de Marchas, con una batería de búsquedas reales (tools/prueba-buscador.mjs); a 1440 px, que va más deprisa
       if (ancho === 1440 && nombre === 'Marchas' && estado === 200) for (const e of await pruebaBuscador(p, BASE)) errores.push(e);
+      // erCuñao: su motor solo se carga al abrirlo, así que se abre y se le pregunta (en la portada, a 390 px)
+      if (ancho === 390 && nombre === 'Portada' && estado === 200) {
+        try {
+          await p.click('[data-cunao]'); await p.fill('[data-cunao-q]', '¿A qué hora sale la Macarena de Sevilla?'); await p.press('[data-cunao-q]', 'Enter');
+          await p.waitForFunction(() => { const m = [...document.querySelectorAll('.oc-cunao-msg.is-cunao')].pop(); return m && !m.classList.contains('is-pensando') && document.querySelectorAll('.oc-cunao-msg.is-cunao').length >= 2; }, null, { timeout: 15000 });
+          const t = await p.evaluate(() => [...document.querySelectorAll('.oc-cunao-msg.is-cunao')].pop().innerText);
+          if (!/\bsale\b/.test(t) || /no me llegan|no he podido/i.test(t)) errores.push('erCuñao no contesta: ' + t.slice(0, 100));
+        } catch (e) { errores.push('erCuñao no se abre o no contesta: ' + String(e.message || e).slice(0, 100)); }
+      }
       const linea = `${nombre} (/${dir}) a ${ancho}px`;
       if (errores.length) { fallos.push(linea); for (const e of [...new Set(errores)].slice(0, 5)) console.log(`::error::${linea}: ${e}`); }
       else console.log(`✓ ${linea}`);
