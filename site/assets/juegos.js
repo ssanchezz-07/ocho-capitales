@@ -60,6 +60,16 @@
       return { op, ok: op.indexOf(buena) };
     }
     const deCap = (c) => H.filter((h) => h.c === c);
+    // jornadas que se solapan: la Madrugá es la noche del jueves al viernes; Córdoba y Cádiz juntan el Jueves Santo y la Madrugada
+    const SOLAPA = { 'Jueves Santo y Madrugada': ['Jueves Santo', 'Madrugá', 'Viernes Santo'], 'Madrugá': ['Viernes Santo', 'Jueves Santo', 'Jueves Santo y Madrugada'], 'Viernes Santo': ['Madrugá', 'Jueves Santo y Madrugada'], 'Jueves Santo': ['Madrugá', 'Jueves Santo y Madrugada'], 'Viernes de Dolores': ['Sábado de Pasión', 'Vísperas'], 'Sábado de Pasión': ['Viernes de Dolores', 'Vísperas'], 'Vísperas': ['Viernes de Dolores', 'Sábado de Pasión'] };
+    const solapan = (a, b) => a === b || (SOLAPA[a] || []).indexOf(b) >= 0 || (SOLAPA[b] || []).indexOf(a) >= 0;
+    // ¿sale este imaginero en la autoría de esas imágenes? (nombre entero, o su nombre y su último apellido: «ángel de León Ortega» cuenta)
+    const VAC_N = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y']);
+    const enAutoria = (autoria, nombre) => { const a = ' ' + norm(autoria) + ' ', n = norm(nombre).split(' ').filter((w) => w.length > 2 && !VAC_N.has(w)); if (a.indexOf(' ' + norm(nombre) + ' ') >= 0) return true; if (n.length < 2) return false; return a.indexOf(' ' + n[n.length - 1] + ' ') >= 0 && (a.indexOf(' ' + n[0] + ' ') >= 0 || a.indexOf(' ' + n[n.length - 2] + ' ') >= 0); };
+    // dos templos que son el mismo nombrado de otra forma («Iglesia» y «Parroquia de San Antonio de Padua»; «Santa Isabel la Real / Santo Domingo»)
+    const VAC_T = new Set('iglesia parroquia parroquial capilla basilica real santa santo san de del la las el los y templo convento monasterio ermita'.split(' '));
+    const tkT = (s) => new Set(norm(s).split(' ').filter((w) => w && !VAC_T.has(w)));
+    const mismoTemplo = (a, b) => { const x = tkT(a), y = tkT(b); if (!x.size || !y.size) return norm(a) === norm(b); let n = 0; x.forEach((w) => { if (y.has(w)) n++; }); return n === x.size || n === y.size; };
     // dos nombres que son el mismo (o comparten persona): «Perfecto Artola» y «Perfecto Artola Prats»; «Banda de Música del Maestro Tejera»
     // y «Banda de Música Maestro Tejera»; «A y B» y «B»
     const VACIAS = new Set('de del la las el los y banda bandas musica municipal agrupacion asociacion cultural musico sociedad filarmonica juvenil cornetas tambores'.split(' '));
@@ -77,7 +87,6 @@
       },
       dia(z, f) {
         const l = H.filter((h) => !h.x && DIAS.indexOf(h.d) >= 0 && (!f.c || h.c === f.c)); if (!l.length) return null;
-        const SOLAPA = { 'Jueves Santo y Madrugada': ['Jueves Santo', 'Madrugá', 'Viernes Santo'], 'Madrugá': ['Viernes Santo', 'Jueves Santo'], 'Viernes Santo': ['Madrugá'], 'Jueves Santo': ['Madrugá'], 'Viernes de Dolores': ['Sábado de Pasión'], 'Sábado de Pasión': ['Viernes de Dolores'] };
         const h = z.pick(l), o = opciones(z, h.d, DIAS.filter((d) => d !== h.d && d !== 'Jueves Santo y Madrugada' && d !== 'Vísperas' && (SOLAPA[h.d] || []).indexOf(d) < 0)); if (!o) return null;
         return { cat: 'Jornadas', q: '¿Qué día ' + V(h, 'sale ', 'salen ') + conCap(h) + '?', ...o, explica: Nom(h) + V(h, ' sale ', ' salen ') + artDia(h.d) + (h.hora ? ' a las ' + h.hora : '') + '.', enlace: ficha(h), h: h.s };
       },
@@ -91,14 +100,14 @@
       },
       sede(z, f) {
         const l = H.filter((h) => h.se && (!f.c || h.c === f.c)); if (!l.length) return null;
-        const h = z.pick(l), malas = deCap(h.c).filter((x) => x.se && norm(x.se) !== norm(h.se)).map((x) => x.se);
+        const h = z.pick(l), malas = deCap(h.c).filter((x) => x.se && norm(x.se) !== norm(h.se) && !mismoTemplo(x.se, h.se)).map((x) => x.se);
         const o = opciones(z, h.se, malas); if (!o) return null;
         return { cat: 'Templos', q: '¿En qué templo tiene su sede ' + conCap(h) + '?', ...o, explica: 'Su sede es ' + h.se + '.', enlace: ficha(h), h: h.s };
       },
       imaginero(z, f) {
         const l = []; H.forEach((h) => { if (!f.c || h.c === f.c) h.t.forEach((t) => { if (t[2] >= 0 && I[t[2]] && !t[3]) l.push([h, t]); }); }); if (!l.length) return null;
         const [h, t] = z.pick(l), suyos = new Set(h.t.filter((x) => x[2] >= 0).map((x) => x[2])), autoria = norm(h.t.map((x) => x[1]).join(' '));
-        const malas = I.map((x, i) => [x, i]).filter(([x, i]) => !suyos.has(i) && autoria.indexOf(norm(x[0])) < 0 && !norm(x[0]).split(' ').filter((w) => w.length > 4).some((w) => autoria.split(' ').indexOf(w) >= 0 && autoria.indexOf(norm(x[0]).split(' ').slice(-1)[0]) >= 0)).map(([x]) => x[0]);
+        const malas = I.map((x, i) => [x, i]).filter(([x, i]) => !suyos.has(i) && !enAutoria(autoria, x[0])).map(([x]) => x[0]);
         const o = opciones(z, I[t[2]][0], malas); if (!o) return null;
         return { cat: 'Imagineros', q: '¿Quién talló a ' + t[0] + ', ' + conCap(h, 'de') + '?', ...o, explica: t[0] + ': ' + (t[1] || I[t[2]][0]) + '.', enlace: ['Ver a ' + I[t[2]][0], BASE + 'imaginero/' + I[t[2]][1] + '/'], h: h.s };
       },
@@ -144,7 +153,9 @@
     // ================= ¿Qué hermandad es? (por su nazareno, su titular o la forma de su recorrido) =================
     // dos nazarenos que se ven casi iguales (mismas prendas y colores a menos de 60 de distancia en RGB): no van juntos en la misma pregunta
     const colores = (i) => (J.naz[i].match(/#[0-9a-f]{6}/gi) || []).map((c) => [1, 3, 5].map((k) => parseInt(c.substr(k, 2), 16)));
-    const nazParecidos = (a, b) => { const x = colores(a), y = colores(b); return x.length === y.length && x.every((c, k) => Math.hypot(c[0] - y[k][0], c[1] - y[k][1], c[2] - y[k][2]) < 60); };
+    const distintos = (l) => l.filter((c, k) => l.findIndex((d) => Math.hypot(c[0] - d[0], c[1] - d[1], c[2] - d[2]) < 30) === k);
+    const cerca = (c, l) => l.some((d) => Math.hypot(c[0] - d[0], c[1] - d[1], c[2] - d[2]) < 60);
+    const nazParecidos = (a, b) => { const x = distintos(colores(a)), y = distintos(colores(b)); return x.every((c) => cerca(c, y)) && y.every((c) => cerca(c, x)); };
     function adivina(z, f, modo) {
       const campo = { naz: 'nz', foto: 'fo', ruta: 'ru' }[modo];
       const l = H.filter((h) => h[campo] >= 0 && h[campo] != null && (!f.c || h.c === f.c)); if (!l.length) return null;
@@ -156,7 +167,9 @@
       const o = opciones(z, h.n, cand.map((x) => x.n)); if (!o) return null;
       const QT = { naz: '¿De qué cofradía de ' + CAP.get(h.c).n + ' es este nazareno?', foto: '¿De qué cofradía de ' + CAP.get(h.c).n + ' es esta imagen?', ruta: 'Este es el recorrido de una cofradía de ' + CAP.get(h.c).n + (modo === 'ruta' && cand === mismoDia ? ' ' + artDia(h.d) : '') + '. ¿De cuál?' };
       const fo = modo === 'foto' ? J.fo[h.fo] : null;
-      return { cat: { naz: 'Nazarenos', foto: 'Titulares', ruta: 'Recorridos' }[modo], q: QT[modo], ...o, media: { k: modo, i: h[campo], color: CAP.get(h.c).color }, explica: modo === 'naz' ? 'Es el hábito ' + conCap(h, 'de') + ', dibujado con los colores que da su ficha.' : modo === 'ruta' ? 'Es el recorrido ' + conCap(h, 'de') + ' (último itinerario publicado). El punto marca la salida' + (J.ru[h.ru] && J.ru[h.ru].length > 3 ? ' y el rombo, la carrera oficial.' : '.') : 'Es ' + conCap(h) + '.', credito: fo ? { autor: fo[1], licencia: fo[2], url: fo[3] } : null, enlace: ficha(h), h: h.s };
+      const revela = fo && sinArt(h.n).split(' ').filter((w) => w.length > 3).some((w) => (' ' + norm(fo[1]) + ' ').indexOf(' ' + w + ' ') >= 0);
+      const leyenda = fo ? (revela ? 'Foto: de la propia hermandad (el crédito, al responder)' : 'Foto: ' + fo[1] + (fo[2] ? ' · ' + fo[2] : '')) : '';
+      return { cat: { naz: 'Nazarenos', foto: 'Titulares', ruta: 'Recorridos' }[modo], q: QT[modo], ...o, media: { k: modo, i: h[campo], color: CAP.get(h.c).color, leyenda }, explica: modo === 'naz' ? 'Es el hábito ' + conCap(h, 'de') + ', dibujado con los colores que da su ficha.' : modo === 'ruta' ? 'Es el recorrido ' + conCap(h, 'de') + ' (último itinerario publicado). El punto marca la salida' + (J.ru[h.ru] && J.ru[h.ru].length > 3 ? ' y el rombo, la carrera oficial.' : '.') : 'Es ' + conCap(h) + '.', credito: fo ? { autor: fo[1], licencia: fo[2], url: fo[3] } : null, enlace: ficha(h), h: h.s };
     }
 
     // ================= ¿De qué capital es? (ocho pistas, de la más difícil a la más fácil) =================
@@ -192,16 +205,16 @@
       }
       if (tipo === 'dia') {
         const c = f.c || z.pick(J.caps)[0], dias = [...new Set(deCap(c).map((h) => h.d))], d = z.pick(dias);
-        const dentro = z.mezcla(deCap(c).filter((h) => h.d === d && !h.x)).slice(0, 3), fuera = z.pick(deCap(c).filter((h) => h.d !== d && !h.x && sinArt(h.n) !== '' && !dentro.some((x) => sinArt(x.n) === sinArt(h.n))));
+        const dentro = z.mezcla(deCap(c).filter((h) => h.d === d && !h.x)).slice(0, 3), fuera = z.pick(deCap(c).filter((h) => !solapan(h.d, d) && !h.x && sinArt(h.n) !== '' && !dentro.some((x) => sinArt(x.n) === sinArt(h.n))));
         if (dentro.length < 3 || !fuera) return null;
         const op = z.mezcla(dentro.concat([fuera]));
-        return { cat: 'El intruso', q: 'En ' + CAP.get(c).n + ', tres salen ' + artDia(d) + ' y una no. ¿Cuál?', op: op.map((h) => h.n), ok: op.indexOf(fuera), explica: Nom(fuera) + ' sale ' + artDia(fuera.d) + '.', enlace: ficha(fuera), h: fuera.s };
+        return { cat: 'El intruso', q: 'En ' + CAP.get(c).n + ', tres salen ' + artDia(d) + ' y una no. ¿Cuál?', op: op.map((h) => h.n), ok: op.indexOf(fuera), explica: Nom(fuera) + V(fuera, ' sale ', ' salen ') + artDia(fuera.d) + '.', enlace: ficha(fuera), h: fuera.s };
       }
       // tres titulares del mismo imaginero y uno de otro
       const por = new Map(); H.forEach((h) => { if (!f.c || h.c === f.c) h.t.forEach((t) => { if (t[2] >= 0 && !t[3]) { if (!por.has(t[2])) por.set(t[2], []); por.get(t[2]).push([h, t]); } }); });
       const ims = [...por.entries()].filter(([, l]) => new Set(l.map((x) => x[0].s)).size >= 3); if (!ims.length) return null;
       const [i, obras] = z.pick(ims), dentro = []; for (const x of z.mezcla(obras)) if (!dentro.some((y) => y[0] === x[0])) { dentro.push(x); if (dentro.length === 3) break; }
-      const fuera = z.pick(H.filter((h) => (!f.c || h.c === f.c) && !dentro.some((y) => y[0] === h) && h.t.some((t) => t[2] >= 0 && t[2] !== i && !t[3]) && !h.t.some((t) => t[2] === i || norm(t[1]).indexOf(norm(I[i][0])) >= 0)));
+      const fuera = z.pick(H.filter((h) => (!f.c || h.c === f.c) && !dentro.some((y) => y[0] === h) && h.t.some((t) => t[2] >= 0 && t[2] !== i && !t[3]) && !h.t.some((t) => t[2] === i || enAutoria(t[1], I[i][0]))));
       if (!fuera) return null;
       const tf = fuera.t.find((t) => t[2] >= 0 && t[2] !== i && !t[3]), rot = (t, h) => t + ' · ' + (unico(h) ? h.n : h.n + ' (' + CAP.get(h.c).n + ')'), items = dentro.map((x) => [rot(x[1][0], x[0]), x[0]]).concat([[rot(tf[0], fuera), fuera]]), op = z.mezcla(items);
       return { cat: 'El intruso', q: 'Tres son obra de ' + I[i][0] + ' y una no. ¿Cuál?', op: op.map((x) => x[0]), ok: op.findIndex((x) => x[1] === fuera), explica: tf[0] + ' es de ' + I[tf[2]][0] + '.', enlace: ficha(fuera), h: fuera.s };
@@ -371,7 +384,7 @@
   function media(m) {
     const fig = el('figure', 'oc-jg-media is-' + m.k);
     if (m.k === 'naz') { fig.style.setProperty('--c', m.color); fig.innerHTML = '<svg viewBox="38 16 164 532" role="img" aria-label="Nazareno con los colores de su hábito">' + J.naz[m.i].replace(/§(\d+)/g, (x, n) => J.nd[+n]) + '</svg>'; }
-    else if (m.k === 'foto') { const im = el('img'); im.src = BASE + J.fo[m.i][0]; im.alt = 'Imagen titular de la cofradía que hay que adivinar'; im.decoding = 'async'; fig.appendChild(im); const cr = J.fo[m.i]; fig.appendChild(el('figcaption', 'oc-jg-leyenda', 'Foto: ' + cr[1] + (cr[2] ? ' · ' + cr[2] : ''))); im.addEventListener('error', () => { im.replaceWith(el('p', 'oc-jg-sinfoto', 'La foto no carga (¿sin conexión?). Puedes contestar igual o pasar a la siguiente.')); }); }
+    else if (m.k === 'foto') { const im = el('img'); im.src = BASE + J.fo[m.i][0]; im.alt = 'Imagen titular de la cofradía que hay que adivinar'; im.decoding = 'async'; fig.appendChild(im); fig.appendChild(el('figcaption', 'oc-jg-leyenda', m.leyenda)); im.addEventListener('error', () => { im.replaceWith(el('p', 'oc-jg-sinfoto', 'La foto no carga (¿sin conexión?). Puedes contestar igual: al responder te digo cuál era.')); }); }
     else if (m.k === 'ruta') { fig.style.setProperty('--c', m.color); fig.innerHTML = '<svg viewBox="-6 -6 112 112" role="img" aria-label="Forma del recorrido de la cofradía"><path class="oc-jg-ruta" d="' + J.ru[m.i][0] + '"/><circle class="oc-jg-salida" cx="' + J.ru[m.i][1] + '" cy="' + J.ru[m.i][2] + '" r="3.2"/>' + (J.ru[m.i].length > 3 ? '<rect class="oc-jg-co" x="' + (J.ru[m.i][3] - 2.6) + '" y="' + (J.ru[m.i][4] - 2.6) + '" width="5.2" height="5.2" transform="rotate(45 ' + J.ru[m.i][3] + ' ' + J.ru[m.i][4] + ')"/>' : '') + '</svg>'; fig.appendChild(el('figcaption', 'oc-jg-leyenda', J.ru[m.i].length > 3 ? '● salida · ◆ carrera oficial' : '● salida')); }
     return fig;
   }
@@ -379,7 +392,7 @@
     if (k === 'sopa') return jugarSopa(f);
 
     cargar().then(() => {
-      const ps = motor.partida(k, f.seed, Object.assign({ sinRed: navigator.onLine === false }, f));
+      const ps = motor.partida(k, f.seed, Object.assign({}, f, { sinRed: !!f.sinRed || navigator.onLine === false }));
       if (!ps.length) { pantalla(cuñao('Con esa capital no me salen preguntas de este juego todavía. Prueba con otra.'), volver()); return; }
       const est = { k, f, ps, i: 0, ok: 0, res: [], puntos: 0 };
       try { history.pushState({ jg: 1 }, '', location.pathname + '#j=' + k); } catch (e) { }
@@ -484,7 +497,7 @@
     }
     if (est.f.rival != null) w.appendChild(el('p', 'oc-jg-rival', +est.f.rival === est.ok ? 'Empate con tu colega: ' + est.ok + ' a ' + est.ok + '.' : +est.f.rival < est.ok ? 'Le has ganado a tu colega, que sacó ' + est.f.rival + '.' : 'Tu colega sacó ' + est.f.rival + '. Esta vez gana él… o ella.'));
     // Reta a un amigo: un enlace con la misma semilla; sin cuentas ni datos personales
-    const q = new URLSearchParams({ j: est.k, s: String(est.f.seed), p: String(est.ok) }); if (est.f.c) q.set('c', est.f.c); if (est.f.nivel && est.k === 'trivial') q.set('n', est.f.nivel); if (est.f.modo && est.k === 'adivina') q.set('m', est.f.modo);
+    const q = new URLSearchParams({ j: est.k, s: String(est.f.seed), p: String(est.ok) }); if (est.f.c) q.set('c', est.f.c); if (est.f.nivel && est.k === 'trivial') q.set('n', est.f.nivel); if (est.f.modo && est.k === 'adivina') q.set('m', est.f.modo); if (navigator.onLine === false) q.set('x', '1');
     if (est.k === 'reto') q.set('d', hoyISO());
     const enlace = location.origin + BASE + 'juegos/#' + q.toString();
     const texto = (est.k === 'reto' ? 'Reto cofrade de hoy en Ocho Capitales: ' : INFO[est.k][0] + ' en Ocho Capitales: ') + est.ok + ' de ' + n + ' ' + est.res.map((x) => (x ? '🟩' : '🟥')).join('') + '. ¿Me superas?';
@@ -498,17 +511,22 @@
   }
 
   // ---------- entrada: menú, juego directo (?j=) o reto de un amigo (?j=…&s=…&p=…) ----------
-  addEventListener('popstate', () => { if (!history.state) cargar().then(menu); });
+  addEventListener('popstate', () => { if (!history.state && !/[#&]j=/.test(location.hash)) cargar().then(menu); });
+  // un enlace «#j=…» dentro de la propia página (por ejemplo, desde erCuñao) también abre ese juego
+  addEventListener('hashchange', () => { if (/[#&]j=/.test(location.hash)) entrar(); });
+  entrar();
+  function entrar() {
   // los parámetros van tras «#» (y se siguen entendiendo los enlaces antiguos con «?»)
   const qs = new URLSearchParams(location.hash.slice(1) || location.search), j = qs.get('j');
   cargar().then(() => {
     if (j && INFO[j] && qs.get('s')) {
       const reto = j === 'reto', d = qs.get('d');
       // el reto diario de otro día ya no cuenta para la racha: se juega como partida suelta con su semilla
-      const f = { seed: reto && d ? motor.semillaDia(d) : +qs.get('s') >>> 0, c: qs.get('c') || '', nivel: qs.get('n') || 'mezcla', modo: qs.get('m') || 'mezcla', rival: /^\d{1,2}$/.test(qs.get('p') || '') && +qs.get('p') <= 10 ? +qs.get('p') : null };
+      const f = { seed: reto && d ? motor.semillaDia(d) : +qs.get('s') >>> 0, c: qs.get('c') || '', nivel: qs.get('n') || 'mezcla', modo: qs.get('m') || 'mezcla', rival: /^\d{1,2}$/.test(qs.get('p') || '') && +qs.get('p') <= 10 ? +qs.get('p') : null, sinRed: qs.get('x') === '1' };
       f.noCuenta = reto && d !== hoyISO(); const k = j;
       pantalla(cuñao('Te han retado, cuñao' + (f.rival != null ? ': tu colega sacó ' + f.rival + '. ' : '. ') + 'Mismas preguntas, a ver quién sabe más.'), (() => { const b = el('button', 'oc-btn', 'Acepto el reto'); b.type = 'button'; b.addEventListener('click', () => jugar(k, f)); return b; })(), volver());
     } else if (j && INFO[j]) (j === 'reto' ? jugar('reto', { seed: motorSemilla() }) : opcionesJuego(j));
     else menu();
   }).catch(() => pantalla(cuñao('No me llegan las preguntas, cuñao. ¿Tienes conexión? Si ya habías entrado antes, recarga.')));
+  }
 })();

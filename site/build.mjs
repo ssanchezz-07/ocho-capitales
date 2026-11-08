@@ -1892,7 +1892,7 @@ function pageOffline() {
 }
 function escribeSw() {
   // la carcasa: lo que se guarda al instalar para abrir al instante y sin conexión (el resto se guarda al visitarlo)
-  const carcasa = [BASE, BASE + 'offline/', BASE + 'assets/site.css?v=' + HUELLA.css, BASE + 'assets/vida.css?v=' + HUELLA.vida, BASE + 'assets/site.js?v=' + HUELLA.js, BASE + 'assets/cunao-ui.js?v=' + HUELLA.cunaoui, BASE + 'assets/cunao.js?v=' + HUELLA.cunao,
+  const carcasa = [BASE, BASE + 'offline/', BASE + 'assets/site.css?v=' + HUELLA.css, BASE + 'assets/vida.css?v=' + HUELLA.vida, BASE + 'assets/site.js?v=' + HUELLA.js, BASE + 'assets/cunao-ui.js?v=' + HUELLA.cunaoui, // el motor (cunao.js) no: se pide y se guarda al abrir erCuñao, con sus datos
     ...['karantina-latin.woff2', 'heebo-latin.woff2'].map((f) => BASE + 'assets/fonts/' + f), ...D.capitales.map((c) => BASE + 'assets/plates/colgadura-' + c.slug + '.webp'), BASE + 'assets/icon.svg'];
   swDespliegue({ DIST, BASE, carcasa });
 }
@@ -2381,7 +2381,8 @@ function datosJuegos() {
   };
   const hs = D.hermandades.map((h, k) => {
     // el año de fundación solo si el texto empieza por él («1590, resultado de la fusión…»); «Siglo XVI (…reorganizada en 1921)» no da año
-    const fa = /^\s*(1[2-9]\d\d|20[0-2]\d)\b/.exec(h.fundacion || '');
+    const fa0 = /^\s*(1[2-9]\d\d|20[0-2]\d)\b/.exec(h.fundacion || ''), anios = (String(h.fundacion || '').match(/\b1[2-9]\d\d\b|\b20[0-2]\d\b/g) || []).map(Number);
+    const fa = fa0 && !anios.some((y) => y < +fa0[1]) && !/fusi|antecedente|or[ií]gen|reorganiz|refund|primitiv/i.test(h.fundacion) ? fa0 : null;
     const tit = (h.titulares || []).map((t) => [titCorto(t.nombre), t.autor || '', t.imaginero && iIdx.has(imagSlug(t.imaginero)) ? iIdx.get(imagSlug(t.imaginero)) : -1, t.atrib || /atrib/i.test(t.autor || '') ? 1 : 0]);
     const ac = h.acompanamiento && h.acompanamiento.pasos || [];
     const bandas = [...new Set(ac.length ? ac.flatMap((p) => p.bandas.map((b) => b.nombre)) : (h.bandas_slugs || []).map((s) => BANDA[s] && BANDA[s].nombre).filter(Boolean))];

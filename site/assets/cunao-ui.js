@@ -58,7 +58,7 @@
       if (p.t === 'p') f.appendChild(el('p', null, p.x));
       else if (p.t === 'lista') {
         const ul = el('ul', 'oc-cunao-lista');
-        p.items.forEach((i) => { const li = el('li'); li.appendChild(i.href ? enlace(i.x, i.href) : el('b', null, i.x)); if (i.sub) li.appendChild(el('span', /^(≈ )?\d{1,2}:\d{2}$|^\d{4}$/.test(i.sub.trim()) ? 'is-hora' : null, i.sub)); ul.appendChild(li); });
+        p.items.forEach((i) => { const li = el('li'); li.appendChild(i.href ? enlace(i.x, i.href) : el('b', null, i.x)); if (i.sub) { const corto = /^(≈ )?\d{1,2}:\d{2}$|^\d{4}$/.test(i.sub.trim()); li.appendChild(el('span', corto ? 'is-hora' : null, i.sub)); if (!corto && i.sub.length > 18) li.classList.add('is-largo'); } ul.appendChild(li); });
         f.appendChild(ul);
       } else if (p.t === 'acc') { const d = el('div', 'oc-cunao-acc'); p.l.forEach((x) => d.appendChild(enlace(x[0], x[1], 'oc-cunao-link'))); f.appendChild(d); }
     });

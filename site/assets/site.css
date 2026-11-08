@@ -1632,18 +1632,22 @@ html:has(.oc-calle) .oc-cunao-btn { bottom: calc(var(--tabbar-h) + env(safe-area
 .oc-cunao.is-open .oc-sheet-panel { transform: none; transition-duration: 340ms; }
 .oc-cunao .oc-grabber { background: rgb(240 215 156 / .45); width: 42px; margin: 4px auto 8px; }
 /* cabecera: erCuñao, su saludo y el galón dorado */
-.oc-cunao-head { position: relative; align-items: center; gap: 12px; padding-bottom: 14px; margin: 0; }
+.oc-cunao-head { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px; grid-template-areas: 'cara texto cerrar' 'cara jugar cerrar'; align-items: center; column-gap: 12px; row-gap: 8px; padding-bottom: 16px; margin: 0; }
+.oc-cunao-head > .oc-cunao-cara { grid-area: cara; align-self: start; }
+.oc-cunao-head > div:not(.oc-cunao-galon) { grid-area: texto; }
+.oc-cunao-head > .oc-iconbtn { grid-area: cerrar; align-self: start; }
+.oc-cunao-head > .oc-cunao-jugar { grid-area: jugar; justify-self: start; }
 .oc-cunao-head .oc-cunao-cara { width: 56px; height: 56px; flex: none; box-shadow: 0 0 0 2px var(--cu-oro), 0 8px 20px -8px rgb(0 0 0 / .6); }
 .oc-cunao-head > div { flex: 1; min-width: 0; }
 .oc-cunao-head .oc-sheet-title { font: 400 2.1rem/.95 var(--display); letter-spacing: .01em; text-transform: none; color: var(--cu-oro-claro); margin: 0; }
 .oc-cunao-sub { margin: 4px 0 0; font-size: .86rem; line-height: 1.3; color: var(--cu-lila); }
 .oc-cunao-head .oc-iconbtn { width: 44px; height: 44px; color: var(--cu-lila); background: rgb(255 255 255 / .06); border-radius: 50%; }
-.oc-cunao-jugar { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgb(240 215 156 / .5); color: var(--cu-oro-claro); font: 600 .86rem/1 var(--sans); text-decoration: none; white-space: nowrap; transition: transform 140ms var(--ease-out), background-color 160ms ease; }
+.oc-cunao-jugar { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(240 215 156 / .5); color: var(--cu-oro-claro); font: 600 .86rem/1 var(--sans); text-decoration: none; white-space: nowrap; transition: transform 140ms var(--ease-out), background-color 160ms ease; }
 .oc-cunao-jugar svg { width: 16px; height: 16px; }
 .oc-cunao-jugar:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .oc-cunao-jugar:hover { background: rgb(240 215 156 / .1); } }
 /* el galón: una cinta de oro con su fleco, como el de las colgaduras */
-.oc-cunao-galon { height: 7px; margin: 0 -16px; background: linear-gradient(180deg, #f0d79c 0 1px, #c9a14a 1px 3px, transparent 3px), repeating-linear-gradient(90deg, rgb(201 161 74 / .75) 0 2px, transparent 2px 6px); background-size: 100% 100%, 100% 4px; background-repeat: no-repeat; background-position: top, 0 3px; opacity: .9; }
+.oc-cunao-galon { position: absolute; left: -16px; right: -16px; bottom: 0; height: 7px; margin: 0; background: linear-gradient(180deg, #f0d79c 0 1px, #c9a14a 1px 3px, transparent 3px), repeating-linear-gradient(90deg, rgb(201 161 74 / .75) 0 2px, transparent 2px 6px); background-size: 100% 100%, 100% 4px; background-repeat: no-repeat; background-position: top, 0 3px; opacity: .9; }
 /* la conversación */
 .oc-cunao-chat { flex: 1; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; display: flex; flex-direction: column; gap: 12px; padding: 16px 0 18px; scrollbar-width: thin; scrollbar-color: rgb(240 215 156 / .3) transparent; }
 .oc-cunao-msg { max-width: 92%; min-width: 0; padding: 12px 14px; border-radius: 20px; font-size: .98rem; line-height: 1.45; overflow-wrap: break-word; word-break: normal; hyphens: manual; }
@@ -1666,10 +1670,14 @@ html:has(.oc-calle) .oc-cunao-btn { bottom: calc(var(--tabbar-h) + env(safe-area
 .oc-cunao-lista a, .oc-cunao-lista b { flex: 1 1 0; max-width: 100%; color: #fff; font-weight: 600; }
 .oc-cunao-lista a { text-decoration: underline; text-decoration-color: rgb(240 215 156 / .45); text-underline-offset: 3px; }
 .oc-cunao-lista span { flex: 0 1 auto; margin-left: auto; max-width: 62%; text-align: right; color: var(--cu-oro-claro); font-size: .9rem; font-weight: 500; }
+/* con un dato largo (el autor y su año, la banda), el nombre arriba y el dato debajo */
+.oc-cunao-lista li.is-largo a, .oc-cunao-lista li.is-largo b { flex-basis: 100%; }
+.oc-cunao-lista li.is-largo span { flex-basis: 100%; max-width: 100%; margin-left: 0; text-align: left; }
 .oc-cunao-lista .is-hora { font-family: "Geist Mono", ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 /* botones y sugerencias: 44 px, el primero en oro */
 .oc-cunao-chips, .oc-cunao-acc { display: flex; flex-wrap: wrap; gap: 8px; }
 .oc-cunao-msg .oc-cunao-acc { margin-top: 12px; }
+.oc-cunao-msg .oc-cunao-acc + .oc-cunao-chips, .oc-cunao-msg p + .oc-cunao-chips, .oc-cunao-msg ul + .oc-cunao-chips { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgb(240 215 156 / .2); }
 .oc-cunao-link { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 10px 16px; white-space: normal; overflow-wrap: anywhere; word-break: normal; border-radius: 22px; background: var(--cu-oro); color: #1d0a2c; font: 700 .9rem/1.2 var(--sans); text-decoration: none; transition: transform 140ms var(--ease-out); }
 .oc-cunao-link + .oc-cunao-link { background: transparent; color: var(--cu-oro-claro); box-shadow: inset 0 0 0 1px rgb(240 215 156 / .55); font-weight: 600; }
 .oc-cunao-link:active { transform: scale(.97); }
@@ -2105,7 +2113,7 @@ html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 .oc-jg-fb.is-mal { border-left-color: var(--jg-mal); }
 .oc-jg-fb p { margin: 0 0 6px; }
 .oc-jg-fb-t { font-weight: 700; }
-.oc-jg-cred { font-size: .85rem; } .oc-jg-cred a { display: inline-block; padding: 12px 0; color: var(--muted); }
+.oc-jg-cred { font-size: .85rem; } .oc-jg-cred a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
 .oc-jg-sinfoto { margin: 0; padding: 40px 16px; color: #dcc7f4; text-align: center; }
 .oc-jg-link { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 16px; border-radius: var(--r); color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .oc-jg-fin { text-align: left; }
