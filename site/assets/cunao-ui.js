@@ -42,7 +42,9 @@
   // ---------- erCuñao con gestos: se baja las gafas cuando lo sabe y se rasca la cabeza cuando no (una vez, sin bucles) ----------
   const cabeza = hoja.querySelector('.oc-cunao-head');
   function gesto(k) { if (!cabeza) return; cabeza.classList.remove('is-sabe', 'is-duda'); if (k) { void cabeza.offsetWidth; cabeza.classList.add('is-' + k); } }
+  let porUsuario = false;
   function burbuja(quien, nodo) {
+    porUsuario = false;
     const b = document.createElement('div'); b.className = 'oc-cunao-msg is-' + quien;
     if (typeof nodo === 'string') { const p = document.createElement('p'); p.textContent = nodo; b.appendChild(p); } else b.appendChild(nodo);
     chat.appendChild(b);
@@ -73,14 +75,15 @@
       const W = Math.max(x1 - x0, 60), H_ = Math.max(y1 - y0, 60), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       // caja 16:10 alrededor del recorrido, con margen
       let w = W * 1.18, hh = H_ * 1.18; if (w / hh < 1.6) w = hh * 1.6; else hh = w / 1.6;
-      const box = [cx - w / 2, cy - hh / 2, w, hh], dentro = (l) => { for (let i = 0; i + 1 < l.length; i += 2) if (l[i] >= box[0] && l[i] <= box[0] + w && l[i + 1] >= box[1] && l[i + 1] <= box[1] + hh) return true; return false; };
+      const pb = hh * .2; hh += pb; w = hh * 1.6;
+      const box = [cx - w / 2, cy - (hh - pb) / 2, w, hh], dentro = (l) => { for (let i = 0; i + 1 < l.length; i += 2) if (l[i] >= box[0] && l[i] <= box[0] + w && l[i + 1] >= box[1] && l[i + 1] <= box[1] + hh) return true; return false; };
       const d = (l) => { let s = ''; for (let i = 0; i + 1 < l.length; i += 2) s += (i ? 'L' : 'M') + l[i] + ' ' + l[i + 1]; return s; };
       const svg = svgEl('svg', { viewBox: box.map((v) => Math.round(v)).join(' '), preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' });
       const rio = (g.rio || []).filter(dentro).map(d).join(''); if (rio) svg.appendChild(svgEl('path', { d: rio, class: 'is-rio' }));
       const fondo = (g.f || []).filter(dentro).map(d).join(''); if (fondo) svg.appendChild(svgEl('path', { d: fondo, class: 'is-calle' }));
       if (h.r && h.r.length >= 4) svg.appendChild(svgEl('path', { d: d(h.r), class: 'is-regreso' }));
       if (h.i && h.i.length >= 4) { svg.appendChild(svgEl('path', { d: d(h.i), class: 'is-ida-borde' })); svg.appendChild(svgEl('path', { d: d(h.i), class: 'is-ida' })); }
-      const s0 = (h.i && h.i.length >= 2 ? h.i : h.r); svg.appendChild(svgEl('circle', { cx: s0[0], cy: s0[1], r: Math.max(w, hh) / 70, class: 'is-salida' }));
+      const s0 = (h.i && h.i.length >= 2 ? h.i : h.r); svg.appendChild(svgEl('circle', { cx: s0[0], cy: s0[1], r: Math.max(w, hh) / 48, class: 'is-salida' }));
       fig.appendChild(svg);
       const ley = el('figcaption', 'oc-cunao-mini-ley'); ley.append(el('span', 'is-ida', 'Ida')); if (h.r && h.r.length >= 4) ley.append(el('span', 'is-regreso', 'Regreso')); ley.append(el('span', 'is-salida', 'Salida'));
       fig.appendChild(ley); fig.classList.add('is-lista');
@@ -116,16 +119,15 @@
     x.fillStyle = '#f0d79c'; x.font = '500 30px "Geist Mono", ui-monospace, monospace'; x.textBaseline = 'middle'; x.fillText('O C H O C A P I T A L E S', 150, 98);
     // el galón
     x.fillStyle = '#f0d79c'; x.fillRect(0, 168, S, 2); x.fillStyle = '#c9a14a'; x.fillRect(0, 170, S, 4); for (let i = 0; i < S; i += 12) x.fillRect(i, 174, 4, 8);
-    // la pregunta, en oro
+    // la pregunta, en oro, y la respuesta, en blanco, con erCuñao al lado; el conjunto, centrado en el hueco
     x.font = '600 40px Heebo, system-ui, sans-serif'; const lq = lineas(x, preg, 760, 3), hq = 40 + lq.length * 52;
-    x.fillStyle = '#d9b867'; x.beginPath(); x.roundRect(1000 - 820, 230, 820, hq, [36, 36, 10, 36]); x.fill();
-    x.fillStyle = '#1d0a2c'; x.textBaseline = 'top'; lq.forEach((l, i) => x.fillText(l, 1000 - 790, 252 + i * 52));
-    // la respuesta, en blanco, con erCuñao al lado
-    let y = 230 + hq + 44;
-    const caraY = y;
     x.font = '400 38px Heebo, system-ui, sans-serif'; let la = lineas(x, corta, 700, 9);
     let alto = 52 + la.length * 52 + (foto ? 152 : 0);
-    if (y + alto > 900) { la = lineas(x, corta, 700, Math.max(2, Math.floor((900 - y - 52 - (foto ? 152 : 0)) / 52))); alto = 52 + la.length * 52 + (foto ? 152 : 0); }
+    if (230 + hq + 44 + alto > 900) { la = lineas(x, corta, 700, Math.max(2, Math.floor((900 - 230 - hq - 44 - 52 - (foto ? 152 : 0)) / 52))); alto = 52 + la.length * 52 + (foto ? 152 : 0); }
+    const off = Math.max(0, Math.floor((930 - (230 + hq + 44 + alto)) / 2)), y0 = 230 + off;
+    x.font = '600 40px Heebo, system-ui, sans-serif'; x.fillStyle = '#d9b867'; x.beginPath(); x.roundRect(1000 - 820, y0, 820, hq, [36, 36, 10, 36]); x.fill();
+    x.fillStyle = '#1d0a2c'; x.textBaseline = 'top'; lq.forEach((l, i) => x.fillText(l, 1000 - 790, y0 + 22 + i * 52));
+    const y = y0 + hq + 44, caraY = y;
     x.fillStyle = '#fff'; x.beginPath(); x.roundRect(220, y, 780, alto, [10, 36, 36, 36]); x.fill();
     let ty = y + 30;
     if (foto) {
@@ -138,11 +140,11 @@
     if (conCara) { try { const svg = hoja.querySelector('.oc-cunao-head .oc-cunao-cara'); const cl = svg.cloneNode(true); cl.setAttribute('xmlns', NS); cl.setAttribute('width', '160'); cl.setAttribute('height', '160'); const g = cl.querySelector('.cu-gafas'); if (g) g.setAttribute('transform', 'translate(0 10)'); const mano = cl.querySelector('.cu-mano'); if (mano) mano.remove(); const im = await imagen('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(cl))); x.save(); x.beginPath(); x.arc(130, caraY + 56, 70, 0, 7); x.clip(); x.drawImage(im, 60, caraY - 14, 140, 140); x.restore(); x.strokeStyle = '#c9a14a'; x.lineWidth = 4; x.beginPath(); x.arc(130, caraY + 56, 70, 0, 7); x.stroke(); } catch (e) { } }
     // el pie: erCuñao y la web
     x.fillStyle = '#f0d79c'; x.textBaseline = 'alphabetic'; x.font = '400 64px Karantina, Impact, sans-serif'; x.fillText('Pregúntale a erCuñao', 80, 1000);
-    x.fillStyle = '#dcc7f4'; x.font = '500 28px "Geist Mono", ui-monospace, monospace'; const dom = location.hostname.replace(/^www\./, ''); x.fillText(dom, 1000 - x.measureText(dom).width, 996);
+    x.fillStyle = '#dcc7f4'; x.font = '500 28px "Geist Mono", ui-monospace, monospace'; const dom = 'ochocapitales.com'; x.fillText(dom, 1000 - x.measureText(dom).width, 996);
     return new Promise((ok, mal) => { try { cv.toBlob((b) => (b ? ok(b) : mal(new Error('sin imagen'))), 'image/png'); } catch (e) { mal(e); } });
   }
   function botonCompartir(r, preg) {
-    const c0 = ((r.partes.find((p) => p.t === 'p') || {}).x || '').replace(/^(Apunta, cuñao|Esa me la sé|Facilito): /, ''), corta = recorta(c0.charAt(0).toUpperCase() + c0.slice(1), 260);
+    const lis = (r.partes.find((p) => p.t === 'lista') || { items: [] }).items, p0 = ((r.partes.find((p) => p.t === 'p') || {}).x || '').replace(/^(Apunta, cuñao|Esa me la sé|Facilito): /, ''), c0 = /:$/.test(p0) && lis.length ? p0.replace(/:$/, ': ') + lis.slice(0, 4).map((i) => i.x + (i.sub ? ' (' + i.sub + ')' : '')).join(', ') + (lis.length > 4 ? '…' : '.') : p0, corta = recorta(c0.charAt(0).toUpperCase() + c0.slice(1), 260);
     const acc = r.partes.filter((p) => p.t === 'acc').map((p) => p.l).flat();
     const ficha = (r.foto && r.foto.href) || (acc.find((x) => x && /^\//.test(x[1]) && !/colabora|buscar/.test(x[1])) || [])[1] || BASE;
     const texto = '«' + recorta(preg, 120) + '»\nerCuñao: ' + corta + '\n', enlaceFicha = abs(ficha);
@@ -265,10 +267,16 @@
     setTimeout(() => { hoja.hidden = true; }, calm ? 0 : 200);
     (ultimoFoco && ultimoFoco.focus ? ultimoFoco : btn).focus();
   }
-  let compacta = false;
+  let compacta = false, yAnt = 0, acum = 0;
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((ev) => chat.addEventListener(ev, () => { porUsuario = true; }, { passive: true }));
   chat.addEventListener('scroll', () => {
-    const y = chat.scrollTop, c = compacta ? y > 8 : y > 48 && chat.scrollHeight - chat.clientHeight > 180;
-    if (c !== compacta) { compacta = c; hoja.classList.toggle('is-compacta', c); }
+    const y = chat.scrollTop, dy = y - yAnt; yAnt = y;
+    acum = (dy > 0) === (acum > 0) ? acum + dy : dy;
+    let c = compacta;
+    if (y <= 8) c = false;
+    else if (porUsuario && !compacta && acum > 24 && y > 48 && chat.scrollHeight - chat.clientHeight > 180) c = true;
+    else if (porUsuario && compacta && acum < -32) c = false;
+    if (c !== compacta) { compacta = c; acum = 0; hoja.classList.toggle('is-compacta', c); }
   }, { passive: true });
   btn.addEventListener('click', abrir);
   hoja.querySelector('[data-cunao-cerrar]').addEventListener('click', cerrar);

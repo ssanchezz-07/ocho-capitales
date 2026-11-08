@@ -363,12 +363,14 @@
     }
     // La salida en una línea de tiempo: salida, carrera oficial, Catedral (si el itinerario la trae aparte) y entrada, con su
     // hora y del mismo programa. Lo que falta no se pinta; si las horas no cuadran (la entrada antes que la salida), no se pinta nada.
+    // «Iglesia de San Agustín (Centro Histórico)» → «San Agustín»: lo justo para la línea de tiempo
+    const lugarCorto = (t) => String(t || '').replace(/\s*\([^)]*\)/g, '').replace(/^((real|santa|insigne|pontificia|antigua) )*(iglesia|parroquia|bas[ií]lica( menor)?|capilla|ermita|convento|santuario|colegiata|monasterio|oratorio|templo)( parroquial| conventual)?( de los| de las| de la| del| de)? /i, '').trim();
     function lineaTiempo(h) {
       const r_ = h.r || [], l = [];
       const sal = h.h ? [h.h, 1] : r_[0] ? [r_[0], r_[1]] : null; if (!sal) return null;
-      l.push({ e: 'Salida', t: sal[0], ex: !!sal[1], l: h.se || '' });
-      const co = h.hc ? [h.hc, 1, h.lc || ''] : r_[4] && r_[5] ? [r_[5], r_[6], r_[4]] : null; if (co) l.push({ e: 'Carrera oficial', t: co[0], ex: !!co[1], l: bonito(co[2] || '') });
-      if (r_[7] && r_[8] && !(h.lc && /catedral/i.test(h.lc))) l.push({ e: 'Catedral', t: r_[8], ex: !!r_[9], l: bonito(r_[7]) });
+      l.push({ e: 'Salida', t: sal[0], ex: !!sal[1], l: lugarCorto(h.se) });
+      const co = h.hc ? [h.hc, 1, h.lc || ''] : r_[4] && r_[5] ? [r_[5], r_[6], r_[4]] : null; if (co) l.push({ e: 'Carrera oficial', t: co[0], ex: !!co[1], l: lugarCorto(bonito(co[2] || '')) });
+      if (r_[7] && r_[8] && !(h.lc && /catedral/i.test(h.lc))) l.push({ e: 'Catedral', t: r_[8], ex: !!r_[9], l: '' });
       if (r_[2]) l.push({ e: 'Entrada', t: r_[2], ex: !!r_[3], l: '' });
       if (l.length < 2 || l.some((x) => minutos(x.t) == null)) return null;
       const ini = minutos(l[0].t); l.forEach((x) => { x.m = minutos(x.t) < ini ? minutos(x.t) + 1440 : minutos(x.t); });

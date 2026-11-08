@@ -364,7 +364,7 @@ console.log('— Bloque 5 (8-nov): recorrido en miniatura, línea de tiempo, ges
 const parte = (t) => (r) => (r.partes.some((p) => p.t === t) ? true : 'sin parte «' + t + '»');
 const tlDe = (r) => (r.partes.find((p) => p.t === 'tl') || { l: [] }).l;
 caso('B5-1 «¿a qué hora sale?» trae la línea de tiempo (salida, carrera, entrada)', motor(), '¿A qué hora sale el Cautivo de Málaga?', y(parte('tl'), (r) => { const l = tlDe(r).map((x) => x.e).join(','); return l === 'Salida,Carrera oficial,Entrada' ? true : 'momentos: ' + l; }));
-caso('B5-2 con la Catedral aparte (Málaga), también sale', motor(), '¿A qué hora sale la Pollinica?', (r) => (tlDe(r).some((x) => x.e === 'Catedral' && /S\.I\.C\.B|Catedral/i.test(x.l)) ? true : 'sin Catedral'));
+caso('B5-2 con la Catedral aparte (Málaga), también sale', motor(), '¿A qué hora sale la Pollinica?', (r) => (tlDe(r).some((x) => x.e === 'Catedral' && /^\d{2}:\d{2}$/.test(x.t) && !x.l) ? true : 'sin Catedral (o con un lugar que la repite)'));
 // la línea de tiempo nunca inventa: cada hora sale de los datos de la hermandad, y van en orden
 { let malT = 0, conT = 0; const m = motor();
   for (const h of D.hermandades.filter((x) => x.r || x.hc)) { const r = pregunta(m, '@h:' + h.s); const r2 = m.responder('¿A qué hora sale?'); const l = tlDe(r2); if (!l.length) continue; conT++;
