@@ -1628,25 +1628,25 @@ html:has(.oc-calle) .oc-cunao-btn { bottom: calc(var(--tabbar-h) + env(safe-area
   /* la conversación, en claro */
   --cu-cuerpo: #f4eff9; --cu-msg: #fff; --cu-msg-texto: #2b1140; --cu-msg-borde: #e3d8ee; --cu-msg-sombra: 0 1px 2px rgb(43 17 64 / .06), 0 10px 22px -16px rgb(43 17 64 / .38);
   --cu-fuerte: #2b1140; --cu-suave: #654a80; --cu-dato: #7a5714; --cu-caja: #f7f2fb; --cu-caja-linea: #e6dcf0; --cu-subr: rgb(154 116 40 / .6); --cu-sep: rgb(43 17 64 / .14);
-  --cu-link2: #4a2370; --cu-link2-borde: #b08a37; --cu-chip: #4a2370; --cu-chip-fondo: #faf7fd; --cu-chip-borde: #8d73ad; --cu-chip-hover: #efe7f8;
-  --cu-chipj: #6e4f12; --cu-chipj-fondo: #fbf4e3; --cu-chipj-borde: #b08a37; --cu-punto: #8a6bb0; --cu-yo-sombra: 0 6px 16px -10px rgb(43 17 64 / .45);
-  --cu-form: #fff; --cu-form-linea: #e3d8ee; --cu-input: #f4eff9; --cu-input-borde: #cdbde0; --cu-input-texto: #2b1140; --cu-ph: #6a5585; --cu-foco: #5a2a86; --cu-scroll: rgb(43 17 64 / .25); --cu-mini: #efe7f7;
+  --cu-link2: #4a2370; --cu-link2-borde: #9a7428; --cu-chip: #4a2370; --cu-chip-fondo: #faf7fd; --cu-chip-borde: #8d73ad; --cu-chip-hover: #efe7f8;
+  --cu-chipj: #6e4f12; --cu-chipj-fondo: #fbf4e3; --cu-chipj-borde: #9a7428; --cu-punto: #8a6bb0; --cu-yo-sombra: 0 6px 16px -10px rgb(43 17 64 / .45);
+  --cu-form: #fff; --cu-form-linea: #e3d8ee; --cu-input: #f4eff9; --cu-input-borde: #8d73ad; --cu-input-texto: #2b1140; --cu-ph: #6a5585; --cu-foco: #5a2a86; --cu-scroll: rgb(43 17 64 / .25); --cu-mini: #efe7f7;
   background: rgb(13 4 20 / .55);
 }
 /* en oscuro (el del sistema o el elegido en la web), toda la hoja es terciopelo */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .oc-cunao {
   --cu-cuerpo: transparent; --cu-msg: rgb(255 255 255 / .07); --cu-msg-texto: #f4eef9; --cu-msg-borde: rgb(240 215 156 / .18); --cu-msg-sombra: none;
   --cu-fuerte: #fff; --cu-suave: #dcc7f4; --cu-dato: #f0d79c; --cu-caja: rgb(0 0 0 / .18); --cu-caja-linea: rgb(240 215 156 / .18); --cu-subr: rgb(240 215 156 / .45); --cu-sep: rgb(240 215 156 / .2);
-  --cu-link2: #f0d79c; --cu-link2-borde: rgb(240 215 156 / .55); --cu-chip: #dcc7f4; --cu-chip-fondo: rgb(255 255 255 / .05); --cu-chip-borde: rgb(220 199 244 / .35); --cu-chip-hover: rgb(255 255 255 / .1);
+  --cu-link2: #f0d79c; --cu-link2-borde: rgb(240 215 156 / .55); --cu-chip: #dcc7f4; --cu-chip-fondo: rgb(255 255 255 / .05); --cu-chip-borde: rgb(220 199 244 / .5); --cu-chip-hover: rgb(255 255 255 / .1);
   --cu-chipj: #f0d79c; --cu-chipj-fondo: rgb(201 161 74 / .12); --cu-chipj-borde: rgb(240 215 156 / .6); --cu-punto: #f0d79c; --cu-yo-sombra: 0 6px 16px -10px rgb(0 0 0 / .7);
-  --cu-form: rgb(29 10 44 / .85); --cu-form-linea: rgb(240 215 156 / .18); --cu-input: rgb(255 255 255 / .08); --cu-input-borde: rgb(240 215 156 / .3); --cu-input-texto: #fff; --cu-ph: rgb(220 199 244 / .7); --cu-foco: #f0d79c; --cu-scroll: rgb(240 215 156 / .3); --cu-mini: #1d0a2c;
+  --cu-form: rgb(29 10 44 / .85); --cu-form-linea: rgb(240 215 156 / .18); --cu-input: rgb(255 255 255 / .08); --cu-input-borde: rgb(240 215 156 / .45); --cu-input-texto: #fff; --cu-ph: rgb(220 199 244 / .7); --cu-foco: #f0d79c; --cu-scroll: rgb(240 215 156 / .3); --cu-mini: #1d0a2c;
 } }
 :root[data-theme="dark"] .oc-cunao {
   --cu-cuerpo: transparent; --cu-msg: rgb(255 255 255 / .07); --cu-msg-texto: #f4eef9; --cu-msg-borde: rgb(240 215 156 / .18); --cu-msg-sombra: none;
   --cu-fuerte: #fff; --cu-suave: #dcc7f4; --cu-dato: #f0d79c; --cu-caja: rgb(0 0 0 / .18); --cu-caja-linea: rgb(240 215 156 / .18); --cu-subr: rgb(240 215 156 / .45); --cu-sep: rgb(240 215 156 / .2);
-  --cu-link2: #f0d79c; --cu-link2-borde: rgb(240 215 156 / .55); --cu-chip: #dcc7f4; --cu-chip-fondo: rgb(255 255 255 / .05); --cu-chip-borde: rgb(220 199 244 / .35); --cu-chip-hover: rgb(255 255 255 / .1);
+  --cu-link2: #f0d79c; --cu-link2-borde: rgb(240 215 156 / .55); --cu-chip: #dcc7f4; --cu-chip-fondo: rgb(255 255 255 / .05); --cu-chip-borde: rgb(220 199 244 / .5); --cu-chip-hover: rgb(255 255 255 / .1);
   --cu-chipj: #f0d79c; --cu-chipj-fondo: rgb(201 161 74 / .12); --cu-chipj-borde: rgb(240 215 156 / .6); --cu-punto: #f0d79c; --cu-yo-sombra: 0 6px 16px -10px rgb(0 0 0 / .7);
-  --cu-form: rgb(29 10 44 / .85); --cu-form-linea: rgb(240 215 156 / .18); --cu-input: rgb(255 255 255 / .08); --cu-input-borde: rgb(240 215 156 / .3); --cu-input-texto: #fff; --cu-ph: rgb(220 199 244 / .7); --cu-foco: #f0d79c; --cu-scroll: rgb(240 215 156 / .3); --cu-mini: #1d0a2c;
+  --cu-form: rgb(29 10 44 / .85); --cu-form-linea: rgb(240 215 156 / .18); --cu-input: rgb(255 255 255 / .08); --cu-input-borde: rgb(240 215 156 / .45); --cu-input-texto: #fff; --cu-ph: rgb(220 199 244 / .7); --cu-foco: #f0d79c; --cu-scroll: rgb(240 215 156 / .3); --cu-mini: #1d0a2c;
 }
 .oc-cunao .oc-sheet-panel {
   display: flex; flex-direction: column; height: min(86dvh, 720px); max-height: calc(100% - 8px); padding: 6px 16px 0;
@@ -1697,7 +1697,7 @@ html:has(.oc-calle) .oc-cunao-btn { bottom: calc(var(--tabbar-h) + env(safe-area
 .oc-cunao-tarjeta { display: flex; align-items: center; gap: 12px; margin: -2px 0 2px; padding: 8px; border-radius: 14px; background: var(--cu-caja); box-shadow: inset 0 0 0 1px var(--cu-caja-linea); color: inherit; text-decoration: none; }
 .oc-cunao-tarjeta img { flex: none; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 1px rgb(201 161 74 / .6); background: var(--cu-mini); }
 /* díptico (Cristo y Virgen en una foto 3:2): entero, sin cortar por la junta */
-.oc-cunao-tarjeta img.is-dip { width: 78px; border-radius: 10px; }
+.oc-cunao-tarjeta img.is-dip { width: 78px; border-radius: 10px; object-fit: contain; }
 .oc-cunao-tarjeta b { display: block; color: var(--cu-fuerte); font-size: 1.02rem; line-height: 1.2; }
 .oc-cunao-tarjeta small { display: block; margin-top: 2px; color: var(--cu-suave); font-size: .82rem; }
 /* listas de datos: el nombre destacado y el dato (la hora en Geist Mono) en oro */
@@ -1738,7 +1738,7 @@ html:has(.oc-calle) .oc-cunao-btn { bottom: calc(var(--tabbar-h) + env(safe-area
 .oc-cunao-form { display: flex; gap: 8px; margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--cu-form-linea); background: var(--cu-form); }
 .oc-cunao-form input { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--cu-input-borde); background: var(--cu-input); color: var(--cu-input-texto); font-size: 16px; }
 .oc-cunao-form input::placeholder { color: var(--cu-ph); }
-.oc-cunao-form input:focus { outline: none; border-color: var(--cu-oro); box-shadow: 0 0 0 4px rgb(201 161 74 / .25); }
+.oc-cunao-form input:focus { outline: none; border-color: var(--cu-foco); box-shadow: 0 0 0 2px var(--cu-foco); }
 .oc-cunao-enviar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--cu-oro); color: #1d0a2c; cursor: pointer; transition: transform 140ms var(--ease-out); }
 .oc-cunao-enviar:active { transform: scale(.93); }
 .oc-cunao-enviar svg { width: 20px; height: 20px; }
