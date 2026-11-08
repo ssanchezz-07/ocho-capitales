@@ -236,7 +236,49 @@
       return out;
     }
     const semillaDia = (iso) => hash('reto-' + iso);
-    return { partida, semillaDia, JUEGOS, hash, _G: G, _H: H, _M: M, _I: I };
+
+    // ================= Sopa de letras cofrade =================
+    // Las palabras son los nombres cortos de las cofradías de una capital («Macarena», «Cachorro», «Estrella»), sin tildes y en mayúsculas.
+    const SOPA_DIR = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+    function sopa(seed, f) {
+      const z = R(seed), N = 10, cs = f && f.c ? [f.c] : J.caps.map((c) => c[0]), c = z.pick(cs);
+      const cand = []; const vistas = new Set();
+      for (const h of deCap(c)) {
+        const w = sinArt(h.n).toUpperCase().replace(/[^A-Z]/g, ''); // una sola palabra, de 4 a 9 letras
+        if (/\s/.test(sinArt(h.n)) || w.length < 4 || w.length > 9 || vistas.has(w)) continue;
+        vistas.add(w); cand.push({ w, h });
+      }
+      if (cand.length < 5) return null;
+      for (let intento = 0; intento < 30; intento++) {
+        const g = Array.from({ length: N }, () => Array(N).fill('')), puestas = [];
+        for (const x of z.mezcla(cand)) {
+          if (puestas.length >= 7) break;
+          for (let t = 0; t < 60; t++) {
+            const [dr, dc] = z.pick(SOPA_DIR), r0 = z.int(N), c0 = z.int(N), r1 = r0 + dr * (x.w.length - 1), c1 = c0 + dc * (x.w.length - 1);
+            if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N) continue;
+            let ok = true; for (let i = 0; i < x.w.length; i++) { const v = g[r0 + dr * i][c0 + dc * i]; if (v && v !== x.w[i]) { ok = false; break; } }
+            if (!ok) continue;
+            for (let i = 0; i < x.w.length; i++) g[r0 + dr * i][c0 + dc * i] = x.w[i];
+            puestas.push({ w: x.w, h: x.h, r: r0, c: c0, dr, dc }); break;
+          }
+        }
+        if (puestas.length < 5) continue;
+        const ABC = 'AAABCCDEEEFGHIIJLLMNNOOOPQRRSSTTUUVZ';
+        for (const fila of g) for (let k = 0; k < N; k++) if (!fila[k]) fila[k] = ABC[z.int(ABC.length)];
+        // cada palabra tiene que estar una sola vez (en cualquier sentido): si el relleno la repite, otra vez
+        if (puestas.every((p) => contarEn(g, p.w) === 1)) return { c, n: CAP.get(c).n, grid: g.map((f_) => f_.join('')), palabras: puestas.map((p) => ({ w: p.w, nombre: p.h.n, s: p.h.s, r: p.r, c: p.c, dr: p.dr, dc: p.dc })) };
+      }
+      return null;
+    }
+    function contarEn(g, w) {
+      const N = g.length; let n = 0; const rev = w.split('').reverse().join('');
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [dr, dc] of SOPA_DIR) {
+        let s = ''; for (let i = 0; i < w.length; i++) { const rr = r + dr * i, cc = c + dc * i; if (rr < 0 || rr >= N || cc < 0 || cc >= N) { s = ''; break; } s += g[rr][cc]; }
+        if (s === w) n++; if (s === rev && rev !== w) n++;
+      }
+      return n;
+    }
+    return { partida, semillaDia, sopa, contarEn, JUEGOS, hash, _G: G, _H: H, _M: M, _I: I };
   }
 
   // ================= Node (pruebas) =================
@@ -262,6 +304,7 @@
     pistas: ['¿De qué capital es?', 'Hasta ocho pistas. Cuantas menos gastes, más puntos.'],
     intruso: ['El intruso', 'De cuatro, una no encaja. A ver si la cazas.'],
     antes: ['¿Quién va antes?', 'Ordena las cofradías por su hora de salida.'],
+    sopa: ['Sopa de letras cofrade', 'Busca los nombres de las cofradías de una capital. Toca la primera letra y la última.'],
     marcha: ['Adivina la marcha', 'Te digo su compositor y a quién está dedicada; tú, el título. Sin audio, que la música es de sus bandas.'],
   };
   let J = null, motor = null;
@@ -315,6 +358,8 @@
     return fig;
   }
   function jugar(k, f) {
+    if (k === 'sopa') return jugarSopa(f);
+
     cargar().then(() => {
       const ps = motor.partida(k, f.seed, f);
       if (!ps.length) { pantalla(cuñao('Con esa capital no me salen preguntas de este juego todavía. Prueba con otra.'), volver()); return; }
@@ -322,6 +367,46 @@
       try { history.pushState({ jg: 1 }, '', location.pathname + '?j=' + k); } catch (e) { }
       pregunta(est);
     }).catch(() => pantalla(cuñao('No me llegan las preguntas, cuñao. ¿Tienes conexión? Si ya habías entrado antes, recarga.'), volver()));
+  }
+  // ---------- sopa de letras ----------
+  function jugarSopa(f) {
+    cargar().then(() => {
+      const S = motor.sopa(f.seed, f);
+      if (!S) { pantalla(cuñao('Con esa capital no me sale la sopa, cuñao. Prueba con otra.'), volver()); return; }
+      try { history.pushState({ jg: 1 }, '', location.pathname + '?j=sopa'); } catch (e) { }
+      const w = el('div', 'oc-jg-q'), t0 = Date.now();
+      const cab = el('p', 'oc-jg-prog'); cab.appendChild(el('span', null, 'Sopa de letras · ' + S.n)); const cuenta = el('span', null, '0 de ' + S.palabras.length); cab.appendChild(cuenta); w.appendChild(cab);
+      w.appendChild(el('h2', 'oc-jg-pregunta', 'Encuentra ' + S.palabras.length + ' cofradías de ' + S.n + '. Toca la primera letra y luego la última.'));
+      const tabla = el('div', 'oc-jg-sopa'); tabla.setAttribute('role', 'grid'); tabla.setAttribute('aria-label', 'Sopa de letras');
+      const celdas = [];
+      S.grid.forEach((fila, r) => { const fr = el('div', 'oc-jg-sopa-f'); fr.setAttribute('role', 'row'); fila.split('').forEach((ch, c) => { const b = el('button', 'oc-jg-sopa-c', ch); b.type = 'button'; b.setAttribute('role', 'gridcell'); b.setAttribute('aria-label', ch + ', fila ' + (r + 1) + ', columna ' + (c + 1)); b.addEventListener('click', () => toca(r, c)); fr.appendChild(b); (celdas[r] || (celdas[r] = []))[c] = b; }); tabla.appendChild(fr); });
+      w.appendChild(tabla);
+      const lista = el('ul', 'oc-jg-sopa-l'); S.palabras.forEach((p) => { const li = el('li', null, p.w); li.dataset.w = p.w; lista.appendChild(li); }); w.appendChild(lista);
+      const aviso = el('p', 'oc-jg-sopa-aviso'); aviso.setAttribute('role', 'status'); w.appendChild(aviso);
+      const acc = el('div', 'oc-jg-acc'); const rend = el('button', 'oc-btn is-quiet', 'Me rindo: enséñamelas'); rend.type = 'button'; acc.appendChild(rend); acc.appendChild(volver()); w.appendChild(acc);
+      let ini = null; const hechas = new Set();
+      const marca = (p, cls) => { for (let i = 0; i < p.w.length; i++) celdas[p.r + p.dr * i][p.c + p.dc * i].classList.add(cls); };
+      const fin = (rendido) => {
+        rend.remove(); tabla.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+        S.palabras.forEach((p) => { if (!hechas.has(p.w)) marca(p, 'is-falta'); });
+        const fb = el('div', 'oc-jg-fb ' + (rendido ? 'is-mal' : 'is-ok'));
+        fb.appendChild(el('p', 'oc-jg-fb-t', rendido ? 'Te has rendido con ' + hechas.size + ' de ' + S.palabras.length + '. Para la próxima, más bulla.' : '¡Todas, en ' + Math.round((Date.now() - t0) / 1000) + ' segundos! Eso es tener ojo de capataz.'));
+        const ul = el('ul', 'oc-jg-sopa-fichas'); S.palabras.forEach((p) => { const li = el('li'); const a = el('a', null, p.nombre); a.href = BASE + 'hermandad/' + p.s + '/'; li.appendChild(a); ul.appendChild(li); }); fb.appendChild(ul);
+        const otra = el('button', 'oc-btn', 'Otra sopa'); otra.type = 'button'; otra.addEventListener('click', () => jugarSopa(Object.assign({}, f, { seed: (Math.random() * 4294967296) >>> 0 }))); fb.appendChild(otra);
+        w.appendChild(fb); setTimeout(() => otra.focus({ preventScroll: true }), 30);
+      };
+      rend.addEventListener('click', () => fin(true));
+      function toca(r, c) {
+        if (!ini) { ini = [r, c]; celdas[r][c].classList.add('is-ini'); aviso.textContent = 'Ahora toca la última letra.'; return; }
+        const [r0, c0] = ini; celdas[r0][c0].classList.remove('is-ini'); ini = null;
+        const p = S.palabras.find((x) => !hechas.has(x.w) && ((x.r === r0 && x.c === c0 && x.r + x.dr * (x.w.length - 1) === r && x.c + x.dc * (x.w.length - 1) === c) || (x.r === r && x.c === c && x.r + x.dr * (x.w.length - 1) === r0 && x.c + x.dc * (x.w.length - 1) === c0)));
+        if (!p) { aviso.textContent = 'Ahí no hay ninguna, cuñao. Prueba otra vez.'; return; }
+        hechas.add(p.w); marca(p, 'is-hecha'); lista.querySelector('[data-w="' + p.w + '"]').classList.add('is-hecha');
+        cuenta.textContent = hechas.size + ' de ' + S.palabras.length; aviso.textContent = '¡' + p.nombre + '! ' + al(SI);
+        if (hechas.size === S.palabras.length) fin(false);
+      }
+      pantalla(w);
+    }).catch(() => pantalla(cuñao('No me llegan las palabras, cuñao. ¿Tienes conexión?'), volver()));
   }
   function volver() { const b = el('button', 'oc-btn is-quiet', 'Volver a los juegos'); b.type = 'button'; b.addEventListener('click', menu); return b; }
   function pregunta(est) {

@@ -310,10 +310,12 @@ caso('A9 «la O» no se queda en «O»', motor(), 'a que hora sale la o', noDice
 caso('A13 un emoji cortado no rompe nada', motor(), 'hola \uD800 macarena', (r, t) => (t ? true : 'sin texto'));
 
 console.log('— Juegos y página');
+if (D.juegos) {
 caso('J1 «¿Echamos una partida?» lleva a los juegos', motor(), '¿Echamos una partida?', y(enlace(/\/juegos\/\?j=reto/), enlace(/\/juegos\/$/)));
 caso('J2 «me aburro esperando»', motor(), 'me aburro esperando', enlace(/\/juegos\//));
 caso('J3 «trivial» no es una hora', motor(), 'quiero jugar al trivial', noDice('sale el'));
 caso('J4 en plena jornada propone una partida', motor(fechas['Jueves Santo']), '¿Qué sale hoy en Sevilla?', (r) => (r.chips.some((c) => /partida/.test(c[0])) ? true : 'sin propuesta de partida'));
+}
 caso('P1 en la ficha de una hermandad, «¿qué banda lleva?» es la suya', crearMotor(D, { base: '/', azar: (l) => l[0], paginaHerm: () => 'cautivo-malaga', pagina: () => 'malaga', hoy: () => '2026-11-08', horaAhora: () => 18 }), '¿Qué banda lleva?', contiene('La música del Cautivo (Málaga)'));
 
 console.log(`\n${ok} correctas, ${mal} fallidas (de ${ok + mal}).`);

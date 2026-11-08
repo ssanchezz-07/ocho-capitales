@@ -89,6 +89,9 @@ if (JSON.stringify(r1) !== JSON.stringify(r2)) fallos.set('reto: no es el mismo 
 if (JSON.stringify(r1) === JSON.stringify(r3)) fallos.set('reto: se repite al día siguiente', { n: 1, ej: '' });
 if (r1.length !== 5) fallos.set('reto: no tiene 5 preguntas', { n: 1, ej: String(r1.length) });
 
+// sopa de letras: cada palabra es el nombre de una cofradía de esa capital y está una sola vez en la sopa
+for (let s = 1; s <= 200; s++) { const c = J.caps[s % 8][0], x = motor.sopa(s * 31, { c }); if (!x) { fallos.set('sopa: no sale en ' + c, { n: 1, ej: '' }); continue; }
+  for (const p of x.palabras) { const h = HP[p.s]; if (!h || h.ciudad !== c || sinArt(h.nombre).toUpperCase().replace(/[^A-Z]/g, '') !== p.w) fallos.set('sopa: palabra que no es una cofradía de ' + c + ': ' + p.w, { n: 1, ej: '' }); else if (motor.contarEn(x.grid.map((f) => f.split('')), p.w) !== 1) fallos.set('sopa: ' + p.w + ' no está una sola vez', { n: 1, ej: '' }); else ok++; } }
 if (process.argv.includes('--ver')) for (const juego of Object.keys(motor.JUEGOS)) { console.log('\n== ' + juego); motor.partida(juego, 12345).forEach((p) => console.log('· ' + p.q + (p.pistas ? '\n    ' + p.pistas.join('\n    ') : '') + '\n    ' + p.op.map((o, i) => (i === p.ok ? '[' + o + ']' : o)).join(' | ') + '\n    ' + p.explica)); }
 console.log('Preguntas por juego y tipo:'); [...cuenta.entries()].sort().forEach(([k, n]) => console.log('  ' + k + ': ' + n));
 if (fallos.size) { console.log('\nFALLOS:'); for (const [k, v] of fallos) console.log('✗ ' + k + ' (' + (v.n || v) + ')' + (v.ej ? '\n    ej.: ' + v.ej : '')); }
