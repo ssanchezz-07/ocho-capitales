@@ -332,6 +332,15 @@ caso('R8 «qué banda lleva … cuando pasa por la Campana» sigue siendo la ban
 caso('R9 «quién talló … que pasa por la Campana» sigue siendo el imaginero', motor(), '¿Quién talló la Macarena de Sevilla que pasa por la Campana?', contiene('de la Macarena (Sevilla)'));
 caso('R10 con una errata no da otra marcha como la pedida', motor(), '¿Quién compuso tus lágrimas nasarenas?', noDice('«Lágrimas Macarenas» es de'));
 
+console.log('— Auditoría de Coordinación 8-nov (bloque 2)');
+caso('C1 «el Nazareno de Córdoba» existe (palabra genérica)', motor(), '¿A qué hora sale el Nazareno de Córdoba?', y(contiene('Jesús Nazareno (Córdoba) sale'), noDice('no tengo ninguna')));
+caso('C2 «los Dolores de Granada»', motor(), 'los dolores de granada', y(contiene('(Granada)'), noDice('no tengo ninguna')));
+caso('C3 «el Traslado de Córdoba» no es su agenda', motor(), 'traslado de cordoba', y(contiene('Traslado al Sepulcro'), noDice('no tengo ninguna', 'en la agenda')));
+caso('C4 las Vísperas de Sevilla son dos días', motor(), '¿Qué sale en las vísperas en Sevilla?', y(contiene('salen ' + D.hermandades.filter((h) => h.c === 'sevilla' && /Dolores|Pasión|Vísperas/.test(h.d)).length + ' cofradías'), enlace(/en-la-calle\/sevilla/)));
+caso('C5 «¿qué marchas le tocan a la Macarena?» es la Macarena, no una banda con su nombre', motor(), '¿Qué marchas le tocan a la Macarena de Sevilla?', y(contiene('la Macarena (Sevilla)'), noDice('repertorio completo de Banda')));
+caso('C6 título que no existe tal cual: lo dice', motor(), '¿Quién compuso Pasa la Virgen de la Estrella?', contiene('Con ese título exacto no la tengo'));
+caso('C7 «¿quién es el imaginero de la Macarena?»', motor(), '¿Quién es el imaginero de la Macarena de Sevilla?', contiene('Las imágenes de la Macarena (Sevilla)'));
+
 console.log('— Juegos y página');
 if (D.juegos) {
 caso('J1 «¿Echamos una partida?» lleva a los juegos', motor(), '¿Echamos una partida?', y(enlace(/\/juegos\/\?j=reto/), enlace(/\/juegos\/$/)));

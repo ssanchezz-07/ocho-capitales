@@ -37,7 +37,7 @@
   const GENERICO = set('nuestro nuestra padre senor senora santisimo santisima stmo sma ntro ntra nstra maria jesus cristo virgen dios hijo madre san real ilustre venerable fervorosa pontificia hdad sacramental nazareno nazarenos archicofradia primitiva');
   const CLAVE = set('hora horas ora horario horarios sale salen salir salida salidas sali entra entran entrada entrar recoge recogida recogen encierro vuelve regresa termina acaba pasa pasan pasar paso pasos trono tronos recorrido recorridos itinerario itinerarios ruta calle calles carrera oficial catedral campana tribuna sede templo iglesia parroquia capilla banda bandas musica toca tocan acompana acompanan acompanamiento cornetas tambores agrupacion musical marcha marchas suena suenan dedicada dedicadas imaginero imagineros talla tallo tallaron autor autora escultor esculpio hizo hicieron historia fundacion fundada fundo origen web pagina noticias noticia novedades cerca mapa ubicacion misterio palio costaleros costalero portadores titulares titular imagen imagenes dia dias jornada fecha falta faltan queda quedan obras obra hoy manana pasado ayer noche tarde ahora llega llegan cuantas cuantos siguiente habito habitos tunica tunicas capirote capirotes antifaz cingulo cinturon esparto capa visten vestidos color colores compuso compusieron compuesto compositor compositora compositores repertorio telefono movil whatsapp correo email interpreta interpretan primera primero primeras ultima ultimo ultimas temprano pronto antes despues partir orden nombre oficial completo agenda calendario extraordinaria extraordinarias besamanos besapies culto cultos triduo quinario septenario novena traslado concierto pregon');
   const DIA_FRASES = [
-    ['viernes de dolores', 'Viernes de Dolores'], ['sabado de pasion', 'Sábado de Pasión'], ['visperas', 'Viernes de Dolores'],
+    ['viernes de dolores', 'Viernes de Dolores'], ['sabado de pasion', 'Sábado de Pasión'], ['visperas', 'Vísperas'],
     ['domingo de ramos', 'Domingo de Ramos'], ['ramos', 'Domingo de Ramos'], ['lunes santo', 'Lunes Santo'], ['lunes', 'Lunes Santo'],
     ['martes santo', 'Martes Santo'], ['martes', 'Martes Santo'], ['miercoles santo', 'Miércoles Santo'], ['miercoles', 'Miércoles Santo'],
     ['jueves santo', 'Jueves Santo'], ['jueves', 'Jueves Santo'], ['madrugada', 'Madrugá'], ['madruga', 'Madrugá'],
@@ -46,7 +46,7 @@
   ];
   const DIA_PAL = set('viernes dolores sabado pasion visperas domingo ramos lunes martes miercoles jueves madrugada madruga resurreccion pascua');
   // grupos: una jornada «canónica» incluye las variantes que usan algunas ciudades
-  const GRUPO = { 'Jueves Santo': ['Jueves Santo', 'Jueves Santo y Madrugada'], 'Madrugá': ['Madrugá', 'Jueves Santo y Madrugada'], 'Viernes de Dolores': ['Viernes de Dolores', 'Vísperas'] };
+  const GRUPO = { 'Jueves Santo': ['Jueves Santo', 'Jueves Santo y Madrugada'], 'Madrugá': ['Madrugá', 'Jueves Santo y Madrugada'], 'Viernes de Dolores': ['Viernes de Dolores', 'Vísperas'], 'Vísperas': ['Viernes de Dolores', 'Sábado de Pasión', 'Vísperas'] };
   const grupo = (d) => GRUPO[d] || [d];
   const GENTILICIO = [['sevillan', 'sevilla'], ['malaguen', 'malaga'], ['granadin', 'granada'], ['cordobes', 'cordoba'], ['gaditan', 'cadiz'], ['onubense', 'huelva'], ['almeriense', 'almeria'], ['jiennense', 'jaen'], ['jaenero', 'jaen']];
   // sinónimos y jerga cofrade: se aplican sobre el texto normalizado antes de buscar
@@ -253,7 +253,7 @@
       const pm0 = pmEn(nLugar) || porX(nLugar), pm = pmEn(n) || porX(n);
       e.lugarC = pm0 ? pm0[1] : pm ? pm[1] : null;
       if (pm) e.antesLugar = n.slice(0, pm.index + pm[0].length - pm[1].length).trim();
-      if (e.lugarC && ([null, 'hora', 'cuando', 'cerca', 'info', 'pasapor', 'agenda', 'imaginero'].indexOf(e.intent) >= 0 || (e.intent === 'autor' && !/\b(quien|tallo|hizo|imaginero|autor)\b/.test(e.antesLugar || ''))) && /\b(pasa|pasan|pasara|llega|llegan)\b.*\bpor\b/.test(nLugar) && e.intent !== 'carrera' && !/\b(carrera|tribuna)\b/.test(e.lugarC || '')) e.intent = 'pasapor';
+      if (e.lugarC && (['hora', 'cuando', 'cerca', 'pasapor', 'agenda'].indexOf(e.intent) >= 0 || (['autor', 'imaginero', 'info', null].indexOf(e.intent) >= 0 && !/\b(quien|de quien|tallo|hizo|imaginero|autor|escultor)\b/.test(e.antesLugar || ''))) && /\b(pasa|pasan|pasara|llega|llegan)\b.*\bpor\b/.test(nLugar) && e.intent !== 'carrera' && !/\b(carrera|tribuna)\b/.test(e.lugarC || '')) e.intent = 'pasapor';
       if (pm && (e.intent === 'pasapor' || e.intent === 'hora' || e.intent === 'cerca')) { e.lugar = pm0 ? pm0[1] : pm[1]; if (e.intent !== 'pasapor') e.intent = 'pasapor'; }
       return e;
     }
@@ -265,7 +265,7 @@
       if (T(/\b(quien eres|que eres|como te llamas|eres una? (ia|robot|bot|maquina))\b/)) return 'quien';
       if (T(/\b(que sabes( hacer)?|que puedes hacer|ayuda|ayudame|como funciona|que te puedo preguntar)\b/) || (T(/\binstrucciones\b/) && n.split(' ').length <= 3)) return 'ayuda';
       if (T(/\b(error|errores|equivocad\w*|sugerencia|sugerir|corregir|avisar de|aviso|un dato (esta )?mal|esta mal|falta (un|una|informacion|algo|el|la)\b|tengo una idea|enviar una sugerencia)/) && !T(/cuanto falta/)) return 'sugerencia';
-      if (T(/\bquien (lo |la |los |las |le )?(tallo|talla|esculpio|realizo|labro)\b/)) return 'autor';
+      if (T(/\bquien (lo |la |los |las |le )?(tallo|talla|esculpio|realizo|labro)\b|\b(quien es|cual es) el (imaginero|escultor|autor) de\b|\bde quien es (la imagen|el cristo|la virgen)\b/)) return 'autor';
       if (T(/\b(carrera oficial|tribuna)\b/) && T(/\b(llega|llegan|pasa|pasan|entra|entran|hora|cuando)\b/)) return 'carrera';
       if (T(/\b(extraordinari\w*|besamanos|besapies|via ?crucis|triduo|quinario|septenario|novena|traslados?|conciertos?|pregon|cartel|agenda|esta semana|este mes|proxim[oa]s? (dias|semanas|actos|cultos|salidas|procesiones)|cultos?)\b/) && !T(/\b(fin de semana|finde)\b/)) return 'agenda';
       if (T(/\b(cuanto|cuantos dias|cuantas semanas) (falta|faltan|queda|quedan)\b|\bcuenta atras\b|\bcuando (es|empieza|cae|sera|son|llega)\b(?!.*\b(sale|salen|pasa|entra)\b)|\bque (fecha|dia) (es|cae|empieza)\b|\ben que fecha\b/)) return 'falta';
@@ -323,6 +323,12 @@
         return out.filter((r) => r.s >= 2.2).sort((a, b) => b.s - a.s);
       };
       let res = e.ciudad ? puntua(e.ciudad) : puntua(null);
+      if (!res.length && e.ciudad) {
+        const deC = IDX.filter((x) => x.h.c === e.ciudad), nomT = (x) => new Set(toks(x.h.n.replace(/\(.*?\)|«.*?»/g, ' ')).map(stem));
+        const enNombres = new Set(); deC.forEach((x) => nomT(x).forEach((t) => enNombres.add(t)));
+        const cn = norm(nombreCiudad(e.ciudad)), q2 = [...new Set((e.tSinDia != null ? e.tSinDia : e.t).split(' ').filter((t) => t.length > 3 && !STOP.has(t) && t !== cn).map(stem))].filter((t) => enNombres.has(t));
+        if (q2.length) { const hit = deC.filter((x) => { const n_ = nomT(x); return q2.every((t) => n_.has(t)); }); if (hit.length) res = hit.map((x) => ({ h: x.h, s: 2.2 + (nomT(x).size === q2.length ? 1 : 0), usadas: q2, frase: null })).sort((a, b) => b.s - a.s); }
+      }
       if (!res.length && e.ciudad) { const f = puntua(null); return { lista: [], fuera: f.length ? f.filter((x) => x.s >= f[0].s - 0.9).slice(0, 4) : null }; }
       if (!res.length) return { lista: [] };
       const top = res[0].s, cerca = res.filter((r) => r.s >= top - 0.9);
@@ -501,7 +507,7 @@
           A(r, enlacesHerm(h, true)); break;
         }
         case 'entrada': {
-          if (h.r) P(r, Cab(h) + V(h, ' se recoge ', ' se recogen ') + horaTxt(h.r[2], h.r[3]) + ', ' + art(h.d) + (minutos(h.r[2]) > 1440 ? ' (ya de madrugada)' : '') + '. Sale ' + (sal || horaTxt(h.r[0], h.r[1])) + '.');
+          if (h.r) P(r, Cab(h) + V(h, ' se recoge ', ' se recogen ') + horaTxt(h.r[2], h.r[3]) + ', ' + art(h.d) + (minutos(h.r[2]) > 1440 ? ' (ya de madrugada)' : '') + '. ' + V(h, 'Sale ', 'Salen ') + (sal || horaTxt(h.r[0], h.r[1])) + '.');
           else P(r, 'La hora de entrada ' + cabecera(h, 'de') + ' no la tengo. Sale ' + art(h.d) + (sal ? ' ' + sal : '') + '.');
           A(r, enlacesHerm(h, true)); break;
         }
@@ -586,11 +592,11 @@
       ctx.dia = dia; if (ciudad) ctx.ciudad = ciudad; ctx.intent = 'lista'; ctx.herm = null;
       if (!lista_.length) { P(r, (ciudad ? 'En ' + nombreCiudad(ciudad) : 'Ese día') + ' no sale ninguna cofradía ' + art(dia) + ', que yo tenga apuntada.'); C(r, chipsDia(dia, ciudad)); return cerrar(r); }
       lista_.sort((a, b) => (a.h.c > b.h.c ? 1 : a.h.c < b.h.c ? -1 : 0) || (minutos(a.hora) || 9999) - (minutos(b.hora) || 9999) || (a.h.o || 0) - (b.h.o || 0));
-      const dd = ciudad ? diaEnCiudad(ciudad, dia) : dia;
-      P(r, cap1(art(dd)) + (ciudad ? ' en ' + nombreCiudad(ciudad) : '') + ' sale' + (lista_.length === 1 ? ' 1 cofradía' : 'n ' + lista_.length + ' cofradías') + (D.fechas[dd] ? ' (' + cuandoCae(dd, true).replace(/^el /, '').replace(' (y la noche', ', y la noche').replace(/\)$/, '') + ')' : '') + ':');
+      const dd = ciudad && dia !== 'Vísperas' ? diaEnCiudad(ciudad, dia) : dia;
+      P(r, cap1(art(dd)) + (ciudad ? ' en ' + nombreCiudad(ciudad) : '') + ' sale' + (lista_.length === 1 ? ' 1 cofradía' : 'n ' + lista_.length + ' cofradías') + (dd === 'Vísperas' && D.fechas['Sábado de Pasión'] ? ' (' + +D.fechas['Viernes de Dolores'].slice(8) + ' y ' + fechaLarga(D.fechas['Sábado de Pasión']) + ')' : D.fechas[dd] ? ' (' + cuandoCae(dd, true).replace(/^el /, '').replace(' (y la noche', ', y la noche').replace(/\)$/, '') + ')' : '') + ':');
       LI(r, lista_.slice(0, 40).map((x) => ({ x: x.h.n + (x.extra ? ' (' + x.extra + ')' : ''), href: L.herm(x.h), sub: (ciudad ? '' : nombreCiudad(x.h.c) + ' · ') + (x.hora ? (x.exacta ? '' : '≈ ') + x.hora : 'hora por confirmar') })));
       if (lista_.some((x) => x.hora)) P(r, 'Horas del último programa publicado (' + (D.anio - 1) + ').');
-      if (ciudad && D.mapa.indexOf(ciudad) >= 0) A(r, [['Verlas en el mapa', L.calle(ciudad, dia)]]);
+      if (ciudad && D.mapa.indexOf(ciudad) >= 0) A(r, [['Verlas en el mapa', L.calle(ciudad, dia === 'Vísperas' ? 'Viernes de Dolores' : dia)]]);
       C(r, chipsDia(dia, ciudad));
       return cerrar(r);
     }
@@ -928,6 +934,8 @@
       const deLaPregunta = (t) => { const c = corrige(t); return PAL_PREG.has(t) || STOP.has(t) || CLAVE.has(t) || PAL_PREG.has(c) || CLAVE.has(c) || STOP.has(c); };
       const sig = [...qt].filter((t) => !deLaPregunta(t) && !(e.ciudad && t === norm(nombreCiudad(e.ciudad))));
       const res = [];
+      // lo que va tras «compuso», «la marcha» o «de quién es»: el título que se pide
+      const mq = /\b(?:marcha|compuso|compusieron|autor de|quien es)\s+(.+)$/.exec(tokM(e.rawA || e.raw || e.t).join(' ')), fraseQ = mq ? mq[1].split(' ').filter((w) => w.length > 2 && !(e.ciudad && w === norm(nombreCiudad(e.ciudad)))) : [];
       for (const k of trozosPregunta(e)) for (const m of MD['m/' + k] || []) {
         const ttE = tokM(m[0]), ttS = tokM(m[0].replace(/\(.*?\)/g, ' ')), entero = ttE.length > ttS.length && qs.indexOf(' ' + ttE.join(' ') + ' ') >= 0;
         const tt = entero ? ttE : ttS; if (!tt.length) continue;
@@ -936,7 +944,7 @@
         if (!dentro && k_ < tt.length) continue;
         const cubre = sig.length ? sig.filter((t) => tt.indexOf(t) >= 0).length / sig.length : 1;
         if (cubre < 0.6) continue;
-        res.push({ m, p: (dentro ? 10 : 0) + tt.length + cubre, exacto: cubre === 1 && k_ === tt.length });
+        res.push({ m, p: (dentro ? 10 : 0) + tt.length + cubre, exacto: cubre === 1 && k_ === tt.length && (!fraseQ.length || fraseQ.every((w) => tt.indexOf(w) >= 0)) });
       }
       // con una errata en el título («Soeldad de San Jerónimo»): el título más parecido a lo que va tras «marcha» o «compuso», a una o dos letras
       if (!res.length) {
@@ -964,7 +972,7 @@
         A(r, [['Ver la marcha', L.marcha(m[5])], au && au[1] ? ['Más de ' + au[0], L.compositor(au[1])] : null]);
         return cerrar(r);
       }
-      P(r, 'Tengo ' + l.length + ' marchas que se llaman así:');
+      P(r, l.some((x) => x.exacto) ? 'Tengo ' + l.length + ' marchas que se llaman así:' : 'Con ese título exacto no la tengo, cuñao. Las más parecidas:');
       LI(r, l.slice(0, 8).map((x) => ({ x: '«' + x.m[0] + '»', href: L.marcha(x.m[5]), sub: [autorDe(x.m), x.m[2], formDe(x.m)].filter(Boolean).join(' · ') })));
       if (l.length > 8) P(r, 'Y ' + (l.length - 8) + ' más en el buscador de marchas.');
       A(r, [['Buscar en Marchas', L.marchas()]]);
@@ -1118,6 +1126,8 @@
         if (b2.elegida || b2.dudas) bh = b2;
       }
       // si el nombre que casa ya lleva una palabra de intención («El Vía Crucis», «La Cena»), la intención sale del resto de la pregunta
+      // «el Traslado de Córdoba»: la palabra de agenda es el nombre de la hermandad, no una pregunta por su agenda
+      if (intent === 'agenda' && bh.elegida && !bh.elegida.frase) { const nt = new Set(toks(bh.elegida.h.n)); const resto = e.t.split(' ').filter((w) => !nt.has(w)).join(' '); if (intencion(resto) !== 'agenda') intent = intencion(resto); }
       if (bh.elegida && bh.elegida.frase && intencion(bh.elegida.frase) && intent !== 'pasapor') { intent = intencion((' ' + e.t + ' ').replace(' ' + bh.elegida.frase + ' ', ' ').trim()); if (intent === 'pasapor' && !e.lugar) e.lugar = e.lugarC; }
       // «pasa por X»: si la hermandad solo sale de las palabras del lugar, es una búsqueda de lugar
       if (intent === 'pasapor' && e.lugar && /\b(carrera|tribuna)\b/.test(e.lugar) && !/\b(catedral|sicb|s i c b)\b/.test(e.lugar)) { intent = 'carrera'; e.lugar = null; }
@@ -1142,6 +1152,8 @@
       // repertorio de una banda («¿qué marchas de cornetas toca Tres Caídas?»)
       if (intent === 'repertorio' || (intent === 'marchas' && /\b(toca|tocan|tocaba|interpreta\w*)\b/.test(e.t))) {
         const bb = buscarEn(BIX, e, 3);
+        const soloNombre = bb.length && bh.elegida && bh.elegida.frase && !/\b(banda|agrupacion|cornetas|tambores|capilla|filarmonica|musica de)\b/.test(e.t);
+        if (soloNombre) return respHerm(bh.elegida.h, 'marchas', e);
         if (bb.length) return respRepertorio(bb[0].i, e);
         if (ctx.banda != null && !bh.elegida && !e.toks.filter((t) => t.length > 2).length) return respRepertorio(ctx.banda, e);
         if (intent === 'repertorio' && !bh.elegida && (e.ciudad || e.dia) && !/\b(banda|agrupacion|capilla|filarmonica)\b/.test(e.t)) return respMusica(e.ciudad || ctx.ciudad, e.dia);
