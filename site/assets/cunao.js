@@ -393,7 +393,7 @@
       ctx.herm = h.s; ctx.ciudad = h.c; ctx.intent = intent; ctx.pend = null;
       r.ia = { h: [h.s] };
       // la tarjeta de la respuesta: su miniatura (la misma de la web), su nombre y su ficha
-      if (h.im) r.foto = { src: h.im, foco: h.fo || '', nombre: h.n, sub: c + ' · ' + h.d, href: L.herm(h) };
+      if (h.im) r.foto = { src: h.im, foco: h.fo || '', dip: !!h.iw, nombre: h.n, sub: c + ' · ' + h.d, href: L.herm(h) };
       const sal = salidaTxt(h);
       const mismoDia = () => H.filter((x) => x.c === h.c && x.d === h.d).sort((a, b) => (a.o || 99) - (b.o || 99));
       switch (intent) {

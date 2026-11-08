@@ -34,7 +34,7 @@
     if (typeof nodo === 'string') { const p = document.createElement('p'); p.textContent = nodo; b.appendChild(p); } else b.appendChild(nodo);
     chat.appendChild(b);
     // la respuesta se ve desde su principio; la pregunta, al final
-    if (quien === 'cunao' && !b.classList.contains('is-pensando') && b.offsetHeight > chat.clientHeight * .7) { const prev = b.previousElementSibling; chat.scrollTo({ top: (prev || b).offsetTop - 8, behavior: calm ? 'auto' : 'smooth' }); } else chat.scrollTo({ top: chat.scrollHeight, behavior: calm ? 'auto' : 'smooth' });
+    if (quien === 'cunao' && !b.classList.contains('is-pensando') && b.offsetHeight > chat.clientHeight * .7) { const prev = b.previousElementSibling; chat.scrollTo({ top: (prev || b).getBoundingClientRect().top - chat.getBoundingClientRect().top + chat.scrollTop - 8, behavior: calm ? 'auto' : 'smooth' }); } else chat.scrollTo({ top: chat.scrollHeight, behavior: calm ? 'auto' : 'smooth' });
     if (!calm) b.animate([{ opacity: 0, transform: 'translateY(8px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' });
     return b;
   }
@@ -45,20 +45,21 @@
     l.forEach((x) => { const b = el('button', /partida|jugar|juego/i.test(x[0]) ? 'is-juego' : null, x[0]); b.type = 'button'; b.addEventListener('click', () => { d.querySelectorAll('button').forEach((y) => { y.disabled = true; }); preguntar(x[1], x[0]); }); d.appendChild(b); });
     return d;
   }
+  const anios = (t) => String(t).replace(/\b(\d{4})-(\d{2,4})\b/g, '$1\u2011$2');
   function pintar(r) {
     const f = document.createElement('div');
     if (r.foto) {
       const t = enlace('', r.foto.href, 'oc-cunao-tarjeta'); t.textContent = '';
-      const im = el('img'); im.src = r.foto.src; im.alt = ''; im.width = 52; im.height = 52; im.loading = 'lazy'; im.decoding = 'async'; if (r.foto.foco) im.style.objectPosition = r.foto.foco;
+      const im = el('img'); im.src = r.foto.src; im.alt = ''; im.width = 52; im.height = 52; im.loading = 'lazy'; im.decoding = 'async'; if (r.foto.dip) { im.className = 'is-dip'; im.width = 78; } if (r.foto.foco) im.style.objectPosition = r.foto.foco;
       im.addEventListener('error', () => im.remove());
       const d = el('div'); d.appendChild(el('b', null, r.foto.nombre)); d.appendChild(el('small', null, r.foto.sub + ' · ver su ficha'));
       t.append(im, d); f.appendChild(t);
     }
     r.partes.forEach((p) => {
-      if (p.t === 'p') f.appendChild(el('p', null, p.x));
+      if (p.t === 'p') f.appendChild(el('p', null, anios(p.x)));
       else if (p.t === 'lista') {
         const ul = el('ul', 'oc-cunao-lista');
-        p.items.forEach((i) => { const li = el('li'); li.appendChild(i.href ? enlace(i.x, i.href) : el('b', null, i.x)); if (i.sub) { const corto = /^(≈ )?\d{1,2}:\d{2}$|^\d{4}$/.test(i.sub.trim()); li.appendChild(el('span', corto ? 'is-hora' : null, i.sub)); if (!corto && i.sub.length > 18) li.classList.add('is-largo'); } ul.appendChild(li); });
+        p.items.forEach((i) => { const li = el('li'); li.appendChild(i.href ? enlace(i.x, i.href) : el('b', null, i.x)); if (i.sub) { const corto = /^(≈ )?\d{1,2}:\d{2}$|^\d{4}$/.test(i.sub.trim()); li.appendChild(el('span', corto ? 'is-hora' : null, anios(i.sub))); if (!corto && i.sub.length > 18) li.classList.add('is-largo'); } ul.appendChild(li); });
         f.appendChild(ul);
       } else if (p.t === 'acc') { const d = el('div', 'oc-cunao-acc'); p.l.forEach((x) => d.appendChild(enlace(x[0], x[1], 'oc-cunao-link'))); f.appendChild(d); }
     });
@@ -118,7 +119,7 @@
   // Teclado del móvil: en el iPhone el teclado tapa la página en vez de encogerla. Mientras la hoja está abierta, se ajusta
   // al alto que queda a la vista (visualViewport), para que el campo de texto y la última respuesta no queden debajo del teclado.
   const vv = window.visualViewport;
-  const ajusta = () => { if (!vv || hoja.hidden) return; hoja.style.height = vv.height + 'px'; hoja.style.top = vv.offsetTop + 'px'; hoja.style.bottom = 'auto'; chat.scrollTop = chat.scrollHeight; };
+  const ajusta = () => { if (!vv || hoja.hidden) return; const alFinal = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 48; hoja.style.height = vv.height + 'px'; hoja.style.top = vv.offsetTop + 'px'; hoja.style.bottom = 'auto'; if (alFinal) chat.scrollTop = chat.scrollHeight; };
   const suelta_ = () => { hoja.style.height = ''; hoja.style.top = ''; hoja.style.bottom = ''; };
   function abrir() {
     ultimoFoco = document.activeElement;
@@ -170,7 +171,8 @@
       const u = col[col.length - 1].getBoundingClientRect(), mp = plano.getBoundingClientRect(), tam = Math.round(u.width), top = u.bottom + 8;
       const libreAbajo = (document.querySelector('.oc-tabbar') && getComputedStyle(document.querySelector('.oc-tabbar')).display !== 'none' ? document.querySelector('.oc-tabbar').getBoundingClientRect().top : innerHeight) - 8;
       // tiene que caber dentro del plano y de la pantalla, por encima de la barra de abajo y de la barra de la hora
-      const barra = [...plano.querySelectorAll('[role="slider"], input[type="range"]')].map((x) => x.closest('div') || x).map((x) => x.getBoundingClientRect()).filter((r) => r.height)[0];
+      const rel = document.querySelector('.oc-calle-reloj'), rr = rel && rel.offsetParent !== null ? rel.getBoundingClientRect() : null;
+      const barra = rr && rr.height && rr.left < u.right + 4 && rr.right > u.left - 4 ? rr : [...plano.querySelectorAll('[role="slider"], input[type="range"]')].map((x) => x.closest('div') || x).map((x) => x.getBoundingClientRect()).filter((r) => r.height)[0];
       const suelo = Math.min(libreAbajo, mp.bottom - 8, barra ? barra.top - 8 : Infinity);
       if (u.top < 0 || top + tam > suelo) return false;
       Object.assign(btn.style, { top: top + 'px', left: u.left + 'px', right: 'auto', bottom: 'auto', width: tam + 'px', height: tam + 'px', translate: '', opacity: '', pointerEvents: '' });
@@ -193,6 +195,10 @@
     const pide = () => { if (!pend) { pend = true; requestAnimationFrame(aparta); } };
     addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('pointerup', pide, { passive: true });
     addEventListener('load', pide); pide();
+    const ficha = document.querySelector('[data-ficha]'), reloj = document.querySelector('.oc-calle-reloj'), calle = document.querySelector('.oc-calle');
+    if (window.MutationObserver) { const mo = new MutationObserver(pide); if (ficha) mo.observe(ficha, { attributes: true, attributeFilter: ['hidden', 'class'] }); if (calle) mo.observe(calle, { attributes: true, attributeFilter: ['class'] }); }
+    if (reloj) reloj.addEventListener('transitionend', pide);
+    if (ficha) ficha.addEventListener('transitionend', pide);
   }
   // el bocadillo del botón se presenta una vez por sesión y se retira solo
   try { if (!sessionStorage.getItem('oc-cunao')) { btn.classList.add('is-saludo'); sessionStorage.setItem('oc-cunao', '1'); setTimeout(() => btn.classList.remove('is-saludo'), 5200); } } catch (e) { }
