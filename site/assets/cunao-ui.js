@@ -67,7 +67,7 @@
   const rutas = (c) => rutasPedidas[c] || (rutasPedidas[c] = fetch(url.replace(/cunao\.json.*$/, 'cunao/g/' + c + '.json' + version)).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch((e) => { delete rutasPedidas[c]; throw e; }));
   // El recorrido en miniatura: la ida en oro, el regreso discontinuo y, de fondo, las calles principales y el río (como el plano).
   function miniMapa(m) {
-    const fig = el('figure', 'oc-cunao-mini'); fig.setAttribute('role', 'img'); fig.setAttribute('aria-label', 'Recorrido de ' + m.n + ' en miniatura');
+    const fig = el('figure', 'oc-cunao-mini'); fig.setAttribute('role', 'img'); fig.setAttribute('aria-label', m.et || 'Recorrido en miniatura');
     rutas(m.c).then((g) => {
       const h = g.h && g.h[m.s]; if (!h) { fig.remove(); return; }
       const xs = [], ys = []; [h.i || [], h.r || []].forEach((l) => { for (let i = 0; i + 1 < l.length; i += 2) { xs.push(l[i]); ys.push(l[i + 1]); } });
@@ -141,7 +141,7 @@
     // el pie: erCuñao y la web
     x.fillStyle = '#f0d79c'; x.textBaseline = 'alphabetic'; x.font = '400 64px Karantina, Impact, sans-serif'; x.fillText('Pregúntale a erCuñao', 80, 1000);
     x.fillStyle = '#dcc7f4'; x.font = '500 28px "Geist Mono", ui-monospace, monospace'; const dom = 'ochocapitales.com'; x.fillText(dom, 1000 - x.measureText(dom).width, 996);
-    return new Promise((ok, mal) => { try { cv.toBlob((b) => (b ? ok(b) : mal(new Error('sin imagen'))), 'image/png'); } catch (e) { mal(e); } });
+    return new Promise((ok, mal) => { try { cv.toBlob((b) => (b ? ok(b) : mal(new Error('sin imagen'))), 'image/jpeg', .9); } catch (e) { mal(e); } });
   }
   function botonCompartir(r, preg) {
     const lis = (r.partes.find((p) => p.t === 'lista') || { items: [] }).items, p0 = ((r.partes.find((p) => p.t === 'p') || {}).x || '').replace(/^(Apunta, cuñao|Esa me la sé|Facilito): /, ''), c0 = /:$/.test(p0) && lis.length ? p0.replace(/:$/, ': ') + lis.slice(0, 4).map((i) => i.x + (i.sub ? ' (' + i.sub + ')' : '')).join(', ') + (lis.length > 4 ? '…' : '.') : p0, corta = recorta(c0.charAt(0).toUpperCase() + c0.slice(1), 260);
@@ -153,14 +153,15 @@
     let hecha = null;
     const prepara = () => { if (!hecha && navigator.share) hecha = tarjeta(preg, corta, r.foto, true).catch(() => tarjeta(preg, corta, r.foto, false)).catch(() => null); return hecha; };
     ['pointerenter', 'touchstart', 'focus'].forEach((ev) => a.addEventListener(ev, prepara, { once: true, passive: true }));
+    if (navigator.share) { if (window.requestIdleCallback) requestIdleCallback(prepara, { timeout: 2500 }); else setTimeout(prepara, 900); }
     a.addEventListener('click', (e) => {
       if (!navigator.share) return; // sin menú de compartir: el enlace de WhatsApp tal cual
       e.preventDefault();
       prepara().then((b) => {
         const datos = { text: texto, url: enlaceFicha };
-        if (b) { const fi = new File([b], 'ercunao.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [fi] })) datos.files = [fi]; }
+        if (b) { const fi = new File([b], 'ercunao.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [fi] })) datos.files = [fi]; }
         return navigator.share(datos);
-      }).catch((er) => { if (!er || er.name !== 'AbortError') location.href = a.href; });
+      }).catch((er) => { if (!er || er.name !== 'AbortError') { const v = window.open(a.href, '_blank', 'noopener'); if (!v) location.href = a.href; } });
     });
     return a;
   }

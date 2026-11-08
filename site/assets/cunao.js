@@ -364,12 +364,12 @@
     // La salida en una línea de tiempo: salida, carrera oficial, Catedral (si el itinerario la trae aparte) y entrada, con su
     // hora y del mismo programa. Lo que falta no se pinta; si las horas no cuadran (la entrada antes que la salida), no se pinta nada.
     // «Iglesia de San Agustín (Centro Histórico)» → «San Agustín»: lo justo para la línea de tiempo
-    const lugarCorto = (t) => String(t || '').replace(/\s*\([^)]*\)/g, '').replace(/^((real|santa|insigne|pontificia|antigua) )*(iglesia|parroquia|bas[ií]lica( menor)?|capilla|ermita|convento|santuario|colegiata|monasterio|oratorio|templo)( parroquial| conventual)?( de los| de las| de la| del| de)? /i, '').trim();
+    const lugarCorto = (t) => String(t || '').split(';')[0].replace(/\s*\([^)]*\)/g, '').replace(/^((real|santa|insigne|pontificia|antigua) )*(iglesia|parroquia|bas[ií]lica( menor)?|capilla|ermita|convento|santuario|colegiata|monasterio|oratorio|templo)( parroquial| conventual)?( de los| de las| de la| del| de) /i, '').trim();
     function lineaTiempo(h) {
       const r_ = h.r || [], l = [];
       const sal = h.h ? [h.h, 1] : r_[0] ? [r_[0], r_[1]] : null; if (!sal) return null;
       l.push({ e: 'Salida', t: sal[0], ex: !!sal[1], l: lugarCorto(h.se) });
-      const co = h.hc ? [h.hc, 1, h.lc || ''] : r_[4] && r_[5] ? [r_[5], r_[6], r_[4]] : null; if (co) l.push({ e: 'Carrera oficial', t: co[0], ex: !!co[1], l: lugarCorto(bonito(co[2] || '')) });
+      const co = h.hc ? [h.hc, 1, h.lc || ''] : r_[4] && r_[5] ? [r_[5], r_[6], r_[4]] : null; if (co) { const lc = lugarCorto(bonito(co[2] || '')).replace(/^carrera( oficial)?[\s:,-]*/i, ''); l.push({ e: 'Carrera oficial', t: co[0], ex: !!co[1], l: lc }); }
       if (r_[7] && r_[8] && !(h.lc && /catedral/i.test(h.lc))) l.push({ e: 'Catedral', t: r_[8], ex: !!r_[9], l: '' });
       if (r_[2]) l.push({ e: 'Entrada', t: r_[2], ex: !!r_[3], l: '' });
       if (l.length < 2 || l.some((x) => minutos(x.t) == null)) return null;
@@ -512,8 +512,8 @@
           const rr = resumirRuta(R.p);
           LI(r, rr.map((p) => ({ x: bonito(p[1]) || '—', sub: (p[2] ? '' : '≈ ') + p[0] })));
           P(r, rr.some((p) => !p[2]) ? '«≈» es hora aproximada (franja de media hora). Puede ir adelantada o retrasada.' : 'Son las horas del programa: el cortejo puede ir adelantado o retrasado.');
-          if (D.mapa.indexOf(h.c) >= 0) r.mapa = { c: h.c, s: h.s, n: h.n };
-          A(r, [D.mapa.indexOf(h.c) >= 0 ? ['Síguela en el plano', L.seguir(h)] : ['Verla en el mapa', L.calle(h.c, h.d)], ['Ver la ficha', L.herm(h)]]); break;
+          if (D.mapa.indexOf(h.c) >= 0) r.mapa = { c: h.c, s: h.s, et: 'Recorrido ' + nom(h, 'de') + ' en miniatura' };
+          A(r, [D.mapa.indexOf(h.c) < 0 || D.fuera ? ['Verla en el mapa', L.calle(h.c, h.d)] : ['Síguela en el plano', L.seguir(h)], ['Ver la ficha', L.herm(h)]]); break;
         }
         case 'pasapor': {
           const R = CD.r[h.s];
@@ -526,8 +526,8 @@
           } else {
             P(r, 'No veo «' + (e.lugar || 'ese sitio') + '» en el itinerario ' + cabecera(h, 'de') + '. Pasa por: ' + lista(resumirRuta(R.p).map((p) => bonito(p[1])).filter(Boolean).slice(0, 8)) + '.');
           }
-          if (D.mapa.indexOf(h.c) >= 0) r.mapa = { c: h.c, s: h.s, n: h.n };
-          A(r, [D.mapa.indexOf(h.c) >= 0 ? ['Síguela en el plano', L.seguir(h)] : ['Verla en el mapa', L.calle(h.c, h.d)]]); break;
+          if (D.mapa.indexOf(h.c) >= 0) r.mapa = { c: h.c, s: h.s, et: 'Recorrido ' + nom(h, 'de') + ' en miniatura' };
+          A(r, [D.mapa.indexOf(h.c) >= 0 && !D.fuera ? ['Síguela en el plano', L.seguir(h)] : ['Verla en el mapa', L.calle(h.c, h.d)]]); break;
         }
         case 'carrera': {
           if (h.hc) P(r, Cab(h) + V(h, ' llega', ' llegan') + ' a la carrera oficial' + (h.lc ? ' (' + bonito(h.lc) + ')' : '') + ' a las ' + h.hc + ', ' + art(h.d) + ', según el horario oficial de ' + (D.anio - 1) + '.');
@@ -852,16 +852,20 @@
       hs.forEach((h) => {
         const p = R_[h.s].p, t = p.map((x) => minutos(x[0])); if (t.some((x) => x == null)) return;
         for (let i = 1; i < t.length; i++) if (t[i] < t[i - 1]) t[i] += 1440;
-        if (ahora < t[0]) antes.push([h, p[0][0]]);
+        // la salida oficial manda: si el itinerario no empieza a su hora (±30 min), no se dice por dónde va
+        const of = h.h ? minutos(h.h) : null;
+        if (of != null && Math.abs(of - t[0]) >= 30) { if (ahora < of) antes.push([h, h.h, of, 1]); return; }
+        if (ahora < (of != null ? Math.min(of, t[0]) : t[0])) antes.push(of != null ? [h, h.h, of, 1] : [h, p[0][0], t[0], p[0][2]]);
         else if (ahora > t[t.length - 1]) recogidas.push(h);
         else { let i = 0; while (i + 1 < t.length && t[i + 1] <= ahora) i++; calle.push({ h, de: sitio(p, i, -1), a: i + 1 < p.length ? sitio(p, i + 1, 1) : '' }); }
       });
+      antes.sort((a, b) => a[2] - b[2]);
       const r = Resp(), hh = String(Math.floor(m0 / 60)).padStart(2, '0') + ':' + String(m0 % 60).padStart(2, '0');
       if (calle.length) {
         P(r, 'Ahora mismo (' + hh + '), ' + art(d0) + ' en ' + nombreCiudad(c) + ', según el itinerario de ' + (CD.anio || D.anio - 1) + ' (posición estimada: puede ir adelantada o retrasada):');
         LI(r, calle.map((x) => ({ x: x.h.n, href: L.seguir(x.h), sub: x.a && x.de && x.a !== x.de ? 'entre ' + x.de + ' y ' + x.a : x.de ? 'por ' + x.de : 'en la calle' })));
         if (antes.length) P(r, 'Aún por salir: ' + lista(antes.map((x) => x[0].n + ' (' + x[1] + ')')) + '.');
-      } else if (antes.length) P(r, 'Ahora mismo (' + hh + ') no hay ninguna en la calle en ' + nombreCiudad(c) + '. La próxima en salir ' + art(d0) + ': ' + cabecera(antes[0][0]) + ', hacia las ' + antes[0][1] + '.');
+      } else if (antes.length) P(r, 'Ahora mismo (' + hh + ') no hay ninguna en la calle en ' + nombreCiudad(c) + '. La próxima en salir ' + art(d0) + ': ' + cabecera(antes[0][0]) + ', ' + horaTxt(antes[0][1], antes[0][3]) + '.');
       else P(r, 'A estas horas (' + hh + ') ya se han recogido todas las de ' + art(d0) + ' en ' + nombreCiudad(c) + ', según el itinerario.');
       A(r, [['Verlas en el plano', L.calle(c, d0)]]);
       return cerrar(r);

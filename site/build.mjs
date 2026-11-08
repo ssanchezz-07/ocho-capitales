@@ -2246,7 +2246,7 @@ function datosCunao() {
   }
   const resumen = (c, s) => {
     const x = R[c] && R[c].r[s]; if (!x) return undefined;
-    const p = x.p, co = p.find((q) => q[3]), ca = p.find((q, i) => i > 0 && i < p.length - 1 && q !== co && /catedral|s\.? ?i\.? ?c\.? ?b\b|estaci[oó]n de penitencia/i.test(q[1] || ''));
+    const p = x.p, co = p.find((q) => q[3]), ca = p.find((q, i) => i > 0 && i < p.length - 1 && q !== co && /^(estaci[oó]n de penitencia|(la )?s\.? ?i\.? ?c\.? ?b\b|(la )?(santa iglesia )?catedral\b)/i.test(q[1] || '')) && !(co && /catedral/i.test(co[1] || '')) ? p.find((q, i) => i > 0 && i < p.length - 1 && q !== co && /^(estaci[oó]n de penitencia|(la )?s\.? ?i\.? ?c\.? ?b\b|(la )?(santa iglesia )?catedral\b)/i.test(q[1] || '')) : null;
     return [p[0][0], p[0][2], p.at(-1)[0], p.at(-1)[2], co ? co[1] : '', co ? co[0] : '', co ? co[2] : 0, ...(ca ? [ca[1], ca[0], ca[2]] : [])];
   };
   const hs = D.hermandades.map((h) => {
@@ -2292,7 +2292,7 @@ function datosCunao() {
     }
   }
   ex.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
-  fs.writeFileSync(path.join(DIST, 'data', 'cunao.json'), JSON.stringify({ v: 4, juegos: HAY_JUEGOS ? 1 : 0, hoy: isoDay(Date.UTC(N.y, N.m - 1, N.d)), anio, fechas, dias: DAY_ORDER, capitales: D.capitales.map((c) => [c.slug, c.nombre]), ci, ex, mapa: [...conMapa], B, I, hermandades: hs, rp, cu: curiosidades().map((k) => [k.t, k.u, k.l]), nt: NEWS.items.filter((n) => n.titulo && /^https?:\/\//.test(n.url || '')).sort((a, b) => b.ts - a.ts).slice(0, 8).map((n) => [n.titulo, n.url, n.fuente || '', n.ts, (n.ciudades || [])[0] || '']) }));
+  fs.writeFileSync(path.join(DIST, 'data', 'cunao.json'), JSON.stringify({ v: 4, juegos: HAY_JUEGOS ? 1 : 0, hoy: isoDay(Date.UTC(N.y, N.m - 1, N.d)), anio, fechas, dias: DAY_ORDER, capitales: D.capitales.map((c) => [c.slug, c.nombre]), ci, ex, mapa: [...conMapa], B, I, hermandades: hs, rp, fuera: TEMPORADA.fuera ? 1 : 0, cu: curiosidades().map((k) => [k.t, k.u, k.l]), nt: NEWS.items.filter((n) => n.titulo && /^https?:\/\//.test(n.url || '')).sort((a, b) => b.ts - a.ts).slice(0, 8).map((n) => [n.titulo, n.url, n.fuente || '', n.ts, (n.ciudades || [])[0] || '']) }));
   // Marchas (todo el catálogo, ~10.000): en trozos por la inicial del título, sin el artículo («La Madrugá» → m/m.json).
   // Solo se piden cuando la pregunta es de marchas. Fila: [título, autor (índice), año, formación, dedicada a (slug de hermandad o texto), ficha]
   const inicialM = (t) => { const w = norm(t).replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean); const x = w.find((p, i) => i === w.length - 1 || !/^(el|la|los|las|un|una|al|a|del|de|y|en|o)$/.test(p)) || '0'; return /[a-z]/.test(x[0]) ? x[0] : '0'; };
