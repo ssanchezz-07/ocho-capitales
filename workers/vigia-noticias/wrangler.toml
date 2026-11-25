@@ -1,5 +1,6 @@
 # Vigía de las noticias de las 7:00 (ver index.js). Se despliega aparte de la web: cd workers/vigia-noticias && npx wrangler@4.148.0 deploy
 # Cron en UTC: 5:00/5:30/6:30 en verano y 6:00/6:30/7:30 en invierno; el código solo actúa a las 7:00, 7:30 y 8:30 de Madrid.
+# Con los mismos disparos lanza también el «Diario de las 8» (otro repositorio): no hacen falta crons nuevos (el plan gratuito da 5).
 name = "ocho-capitales-vigia"
 main = "index.js"
 compatibility_date = "2026-10-01"
