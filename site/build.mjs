@@ -2255,12 +2255,26 @@ function datosCalle(c) {
       // En una jornada «… y Madrugada» (Cádiz, Córdoba), la que sale pasada la medianoche va detrás de la tarde, no al principio
       const t0 = tt.find((t) => t != null);
       if (/ y madrugada$/i.test(h.dia) && t0 != null && t0 < 720) for (let i = 0; i < tt.length; i++) if (tt[i] != null) tt[i] += 1440;
+      // La franja es solo la fila de la rejilla: manda la hora exacta. Un punto sin hora exacta cuya franja no cae entre las horas
+      // exactas de sus vecinos (la anterior y la siguiente que la tengan) se queda sin franja y se reparte por la distancia andada,
+      // como los puntos sin hora. Antes la franja empujaba la hora oficial (abajo, «el tiempo nunca retrocede»): en Vera Cruz y
+      // Oración de Huelva el palio entraba «00:30» y no a las 00:10, y la cruz de Los Judíos saltaba 400 m al salir (sus dos
+      // primeras calles van en las filas de las 20:00 y las 20:30 y la cruz sale a las 20:30). Ver DECISIONS (30-nov).
+      const exacta = (i) => !!pl[i].hora && tt[i] != null, fuera = [];
+      for (let i = 0; i < tt.length; i++) {
+        if (tt[i] == null || exacta(i)) continue;
+        let a = i - 1; while (a >= 0 && !exacta(a)) a--; let b = i + 1; while (b < tt.length && !exacta(b)) b++;
+        if ((a >= 0 && tt[i] <= tt[a]) || (b < tt.length && tt[i] >= tt[b])) fuera.push(i);
+      }
+      for (const i of fuera) tt[i] = null;
       const xyp = pl.map((p) => xy(p.lat, p.lon)), acum = [0];
       for (let i = 1; i < xyp.length; i++) acum.push(acum[i - 1] + Math.hypot(xyp[i][0] - xyp[i - 1][0], xyp[i][1] - xyp[i - 1][1]));
       for (let i = 0; i < tt.length; i++) if (tt[i] == null) {
         let a0 = i - 1; while (a0 >= 0 && tt[a0] == null) a0--; let b0 = i + 1; while (b0 < tt.length && tt[b0] == null) b0++;
         if (a0 >= 0 && b0 < tt.length) tt[i] = tt[a0] + (tt[b0] - tt[a0]) * ((acum[i] - acum[a0]) / ((acum[b0] - acum[a0]) || 1));
       }
+      // una franja quitada antes de la primera hora o después de la última no tiene entre qué repartirse: la de su vecino
+      for (const i of fuera) if (tt[i] == null) { let a0 = i - 1; while (a0 >= 0 && tt[a0] == null) a0--; let b0 = i + 1; while (b0 < tt.length && tt[b0] == null) b0++; tt[i] = a0 >= 0 ? tt[a0] : b0 < tt.length ? tt[b0] : null; }
       pl.forEach((p, i) => {
         if (tt[i] == null) return;
         // a décimas de minuto, como los vértices de calle de abajo: si no, un vértice redondeado hacia arriba podía quedar por

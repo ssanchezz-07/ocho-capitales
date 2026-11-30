@@ -1,5 +1,19 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · Plano: una franja ya no empuja la hora oficial (Pablo: «A darle caña con todo»; rama `recorridos-30nov`)
+- **Causa:** no estaba en `geocodificar.mjs`, `enrutar.mjs` ni `calle.js`, sino en `datosCalle` (`site/build.mjs`). Cada punto toma su hora exacta o, si no la tiene, la franja de la fila de la rejilla; después, para que el tiempo no retroceda, cada punto sube hasta la hora del anterior. Cuando la franja de una calle pasa de la hora exacta del punto que la sigue, esa hora exacta sube con ella.
+  - En «El Llamador» (Huelva) las filas no siempre cuadran con las horas exactas. Así, en Vera Cruz y Oración el palio entraba «00:30» (su calle anterior, Concepción, está en la fila de las 00:30) y no a las 00:10, y la cruz entraba a las 23:30 y no a las 23:15.
+  - La cruz de Los Judíos sale a las 20:30, pero sus dos primeras calles van en las filas de las 20:00 y las 20:30. Las dos quedaban a las 20:30, y la cruz saltaba unos 400 m al salir.
+- **Arreglo:** manda la hora exacta. Un punto sin hora exacta cuya franja no queda entre las horas exactas de sus vecinos (la anterior y la siguiente que la tengan) pierde la franja, y su hora se reparte por la distancia andada, como la de los puntos sin hora. Una franja igual a la hora exacta vecina también cuenta como choque, porque sería un salto sin tiempo. Si queda antes de la primera hora o después de la última, toma la de su vecino. La regla de «el tiempo nunca retrocede» se queda para lo demás.
+- **Descartado:**
+  - Quitar todas las franjas entre dos horas exactas y repartirlo todo por distancia: se pierde la información de las filas que sí cuadran.
+  - Tratar la franja como «entre la fila y la media hora siguiente»: San José, en la fila de las 20:30, cabría tras la salida de las 20:30 y la cruz seguiría saltando 400 m sin tiempo.
+- **Medido** contra la compilación de `origin/main`, con los mismos recorridos. Horas oficiales empujadas por una franja: de 30 a 2 (Huelva, de 4 a 0; Jaén, de 25 a 1; Córdoba, 1 y 1). Las 2 que quedan son de una hora exacta que va por delante de la anterior (Córdoba, El Perdón, «BUEN PASTOR 17:10» tras las 17:15; Jaén, Caridad y Salud, «María 17:05» tras las 17:15): son de los datos, no de las franjas.
+  - Cambian 6 hermandades de Huelva, 11 de Jaén y 3 de Sevilla. Almería, Cádiz, Córdoba, Granada y Málaga quedan igual.
+  - Huelva: Vera Cruz y Oración entra a las 23:15 (cruz) y a las 00:10 (palio). La cruz de Los Judíos pasa por Paseo Independencia a las 20:31 y por San José a las 20:51, sin el salto.
+  - Jaén: el que más cambia es El Resucitado, que tenía las horas del palio empujadas hasta las 23:30 por franjas mal leídas (Hurtado, 14:50; Templo, 15:15). Lo demás son 5-30 min.
+  - Sevilla (no se toca ningún archivo de Sevilla: es el plano que se construye): cambian 4 puntos sin hora exacta en La Paz (Pl. Triunfo, de 20:14 a 20:20), San Benito (Sierpes, de 19:25 a 19:26; Francos, de 22:04 a 22:14) y Santa Cruz (Pl. Alianza, de 20:05 a 20:15). Antes se quedaban quietos a la hora del punto anterior.
+
 ## 2026-11-28 · Web: el icono nuevo, el mismo que el de la app («muestra 2» del sobremesa)
 - **Qué:** terciopelo oscuro con un brillo arriba a la izquierda y la estrella dorada en relieve, sin el galón circular. Pablo lo aprobó en el chat del sobremesa («Si hazlo»), y el sobremesa lo pone en la app. La web lleva el mismo.
 - **De dónde:** el icono de 1024 px de la app (opaco), del lienzo del sobremesa (artifact «Cartas y sobres de Ocho Capitales», recurso 3fa81f16e7aaf9796d053e9868af8e05).
