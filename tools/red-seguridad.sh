@@ -8,6 +8,8 @@
 #   2. Enlaces internos rotos en la web generada (tools/comprobar-enlaces.mjs), y que cada ficha lleve a su apartado de fuentes
 #      en «Fuentes y metodología», con alguna fuente dentro (tools/comprobar-fuentes-fichas.mjs).
 #   3. Límites de Cloudflare Pages: menos de 20.000 archivos (aviso desde 18.000) y ninguno de más de 25 MiB.
+#   3a. Paquete de la app (/app/v1/): cada archivo del manifiesto existe, su sha256 y sus bytes coinciden y JSON.parse no falla
+#       (tools/comprobar-app-v1.mjs). En la raíz del dominio, si falta el manifiesto, también falla.
 #   3b. erCuñao: la batería de preguntas reales (site/scripts/probar-cunao.mjs) contesta con datos del portal, sin fallos.
 #   3c. Juegos: cada pregunta generada tiene una sola respuesta buena y es cierta según portal.json (site/scripts/probar-juegos.mjs).
 #   4. Prueba de humo con un navegador de verdad (tools/prueba-humo.mjs), servida en local.
@@ -27,6 +29,7 @@ paso "Fuentes de los textos";    node tools/comprobar-fuentes-textos.mjs;       
 paso "Enlaces internos";          node tools/comprobar-enlaces.mjs "$DIST" "$BASE"; fin $? "enlaces internos"
 paso "Fuentes de las fichas";   node tools/comprobar-fuentes-fichas.mjs "$DIST" "$BASE"; fin $? "fuentes de las fichas"
 paso "Límites de Cloudflare";     node site/despliegue.mjs "$DIST";                 fin $? "límites de archivos"
+paso "Paquete de la app";         node tools/comprobar-app-v1.mjs "$DIST" "$BASE";  fin $? "paquete de la app (/app/v1/)"
 paso "erCuñao: batería";        node site/scripts/probar-cunao.mjs;               fin $? "erCuñao (preguntas)"
 paso "Juegos: batería";        node site/scripts/probar-juegos.mjs;              fin $? "juegos (una sola respuesta buena y cierta)"
 

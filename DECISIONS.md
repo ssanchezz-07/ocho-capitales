@@ -1,5 +1,79 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · /app/v1/: el paquete de datos de la app, plan mínimo (Pablo: «A» a las preguntas 26-34; rama `app-v1-30nov`)
+- **Qué es:** los datos de la web para la app, en `ochocapitales.com/app/v1/` (y `ocho-capitales.pages.dev/app/v1/`, que es el mismo despliegue), según `APP-V1-DATOS.md` del repo de la app (sobremesa, 12-nov). Este es el paso 1 de 2: el plan mínimo, con 22 archivos.
+  - Los archivos: `manifest.json`, `avisos.json`, `temporada.json`, `capitales.json`, `hermandades.json`, `agenda.json`, y `recorridos/<capital>.json` y `sedes/<capital>.json` de las ocho capitales.
+  - La segunda entrega irá en commits aparte: bandas, imagineros, marchas, marchas-fuentes, buscar y buscar-marchas. Las tres de marchas serán «perezoso».
+- **Lo que decidió Pablo (30-nov):**
+  - 26: en el mismo Pages que la web.
+  - 27 (a): las fotos cedidas van con su crédito, igual que en la web. Son 270 créditos de fotos cedidas y 211 con licencia libre.
+  - 28: lo hace coordinación.
+  - 29: las noticias no van.
+  - 30 (a): `avisos.json` sale vacío.
+  - 31 (a): la ficha de marcha irá en la app, sin partituras (segunda entrega).
+  - 32/33: la app actualiza los datos desde /app/v1/ sobre la copia que lleva dentro.
+  - **34: compromiso con /v1/.** Se mantiene al menos 6 meses después de publicar /v2/, y nunca se retira ni se cambia de forma incompatible entre el Miércoles de Ceniza y el Domingo de Resurrección. Los cambios incompatibles son quitar o renombrar un campo o un archivo, cambiar su tipo, unidades o significado, el formato de las filas, o partir o juntar archivos. Esos van a /v2/, que se genera junto a /v1/ en la misma compilación.
+- **Cómo:**
+  - `paqueteApp()` en `site/build.mjs` se llama al final, después de `pageCalle()` y `pageHerm()`.
+    - `pageCalle()` deja el objeto de `datosCalle()` en `CALLE_APP`.
+    - `pageHerm()` deja en `FICHA_APP` la lista «Fuentes» y las 5 marchas de la ficha. Las saca de las mismas variables con las que pinta el HTML, sin tocarlo.
+    - Todo sale de las mismas funciones de la web, después de sus filtros: `agenda()`, `hermDeEvento()`, `extHome()`, `temporada()`, `ventanaSS()`, `byDay(conSalidas())`, `credit()`/`creditPar()` (sus datos), `dipticoHtml()` (la elección de la foto) y `datosCalle()`/`sedesCiudad()`.
+  - JSON minificado y determinista, sin marcas de tiempo dentro de los datos. Tres compilaciones seguidas dieron los mismos 21 archivos de datos, byte a byte.
+  - No escribe nada:
+    - con `PEOR_CASO` u `OC_TEMPORADA` (comprobado con las dos);
+    - fuera de la raíz del dominio (la copia de GitHub Pages, con base `/ocho-capitales/`);
+    - sin `SITE_URL`.
+  - **El manifiesto** lleva `esquema` 1, `version`, `fecha`, `base`, `web.commit`, `cuentas` (308 / 206 / 10.043 / 172), `licencias` (OpenStreetMap, ODbL), `aviso` (null) y `archivos`.
+    - `version` son los 12 primeros hex del sha256 de las líneas «nombre:sha256», ordenadas por nombre y unidas con «\n».
+    - Al compilar se lee el manifiesto publicado. Si coincide en todo menos `fecha` y `web`, se escribe ese mismo, byte a byte. Si no, o si no se puede leer, se escribe uno nuevo con la hora de Madrid. Las dos cosas están probadas en local, con una copia servida: `APP_V1_PUBLICADO` cambia de dónde se lee, y es solo para probar.
+  - **Avisos:** coordinación los escribe a mano en `site/data/app-v1.json` (`avisos` y el `aviso` del manifiesto), solo con aviso oficial. La compilación falla si un aviso no lleva id, titulo, texto y `fuente.url` con https.
+  - **`_headers`:** una sola regla, `/app/v1/*`, con `Cache-Control: no-cache` y `X-Robots-Tag: noindex`. Ninguna otra pone `Cache-Control` ahí. El `X-Robots-Tag` se junta con el de `/*` y queda en «noai, noimageai, noindex». Hay 35 reglas de las 100 posibles.
+  - **El service worker** se salta `/app/`, como `/api/`.
+  - **La red de seguridad** tiene un paso nuevo, «Paquete de la app» (`tools/comprobar-app-v1.mjs`). Falla en estos casos:
+    - falta el manifiesto en la raíz;
+    - un archivo del manifiesto no existe;
+    - su sha256 o sus bytes no coinciden, o `JSON.parse` falla;
+    - la `version` no sale de las huellas;
+    - sobra o falta un archivo del plan mínimo.
+- **Dónde se aparta de la especificación, y por qué** (para el sobremesa):
+  - **Fuera, porque la web no lo enseña** (regla 2 de la propia especificación: «si un dato no se ve en la web, no va»):
+    - `horaFuente` y `carrera.fuente`, y `carrera` queda en `{ hora, lugar }`;
+    - `fuentes.lema` de `capitales.json`;
+    - `nota` de las ventanas de `temporada.json`.
+  - **`Imagen.v`** es la huella de la foto entera (sha256 de las huellas de todos sus anchos). La de cada archivo, la que usa la web, es distinta para cada ancho, y la especificación pide un solo `v`. Solo sirve para romper cachés (Pages no mira la consulta) y cambia si cambia cualquier ancho.
+  - **Los campos vacíos no van:** ni texto vacío, ni null, ni lista vacía. Hay dos excepciones: `foto` lleva siempre `{ tipo, imagenes, creditos }`, y cada acto de la agenda lleva todos sus campos.
+  - **`titulares[].imaginero`** es ya el slug de `imagineros.json`, y solo cuando esa ficha existe, que es cuando la web enlaza.
+  - **`fuentes[]`** es `{ url, rotulo, campos }`: el rótulo exacto de la web y lo que viene de esa dirección.
+  - **Campos añadidos** (compatibles con /v1/):
+    - `historiaWiki` y `pasosWiki`: el enlace de la línea «Texto basado en Wikipedia (CC BY-SA 4.0)»;
+    - `musica`: el texto de música cuando no hay acompañamiento (38 fichas);
+    - `paso`: el texto si no hay lista de pasos (hoy, ninguna);
+    - `marchas[].g`: tiene grabación;
+    - `Imagen.alt` y `Imagen.escudo`;
+    - en las extraordinarias de la agenda, `hermandad` (el nombre, si no tiene ficha) y `finEstimado`.
+- **Pesos** (sin comprimir / gzip -9), frente a la tabla de la especificación:
+
+  | Archivos | Ahora | Especificación |
+  |---|---|---|
+  | Plan mínimo (22) | 3.240,4 / 653,4 KB | 3.320,1 / 678,9 KB |
+  | `hermandades.json` | 1.635,4 / 349,2 KB | 1.629,6 / 345,0 KB |
+  | `recorridos/` | 1.307,8 / 246,7 KB | 1.431,0 / 279,4 KB |
+  | `sedes/` | 222,8 / 42,5 KB | 216,5 / 41,1 KB |
+  | `agenda.json` | 41,7 / 4,5 KB | 7,3 / 2,8 KB |
+
+  - **`agenda.json`** lleva los 159 actos de `agenda()` en 120 días. El prototipo solo leyó los 14 que pinta el Calendario.
+  - **`recorridos/sevilla.json`** pesa un 19 % menos: los 22 commits de Sevilla desde el 12-nov han quitado rodeos (de 10.532 vértices de calle a 7.383).
+  - **`recorridos/malaga.json`** ya no lleva la extraordinaria de Pasión del 14-nov, que se celebró.
+  - **`sedes/sevilla.json`** pesa un 19 % más: ahora hay 70 sedes con coordenada.
+- **Comprobado:**
+  - Fuera de `app/`, la web generada es idéntica a la de antes del cambio, salvo `_headers`, `sw.js` y la hora de los .ics.
+  - La red de seguridad entera da 0.
+  - No entra nada privado: ni `titular.json`, ni correos, claves o tokens, ni URL de candidatas sin adoptar, ni la auditoría, ni fotos retiradas, ni `musica_oficial`, ni noticias.
+- **Descartado:**
+  - Leer el aviso del manifiesto de una variable de GitHub: el archivo deja historial y se revisa.
+  - Que la copia de GitHub Pages escriba el paquete: sus rutas llevarían `/ocho-capitales/` y su `base` sería la del dominio.
+  - Volver a llamar a `datosCalle()` desde el paquete: duplicaría el trabajo y los avisos. Se guarda el objeto que ya escribió `pageCalle()`.
+
 ## 2026-11-28 · Web: el icono nuevo, el mismo que el de la app («muestra 2» del sobremesa)
 - **Qué:** terciopelo oscuro con un brillo arriba a la izquierda y la estrella dorada en relieve, sin el galón circular. Pablo lo aprobó en el chat del sobremesa («Si hazlo»), y el sobremesa lo pone en la app. La web lleva el mismo.
 - **De dónde:** el icono de 1024 px de la app (opaco), del lienzo del sobremesa (artifact «Cartas y sobres de Ocho Capitales», recurso 3fa81f16e7aaf9796d053e9868af8e05).

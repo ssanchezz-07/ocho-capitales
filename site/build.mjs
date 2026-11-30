@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { detectarEventos, tituloDeActo, trozoDeFrase, sigueValiendo, tituloGuardado } from './eventos.mjs';
 import { clasificar, TEMAS } from './filtro-noticias.mjs';
 import { escribeSw as swDespliegue, escribeCabeceras, comprobarLimites } from './despliegue.mjs';
@@ -1258,6 +1259,8 @@ function dipticoHtml(h, c) {
   return `<figure class="oc-diptico"><div class="oc-diptico-par${d.cristo.focoFicha ? " firma-c" : ""}${d.virgen.focoFicha ? " firma-v" : ""}">${lado(d.cristo, true)}${lado(d.virgen, false)}</div><figcaption><span class="oc-diptico-nombres"><b>${nombre(d.cristo)}</b><b>${nombre(d.virgen)}</b></span><span class="oc-diptico-cred">${creditPar(d.cristo, d.virgen)}</span></figcaption></figure>`;
 }
 const DESTACADAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'marchas-destacadas.json'), 'utf8')); } catch (e) { return {}; } })();
+// slug → fuentes y marchas de la ficha, para el paquete de la app (los guarda pageHerm, los lee paqueteApp)
+const FICHA_APP = new Map();
 function pageHerm(h) {
   const c = CAP[h.ciudad];
   const im = h.imagen;
@@ -1346,6 +1349,23 @@ function pageHerm(h) {
   const listaM = (ms) => `<ul class="oc-entries vx-grid fx-marchas">${ms.map(marchaLi).join('')}</ul>`;
   const marchasFx = ordenM.length ? listaM(destacadas) : '';
   const musicaUrl = u('hermandad/' + h.slug + '/musica/');
+  // Paquete de la app (/app/v1/, paqueteApp): la lista «Fuentes» y las 5 marchas de esta misma ficha, con los mismos datos y en el
+  // mismo orden que el HTML de arriba, pero sin HTML. Los «campos» de cada fuente son los trozos del texto que la web pone junto al enlace.
+  const wikiDe = (urls) => (urls || []).find((f) => /wikipedia\.org/.test(f)) || '';
+  FICHA_APP.set(h.slug, {
+    fuentes: !fuente ? [] : [
+      ...(h.fuente_url ? [{ url: h.fuente_url, rotulo: isWiki ? 'Wikipedia (CC BY-SA 4.0)' : host, campos: [isWiki ? 'datos de la hermandad' : /agrupacion|consejo|hermandades|federacion|cofradias/.test(host) ? 'ficha oficial de la hermandad' : 'datos de la hermandad', ...(histDeFicha ? ['historia'] : []), ...(pasosDeFicha ? ['pasos y cortejo'] : []), ...(habEnFicha ? [habTxt] : [])] }] : []),
+      ...[...porUrl].map(([url, cs]) => ({ url, rotulo: rotuloFuente(url), campos: [...new Set(cs)] })),
+      ...histUrls.map((f) => ({ url: f, rotulo: rotuloFuente(f), campos: ['historia', ...(habEnHist && f === habUrl ? [habTxt] : [])] })),
+      ...(deHabito ? [{ url: habUrl, rotulo: rotuloFuente(habUrl), campos: [habTxt] }] : []),
+      ...(deAcomp ? [{ url: h.acompanamiento.fuente, rotulo: h.acompanamiento.medio || nombreWeb(h.acompanamiento.fuente), campos: ['acompañamiento musical ' + h.acompanamiento.anio] }] : []),
+    ],
+    // la línea «Texto basado en Wikipedia (CC BY-SA 4.0)» de la historia y de los pasos (lineaWiki): el enlace que pone la web
+    historiaWiki: h.historia ? wikiDe([...(h.historia_fuentes || []), ...Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'historia').map(([, v]) => v)]) : '',
+    pasosWiki: (h.pasos || []).length ? wikiDe(h.paso_fuentes) : h.paso ? wikiDe(Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'paso').map(([, v]) => v)) : '',
+    marchas: destacadas.map((m) => { const g = MARCHA_POR.get(m.slug); return { s: m.slug, t: m.titulo, a: m.autor || '', y: m.anio || '', f: m.tipo || '', e: m.est || '', ...(g && g.video ? { g: 1 } : {}) }; }),
+    nMarchas: ordenM.length,
+  });
   const habito = (() => { const hb = HABITOS[h.slug]; if (!hb || !hb.texto) return ''; const col = coloresHabito(h.slug); return sec('Hábito de nazareno', `<div class="oc-prose">${para(hb.texto)}</div>${col ? `<div class="oc-habito-cols">${col}</div>` : ''}`); })();
   const nM = ordenM.length; const nTipo = (e) => ordenM.filter((m) => m.est === e).length; const nc = nTipo('contrastada'), nd = nTipo('dedicada'), ns = nTipo('sin-verificar');
   const titM = ns === nM ? 'Marchas asociadas' : 'Marchas dedicadas';
@@ -2403,8 +2423,11 @@ function menuPlano(datos) {
   }
   return out;
 }
+// capital → el objeto de datosCalle() que se acaba de escribir en /data/calle/ (paqueteApp lo parte en recorridos y sedes)
+const CALLE_APP = new Map();
 function pageCalle(c) {
   const datos = datosCalle(c); if (!datos) return;
+  CALLE_APP.set(c.slug, datos);
   fs.mkdirSync(path.join(DIST, 'data', 'calle'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'data', 'calle', c.slug + '.json'), JSON.stringify(datos));
   fs.mkdirSync(path.join(DIST, 'data', 'menu'), { recursive: true });
@@ -2718,6 +2741,125 @@ function pageJuegos() {
   write('juegos/index.html', layout({ title: 'Juegos de Semana Santa', desc: 'Trivial de las ocho capitales, ¿qué hermandad es?, el intruso y el reto diario, con erCuñao. Para jugar mientras esperas a la cofradía, sin conexión y sin cuentas.', body, path: 'juegos/', active: 'juegos/', crumbs: [['Portada', u()], ['Juegos', '']], head: `<script src="${u('assets/juegos.js')}?v=${HUELLA.juegos}" defer></script>` }));
 }
 
+// ---------- /app/v1/: el paquete de datos de la app (APP-V1-DATOS.md del repo de la app; Pablo, 30-nov: «A» a las preguntas 26-34) ----------
+// Lo mismo que pinta la web, de sus mismas funciones y después de todos sus filtros (fotos retiradas, música sin fuente…), en JSON
+// minificado y determinista: sin marcas de tiempo dentro de los datos, para que un archivo que no cambia salga idéntico byte a byte y su
+// huella no cambie. Plan mínimo: manifest, avisos, temporada, capitales, hermandades, agenda, y recorridos/ y sedes/ de cada capital.
+// Las noticias no van (la app las lee en directo). Solo en la compilación de la raíz del dominio (Cloudflare) y con SITE_URL; nunca con
+// PEOR_CASO ni OC_TEMPORADA, que son datos de prueba. Los avisos y el aviso del manifiesto los escribe coordinación a mano en
+// site/data/app-v1.json, y solo con aviso oficial.
+const APP_V1_FILE = path.join(DIR, 'data', 'app-v1.json');
+// Un campo vacío (texto vacío, null o lista vacía) no va: la app lo lee como vacío
+const limpio = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
+// Imagen: la app pide el ancho que quiera de «anchos» sustituyendo {w} en «ruta» (que se resuelve contra «base») y añade ?v=<v>.
+// v: huella de la foto, de las huellas de todos sus anchos (huellaImg): cambia si cambia cualquiera de sus archivos.
+function imagenApp(im) {
+  if (!im) return null;
+  if (!im.local) { const t = isThumb(im.src); return limpio({ ruta: t ? wmAt(im.src, '{w}') : clean(im.src), anchos: t ? [330, 500, 960] : [], w: im.w, h: im.h, alt: im.alt, escudo: im.escudo || undefined }); }
+  const v = createHash('sha256').update(im.sizes.map((w) => huellaImg(`${im.kind}-${im.slug}-${w}.webp`)).join(' ')).digest('hex').slice(0, 8);
+  return limpio({ ruta: u(`assets/img/${im.kind}-${im.slug}-{w}.webp`), anchos: im.sizes, v, w: im.w, h: im.h, foco: im.foco, focoFicha: im.focoFicha, titular: im.titular, alt: im.alt, escudo: im.escudo || undefined });
+}
+// Crédito: los mismos datos con los que credit() y creditPar() escriben el pie de la foto
+const creditoApp = (im) => (!im ? null : im.cedida
+  ? limpio({ autor: im.autor, pagina: im.pagina, cedida: true, recortada: im.recorte || undefined })
+  : limpio({ autor: im.autor, licencia: im.licencia, licenciaUrl: im.licurl, pagina: im.pagina, recortada: im.recorte || undefined }));
+// La foto de la cabecera de la ficha, con la misma elección que dipticoHtml() y pageHerm(); sin foto, la estampa (estampaHtml)
+function fotoApp(h) {
+  const d = h.diptico, im = h.imagen, F = (tipo, ims) => ({ tipo, imagenes: ims.map(imagenApp), creditos: ims.map(creditoApp) });
+  if (d) {
+    if (d.juntos) return F('juntos', [d.juntos]);
+    if (d.cristo && d.virgen) return F('diptico', [d.cristo, d.virgen]);
+    if (d.cristo || d.virgen) return F('uno', [d.cristo || d.virgen]);
+    if (d.sede && (!im || im === d.sede)) return F('sede', [d.sede]);
+  }
+  if (im) return F(im.escudo ? 'escudo' : 'foto', [im]);
+  return F('estampa', []);
+}
+// Fecha y hora de Madrid con su zona: «2026-11-30T17:05:00+01:00»
+function isoMadrid(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, x.value]));
+  const off = Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - Math.floor(d.getTime() / 1000) * 1000) / 60000), a = Math.abs(off);
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}${off < 0 ? '-' : '+'}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+}
+async function paqueteApp() {
+  if (process.env.PEOR_CASO || process.env.OC_TEMPORADA) { console.log('/app/v1/: no se escribe (PEOR_CASO u OC_TEMPORADA puestas)'); return; }
+  if (BASE !== '/' || !SITE) { console.log('/app/v1/: no se escribe (solo en la raíz del dominio y con SITE_URL)'); return; }
+  const dirApp = path.join(DIST, 'app', 'v1'), archivos = {};
+  const escribe = (nombre, obj) => {
+    const f = path.join(dirApp, nombre), buf = Buffer.from(JSON.stringify(obj), 'utf8');
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, buf);
+    archivos[nombre] = { sha256: createHash('sha256').update(buf).digest('hex'), bytes: buf.length };
+  };
+  // avisos.json (reservado; vacío hasta que haya un aviso oficial) y el aviso del manifiesto (retirada de /v1/)
+  const A = fs.existsSync(APP_V1_FILE) ? JSON.parse(fs.readFileSync(APP_V1_FILE, 'utf8')) : { aviso: null, avisos: [] };
+  if (!Array.isArray(A.avisos)) throw new Error('site/data/app-v1.json: «avisos» tiene que ser una lista');
+  for (const a of A.avisos) if (!a || !a.id || !a.titulo || !a.texto || !a.fuente || !/^https:\/\//.test(a.fuente.url || '')) throw new Error(`site/data/app-v1.json: el aviso «${(a && a.id) || '?'}» necesita id, titulo, texto y su fuente oficial (fuente.url con https)`);
+  if (A.aviso != null && (typeof A.aviso !== 'object' || !A.aviso.texto)) throw new Error('site/data/app-v1.json: «aviso» es null o { texto, url, desde }');
+  escribe('avisos.json', { avisos: A.avisos });
+  // temporada.json: el interruptor de la web y las ventanas de este año y el siguiente (sin «fuera»: lo decide la app con la hora de Madrid)
+  const T = temporada();
+  escribe('temporada.json', { modo: T.modo, ventanas: Object.fromEntries([T.anio, T.anio + 1].map((y) => { const [desde, hasta] = ventanaSS(y); return [String(y), { desde, hasta, pascua: isoDay(easter(y)), ramos: isoDay(easter(y) - 7 * 864e5) }]; })), diasOrden: D.dias_orden });
+  // capitales.json: lo de pageCapital() y la portada (cifra oficial tal cual, textos, fuentes que enseña la web, foto y crédito de la cabecera)
+  const unicas = (l) => [...new Set((l || []).flat())];
+  escribe('capitales.json', { capitales: D.capitales.map((c, i) => limpio({ s: c.slug, n: c.nombre, color: c.color, orden: i + 1, coord: COORD[c.slug].slice(0, 2), cifra: c.cifra, lema: c.lema, intro: c.intro, datos: c.datos, claves: c.claves,
+    fuentes: limpio({ intro: c.intro_fuentes, datos: c.datos.length ? unicas(c.datos_fuentes) : undefined, claves: c.claves.length ? unicas(c.claves_fuentes) : undefined }),
+    dias: byDay(conSalidas(hermsOf(c.slug))).map(([d]) => d), foto: imagenApp(c.imagen), credito: creditoApp(c.imagen),
+    enLaCalle: fs.existsSync(path.join(DIR, 'data', 'recorridos', c.slug + '.json')), nFichas: hermsOf(c.slug).length })), diasOrden: D.dias_orden });
+  // hermandades.json: la ficha A (pageHerm), con sus 5 marchas y su lista «Fuentes» tal como las ha dejado pageHerm en FICHA_APP
+  escribe('hermandades.json', { anioHorarios: ANIO_HORARIOS, hermandades: D.hermandades.map((h) => {
+    const F = FICHA_APP.get(h.slug) || { fuentes: [], marchas: [], nMarchas: 0 }, hb = HABITOS[h.slug], conPasos = (h.pasos || []).length > 0;
+    return limpio({ s: h.slug, n: h.nombre, oficial: h.nombre_oficial, c: h.ciudad, foto: fotoApp(h), mini: imagenApp(h.imagen),
+      d: h.dia, o: h.orden, hora: h.hora, carrera: h.hora_carrera ? limpio({ hora: h.hora_carrera, lugar: h.lugar_carrera }) : undefined,
+      sede: h.sede, fundacion: h.fundacion, web: h.web,
+      titulares: (h.titulares || []).map((t) => limpio({ n: t.nombre, autor: t.autor, imaginero: IMAG[imagSlug(t.imaginero)] ? imagSlug(t.imaginero) : undefined, atrib: t.atrib || undefined })),
+      historia: h.historia, historiaWiki: F.historiaWiki,
+      pasos: conPasos ? h.pasos.map((p) => ({ nombre: p.nombre, texto: p.texto })) : undefined, paso: conPasos ? undefined : h.paso, cortejo: conPasos ? h.cortejo : undefined, pasosWiki: F.pasosWiki,
+      // el acompañamiento del año, tal cual; sin él, el texto de música de la ficha (nunca la música oficial de Almería, que no tiene fuente)
+      acompanamiento: h.acompanamiento || undefined, musica: h.acompanamiento ? undefined : h.musica,
+      bandas: (h.bandas_slugs || []).filter((s) => BANDA[s]),
+      habito: hb && hb.texto ? { texto: hb.texto, colores: (HABCOL[h.slug] || []).filter(([, p]) => Object.keys(p).length) } : undefined,
+      marchas: F.marchas, nMarchas: F.nMarchas, salidas: h.salidas, fuentes: F.fuentes });
+  }) });
+  // agenda.json: los actos de agenda() desde ayer (las salidas cruzan la medianoche) hasta 120 días después, y las extraordinarias de
+  // extHome() en esa misma ventana. Cambia cada día (por la ventana), y por eso no lleva nada más que dependa de la hora.
+  const N = madridNow(), hoyMs = Date.UTC(N.y, N.m - 1, N.d), hoy = isoDay(hoyMs), desde = isoDay(hoyMs - 864e5), hasta = isoDay(hoyMs + 120 * 864e5);
+  const EXT = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, '..', 'tools', 'sources', 'itinerarios-extraordinarios.json'), 'utf8')).salidas || {}; } catch { return {}; } })();
+  escribe('agenda.json', { desde, hasta, tipos: TIPOS, grupos: GRUPO_DE,
+    actos: agenda().filter((e) => e.fecha >= desde && e.fecha <= hasta).map((e) => ({ fecha: e.fecha, hora: e.hora || '', tipo: e.tipo, c: e.ciudad || '', h: hermDeEvento(e), t: e.titulo, ok: !!e.verificado, nota: e.nota || '', fuentes: (e.fuentes || []).map((f) => ({ medio: f.medio, url: f.url })) })),
+    extraordinarias: extHome(hoy, 120).map((x) => { const e = EXT[x.k] || {}; return limpio({ id: x.k, h: HERM[e.hermandad] ? e.hermandad : undefined, hermandad: HERM[e.hermandad] ? undefined : e.nombre_hermandad, c: x.c, fecha: x.f, tipo: e.tipo, corto: e.corto, titulo: e.titulo, acto: e.acto, fuente: e.fuente, url: e.fuente_url, inicio: x.i, fin: x.e, finEstimado: x.he ? undefined : true }); }) });
+  // recorridos/ y sedes/: el objeto de /data/calle/<capital>.json (datosCalle) partido en dos y sin el plano; las sedes, sin «ev»
+  // (los próximos actos, que cambian con la fecha: la app los saca de agenda.json por «h»). El archivo existe siempre.
+  for (const c of D.capitales) {
+    const dc = CALLE_APP.get(c.slug);
+    if (!dc) console.warn(`/app/v1/: ${c.nombre} no tiene plano o recorridos; sus recorridos y sedes van vacíos`);
+    escribe(`recorridos/${c.slug}.json`, dc ? { ciudad: dc.ciudad, origen: dc.origen, kx: dc.kx, ky: dc.ky, anio: dc.anio, fuente: dc.fuente, nFichas: dc.nFichas, hermandades: dc.hermandades } : { ciudad: c.slug, nFichas: hermsOf(c.slug).length, hermandades: [] });
+    escribe(`sedes/${c.slug}.json`, dc ? { ciudad: dc.ciudad, origen: dc.origen, kx: dc.kx, ky: dc.ky, sedes: dc.sedes.map(({ ev, ...s }) => s) } : { ciudad: c.slug, sedes: [] });
+  }
+  // manifest.json. version: los 12 primeros hex del sha256 de las líneas «nombre:sha256» de todos los archivos, por orden de nombre y
+  // unidas con «\n». Si el publicado coincide en todo salvo «fecha» y «web», se escribe ese mismo, byte a byte (mismo ETag); si no, o si
+  // no se puede leer, uno nuevo con la fecha de ahora (hora de Madrid).
+  const ordenados = Object.fromEntries(Object.keys(archivos).sort().map((k) => [k, archivos[k]]));
+  const version = createHash('sha256').update(Object.entries(ordenados).map(([k, a]) => k + ':' + a.sha256).join('\n')).digest('hex').slice(0, 12);
+  let commit = process.env.GITHUB_SHA || '';
+  if (!commit) try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: DIR, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { commit = ''; }
+  const manifiesto = { esquema: 1, version, fecha: '', base: new URL(SITE).origin, web: { commit }, cuentas: { hermandades: D.hermandades.length, bandas: D.bandas.length, marchas: MARCHAS.length, imagineros: D.imagineros.length },
+    licencias: [{ id: 'osm', texto: '© colaboradores de OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', licencia: 'ODbL' }], aviso: A.aviso ?? null, archivos: ordenados };
+  const canon = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((kk) => [kk, v[kk]])) : v));
+  const comparable = ({ fecha, web, ...m }) => canon(m);
+  // APP_V1_PUBLICADO: otra dirección para leer «el publicado» (solo para probar esta regla en local, con una copia servida)
+  const publicado = /^https?:\/\/\S+$/.test(process.env.APP_V1_PUBLICADO || '') ? process.env.APP_V1_PUBLICADO : SITE + '/app/v1/manifest.json';
+  let texto = '', origen = 'nuevo';
+  try {
+    const r = await fetch(publicado, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (r.ok) { const t = await r.text(), p = JSON.parse(t); if (p && p.esquema === 1 && comparable(p) === comparable(manifiesto)) { texto = t; origen = 'el publicado, sin cambios'; } else origen = 'nuevo: cambia algún archivo o algún dato del manifiesto'; }
+    else origen = 'nuevo: el publicado da ' + r.status;
+  } catch (e) { origen = 'nuevo: no se pudo leer el publicado'; }
+  if (!texto) { manifiesto.fecha = isoMadrid(); texto = JSON.stringify(manifiesto); }
+  fs.writeFileSync(path.join(dirApp, 'manifest.json'), texto);
+  console.log(`/app/v1/: ${Object.keys(archivos).length + 1} archivos, versión ${version} (manifiesto ${origen})`);
+}
+
 fs.rmSync(DIST, { recursive: true, force: true });
 pageHome(); pageHoy(); pageProxima(); pageCalleIndice(); pageNews(); pageCapitales(); pageCalendario(); pageDirHerm(); pageDirBandas(); pageDirMarchas(); pageDirImag(); pageBuscar(); pageFavoritos(); pageAcerca(); pagesLegales(); pageColabora(); pageOffline(); page404();
 // Láminas de respaldo de las hermandades sin foto de un titular (las enlazan el listado, el buscador y el plano)
@@ -2746,5 +2888,6 @@ for (const s of NAZ_OBRAS) write('assets/naz/' + s + '-r.svg', medallonNaz(HERM[
 pagesFuentes(); // después de todas las fichas: cada una ha guardado ya sus fuentes
 if (ogViejas.size || ogFaltan.size) console.warn(`Aviso: ${ogViejas.size + ogFaltan.size} fichas sin foto comparten la imagen genérica (${ogViejas.size} con el nazareno cambiado, ${ogFaltan.size} sin imagen); ejecuta tools/diseno/og-respaldo.py`);
 searchIndex(); extras(); datosCunao(); datosMenu(); pageJuegos(); escribeIcs(); escribeSw(); if (BASE === '/') escribeCabeceras({ DIST, BASE, SITE, redirecciones: REDIR_301 }); // _headers y _redirects: solo para Cloudflare (raíz del dominio)
+await paqueteApp(); // /app/v1/: después de pageCalle() y pageHerm(), que dejan sus datos en CALLE_APP y FICHA_APP
 const LIM = comprobarLimites(DIST); for (const e of [LIM.aviso, ...LIM.errores].filter(Boolean)) console.warn('Cloudflare Pages: ' + e);
 console.log(`${BRAND}: ${pages.length} páginas generadas en dist/ (base ${BASE}).`);

@@ -1,0 +1,5 @@
+{
+  "_nota": "Paquete de datos de la app (/app/v1/, paqueteApp en build.mjs). Lo escribe coordinación a mano y SOLO con aviso oficial (Consejo, Agrupación, Federación o la propia hermandad), nunca con lo que diga la prensa (Pablo, 30-nov, pregunta 30a). «avisos» sale tal cual en /app/v1/avisos.json; cada aviso: { id, c, h, tipo (suspension | retraso | cambio-recorrido | lluvia | otro), nivel (info | importante), titulo, texto, fuente: { medio, url }, publicado, hasta } (fechas ISO con zona). Sin id, titulo, texto o fuente.url con https, la compilación falla. «aviso» va en el manifiesto: null, o { texto, url, desde } cuando se decida retirar /v1/ (al menos 6 meses después de publicar /v2/, y nunca entre el Miércoles de Ceniza y el Domingo de Resurrección).",
+  "aviso": null,
+  "avisos": []
+}
