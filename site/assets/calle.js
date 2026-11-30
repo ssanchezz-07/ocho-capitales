@@ -353,6 +353,14 @@
     }
     return null;
   }
+  // La hora de salida de la cofradía es la de su cruz de guía, la de la ficha. El paso sale después: «Sale a las» daba la del
+  // paso (Vera Cruz y Oración de Huelva, «19:55», cuando la cruz sale a las 19:10; 30-nov).
+  function salidaDe(h) {
+    var c = h.t.cruz, p = h.t.paso || c;
+    return c && c.length && c[0][2] < p[0][2] ? c[0][2] : p[0][2];
+  }
+  // la cruz de guía ya está en la calle y el paso aún no ha salido
+  function soloCruz(h, t) { return !!(h.t.cruz && h.t.paso && t >= h.t.cruz[0][2] && t < h.t.paso[0][2]); }
   // Minutos que la cruz de guía le lleva al paso a la hora t, contados por hora: en la salida, en la entrada y en cada sitio por el
   // que pasan las dos con hora oficial (la carrera oficial, la catedral…), la diferencia entre sus horas; entre dos de esos sitios,
   // repartida según la hora de la cruz (el cortejo se estira o se encoge por el camino). Sin cruz, o si los datos dicen que la cruz
@@ -500,7 +508,7 @@
         if (cp.getAttribute('d') !== d) cp.setAttribute('d', d);
         vivos[h.s] = 1;
       }
-      var pts2 = h.t.paso || h.t.cruz, sal = pts2[0][2], fin = pts2[pts2.length - 1][2];
+      var pts2 = h.t.paso || h.t.cruz, sal = salidaDe(h), fin = pts2[pts2.length - 1][2];
       var donde = est === 'calle' ? pts2[Math.min(paso.i + 1, pts2.length - 1)][3] : '';
       var por = pts2[paso ? paso.i : 0][3] || donde;
       filas.push({ h: h, est: est, t: est === 'despues' ? fin : sal, txt: est === 'calle' ? (/^salida$/i.test(por) ? 'Saliendo de su templo' : /^(entrada|recogida)$/i.test(por) ? 'Entrando en su templo' : 'Por ' + por) : est === 'antes' ? 'Sale a las ' + hhmm(sal) : 'Recogida a las ' + hhmm(fin) });
@@ -523,7 +531,7 @@
     var k = p.estado === 'antes' ? 0 : Math.min(p.i + 1, pts.length - 1); while (k < pts.length - 1 && pts[k][6]) k++;
     var acto = '';
     if (h.x) { if (h.fIda == null) { h.fIda = -1; for (var a = 0; a < pts.length; a++) if (!pts[a][7]) h.fIda = a; } var r = pts[h.fIda + 1]; acto = h.fIda >= 0 && r && T >= pts[h.fIda][2] && T < r[2] ? '1' : '0'; }
-    return h.s + '|' + p.estado + '|' + (p.estado === 'calle' ? pts[p.i][3] : '') + '|' + k + '|' + acto;
+    return h.s + '|' + p.estado + (soloCruz(h, T) ? 'c' : '') + '|' + (p.estado === 'calle' ? pts[p.i][3] : '') + '|' + k + '|' + acto;
   }
   function pintarLista(filas) {
     var vistas = {};
@@ -579,7 +587,7 @@
     var c = $('[data-ficha-cuerpo]'), itiAbierto = fichaDe === h.s && !!c.querySelector('details.oc-calle-iti[open]'); fichaDe = h.s; c.textContent = '';
     var pts = h.t.paso || h.t.cruz, p = enTramo(pts, T);
     var est = document.createElement('p'); est.className = 'oc-calle-estado';
-    est.textContent = !p ? '' : p.estado === 'antes' ? 'Sale a las ' + hhmm(pts[0][2]) + ' de ' + pts[0][3].toLowerCase().replace(/^salida$/, 'su templo') : p.estado === 'despues' ? 'Ya se ha recogido (' + hhmm(pts[pts.length - 1][2]) + ')' : 'Ahora, aproximadamente, por ' + pts[p.i][3];
+    est.textContent = !p ? '' : p.estado === 'antes' && soloCruz(h, T) ? 'La cruz de guía salió a las ' + hhmm(h.t.cruz[0][2]) + '; el paso sale a las ' + hhmm(pts[0][2]) : p.estado === 'antes' ? 'Sale a las ' + hhmm(salidaDe(h)) + ' de ' + pts[0][3].toLowerCase().replace(/^salida$/, 'su templo') : p.estado === 'despues' ? 'Ya se ha recogido (' + hhmm(pts[pts.length - 1][2]) + ')' : 'Ahora, aproximadamente, por ' + pts[p.i][3];
     c.appendChild(est);
     if (h.coln) {
       var hb = document.createElement('p'); hb.className = 'oc-calle-habito';

@@ -2519,7 +2519,11 @@ function datosCunao() {
         }
         if (l2.length) o.push([k2, l2]);
       }
-      if (pts.length >= 2) R[c.slug].r[slug] = { k, f: e.fuente || '', p: pts, ...(calles.length ? { c: calles.filter((l) => !pts.some((p) => p[1] === l)) } : {}), ...(o.length ? { o } : {}) };
+      if (pts.length >= 2) {
+        R[c.slug].r[slug] = { k, f: e.fuente || '', p: pts, ...(calles.length ? { c: calles.filter((l) => !pts.some((p) => p[1] === l)) } : {}), ...(o.length ? { o } : {}) };
+        // cuántos tramos trae la fuente (solo para el texto de la ficha de abajo; no va al JSON)
+        Object.defineProperty(R[c.slug].r[slug], 'n', { value: Object.keys(e.tramos).length });
+      }
     }
   }
   const resumen = (c, s) => {
@@ -2637,7 +2641,9 @@ function datosCunao() {
     if (h.fundacion) l.push(`Fundación: ${h.fundacion}.`);
     if (hhmm(h.hora_carrera)) l.push(`Paso por la carrera oficial (${h.lugar_carrera || 'carrera oficial'}): ${hhmm(h.hora_carrera)}.`);
     const r = R[h.ciudad] && R[h.ciudad].r[h.slug];
-    if (r) l.push(`Recorrido (itinerario ${R[h.ciudad].anio}, hora aproximada si lleva ≈): ${r.p.map((p) => `${p[1] || '?'} ${p[2] ? '' : '≈'}${p[0]}`).join('; ')}.`);
+    // con cruz de guía y paso, el recorrido dice de cuál es: la «Salida 19:55» del palio de Vera Cruz y Oración (Huelva) iba
+    // detrás de «Sale … a las 19:10», que es la de la cruz (30-nov)
+    if (r) l.push(`Recorrido${r.n > 1 ? (/cruz/.test(r.k) ? ' de la ' : ' del ') + r.k : ''} (itinerario ${R[h.ciudad].anio}, hora aproximada si lleva ≈): ${r.p.map((p) => `${p[1] || '?'} ${p[2] ? '' : '≈'}${p[0]}`).join('; ')}.`);
     if ((h.titulares || []).length) l.push('Titulares: ' + h.titulares.map((t) => t.nombre + (t.autor ? ` (autor: ${t.autor})` : ' (autor sin documentar)')).join('; ') + '.');
     if (h.paso) l.push('Pasos: ' + h.paso);
     const ac = h.acompanamiento && h.acompanamiento.pasos || [];
