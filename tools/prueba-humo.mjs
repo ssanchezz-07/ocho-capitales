@@ -16,6 +16,9 @@ const { chromium } = PW.chromium ? PW : PW.default;
 
 const origen = new URL(BASE).origin;
 const fallos = [];
+// SIN_DOMINIO=1 (prueba después de publicar, en la dirección propia del despliegue): las noticias de R2 (NOTICIAS_URL, que está en el
+// dominio) se sirven con el news.json del propio despliegue. Así la prueba no pasa por el dominio ni depende de sus reglas ni de su CORS.
+const NOTICIAS_ORIGEN = process.env.SIN_DOMINIO && process.env.NOTICIAS_URL ? new URL(process.env.NOTICIAS_URL).origin : '';
 // NAVEGADOR: ruta a un Chrome ya instalado (para probar en local sin descargar Chromium)
 const navegador = await chromium.launch(process.env.NAVEGADOR ? { executablePath: process.env.NAVEGADOR } : {});
 try {
@@ -125,6 +128,10 @@ try {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 844 : 900 }, serviceWorkers: 'block' });
     // la entrada animada de la portada sale una vez por sesión: aquí se da por vista para medir la web en sí
     await ctx.addInitScript(() => { try { sessionStorage.setItem('oc-entrada', '1'); } catch { } });
+    if (NOTICIAS_ORIGEN) await ctx.route((u) => u.origin === NOTICIAS_ORIGEN, async (ruta) => {
+      try { const r = await ruta.fetch({ url: BASE + 'news.json' }); await ruta.fulfill({ status: r.status(), body: await r.body(), headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } }); }
+      catch { await ruta.abort().catch(() => {}); }
+    });
     for (const [nombre, dir] of PAGINAS) {
       const p = await ctx.newPage(); const errores = [];
       if (ancho === 390) { const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }).catch(() => {}); }

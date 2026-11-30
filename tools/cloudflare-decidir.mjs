@@ -19,15 +19,19 @@ const DOCS = [/\.(md|txt)$/i, /^EQUIPO\//, /^MARKETING\//, /^auditoria\//, /^gra
 async function despliegues() {
   // despliegues de este mes y horas desde el último
   const inicio = new Date(); inicio.setUTCDate(1); inicio.setUTCHours(0, 0, 0, 0);
-  let n = 0, ultimo = 0;
+  let n = 0, ultimo = 0, url = '';
   for (let p = 1; p <= 30; p++) {
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${E.CUENTA}/pages/projects/${E.PROYECTO || 'ocho-capitales'}/deployments?per_page=25&page=${p}`, { headers: { Authorization: 'Bearer ' + E.TOKEN } });
     if (!r.ok) throw new Error('API ' + r.status);
     const j = await r.json(); const lista = j.result || [];
-    for (const d of lista) { const t = Date.parse(d.created_on); ultimo = Math.max(ultimo, t); if (t >= inicio) n++; }
+    for (const d of lista) {
+      const t = Date.parse(d.created_on); ultimo = Math.max(ultimo, t); if (t >= inicio) n++;
+      // la dirección propia del despliegue publicado (la lista viene de más nuevo a más viejo)
+      if (!url && d.environment === 'production' && d.latest_stage && d.latest_stage.status === 'success' && d.url) url = d.url;
+    }
     if (lista.length < 25 || lista.some((d) => Date.parse(d.created_on) < inicio)) break;
   }
-  return { n, horas: ultimo ? (Date.now() - ultimo) / 36e5 : Infinity };
+  return { n, horas: ultimo ? (Date.now() - ultimo) / 36e5 : Infinity, url };
 }
 
 async function soloDocumentos() {
@@ -44,14 +48,16 @@ async function soloDocumentos() {
 if (!E.TOKEN || !E.CUENTA) salida(false, 'faltan los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID');
 if (E.EVENTO === 'workflow_dispatch' && E.ORIGEN !== 'vigia') salida(true, 'lanzado a mano');
 const TOPE = +E.TOPE || 450;
-let d = { n: 0, horas: Infinity };
+let d = { n: 0, horas: Infinity, url: '' };
 try { d = await despliegues(); console.log(`Este mes: ${d.n} despliegues; el último hace ${d.horas === Infinity ? '—' : d.horas.toFixed(1) + ' h'}`); }
 catch (e) { console.log('::warning::No se pudieron contar los despliegues de Cloudflare: ' + e.message); }
 const diario = d.horas >= 20;
-// Si se cambió una variable de GitHub (p. ej. NOTICIAS_URL), la web publicada aún no la lleva: hay que volver a publicar
+// Si se cambió una variable de GitHub (p. ej. NOTICIAS_URL), la web publicada aún no la lleva: hay que volver a publicar.
+// Se mira en la dirección propia del despliegue publicado (<hash>.ocho-capitales.pages.dev, de la API de Cloudflare), no en el
+// dominio: así no depende de lo que haga Cloudflare con el dominio (Bot Fight Mode, reglas). Sin la API, en WEB_URL, como antes.
 async function configuracionAlDia() {
   try {
-    const html = await (await fetch((E.WEB_URL || 'https://ocho-capitales.pages.dev').replace(/\/?$/, '/') + 'noticias/')).text();
+    const html = await (await fetch((d.url || E.WEB_URL || 'https://ocho-capitales.pages.dev').replace(/\/?$/, '/') + 'noticias/')).text();
     return E.NOTICIAS_URL ? html.includes('OC_NOTICIAS=' + JSON.stringify(E.NOTICIAS_URL)) : !html.includes('OC_NOTICIAS=');
   } catch { return true; }
 }

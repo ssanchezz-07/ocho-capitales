@@ -241,19 +241,30 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node tools/cloudflare-volver.mjs apuntar
       - name: Subir a Cloudflare Pages
+        id: subir
         if: steps.decidir.outputs.seguir == 'si'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         # functions/ (sugerencias) y la base D1 se leen de wrangler.toml en la raíz
-        run: npx --yes wrangler@4.148.0 pages deploy site/dist --project-name ocho-capitales --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=true
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4.148.0 pages deploy site/dist --project-name ocho-capitales --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=true | tee "$RUNNER_TEMP/subir.log"
+          # la dirección propia de este despliegue (<8 cifras>.ocho-capitales.pages.dev), para la prueba de humo
+          echo "url=$(grep -oE 'https://[0-9a-f]{8}\.ocho-capitales\.pages\.dev' "$RUNNER_TEMP/subir.log" | tail -1)" >> "$GITHUB_OUTPUT"
       - name: Prueba de humo en la web publicada
         id: despues
         if: steps.decidir.outputs.seguir == 'si'
         continue-on-error: true
         env:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/pw
-          URL: ${{ vars.CLOUDFLARE_URL || 'https://ocho-capitales.pages.dev' }}
+          # La dirección propia del despliegue recién subido, no el dominio: ocho-capitales.pages.dev redirige a ochocapitales.com,
+          # y lo que haga Cloudflare con el dominio (Bot Fight Mode, reglas) no debe tumbar la prueba ni provocar una vuelta atrás.
+          # Las noticias de R2 (en el dominio) se sirven en la prueba con el news.json del despliegue (SIN_DOMINIO, tools/prueba-humo.mjs).
+          # Si no se pudo leer la dirección del despliegue, se prueba como antes.
+          URL: ${{ steps.subir.outputs.url || vars.CLOUDFLARE_URL || 'https://ocho-capitales.pages.dev' }}
+          SIN_DOMINIO: "1"
+          NOTICIAS_URL: ${{ vars.NOTICIAS_URL }}
         run: |
           sleep 20   # lo que tarda Cloudflare en servir el despliegue nuevo en todas partes
           node tools/prueba-humo.mjs "$URL/" || { sleep 30; node tools/prueba-humo.mjs "$URL/"; }
