@@ -2749,8 +2749,9 @@
   "la-sagrada-cena-huelva": {
    "ciudad": "huelva",
    "dia": "Domingo de Ramos",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 7: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -2826,7 +2827,7 @@
      {
       "fila": "23:30",
       "lugar": "Templo",
-      "hora": "23:20"
+      "hora": "23:30"
      }
     ],
     "palio": [
@@ -2911,13 +2912,17 @@
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 9"
+   "a_mano": "HUELVA 26.pdf, p. 9",
+   "consejo": [
+    "cruz de guía, Templo: 23:30 (El Llamador: 23:20)"
+   ]
   },
   "la-redencion-huelva": {
    "ciudad": "huelva",
    "dia": "Domingo de Ramos",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 8: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -3079,8 +3084,9 @@
   "el-perdon-huelva": {
    "ciudad": "huelva",
    "dia": "Lunes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 9: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -3264,17 +3270,22 @@
      },
      {
       "fila": "02:30",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "02:30"
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 12"
+   "a_mano": "HUELVA 26.pdf, p. 12",
+   "consejo": [
+    "palio, Templo: 02:30 (El Llamador: sin hora, fila de las 02:30)"
+   ]
   },
   "las-tres-caidas-huelva": {
    "ciudad": "huelva",
    "dia": "Lunes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 10: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -3452,8 +3463,9 @@
   "la-salud-huelva": {
    "ciudad": "huelva",
    "dia": "Martes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 11: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -3643,13 +3655,15 @@
   "los-estudiantes-huelva": {
    "ciudad": "huelva",
    "dia": "Martes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 12: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "18:00",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "18:00"
      },
      {
       "fila": "18:30",
@@ -3709,7 +3723,8 @@
     "palio": [
      {
       "fila": "18:30",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "18:30"
      },
      {
       "fila": "19:00",
@@ -3768,15 +3783,17 @@
     ]
    },
    "a_mano": "HUELVA 26.pdf, p. 17",
-   "pendiente": [
-    "Hora exacta de salida de la cruz de guía: «El Llamador» (p. 17) solo la pone en la fila de las 18:00."
+   "consejo": [
+    "cruz de guía, Salida: 18:00 (El Llamador: sin hora, fila de las 18:00)",
+    "palio, Salida: 18:30 (El Llamador: sin hora, fila de las 18:30)"
    ]
   },
   "pasion-huelva": {
    "ciudad": "huelva",
    "dia": "Martes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 12: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -3823,7 +3840,8 @@
      },
      {
       "fila": "00:30",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "00:30"
      }
     ],
     "palio": [
@@ -3875,17 +3893,23 @@
      },
      {
       "fila": "01:30",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "01:30"
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 17"
+   "a_mano": "HUELVA 26.pdf, p. 17",
+   "consejo": [
+    "cruz de guía, Templo: 00:30 (El Llamador: sin hora, fila de las 00:30)",
+    "palio, Templo: 01:30 (El Llamador: sin hora, fila de las 01:30)"
+   ]
   },
   "la-victoria-huelva": {
    "ciudad": "huelva",
    "dia": "Miércoles Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 14: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -3919,7 +3943,8 @@
      },
      {
       "fila": "20:00",
-      "lugar": "C. OFICIAL"
+      "lugar": "C. OFICIAL",
+      "hora": "20:00"
      },
      {
       "fila": "20:30",
@@ -3963,7 +3988,7 @@
      {
       "fila": "17:30",
       "lugar": "Salida",
-      "hora": "17:15"
+      "hora": "17:05"
      },
      {
       "fila": "18:00",
@@ -4037,13 +4062,18 @@
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 22"
+   "a_mano": "HUELVA 26.pdf, p. 22",
+   "consejo": [
+    "cruz de guía, C. OFICIAL: 20:00 (El Llamador: sin hora, fila de las 20:00)",
+    "palio, Salida: 17:05 (El Llamador: 17:15)"
+   ]
   },
   "la-esperanza-huelva": {
    "ciudad": "huelva",
    "dia": "Miércoles Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 14: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -4151,17 +4181,22 @@
      },
      {
       "fila": "02:00",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "02:00"
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 22"
+   "a_mano": "HUELVA 26.pdf, p. 22",
+   "consejo": [
+    "palio, Templo: 02:00 (El Llamador: sin hora, fila de las 02:00)"
+   ]
   },
   "vera-cruz-y-oracion-huelva": {
    "ciudad": "huelva",
    "dia": "Jueves Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 15: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -4175,7 +4210,8 @@
      },
      {
       "fila": "20:00",
-      "lugar": "C. OFICIAL"
+      "lugar": "C. OFICIAL",
+      "hora": "20:00"
      },
      {
       "fila": "20:30",
@@ -4265,13 +4301,17 @@
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 26"
+   "a_mano": "HUELVA 26.pdf, p. 26",
+   "consejo": [
+    "cruz de guía, C. OFICIAL: 20:00 (El Llamador: sin hora, fila de las 20:00)"
+   ]
   },
   "la-misericordia-huelva": {
    "ciudad": "huelva",
    "dia": "Jueves Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 15: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -4313,7 +4353,8 @@
     "paso": [
      {
       "fila": "20:00",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "20:00"
      },
      {
       "fila": "20:30",
@@ -4321,7 +4362,8 @@
      },
      {
       "fila": "21:00",
-      "lugar": "C. OFICIAL"
+      "lugar": "C. OFICIAL",
+      "hora": "21:00"
      },
      {
       "fila": "21:30",
@@ -4350,13 +4392,18 @@
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 26"
+   "a_mano": "HUELVA 26.pdf, p. 26",
+   "consejo": [
+    "paso, Salida: 20:00 (El Llamador: sin hora, fila de las 20:00)",
+    "paso, C. OFICIAL: 21:00 (El Llamador: sin hora, fila de las 21:00)"
+   ]
   },
   "la-buena-muerte-huelva": {
    "ciudad": "huelva",
    "dia": "Jueves Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 16: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -4378,7 +4425,8 @@
      },
      {
       "fila": "21:00",
-      "lugar": "C. OFICIAL"
+      "lugar": "C. OFICIAL",
+      "hora": "21:00"
      },
      {
       "fila": "21:30",
@@ -4439,17 +4487,23 @@
      },
      {
       "fila": "00:00",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "00:00"
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 26"
+   "a_mano": "HUELVA 26.pdf, p. 26",
+   "consejo": [
+    "cruz de guía, C. OFICIAL: 21:00 (El Llamador: sin hora, fila de las 21:00)",
+    "paso, Templo: 00:00 (El Llamador: sin hora, fila de las 00:00)"
+   ]
   },
   "el-descendimiento-huelva": {
    "ciudad": "huelva",
    "dia": "Viernes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 18: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -4475,7 +4529,8 @@
      },
      {
       "fila": "20:00",
-      "lugar": "C. OFICIAL"
+      "lugar": "C. OFICIAL",
+      "hora": "20:00"
      },
      {
       "fila": "20:30",
@@ -4552,22 +4607,29 @@
      },
      {
       "fila": "23:30",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "23:30"
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 33"
+   "a_mano": "HUELVA 26.pdf, p. 33",
+   "consejo": [
+    "cruz de guía, C. OFICIAL: 20:00 (El Llamador: sin hora, fila de las 20:00)",
+    "palio, Templo: 23:30 (El Llamador: sin hora, fila de las 23:30)"
+   ]
   },
   "el-santo-entierro-huelva": {
    "ciudad": "huelva",
    "dia": "Viernes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 19: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "19:30",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "19:30"
      },
      {
       "fila": "20:00",
@@ -4604,7 +4666,8 @@
      },
      {
       "fila": "00:00",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "00:00"
      }
     ],
     "palio": [
@@ -4654,15 +4717,17 @@
     ]
    },
    "a_mano": "HUELVA 26.pdf, p. 33",
-   "pendiente": [
-    "Hora exacta de salida de la cruz de guía: «El Llamador» (p. 33) solo la pone en la fila de las 19:30."
+   "consejo": [
+    "cruz de guía, Salida: 19:30 (El Llamador: sin hora, fila de las 19:30)",
+    "cruz de guía, Templo: 00:00 (El Llamador: sin hora, fila de las 00:00)"
    ]
   },
   "el-silencio-la-soledad-huelva": {
    "ciudad": "huelva",
    "dia": "Viernes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 19: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -4705,7 +4770,8 @@
      },
      {
       "fila": "00:00",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "00:00"
      }
     ],
     "paso": [
@@ -4754,13 +4820,17 @@
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 33"
+   "a_mano": "HUELVA 26.pdf, p. 33",
+   "consejo": [
+    "cruz de guía, Templo: 00:00 (El Llamador: sin hora, fila de las 00:00)"
+   ]
   },
   "la-lanzada-huelva": {
    "ciudad": "huelva",
    "dia": "Martes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 11: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -4914,13 +4984,15 @@
   "nuestra-senora-del-prado-huelva": {
    "ciudad": "huelva",
    "dia": "Viernes de Dolores",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 5: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "18:00",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "18:00"
      },
      {
       "fila": "18:30",
@@ -5014,15 +5086,16 @@
     ]
    },
    "a_mano": "HUELVA 26.pdf, p. 4",
-   "pendiente": [
-    "Hora exacta de salida de la cruz de guía: «El Llamador» (p. 4) solo la pone en la fila de las 18:00."
+   "consejo": [
+    "cruz de guía, Salida: 18:00 (El Llamador: sin hora, fila de las 18:00)"
    ]
   },
   "la-borriquita-huelva": {
    "ciudad": "huelva",
    "dia": "Domingo de Ramos",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 7: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -5135,17 +5208,21 @@
      {
       "fila": "22:00",
       "lugar": "Templo",
-      "hora": "22:15"
+      "hora": "22:30"
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 9"
+   "a_mano": "HUELVA 26.pdf, p. 9",
+   "consejo": [
+    "palio, Templo: 22:30 (El Llamador: 22:15)"
+   ]
   },
   "los-mutilados-huelva": {
    "ciudad": "huelva",
    "dia": "Domingo de Ramos",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 8: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -5279,13 +5356,15 @@
   "el-cautivo-huelva": {
    "ciudad": "huelva",
    "dia": "Lunes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 9: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "15:30",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "15:30"
      },
      {
       "fila": "16:00",
@@ -5359,7 +5438,7 @@
      {
       "fila": "00:30",
       "lugar": "Templo",
-      "hora": "00:50"
+      "hora": "01:05"
      }
     ],
     "palio": [
@@ -5444,25 +5523,29 @@
      {
       "fila": "01:30",
       "lugar": "Templo",
-      "hora": "01:35"
+      "hora": "01:50"
      }
     ]
    },
    "a_mano": "HUELVA 26.pdf, p. 12",
-   "pendiente": [
-    "Hora exacta de salida de la cruz de guía: «El Llamador» (p. 12) solo la pone en la fila de las 15:30."
+   "consejo": [
+    "cruz de guía, Salida: 15:30 (El Llamador: sin hora, fila de las 15:30)",
+    "cruz de guía, Templo: 01:05 (El Llamador: 00:50)",
+    "palio, Templo: 01:50 (El Llamador: 01:35)"
    ]
   },
   "el-calvario-huelva": {
    "ciudad": "huelva",
    "dia": "Lunes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 10: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "21:00",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "21:00"
      },
      {
       "fila": "21:30",
@@ -5526,15 +5609,16 @@
     ]
    },
    "a_mano": "HUELVA 26.pdf, p. 12",
-   "pendiente": [
-    "Hora exacta de salida de la cruz de guía: «El Llamador» (p. 12) solo la pone en la fila de las 21:00."
+   "consejo": [
+    "cruz de guía, Salida: 21:00 (El Llamador: sin hora, fila de las 21:00)"
    ]
   },
   "el-prendimiento-huelva": {
    "ciudad": "huelva",
    "dia": "Miércoles Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 13: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -5680,8 +5764,9 @@
   "la-santa-cruz-huelva": {
    "ciudad": "huelva",
    "dia": "Miércoles Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 13: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -5728,7 +5813,8 @@
      },
      {
       "fila": "20:00",
-      "lugar": "C. OFICIAL"
+      "lugar": "C. OFICIAL",
+      "hora": "20:00"
      },
      {
       "fila": "20:30",
@@ -5757,18 +5843,23 @@
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 22"
+   "a_mano": "HUELVA 26.pdf, p. 22",
+   "consejo": [
+    "paso, C. OFICIAL: 20:00 (El Llamador: sin hora, fila de las 20:00)"
+   ]
   },
   "el-nazareno-huelva": {
    "ciudad": "huelva",
    "dia": "Madrugá",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 17: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "04:00",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "04:00"
      },
      {
       "fila": "04:30",
@@ -5874,20 +5965,23 @@
      },
      {
       "fila": "11:00",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "11:00"
      }
     ]
    },
    "a_mano": "HUELVA 26.pdf, p. 28",
-   "pendiente": [
-    "Hora exacta de salida de la cruz de guía: «El Llamador» (p. 28) solo la pone en la fila de las 04:00."
+   "consejo": [
+    "cruz de guía, Salida: 04:00 (El Llamador: sin hora, fila de las 04:00)",
+    "palio, Templo: 11:00 (El Llamador: sin hora, fila de las 11:00)"
    ]
   },
   "la-fe-huelva": {
    "ciudad": "huelva",
    "dia": "Viernes Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 18: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
@@ -6057,13 +6151,15 @@
   "el-resucitado-huelva": {
    "ciudad": "huelva",
    "dia": "Domingo de Resurrección",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 20: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "08:00",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "08:00"
      },
      {
       "fila": "08:30",
@@ -6146,10 +6242,6 @@
       "lugar": "San Sebastián"
      },
      {
-      "fila": "11:00",
-      "lugar": "Plaza Niña"
-     },
-     {
       "fila": "11:30",
       "lugar": "Plaza Merced",
       "hora": "11:45"
@@ -6180,13 +6272,16 @@
      },
      {
       "fila": "15:00",
-      "lugar": "Templo"
+      "lugar": "Templo",
+      "hora": "15:00"
      }
     ]
    },
    "a_mano": "HUELVA 26.pdf, p. 34",
-   "pendiente": [
-    "Hora exacta de salida de la cruz de guía: «El Llamador» (p. 34) solo la pone en la fila de las 08:00."
+   "consejo": [
+    "cruz de guía, Salida: 08:00 (El Llamador: sin hora, fila de las 08:00)",
+    "paso: fuera «Plaza Niña» (fila de las 11:00), que no está en el itinerario oficial",
+    "paso, Templo: 15:00 (El Llamador: sin hora, fila de las 15:00)"
    ]
   },
   "la-borriquilla-jaen": {
@@ -40236,8 +40331,9 @@
   "los-judios-la-merced-huelva": {
    "ciudad": "huelva",
    "dia": "Jueves Santo",
-   "fuente": "Programa «El Llamador» de Canal Sur Radio, Semana Santa de Huelva 2026",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
    "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 16: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {

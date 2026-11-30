@@ -4,14 +4,14 @@
    "Se leyeron con la capa de texto del PDF y las líneas de la tabla (cada palabra, a la celda donde cae su centro) y se cotejaron una a una con las páginas renderizadas a 220-230 ppp (30-nov-2026). En seis celdas una palabra se sale de su columna (p. 12, 23:00; p. 26, 19:30; p. 33, 19:00): van como se ven en la página.",
    "Se copian tal cual, también las erratas de la fuente («Alameda Shundeim», «Hernán Crtés», «Palacio»/«Palacios»); el plano las casa con su calle por alias-calles-huelva.json. En la p. 4 la columna de horas salta de las 19.00 a las 20.00 (no hay fila de las 19.30): se copia así.",
    "Tramos: «cruz de guía»; «palio» (PASO PALIO); «paso» (PASO MISTERIO, PASO CRISTO o PASO VIRGEN: La Buena Muerte, el Prado y la Soledad van sin palio, y El Resucitado rotula «PASO VIRGEN» su único paso).",
-   "Sin ficha en el portal: «LOS DOLORES» (Parroquia de los Dolores, Viernes de Dolores, p. 4). La Bendición (Sábado de Pasión) no está en el programa.",
+   "No se copian: «LOS DOLORES» (p. 4, Viernes de Dolores), que según el Consejo (p. 5) es una salida de La Sagrada Lanzada desde la Parroquia de los Dolores; el portal la tiene como «otra salida» de La Lanzada (complementos.json), sin recorrido. La Bendición (Sábado de Pasión) no está en el programa.",
+   "Las horas exactas de salida, carrera oficial y entrada no salen de aquí: las pone el Consejo (huelva-2026-consejo.json, fuente oficial), también donde «El Llamador» solo da la fila de media hora (la salida de la cruz de guía del Prado, El Cautivo, El Calvario, Los Estudiantes, El Nazareno, El Santo Entierro y El Resucitado) o da otra hora (cinco celdas). Ver unir.mjs.",
    "Lo lee tools/itinerarios/unir.mjs (A_MANO)."
  ],
  "pdf": "HUELVA 26.pdf",
  "hermandades": {
   "nuestra-senora-del-prado-huelva": {
    "pagina": 4, "cabecera": "EL PRADO (Capilla de Nuestra Señora del Prado)", "columnas": {"cruz de guía":"CRUZ DE GUIA","paso":"PASO VIRGEN"},
-   "pendiente": ["Hora exacta de salida de la cruz de guía: «El Llamador» (p. 4) solo la pone en la fila de las 18:00."],
    "tramos": {
     "cruz de guía": [
      ["18:00","Salida"],
@@ -260,7 +260,6 @@
   },
   "el-cautivo-huelva": {
    "pagina": 12, "cabecera": "CAUTIVO (Capilla del Santo Cristo Cautivo)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
-   "pendiente": ["Hora exacta de salida de la cruz de guía: «El Llamador» (p. 12) solo la pone en la fila de las 15:30."],
    "tramos": {
     "cruz de guía": [
      ["15:30","Salida"],
@@ -358,7 +357,6 @@
   },
   "el-calvario-huelva": {
    "pagina": 12, "cabecera": "CALVARIO (Capilla de Jesús del Calvario)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
-   "pendiente": ["Hora exacta de salida de la cruz de guía: «El Llamador» (p. 12) solo la pone en la fila de las 21:00."],
    "tramos": {
     "cruz de guía": [
      ["21:00","Salida"],
@@ -477,7 +475,6 @@
   },
   "los-estudiantes-huelva": {
    "pagina": 17, "cabecera": "ESTUDIANTES (Parroquia de San Sebastián)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
-   "pendiente": ["Hora exacta de salida de la cruz de guía: «El Llamador» (p. 17) solo la pone en la fila de las 18:00."],
    "tramos": {
     "cruz de guía": [
      ["18:00","Salida"],
@@ -813,7 +810,6 @@
   },
   "el-nazareno-huelva": {
    "pagina": 28, "cabecera": "NAZARENO (Parroquia de la Concepción)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
-   "pendiente": ["Hora exacta de salida de la cruz de guía: «El Llamador» (p. 28) solo la pone en la fila de las 04:00."],
    "tramos": {
     "cruz de guía": [
      ["04:00","Salida"],
@@ -929,7 +925,6 @@
   },
   "el-santo-entierro-huelva": {
    "pagina": 33, "cabecera": "SANTO ENTIERRO (Ermita de la Soledad)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
-   "pendiente": ["Hora exacta de salida de la cruz de guía: «El Llamador» (p. 33) solo la pone en la fila de las 19:30."],
    "tramos": {
     "cruz de guía": [
      ["19:30","Salida"],
@@ -988,7 +983,6 @@
   },
   "el-resucitado-huelva": {
    "pagina": 34, "cabecera": "EL RESUCITADO (Parroquia del Pilar)", "columnas": {"cruz de guía":"CRUZ DE GUIA","paso":"PASO VIRGEN"},
-   "pendiente": ["Hora exacta de salida de la cruz de guía: «El Llamador» (p. 34) solo la pone en la fila de las 08:00."],
    "tramos": {
     "cruz de guía": [
      ["08:00","Salida"],

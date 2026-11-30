@@ -490,8 +490,8 @@ for (const [slug, x] of Object.entries(COMP.hermandades || {})) {
 }
 // Lo mismo con los recorridos geolocalizados (site/data/recorridos/<ciudad>.json): la hora del punto «SALIDA» del itinerario oficial.
 // No con los itinerarios copiados a mano de la rejilla («a_mano» en itinerarios-2026.json): el bloque de arriba ya los ha mirado y, si
-// su salida no trae hora, es que la fuente solo da la fila de media hora (Huelva: El Cautivo, El Calvario, Los Estudiantes, El Nazareno,
-// El Santo Entierro y El Resucitado, «El Llamador» 2026). Esa fila no se da como hora de salida (30-nov).
+// su salida no trae hora, es que la fuente solo da la fila de media hora. Esa fila no se da como hora de salida (30-nov). (En Huelva,
+// desde el 1-dic, todas las salidas llevan la hora del Consejo, y la hora de la ficha la pone orden-paso.json, abajo.)
 {
   const RD = path.join(__dirname, '..', 'site', 'data', 'recorridos');
   const ITF = path.join(__dirname, 'sources', 'itinerarios-2026.json');

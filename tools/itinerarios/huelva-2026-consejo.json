@@ -1,0 +1,574 @@
+{
+ "_leeme": [
+  "Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Semana Santa de la Ciudad de Huelva (Horario-e-itinerario-2026.pdf, 24 páginas, 4.300.073 bytes, enlazado desde https://consejohermandadeshuelva.es/horario-e-itinerarios-de-la-semana-santa/). Leído con la capa de texto del PDF (PyMuPDF) y cotejado con las páginas renderizadas el 1-dic-2026.",
+  "Por hermandad: página, jornada, templo, horas de la cruz de guía («cruz») y del último paso («ultimo»): salida del templo, entrada y salida de la carrera oficial y entrada en el templo; y el texto del itinerario oficial. El Resucitado no tiene carrera oficial: el Consejo da su paso por la «Plaza Rogelio Buendía».",
+  "Es la fuente oficial de Huelva: unir.mjs pone sus horas sobre las celdas de «El Llamador» (huelva-2026-llamador.json), que se queda para las calles de cada media hora. Si las dos fuentes no coinciden, vale esta.",
+  "«quitar»: celdas de «El Llamador» que contradicen el itinerario oficial (unir.mjs no las pasa al plano).",
+  "Las dos salidas de vísperas que no son la jornada de su hermandad van aparte («#dolores», «#sabado»): La Sagrada Lanzada sale también el Viernes de Dolores desde la Parroquia de los Dolores (p. 5) y la Vera+Cruz el Sábado de Pasión, con la Legión (p. 6). Están en complementos.json (salidas_extra)."
+ ],
+ "url": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+ "titulo": "Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva",
+ "carrera": "La Placeta",
+ "hermandades": {
+  "nuestra-senora-del-prado-huelva": {
+   "nombre": "El Prado",
+   "pagina": 5,
+   "dia": "Viernes Dolores",
+   "templo": "Parroquia de San Pablo Apostol",
+   "cruz": {
+    "salida": "18:00",
+    "entrada": "23:20"
+   },
+   "ultimo": {
+    "salida": "18:30",
+    "entrada": "23:30"
+   },
+   "itinerario": "Templo, Costa Rica, Plaza de Fuentepiña (incorporación al cortejo del paso de Ntra. Sra. del Prado en su Dolor), Escacena del Campo, Costa Rica, Sainete, El Granado, Sanlúcar de Guadiana, Antonio Machado, Villablanca, Escacena del Campo, Sanlúcar de Guadiana, Alanís de la Sierra, Camarada López Luque, Camarada Jaime Beneyto, Camarada Montiel Pichardo (lateral de los número pares), Camarada Juan Cerrejón, zona peatonal de soportales, Avenida Alcalde Federico Molina Orta, Avenida de las Fuerzas Armadas, Fernando Alvarado, Plaza José María Labrador (Parque de la Luz), Cabezas Rubias, Escacena de Campo, Plaza de Fuentepiña y Templo."
+  },
+  "la-lanzada-huelva#dolores": {
+   "nombre": "La Sagrada Lanzada",
+   "pagina": 5,
+   "dia": "Viernes Dolores",
+   "templo": "Parroquia de Nuestra Señora de los Dolores",
+   "cruz": {
+    "salida": "19:00",
+    "entrada": "00:15"
+   },
+   "ultimo": {
+    "salida": "19:10",
+    "entrada": "00:30"
+   },
+   "itinerario": "Templo, Pbro. Manuel López Vega, Avda. Cristóbal Colón, Rio Tinto, Plaza de Ntra. Sra. de los Dolores, Prolongación de Pérez Galdós (Residencia de Mayores “Santa Ángela”), Pérez Galdós, Don Bosco, Avda. Cristóbal Colón, Guadalcanal (Comandancia de la Guardia Civil), Juan Salvador, Juan Mateo Jiménez, Pérez Galdós, Pbro. Manuel López Vega y Templo."
+  },
+  "la-bendicion-huelva": {
+   "nombre": "La Bendición",
+   "pagina": 6,
+   "dia": "Sábado de Pasión",
+   "templo": "Parroquia de San Rafael Arcangel",
+   "cruz": {
+    "salida": "18:00",
+    "entrada": "01:00"
+   },
+   "ultimo": {
+    "salida": "18:10",
+    "entrada": "01:30"
+   },
+   "itinerario": "Templo, Del Licenciado, Encinasola, Betis, Chile, Ecuador, Arizona, Cataluña, Isla Cristina, Cortelazor, Villarrasa, Puebla de Guzmán, Isla Cristina, Jose Muñoz de Vargas, Tariquejo, Manuel Sanchez, Liviana, Hermano Palomo, Cartagenera, Antonio Machado, Sanlúcar de Guadiana, Escacena del Campo, Cabezas Rubias, El Granado, Sanlúcar de Guadiana, Alanís de la Sierra, Cabezas Rubias, Avenida de las Fuerzas Armadas, Rocinante, Amadis de Gaula, Del Bachiller, Encinasola, Betis, Del Licenciado y Templo."
+  },
+  "vera-cruz-y-oracion-huelva#sabado": {
+   "nombre": "La Vera+Cruz",
+   "pagina": 6,
+   "dia": "Sábado de Pasión",
+   "templo": "Parroquia de la Purísima Concepción",
+   "cruz": {
+    "salida": "18:30",
+    "entrada": "21:30"
+   },
+   "ultimo": {
+    "salida": "18:45",
+    "entrada": "21:45"
+   },
+   "itinerario": "Templo, Méndez Núñez, Rafael Lopez, Puerto, Isabel II, José Nogales, Placeta, Plus Ultra, Méndez Núñez, Plaza de las Monjas, Gran Vía, Plaza del Punto, Berdigón, Garcí Fernández, Plaza Isabel la Católica (Hermanas de la Cruz), Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez Lopez, Plaza de las Monjas, Núñez y Templo."
+  },
+  "la-borriquita-huelva": {
+   "nombre": "La Borriquita",
+   "pagina": 7,
+   "dia": "Domingo de Ramos",
+   "templo": "Parroquia Mayor de San Pedro",
+   "cruz": {
+    "salida": "15:45",
+    "entrada_co": "18:15",
+    "salida_co": "19:25",
+    "entrada": "21:45"
+   },
+   "ultimo": {
+    "salida": "16:15",
+    "entrada_co": "18:50",
+    "salida_co": "20:00",
+    "entrada": "22:30"
+   },
+   "itinerario": "Templo, Porche de San Pedro, Licenciado Juan A. de Mora, Plaza de San Pedro (Lateral Porche), Daoiz, Paseo Santa Fe, Plaza Quintero Báez, Tres de Agosto, Plaza de las Monjas, Vázquez López, Palacio, Rico, Hernán Cortés, Rascón, Las Bocas, Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, Licenciado Juan A. de Mora, Porche de San Pedro y Templo."
+  },
+  "la-sagrada-cena-huelva": {
+   "nombre": "Sagrada Cena",
+   "pagina": 7,
+   "dia": "Domingo de Ramos",
+   "templo": "Parroquia del Sagrado Corazón de Jesús",
+   "cruz": {
+    "salida": "15:00",
+    "entrada_co": "18:50",
+    "salida_co": "20:00",
+    "entrada": "23:30"
+   },
+   "ultimo": {
+    "salida": "15:45",
+    "entrada_co": "19:30",
+    "salida_co": "20:40",
+    "entrada": "00:45"
+   },
+   "itinerario": "Templo, Presbítero Pablo Rodríguez, Puebla de Guzmán, Barrio Obrero (Calle G), Paseo Circunvalación, Paseo Virgen de la Victoria, Plaza de España, Alameda Sundheim, Plaza del Punto, Berdigón, Alonso Sánchez, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Las Bocas, La Placeta, CARRERA OFICIAL, Avenida Martín Alonso Pinzón, Alameda Sundheim, Plaza de España, Paseo Reina Victoria, Paseo de Circunvalación, Barrio Obrero (Calle G), Roque Barcia, Cortelazor, Plaza Virgen del Rosario, Niebla, Puebla de Guzmán, Presbítero Pablo Rodríguez y Templo."
+  },
+  "la-redencion-huelva": {
+   "nombre": "La Redención",
+   "pagina": 8,
+   "dia": "Domingo de Ramos",
+   "templo": "Parroquia de Cristo Sacerdote",
+   "cruz": {
+    "salida": "16:00",
+    "entrada_co": "19:30",
+    "salida_co": "20:40",
+    "entrada": "00:35"
+   },
+   "ultimo": {
+    "salida": "16:20",
+    "entrada_co": "20:00",
+    "salida_co": "21:10",
+    "entrada": "01:00"
+   },
+   "itinerario": "Templo, Cristo de la Redención, Rotonda Huerto Paco, Avenida Adoratrices, Fray Junípero Serra, Primitivo Lázaro, Cabezo de la Joya, Plaza de los Litris, Jesus de la Pasión, Plaza de San Pedro, Daoiz, Paseo de Santa Fe, Puerto, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, San Andrés, Plaza Ivonne Cazenave, Avenida Manuel Siurot, Avenida San Antonio, Arquitecto Alejandro Herrero, Campofrío, Málaga, Miguel de Unamuno, Almería, Avenida San Antonio, Rotonda Huerto Paco, Cristo de la Redención y Templo."
+  },
+  "los-mutilados-huelva": {
+   "nombre": "Los Mutilados",
+   "pagina": 8,
+   "dia": "Domingo de Ramos",
+   "templo": "Parroquia de San Sebastián",
+   "cruz": {
+    "salida": "17:45",
+    "entrada_co": "20:00",
+    "salida_co": "21:10",
+    "entrada": "00:15"
+   },
+   "ultimo": {
+    "salida": "18:25",
+    "entrada_co": "20:35",
+    "salida_co": "21:45",
+    "entrada": "01:00"
+   },
+   "itinerario": "Templo, Doctor Cantero Cuadrado, Avenida Federico Mayo, M. Rodriguez Zamora, Argantonio, Parque Alonso Sanchez, Cristo de las tres Caídas, Plaza Quintero Báez, Puerto, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, Cristo de las Tres Caídas, Parque Alonso Sanchez, M. Rodriguez Zamora, Pasaje Cristo de la Sangre, José María Patiño, Avenida Federico Mayo, Doctor Cantero Cuadrado y Templo."
+  },
+  "el-perdon-huelva": {
+   "nombre": "El Perdón",
+   "pagina": 9,
+   "dia": "Lunes Santo",
+   "templo": "Parroquia de Santa Teresa de Jesús",
+   "cruz": {
+    "salida": "15:00",
+    "entrada_co": "19:15",
+    "salida_co": "20:25",
+    "entrada": "01:45"
+   },
+   "ultimo": {
+    "salida": "15:45",
+    "entrada_co": "19:55",
+    "salida_co": "21:05",
+    "entrada": "02:30"
+   },
+   "itinerario": "Templo, Plaza Cristo del Perdón, Avenida Virgen de los Dolores del Perdon, Avda. Manuel Siurot, Plaza Ivonne Cazenave, Calle San Andrés, Alonso Barba, Plaza de San Pedro, Daoiz, Paseo Santa Fe, Puerto, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, San Andrés, Plaza Ivonne Cazenave, Avd. Manuel Siurot, Obispo Garcia La Higuera, Santuario de la Cinta, Obispo Garcia La Higuera, San Bartolomé de la Torre, Avenida Virgen de los Dolores del Perdón, Plaza Cristo del Perdón y Templo."
+  },
+  "el-cautivo-huelva": {
+   "nombre": "El Cautivo",
+   "pagina": 9,
+   "dia": "Lunes Santo",
+   "templo": "Capilla del Santo Cristo Cautivo",
+   "cruz": {
+    "salida": "15:30",
+    "entrada_co": "19:55",
+    "salida_co": "21:05",
+    "entrada": "01:05"
+   },
+   "ultimo": {
+    "salida": "16:10",
+    "entrada_co": "20:35",
+    "salida_co": "21:45",
+    "entrada": "01:50"
+   },
+   "itinerario": "Templo, Plaza de la Misericordia, Pasaje del Cautivo, Díaz del Castillo, Rubén Darío, Remo, Virgen de Montemayor, Virgen de las Angustias, Avenida Santa Marta, Cristo de la Redención, Plaza Huerto Paco, Avenida Adoratrices, Fray Junípero Serra, Fray Juan Pérez, San Sebastián, Plaza de los Litris, Jesús de la Pasión, Plaza de San Pedro, Daoiz, Paseo de Santa Fe, Puerto, Cardenal Albornoz, José Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, San Andrés, Plaza Ivonne Cazenave, Avenida Manuel Siurot, Avenida de San Antonio, Plaza Huerto Paco, Cristo de la Redención, Avenida Santa Marta, Virgen del Mayor Dolor, Chucena, Virgen de Montemayor, Remo, Rubén Darío, Díaz del Castillo, Pasaje del Cautivo, Plaza de la Misericordia, Templo."
+  },
+  "las-tres-caidas-huelva": {
+   "nombre": "Tres Caídas",
+   "pagina": 10,
+   "dia": "Lunes Santo",
+   "templo": "Parroquia del Sagrado Corazón de Jesús",
+   "cruz": {
+    "salida": "16:45",
+    "entrada_co": "20:35",
+    "salida_co": "21:45",
+    "entrada": "02:15"
+   },
+   "ultimo": {
+    "salida": "17:30",
+    "entrada_co": "21:20",
+    "salida_co": "22:30",
+    "entrada": "02:55"
+   },
+   "itinerario": "Templo, Presbítero Pablo Rodríguez, Avenida Federico Molina, Alameda Sundheim, Plaza del Punto, Berdigón, Garcí-Fernández, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta. CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, Cristo de las Tres Caídas, Doctor Cantero Cuadrado, Avenida Federico Mayo, Juan de la Plaza, Juan Niño, Pasaje García Sarmiento, Ismael Serrano, Virgen del Amor, Vicente Yáñez Pinzón, Pasaje Alonso de Palos, Presbítero Pablo Rodríguez y Templo."
+  },
+  "el-calvario-huelva": {
+   "nombre": "El Calvario",
+   "pagina": 10,
+   "dia": "Lunes Santo",
+   "templo": "Capilla Jesús del Calvario",
+   "cruz": {
+    "salida": "21:00",
+    "entrada_co": "21:20",
+    "salida_co": "22:30",
+    "entrada": "00:05"
+   },
+   "ultimo": {
+    "salida": "21:25",
+    "entrada_co": "21:50",
+    "salida_co": "23:00",
+    "entrada": "00:35"
+   },
+   "itinerario": "Templo, Jesús del Calvario, Tendaleras, Carmen, Avenida Portugal, Béjar, Gravina, La Placeta, CARRERA OFICIAL, Avenida Martin Alonso Pinzón, Santa Ángela de la Cruz, Berdigón, Arquitecto Pérez Carasa, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Periodista Luca de Tena, Jesús del Calvario y Templo."
+  },
+  "la-salud-huelva": {
+   "nombre": "La Salud",
+   "pagina": 11,
+   "dia": "Martes Santo",
+   "templo": "Parroquia de San Francisco de Asís",
+   "cruz": {
+    "salida": "15:15",
+    "entrada_co": "19:35",
+    "salida_co": "20:45",
+    "entrada": "01:25"
+   },
+   "ultimo": {
+    "salida": "15:30",
+    "entrada_co": "19:55",
+    "salida_co": "21:05",
+    "entrada": "01:45"
+   },
+   "itinerario": "Templo, Río Guadalquivir, Rio Turia, Plaza Juan XXIII, Río Júcar, Río Salado, Rio Guadaira, Río Duero, Río Pisuerga, Av. Del Nuevo Colombino, Acceso C/ Stmo. Cristo del Amor, Puebla de Sanabria, Arizona, Cataluña, Mazagón, Plaza de América, Avd. Guatemala, Plaza de España, Alameda Sundheim, Plaza del Punto, Berdigón, Alonso Sánchez, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta, CARRERA OFICIAL, Avd. Martín Alonso Pinzón, Plaza del Punto, Alameda Sundheim, Plaza de España, Arco Barrio Reina Victoria, Paseo Virgen de la Victoria, Circunvalación, Calle G, Roque Barcia, Puebla de Guzmán, Niebla, Cortelazor, Isla Cristina, Obispo Díaz Bernal, Islas Columbretes, Puebla de Sanabria, Venezuela, Brasil, Chile, Jabugo, Río Guadaira, Río Duero, Río Guadiana, Río Piedras, Río Chanza, Río Guadalquivir y Templo."
+  },
+  "la-lanzada-huelva": {
+   "nombre": "La Sagrada Lanzada",
+   "pagina": 11,
+   "dia": "Martes Santo",
+   "templo": "Parroquia de Nuestra Señora de los Dolores",
+   "cruz": {
+    "salida": "17:35",
+    "entrada_co": "19:55",
+    "salida_co": "21:05",
+    "entrada": "01:35"
+   },
+   "ultimo": {
+    "salida": "18:15",
+    "entrada_co": "20:35",
+    "salida_co": "21:45",
+    "entrada": "02:15"
+   },
+   "itinerario": "Templo, Presbítero Manuel López Vega, Avenida Cristóbal Colón, Paseo Independencia, Plaza de la Merced, Paseo Independencia, San José, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, Avenida Martín Alonso Pinzón, Santa Ángela de la Cruz, Garcí Fernández, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rabida, Murillo, Vázquez Lopez, Plaza Coto Mora, Gobernador Alonso, Hernán Cortes, Rascón, Bocas, La Placeta, José Nogales, Isabel II, San José, Paseo Independencia, Plaza de la Merced, Paseo Independencia, Avenida Cristóbal Colón, Presbítero Manuel López Vega y Templo."
+  },
+  "los-estudiantes-huelva": {
+   "nombre": "Los Estudiantes",
+   "pagina": 12,
+   "dia": "Martes Santo",
+   "templo": "Parroquia de San Sebastián",
+   "cruz": {
+    "salida": "18:00",
+    "entrada_co": "20:35",
+    "salida_co": "21:45",
+    "entrada": "00:05"
+   },
+   "ultimo": {
+    "salida": "18:30",
+    "entrada_co": "21:15",
+    "salida_co": "22:25",
+    "entrada": "00:30"
+   },
+   "itinerario": "Templo, Doctor Cantero Cuadrado, Cristo de las Tres Caídas, Plaza Quintero Báez, Palos, Fernando el Católico, San Salvador, Santa Ángela de la Cruz, Garcí Fernández, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, Cristo de las Tres Caídas, Argantonio, Pasaje Cristo de la Sangre, José María Patiño, Avenida Federico Mayo, Doctor Cantero Cuadrado y Templo."
+  },
+  "pasion-huelva": {
+   "nombre": "Pasión",
+   "pagina": 12,
+   "dia": "Martes Santo",
+   "templo": "Parroquia Mayor de San Pedro",
+   "cruz": {
+    "salida": "19:15",
+    "entrada_co": "21:15",
+    "salida_co": "22:25",
+    "entrada": "00:30"
+   },
+   "ultimo": {
+    "salida": "20:05",
+    "entrada_co": "22:05",
+    "salida_co": "23:15",
+    "entrada": "01:30"
+   },
+   "itinerario": "Templo, Porche de San Pedro, Licenciado Juan A. de Mora, Plaza de San Pedro, Daoiz, Paseo de Santa Fe, Puerto, Ciudad de Aracena, Isaac Peral, San Jose, Isabel II, Jose Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Madreana, Plaza Virgen del Refugio Plaza de la Soledad, Jesus de la Pasión, Plaza de San Pedro, Licenciado Juan A. de Mora, Porche de San Pedro, Templo."
+  },
+  "el-prendimiento-huelva": {
+   "nombre": "El Prendimiento",
+   "pagina": 13,
+   "dia": "Miércoles Santo",
+   "templo": "Parroquia de Nuestra Señora del Carmen",
+   "cruz": {
+    "salida": "16:30",
+    "entrada_co": "19:25",
+    "salida_co": "20:35",
+    "entrada": "00:15"
+   },
+   "ultimo": {
+    "salida": "16:55",
+    "entrada_co": "19:40",
+    "salida_co": "20:50",
+    "entrada": "00:50"
+   },
+   "itinerario": "Templo, Nuestro Padre Jesús del Prendimiento, Antonio Rengel (peatonal), Antonio Rengel, Avenida El Ancla, Avenida Cristóbal Colón, Paseo Independencia, Plaza de la Merced, Paseo Independencia, San José, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, Daoiz, La Palma, Ginés Martin, Vázquez Limón, Plaza de la Merced, Paseo Independencia, Avenida Cristóbal Colón, Tharsis, Avenida de la Raza, Avenida del Ancla, Tres Carabelas, Nuestro Padre Jesús del Prendimiento y Templo."
+  },
+  "la-santa-cruz-huelva": {
+   "nombre": "Santa Cruz",
+   "pagina": 13,
+   "dia": "Miércoles Santo",
+   "templo": "Parroquia de la Concepción",
+   "cruz": {
+    "salida": "19:15",
+    "entrada_co": "19:40",
+    "salida_co": "20:50",
+    "entrada": "22:25"
+   },
+   "ultimo": {
+    "salida": "19:20",
+    "entrada_co": "20:00",
+    "salida_co": "21:10",
+    "entrada": "22:40"
+   },
+   "itinerario": "Templo, Méndez Núñez, Mora Claros, Cardenal Albornoz, José Nogales, La Placeta, CARRERA OFICIAL, Avenida Martin Alonso Pinzón, Santa Ángela de la Cruz, Berdigón, Alonso Sanchez, Plaza Isabel la Católica, Esperanza Coronada, Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortes, Rascón, Concepción, Méndez Núñez y Templo."
+  },
+  "la-victoria-huelva": {
+   "nombre": "Victoria Coronada",
+   "pagina": 14,
+   "dia": "Miércoles Santo",
+   "templo": "Parroquia del Sagrado Corazón de Jesús",
+   "cruz": {
+    "salida": "16:20",
+    "entrada_co": "20:00",
+    "salida_co": "21:10",
+    "entrada": "00:55"
+   },
+   "ultimo": {
+    "salida": "17:05",
+    "entrada_co": "20:55",
+    "salida_co": "22:05",
+    "entrada": "02:10"
+   },
+   "itinerario": "Templo, Presbítero Pablo Rodríguez, Avenida Federico Molina, Barrio Reina Victoria (Calle B), Paseo Circunvalación, Paseo Virgen de la Victoria, Arco Barrio Reina Victoria, Plaza de España, Alameda Sundheim, Plaza del Punto, Berdigón, Alonso Sánchez, Plaza Isabel la Católica, San Cristóbal, Alfonso XII, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta, CARRERA OFICIAL, Avda. Martín Alonso Pinzón, Plaza del Punto, Alameda Sundheim, Aviador Ramón Franco, Escultora Miss Whitney, Francisco Pizarro, Avenida Guatemala, Acceso Barrio Reina Victoria, Paseo Circunvalación, Barrio Reina Victoria (calle G), Puebla de Guzmán, Presbítero Pablo Rodríguez y Templo."
+  },
+  "la-esperanza-huelva": {
+   "nombre": "San Francisco",
+   "pagina": 14,
+   "dia": "Miércoles Santo",
+   "templo": "Capilla Santa María de la Esperanza",
+   "cruz": {
+    "salida": "19:20",
+    "entrada_co": "20:55",
+    "salida_co": "22:05",
+    "entrada": "01:20"
+   },
+   "ultimo": {
+    "salida": "20:10",
+    "entrada_co": "21:50",
+    "salida_co": "23:00",
+    "entrada": "02:00"
+   },
+   "itinerario": "Templo, Esperanza Coronada, Plaza Isabel la Católica, San Cristóbal, Alfonso XII, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta, CARRERA OFICIAL, Avenida Martín Alonso Pinzón, Santa Ángela de la Cruz, Berdigón, Arquitecto Pérez Carasa, Miguel Redondo, Avenida Italia, Alfonso XII, Esperanza Coronada y Templo."
+  },
+  "vera-cruz-y-oracion-huelva": {
+   "nombre": "Oración en el Huerto",
+   "pagina": 15,
+   "dia": "Jueves Santo",
+   "templo": "Parroquia de la Purísima Concepción",
+   "cruz": {
+    "salida": "19:10",
+    "entrada_co": "20:00",
+    "salida_co": "21:10",
+    "entrada": "23:15"
+   },
+   "ultimo": {
+    "salida": "19:55",
+    "entrada_co": "20:45",
+    "salida_co": "21:55",
+    "entrada": "00:10"
+   },
+   "itinerario": "Templo, Méndez Núñez, Mora Claros, Puerto, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, Avenida Martín Alonso Pinzón, Santa Ángela de la Cruz, Garcí Fernandez, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortes, Rascón, Concepción, Méndez Núñez y Templo."
+  },
+  "la-misericordia-huelva": {
+   "nombre": "Misericordia",
+   "pagina": 15,
+   "dia": "Jueves Santo",
+   "templo": "Capilla Santo Cristo de la Misericordia",
+   "cruz": {
+    "salida": "19:40",
+    "entrada_co": "20:45",
+    "salida_co": "21:55",
+    "entrada": "23:20"
+   },
+   "ultimo": {
+    "salida": "20:00",
+    "entrada_co": "21:00",
+    "salida_co": "22:10",
+    "entrada": "23:40"
+   },
+   "itinerario": "Templo, Pasaje Cristo de la Misericordia, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta, CARRERA OFICIAL, Avenida Martín Alonso Pinzón, Santa Ángela de la Cruz, Berdigón, Alonso Sánchez, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Pasaje Cristo de la Misericordia y Templo."
+  },
+  "la-buena-muerte-huelva": {
+   "nombre": "Buena Muerte",
+   "pagina": 16,
+   "dia": "Jueves Santo",
+   "templo": "Iglesia Conventual de Santa María Madre de Gracia",
+   "cruz": {
+    "salida": "19:20",
+    "entrada_co": "21:00",
+    "salida_co": "22:10",
+    "entrada": "23:15"
+   },
+   "ultimo": {
+    "salida": "19:50",
+    "entrada_co": "21:40",
+    "salida_co": "22:50",
+    "entrada": "00:00"
+   },
+   "itinerario": "Templo, Tres de Agosto, Plaza de las Monjas, Vázquez López, Arquitecto Pérez Carasa, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Tres de Agosto y Templo. Nota.-La salida del cortejo de nazarenos es a las 18.50 horas desde el convento Santa Maria de Gracia, cogiendo por Palos, Arcipreste González García, Martin Alonso Pinzón y Templo."
+  },
+  "los-judios-la-merced-huelva": {
+   "nombre": "La Merced",
+   "pagina": 16,
+   "dia": "Jueves Santo",
+   "templo": "Santa Iglesia Catedral de Nuestra Señora de la Merced",
+   "cruz": {
+    "salida": "20:30",
+    "entrada_co": "21:40",
+    "salida_co": "22:50",
+    "entrada": "01:30"
+   },
+   "ultimo": {
+    "salida": "21:20",
+    "entrada_co": "22:35",
+    "salida_co": "23:45",
+    "entrada": "02:30"
+   },
+   "itinerario": "Templo, Plaza de la Merced, Paseo de Independencia, San José, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, Avenida Martín Alonso Pinzón, Santa Ángela de la Cruz, Berdigón, Arquitecto Pérez Carasa, Vázquez Lopez, Plaza Coto Mora, Gobernador Alonso, Hernán Cortes, Rascón, Concepción, Alcalde Mora Claros, Puerto, San Jose, Amado de Lázaro, Vázquez Limón, Plaza de la Merced, Porche de la S.I. Catedral, Templo."
+  },
+  "el-nazareno-huelva": {
+   "nombre": "Nazareno",
+   "pagina": 17,
+   "dia": "Viernes Santo “Madrugá”",
+   "templo": "Parroquia de la Purísima Concepción",
+   "cruz": {
+    "salida": "04:00",
+    "entrada_co": "04:50",
+    "salida_co": "05:50",
+    "entrada": "09:50"
+   },
+   "ultimo": {
+    "salida": "04:35",
+    "entrada_co": "05:35",
+    "salida_co": "06:45",
+    "entrada": "11:00"
+   },
+   "itinerario": "Templo, Méndez Núñez, Rafael Lopez, Puerto, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, Avenida Martin Alonso Pinzón, Santa Ángela de la Cruz, Berdigón, Alonso Sanchez, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortes, Rascón, Virgen de la Amargura, Periodista Luca de Tena, Jesús del Calvario, Tendaleras, Avenida de Italia, Plaza XII de Octubre, Marina, Jesús Nazareno, La Placeta, Plus Ultra, Méndez Núñez y Templo."
+  },
+  "el-descendimiento-huelva": {
+   "nombre": "Sagrado Descendimiento",
+   "pagina": 18,
+   "dia": "Viernes Santo",
+   "templo": "Parroquia Mayor de San Pedro",
+   "cruz": {
+    "salida": "17:40",
+    "entrada_co": "20:00",
+    "salida_co": "21:10",
+    "entrada": "22:45"
+   },
+   "ultimo": {
+    "salida": "18:15",
+    "entrada_co": "20:35",
+    "salida_co": "21:45",
+    "entrada": "23:30"
+   },
+   "itinerario": "Templo, Porche de San Pedro, Licenciado Juan A. de Mora, Plaza de San Pedro, Daoiz, Paseo de Santa Fe, Puerto, Plaza Quintero Báez, Tres de Agosto, Plaza de las Monjas, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, Licenciado Juan A. de Mora, Porche de San Pedro, y Templo."
+  },
+  "la-fe-huelva": {
+   "nombre": "La Fe",
+   "pagina": 18,
+   "dia": "Viernes Santo",
+   "templo": "Parroquia de Santa María Madre de la Iglesia",
+   "cruz": {
+    "salida": "16:45",
+    "entrada_co": "20:35",
+    "salida_co": "21:45",
+    "entrada": "01:30"
+   },
+   "ultimo": {
+    "salida": "17:25",
+    "entrada_co": "21:15",
+    "salida_co": "22:25",
+    "entrada": "02:40"
+   },
+   "itinerario": "Templo, Cristo de la Fe, Alosno, José Fariñas, Avenida Federico Molina, Alameda Sundheim, Plaza del Punto, Berdigón, Alonso Sánchez, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, Cuesta de las Tres Caídas, Argantonio, Pasaje Cristo de la Sangre, Jose Maria Patiño, Federico Mayo, Doctor Cantero Cuadrado, Pío XII, Palomeque, José Fariñas, Pastillo, San Marcos, Cristo de la Fe y Templo."
+  },
+  "el-santo-entierro-huelva": {
+   "nombre": "Santo Entierro",
+   "pagina": 19,
+   "dia": "Viernes Santo",
+   "templo": "Ermita de la Soledad",
+   "cruz": {
+    "salida": "19:30",
+    "entrada_co": "21:15",
+    "salida_co": "22:25",
+    "entrada": "00:00"
+   },
+   "ultimo": {
+    "salida": "20:10",
+    "entrada_co": "21:50",
+    "salida_co": "23:00",
+    "entrada": "00:45"
+   },
+   "itinerario": "Templo, Callejón del Santo Entierro, San Andrés, Plaza de San Pedro, Daoiz, Paseo de Santa Fe, Puerto, Cardenal Albornoz, José Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, San Andrés, Callejón del Santo Entierro y Templo."
+  },
+  "el-silencio-la-soledad-huelva": {
+   "nombre": "El Silencio",
+   "pagina": 19,
+   "dia": "Viernes Santo",
+   "templo": "Parroquia de la Purísima Concepción",
+   "cruz": {
+    "salida": "19:45",
+    "entrada_co": "21:50",
+    "salida_co": "23:00",
+    "entrada": "00:00"
+   },
+   "ultimo": {
+    "salida": "20:00",
+    "entrada_co": "22:05",
+    "salida_co": "23:15",
+    "entrada": "00:15"
+   },
+   "itinerario": "Templo, Méndez Núñez, Concepción, Palacio, Arquitecto Pérez Carasa, Miguel Redondo, La Paz, Rabida, Murillo, Vázquez Lopez, Plaza Coto Mora, Gobernador Alonso, Hernán Cortes, Rascón, Bocas, Placeta, CARRERA OFICIAL, Avenida Martin Alonso Pinzón, Santa Ángela de la Cruz, Berdigón, Arquitecto Pérez Carasa, Palacio, Concepción, Méndez Núñez, Templo."
+  },
+  "el-resucitado-huelva": {
+   "nombre": "El Resucitado",
+   "pagina": 20,
+   "dia": "Domingo Resurrección",
+   "templo": "Parroquia de Santa Maria del Pilar",
+   "cruz": {
+    "salida": "08:00",
+    "rogelio_buendia": "11:30",
+    "entrada": "14:45"
+   },
+   "ultimo": {
+    "salida": "08:15",
+    "rogelio_buendia": "11:45",
+    "entrada": "15:00"
+   },
+   "itinerario": "Templo, Plaza de los Descubridores, Lateral Pistas deportivas, Díaz del Castillo, Rubén Darío, Baleares, Plaza de Toledo, Baleares, Maria Auxiliadora, Avenida de Adoratrices, Fray Junípero Serra, Fray Juan Perez, San Sebastian, Plaza de los Litris, Jesus de la Pasion, Plaza de San Pedro, Daoiz, La Palma, Ginés Martin, Vázquez Limón, Plaza de la Merced, Catedral, Ramón Menéndez Pidal, Plaza Ivonne Cazenave, Avenida Manuel Siurot, Avenida San Antonio, Plaza Huerto Paco, Cristo de la Redención, Avenida de Santa Marta, Virgen de las Angustias, Virgen de Montemayor, Remo, Rubén Darío, Díaz del Castillo, Pasaje del Cautivo, Plaza de la Misericordia, Capilla del Cautivo, Lateral Parroquia del Pilar, Plaza de los Descubridores y Templo.",
+   "quitar": [
+    {
+     "tramo": "paso",
+     "fila": "11:00",
+     "lugar": "Plaza Niña",
+     "motivo": "El itinerario oficial (p. 20) va de San Sebastián a la Plaza de la Merced por la Plaza de los Litris, Jesús de la Pasión, la Plaza de San Pedro, Daoiz, La Palma, Ginés Martín y Vázquez Limón; no pasa por la Plaza Niña (Hermanas de la Cruz, junto a la Plaza de Isabel la Católica), que queda a más de 1 km al sur. La cruz de guía, a las 11:00, va por La Palma."
+    }
+   ]
+  }
+ }
+}

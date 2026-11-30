@@ -309,7 +309,8 @@ function salidaDe(ciudad, pts) {
 //   VIRGEN», iba como «palio»). Los Judíos: su «Salida (20.30)» está
 //   en la fila de las 19:30 y las dos celdas siguientes van una franja por delante; la hora es la buena (cuadra con el palio, que
 //   sale 50 min después, pasa por la carrera oficial 55 min después y entra 60 min después). build.mjs reparte esas franjas por
-//   distancia (ver DECISIONS, 30-nov).
+//   distancia (ver DECISIONS, 30-nov). Desde el 1-dic, las horas exactas de salida, carrera oficial y entrada son las del Consejo
+//   (abajo, huelva-2026-consejo.json).
 const A_MANO = {
   // · Sevilla, Sábado de Pasión, rejilla del Consejo (Itinerario SS Sevilla 2026 2.pdf), p. 2: la página tiene dos escalas de horas,
   //   la del Viernes de Dolores a la izquierda (de 17:30 a 2:00, 18 filas) y la del Sábado de Pasión a la derecha (de 15:00 a 1:30,
@@ -393,11 +394,43 @@ const A_MANO = {
   } },
 };
 // fuente de las columnas copiadas a mano que no son del PDF de la primera lectura («cgh»: la rejilla del Consejo de Sevilla)
+// · Huelva: las horas, del Consejo (1-dic). El Consejo de Hermandades y Cofradías de Huelva publica su «Horario e Itinerario
+//   Oficial 2026» (huelva-2026-consejo.json): salida, entrada en la carrera oficial y entrada en el templo de la cruz de guía y del
+//   último paso. Es la fuente oficial: sus horas van en las celdas «Salida», «C. OFICIAL» y «Templo» de cada columna (la cruz de
+//   guía con las de la cruz; el palio o el paso, que es el último, con las del último paso), tanto si «El Llamador» solo da la fila
+//   de media hora como si da otra hora (cinco celdas: La Borriquita, La Sagrada Cena, El Cautivo y La Victoria). «El Llamador» se
+//   queda para las calles de cada media hora. Las celdas que contradicen el itinerario oficial («quitar») no pasan al plano.
+//   En «consejo» queda escrito, por hermandad, lo que cambia sobre «El Llamador».
 {
-  const fH = path.join(DIR, 'huelva-2026-llamador.json'), J = JSON.parse(fs.readFileSync(fH, 'utf8'));
-  for (const [slug, e] of Object.entries(J.hermandades)) A_MANO[slug] = { pdf: J.pdf, pagina: e.pagina, tramos: e.tramos, ...(e.pendiente ? { pendiente: e.pendiente } : {}) };
+  const J = JSON.parse(fs.readFileSync(path.join(DIR, 'huelva-2026-llamador.json'), 'utf8'));
+  const C = JSON.parse(fs.readFileSync(path.join(DIR, 'huelva-2026-consejo.json'), 'utf8'));
+  // [campo del Consejo, celda de «El Llamador», la última de la columna (la entrada) o la primera]
+  const CAMPOS = [['salida', /^Salida$/i, false], ['entrada_co', /^C\.\s*OFICIAL$/i, false], ['entrada', /^Templo$/i, true]];
+  for (const [slug, e] of Object.entries(J.hermandades)) {
+    const o = C.hermandades[slug];
+    if (!o) { console.warn('Huelva: sin horas del Consejo', slug); A_MANO[slug] = { pdf: J.pdf, pagina: e.pagina, tramos: e.tramos }; continue; }
+    const quitar = o.quitar || [], cambios = [], tramos = {};
+    for (const q of quitar) if (!(e.tramos[q.tramo] || []).some(([f, l]) => f === q.fila && l === q.lugar)) console.warn('Huelva: no encuentro la celda que se quita', slug, q.tramo, q.fila, q.lugar);
+    for (const [k, pts0] of Object.entries(e.tramos)) {
+      const pts = [];
+      for (const p of pts0) {
+        if (quitar.some((q) => q.tramo === k && q.fila === p[0] && q.lugar === p[1])) { cambios.push(`${k}: fuera «${p[1]}» (fila de las ${p[0]}), que no está en el itinerario oficial`); continue; }
+        pts.push([...p]);
+      }
+      const of = k === 'cruz de guía' ? o.cruz : o.ultimo;
+      for (const [campo, re, ultima] of CAMPOS) {
+        if (!of[campo]) continue;
+        const v = pts.filter((p) => re.test(p[1])), p = ultima ? v[v.length - 1] : v[0];
+        if (!p) { console.warn('Huelva: sin celda para la hora del Consejo', slug, k, campo); continue; }
+        if (p[2] !== of[campo]) cambios.push(`${k}, ${p[1]}: ${of[campo]} (El Llamador: ${p[2] ? p[2] : 'sin hora, fila de las ' + p[0]})`);
+        p[2] = of[campo];
+      }
+      tramos[k] = pts;
+    }
+    A_MANO[slug] = { pdf: J.pdf, pagina: e.pagina, tramos, fuente: 'consejo-huelva', horas_fuente: `${C.url} (p. ${o.pagina}: ${C.titulo})`, ...(cambios.length ? { consejo: cambios } : {}) };
+  }
 }
-const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2] };
+const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2], 'consejo-huelva': 'Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio' };
 
 const out = { generado: new Date().toISOString(), anio: 2026, hermandades: {}, sin_emparejar: [] };
 // todas las columnas que caen en cada hermandad y papel (cruz de guía, paso, palio…); se elige al final
@@ -527,7 +560,7 @@ for (const [slug, x] of Object.entries(A_MANO)) {
   const h = D.hermandades.find((y) => y.slug === slug), e = out.hermandades[slug];
   if (!h) { console.warn('A_MANO: no está la ficha', slug); continue; }
   const tramos = Object.fromEntries(Object.entries(x.tramos).map(([k, pts]) => [k, pts.map(([fila, lugar, hora]) => ({ fila, lugar, ...(hora ? { hora } : {}) }))]));
-  out.hermandades[slug] = { ciudad: h.ciudad, dia: h.dia, fuente: x.fuente ? FUENTE_A_MANO[x.fuente] : e ? e.fuente : (FUENTES.find(([c]) => c === h.ciudad) || [])[2] || '', pdf: x.pdf, ...(e && e.horas_fuente ? { horas_fuente: e.horas_fuente } : {}), tramos, a_mano: `${x.pdf}, p. ${x.pagina}`, ...(x.pendiente ? { pendiente: x.pendiente } : {}) };
+  out.hermandades[slug] = { ciudad: h.ciudad, dia: h.dia, fuente: x.fuente ? FUENTE_A_MANO[x.fuente] : e ? e.fuente : (FUENTES.find(([c]) => c === h.ciudad) || [])[2] || '', pdf: x.pdf, ...(x.horas_fuente || (e && e.horas_fuente) ? { horas_fuente: x.horas_fuente || e.horas_fuente } : {}), tramos, a_mano: `${x.pdf}, p. ${x.pagina}`, ...(x.consejo ? { consejo: x.consejo } : {}), ...(x.pendiente ? { pendiente: x.pendiente } : {}) };
 }
 for (const [slug, e] of Object.entries(out.hermandades)) if (e.ciudad === 'granada') {
   if (PAG_GR[slug]) e.fuente = fuenteGR(slug); else console.warn('Granada sin página en la guía oficial:', slug);

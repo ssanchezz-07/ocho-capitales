@@ -1,5 +1,5 @@
 {
- "nota": "Orden oficial de paso de cada jornada, con la hora de salida del templo y la de paso por la carrera oficial (2026). Sevilla: nómina del Consejo (venia en La Campana). Málaga: horario de la Agrupación (Tribuna Principal). Una jornada que esté aquí tiene que traer todas sus hermandades. Lo aplica build-data.js. Las que no están en la lista de su jornada van detrás, en su orden.",
+ "nota": "Orden oficial de paso de cada jornada, con la hora de salida del templo y la de paso por la carrera oficial (2026). Sevilla: nómina del Consejo (venia en La Campana). Málaga: horario de la Agrupación (Tribuna Principal). Huelva: horario oficial del Consejo (huelva-2026-consejo.json; la hora de carrera es la de entrada de la cruz de guía en la carrera oficial, que empieza en La Placeta; en las vísperas y el Domingo de Resurrección no hay carrera oficial). Una jornada que esté aquí tiene que traer todas sus hermandades. Lo aplica build-data.js. Las que no están en la lista de su jornada van detrás, en su orden.",
  "jornadas": {
   "sevilla|Domingo de Ramos": {
    "fuente": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf",
@@ -678,6 +678,200 @@
      "hermandad": "resucitado-malaga",
      "salida": "10:00",
      "carrera": "11:05"
+    }
+   ]
+  },
+  "huelva|Viernes de Dolores": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "orden": [
+    {
+     "hermandad": "nuestra-senora-del-prado-huelva",
+     "salida": "18:00"
+    }
+   ]
+  },
+  "huelva|Sábado de Pasión": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "orden": [
+    {
+     "hermandad": "la-bendicion-huelva",
+     "salida": "18:00"
+    }
+   ]
+  },
+  "huelva|Domingo de Ramos": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "carrera": "La Placeta",
+   "orden": [
+    {
+     "hermandad": "la-borriquita-huelva",
+     "salida": "15:45",
+     "carrera": "18:15"
+    },
+    {
+     "hermandad": "la-sagrada-cena-huelva",
+     "salida": "15:00",
+     "carrera": "18:50"
+    },
+    {
+     "hermandad": "la-redencion-huelva",
+     "salida": "16:00",
+     "carrera": "19:30"
+    },
+    {
+     "hermandad": "los-mutilados-huelva",
+     "salida": "17:45",
+     "carrera": "20:00"
+    }
+   ]
+  },
+  "huelva|Lunes Santo": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "carrera": "La Placeta",
+   "orden": [
+    {
+     "hermandad": "el-perdon-huelva",
+     "salida": "15:00",
+     "carrera": "19:15"
+    },
+    {
+     "hermandad": "el-cautivo-huelva",
+     "salida": "15:30",
+     "carrera": "19:55"
+    },
+    {
+     "hermandad": "las-tres-caidas-huelva",
+     "salida": "16:45",
+     "carrera": "20:35"
+    },
+    {
+     "hermandad": "el-calvario-huelva",
+     "salida": "21:00",
+     "carrera": "21:20"
+    }
+   ]
+  },
+  "huelva|Martes Santo": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "carrera": "La Placeta",
+   "orden": [
+    {
+     "hermandad": "la-salud-huelva",
+     "salida": "15:15",
+     "carrera": "19:35"
+    },
+    {
+     "hermandad": "la-lanzada-huelva",
+     "salida": "17:35",
+     "carrera": "19:55"
+    },
+    {
+     "hermandad": "los-estudiantes-huelva",
+     "salida": "18:00",
+     "carrera": "20:35"
+    },
+    {
+     "hermandad": "pasion-huelva",
+     "salida": "19:15",
+     "carrera": "21:15"
+    }
+   ]
+  },
+  "huelva|Miércoles Santo": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "carrera": "La Placeta",
+   "orden": [
+    {
+     "hermandad": "el-prendimiento-huelva",
+     "salida": "16:30",
+     "carrera": "19:25"
+    },
+    {
+     "hermandad": "la-santa-cruz-huelva",
+     "salida": "19:15",
+     "carrera": "19:40"
+    },
+    {
+     "hermandad": "la-victoria-huelva",
+     "salida": "16:20",
+     "carrera": "20:00"
+    },
+    {
+     "hermandad": "la-esperanza-huelva",
+     "salida": "19:20",
+     "carrera": "20:55"
+    }
+   ]
+  },
+  "huelva|Jueves Santo": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "carrera": "La Placeta",
+   "orden": [
+    {
+     "hermandad": "vera-cruz-y-oracion-huelva",
+     "salida": "19:10",
+     "carrera": "20:00"
+    },
+    {
+     "hermandad": "la-misericordia-huelva",
+     "salida": "19:40",
+     "carrera": "20:45"
+    },
+    {
+     "hermandad": "la-buena-muerte-huelva",
+     "salida": "19:20",
+     "carrera": "21:00"
+    },
+    {
+     "hermandad": "los-judios-la-merced-huelva",
+     "salida": "20:30",
+     "carrera": "21:40"
+    }
+   ]
+  },
+  "huelva|Madrugá": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "carrera": "La Placeta",
+   "orden": [
+    {
+     "hermandad": "el-nazareno-huelva",
+     "salida": "04:00",
+     "carrera": "04:50"
+    }
+   ]
+  },
+  "huelva|Viernes Santo": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "carrera": "La Placeta",
+   "orden": [
+    {
+     "hermandad": "el-descendimiento-huelva",
+     "salida": "17:40",
+     "carrera": "20:00"
+    },
+    {
+     "hermandad": "la-fe-huelva",
+     "salida": "16:45",
+     "carrera": "20:35"
+    },
+    {
+     "hermandad": "el-santo-entierro-huelva",
+     "salida": "19:30",
+     "carrera": "21:15"
+    },
+    {
+     "hermandad": "el-silencio-la-soledad-huelva",
+     "salida": "19:45",
+     "carrera": "21:50"
+    }
+   ]
+  },
+  "huelva|Domingo de Resurrección": {
+   "fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf",
+   "orden": [
+    {
+     "hermandad": "el-resucitado-huelva",
+     "salida": "08:00"
     }
    ]
   }
