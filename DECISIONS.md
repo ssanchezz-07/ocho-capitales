@@ -1,5 +1,30 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · Protección, segunda parte: JS y CSS minificados, prueba de humo sin pasar por el dominio y una cabecera más (Pablo: «A darle caña con todo»)
+- **JS y CSS minificados al compilar** (`site/minificar.mjs`, que usa `build.mjs`). Antes, el JS se servía tal cual, con todos sus comentarios. El CSS ya perdía comentarios y espacios con tres expresiones regulares.
+  - **JS:** se quitan los comentarios y los espacios. No se renombra ni se reordena nada. Los saltos de línea se quedan donde podrían importar: la regla prudente de JSMin, que no toca la inserción automática de «;» ni `return` seguido de salto.
+  - **Comprobación en cada compilación:** el analizador de JavaScript que trae Node dentro (acorn, en un proceso aparte con `--expose-internals`) lee el original y el minificado, y los dos árboles de sintaxis tienen que ser idénticos. Si un archivo no da el mismo árbol, o no se puede comprobar (por ejemplo, con otra versión de Node), se sirve el original y sale un aviso. Nunca se sirve un minificado sin comprobar. Hoy dan el mismo árbol los 11 JS y `sw.js`.
+  - **CSS:** el mismo recorte de antes, pero sin tocar cadenas ni `url(…)`. Quita también los espacios tras «propiedad:», tras «(», antes de «)» y antes de «!important». Comprobado con el CSSOM de Chromium: las 1.719 reglas de `site.css`, las 601 de `vida.css` y las 255 de `portada.css` son iguales a las del original, salvo espacios dentro de valores con `var()`, que no cuentan. El recorte anterior tenía esas mismas diferencias.
+  - **Huellas `?v=`:** salen ahora de lo que se sirve, no del original. Si cambia el minificado, cambia la dirección. La lista del service worker usa las mismas huellas, y `sw.js` también se sirve minificado.
+  - **Medido** (`site/dist`, sin comprimir → gzip → brotli):
+    - JS propio: 588.784 → 407.064 bytes (−31 %); con gzip, 191.540 → 142.823 (−25 %); con brotli, 168.044 → 127.552 (−24 %);
+    - CSS: 322.486 → 312.082 (−3 %);
+    - todo el JS y el CSS: 964.807 → 772.683 (−20 %); con gzip, 271.817 → 222.607 (−18 %).
+  - **Descartado:**
+    - **esbuild o terser.** Renombran variables y dejan los archivos más pequeños, pero son una dependencia nueva, más vigilancia de Dependabot, y obligan a meter `npm ci` en el trabajo «cloudflare», que hoy compila sin instalar nada.
+    - **Expresiones regulares para el JS.** No distinguen un `//` dentro de una cadena o de una expresión regular.
+    - **Minificar los scripts en línea del HTML.** Ya van compactos (unos 2 KB en la portada) y sin comentarios, y cambiarlos obliga a rehacer sus hashes de la CSP.
+- **Prueba de humo después de subir a Cloudflare** (`publicar.yml` y `tools/prueba-humo.mjs`):
+  - **Antes:** iba a `vars.CLOUDFLARE_URL` o a `ocho-capitales.pages.dev`, y las dos acaban en ochocapitales.com, porque pages.dev redirige al dominio con un 301.
+  - **Ahora:** va a la dirección propia del despliegue recién subido (`<8 cifras>.ocho-capitales.pages.dev`), que se lee de la salida de wrangler. Si no se puede leer, se prueba como antes.
+  - **Noticias:** en esa dirección, la petición a R2 (datos.ochocapitales.com) la bloquearía el CORS del cubo, y la prueba fallaría y volvería atrás. Por eso, con `SIN_DOMINIO=1`, la prueba sirve las noticias con el `news.json` del propio despliegue.
+  - **Comprobado en local:** con `SIN_DOMINIO`, todo bien. Sin él, y desde un origen que no está en el CORS de R2, fallan las dos Noticias (390 y 1440 px) por CORS.
+  - **También:** `tools/cloudflare-decidir.mjs` mira si la web publicada lleva la configuración actual en la dirección del último despliegue de producción (de la API de Cloudflare), no en el dominio.
+  - **Para qué:** es lo que pedía la nota antes de pensar en Bot Fight Mode, que **sigue sin activar**. Lo que más afecta (R2, el vigía y la app) está en el informe, fuera del repositorio.
+- **Cabeceras** (`despliegue.mjs`): se añade `Cross-Origin-Opener-Policy: same-origin`. La web no usa `window.opener`, y su único `window.open` corta el opener al momento.
+- **Sugerencias** (`functions/api/sugerencias.js`): un `Origin` que no es una dirección (por ejemplo, «null») se trata como origen no permitido (403).
+- **Comprobado:** compilación (12.143 páginas) y red de seguridad con 0.
+
 ## 2026-11-28 · Web: el icono nuevo, el mismo que el de la app («muestra 2» del sobremesa)
 - **Qué:** terciopelo oscuro con un brillo arriba a la izquierda y la estrella dorada en relieve, sin el galón circular. Pablo lo aprobó en el chat del sobremesa («Si hazlo»), y el sobremesa lo pone en la app. La web lleva el mismo.
 - **De dónde:** el icono de 1024 px de la app (opaco), del lienzo del sobremesa (artifact «Cartas y sobres de Ocho Capitales», recurso 3fa81f16e7aaf9796d053e9868af8e05).
