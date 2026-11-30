@@ -1,9 +1,67 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · /app/v1/: segunda entrega (bandas, imagineros, marchas, sus fuentes y los dos índices de Buscar; rama `app-v1-30nov`)
+- **Qué:** el paso 2 de 2 de `APP-V1-DATOS.md` (§1.6 y §1.7), en un commit aparte del plan mínimo (Pablo, pregunta 28). Seis archivos más en `/app/v1/`, que pasa de 22 a 28 con el manifiesto:
+  - `bandas.json` e `imagineros.json`, que la app baja siempre;
+  - `marchas.json`, `marchas-fuentes.json` y `buscar-marchas.json`, con `perezoso: true` en el manifiesto: la app solo los baja cuando hacen falta;
+  - `buscar.json`, que la app baja siempre.
+- **Cómo:** igual que el plan mínimo, de las mismas funciones de la web y después de sus filtros, sin cambiar el HTML.
+  - `pageBanda()` deja en `BANDA_APP` las redes oficiales que enlaza (las de su ficha y, si no tiene Instagram en ella, el de `portal.json`), el enlace de «Texto basado en Wikipedia» de su historia y su lista «Fuentes».
+  - `pageImag()` deja en `IMAG_APP` la época (`sigloImag`), la capital de su color (`capPrincipal`), el enlace de Wikipedia de la biografía, sus fuentes y, de cada obra, el detalle sin el nombre del imaginero y la foto de SU talla (nunca la principal de la hermandad).
+  - `searchIndex()` deja en `BUSCAR_APP` los dos índices tal como los escribe.
+  - Para que web y app salgan de la misma función, se han partido en datos y pintado, sin cambiar lo que pintan: `datoFuenteM()` y `enlaceFuente()`, `lineasFuentesM()` y `fuentesMarcha()`, `notaDedicatoriaPartes()` y `notaDedicatoria()`, y `detalleObra()` y `fotoDeObra()` dentro de `pageImag()`.
+  - **Comprobado que la web no cambia:** compilada antes y después, los 15.790 archivos fuera de `app/` son idénticos byte a byte, salvo la hora de compilar de los siete `.ics` (DTSTAMP), que ya cambiaba en cada compilación.
+- **Los archivos:**
+  - **`bandas.json`:** `{ bandas: [...] }`, cada una con `s`, `n`, `tipo`, `localidad`, `origen` (capital de su provincia), `acompana: [{ h, c, rol, propia?, anio }]` (solo las hermandades con ficha, y «Cortejo» si no dice el paso, como la web), `redes`, `ficha: { logo, datos: [[etiqueta, texto]], historia: [párrafos], historiaWiki, fueraCapitales: [texto] }`, `repertorio: [{ s, arreglo?, propia? }]` (por título) y `fuentes: [{ url, rotulo, campos }]`.
+  - **`imagineros.json`:** `{ imagineros: [...] }`, cada uno con `s`, `n`, `vida`, `escuela`, `siglo`, `c`, `bio`, `bioWiki`, `fuentes`, `ciudades` y `obras: [{ titular, h | hermandad, detalle, atrib?, foto?, credito? }]`. La foto de la obra lleva siempre su crédito (licencia o cedida), como en la ficha de la hermandad.
+  - **`marchas.json` (perezoso):** `{ grabaciones: [texto], marchas: [...] }`, cada una con `s`, `t`, `a`, `as` (slug del compositor, si tiene página), `y`, `f` (formación), `ar` (arreglos), `tipo` (tipo de marcha), `h` (hermandad), `ti` (titular), `est` (contrastada, dedicada o sin-verificar), `ded` (el texto de la dedicatoria, solo si no es a una hermandad del portal, que es cuando la web lo enseña), `c`, `v` (vídeo), `vt`, `rep: [{ b, arreglo? }]` (bandas que la tocan), `es` (banda que la estrenó) y `lu` (lugar). Es lo que pidió Pablo el 13-nov («compositor, dedicatoria, año y nombre, y relacionado a la hermandad o imagen») y el 30-nov (b, «el estreno, el lugar y el titular cuando haya fuente»), más lo de la especificación.
+  - **`marchas-fuentes.json` (perezoso):** `{ columnas: ["rotulo", "url", "aporta"], marchas: { slug: { f: [[rotulo, url, [lo que aporta]]], nota } } }`: las mismas líneas «Fuentes» que pinta la web (`lineasFuentesM`), con el rótulo exacto, y la nota de la dedicatoria. La línea de la fuente que solo dice de qué hermandad es la marcha va al final, con «hermandad».
+  - **`buscar.json`:** `{ campos: ["t","n","s","u","c","i","f","k","w"], filas: "…" }`: `search-index.json` sin las noticias, una fila por línea y los campos separados por tabuladores (un tabulador o salto de línea dentro de un campo pasa a espacio).
+  - **`buscar-marchas.json` (perezoso):** `{ campos: ["titulo","compositor","hermandad","formacion","s","c","claves"], filas: "…" }`: `search-marchas.json` tal cual, en filas con tabuladores.
+- **Partituras (Pablo, 13-nov: «no se pueden enseñar partituras»; 30-nov, 31 a: la ficha de marcha va en la app, sin enseñar ni citar partituras):**
+  - Fuera **las partituras de la banda** (fuente `part`), como en la web, que ya no las cita.
+  - Fuera también **la Biblioteca Nacional**: la fuente `bne` («Biblioteca Nacional de España», cuyas fichas de marchas son de partituras, en `datos.bne.es`) y la lista `partituras` de la ficha, que la web enlaza con el rótulo «partitura». Son 120 marchas. La web sí las cita: se apunta para Pablo.
+  - En 34 de esas marchas, la BNE (o la partitura) es la única fuente, y en la app salen sin ninguna línea «Fuentes». Es lo mismo que hace la web con los datos que salen de la partitura de la banda.
+  - «Archivo interno» (Pablo, 13-nov: la fuente que se muestra cuando el dato sale de la partitura) aún no está en la web; cuando Marchas lo ponga en `lineasFuentesM()`, entrará solo en la app.
+  - La red de seguridad lo vigila: falla si en `marchas.json` o `marchas-fuentes.json` aparece «partitura», «Biblioteca Nacional» o `bne.es`, en cualquier texto, clave o enlace.
+- **Dónde se aparta de la especificación, y por qué:**
+  - `bandas.acompana` va sin `n` (está en `hermandades.json`) ni `fuente`, y la banda sin `localidadFuente`: la página de la banda no enseña ninguna de las dos fuentes.
+  - `marchas-fuentes.json` lleva las líneas que pinta la web, no los campos, las direcciones y la tabla de fuentes en bruto: así el rótulo y el orden son los de la web y no puede colarse una fuente oculta.
+  - **`vt` es una posición de `grabaciones`**, no el texto: el texto bajo «Escúchala en YouTube» (`textoGrabacion`) solo tiene 4 valores en más de 6.000 marchas, y repetirlo pesaba 337 KB sin comprimir. `grabaciones` va en orden alfabético, para que no dependa del orden de las marchas.
+  - **Campos añadidos** (compatibles): en bandas, `origen`, `propia`, `redes`, `ficha.historiaWiki`, `ficha.fueraCapitales` y `fuentes`; en imagineros, `siglo`, `c`, `bioWiki`, y en cada obra `detalle` (sin el nombre del imaginero), `foto` y `credito`; en marchas, `as`, `ar`, `ti`, `vt`, `rep`, `es` y `lu`; en `buscar.json`, el campo `w` (vale 1 cuando la miniatura es una foto ancha de los titulares juntos, y la web la encuadra como un díptico: clase `is-dip`).
+- **Pesos** (sin comprimir / gzip -9), frente a la tabla de la especificación:
+
+  | Archivo | Ahora | Especificación |
+  |---|---|---|
+  | `bandas.json` | 357,8 / 84,6 KB | 149,3 / 16,5 KB |
+  | `imagineros.json` | 232,1 / 39,7 KB | 142,2 / 24,9 KB |
+  | `marchas.json` | 2.611,4 / 498,6 KB | 3.049,3 / 513,3 KB |
+  | `marchas-fuentes.json` | 3.564,8 / 255,6 KB | 3.467,9 / 301,2 KB |
+  | `buscar.json` | 338,9 / 72,4 KB | 337,7 / 72,2 KB |
+  | `buscar-marchas.json` | 2.523,4 / 461,4 KB | 2.504,2 / 458,0 KB |
+  | Paquete entero (27 y el manifiesto) | 12.869,6 / 2.066,0 KB | 12.970,6 / 2.065,0 KB |
+
+  - **`bandas.json`** pesa más del doble porque el 12-nov había 1 ficha de banda (`bandas-fichas.json`) y hoy hay 96, con su historia (90 KB), sus datos (60 KB) y sus fuentes (78 KB).
+  - **`imagineros.json`** lleva la foto y el crédito de cada obra (344 fotos), que la especificación no contaba.
+  - **`marchas.json`** pesa un 14 % menos aunque lleva más campos, por `grabaciones`.
+- **Comprobado:**
+  - Dos compilaciones seguidas dan los 27 archivos de datos idénticos (misma `version`, 6127edc5e994). Con el manifiesto de la primera servido como «publicado» (`APP_V1_PUBLICADO`), la tercera escribe ese mismo manifiesto, byte a byte.
+  - `tools/comprobar-app-v1.mjs` da 0 con el paquete bueno y 1 en cada caso malo: sin `perezoso` en las marchas, `perezoso` en bandas, falta un archivo, una fuente «Partituras de la banda», un enlace a `datos.bne.es`, «Biblioteca Nacional» en un campo, un `vt` fuera de `grabaciones`, una noticia en `buscar.json` y una fila con un campo de menos.
+  - Ninguna referencia rota entre archivos (hermandades, bandas, marchas, imagineros), y `buscar-marchas.json` tiene las mismas 10.043 marchas que `marchas.json`.
+  - No entra nada privado ni oculto: ni el nombre de la fuente privada `part`, ni partituras, ni los `detalles`, las `discrepancias`, las `revision`, los vídeos de más o los `alias` del catálogo de marchas, ni la fecha de revisión de las fichas de bandas, ni acompañamientos de hermandades sin ficha, ni noticias.
+  - La red de seguridad entera da 0.
+- **Visto al comprobar, y que también está en la web** (no se toca aquí; para Pablo y para Marchas):
+  - La marcha «Lágrimas de Aniversario» (Daniel Albarrán Acosta) tiene la descripción de YouTube mal partida: su tipo, su lugar, su estreno y su dedicatoria llevan detrás el resto del texto, con la coletilla «Si puedes aportar más información…» y el correo de Marchas de Procesión.
+  - La ficha de la Banda de Música Santa Cecilia (Málaga) enseña como «Contacto» un correo de Gmail, que la banda publica en su cuenta de X.
+- **Descartado:**
+  - Citar la Biblioteca Nacional en la app como hace la web: sus fichas de marchas son de partituras, y Pablo pidió que la partitura no se cite.
+  - Repetir el texto de la grabación en cada marcha: 337 KB sin comprimir para 4 textos.
+  - Volver a calcular en `paqueteApp()` lo que ya calculan `pageBanda()`, `pageImag()` y `searchIndex()`: se guarda lo que ya han calculado, como con `CALLE_APP` y `FICHA_APP`.
+
 ## 2026-11-30 · /app/v1/: el paquete de datos de la app, plan mínimo (Pablo: «A» a las preguntas 26-34; rama `app-v1-30nov`)
 - **Qué es:** los datos de la web para la app, en `ochocapitales.com/app/v1/` (y `ocho-capitales.pages.dev/app/v1/`, que es el mismo despliegue), según `APP-V1-DATOS.md` del repo de la app (sobremesa, 12-nov). Este es el paso 1 de 2: el plan mínimo, con 22 archivos.
   - Los archivos: `manifest.json`, `avisos.json`, `temporada.json`, `capitales.json`, `hermandades.json`, `agenda.json`, y `recorridos/<capital>.json` y `sedes/<capital>.json` de las ocho capitales.
-  - La segunda entrega irá en commits aparte: bandas, imagineros, marchas, marchas-fuentes, buscar y buscar-marchas. Las tres de marchas serán «perezoso».
+  - La segunda entrega irá en commits aparte: bandas, imagineros, marchas, marchas-fuentes, buscar y buscar-marchas. Las tres de marchas serán «perezoso». (Hecha: ver la entrada de arriba.)
 - **Lo que decidió Pablo (30-nov):**
   - 26: en el mismo Pages que la web.
   - 27 (a): las fotos cedidas van con su crédito, igual que en la web. Son 270 créditos de fotos cedidas y 211 con licencia libre.
