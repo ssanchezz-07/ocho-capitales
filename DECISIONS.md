@@ -1,5 +1,28 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · Menú «Secciones» en Semana Santa: las cofradías que están en la calle (Pablo: «A darle caña con todo»; pendiente desde el 13-nov)
+- **Antes:** el bloque «En la calle» del menú solo conocía las salidas extraordinarias (`itinerarios-extraordinarios.json`); en Semana Santa habría enseñado las sedes o una extraordinaria.
+- **Ahora**, en Semana Santa, enseña lo de la jornada, con el diseño C «Mosaico» de siempre (mismo bloque, mismos rótulos, el trozo de plano a la derecha):
+  - **alguna en la calle:** «Ahora en la calle», «Sevilla · Domingo de Ramos», «7 cofradías» y una destacada con su sitio: «La Paz, por Tetuán». En el plano, los recorridos de las que están en la calle, un punto donde va cada una y, la destacada, con lo andado, su templo y su halo. Cada vez que se abre el menú se destaca otra. Botón «Verlas en el plano» (con una sola: «Seguirla en el plano», con su ficha abierta), que lleva a «En la calle» en esa jornada y a esa hora (`?dia=…&t=…`);
+  - **aún no ha salido ninguna, o faltan por salir:** «Hoy, 13:00», «Domingo de Ramos en Sevilla», «9 cofradías; la primera, La Paz» (o «3 por salir; la próxima, …»), con todos los recorridos de la jornada;
+  - **mañana:** igual, con «Mañana, …» («Esta noche, 00:00» si la jornada empieza de madrugada, como la Madrugá);
+  - **la jornada que cruza la medianoche:** a las 01:00 del Viernes Santo salen a la vez el Jueves Santo y la Madrugá («Sevilla · Jueves Santo y Madrugá»). Las horas van en minutos del día de su jornada (más de 1.440 pasada la medianoche), como en «En la calle».
+  - **Qué capital:** la tuya (la elegida en «Tu capital» o la de la página), si tiene algo ese día; si no, la que antes toque y, entre varias con cofradías en la calle, una distinta cada vez.
+  - **Fuera de la Semana Santa, todo igual:** si hoy, ayer o mañana no es una jornada, o la temporada está en «fuera», no se pide nada nuevo y el bloque sigue con las extraordinarias o las sedes.
+  - **Los recorridos son los del último itinerario publicado.** Si aún son de otro año, se dice: «(horario de 2026)»; si son del año en curso, «(según su horario)».
+- **Cómo:**
+  - `build.mjs`, `menuSemanaSanta` (desde `pageCalle`, con los mismos datos que el plano, `datosCalle`): `data/menu/ss.json` (por capital y jornada, cuándo está en la calle cada cofradía: 20 KB, 5 comprimido), `data/menu/ss/<capital>-<jornada>.json` (los recorridos del paso, a 5 m con Douglas-Peucker y la hora de cada punto: de 1 a 12 KB) y `data/menu/ss/<capital>.json` (el fondo: calles principales y río a 1,5 km de sus recorridos, en coordenadas relativas: Sevilla 90 KB, 42 comprimido). `menu.json` lleva la temporada, la fecha de cada jornada y su año (`ss`, menos de 1 KB).
+  - «En la calle», con el criterio de `calle.js` (lo está si la cruz de guía o el paso van por su tramo): desde que sale la cruz (o el paso) hasta que entra el último paso. Se calcula al compilar, de los mismos recorridos; `calle.js` lleva una nota para cambiar los dos a la vez.
+  - `site.js`: la regla de temporada (`fueraDeTemporada`) es ya una sola para el plano de la portada y para el menú; `mPos` y `mRuta` (dónde va a una hora y cómo se pinta) las usan las extraordinarias y la Semana Santa.
+  - Se escriben todo el año (como `data/calle`, que ya lleva estos recorridos): 71 archivos más, 1 MB. Así no depende de que se compile justo el Viernes de Dolores.
+  - Una cofradía que estaría más de 18 h en la calle es un horario mal leído y no sale en el menú; la compilación avisa. Hoy: **Jaén, El Resucitado** (Domingo de Resurrección: de 19:30 a las 23:30 del lunes), que sin esto saldría «en la calle» todo el lunes de Pascua. Hay que corregir sus horas en los recorridos (el plano tiene el mismo fallo).
+- **Reloj de prueba:** `?reloj=2027-03-21T18:00` (hora de Madrid) pone el reloj del menú en esa hora, que sigue andando; se guarda en la pestaña y `?reloj=` lo quita. Una franja roja arriba lo avisa. **Solo en local (localhost, 127.0.0.1) y en las vistas previas de Cloudflare (`*.pages.dev`)**: en ochocapitales.com (y en la copia de GitHub Pages) manda siempre la hora de verdad.
+- **Descartado:**
+  - pedir `data/calle/<capital>.json` desde el menú (1,35 MB en Sevilla, con todo el plano) o meter las ventanas en `menu.json` (todo el año, 13 KB más en cada apertura del menú);
+  - el fondo con todas las calles (de 30 a 430 KB por jornada) o un fondo por jornada (en Sevilla, de 30 a 180 KB cada una);
+  - compartir `enTramo` de `calle.js` con `site.js` en el navegador: `calle.js` solo se carga en «En la calle» y `site.js` en todas las páginas;
+  - simular la hora con el reloj falso de Playwright (`page.clock`): vale para las pruebas, pero no para mirarlo en un iPhone de verdad.
+
 ## 2026-11-28 · Web: el icono nuevo, el mismo que el de la app («muestra 2» del sobremesa)
 - **Qué:** terciopelo oscuro con un brillo arriba a la izquierda y la estrella dorada en relieve, sin el galón circular. Pablo lo aprobó en el chat del sobremesa («Si hazlo»), y el sobremesa lo pone en la app. La web lleva el mismo.
 - **De dónde:** el icono de 1024 px de la app (opaco), del lienzo del sobremesa (artifact «Cartas y sobres de Ocho Capitales», recurso 3fa81f16e7aaf9796d053e9868af8e05).

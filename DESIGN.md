@@ -51,6 +51,7 @@ Código: `site/assets/site.css` (el bloque «Colgaduras», al final, manda sobre
 - **Imagen de hermandad**: díptico Cristo + Virgen, foto conjunta, un titular, sede rotulada «Sede: …» o estampa (colgadura + monograma + titulares). Siempre con crédito de Commons.
 - **Monograma**: inicial en Karantina dorada sobre el terciopelo de su capital, con anillo de oro. Se usa cuando no hay foto (listas, buscador, plano).
 - **Buscador**: resultados con miniatura o monograma; al abrirlo, recientes (solo en este navegador) y sugerencias.
+- **Menú «Secciones»** (diseño C «Mosaico», 13-nov): arriba, «En la calle» con un trozo de plano real. Enseña la salida extraordinaria que toca o, sin ninguna, las sedes de una capital; en Semana Santa, las cofradías de la jornada que están en la calle (o la primera en salir), con sus recorridos y una destacada con su halo.
 - **erCuñao**: mascota flotante abajo a la derecha. En el móvil abre una hoja y en el escritorio un panel de 420 px.
 
 ## 5. Movimiento

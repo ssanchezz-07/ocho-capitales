@@ -63,6 +63,26 @@
       .then(function (j) { fin(); return j; }, function (e) { fin(); throw e; });
   };
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ¿Fuera de temporada? (site/data/temporada.json, que build.mjs pasa como {modo, desde, hasta}). La misma regla para el plano
+  // de la portada y para el menú «Secciones»: «fuera» lo fuerza, «semana-santa» también, y en «auto» manda la fecha de Madrid (hoy).
+  function fueraDeTemporada(TEMP, hoy) { TEMP = TEMP || {}; return TEMP.modo === 'fuera' || (TEMP.modo !== 'semana-santa' && !!TEMP.desde && !(hoy >= TEMP.desde && hoy <= TEMP.hasta)); }
+  // Reloj de prueba (30-nov): para ver el menú de Semana Santa fuera de temporada. ?reloj=2027-03-21T18:00 (hora de Madrid) pone el
+  // reloj del menú en esa hora, que sigue andando desde ahí; se guarda en la pestaña (sessionStorage) y ?reloj= lo quita. Solo en
+  // local (localhost, 127.0.0.1) y en las vistas previas de Cloudflare (*.pages.dev): en ochocapitales.com, siempre la hora de
+  // verdad. Mientras está puesto, una franja roja arriba lo dice.
+  var RELOJ = (function () {
+    if (!/^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$|\.pages\.dev$/.test(location.hostname)) return null;
+    var q = null, v = null; try { q = new URLSearchParams(location.search).get('reloj'); } catch (e) { }
+    if (q != null) { v = q ? { r: q, t: Date.now() } : null; try { if (v) sessionStorage.setItem('oc-reloj', JSON.stringify(v)); else sessionStorage.removeItem('oc-reloj'); } catch (e) { } }
+    else try { v = JSON.parse(sessionStorage.getItem('oc-reloj') || 'null'); } catch (e) { }
+    var m = v && /^(\d{4})-(\d{2})-(\d{2})[T ](\d{1,2}):(\d{2})$/.exec(v.r || '');
+    if (!m || !(v.t > 0)) return null;
+    var f = document.createElement('p');
+    f.className = 'oc-reloj-prueba'; f.setAttribute('style', 'position:fixed;z-index:400;top:0;left:0;right:0;margin:0;padding:3px 12px;background:#b3261e;color:#fff;font:600 12px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none');
+    f.textContent = 'Reloj de prueba: ' + +m[3] + '/' + +m[2] + '/' + m[1] + ', ' + m[4] + ':' + m[5] + ' (Madrid), andando. Se quita con ?reloj=';
+    document.body.appendChild(f);
+    return { d: Date.UTC(+m[1], +m[2] - 1, +m[3]), m: +m[4] * 60 + +m[5], t: v.t };
+  })();
   var CITY_NAMES = {};
   $$('[data-city-select] option').forEach(function (o) { if (o.value) CITY_NAMES[o.value] = o.textContent; });
 
@@ -125,11 +145,13 @@
     return mPide;
   }
   function mEl(n, a, padre) { var e = document.createElementNS(SVGNS, n); for (var k in a) e.setAttribute(k, a[k]); padre.appendChild(e); return e; }
-  // hora de Madrid: el día (en ms, a medianoche UTC) y los minutos desde las 00:00
+  // hora de Madrid: el día (en ms, a medianoche UTC) y los minutos desde las 00:00 (con el reloj de prueba, la suya)
   function mMadrid() {
+    if (RELOJ) { var mm = RELOJ.m + Math.floor((Date.now() - RELOJ.t) / 6e4), dd = Math.floor(mm / 1440); return { d: RELOJ.d + dd * 864e5, m: mm - dd * 1440 }; }
     var p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
     return { d: Date.UTC(+p.year, +p.month - 1, +p.day), m: +p.hour * 60 + +p.minute };
   }
+  var mHHMM = function (m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); };
   // como la portada (EXT_CALC): ahora en la calle, hoy, mañana o más adelante; las ya terminadas no cuentan.
   // Orden: ahora, hoy, mañana, más adelante; a igualdad, la de tu capital y luego la más cercana.
   function mSalidas(L, city) {
@@ -145,39 +167,149 @@
     out.sort(function (a, b) { return R[a.s] - R[b.s] || (a.e.c === city ? 0 : 1) - (b.e.c === city ? 0 : 1) || a.d - b.d || a.e.i - b.e.i; });
     return out;
   }
+  // dónde va, a la hora t (minutos del día de su jornada), lo que sigue el recorrido R ([x, y, minuto, lugar], …): en qué tramo
+  // (i) y en qué punto (x, y); antes de salir, en el primero, y recogido, en el último. El mismo reparto por la hora que enTramo
+  // (calle.js), entre cada dos puntos con hora; justo a la hora de un punto, como allí, en el tramo que llega a él
+  function mPos(R, t) {
+    var n = R.length, i = 0, f = 0;
+    if (t != null && t > R[0][2]) {
+      if (t >= R[n - 1][2]) i = n - 1;
+      else { while (i < n - 2 && R[i + 1][2] < t) i++; f = Math.min(1, (t - R[i][2]) / ((R[i + 1][2] - R[i][2]) || 1)); }
+    }
+    return { i: i, x: R[i][0] + (i < n - 1 ? (R[i + 1][0] - R[i][0]) * f : 0), y: R[i][1] + (i < n - 1 ? (R[i + 1][1] - R[i][1]) * f : 0) };
+  }
+  // el último lugar con nombre por el que ha pasado (hasta el tramo i)
+  function mLugar(R, i) { var lug = ''; for (var j = i; j >= 0 && !lug; j--) lug = R[j][3] || ''; return lug; }
+  // el recorrido, lo andado hasta la hora t, el templo y dónde va (con su halo); grande: la que se destaca
+  function mRuta(svg, R, t, px, grande) {
+    var p = mPos(R, t), pts = R.map(function (q) { return q[0] + ',' + q[1]; }), x = p.x.toFixed(1), y = p.y.toFixed(1);
+    if (!grande) { mEl('circle', { cx: x, cy: y, r: (4.2 * px).toFixed(1), 'class': 'm-otra' }, svg); return p; }
+    if (t != null && t > R[0][2]) mEl('polyline', { points: pts.slice(0, p.i + 1).concat([x + ',' + y]).join(' '), 'class': 'm-hecho' }, svg);
+    mEl('circle', { cx: R[0][0], cy: R[0][1], r: (4 * px).toFixed(1), 'class': 'm-templo' }, svg);
+    mEl('circle', { cx: x, cy: y, r: (15 * px).toFixed(1), 'class': 'm-halo' }, svg);
+    mEl('circle', { cx: x, cy: y, r: (6.5 * px).toFixed(1), 'class': 'm-cruz' }, svg);
+    return p;
+  }
   // dibuja el trozo de plano; con recorrido, la cruz de guía va donde marca su horario a la hora t (minutos del día) y
   // devuelve el último lugar con nombre por el que ha pasado
   function mPinta(svg, P, t) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute('viewBox', P.vb.join(' '));
-    var px = P.vb[3] / 190, lug = '';
+    var px = P.vb[3] / 190;
     (P.ri || []).forEach(function (l) { mEl('polyline', { points: l.join(' '), 'class': 'm-rio' }, svg); });
     if (P.ca) mEl('path', { d: P.ca, 'class': 'm-calles' }, svg);
     (P.f || []).forEach(function (l) { mEl('polyline', { points: l.join(' '), 'class': 'm-calles' }, svg); });
     (P.p || []).forEach(function (q) { mEl('circle', { cx: q[0], cy: q[1], r: (3.2 * px).toFixed(1), 'class': 'm-sede' }, svg); });
     var R = P.ru; if (!R || R.length < 2) return '';
-    var n = R.length, i = 0, f = 0, pts = R.map(function (q) { return q[0] + ',' + q[1]; });
-    if (t != null && t > R[0][2]) {
-      if (t >= R[n - 1][2]) i = n - 1;
-      else { while (i < n - 2 && R[i + 1][2] <= t) i++; f = Math.min(1, (t - R[i][2]) / ((R[i + 1][2] - R[i][2]) || 1)); }
-    }
-    var x = R[i][0] + (i < n - 1 ? (R[i + 1][0] - R[i][0]) * f : 0), y = R[i][1] + (i < n - 1 ? (R[i + 1][1] - R[i][1]) * f : 0);
-    mEl('polyline', { points: pts.join(' '), 'class': 'm-ruta' }, svg);
-    if (t != null && t > R[0][2]) mEl('polyline', { points: pts.slice(0, i + 1).concat([x.toFixed(1) + ',' + y.toFixed(1)]).join(' '), 'class': 'm-hecho' }, svg);
-    mEl('circle', { cx: R[0][0], cy: R[0][1], r: (4 * px).toFixed(1), 'class': 'm-templo' }, svg);
-    mEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (15 * px).toFixed(1), 'class': 'm-halo' }, svg);
-    mEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (6.5 * px).toFixed(1), 'class': 'm-cruz' }, svg);
-    for (var j = i; j >= 0 && !lug; j--) lug = R[j][3] || '';
-    return lug;
+    mEl('polyline', { points: R.map(function (q) { return q[0] + ',' + q[1]; }).join(' '), 'class': 'm-ruta' }, svg);
+    return mLugar(R, mRuta(svg, R, t, px, true).i);
+  }
+
+  // ---- En Semana Santa (30-nov): las cofradías de la jornada que están en la calle, con su recorrido ----
+  // Solo en temporada (fueraDeTemporada, la regla del plano de la portada) y si hoy, ayer (la jornada que cruza la medianoche) o
+  // mañana es una jornada: entonces, y solo entonces, se pide data/menu/ss.json (build.mjs, menuSemanaSanta), con cuándo está en
+  // la calle cada cofradía, y luego el fondo de la capital y los recorridos de su jornada. Fuera de la Semana Santa no se pide nada
+  // y el bloque sigue como siempre (salidas extraordinarias o sedes). Por capital, lo que toca: «ahora» (alguna en la calle), «hoy»
+  // (aún no ha salido ninguna, o ya se recogieron unas y faltan otras) o «man» (mañana; «esta noche» si la jornada empieza de madrugada).
+  var mSSPide = null, mSSArch = {};
+  function mArch(url) { return mSSArch[url] || (mSSArch[url] = mJson(url).catch(function (e) { mSSArch[url] = null; throw e; })); }
+  function mSemana(city, vez) {
+    var S = mDatos.ss, T = mMadrid(); if (!S || !S.f) return Promise.resolve(null);
+    if (fueraDeTemporada(S.t, new Date(T.d).toISOString().slice(0, 10))) return Promise.resolve(null);
+    var dias = {}, hay = false;
+    for (var j in S.f) { var f = S.f[j].split('-'), dd = Math.round((T.d - Date.UTC(+f[0], +f[1] - 1, +f[2])) / 864e5); if (dd >= -1 && dd <= 1) { dias[j] = dd; hay = true; } }
+    if (!hay) return Promise.resolve(null);
+    if (!mSSPide) mSSPide = mJson(S.u).catch(function () { mSSPide = null; return null; });
+    return mSSPide.then(function (W) {
+      if (!W || !W.c) return null;
+      var R = { ahora: 0, hoy: 1, man: 2 }, cands = [];
+      Object.keys(W.c).forEach(function (cap) {
+        var C = W.c[cap], est = { ahora: [], hoy: [], man: [] };
+        for (var j in C.j) {
+          if (!(j in dias)) continue;
+          var dd = dias[j], t = T.m + dd * 1440; // minutos del día de la jornada: la de ayer, pasada la medianoche, más de 1.440
+          C.j[j].h.forEach(function (x) { // x: [slug, nombre, sale, se recoge, hora de la cruz de guía]
+            var s = dd >= 0 && t >= x[2] && t < x[3] ? 'ahora' : dd === 0 && t < x[2] ? 'hoy' : dd === -1 ? 'man' : '';
+            if (s) est[s].push({ j: j, x: x, t: t });
+          });
+        }
+        var s = est.ahora.length ? 'ahora' : est.hoy.length ? 'hoy' : est.man.length ? 'man' : '';
+        if (s) cands.push({ c: cap, C: C, s: s, L: est[s].sort(function (a, b) { return a.x[2] - b.x[2]; }) });
+      });
+      if (!cands.length) return null;
+      // tu capital, si tiene algo; si no, lo que antes toque y, entre varias capitales con cofradías en la calle, una cada vez
+      var mia = cands.filter(function (x) { return x.c === city; })[0];
+      if (mia) return mia;
+      cands.sort(function (a, b) { return R[a.s] - R[b.s]; });
+      var top = cands.filter(function (x) { return x.s === cands[0].s; });
+      return top[vez % top.length];
+    });
+  }
+  // pinta lo que toca en Semana Santa: el fondo de la capital y los recorridos (los de las que están en la calle o, si aún no ha
+  // salido ninguna, los de la jornada), encuadrados como en el resto del menú (el recorrido a la derecha y el texto a la izquierda)
+  function mPintaSemana(a, ss, caps, vez) {
+    // en la calle, todas las que lo están (de una jornada o de dos, pasada la medianoche); si no, las de la jornada de la primera
+    var ahora = ss.s === 'ahora', L0 = ahora ? ss.L : ss.L.filter(function (e) { return e.j === ss.L[0].j; }), C = ss.C, js = {};
+    L0.forEach(function (e) { js[e.j] = 1; });
+    var pide = [mArch(C.f)].concat(Object.keys(js).map(function (j) { return mArch(C.j[j].u); }));
+    return Promise.all(pide).then(function (r) {
+      var F = r[0], rutas = {}; Object.keys(js).forEach(function (j, i) { var h = r[i + 1].h; for (var s in h) rutas[s] = h[s]; });
+      var L = L0.filter(function (e) { return rutas[e.x[0]] && rutas[e.x[0]].length > 1; }); if (!L.length) return false;
+      var sel = ahora ? L[vez % L.length] : L[0], n = L.length;
+      // encuadre: lo que se enseña (en la calle: sus recorridos; si no, todos los de la jornada), con la proporción del bloque
+      var dibujo = ahora ? L : C.j[sel.j].h.filter(function (x) { return rutas[x[0]] && rutas[x[0]].length > 1; }).map(function (x) { return { x: x, j: sel.j, t: null }; });
+      var bb = [Infinity, Infinity, -Infinity, -Infinity];
+      dibujo.forEach(function (e) { rutas[e.x[0]].forEach(function (q) { if (q[0] < bb[0]) bb[0] = q[0]; if (q[1] < bb[1]) bb[1] = q[1]; if (q[0] > bb[2]) bb[2] = q[0]; if (q[1] > bb[3]) bb[3] = q[1]; }); });
+      var AS = 358 / 190, w = bb[2] - bb[0], h = bb[3] - bb[1], pad = Math.max(w, h) * 0.1 + 60, H = Math.max(h + 2 * pad, (w + 2 * pad) / 0.6 / AS), W = H * AS;
+      var vb = [Math.round((bb[0] + bb[2]) / 2 - W * 0.66), Math.round((bb[1] + bb[3]) / 2 - H / 2), Math.round(W), Math.round(H)], px = vb[3] / 190;
+      var svg = $('[data-mplano]', a); while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.setAttribute('viewBox', vb.join(' '));
+      if (F.ri) mEl('path', { d: F.ri, 'class': 'm-rio' }, svg);
+      if (F.f) mEl('path', { d: F.f, 'class': 'm-calles' }, svg);
+      dibujo.forEach(function (e) { mEl('polyline', { points: rutas[e.x[0]].map(function (q) { return q[0] + ',' + q[1]; }).join(' '), 'class': 'm-ruta' }, svg); });
+      if (ahora) L.forEach(function (e) { if (e !== sel) mRuta(svg, rutas[e.x[0]], e.t, px, false); });
+      var Rs = rutas[sel.x[0]], p = mRuta(svg, Rs, ahora ? sel.t : null, px, true);
+      // textos: la capital y la jornada, cuántas, cuál se destaca y por dónde va. Los recorridos son los del último itinerario
+      // publicado: si aún son de otro año, se dice (la posición es una estimación con aquel horario)
+      var capN = ((caps.filter(function (x) { return x[0] === ss.c; })[0]) || [])[1] || '', cpU = ((caps.filter(function (x) { return x[0] === ss.c; })[0]) || [])[2] || '';
+      var hor = C.y && mDatos.ss.a && +C.y < +mDatos.ss.a ? ' (horario de ' + C.y + ')' : ' (según su horario)';
+      var nom = sel.x[1], tt, k, q, l, b, href = cpU + '?dia=' + encodeURIComponent(sel.j);
+      if (ahora) {
+        var lug = sel.t < Rs[0][2] ? 'Salida' : mLugar(Rs, p.i), por = /^salida$/i.test(lug) ? 'saliendo de su templo' : /^(entrada|recogida)$/i.test(lug) ? 'entrando en su templo' : lug ? 'por ' + lug : '';
+        tt = 'Ahora en la calle'; k = capN + ' · ' + Object.keys(js).join(' y ');
+        q = n > 1 ? n + ' cofradías' : nom;
+        l = por ? (n > 1 ? nom + ', ' + por : por.charAt(0).toUpperCase() + por.slice(1)) + hor : '';
+        b = n > 1 ? 'Verlas en el plano' : 'Seguirla en el plano';
+        href += '&t=' + Math.round(sel.t) + (n > 1 ? '' : '&h=' + encodeURIComponent(sel.x[0]));
+      } else {
+        tt = 'En la calle'; k = (ss.s === 'hoy' ? 'Hoy' : sel.x[4] < 360 ? 'Esta noche' : 'Mañana') + ', ' + mHHMM(sel.x[4]);
+        q = sel.j + ' en ' + capN;
+        l = (n > 1 ? n + (n < C.j[sel.j].h.length ? ' por salir; la próxima, ' : ' cofradías; la primera, ') + nom : 'Sale ' + nom) + (C.y && +C.y < +mDatos.ss.a ? hor : '');
+        b = 'Abrir el plano';
+      }
+      $('[data-mt]', a).textContent = tt; $('[data-mk]', a).textContent = k; $('[data-mq]', a).textContent = q; $('[data-mb]', a).textContent = b;
+      var ml = $('[data-ml]', a); ml.textContent = l; ml.hidden = !l;
+      a.href = href; a.classList.toggle('is-ahora', ahora);
+      return true;
+    });
   }
   function mCalle() {
     var a = $('[data-mcalle]', sheet); if (!a || !mDatos) return;
     var caps = mDatos.caps || [], esCap = function (c) { return caps.some(function (x) { return x[0] === c; }); };
     var city = store.get('oc-city', '') || ((location.pathname.match(/\/(semana-santa|en-la-calle)\/([a-z]+)\/?$/) || [])[2] || '');
     if (!esCap(city)) city = '';
+    var vez = mVez, R = { ahora: 0, hoy: 1, man: 2, pronto: 3 };
+    // en Semana Santa, lo de la jornada manda (a igualdad, también sobre una salida extraordinaria); si falla, como siempre
+    mSemana(city, vez).then(function (ss) {
+      var L = mSalidas(mDatos.sal, city);
+      if (ss && (!L.length || R[ss.s] <= R[L[0].s])) return mPintaSemana(a, ss, caps, vez);
+      return false;
+    }).catch(function () { return false; }).then(function (hecho) { if (!hecho) mCalleSalidas(a, caps, city, vez); });
+  }
+  function mCalleSalidas(a, caps, city, vez) {
     var L = mSalidas(mDatos.sal, city), ya = L.filter(function (x) { return x.s === 'ahora'; });
-    var sel = ya.length > 1 ? ya[mVez % ya.length] : L[0] || null;
-    var capi = sel ? sel.e.c : city || (caps[(mCapIni + mVez) % caps.length] || [])[0];
+    var sel = ya.length > 1 ? ya[vez % ya.length] : L[0] || null;
+    var capi = sel ? sel.e.c : city || (caps[(mCapIni + vez) % caps.length] || [])[0];
     if (!capi) return;
     var dir = sheet.getAttribute('data-menu-dir');
     var pide = mPlanos[capi] || (mPlanos[capi] = mJson(dir + capi + '.json').catch(function (e) { mPlanos[capi] = null; throw e; }));
@@ -677,7 +809,7 @@
     }
     // ---- fuera de temporada (site/data/temporada.json): el plano enseña las sedes de las hermandades; los recorridos de la última
     // Semana Santa no se ven. «Extraordinarias» cambia a las salidas extraordinarias vigentes (próximas o en curso) de la ciudad.
-    var TEMP = datos.temporada || {}, FUERA = (function () { var h = hoyISO(); return TEMP.modo === 'fuera' || (TEMP.modo !== 'semana-santa' && !!TEMP.desde && !(h >= TEMP.desde && h <= TEMP.hasta)); })();
+    var TEMP = datos.temporada || {}, FUERA = fueraDeTemporada(TEMP, hoyISO());
     var accSS = $('[data-colg-acc-ss]', colg), accFuera = $('[data-colg-acc-fuera]', colg), extraB = $('[data-colg-extra]', colg), extraN = $('[data-colg-extra-n]', colg), proxA = $('[data-colg-proxima]', colg);
     if (accSS) accSS.hidden = FUERA; if (accFuera) accFuera.hidden = !FUERA;
     portada.classList.toggle('is-fuera', FUERA);
