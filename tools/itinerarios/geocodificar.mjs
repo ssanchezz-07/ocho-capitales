@@ -161,8 +161,9 @@ const FIJOS_PARENTESIS = {
 //     otro lado del parque y sin Marqués de Nervión.
 //   · «Marqués de Nervión» (palio, 23:00): el vértice entre Federico García Lorca y Fernández de Ribera (way 335221291). Caía 30 m al
 //     norte de Federico García Lorca, y el dibujo iba y volvía.
-//   · «Alfonso XI» (palio, 19:30): el vértice siguiente al cruce con Arzobispo Salcedo, camino de Gran Plaza (way 245694437). Caía en
-//     el más cercano a Almotamid, 40 m al sureste del cruce, y el dibujo iba y volvía.
+//   · «Alfonso XI» (palio, 19:30): el vértice siguiente al cruce con Arzobispo Salcedo, camino de Gran Plaza (way 245694437), llegando
+//     por los cruces de Arzobispo Salcedo con Almotamid y con Alfonso XI (sin ellos iba por Manuel Machado). Caía en el más cercano a
+//     Almotamid, 40 m al sureste del cruce, y el dibujo iba y volvía.
 // · Sevilla, 30-nov (paso 2), con los itinerarios de la Nómina oficial de 2026 y la de vísperas del Consejo, cada uno en un vértice de su
 //   calle en el camino, como «calle». Al anclar las sedes (rutas/sedes-sevilla-correcciones.json) cambia el punto anterior de la primera
 //   calle, y cercano() la llevaba a otro extremo: el dibujo iba y volvía.
@@ -175,8 +176,11 @@ const FIJOS_PARENTESIS = {
 //     Bustillo»):
 //     · «Trabajo» (paso, 21:00): el vértice de Trabajo (way 185429129) a mitad de camino entre Prosperidad y Febo (a 129 de 244 m),
 //       llegando por Prosperidad. Caía en el extremo de Trabajo junto a Condes Bustillo, al otro lado de Prosperidad: ida y vuelta de 180 m.
-//     · «Pagés del Corro» (paso, 21:30): el vértice del cruce con Luca de Tena (way 28604425), donde estaba en lo publicado, llegando por
-//       Febo y Evangelista. Caía unos 90 m al oeste de Evangelista, y el dibujo volvía hacia Victoria.
+//     · «Pagés del Corro» (paso, 21:30): el vértice de la esquina de Victoria (way 28604425), llegando por Febo y Evangelista. Caía unos
+//       90 m al oeste de Evangelista, y el dibujo volvía hacia Victoria; en el cruce con Luca de Tena, el dibujo iba por esta (4 m más
+//       corta) y no por Victoria.
+//     · «Pl. Santa Ana» (paso, 22:00) y «Parroquia de Santa Ana» (cruz, 22:00): en la plazuela, donde estaban, llegando por el cruce de
+//       Victoria con Rodrigo de Triana, para que los dos tramos vayan por Victoria y Rodrigo de Triana, como la Nómina.
 //     · «Rodrigo de Triana» (cruz, 23:00): el cruce con Fabié (way 197717492), llegando por Pureza y Fabié. Caía en el otro extremo, en la
 //       plazuela de Santa Ana, y el dibujo volvía de Pureza a la plazuela (espolones de 30 y 50 m, ya en lo publicado).
 //     · «San Jacinto» (cruz, 23:30): el cruce con Rodrigo de Triana. Caía 45 m más allá, camino del Altozano, y el dibujo volvía hacia
@@ -185,10 +189,12 @@ const FIJOS_PARENTESIS = {
 //     lo publicado. Con la plazuela unida a la red (uniones-osm-sevilla.json), repartir() lo llevaba al de Pureza, encima del punto
 //     siguiente (Pureza, 13:30): una parada de media hora.
 //   · Montesión (Nómina: «Feria, Correduría, Alameda de Hércules, Trajano, Conde Barajas, Jesús del Gran Poder…»): «Alameda de
-//     Hércules» (cruz, 18:30), en el cruce con Niño Perdido, por donde se llega de Correduría (caía 40 m al norte: ida y vuelta de 30 m,
+//     Hércules» (cruz, 18:30), en el cruce con Niño Perdido (caía 40 m al norte: ida y vuelta de 30 m,
 //     ya en lo publicado); y «Jesús del Gran Poder» (cruz, 19:00; palio, 19:30), en el cruce con Conde Barajas, llegando por Trajano y
 //     Conde Barajas. Caía en el cruce con Arias Montano, 260 m al norte, y el dibujo daba la vuelta por el otro lado de la Alameda (o,
-//     con su bulevar unido a la red, la cruzaba por Vulcano).
+//     con su bulevar unido a la red, la cruzaba por Vulcano). Y «CAMPANA» (cruz, 19:30; palio, 20:00), en su punto de lo publicado,
+//     llegando por dos nodos de Jesús del Gran Poder: sin ellos, el dibujo daba la vuelta a la manzana por Santa Bárbara y llegaba por
+//     Javier Lasso de la Vega y Tarifa.
 // Cada lugar es [lat, lon] o { punto: [lat, lon], llega_por: [[lat, lon], …], como: 'calle', tramos: […] } (llega_por: nodos de la caché por los
 // que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado'; tramos: si solo vale en esos tramos, por su nombre).
 const LUGARES_HERMANDAD = {
