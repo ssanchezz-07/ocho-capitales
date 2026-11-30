@@ -18,6 +18,10 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..', '..');
 const ANDABLE = /^(primary|secondary|tertiary|residential|pedestrian|living_street|unclassified|footway|steps|service|road|path|cycleway|trunk)(_link)?$/;
 const solo = process.argv[2];
+// Ciudades donde un rodeo (camino de más de 300 m y más del doble de la recta) que sale de un punto «estimado» o llega a él se deja
+// en recta: el punto no es de una calle conocida, y el camino por calles hasta él sería inventado. Huelva (1-dic): los siete rodeos
+// de «Barrio Obrero» (un barrio, no una calle) en La Sagrada Cena, La Salud y La Victoria. En las demás capitales no se ha medido.
+const RECTA_SI_ESTIMADO = new Set(['huelva']);
 // Uniones que faltan en el grafo entre calles que se tocan: ENLACES y las uniones de plazas sueltas (uniones-osm-<ciudad>.json), en
 // enlaces.mjs; las usa también geocodificar.mjs.
 
@@ -127,6 +131,7 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
       } else {
         c = camino(s, t, recta * 2.6 + 500);
         if (!c || c.largo > recta * 2.6 + 500) { rectas++; continue; }
+        if (RECTA_SI_ESTIMADO.has(ciudad) && (A.como === 'estimado' || B.como === 'estimado') && c.largo > 300 && c.largo > 2 * recta) { rectas++; continue; }
       }
       const linea = dp(c.nodos.map((i) => [nodos[i][2], nodos[i][3], nodos[i][0], nodos[i][1]]), 3);
       A.via = linea.slice(1, -1).map((q) => [+q[2].toFixed(6), +q[3].toFixed(6)]);
