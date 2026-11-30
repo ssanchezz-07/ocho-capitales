@@ -151,11 +151,28 @@ const FIJOS_PARENTESIS = {
 // · Sevilla, Los Negritos: «San Esteban» (cruz y palio, a la salida y a la entrada). La calle tiene en OSM un trozo suelto de 20 m
 //   (way 37588748) junto a Puerta de Carmona, y el punto caía en su extremo: el dibujo entraba y volvía (un espolón de 20 m). Va a un
 //   vértice de la calle en el camino (way 31283635), a un tercio de ella (unos 58 m desde Puerta de Carmona), como «calle»: es una calle por la que pasa, no una deducción.
+// · Sevilla, La Milagrosa (30-nov): calles de la Nómina de vísperas del Consejo («…Almotamid, Arzobispo Salcedo, Alfonso XI, Gran
+//   Plaza…» y «…Villegas Marmolejo, parque Federico García Lorca, Marqués de Nervión, Fernández de Ribera…»), cada una en un vértice
+//   de la calle en el camino, como «calle». El parque (OSM way 45110558) lo cierran Villegas Marmolejo, Federico García Lorca,
+//   Marqués de Nervión y Fernández de Ribera; la calle Federico García Lorca (way 30184173) es su lado que une Villegas Marmolejo con
+//   Marqués de Nervión (alias «Parque García Lorca» en alias-calles-sevilla.json).
+//   · «Parque García Lorca» (cruz, 21:30): en el extremo de Federico García Lorca en Marqués de Nervión, llegando por el de Villegas
+//     Marmolejo. Con el alias solo, caía en este último y el dibujo seguía por Villegas Marmolejo hasta Fernández de Ribera, por el
+//     otro lado del parque y sin Marqués de Nervión.
+//   · «Marqués de Nervión» (palio, 23:00): el vértice entre Federico García Lorca y Fernández de Ribera (way 335221291). Caía 30 m al
+//     norte de Federico García Lorca, y el dibujo iba y volvía.
+//   · «Alfonso XI» (palio, 19:30): el vértice siguiente al cruce con Arzobispo Salcedo, camino de Gran Plaza (way 245694437). Caía en
+//     el más cercano a Almotamid, 40 m al sureste del cruce, y el dibujo iba y volvía.
 // Cada lugar es [lat, lon] o { punto: [lat, lon], llega_por: [[lat, lon], …], como: 'calle' } (llega_por: nodos de la caché por los
 // que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado').
 const LUGARES_HERMANDAD = {
   'divino-perdon-sevilla': { parroquia: { punto: [37.4130882, -5.9288796], llega_por: [[37.4115328, -5.9297337]] } },
   'los-negritos-sevilla': { 'san esteban': { punto: [37.3896701, -5.9855884], como: 'calle' } },
+  'la-milagrosa-sevilla': {
+    'parque garcia lorca': { punto: [37.3771227, -5.9696408], llega_por: [[37.3778228, -5.9709085]], como: 'calle' },
+    'marques de nervion': { punto: [37.3768283, -5.9697777], como: 'calle' },
+    'alfonso xi': { punto: [37.3800719, -5.9642798], como: 'calle' },
+  },
 };
 const LUGARES = {
   sevilla: { 'jardines de murillo': [37.3844506, -5.9876507], 'lonja de la universidad': [37.3812818, -5.9894343] },

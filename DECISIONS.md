@@ -1,5 +1,46 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · Sevilla: lo que quedó suelto de los recorridos el 25-nov (Pablo: «A darle caña con todo»; rama `sevilla-30nov`)
+Los siete pendientes de Sevilla del Historial del 25-nov, mirados contra lo publicado (7c19b81a). Cuatro ya estaban resueltos desde el 26-nov y solo se comprueban; los otros tres se arreglan aquí.
+- **Ya resueltos, comprobados:**
+  - *Fuente mal atribuida en 7 tramos* (26-nov, `ORIGEN` en `unir.mjs`): Pino Montano, La Misión, Redención, La Quinta Angustia y Los Gitanos citan ya la rejilla del Consejo en `itinerarios-2026.json` y en el plano.
+  - *«Caminodelos Toros»* (26-nov, Pino Montano en `A_MANO`): sale «Camino de los Toros» en la cruz y en el palio.
+  - *El templo de La Sed* (26-nov): Parroquia de la Concepción (OSM way 72800137), con la historia de la hermandad como fuente; su salida y su entrada van a la sede.
+  - *«San Miguel» en la carrera oficial* (26-nov, `geocodificar.mjs`): los 121 puntos con hora caen en la Puerta de San Miguel, entre la Plaza y Palos; los 6 sin hora, en la calle San Miguel, justo antes de la Campana (La Borriquita, Cristo de Burgos, El Valle, Pasión y La Sagrada Mortaja).
+- **Nombres partidos en dos renglones, ahora comprobados con la geometría del PDF.** El 26-nov se unieron con una lista de pares mirados en la página (`UNIR`). `tools/itinerarios/comprobar-renglones.py` (nuevo) lo comprueba sin mirar: saca del PDF cada celda (la franja, entre los centros de las horas del margen, y la columna, entre los bordes de los rectángulos de Canal Sur o los filetes del Consejo) que tenga dos o más renglones que no sean solo una hora, y busca su texto en `itinerarios-2026.json`, en esa jornada y franja. Sale con error si alguna celda está solo a trozos.
+  - Canal Sur (`SEVILLA 26.pdf`): 157 celdas de varios renglones, 121 unidas, 0 partidas. Las 36 restantes son de columnas que no se usan, porque esas hermandades van copiadas a mano o de la rejilla del Consejo (Viernes de Dolores y Sábado de Pasión, Redención, Los Javieres, Dulce Nombre).
+  - Consejo, p. 2, mitad izquierda (Viernes de Dolores): 73 celdas, 47 unidas, 0 partidas. Las 26 restantes son todas de Bendición y Esperanza, que va de Canal Sur.
+  - Con pdfplumber 0.11.10 (el que da `uvx --from pdfplumber`). Con la 0.11.5 algunas celdas del Consejo salen con dos renglones superpuestos letra a letra («RP ae mri óo nd Ris eta» por «Periodista Ramón Resa») y se quedan sin casar.
+  - Consejo, pp. 3-18: sus celdas son de un solo renglón. La mitad derecha de la p. 2 (Sábado de Pasión) lleva otra escala de horas y va entera en `A_MANO`.
+  - De paso, en Cristo de la Corona (Consejo, p. 2) el lector quitaba el «)» del último renglón: «Salida (Pta del Perdón)» y «Entrada (Pta del Perdón)» se escriben ya como están impresos (`CORREGIR`). Solo cambia el texto; los dos puntos siguen en la sede.
+- **La Milagrosa: la cruz y el palio del Consejo** (`A_MANO`, rejilla del Consejo, p. 2).
+  - Antes se usaba la columna única de Canal Sur (p. 14): la cruz de guía con la recogida del palio en rojo. El plano la dibujaba como un solo «paso» que entraba a las 22:40, volvía a salir por Fernández de Ribera y entraba otra vez a las 0:00, y tenía «Parque García Lorca» y «Fernández» estimados.
+  - El Consejo trae sus dos columnas, «CRUZ DE GUÍA» y «PALIO». Copiadas celda a celda de la capa de texto, con la posición de cada renglón, y cotejadas con la página a 400 ppp: coinciden en todas las celdas. La cruz coincide calle a calle con la columna de Canal Sur. El palio sale a las 17:10 y la cruz entra a las 22:40, como pone la rejilla.
+  - Alias nuevos (`alias-calles-sevilla.json`), cada uno comprobado en la caché, en el barrio: «Cardenal Rod. de Castro» → Calle Cardenal Rodrigo de Castro (way 30186809); «Villegas y Marmolejo» → Calle Villegas Marmolejo (way 30184169; la cruz lo escribe sin la «y»); «Parque García Lorca» y «Parque Fed. García Lorca» → Calle Federico García Lorca (way 30184173).
+    - El parque Federico García Lorca (OSM way 45110558, mirado con Overpass el 30-nov) lo cierran Villegas Marmolejo, Federico García Lorca, Marqués de Nervión y Fernández de Ribera. La Nómina de vísperas pone «…Villegas Marmolejo, parque Federico García Lorca, Marqués de Nervión, Fernández de Ribera…», y la calle Federico García Lorca es el lado del parque que une las dos primeras con la tercera.
+  - Tres puntos en un vértice de su calle, en el camino (`LUGARES_HERMANDAD`, como «calle», igual que San Esteban en Los Negritos):
+    - «Parque García Lorca» (cruz), en el extremo de Federico García Lorca en Marqués de Nervión, llegando por el de Villegas Marmolejo. Con el alias solo caía en este último, y la cruz bajaba por Villegas Marmolejo hasta Fernández de Ribera: el otro lado del parque, sin Marqués de Nervión.
+    - «Marqués de Nervión» (palio): el vértice entre Federico García Lorca y Fernández de Ribera. Caía 30 m más al norte, y el dibujo iba y volvía (espolón de 30 m).
+    - «Alfonso XI» (palio): el vértice siguiente al cruce con Arzobispo Salcedo, camino de Gran Plaza, como la Nómina («Almotamid, Arzobispo Salcedo, Alfonso XI, Gran Plaza»). Caía en el más cercano a Almotamid, 40 m al sureste del cruce (espolón de 30 m).
+- **Horas de la Nómina de vísperas del Consejo** («Horarios e itinerarios de las hermandades de penitencia que efectúan estación en los días previos a la Semana Santa», marzo de 2026, `nomina_previas.pdf`; es la `hora_fuente` de esas fichas en `portal.json`).
+  - Da para cada cofradía una «Salida» y una «Entrada». La salida es la de la cruz de guía y la entrada la del último paso: lo confirman las que la rejilla sí trae (Padre Pío 15:10, Torreblanca 16:45 y 2:15, San José Obrero 16:55 y 0:50, Pino Montano 17:45 y 2:20).
+  - Se ponen, con `nomina` en `A_MANO` y `horas_fuente` en la hermandad, las que la rejilla no trae:
+    - **Divino Perdón: la cruz de guía sale a las 17:30** (era el pendiente del 25-nov), y el palio entra a la 1:00;
+    - Padre Pío: el palio entra a la 1:30;
+    - La Milagrosa: la cruz sale a las 16:30 y el palio entra a las 0:00.
+  - **Padre Pío, la hora exacta de salida del palio, sigue pendiente:** la rejilla solo da la franja de las 16:00, la Nómina solo la de la cofradía (15:10) y Canal Sur (p. 14) no la trae. Se buscó en la web: solo salen páginas que no son oficiales (planomato.com y otras), que no valen como fuente, y tampoco la dan.
+- **Regeneración:** `unir.mjs` (se toman solo las cuatro hermandades de Sevilla que cambian: Padre Pío, Divino Perdón, La Milagrosa y Cristo de la Corona; las «4 de siempre» y el orden, como estaban), y la cadena del plano: `rutas/sedes.mjs`, `geocodificar.mjs` y `enrutar.mjs`. `sedes/sevilla.json` y `portal.json` no cambian (solo su fecha, que se deja). Las extraordinarias de `recorridos/sevilla.json` quedan como en lo publicado (al regenerar entra la del Amparo, del 8-nov).
+- **Efecto en el plano, contra lo publicado** (banco de `local/banco-plano`, con los criterios de `tanda-plano/variantes.cjs`):
+  - cambian solo esas cuatro hermandades; en Padre Pío, Divino Perdón y Cristo de la Corona, solo las horas y los dos textos de arriba (ningún punto se mueve);
+  - fuera de las calles, todo Sevilla: de 13.200 a 13.064 m. La Milagrosa pasa de 272 m (su «paso») a 68 en la cruz y 68 en el palio: los últimos metros hasta el centro de la parroquia, como antes;
+  - ningún espolón nuevo y ningún rodeo nuevo (camino de más de 300 m y más del doble de la recta). En la cruz de La Milagrosa sigue el espolón de 30 m de Arzobispo Salcedo, que ya estaba en lo publicado;
+  - el palio de La Milagrosa es un tramo nuevo: 3.060 m, sin espolones ni rodeos;
+  - dibujo del antes y el después: `scratchpad/t30-sevilla-pruebas/milagrosa-antes-despues.jpg` (no va al repositorio).
+- **Probado y descartado:**
+  - La Milagrosa sin alias: sus cuatro puntos estimados dejaban el total en 13.332 m (132 más que lo publicado). Con los alias de Cardenal Rodrigo de Castro y Villegas Marmolejo, en 13.216 m. Con el del parque, en 13.064 m, pero con dos espolones nuevos de 30 m en el palio y la cruz por el otro lado del parque; de ahí los tres vértices.
+  - Tomar las horas de páginas que no son oficiales.
+- **Pendiente, visto de paso:** 52 de las 70 sedes de Sevilla citan Wikipedia como fuente del templo en `sedes/sevilla.json` (entre ellas La Milagrosa, Padre Pío y Cristo de la Corona, cuyo templo nombra la rejilla del Consejo en su cabecera). Viene de la ficha de `portal.json` y no se toca aquí.
+
 ## 2026-11-28 · Web: el icono nuevo, el mismo que el de la app («muestra 2» del sobremesa)
 - **Qué:** terciopelo oscuro con un brillo arriba a la izquierda y la estrella dorada en relieve, sin el galón circular. Pablo lo aprobó en el chat del sobremesa («Si hazlo»), y el sobremesa lo pone en la app. La web lleva el mismo.
 - **De dónde:** el icono de 1024 px de la app (opaco), del lienzo del sobremesa (artifact «Cartas y sobres de Ocho Capitales», recurso 3fa81f16e7aaf9796d053e9868af8e05).
