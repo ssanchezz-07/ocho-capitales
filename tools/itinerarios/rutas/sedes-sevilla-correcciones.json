@@ -298,16 +298,45 @@
   }
  },
  "el-carmen-doloroso-sevilla": {
-  "templo": null,
-  "motivo_templo": "templo «Real Parroquia de Omnium Sanctorum» (fuente oficial, OSM way/303650356; en templo_encontrado). Probado el 27-nov con «punto» en la calle Feria (Nómina de 2026: sale por Feria, Peris Mencheta, Mata, Belén y la Alameda): el palio mejora, pero la cruz iría de Feria al punto «Leonor Dávalos» del programa por el norte de la Alameda (601 m, 2,5 veces la recta; pasando por Mata, 648 m), porque el bulevar de la Alameda no está bien unido en la red. Pendiente de la red de calles",
-  "templo_encontrado": {
+  "templo": {
    "nombre": "Real Parroquia de Omnium Sanctorum",
    "lat": 37.3992161,
    "lon": -5.991237,
    "osm": "way/303650356",
    "nombre_osm": "Real Parroquia de Omnium Sanctorum",
    "fuente": "https://www.hermandaddelcarmen.es/historia/",
-   "fuente_coordenadas": "OpenStreetMap way 303650356 («Real Parroquia de Omnium Sanctorum»): media de 26 vértices; duplicado en way 82031684"
+   "fuente_coordenadas": "OpenStreetMap way 303650356 («Real Parroquia de Omnium Sanctorum»): media de 26 vértices; duplicado en way 82031684",
+   "punto": [
+    37.3992733,
+    -5.9916984
+   ],
+   "fuente_punto": "Nómina oficial de 2026 del Consejo (p. 4): empieza en «Feria, Peris Mencheta, Mata, Belén, plaza Alameda de Hércules (bulevar), Trajano…» y acaba en «…Madre María Purísima de la Cruz, Feria, Guadiana, Peris Mencheta y Feria». El nodo es el de la calle Feria (OSM way 238828438) frente a la fachada de la iglesia, a unos 10 m de su borde",
+   "salida_por": [
+    [
+     37.399716,
+     -5.992873
+    ],
+    [
+     37.3995054,
+     -5.9928458
+    ],
+    [
+     37.3995214,
+     -5.993284
+    ]
+   ],
+   "fuente_salida_por": "Nómina oficial de 2026: «Feria, Peris Mencheta, Mata, Belén, plaza Alameda de Hércules (bulevar)…». Los nodos son el cruce de Peris Mencheta con Mata y los dos extremos de la calle Belén (OSM way 19909782): con Mata y con la Alameda de Hércules",
+   "entrada_por": [
+    [
+     37.3980135,
+     -5.9917414
+    ],
+    [
+     37.3991768,
+     -5.992007
+    ]
+   ],
+   "fuente_entrada_por": "Nómina oficial de 2026: «…Feria, Guadiana, Peris Mencheta y Feria». Los nodos son los dos extremos de la calle Guadiana (OSM way 28062206): el del sur (con Correduría) y el de Peris Mencheta: así la entrada sube por Guadiana y Peris Mencheta, como en la Nómina"
   }
  },
  "los-negritos-sevilla": {
@@ -377,6 +406,36 @@
  },
  "pasion-y-muerte-sevilla": {
   "templo": null,
-  "motivo_templo": "sede canónica: Parroquia de Nuestra Señora del Buen Aire (ficha del Consejo; su web la da en la calle Virgen de Fátima 8), que no está en OSM como templo. Sale de San Juan Bosco (OSM way/427751618) desde 2022, por Condes de Bustillo (su web). Probado el 27-nov como «salida» de 2026, desde dos vértices de Condes Bustillo, uno a cada lado del 17 (la vía solo tiene tres en la red, ninguno junto al 17): espolones nuevos de 50 m en San Jacinto, Trabajo y Pagés del Corro, y 48 m más en recta hacia la plaza de Santa Ana. Pendiente"
+  "motivo_templo": "sede canónica: Parroquia de Nuestra Señora del Buen Aire (ficha del Consejo; su web la da en la calle Virgen de Fátima 8), que no está en OSM como templo, así que no tiene punto en el plano de fuera de temporada. Desde 2022 sale de San Juan Bosco (su web), y así lo da la Nómina de vísperas de 2026: ver «salida» (30-nov)",
+  "salida": {
+   "anio": 2026,
+   "nombre": "Parroquia de San Juan Bosco (Triana)",
+   "lat": 37.3805817,
+   "lon": -6.007657,
+   "osm": "way/427751618",
+   "nombre_osm": "Iglesia de San Juan Bosco",
+   "fuente": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/nomina_previas.pdf",
+   "fuente_coordenadas": "OpenStreetMap way 427751618 («Iglesia de San Juan Bosco»): media de sus vértices",
+   "punto": [
+    37.3804399,
+    -6.0078924
+   ],
+   "fuente_punto": "Nómina de vísperas de 2026 del Consejo: «Parroquia de San Juan Bosco», con el itinerario «Condes de Bustillo, Evangelista, Prosperidad… San Jacinto y Condes de Bustillo». La calle Condes Bustillo (OSM way 29487374) no tiene vértices frente a la iglesia (los más cercanos, a 112 y 135 m): el punto está sobre la vía, en la recta entre esos dos vértices, frente al lado de la iglesia que da a la calle (a 9 m), y entra en la red como «corte» (uniones-osm-sevilla.json)",
+   "salida_por": [
+    [
+     37.3794744,
+     -6.0069624
+    ]
+   ],
+   "fuente_salida_por": "Nómina de vísperas de 2026: «Condes de Bustillo, Evangelista, Prosperidad…». El nodo es el cruce de Condes Bustillo con Evangelista (OSM ways 29487374 y 239209580)",
+   "entrada_por": [
+    [
+     37.3813253,
+     -6.0087454
+    ]
+   ],
+   "fuente_entrada_por": "Nómina de vísperas de 2026: «…Rodrigo de Triana, San Jacinto y Condes de Bustillo». El nodo es el cruce de San Jacinto con Condes Bustillo (OSM way 29487374)",
+   "motivo": "Su sede canónica es la Parroquia del Buen Aire, que no está en OSM como templo; desde 2022 sale de San Juan Bosco (su web), y así lo da la Nómina de vísperas de 2026"
+  }
  }
 }
