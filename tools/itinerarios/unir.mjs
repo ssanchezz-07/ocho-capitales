@@ -302,31 +302,15 @@ function salidaDe(ciudad, pts) {
   return h && /^\d{1,2}:\d{2}$/.test(h) ? minutos(h) : null;
 }
 // Columnas que el lector mezcla con la vecina, copiadas a mano de la rejilla, celda a celda ([franja, lugar, hora exacta]).
-// · Huelva, Jueves Santo, «El Llamador» 2026 (HUELVA 26.pdf), p. 26: la cabecera «CRUZ DE / GUÍA» va en dos renglones y el lector
-//   no separó las columnas: el paso de La Misericordia salió pegado a la cruz de guía de La Buena Muerte (Salida 19:20, Plaza de
-//   las Monjas…), su cruz de guía se quedó sin la salida (19:40) y el paso de La Buena Muerte, mezclado con el de al lado.
+// · Huelva, «El Llamador» 2026 (HUELVA 26.pdf): todas las hermandades, en tools/itinerarios/huelva-2026-llamador.json (30-nov), que se
+//   añaden abajo. El lector pegaba columnas en todas las páginas (la cabecera «CRUZ DE / GUÍA» va en dos renglones): mezclaba la
+//   cruz de guía y el paso, y a veces la columna de la hermandad vecina («Plaza San Salida Barrio Obrero Pedro»). Hasta el 30-nov
+//   solo iban a mano las cuatro del Jueves Santo (p. 26, 25-nov), con las mismas celdas que ahora (el paso de La Buena Muerte, «PASO
+//   VIRGEN», iba como «palio»). Los Judíos: su «Salida (20.30)» está
+//   en la fila de las 19:30 y las dos celdas siguientes van una franja por delante; la hora es la buena (cuadra con el palio, que
+//   sale 50 min después, pasa por la carrera oficial 55 min después y entra 60 min después). build.mjs reparte esas franjas por
+//   distancia (ver DECISIONS, 30-nov).
 const A_MANO = {
-  'la-misericordia-huelva': { pdf: 'HUELVA 26.pdf', pagina: 26, tramos: {
-    'cruz de guía': [['20:00', 'Salida', '19:40'], ['20:30', 'Hernán Cortés'], ['21:00', 'C. OFICIAL', '20:45'], ['21:30', 'Plaza Monjas'], ['22:00', 'Plaza Constitución'], ['22:30', 'Sta. Ángela Cruz'], ['23:00', 'La Paz/Rábida'], ['23:30', 'Templo', '23:20']],
-    paso: [['20:00', 'Salida'], ['20:30', 'Rábida'], ['21:00', 'C. OFICIAL'], ['21:30', 'Plaza Constitución'], ['22:00', 'Berdigón'], ['22:30', 'Alonso Sánchez'], ['23:00', 'La Paz'], ['23:30', 'Rábida'], ['00:00', 'Templo', '23:40']],
-  } },
-  'la-buena-muerte-huelva': { pdf: 'HUELVA 26.pdf', pagina: 26, tramos: {
-    'cruz de guía': [['19:00', 'Salida', '19:20'], ['19:30', 'Plaza de las Monjas'], ['20:00', 'Pérez Carasa'], ['20:30', 'Rábida'], ['21:00', 'C. OFICIAL'], ['21:30', 'Espronceda'], ['22:00', 'Plaza Constitución'], ['22:30', 'Palos/Tres Agosto'], ['23:00', 'Templo', '23:15']],
-    palio: [['19:30', 'Salida', '19:50'], ['20:00', 'Pérez Carasa'], ['20:30', 'Murillo'], ['21:00', 'Hernán Cortés'], ['21:30', 'Bocas'], ['22:00', 'C. OFICIAL', '21:40'], ['22:30', 'Plaza de las Monjas'], ['23:00', 'Plaza Constitución'], ['23:30', 'Palos/Tres Agosto'], ['00:00', 'Templo']],
-  } },
-  //   Misma página: «ORACIÓN EN EL HUERTO» (Parroquia de la Concepción) salía en una sola columna con la cruz y el palio mezclados
-  //   («Mora Claros Salida», «Méndez Hernán Cortés Núñez») y la hora del palio (19:55) como salida; su cruz sale a las 19.10.
-  //   «JUDÍOS» (Parroquia de la Merced) no tenía itinerario. Su «Salida (20.30)» está en la fila de las 19:30 y las dos celdas
-  //   siguientes van una franja por delante; la hora es la buena: cuadra con el palio (sale 50 min después, pasa por la carrera
-  //   oficial 55 min después y entra 60 min después). Se copia tal cual; build.mjs no deja que el tiempo retroceda.
-  'vera-cruz-y-oracion-huelva': { pdf: 'HUELVA 26.pdf', pagina: 26, tramos: {
-    'cruz de guía': [['19:00', 'Salida', '19:10'], ['19:30', 'Mora Claros'], ['20:00', 'C. OFICIAL'], ['20:30', 'Plaza Constitución'], ['21:00', 'Alfonso XII'], ['21:30', 'Plaza Niña'], ['22:00', 'Rábida/Murillo'], ['22:30', 'Vázquez López'], ['23:00', 'Rico/Concepción'], ['23:30', 'Méndez Núñez'], ['00:00', 'Templo', '23:15']],
-    palio: [['19:30', 'Salida', '19:55'], ['20:00', 'José Nogales'], ['20:30', 'C. OFICIAL', '20:45'], ['21:00', 'Gran Vía'], ['21:30', 'Plaza Constitución'], ['22:00', 'Plaza Niña'], ['22:30', 'Rábida'], ['23:00', 'Vázquez López'], ['23:30', 'Hernán Cortés'], ['00:00', 'Rico'], ['00:30', 'Concepción'], ['01:00', 'Templo', '00:10']],
-  } },
-  'los-judios-la-merced-huelva': { pdf: 'HUELVA 26.pdf', pagina: 26, tramos: {
-    'cruz de guía': [['19:30', 'Salida', '20:30'], ['20:00', 'Paseo Independencia'], ['20:30', 'San José'], ['21:00', 'Isabel II'], ['21:30', 'José Nogales'], ['22:00', 'C. OFICIAL', '21:40'], ['22:30', 'Plaza Monjas'], ['23:00', 'Plaza Constitución'], ['23:30', 'Pérez Carasa'], ['00:00', 'Plaza Coto Mora'], ['00:30', 'Concepción'], ['01:00', 'Puerto'], ['01:30', 'Vázquez Limón'], ['02:00', 'Templo', '01:30']],
-    palio: [['21:00', 'Salida', '21:20'], ['21:30', 'Paseo Independencia'], ['22:00', 'Isabel II'], ['22:30', 'C. OFICIAL', '22:35'], ['23:00', 'Plaza Monjas'], ['23:30', 'Plaza Constitución'], ['00:00', 'Berdigón'], ['00:30', 'Gobernador Alonso'], ['01:00', 'Concepción'], ['01:30', 'San José'], ['02:00', 'Amado de Lázaro'], ['02:30', 'Plaza Merced'], ['03:00', 'Templo', '02:30']],
-  } },
   // · Sevilla, Sábado de Pasión, rejilla del Consejo (Itinerario SS Sevilla 2026 2.pdf), p. 2: la página tiene dos escalas de horas,
   //   la del Viernes de Dolores a la izquierda (de 17:30 a 2:00, 18 filas) y la del Sábado de Pasión a la derecha (de 15:00 a 1:30,
   //   22 filas más estrechas). El lector usó la de la izquierda para todo: las franjas del Sábado de Pasión iban de 2 h 30 min a 30 min
@@ -409,6 +393,10 @@ const A_MANO = {
   } },
 };
 // fuente de las columnas copiadas a mano que no son del PDF de la primera lectura («cgh»: la rejilla del Consejo de Sevilla)
+{
+  const fH = path.join(DIR, 'huelva-2026-llamador.json'), J = JSON.parse(fs.readFileSync(fH, 'utf8'));
+  for (const [slug, e] of Object.entries(J.hermandades)) A_MANO[slug] = { pdf: J.pdf, pagina: e.pagina, tramos: e.tramos, ...(e.pendiente ? { pendiente: e.pendiente } : {}) };
+}
 const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2] };
 
 const out = { generado: new Date().toISOString(), anio: 2026, hermandades: {}, sin_emparejar: [] };

@@ -1,5 +1,37 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · Huelva entera, copiada celda a celda de «El Llamador» (Pablo: «A darle caña con todo»; rama `recorridos-30nov`)
+- **Qué estaba mal:** el lector (`leer-rejillas.py`) pegaba columnas en todas las páginas de «El Llamador» (`HUELVA 26.pdf`): mezclaba la cruz de guía con el paso, y a veces con la columna de la hermandad vecina («Plaza San Salida Barrio Obrero Pedro» en La Sagrada Cena; El Descendimiento llevaba la salida de La Fe). Solo las cuatro del Jueves Santo (p. 26) iban copiadas a mano desde el 25-nov. Once hermandades no tenían itinerario.
+- **Cómo se ha copiado:** cada rejilla (p. 4, 9, 12, 17, 22, 26, 28, 33 y 34) se leyó con la capa de texto del PDF y las líneas de la tabla (cada palabra a la celda donde cae su centro), y se cotejó, página a página, con la página renderizada a 220-230 ppp. En seis celdas una palabra se sale de su columna (p. 12, 23:00; p. 26, 19:30; p. 33, 19:00): van como se ven en la página. La p. 26 sale celda a celda igual que la copia a mano del 25-nov. Queda en `tools/itinerarios/huelva-2026-llamador.json`, que `unir.mjs` añade a `A_MANO` (las cuatro del Jueves Santo pasan de `unir.mjs` a ese archivo).
+  - Se copia tal cual, con las erratas de la fuente («Alameda Shundeim», «Hernán Crtés», «Palacio» y «Palacios») y la columna de horas de la p. 4, que salta de las 19.00 a las 20.00.
+  - Tramos: «cruz de guía»; «palio» (PASO PALIO); «paso» (PASO MISTERIO, PASO CRISTO o PASO VIRGEN).
+- **«palio» en La Buena Muerte:** su segunda columna es «PASO VIRGEN» y se guardaba como «palio», así que erCuñao decía «palio» de un paso sin palio. Ahora es «paso», igual que el Prado, la Soledad y El Resucitado (que rotula «PASO VIRGEN» su único paso).
+- **Itinerarios:** de 16 a 27 hermandades en el plano. Entran La Borriquita, Los Mutilados, El Cautivo, El Calvario, La Lanzada, El Prendimiento, La Santa Cruz, El Nazareno, La Fe, El Resucitado y el Prado. Fuera: «LOS DOLORES» (p. 4, Parroquia de los Dolores), que no tiene ficha en el portal, y La Bendición, que no está en el programa.
+- **Horas de salida de la ficha (`portal.json`)**, la de la cruz de guía, según la p. de cada jornada:
+  - cambian: La Redención, de 16:20 a 16:00 (16:20 era su paso); El Perdón, de 15:45 a 15:00; Las Tres Caídas, de 15:30 a 16:45; La Salud, de 15:30 a 15:15; Pasión, de 20:00 a 19:15; El Descendimiento, de 16:45 (la de La Fe) a 17:40;
+  - se ponen, porque no tenían: La Borriquita 15:45, Los Mutilados 17:45, La Lanzada 17:35, El Prendimiento 16:30, La Santa Cruz 19:15, La Fe 16:45 y la Soledad 19:45;
+  - se quitan: Los Estudiantes (18:30, la fila de su palio) y El Santo Entierro (17:25, el palio de La Fe). «El Llamador» pone su «Salida» sin hora, solo en la fila (18:00 y 19:30), y la ficha queda «por confirmar»;
+  - siguen sin hora, por lo mismo: El Cautivo (fila de las 15:30), El Calvario (21:00), El Nazareno (04:00) y El Resucitado (08:00). Cada una lleva su «pendiente» en `itinerarios-2026.json`. El Prado conserva sus 18:00 (huelvabuenasnoticias.com), que coinciden con la fila de su salida;
+  - no cambia ninguna otra hora del portal.
+- **`build-data.js`:** la hora de salida ya no se toma de la fila del primer punto del recorrido cuando el itinerario está copiado a mano (`a_mano`). El bloque anterior ya ha mirado esa copia y, si su salida no trae hora, es que la fuente solo da la fila de media hora. Es lo que daba 18:30 a Los Estudiantes. Medido: solo cambian esas dos de Huelva; en Sevilla, las copiadas a mano toman la hora de la Nómina del Consejo, después.
+- **Plano (`geocodificar.mjs` y `enrutar.mjs`, solo Huelva):**
+  - `alias-calles-huelva.json` (nuevo): 17 nombres que OSM escribe de otra manera. Cada alias se probó por separado y se quitaron los que traían un rodeo o un espolón sin 100 m menos fuera de las calles: «Palos», «Cristo Tres Caídas», «Palacio», «Sta. Angela» y «Rodrigo Triana». Siguen como «estimado».
+  - `uniones-osm-huelva.json` (nuevo): solo esquinas, dos vértices de vías distintas a menos de 7 m sin nodo compartido en OSM, como en Sevilla. No se ha bajado nada de OSM.
+    - Dos plazas sueltas: la Plaza de Isabel la Católica («Plaza Niña», 14 puntos) y la Carretera de La Cinta, por la que El Perdón llega al santuario (iba 1,4 km en recta).
+    - Además, las 201 esquinas así a menos de 300 m de los recorridos cuyo camino por la red pasaba de 60 m. Probadas juntas, ningún tramo empeora.
+    - Descartadas: las de la Plaza del 12 de Octubre (El Nazareno, dos rodeos de 540 y 389 m) y las de la Avenida Pío XII (La Fe, un rodeo de 1.357 m con 331 m en recta).
+  - **Medido contra lo publicado** (`banco/medir-plano.cjs`, en el banco de pruebas: medidas absolutas, porque cambian todos los puntos): de 23 a 54 tramos (con 11 hermandades más), y bajan las tres cosas.
+    - Fuera de las calles: de 10.952 a 5.360 m (en los 18 tramos que ya había con el mismo nombre, 1.412 m).
+    - Espolones de 20 m o más: de 62 a 60.
+    - Rodeos (más de 300 m y más del doble de la recta): de 21 a 14.
+    - Puntos estimados: de 105 a 93.
+  - Siguen estimados porque no están en OSM o no son una calle: Barrio Obrero (es un barrio), Cristo Redención, Av. Virgen Dolores, Parque A. Sánchez, Miss Whitney, Plaza Fuentepiña, Placeta, Madreana, Alto Cuesta, Virgen del Amor, Río Salado, Río Guadaira, Virgen de la Victoria, Virgen de la Amargura, Capilla del Cautivo y Lateral Parroquia.
+- **Pendiente:**
+  - Las salidas sin hora exacta de seis cruces de guía. La guía municipal (huelva.es) pesa más de 10 MB y no se pudo leer.
+  - La red de Huelva con las vías sin nombre, como en Sevilla. La Plaza de los Descubridores, donde sale El Resucitado, sigue suelta: no tiene ningún nodo de la red a menos de 15 m.
+  - Sin probar en Safari de verdad. El plano no se ve fuera de temporada.
+  - Visto y sin tocar, porque no es una hora: la ficha del Prado dice «Paso de palio», y «El Llamador» rotula su columna «PASO VIRGEN». Su texto dice que la hermandad trabaja todavía en el palio.
+
 ## 2026-11-30 · Plano: una franja ya no empuja la hora oficial (Pablo: «A darle caña con todo»; rama `recorridos-30nov`)
 - **Causa:** no estaba en `geocodificar.mjs`, `enrutar.mjs` ni `calle.js`, sino en `datosCalle` (`site/build.mjs`). Cada punto toma su hora exacta o, si no la tiene, la franja de la fila de la rejilla; después, para que el tiempo no retroceda, cada punto sube hasta la hora del anterior. Cuando la franja de una calle pasa de la hora exacta del punto que la sigue, esa hora exacta sube con ella.
   - En «El Llamador» (Huelva) las filas no siempre cuadran con las horas exactas. Así, en Vera Cruz y Oración el palio entraba «00:30» (su calle anterior, Concepción, está en la fila de las 00:30) y no a las 00:10, y la cruz entraba a las 23:30 y no a las 23:15.

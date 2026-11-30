@@ -196,5 +196,102 @@
     1
    ]
   ]
+ },
+ "huelva": {
+  "puntos": 766,
+  "situados": 766,
+  "pct": 100,
+  "calles_osm": 2048,
+  "templos": 18,
+  "no_situados": [
+   [
+    "Salida",
+    26
+   ],
+   [
+    "Templo",
+    26
+   ],
+   [
+    "Barrio Obrero",
+    9
+   ],
+   [
+    "Cristo Redención",
+    4
+   ],
+   [
+    "Av. Virgen Dolores",
+    4
+   ],
+   [
+    "Parque A. Sánchez",
+    3
+   ],
+   [
+    "Miss Whitney",
+    2
+   ],
+   [
+    "Sta. Angela",
+    2
+   ],
+   [
+    "Plaza Fuentepiña",
+    2
+   ],
+   [
+    "Virgen de la Victoria",
+    1
+   ],
+   [
+    "Alto Cuesta",
+    1
+   ],
+   [
+    "Virgen del Amor",
+    1
+   ],
+   [
+    "Río Salado",
+    1
+   ],
+   [
+    "Rio Guadaira",
+    1
+   ],
+   [
+    "Cristo Tres Caídas",
+    1
+   ],
+   [
+    "Madreana",
+    1
+   ],
+   [
+    "Palacio",
+    1
+   ],
+   [
+    "Placeta",
+    1
+   ],
+   [
+    "Rodrigo Triana",
+    1
+   ],
+   [
+    "Virgen de la Amargura",
+    1
+   ],
+   [
+    "Capilla del Cautivo",
+    1
+   ],
+   [
+    "Lateral Parroquia",
+    1
+   ]
+  ]
  }
 }
