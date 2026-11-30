@@ -2790,10 +2790,13 @@ function imagenApp(im) {
   const v = createHash('sha256').update(im.sizes.map((w) => huellaImg(`${im.kind}-${im.slug}-${w}.webp`)).join(' ')).digest('hex').slice(0, 8);
   return limpio({ ruta: u(`assets/img/${im.kind}-${im.slug}-{w}.webp`), anchos: im.sizes, v, w: im.w, h: im.h, foco: im.foco, focoFicha: im.focoFicha, titular: im.titular, alt: im.alt, escudo: im.escudo || undefined });
 }
+// Un texto corto en una sola línea, como lo enseña el HTML (que junta los saltos de línea en un espacio): «Marcha para\r Cornetas y
+// Tambores» del catálogo de marchas o el autor de un escudo de Commons con saltos de línea. En la app saldrían como saltos (ronda 1, 30-nov).
+const unaLinea = (t) => (typeof t === 'string' ? t.replace(/\s*[\r\n]+\s*/g, ' ') : t);
 // Crédito: los mismos datos con los que credit() y creditPar() escriben el pie de la foto
 const creditoApp = (im) => (!im ? null : im.cedida
-  ? limpio({ autor: im.autor, pagina: im.pagina, cedida: true, recortada: im.recorte || undefined })
-  : limpio({ autor: im.autor, licencia: im.licencia, licenciaUrl: im.licurl, pagina: im.pagina, recortada: im.recorte || undefined }));
+  ? limpio({ autor: unaLinea(im.autor), pagina: im.pagina, cedida: true, recortada: im.recorte || undefined })
+  : limpio({ autor: unaLinea(im.autor), licencia: im.licencia, licenciaUrl: im.licurl, pagina: im.pagina, recortada: im.recorte || undefined }));
 // La foto de la cabecera de la ficha, con la misma elección que dipticoHtml() y pageHerm(); sin foto, la estampa (estampaHtml)
 function fotoApp(h) {
   const d = h.diptico, im = h.imagen, F = (tipo, ims) => ({ tipo, imagenes: ims.map(imagenApp), creditos: ims.map(creditoApp) });
@@ -2849,7 +2852,10 @@ async function paqueteApp() {
       pasos: conPasos ? h.pasos.map((p) => ({ nombre: p.nombre, texto: p.texto })) : undefined, paso: conPasos ? undefined : h.paso, cortejo: conPasos ? h.cortejo : undefined, pasosWiki: F.pasosWiki,
       // el acompañamiento del año, tal cual; sin él, el texto de música de la ficha (nunca la música oficial de Almería, que no tiene fuente)
       acompanamiento: h.acompanamiento || undefined, musica: h.acompanamiento ? undefined : h.musica,
-      bandas: (h.bandas_slugs || []).filter((s) => BANDA[s]),
+      // las fichas de banda enlazadas, con la misma regla que la web (pageHerm, datosMenu, datosCunao): solo sin acompañamiento. Con
+      // él, la web no las enseña, y en 3 venían de unir por nombre sin localidad (tools/build-data.js): una banda de Jaén en El Cautivo
+      // y La Esperanza de Huelva, y la de Arahal en El Nazareno de Huelva (auditoría de la ronda 1, 30-nov)
+      bandas: h.acompanamiento ? undefined : (h.bandas_slugs || []).filter((s) => BANDA[s]),
       habito: hb && hb.texto ? { texto: hb.texto, colores: (HABCOL[h.slug] || []).filter(([, p]) => Object.keys(p).length) } : undefined,
       marchas: F.marchas, nMarchas: F.nMarchas, salidas: h.salidas, fuentes: F.fuentes });
   }) });
@@ -2895,11 +2901,13 @@ async function paqueteApp() {
   // «ti»); el texto de la dedicatoria, solo cuando no es de una hermandad del portal, que es cuando lo enseña la web.
   // vt: el texto bajo «Escúchala en YouTube» (textoGrabacion), como posición en «grabaciones»: son 4 textos para más de 6.000 marchas
   // (330 KB menos sin comprimir que repetirlo en cada una). «grabaciones» va en orden alfabético, para que no dependa del orden de las marchas.
+  // Los textos van en una sola línea (unaLinea), como los enseña la web: 3 «tipo» del catálogo traen un retorno de carro.
   const grabaciones = [...new Set(MARCHAS.filter((m) => m.video).map(textoGrabacion))].sort((x, y) => x.localeCompare(y, 'es'));
-  escribe('marchas.json', { grabaciones, marchas: MARCHAS.map((m) => limpio({ s: m.slug, t: m.titulo, a: m.autor, as: m.autorSlug, y: m.anio, f: m.tipo, ar: m.arreglos, tipo: m.tipoMarcha,
+  const enUnaLinea = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, unaLinea(v)]));
+  escribe('marchas.json', { grabaciones, marchas: MARCHAS.map((m) => enUnaLinea(limpio({ s: m.slug, t: m.titulo, a: m.autor, as: m.autorSlug, y: m.anio, f: m.tipo, ar: m.arreglos, tipo: m.tipoMarcha,
     h: m.h ? m.h.slug : undefined, ti: m.h ? m.titularDed : undefined, est: m.h ? m.est : undefined, ded: m.h ? undefined : m.dedicatoria, c: ciudadMarcha(m),
-    v: m.video, vt: m.video ? grabaciones.indexOf(textoGrabacion(m)) : undefined, rep: (m.repertorio || []).filter((r) => r && BANDA[r.banda]).map((r) => limpio({ b: r.banda, arreglo: r.arreglo })),
-    es: m.estreno, lu: m.lugar })) }, true);
+    v: m.video, vt: m.video ? grabaciones.indexOf(textoGrabacion(m)) : undefined, rep: (m.repertorio || []).filter((r) => r && BANDA[r.banda]).map((r) => limpio({ b: r.banda, arreglo: unaLinea(r.arreglo) })),
+    es: m.estreno, lu: m.lugar }))) }, true);
   // marchas-fuentes.json (perezoso): la lista «Fuentes» de cada marcha (lineasFuentesM, la misma que pinta la web) y la nota de la
   // dedicatoria. Sin partituras: ni las de la banda (que la web tampoco cita), ni el catálogo de la Biblioteca Nacional, cuyas fichas
   // son de partituras («bne» y la lista «partituras», que la web sí enlaza). Pablo, 13-nov: la partitura no se enseña ni se cita.
