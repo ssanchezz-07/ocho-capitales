@@ -18,6 +18,7 @@
   - Con los datos de hoy, el calendario pasa de 344 a 343 actos: solo se va el «Supersábado».
   - Descartado poner «en imágenes»: la autocomprobación da por buen título «El traslado del Cautivo a la Catedral, en imágenes», cuando es el único traslado de la noticia.
   - Siete comprobaciones nuevas en `node site/eventos.mjs`, entre ellas que «Anunciación» y «cruz de guía» siguen valiendo.
+  - Corregido al reanudar (30-nov, tarde): «guía» se llevaba también la advocación. «Besamanos de María Santísima de Guía» (titular de La Lanzada de Sevilla) o «Triduo a Nuestra Señora de Guía» se habrían descartado como titulares. Ahora no cuenta la «guía» que va detrás de «cruz», «señora», «santísima», «María» o «virgen» «de (la)». Hoy no había ningún acto así en la agenda: el calendario sigue con 343. Tres comprobaciones más (diez en total).
 - **InfoCofrade del 25 al 30-nov** (`tools/agenda-externa.mjs`, `infocofrade()`): el mes en curso no lleva encabezado («NOVIEMBRE»), solo el día («MIÉRCOLES 25 NOVIEMBRE»), y el lector se saltaba esos días hasta «🔸DICIEMBRE🔸». Ahora el mes sale también de la línea del día («25 NOVIEMBRE», «1 DE DICIEMBRE»), y si es menor que el anterior se pasa de año.
   - Con la descarga del 25-nov (arnés del auditor de la agenda): de 299 a 345 actos. Los 46 nuevos son los del 25 al 30-nov, entre ellos el cabildo extraordinario de la Hiniesta; los demás, iguales.
   - Llega al calendario la próxima vez que pase el bot. Esta rama no lo ejecuta, porque va a la red y escribe `agenda-externa.json`.

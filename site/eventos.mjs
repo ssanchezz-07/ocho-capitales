@@ -92,8 +92,9 @@ export function trozoDeFrase(t) {
 // Titular de prensa, aunque no lleve verbo: «Procesión extraordinaria: todo lo que debes saber», «Traslados: horarios e itinerarios»,
 // «Supersábado cofrade en septiembre en Cádiz: horarios e itinerarios de las dos procesiones de hoy» (salía en el calendario como
 // acto del 26-sep), «Comunicado traslados». Y los verbos de los titulares que TITULAR_PRENSA (site/build.mjs) quita de erCuñao y que
-// VERBO no tiene (revisión de la agenda del 25-nov). La «guía» de la cruz de guía no cuenta.
-const PRENSA = /\b(todo lo que|lo que (hay que|debes|tienes que|necesitas)|horarios? (e|y) (itinerarios?|recorridos?)|(itinerarios?|recorridos?) (e|y) horarios?|comunicado|en directo|minuto a minuto|cumplen?|preparan?|preven|organizan|anuncian?|continuan?)\b|(?<!cruz de )\bguia\b/;
+// VERBO no tiene (revisión de la agenda del 25-nov). La «guía» de la cruz de guía no cuenta, ni la advocación: María Santísima de
+// Guía es titular de La Lanzada de Sevilla, y su besamanos o su triduo no son titulares de prensa.
+const PRENSA = /\b(todo lo que|lo que (hay que|debes|tienes que|necesitas)|horarios? (e|y) (itinerarios?|recorridos?)|(itinerarios?|recorridos?) (e|y) horarios?|comunicado|en directo|minuto a minuto|cumplen?|preparan?|preven|organizan|anuncian?|continuan?)\b|(?<!\b(cruz|senora|santisima|maria|virgen) de (la )?)\bguia\b/;
 // Oración completa (lleva verbo conjugado), titular de prensa o demasiado larga para ser el nombre de un acto.
 export const pareceFrase = (t) => trozoDeFrase(t) || VERBO.test(limpiaT(t).toLowerCase()) || PRENSA.test(norm(limpiaT(t))) || limpiaT(t).split(' ').length > 16;
 /**
@@ -179,6 +180,9 @@ if (process.argv[1] && import.meta.url === (await import('node:url')).pathToFile
   eq(tituloGuardado({ fecha: '2026-11-28', tipo: 'traslado', titulo: 'Comunicado traslados' }), '', 'titular «Comunicado traslados»');
   eq(tit('Traslado de la Virgen de la Paz a la Catedral el 28 de noviembre', 'traslado', 'x', [{ tipo: 'traslado' }]), 'Traslado de la Virgen de la Paz a la Catedral el 28 de noviembre', 'el nombre de un acto sigue valiendo');
   eq(tituloGuardado({ fecha: '2027-03-20', tipo: 'procesion', titulo: 'Procesión de la cruz de guía de la Hermandad del Rocío' }), 'Procesión de la cruz de guía de la Hermandad del Rocío', 'la «guía» de la cruz de guía no es un titular');
+  eq(tituloGuardado({ fecha: '2027-03-06', tipo: 'besamanos', titulo: 'Besamanos de María Santísima de Guía' }), 'Besamanos de María Santísima de Guía', 'la Virgen de Guía (La Lanzada de Sevilla) no es un titular');
+  eq(tituloGuardado({ fecha: '2027-03-06', tipo: 'culto', titulo: 'Triduo a Nuestra Señora de Guía' }), 'Triduo a Nuestra Señora de Guía', '«Nuestra Señora de Guía» tampoco');
+  eq(tituloGuardado({ fecha: '2027-03-06', tipo: 'procesion', titulo: 'Guía de la Semana Santa de Sevilla' }), '', '«Guía de la Semana Santa» sigue siendo un titular');
   eq(tituloGuardado({ fecha: '2027-03-25', tipo: 'culto', titulo: 'Triduo a Nuestra Señora de la Anunciación' }), 'Triduo a Nuestra Señora de la Anunciación', '«Anunciación» no es «anuncia»');
   console.log(process.exitCode ? 'Hay fallos' : 'eventos.mjs: todas las comprobaciones OK');
 }
