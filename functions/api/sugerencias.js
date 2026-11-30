@@ -23,7 +23,8 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return r({ error: 'sin base de datos' }, 503);
   // Solo desde la propia web (los navegadores siempre envían Origin en un POST con fetch)
   const origen = request.headers.get('Origin');
-  if (origen && new URL(origen).host !== new URL(request.url).host) return r({ error: 'origen no permitido' }, 403);
+  let host = ''; try { host = origen ? new URL(origen).host : ''; } catch { /* «null» u otro valor que no es una dirección */ }
+  if (origen && host !== new URL(request.url).host) return r({ error: 'origen no permitido' }, 403);
   if (+(request.headers.get('Content-Length') || 0) > MAX) return r({ error: 'demasiado larga' }, 413);
   let d; try { const t = await request.text(); if (t.length > MAX) return r({ error: 'demasiado larga' }, 413); d = JSON.parse(t); } catch (e) { return r({ error: 'formato' }, 400); }
   if (!d || typeof d !== 'object') return r({ error: 'formato' }, 400);

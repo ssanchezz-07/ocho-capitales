@@ -113,6 +113,8 @@ export function escribeCabeceras({ DIST, BASE, SITE, redirecciones = [] }) {
       'Referrer-Policy: strict-origin-when-cross-origin',
       'X-Frame-Options: DENY',
       "Content-Security-Policy: frame-ancestors 'none'",
+      // la ventana de la web no comparte grupo con las que abre ni con las que la abren (los enlaces externos ya van sin opener)
+      'Cross-Origin-Opener-Policy: same-origin',
       'Permissions-Policy: camera=(), microphone=(), payment=(), usb=()',
       'Strict-Transport-Security: max-age=31536000',
       // contenido reservado: ni minería de textos y datos ni entrenamiento de IA (Google y Bing ignoran «noai» y siguen indexando)
