@@ -197,7 +197,7 @@ const LUGARES_HERMANDAD = {
   'la-milagrosa-sevilla': {
     'parque garcia lorca': { punto: [37.3771227, -5.9696408], llega_por: [[37.3778228, -5.9709085]], como: 'calle' },
     'marques de nervion': { punto: [37.3768283, -5.9697777], como: 'calle' },
-    'alfonso xi': { punto: [37.3800719, -5.9642798], como: 'calle' },
+    'alfonso xi': { punto: [37.3800719, -5.9642798], llega_por: [[37.3803137, -5.962987], [37.3795961, -5.9637921]], como: 'calle' },
   },
   'el-carmen-doloroso-sevilla': {
     belen: { punto: [37.3995214, -5.993284], como: 'calle' },
@@ -205,7 +205,9 @@ const LUGARES_HERMANDAD = {
   },
   'pasion-y-muerte-sevilla': {
     trabajo: { punto: [37.3796249, -6.0040891], llega_por: [[37.3800299, -6.0063189], [37.3789196, -6.0052558]], como: 'calle' },
-    'pages del corro': { punto: [37.3824589, -6.0021303], llega_por: [[37.3802323, -6.003043], [37.3815151, -6.0044737], [37.3828745, -6.003192]], como: 'calle' },
+    'pages del corro': { punto: [37.3827161, -6.0027032], llega_por: [[37.3802323, -6.003043], [37.3815151, -6.0044737], [37.3828745, -6.003192]], como: 'calle' },
+    'plaza santa ana': { punto: [37.3825369, -6.0010828], llega_por: [[37.3832593, -6.0023391]], como: 'calle', tramos: ['paso'] },
+    'parroquia de santa ana': { punto: [37.3825369, -6.0010828], llega_por: [[37.3832593, -6.0023391]], como: 'calle', tramos: ['cruz de guía'] },
     'rodrigo de triana': { punto: [37.3835815, -6.0031519], llega_por: [[37.3848663, -6.0027588]], como: 'calle', tramos: ['cruz de guía'] },
     'san jacinto': { punto: [37.3841511, -6.0043631], como: 'calle', tramos: ['cruz de guía'] },
   },
@@ -213,6 +215,7 @@ const LUGARES_HERMANDAD = {
   'montesion-sevilla': {
     'alameda de hercules': { punto: [37.3979377, -5.9934869], como: 'calle', tramos: ['cruz de guía'] },
     'jesus del gran poder': { punto: [37.3966905, -5.9954026], llega_por: [[37.3968957, -5.9943637], [37.3964974, -5.9945718]], como: 'calle' },
+    campana: { punto: [37.392756, -5.994832], llega_por: [[37.3944802, -5.995904], [37.3936085, -5.9959193]], como: 'calle' },
   },
 };
 const LUGARES = {
