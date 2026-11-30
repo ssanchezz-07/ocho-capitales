@@ -48,21 +48,24 @@
   - no cambia ninguna otra hora del portal.
 - **`build-data.js`:** la hora de salida ya no se toma de la fila del primer punto del recorrido cuando el itinerario está copiado a mano (`a_mano`). El bloque anterior ya ha mirado esa copia y, si su salida no trae hora, es que la fuente solo da la fila de media hora. Es lo que daba 18:30 a Los Estudiantes. Medido: solo cambian esas dos de Huelva; en Sevilla, las copiadas a mano toman la hora de la Nómina del Consejo, después.
 - **Plano (`geocodificar.mjs` y `enrutar.mjs`, solo Huelva):**
-  - `alias-calles-huelva.json` (nuevo): 17 nombres que OSM escribe de otra manera. Cada alias se probó por separado y se quitaron los que traían un rodeo o un espolón sin 100 m menos fuera de las calles: «Palos», «Cristo Tres Caídas», «Palacio», «Sta. Angela» y «Rodrigo Triana». Siguen como «estimado».
+  - `alias-calles-huelva.json` (nuevo): 16 nombres que OSM escribe de otra manera. Cada alias se probó por separado y se quitaron los que traían un rodeo o un espolón sin 100 m menos fuera de las calles: «Palos», «Cristo Tres Caídas», «Palacio», «Sta. Angela» y «Rodrigo Triana». Siguen como «estimado».
+    - Al reanudar (30-nov, tarde) se quitó también «Palos/Tres Agosto» (Calle Tres de Agosto). Medido igual con igual en las cuatro hermandades de la p. 26, que tienen los mismos puntos que lo publicado, daba a La Buena Muerte un espolón de 50 m en la Plaza de la Constitución en la cruz y otro en el paso, con solo 84 m menos fuera de las calles en cada tramo. Sin él, La Buena Muerte queda como está publicada.
   - `uniones-osm-huelva.json` (nuevo): solo esquinas, dos vértices de vías distintas a menos de 7 m sin nodo compartido en OSM, como en Sevilla. No se ha bajado nada de OSM.
     - Dos plazas sueltas: la Plaza de Isabel la Católica («Plaza Niña», 14 puntos) y la Carretera de La Cinta, por la que El Perdón llega al santuario (iba 1,4 km en recta).
     - Además, las 201 esquinas así a menos de 300 m de los recorridos cuyo camino por la red pasaba de 60 m. Probadas juntas, ningún tramo empeora.
     - Descartadas: las de la Plaza del 12 de Octubre (El Nazareno, dos rodeos de 540 y 389 m) y las de la Avenida Pío XII (La Fe, un rodeo de 1.357 m con 331 m en recta).
   - **Medido contra lo publicado** (`banco/medir-plano.cjs`, en el banco de pruebas: medidas absolutas, porque cambian todos los puntos): de 23 a 54 tramos (con 11 hermandades más), y bajan las tres cosas.
-    - Fuera de las calles: de 10.952 a 5.360 m (en los 18 tramos que ya había con el mismo nombre, 1.412 m).
-    - Espolones de 20 m o más: de 62 a 60.
-    - Rodeos (más de 300 m y más del doble de la recta): de 21 a 14.
-    - Puntos estimados: de 105 a 93.
+    - Fuera de las calles: de 10.952 a 5.528 m (en los 18 tramos que ya había con el mismo nombre, de 8.424 a 1.496 m).
+    - Espolones de 20 m o más: de 62 a 58 (en esos 18 tramos, de 46 a 20).
+    - Rodeos (más de 300 m y más del doble de la recta): de 21 a 14 (en esos 18 tramos, de 16 a 3).
+    - Puntos estimados: de 105 a 95.
+    - Igual con igual solo se puede medir en las cuatro de la p. 26 (Vera Cruz y Oración, La Misericordia, La Buena Muerte y Los Judíos), que ya estaban copiadas a mano: fuera de las calles, de 860 a 388 m; espolones, 7 y 7, los mismos; ningún rodeo. En las otras 23 cambian los puntos (antes llevaban columnas mezcladas), y sus espolones y rodeos no se pueden casar uno a uno con los publicados: quedan apuntados abajo, en «Pendiente».
   - Siguen estimados porque no están en OSM o no son una calle: Barrio Obrero (es un barrio), Cristo Redención, Av. Virgen Dolores, Parque A. Sánchez, Miss Whitney, Plaza Fuentepiña, Placeta, Madreana, Alto Cuesta, Virgen del Amor, Río Salado, Río Guadaira, Virgen de la Victoria, Virgen de la Amargura, Capilla del Cautivo y Lateral Parroquia.
 - **Pendiente:**
   - Las salidas sin hora exacta de seis cruces de guía. La guía municipal (huelva.es) pesa más de 10 MB y no se pudo leer.
   - La red de Huelva con las vías sin nombre, como en Sevilla. La Plaza de los Descubridores, donde sale El Resucitado, sigue suelta: no tiene ningún nodo de la red a menos de 15 m.
   - Sin probar en Safari de verdad. El plano no se ve fuera de temporada.
+  - Los 58 espolones y 14 rodeos que quedan (medir-plano.cjs). Casi todos los rodeos salen de dos sitios: «Barrio Obrero», que es un barrio y va estimado (7 de los 14, en La Sagrada Cena, La Salud y La Victoria, de 384 a 1.043 m), y «Palos/Palmera», que va a Palos de la Frontera porque OSM no tiene ninguna Palmera cerca (3, de 316 m). Los demás: Parque A. Sánchez → José María Patiño (301 m), el Pasaje del Cautivo y Díaz del Castillo → Av. Santa Marta (552 y 312 m) y Virgen de la Amargura → Tendaleras (375 m). Los espolones que más se repiten: José Nogales (5), Barrio Obrero (4), Federico Mayo y la carrera oficial (3 cada uno).
   - Visto y sin tocar, porque no es una hora: la ficha del Prado dice «Paso de palio», y «El Llamador» rotula su columna «PASO VIRGEN». Su texto dice que la hermandad trabaja todavía en el palio.
 
 ## 2026-11-30 · Plano: una franja ya no empuja la hora oficial (Pablo: «A darle caña con todo»; rama `recorridos-30nov`)
