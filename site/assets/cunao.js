@@ -571,7 +571,13 @@
           const R = CD.r[h.s];
           if (!R) { P(r, 'No tengo el itinerario ' + cabecera(h, 'de') + ', así que no sé decirte por dónde pasa.'); break; }
           const hits = buscarLugar(R.p, e.lugar || '', h), sinHora = hits.length ? [] : buscarLugar((R.c || []).map((l) => ['', l, 0, 0]), e.lugar || '', h);
-          if (sinHora.length) {
+          // si el tramo principal (el paso o el palio) no pasa por ahí, los otros tramos de la fuente: la cruz de guía puede ir por
+          // otras calles («¿Pasan los Judíos de Huelva por Puerto?»: solo su cruz de guía, hacia la 01:00)
+          const otro = hits.length || sinHora.length ? null : (R.o || []).map(([k2, l2]) => [k2, buscarLugar(l2.map((x) => [x[0], x[1], x[2], 0]), e.lugar || '', h)]).find((x) => x[1].length);
+          if (otro) {
+            const [k2, l2] = otro, quien = k2 === 'cruz de guía' ? 'la cruz de guía' : 'el ' + k2;
+            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + quien + ' ' + nom(h, 'de') + ' pasa por ' + bonito(l2[0][1]) + (l2[0][0] ? ' ' + horaTxt(l2[0][0], l2[0][2]) : '') + ' (' + art(h.d) + '). ' + cap1(R.k === 'cruz de guía' ? 'la cruz de guía' : 'el ' + R.k) + ' no pasa por ahí.');
+          } else if (sinHora.length) {
             P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(sinHora[0][1]) + ' (' + art(h.d) + '). La hora de ese punto no está publicada.');
           } else if (hits.length) {
             P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(hits[0][1]) + ' ' + horaTxt(hits[0][0], hits[0][2]) + (hits.length > 1 ? V(h, ' y vuelve a pasar ', ' y vuelven a pasar ') + hits.slice(1, 3).map((x) => horaTxt(x[0], x[2])).join(' y ') : '') + ' (' + art(h.d) + (R.k && R.k !== 'paso' ? ', hora del ' + R.k : '') + ').');
@@ -912,13 +918,15 @@
         const h = POR_SLUG.get(s); if (!h || (g && g.indexOf(h.d) < 0)) continue;
         const l = buscarLugar(R.p, e.lugar || '', null); if (l.length) { hits.push({ h, p: l[0] }); continue; }
         // calle sin hora publicada: pasa, pero sin hora
-        const c_ = buscarLugar((R.c || []).map((x) => ['', x, 0, 0]), e.lugar || '', null); if (c_.length) hits.push({ h, p: c_[0] });
+        const c_ = buscarLugar((R.c || []).map((x) => ['', x, 0, 0]), e.lugar || '', null); if (c_.length) { hits.push({ h, p: c_[0] }); continue; }
+        // o solo su cruz de guía (u otro tramo de la fuente): se dice de cuál es la hora
+        const o_ = (R.o || []).map(([k2, l2]) => [k2, buscarLugar(l2.map((x) => [x[0], x[1], x[2], 0]), e.lugar || '', null)]).find((x) => x[1].length); if (o_) hits.push({ h, p: o_[1][0], k: o_[0] });
       }
       ctx.ciudad = c; ctx.intent = 'pasapor';
       if (!hits.length) { P(r, 'No encuentro «' + (e.lugar || '') + '» en los itinerarios de ' + nombreCiudad(c) + (e.dia ? ' ' + art(e.dia) : '') + ' que tengo.'); return cerrar(r); }
       hits.sort((a, b) => CANON.indexOf(a.h.d) - CANON.indexOf(b.h.d) || (minutos(a.p[0]) || 9999) - (minutos(b.p[0]) || 9999));
       P(r, 'Por ' + bonito(hits[0].p[1]) + (e.dia ? ' ' + art(e.dia) : '') + ' pasan (itinerarios ' + (CD.anio || '') + '):');
-      LI(r, hits.slice(0, 20).map((x) => ({ x: x.h.n, href: L.herm(x.h), sub: (e.dia ? '' : x.h.d + ' · ') + (x.p[0] ? (x.p[2] ? '' : '≈ ') + x.p[0] : 'hora sin publicar') })));
+      LI(r, hits.slice(0, 20).map((x) => ({ x: x.h.n, href: L.herm(x.h), sub: (e.dia ? '' : x.h.d + ' · ') + (x.p[0] ? (x.p[2] ? '' : '≈ ') + x.p[0] : 'hora sin publicar') + (x.k ? ' (' + x.k + ')' : '') })));
       if (D.mapa.indexOf(c) >= 0) A(r, [['Verlo en el mapa', L.calle(c, e.dia || hits[0].h.d)]]);
       return cerrar(r);
     }

@@ -1,5 +1,16 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · erCuñao mira también la cruz de guía (y el otro paso) en «¿pasa por…?» (rama `recorridos-30nov`)
+- **Antes:** erCuñao solo tenía el tramo principal de cada hermandad (el paso; si no, el palio; si no, el primero). «¿Pasan los Judíos de Huelva por Puerto?» decía «No veo», porque Puerto, Vázquez Limón y José Nogales solo están en la columna de su cruz de guía.
+- **Ahora:** `datosCunao` (`site/build.mjs`) guarda en `o` los otros tramos de la fuente, solo con los sitios que no están en el principal (sin salida, entrada ni templo): `[tramo, [[hora, lugar, exacta], …]]`.
+  - «¿Pasa X por …?»: si el tramo principal no pasa por ahí, se busca en los otros. La respuesta dice de quién es la hora: «Según el itinerario de 2026, la cruz de guía de los Judíos (La Merced) pasa por Puerto hacia las 01:00 (el Jueves Santo). El palio no pasa por ahí.»
+  - «¿Qué cofradías pasan por …?»: entran también las que solo pasan con la cruz de guía, con «(cruz de guía)» detrás de la hora.
+  - El recorrido, la duración y la línea de tiempo siguen con el tramo principal.
+- **Descartado:** juntar la cruz y el paso en un solo recorrido. Sus horas son de partes distintas del cortejo, y la lista mezclaría las dos.
+- **Peso:** `data/cunao/sevilla.json`, de 479 a 487 KB (67 hermandades con otro tramo, 227 sitios); Jaén, de 94 a 98 KB; Huelva, 8 KB más, junto con los itinerarios nuevos. Las demás capitales no cambian: Córdoba solo tiene la cruz de guía, y Málaga, Granada, Cádiz y Almería, un tramo.
+- **Pruebas:** `probar-cunao.mjs`, de 304 a 308 casos, todos bien. Los nuevos: T1, los Judíos por Puerto; T2, una calle de su palio sigue con la hora del palio; T3, La Buena Muerte de Huelva sin «palio»; T4, «qué cofradías pasan por Vázquez Limón».
+- **Visto y sin tocar** (ya pasaba): `buscarLugar` da por bueno un sitio si casa una sola palabra de dos. «¿Qué cofradías pasan por Vázquez Limón en Huelva?» trae también las de Vázquez López, con el título «Por Vázquez López pasan».
+
 ## 2026-11-30 · Huelva entera, copiada celda a celda de «El Llamador» (Pablo: «A darle caña con todo»; rama `recorridos-30nov`)
 - **Qué estaba mal:** el lector (`leer-rejillas.py`) pegaba columnas en todas las páginas de «El Llamador» (`HUELVA 26.pdf`): mezclaba la cruz de guía con el paso, y a veces con la columna de la hermandad vecina («Plaza San Salida Barrio Obrero Pedro» en La Sagrada Cena; El Descendimiento llevaba la salida de La Fe). Solo las cuatro del Jueves Santo (p. 26) iban copiadas a mano desde el 25-nov. Once hermandades no tenían itinerario.
 - **Cómo se ha copiado:** cada rejilla (p. 4, 9, 12, 17, 22, 26, 28, 33 y 34) se leyó con la capa de texto del PDF y las líneas de la tabla (cada palabra a la celda donde cae su centro), y se cotejó, página a página, con la página renderizada a 220-230 ppp. En seis celdas una palabra se sale de su columna (p. 12, 23:00; p. 26, 19:30; p. 33, 19:00): van como se ven en la página. La p. 26 sale celda a celda igual que la copia a mano del 25-nov. Queda en `tools/itinerarios/huelva-2026-llamador.json`, que `unir.mjs` añade a `A_MANO` (las cuatro del Jueves Santo pasan de `unir.mjs` a ese archivo).

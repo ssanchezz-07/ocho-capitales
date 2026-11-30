@@ -496,6 +496,14 @@ caso('B7-18 Vera Cruz: «a qué hora sale» da la cruz oficial y el palio aparte
 caso('B6-35 «¿cómo llego a ver la Macarena?» es cofrade', motor(), '¿cómo llego a ver la Macarena?', noDice('lo mío son las cofradías'));
 caso('B6-34 «del Perchel»', motor(), 'hermandades del perchel', contiene('Perchel', 'Expiración'));
 caso('B6-10 la lista de la tarde sigue funcionando', motor(), '¿qué hermandades salen el Lunes Santo en Sevilla por la tarde?', contiene('por la tarde', 'San Gonzalo'));
+// 30-nov: erCuñao mira también la cruz de guía (y el otro paso) cuando el tramo principal no pasa por ese sitio; y La Buena Muerte de
+// Huelva va sin palio («PASO VIRGEN» en «El Llamador», p. 26). Horas de la p. 26: la cruz de Los Judíos, Puerto a la 01:00 (fila).
+console.log('— Tramos de la cruz de guía y del paso (30-nov)');
+{ const o = (CIU.huelva.r['los-judios-la-merced-huelva'] || {}).o || [], cz = (o.find((x) => x[0] === 'cruz de guía') || [, []])[1].find((x) => /^Puerto$/.test(x[1]));
+  caso('T1 «¿Pasan los Judíos de Huelva por Puerto?»: sí, su cruz de guía, hacia la ' + (cz ? cz[0] : '?'), motor(), '¿Pasan los Judíos de Huelva por Puerto?', y(() => (cz ? true : 'Puerto no está en la cruz de guía de los datos'), contiene('la cruz de guía', 'pasa por Puerto', cz ? cz[0] : '01:00', 'El palio no pasa por ahí'), noDice('No veo'))); }
+caso('T2 y por una calle de su palio sigue dando la hora del palio', motor(), '¿A qué hora pasan los Judíos de Huelva por Berdigón?', y(contiene('pasan por Berdigón', 'hora del palio'), noDice('la cruz de guía')));
+caso('T3 La Buena Muerte de Huelva: «el paso», sin palio', motor(), '¿Por dónde pasa la Buena Muerte de Huelva?', y(contiene('Son las horas del paso'), noDice('palio')));
+caso('T4 «¿qué cofradías pasan por Vázquez Limón en Huelva?» incluye la cruz de los Judíos', motor(), '¿Qué cofradías pasan por Vázquez Limón en Huelva?', y(contiene('Los Judíos', 'cruz de guía')));
 
 console.log(`\n${ok} correctas, ${mal} fallidas (de ${ok + mal})` + (omit ? `; ${omit} omitida${omit > 1 ? 's' : ''} por la fecha.` : '.'));
 process.exit(mal ? 1 : 0);

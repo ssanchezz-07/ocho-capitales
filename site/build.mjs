@@ -2504,7 +2504,22 @@ function datosCunao() {
         if (l === prev && pts.length) continue; prev = l;
         pts.push([t, lugarOk(l) ? l : '', p.hora ? 1 : 0, cof]);
       }
-      if (pts.length >= 2) R[c.slug].r[slug] = { k, f: e.fuente || '', p: pts, ...(calles.length ? { c: calles.filter((l) => !pts.some((p) => p[1] === l)) } : {}) };
+      // Los demás tramos (la cruz de guía, el otro paso), solo con los sitios que no están en el principal: para «¿pasa por…?».
+      // Antes «¿Pasan los Judíos de Huelva por Puerto?» decía que no: Puerto, Vázquez Limón y José Nogales solo están en su cruz de
+      // guía (30-nov). [tramo, [[hora, lugar, exacta], …]]
+      const clave = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const ya = new Set([...pts.map((q) => clave(q[1])), ...calles.map(clave)]), o = [];
+      for (const [k2, tr] of Object.entries(e.tramos)) {
+        if (k2 === k) continue;
+        const l2 = [];
+        for (const p of tr) {
+          const l = limpiaLugar(p.lugar || '').replace(/\s*\(\d{1,2}[,.:]\d{2}\)/g, '').replace(/\b\d{1,2}[:.]\d{2}\b/g, '').replace(/\s+/g, ' ').trim();
+          if (!lugarOk(l) || /^(salida|entrada|templo|encierro|recogida)\b/i.test(l) || ya.has(clave(l)) || l2.some((x) => clave(x[1]) === clave(l))) continue;
+          l2.push([hhmm(p.hora) || hhmm(p.fila), l, p.hora ? 1 : 0]);
+        }
+        if (l2.length) o.push([k2, l2]);
+      }
+      if (pts.length >= 2) R[c.slug].r[slug] = { k, f: e.fuente || '', p: pts, ...(calles.length ? { c: calles.filter((l) => !pts.some((p) => p[1] === l)) } : {}), ...(o.length ? { o } : {}) };
     }
   }
   const resumen = (c, s) => {
