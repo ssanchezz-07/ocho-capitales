@@ -89,8 +89,13 @@ export function trozoDeFrase(t) {
   const s = limpiaT(t);
   return !s || !/^[\p{Lu}\p{N}]/u.test(s) || /([;,:]|…|\.\.\.)$/.test(s) || ARRANQUE.test(norm(s));
 }
-// Oración completa (lleva verbo conjugado) o demasiado larga para ser el nombre de un acto.
-export const pareceFrase = (t) => trozoDeFrase(t) || VERBO.test(limpiaT(t).toLowerCase()) || limpiaT(t).split(' ').length > 16;
+// Titular de prensa, aunque no lleve verbo: «Procesión extraordinaria: todo lo que debes saber», «Traslados: horarios e itinerarios»,
+// «Supersábado cofrade en septiembre en Cádiz: horarios e itinerarios de las dos procesiones de hoy» (salía en el calendario como
+// acto del 26-sep), «Comunicado traslados». Y los verbos de los titulares que TITULAR_PRENSA (site/build.mjs) quita de erCuñao y que
+// VERBO no tiene (revisión de la agenda del 25-nov). La «guía» de la cruz de guía no cuenta.
+const PRENSA = /\b(todo lo que|lo que (hay que|debes|tienes que|necesitas)|horarios? (e|y) (itinerarios?|recorridos?)|(itinerarios?|recorridos?) (e|y) horarios?|comunicado|en directo|minuto a minuto|cumplen?|preparan?|preven|organizan|anuncian?|continuan?)\b|(?<!cruz de )\bguia\b/;
+// Oración completa (lleva verbo conjugado), titular de prensa o demasiado larga para ser el nombre de un acto.
+export const pareceFrase = (t) => trozoDeFrase(t) || VERBO.test(limpiaT(t).toLowerCase()) || PRENSA.test(norm(limpiaT(t))) || limpiaT(t).split(' ').length > 16;
 /**
  * @param {{tipo: string, frase: string}} e  evento detectado
  * @param {string} titular                   titular de la noticia
@@ -167,5 +172,13 @@ if (process.argv[1] && import.meta.url === (await import('node:url')).pathToFile
   eq(gu('José Manuel Peña será el pregonero de la hermandad de Los Gitanos de 2027', 'pregon', cuerpo('José Manuel Peña será el pregonero de la hermandad de Los Gitanos de 2027', 'El periodista y cofrade, José Manuel Peña pronunciará el pregón de la hermandad de Los Gitanos, el próximo 26 de febrero de 2027.')), '', 'con su texto: ni la frase ni el titular nombran el acto');
   eq(gu('Los Gitanos ya tienen pregonero', 'pregon', cuerpo('Los Gitanos ya tienen pregonero', 'Pregón de la hermandad de Los Gitanos el 26 de febrero de 2027.')), 'Pregón de la hermandad de Los Gitanos el 26 de febrero de 2027', 'con su texto: se usa la frase si nombra el acto');
   eq(gu('Pregón de Los Gitanos', 'pregon', cuerpo('Pregón de Los Gitanos', 'Pregón de Los Gitanos el 26 de febrero de 2027.', 'concierto')), '', 'con su texto, sin ese acto en él: fuera');
+  // titulares de prensa «X: Y» y sin verbo (revisión de la agenda del 25-nov)
+  eq(tituloGuardado({ fecha: '2027-02-15', tipo: 'extraordinaria', titulo: 'Procesión extraordinaria: todo lo que debes saber' }), '', 'titular «X: todo lo que debes saber»');
+  eq(tituloGuardado({ fecha: '2027-02-15', tipo: 'traslado', titulo: 'Traslados: horarios e itinerarios' }), '', 'titular «X: horarios e itinerarios»');
+  eq(tit('El sábado 26 de septiembre, procesiones de la Merced y del Rosario.', 'procesion', 'Supersábado cofrade en septiembre en Cádiz: horarios e itinerarios de las dos procesiones de hoy', [{ tipo: 'procesion' }]), '', 'titular «Supersábado…: horarios e itinerarios…»');
+  eq(tituloGuardado({ fecha: '2026-11-28', tipo: 'traslado', titulo: 'Comunicado traslados' }), '', 'titular «Comunicado traslados»');
+  eq(tit('Traslado de la Virgen de la Paz a la Catedral el 28 de noviembre', 'traslado', 'x', [{ tipo: 'traslado' }]), 'Traslado de la Virgen de la Paz a la Catedral el 28 de noviembre', 'el nombre de un acto sigue valiendo');
+  eq(tituloGuardado({ fecha: '2027-03-20', tipo: 'procesion', titulo: 'Procesión de la cruz de guía de la Hermandad del Rocío' }), 'Procesión de la cruz de guía de la Hermandad del Rocío', 'la «guía» de la cruz de guía no es un titular');
+  eq(tituloGuardado({ fecha: '2027-03-25', tipo: 'culto', titulo: 'Triduo a Nuestra Señora de la Anunciación' }), 'Triduo a Nuestra Señora de la Anunciación', '«Anunciación» no es «anuncia»');
   console.log(process.exitCode ? 'Hay fallos' : 'eventos.mjs: todas las comprobaciones OK');
 }

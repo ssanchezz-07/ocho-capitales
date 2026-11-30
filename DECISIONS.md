@@ -1,5 +1,16 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · Agenda: titulares «X: Y», InfoCofrade del mes en curso y «Supersábado» (fallos menores de la revisión del 25-nov; rama `recorridos-30nov`)
+- **Titulares de prensa sin verbo** (`site/eventos.mjs`, `pareceFrase`): también es «frase», y no nombre de un acto, lo que lleva marcas de titular de prensa. Son «todo lo que», «lo que hay que / debes…», «horarios e itinerarios», «itinerarios y horarios», «comunicado», «en directo» y «minuto a minuto»; «guía», salvo la de la cruz de guía; y los verbos de `TITULAR_PRENSA` que `VERBO` no tenía (cumple, prepara, prevén, organizan, anuncia, continúa).
+  - Ya no pasan «Procesión extraordinaria: todo lo que debes saber», «Traslados: horarios e itinerarios» ni «Comunicado traslados».
+  - Tampoco el «Supersábado cofrade en septiembre en Cádiz: horarios e itinerarios de las dos procesiones de hoy» (Cádiz Directo), que salía en el calendario como acto del 26-sep.
+  - Con los datos de hoy, el calendario pasa de 344 a 343 actos: solo se va el «Supersábado».
+  - Descartado poner «en imágenes»: la autocomprobación da por buen título «El traslado del Cautivo a la Catedral, en imágenes», cuando es el único traslado de la noticia.
+  - Siete comprobaciones nuevas en `node site/eventos.mjs`, entre ellas que «Anunciación» y «cruz de guía» siguen valiendo.
+- **InfoCofrade del 25 al 30-nov** (`tools/agenda-externa.mjs`, `infocofrade()`): el mes en curso no lleva encabezado («NOVIEMBRE»), solo el día («MIÉRCOLES 25 NOVIEMBRE»), y el lector se saltaba esos días hasta «🔸DICIEMBRE🔸». Ahora el mes sale también de la línea del día («25 NOVIEMBRE», «1 DE DICIEMBRE»), y si es menor que el anterior se pasa de año.
+  - Con la descarga del 25-nov (arnés del auditor de la agenda): de 299 a 345 actos. Los 46 nuevos son los del 25 al 30-nov, entre ellos el cabildo extraordinario de la Hiniesta; los demás, iguales.
+  - Llega al calendario la próxima vez que pase el bot. Esta rama no lo ejecuta, porque va a la red y escribe `agenda-externa.json`.
+
 ## 2026-11-30 · erCuñao mira también la cruz de guía (y el otro paso) en «¿pasa por…?» (rama `recorridos-30nov`)
 - **Antes:** erCuñao solo tenía el tramo principal de cada hermandad (el paso; si no, el palio; si no, el primero). «¿Pasan los Judíos de Huelva por Puerto?» decía «No veo», porque Puerto, Vázquez Limón y José Nogales solo están en la columna de su cruz de guía.
 - **Ahora:** `datosCunao` (`site/build.mjs`) guarda en `o` los otros tramos de la fuente, solo con los sitios que no están en el principal (sin salida, entrada ni templo): `[tramo, [[hora, lugar, exacta], …]]`.
