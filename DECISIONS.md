@@ -1,5 +1,45 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · /app/v1/: arreglos de la revisión, ronda 1 (auditoría de datos: NO APTO; rama `app-v1-30nov`)
+- **El bloqueante: `hermandades.json` publicaba en `bandas` relaciones que la web no enseña, y 3 eran falsas.**
+  - **Qué pasaba:** `bandas` llevaba los `bandas_slugs` de las 308 fichas. La web solo enseña esas bandas cuando la hermandad no tiene acompañamiento: `pageHerm()` (ficha y `/musica/`), `datosMenu()` y `datosCunao()`. En las 236 fichas con acompañamiento había 21 relaciones que no están en él. 18 salen en la página de la banda («Dónde sale»). Las otras 3 no salen en ninguna parte de la web y son falsas, porque `tools/build-data.js` une la banda solo por el nombre, sin la localidad:
+    - El Cautivo (Huelva) y La Esperanza (Huelva) → la BCT Cristo de la Expiración **de Jaén** (su música dice la de Huelva).
+    - El Nazareno (Huelva) → la BCT Nuestro Padre Jesús Nazareno **de Arahal** (su música dice «(propia)», la de Huelva).
+  - **Qué se ha hecho:** `bandas` va solo en las hermandades sin acompañamiento, con la misma regla que la web: `bandas: h.acompanamiento ? undefined : …`. Con acompañamiento, la app saca las bandas de `acompanamiento.pasos[].bandas[].slug`, como la web.
+  - **Medido:** ninguna hermandad lleva ya `bandas` junto a `acompanamiento` (antes, 215). De 509 relaciones quedan 53, en 31 hermandades: las que la web enseña en «Bandas en Ocho Capitales». `hermandades.json` pasa de 1.635,4 / 348,5 KB a 1.606,0 / 345,6 KB (sin comprimir / gzip -9 de Node): con acompañamiento, `bandas` repetía además todas las bandas del acompañamiento. La comprobación de la auditoría (`herm-vs-web.mjs`) da 0 diferencias (antes, 21).
+  - **La red de seguridad lo vigila:** `tools/comprobar-app-v1.mjs` falla si una hermandad lleva `bandas` junto a `acompanamiento`, o una banda que no está en `bandas.json`.
+  - **Sin tocar, para Marchas y la base de datos:** la causa de fondo, en `tools/build-data.js` (`bandBySlugName`, hacia la línea 431). Une `h.bandas` por el nombre en minúsculas, y con 7 nombres repetidos en varias localidades gana la última. Habría que unir por nombre y localidad, como `bandKey` unas líneas más abajo. Cambia lo que enseña la web, y no es de esta rama.
+  - **Lo mismo, a la vista en la web (para Marchas):** en Cádiz, 6 relaciones de hermandades sin acompañamiento van a una banda con el nombre repetido en otra localidad. La web y la app las enseñan. 4 no salen en el «Dónde sale» de esa banda, y son las más dudosas:
+    - La Borriquita → BM Nuestra Señora del Carmen (Prado del Rey);
+    - Humildad y Paciencia → BCT Nuestra Señora del Rosario (Linares) y BM Nuestro Padre Jesús Nazareno (San Fernando);
+    - La Columna → BCT Nuestra Señora del Rosario (Linares).
+    No se han quitado de la app: la app enseña lo que enseña la web, y sin la fuente no se puede decir cuál es la buena. Se apunta para Marchas.
+- **Menores arreglados:**
+  - **Textos en una línea:** tres «tipo» de marchas traen un retorno de carro del catálogo (`costaleros-del-cielo-javier-perianez-vega`, `buleria-en-san-roman-jose-pavon-moreno` y `sagradas-vestiduras-antonio-velasco-rodriguez`). El autor del escudo de Montesión (Sevilla), que viene de Commons, trae saltos de línea. En el HTML no se notan, porque el navegador los junta en un espacio; en la app saldrían como saltos. `unaLinea()` los junta igual en `marchas.json` (también en el arreglo de cada banda del repertorio) y en los créditos de las fotos. «Marcha para para Banda de Música» sigue con el «para» repetido, igual que en la web: eso es del catálogo, para Marchas.
+  - **La comprobación de partituras, más precisa:** antes buscaba «partitur» y «Biblioteca Nacional» en todos los textos de las marchas. Una marcha llamada «Partitura de…» (en `bandas.json` ya hay discos con ese nombre) habría parado la publicación de toda la web. Ahora mira solo donde puede ir una cita:
+    - en `marchas-fuentes.json`, el rótulo, el enlace y lo que aporta cada fuente, y que cada marcha solo lleve `f` y `nota`;
+    - en `marchas.json`, que solo vayan las claves de la ficha ligera (ni la lista `partituras` ni otra del catálogo) y ningún enlace a `bne.es`.
+    Falla también si un texto de `marchas.json` lleva saltos de línea.
+- **Medido, para que decida Pablo (la Biblioteca Nacional):** la web cita la BNE en 120 marchas; la app no la cita. Comparadas las líneas «Fuentes» de la web (`acerca/fuentes/marchas/`) con `marchas-fuentes.json`:
+  - **34 marchas** se quedan en la app sin ninguna fuente de su título y su compositor.
+  - **7 dedicatorias** se quedan sin fuente, porque la BNE era la única: `resurexit-jacobo-ferrer-cortell`, `sant-vicent-en-lliria-miguel-torres-castellano`, `m-stma-del-subterraneo-p-gamez-laserna`, `madre-de-los-desamparados-j-albero`, `amparo-jose-albero-frances`, `i-centenario-de-las-penas-jose-albero-frances` y `encrucijada-jose-salazar-rodriguez`.
+  - Tres de esas dedicatorias arrastran además texto de la ficha del catálogo, como «Duración aproximada: 9 minutos y 35 segundos». Dos acaban en «Banda» cortado.
+  - **Las salidas:** volver a citar la BNE como catálogo, sin la línea de la partitura; vaciar esos campos en la app; o citarlos como «Archivo interno». Hasta que Pablo decida, la app los enseña sin fuente.
+- **Visto y dejado como está, con datos:**
+  - **`agenda.json` lleva todas las URL de fuente de cada acto**, y la página del calendario enlaza solo la primera. No es un dato oculto: los `.ics` publicados (`agenda*.ics`, `build.mjs` hacia la línea 1799) llevan todas las URL en la descripción («Fuente: medio url · medio url»). Hoy ningún acto de la ventana de 120 días tiene más de una fuente.
+  - **La música de Almería sin fuente en erCuñao** («… (Acompañamiento oficial 2026)», de `almeria-musica-2026.json`): está en `site/dist/data/cunao/h/*-almeria.json` por `if (h.musica) l.push('Música: ' + h.musica)` en `datosCunao()`. Sale en 17 archivos de erCuñao. Es de la web, no del paquete: ni `hermandades.json` ni el HTML de las fichas la llevan. Para coordinación.
+  - **Sin tocar, porque no son del paquete:**
+    - «Lágrimas de Aniversario», con texto de YouTube mal partido: es de Marchas.
+    - Los posibles duplicados por versión («Cádiz Cofrade», el «Requiem» de Puelles y «Al Cielo el Rey de Triana»): los decide Marchas.
+    - `http://www.pasoyesperanza.es`, que redirige a un https con el certificado mal: es el dato de la banda, y ya estaba en la web.
+- **Comprobado:**
+  - Compilado con la orden del encargo. Los 15.790 archivos fuera de `app/` son idénticos a la compilación anterior, salvo la hora de los `.ics` (DTSTAMP): la web no cambia.
+  - En el paquete solo cambian `hermandades.json`, `marchas.json` y el manifiesto: la versión pasa de 6127edc5e994 a 4fd2327309b4.
+  - `tools/comprobar-app-v1.mjs` acierta en 15 casos, 2 buenos y 13 malos:
+    - da 0 con el paquete bueno, y también con una marcha «Partitura de Pasión» con lugar «Biblioteca Nacional»;
+    - da 1 con cada caso malo: una fuente «Partituras de la banda», una «Biblioteca Nacional de España» sin enlace, un enlace a `datos.bne.es` con otro rótulo, una fuente que aporta «partitura», la clave `partituras` en cualquiera de los dos archivos, un enlace a `bne.es` en una dedicatoria, un retorno de carro en «tipo», `bandas` con `acompanamiento`, una banda que no existe, marchas sin `perezoso`, un `vt` fuera de rango y una noticia en `buscar.json`.
+  - La red de seguridad entera da 0.
+
 ## 2026-11-30 · /app/v1/: segunda entrega (bandas, imagineros, marchas, sus fuentes y los dos índices de Buscar; rama `app-v1-30nov`)
 - **Qué:** el paso 2 de 2 de `APP-V1-DATOS.md` (§1.6 y §1.7), en un commit aparte del plan mínimo (Pablo, pregunta 28). Seis archivos más en `/app/v1/`, que pasa de 22 a 28 con el manifiesto:
   - `bandas.json` e `imagineros.json`, que la app baja siempre;
@@ -23,7 +63,7 @@
   - Fuera también **la Biblioteca Nacional**: la fuente `bne` («Biblioteca Nacional de España», cuyas fichas de marchas son de partituras, en `datos.bne.es`) y la lista `partituras` de la ficha, que la web enlaza con el rótulo «partitura». Son 120 marchas. La web sí las cita: se apunta para Pablo.
   - En 34 de esas marchas, la BNE (o la partitura) es la única fuente, y en la app salen sin ninguna línea «Fuentes». Es lo mismo que hace la web con los datos que salen de la partitura de la banda.
   - «Archivo interno» (Pablo, 13-nov: la fuente que se muestra cuando el dato sale de la partitura) aún no está en la web; cuando Marchas lo ponga en `lineasFuentesM()`, entrará solo en la app.
-  - La red de seguridad lo vigila: falla si en `marchas.json` o `marchas-fuentes.json` aparece «partitura», «Biblioteca Nacional» o `bne.es`, en cualquier texto, clave o enlace.
+  - La red de seguridad lo vigila: falla si en `marchas.json` o `marchas-fuentes.json` aparece «partitura», «Biblioteca Nacional» o `bne.es`, en cualquier texto, clave o enlace. (Cambiado en la ronda 1: solo donde puede ir una cita; ver arriba.)
 - **Dónde se aparta de la especificación, y por qué:**
   - `bandas.acompana` va sin `n` (está en `hermandades.json`) ni `fuente`, y la banda sin `localidadFuente`: la página de la banda no enseña ninguna de las dos fuentes.
   - `marchas-fuentes.json` lleva las líneas que pinta la web, no los campos, las direcciones y la tabla de fuentes en bruto: así el rótulo y el orden son los de la web y no puede colarse una fuente oculta.
