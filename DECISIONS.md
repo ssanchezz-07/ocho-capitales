@@ -23,6 +23,19 @@
   - compartir `enTramo` de `calle.js` con `site.js` en el navegador: `calle.js` solo se carga en «En la calle» y `site.js` en todas las páginas;
   - simular la hora con el reloj falso de Playwright (`page.clock`): vale para las pruebas, pero no para mirarlo en un iPhone de verdad.
 
+## 2026-11-30 · «Enciende la vela»: la vuelta con Atrás y el iPhone SE con las barras de Safari
+- **Atrás (caché de ida y vuelta, bfcache):** portada → vela encendida → «Fechas y qué traerá cada capital» → «Próxima» → Atrás.
+  - **Antes:** la calle de la portada seguía donde se quedó al irse (a 390×844, 3,0 s de camino por detrás de «Próxima»), con la frase de entonces, y durante la transición se veían dos calles de distinto tamaño, una encima de otra.
+  - **Ahora** sigue por donde iba «Próxima» (la misma frase y la misma calle), y la transición encaja las dos escenas por abajo a la izquierda, como a la ida (`acerca`, `.oc-vela-vt`). Medido: la portada vuelve a 4.311 ms de camino, frente a 3.808 en «Próxima» medio segundo antes.
+  - Las dos escenas guardan dónde van mientras andan (cada 0,2 s, con las frases, y al pararse), no solo al irse: al volver con Atrás, Chrome enseña la portada **antes** de que «Próxima» reciba su `pagehide`, y lo que se guardaba ahí llegaba tarde (lo leía la portada con el dato de la ida). Si seguía andando, a lo guardado se suma lo que ha pasado.
+  - **Atrás sin esa caché** (la portada se vuelve a cargar; así vuelve el WebKit de las pruebas, y puede hacerlo Safari): antes, la vela volvía a estar apagada; ahora, si se llega de «Próxima» andando (hace menos de 15 s), la vela ya está encendida, los textos puestos y la calle sigue por donde iba.
+  - Una vela que no se llegó a encender se queda apagada al volver.
+- **iPhone SE con las barras de Safari (375×548):** entre la cabecera y la barra quedan 443 px (403 en «Próxima», con las migas), y la escena medía al menos 560 (520).
+  - **Antes:** el suelo quedaba 117 px detrás de la barra de pestañas y los pies del nazareno, 72 (en «Próxima», 82).
+  - **Ahora**, con menos de 560 px libres (ventana de menos de 666 px de alto, hasta 700 de ancho), la escena mide lo que queda libre y los textos se aprietan: van más arriba (a 24 px), la frase a 15 px, el título a 46 y la cifra a 50. Ocupan unos 300 px en vez de 388. La calle sigue empezando debajo del botón y no pasa del tamaño que tiene a 375×667. A 375×548: el suelo 1 px por encima de la barra, los pies a 38 px (en «Próxima», a 28). La calle es más pequeña (0,66 y 0,48 px por unidad, frente a 0,80 y 0,62 a 375×667).
+  - De 666 px de alto para arriba no cambia nada (375×667, 390×844 y 430×932 miden lo mismo que antes).
+- **Descartado:** que los textos pisen la calle en pantallas bajas (las fachadas son claras de día y el texto no se leería); que la portada bloquee el primer pintado hasta que llegue `vela.js` al volver sin caché (la portada se pintaría más tarde para todos).
+
 ## 2026-11-28 · Web: el icono nuevo, el mismo que el de la app («muestra 2» del sobremesa)
 - **Qué:** terciopelo oscuro con un brillo arriba a la izquierda y la estrella dorada en relieve, sin el galón circular. Pablo lo aprobó en el chat del sobremesa («Si hazlo»), y el sobremesa lo pone en la app. La web lleva el mismo.
 - **De dónde:** el icono de 1024 px de la app (opaco), del lienzo del sobremesa (artifact «Cartas y sobres de Ocho Capitales», recurso 3fa81f16e7aaf9796d053e9868af8e05).
