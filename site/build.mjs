@@ -2641,7 +2641,7 @@ function pageSedes(c, datos, ex, ss) {
     <button type="button" data-sd-zoom="0.6" aria-label="Acercar"><span aria-hidden="true">+</span></button>
     <button type="button" data-sd-zoom="1.6" aria-label="Alejar"><span aria-hidden="true">−</span></button>
   </div>
-  <div class="oc-sd-ley" id="sd-ley" data-sd-ley-caja role="dialog" aria-labelledby="sd-ley-t" hidden><p class="oc-sd-ley-t" id="sd-ley-t">Cómo leer el plano</p><ul>${ley}</ul></div>
+  <div class="oc-sd-ley" id="sd-ley" data-sd-ley-caja hidden><p class="oc-sd-ley-t">Cómo leer el plano</p><ul>${ley}</ul></div>
   <p class="oc-sd-aviso" data-sd-aviso role="status" aria-live="polite"></p>
   <div class="oc-sd-mapa" data-sd-mapa></div>
 </section>

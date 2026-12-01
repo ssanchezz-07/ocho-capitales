@@ -63,7 +63,7 @@
   var pulgar = $('.oc-sd-pulgar'), leyB = $('[data-sd-ley]'), leyC = $('[data-sd-ley-caja]'), avisoEl = $('[data-sd-aviso]');
   var capB = $('[data-sd-capital]'), capL = $('[data-sd-capitales]');
   // «ancho»: la hoja es un panel fijo (ordenador, o móvil en horizontal); «medio»: tarjeta a la izquierda (tableta)
-  var ancho = matchMedia('(min-width: 900px), (min-width: 600px) and (max-height: 520px)'), medio = matchMedia('(min-width: 600px)');
+  var ancho = matchMedia('(min-width: 900px), (min-width: 560px) and (max-height: 520px)'), medio = matchMedia('(min-width: 600px)');
   var estado = 'plegada', D = null, plano = null, porSlug = {}, pendiente = null, volverA = null;
   var setInert = function (el, si) { if (si) el.setAttribute('inert', ''); else el.removeAttribute('inert'); };
 
@@ -79,28 +79,73 @@
     sec.classList.toggle('is-letra-grande', fs >= 20.8);
     var sb = sec.getBoundingClientRect(), bb = barra.getBoundingClientRect();
     barraB = Math.round(bb.bottom - sb.top); sec.style.setProperty('--sd-barra-b', (ancho.matches ? 0 : barraB) + 'px');
-    sec.style.setProperty('--sd-plegada', plegada() + 'px');
-    visible();
+    // con el panel fijo, la hoja empieza donde acaba la barra (con letra grande, o en el iPhone SE en horizontal, la barra crece)
+    sec.style.setProperty('--sd-cab', Math.ceil(bb.height) + 'px');
+    medirPlegada(); visible(); ajustarHoja();
   }
-  // lo que asoma la hoja plegada: su cabecera y el filete de arriba
-  var plegada = function () { return tirador.offsetHeight + hoja.clientTop; };
+  // lo que asoma la hoja plegada: su cabecera entera y el filete de arriba. Desplegada, la cabecera se encoge (solo las cifras), así
+  // que se mide con la hoja plegada (o con la de sede, que tiene la cabecera entera) y se guarda
+  var hPleg = 0;
+  function medirPlegada() {
+    if (estado === 'desplegada' && hPleg) return;
+    hPleg = tirador.offsetHeight + hoja.clientTop; sec.style.setProperty('--sd-plegada', hPleg + 'px');
+  }
+  var plegada = function () { return hPleg || tirador.offsetHeight + hoja.clientTop; };
   // cuánto tapa ahora la hoja por abajo (la atribución y la columna del pulgar van pegadas a ella)
   function visible(px) {
     var v = 0;
     if (!ancho.matches) v = px != null ? px : estado === 'sede' ? ficha.offsetHeight : estado === 'desplegada' ? hoja.offsetHeight : plegada();
     sec.style.setProperty('--sd-visible', Math.round(v) + 'px');
-    // la columna del pulgar, solo si cabe entre la barra (y el chip) y la hoja
-    var libre = sec.clientHeight - v - barraB - 64;
-    sec.classList.toggle('sin-pulgar', !ancho.matches && !medio.matches && (estado === 'desplegada' || libre < pulgar.offsetHeight));
+    colocarPulgar(v, px != null);
+  }
+  // La columna del pulgar («i», dónde estoy, + y −), entre la barra y la hoja. Si entera no cabe, en dos por dos y, si no, en fila:
+  // nunca se esconde con la hoja plegada (en pantallas bajas o con letra grande se quedaba sin «Cómo leer el plano»). Si se cruzaría
+  // con la atribución de OpenStreetMap, va por encima de ella. Mientras se arrastra la hoja no cambia de forma: solo se aparta si no cabe.
+  var MODOS = [['', 50, 194], ['rejilla', 98, 98], ['fila', 194, 50]], pulgarModo = '', pulgarB = 12;
+  function colocarPulgar(v, arrastrando) {
+    var movil = !ancho.matches && !medio.matches, sin = movil && estado === 'desplegada', mas = $('.oc-pl-mas', mapaEl), choca = false;
+    if (movil && !sin) {
+      var osm = $('.oc-pl-osm', mapaEl), W = sec.clientWidth, H = sec.clientHeight, der = parseFloat(getComputedStyle(pulgar).right) || 12;
+      var libre = H - v - barraB - 8, oR = osm ? osm.offsetLeft + osm.offsetWidth : 0, oH = osm ? osm.offsetHeight + 8 : 0;
+      var cabe = function (m) { var x = W - der - m[1], b = osm && x < oR + 8 ? oH + 8 : 12; return m[2] + b <= libre ? b : -1; };
+      if (arrastrando) { var m0 = MODOS.filter(function (m) { return m[0] === pulgarModo; })[0]; sin = cabe(m0) < 0; }
+      else {
+        sin = true;
+        for (var i = 0; i < MODOS.length; i++) { var b = cabe(MODOS[i]); if (b >= 0) { pulgarModo = MODOS[i][0]; pulgarB = b; sin = false; break; } }
+      }
+      // el chip «+N más lejos» (arriba a la izquierda) solo se aparta si la columna, en fila, llega hasta él
+      var mm = MODOS.filter(function (m) { return m[0] === pulgarModo; })[0], px0 = W - der - mm[1], py0 = H - v - pulgarB - mm[2];
+      choca = !sin && px0 < 12 + (mas && !mas.hidden ? mas.offsetWidth : 140) + 8 && py0 < barraB + 60;
+    } else if (!movil) { pulgarModo = ''; pulgarB = 12; }
+    if (pulgarModo) sec.setAttribute('data-pulgar', pulgarModo); else sec.removeAttribute('data-pulgar');
+    sec.style.setProperty('--sd-pulgar-b', pulgarB + 'px'); sec.style.setProperty('--sd-pulgar-w', (MODOS.filter(function (m) { return m[0] === pulgarModo; })[0][1] - 2) + 'px');
+    sec.classList.toggle('sin-pulgar', sin); sec.classList.toggle('sin-mas', choca);
+  }
+  // Desplegada: si entre la cabecera (ya encogida) y el pie no caben el buscador, «Semana Santa» y unas tres filas, se desliza la
+  // hoja entera (pantallas bajas, letra grande), como en el móvil en horizontal
+  function ajustarHoja() {
+    var si = false;
+    if (!ancho.matches && estado === 'desplegada') {
+      var lista = $('[data-sd-lista]'), li = $('.oc-sd-lista > li:not([hidden])') || $('.oc-sd-lista > li');
+      var antes = lista.getBoundingClientRect().top - cuerpo.getBoundingClientRect().top + (sec.classList.contains('is-hoja-entera') ? 0 : cuerpo.scrollTop);
+      si = hoja.clientHeight - tirador.offsetHeight < antes + 3 * (li ? li.offsetHeight : 68);
+    }
+    if (!si && sec.classList.contains('is-hoja-entera')) hoja.scrollTop = 0;
+    sec.classList.toggle('is-hoja-entera', si);
   }
   // la parte del plano que se ve (para encuadrar y para acercarse a un grupo de sedes)
   function margenes() {
     if (ancho.matches) return { arriba: 76, abajo: 44, izq: 28, der: 84 };
     var v = parseFloat(sec.style.getPropertyValue('--sd-visible')) || plegada();
-    return { arriba: barraB + 60, abajo: v + 40, izq: 20, der: medio.matches ? 84 : 76 };
+    if (medio.matches) return { arriba: barraB + 60, abajo: v + 40, izq: 20, der: 84 };
+    // con la columna en fila, el plano libre acaba encima de ella; en dos por dos, a su izquierda
+    if (pulgarModo === 'fila') return { arriba: barraB + 60, abajo: v + pulgarB + 62, izq: 20, der: 20 };
+    return { arriba: barraB + 60, abajo: v + 40, izq: 20, der: pulgarModo === 'rejilla' ? 126 : 76 };
   }
 
   function ponerEstado(e) {
+    // el panel fijo (ordenador, móvil en horizontal) no tiene dos alturas: si se gira el móvil con la lista desplegada, queda «plegada»
+    if (ancho.matches && e === 'desplegada') e = 'plegada';
     var antes = estado; estado = e; sec.setAttribute('data-estado', e);
     abrirB.setAttribute('aria-expanded', e === 'desplegada' ? 'true' : 'false');
     verT.textContent = e === 'desplegada' ? 'Ocultar lista' : 'Ver lista';
@@ -108,7 +153,10 @@
     setInert(hoja, e === 'sede'); setInert(ficha, e !== 'sede');
     // al plegar, el foco no se queda dentro de la lista escondida
     if (antes === 'desplegada' && e === 'plegada' && cuerpo.contains(document.activeElement)) abrirB.focus({ preventScroll: true });
-    visible();
+    // al dejar de estar desplegada, la cabecera vuelve a ser entera: se mide ya (antes del primer fotograma de la animación) y la hoja
+    // que se deslizaba entera vuelve arriba
+    if (e !== 'desplegada') { medirPlegada(); hoja.scrollTop = 0; }
+    ajustarHoja(); visible();
   }
   var noClick = 0;
   abrirB.addEventListener('click', function () { if (performance.now() - noClick < 350) return; cerrarCajas(); ponerEstado(estado === 'desplegada' ? 'plegada' : 'desplegada'); });
@@ -146,7 +194,10 @@
   // ---------- cuenta atrás, en hora de Madrid: «N días», «Mañana» y «Hoy» ----------
   function cuenta() {
     var c = $('[data-sd-cuenta]'); if (!c) return;
-    var n = Math.max(0, Math.round((dia(c.getAttribute('data-ramos')) - hoyMs()) / 864e5)), pal = n > 1 ? String(n) : n === 1 ? 'Mañana' : 'Hoy';
+    // una página de antes de Semana Santa vista después (sin la compilación de ese día): la fecha ya ha pasado y no se cuenta nada
+    // (antes decía «Hoy · Domingo de Ramos»)
+    var n0 = Math.round((dia(c.getAttribute('data-ramos')) - hoyMs()) / 864e5); c.hidden = n0 < 0;
+    var n = Math.max(0, n0), pal = n > 1 ? String(n) : n === 1 ? 'Mañana' : 'Hoy';
     $('[data-sd-num]', c).textContent = pal; $('[data-sd-uni]', c).hidden = n <= 1; c.classList.toggle('is-palabra', n <= 1);
     var co = $('[data-sd-corta]', c); co.textContent = co.textContent.replace(/^[^·]*·/, (n > 1 ? n + ' días' : pal) + ' ·');
     // salidas extraordinarias: fuera las que ya han pasado; hoy y mañana, dicho así
@@ -230,7 +281,7 @@
     if (a && document.contains(a) && !a.closest('[inert]')) a.focus({ preventScroll: true }); else abrirB.focus({ preventScroll: true });
   }
   $('[data-sd-cerrar]').addEventListener('click', cerrarFicha);
-  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { sec.style.setProperty('--sd-plegada', plegada() + 'px'); if (!sec.classList.contains('is-arrastrando')) visible(); }); ro.observe(tirador); ro.observe(ficha); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { if (sec.classList.contains('is-arrastrando')) return; medirPlegada(); ajustarHoja(); visible(); }); ro.observe(tirador); ro.observe(ficha); }
 
   // una fila de la lista: la hoja baja, el plano va a la sede y se abre su hoja
   $('[data-sd-lista]').addEventListener('click', function (e) {
@@ -256,10 +307,22 @@
   // «Cómo leer el plano» y el selector de capital: cajas pequeñas que se cierran al tocar fuera o con Escape
   function cerrarCajas(salvo) {
     if (salvo !== leyC && !leyC.hidden) { leyC.hidden = true; leyB.setAttribute('aria-expanded', 'false'); }
-    if (salvo !== capL && capL.classList.contains('is-on')) { capL.classList.remove('is-on'); capB.setAttribute('aria-expanded', 'false'); }
+    if (salvo !== capL && capL.classList.contains('is-on')) { capL.classList.remove('is-on'); capB.setAttribute('aria-expanded', 'false'); sec.classList.remove('con-capitales'); }
   }
-  leyB.addEventListener('click', function () { var abrir = leyC.hidden; cerrarCajas(leyC); leyC.hidden = !abrir; leyB.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
-  capB.addEventListener('click', function () { var abrir = !capL.classList.contains('is-on'); cerrarCajas(capL); capL.classList.toggle('is-on', abrir); capB.setAttribute('aria-expanded', abrir ? 'true' : 'false'); if (abrir) { var a = $('a[aria-current]', capL) || $('a', capL); if (a) a.focus({ preventScroll: true }); } });
+  leyB.addEventListener('click', function () {
+    var abrir = leyC.hidden; cerrarCajas(leyC); leyC.hidden = !abrir; leyB.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    // en el móvil, junto a la columna si cabe entera; si no (columna en dos por dos o en fila, poco plano), una tarjeta bajo la barra
+    if (abrir) { sec.classList.remove('ley-arriba'); if (!ancho.matches && !medio.matches && (pulgarModo || leyC.scrollHeight > leyC.clientHeight + 1)) sec.classList.add('ley-arriba'); }
+  });
+  // el selector de capital: la barra sube por encima de las hojas mientras está abierto; en el móvil la lista se pliega; si las ocho no
+  // caben en una columna en el alto que hay, van en dos
+  capB.addEventListener('click', function () {
+    var abrir = !capL.classList.contains('is-on'); cerrarCajas(capL);
+    if (abrir && !ancho.matches && estado === 'desplegada') ponerEstado('plegada');
+    if (abrir) { var alto = Math.max(150, sec.clientHeight - barraB - 16); capL.style.maxHeight = alto + 'px'; capL.classList.toggle('is-dos', alto < capL.children.length * 48 + 14); }
+    capL.classList.toggle('is-on', abrir); sec.classList.toggle('con-capitales', abrir); capB.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    if (abrir) { var a = $('a[aria-current]', capL) || $('a', capL); if (a) a.focus({ preventScroll: true }); }
+  });
   // elegir aquí es elegir en toda la web (el mismo estado que el chip de la cabecera, las banderas y los filtros)
   capL.addEventListener('click', function (e) { var a = e.target.closest('a[data-slug]'); if (a) try { localStorage.setItem('oc-city', a.getAttribute('data-slug')); } catch (er) { } });
   document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.oc-sd-ley, [data-sd-ley], .oc-sd-capitales, [data-sd-capital]')) cerrarCajas(); });
@@ -276,27 +339,38 @@
     var ac = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ac) ac.abort(); }, ms);
     return fetch(url, ac ? { signal: ac.signal } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
   }
+  // Un fallo al pedir los datos (sin conexión, el servidor) y uno al pintar el plano (un error de código) no son lo mismo, pero los dos
+  // dejan el aviso para reintentar y los dos se apuntan en la consola: así la prueba de humo de la red de seguridad los ve (antes se
+  // tragaba cualquier error de empezar() y la pantalla se quedaba sin sedes, en silencio)
+  function fallo(e, reintento) {
+    mapaEl.removeAttribute('aria-busy');
+    if (window.console) console.error('Plano de sedes: ' + (e && e.message || e), e);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'oc-calle-reintentar';
+    b.textContent = navigator.onLine === false ? 'Sin conexión. Toca para volver a intentarlo.' : 'No se ha podido cargar el plano. Toca para volver a intentarlo.';
+    b.addEventListener('click', function () { cargar(true); }); mapaEl.appendChild(b); if (reintento) b.focus({ preventScroll: true });
+  }
   function cargar(reintento) {
     var viejo = $('.oc-calle-reintentar', mapaEl); if (viejo) viejo.remove();
     mapaEl.setAttribute('aria-busy', 'true');
     pedir(sec.getAttribute('data-sedes'), 30000).then(function (j) {
       mapaEl.removeAttribute('aria-busy');
-      if (!window.OCPlano) throw new Error('plano');
-      D = j; empezar();
-    }).catch(function () {
-      mapaEl.removeAttribute('aria-busy');
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'oc-calle-reintentar';
-      b.textContent = navigator.onLine === false ? 'Sin conexión. Toca para volver a intentarlo.' : 'No se ha podido cargar el plano. Toca para volver a intentarlo.';
-      b.addEventListener('click', function () { cargar(true); }); mapaEl.appendChild(b); if (reintento) b.focus({ preventScroll: true });
-    });
+      if (!window.OCPlano) return fallo(new Error('no ha cargado assets/plano.js'), reintento);
+      D = j;
+      // si falla a medias, se deja limpio para que el reintento empiece de cero
+      try { empezar(); } catch (e) { plano = null; porSlug = {}; mapaEl.textContent = ''; fallo(e, reintento); }
+    }, function (e) { fallo(e, reintento); });
   }
   function alTocar(hs, s) { abrirFicha(hs, s, s && s.g); }
   function empezar() {
     if (plano) return;
     (D.sedes || []).forEach(function (h) { porSlug[h.s] = h; });
     plano = OCPlano.Plano(mapaEl, D, { color: D.color, margenes: margenes, pantalla: true });
+    // un grupo con nombre y no una imagen: dentro van las sedes, que son botones (dentro de una imagen, VoiceOver puede no leerlas)
+    plano.svg.setAttribute('role', 'group');
     plano.svg.setAttribute('aria-label', 'Plano de ' + D.nombre + ' con las sedes de sus hermandades');
     plano.ponerSedes(D.sedes || [], alTocar); plano.verSedes(true);
+    // ya está la atribución: la columna del pulgar se coloca sabiendo cuánto ocupa
+    visible();
     plano.encuadrarSedes(0, margenes());
     // ?h=<hermandad> abre su sede (y una fila tocada antes de que llegaran los datos, también)
     var hq = q.get('h');
@@ -309,7 +383,7 @@
   medir(); ponerEstado('plegada');
   var tMed = 0;
   addEventListener('resize', function () { cancelAnimationFrame(tMed); tMed = requestAnimationFrame(medir); });
-  var alCambiar = function () { cerrarCajas(); ponerEstado(estado); medir(); if (plano) plano.encuadrarSedes(0, margenes()); };
+  var alCambiar = function () { cerrarCajas(); sec.classList.remove('ley-arriba'); ponerEstado(estado); medir(); if (plano) plano.encuadrarSedes(0, margenes()); };
   if (ancho.addEventListener) { ancho.addEventListener('change', alCambiar); medio.addEventListener('change', alCambiar); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
   // la fecha cambia a medianoche: la cuenta atrás se corrige al volver a la pestaña

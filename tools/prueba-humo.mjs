@@ -1,6 +1,7 @@
 // Ocho Capitales · red de seguridad: prueba de humo con un navegador de verdad (Playwright, Chromium).
 // Abre portada, Hoy, Noticias, una hermandad, una marcha, Buscar y el plano de Málaga a 390 y 1440 px y falla (código 1) si
-// una página no responde 200, si hay errores de JavaScript o de recursos de la propia web, o si algo se sale por los lados.
+// una página no responde 200, si hay errores de JavaScript o de recursos de la propia web, si algo se sale por los lados o si el
+// plano de Málaga no llega a pintarse (con sus sedes, fuera de Semana Santa).
 // Los fallos de sitios ajenos (fotos de los medios, por ejemplo) no cuentan: no dependen de nosotros.
 // Uso: node tools/prueba-humo.mjs <dirección base, p. ej. http://localhost:8080/ o https://ocho-capitales.pages.dev/>
 // Playwright: el del proyecto o el de la carpeta PLAYWRIGHT_DIR (en GitHub Actions se instala aparte, sin tocar package.json).
@@ -124,6 +125,22 @@ try {
     } catch (e) { err.push('erCuñao no se abre o no contesta: ' + String(e.message || e).slice(0, 100)); }
     return err;
   }
+  // El plano de «En la calle» (Málaga) se tiene que pintar de verdad: sin el aviso de reintentar y, fuera de Semana Santa (la pantalla
+  // de las sedes, casi todo el año), con alguna sede en el plano. Un error al pintarlo deja el aviso y la página sigue respondiendo 200:
+  // sin esto, la prueba pasaba con el plano roto (revisión del 1-dic). Se mira cada 250 ms (la CSP no deja evaluar texto como código).
+  async function pruebaPlano(p) {
+    const t = Date.now(); let v = null;
+    while (Date.now() - t < 20000) {
+      v = await p.evaluate(() => ({ aviso: !!document.querySelector('.oc-calle-reintentar'), sd: !!document.querySelector('.oc-sd'), sedes: document.querySelectorAll('.oc-sd .oc-pl-sede').length, ocupado: !!document.querySelector('main [aria-busy="true"]') })).catch(() => null);
+      if (v && (v.aviso || (v.sd ? v.sedes > 0 : !v.ocupado))) break;
+      await p.waitForTimeout(250);
+    }
+    if (!v) return ['no se puede leer el plano'];
+    if (v.aviso) return ['el plano no se pinta: sale el aviso «No se ha podido cargar el plano»'];
+    if (v.sd && !v.sedes) return ['el plano de sedes se queda sin ninguna sede en 20 s'];
+    if (!v.sd && v.ocupado) return ['el plano de recorridos no termina de cargar en 20 s'];
+    return [];
+  }
   for (const ancho of [390, 1440]) {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 844 : 900 }, serviceWorkers: 'block' });
     // la entrada animada de la portada sale una vez por sesión: aquí se da por vista para medir la web en sí
@@ -145,6 +162,7 @@ try {
       if (estado && estado !== 200) errores.push('estado HTTP ' + estado);
       const desborda = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).catch(() => 0);
       if (desborda > 1) errores.push(`se sale ${desborda}px por los lados`);
+      if (nombre === 'Plano de Málaga' && estado === 200) for (const e of await pruebaPlano(p)) errores.push(e);
       if (ancho === 390 && estado === 200) for (const e of await soltura(p, nombre)) errores.push(e);
       // el filtro de Marchas, con una batería de búsquedas reales (tools/prueba-buscador.mjs); a 1440 px, que va más deprisa
       if (ancho === 1440 && nombre === 'Marchas' && estado === 200) for (const e of await pruebaBuscador(p, BASE)) errores.push(e);

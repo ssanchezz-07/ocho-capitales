@@ -7,8 +7,9 @@
 html:has(.oc-sd), html:has(.oc-sd) body { overflow: hidden; overscroll-behavior: none; }
 html:has(.oc-sd) { scrollbar-gutter: auto; } /* sin hueco de barra de desplazamiento a la derecha del plano */
 html:has(.oc-sd) .oc-footer, html:has(.oc-sd) .oc-crumbs, html:has(.oc-sd) .oc-arriba { display: none !important; }
-/* erCuñao se esconde con el plano a la vista, como en la ciudad de la portada (.oc-en-ciudad) */
-html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
+/* erCuñao se esconde con el plano a la vista, como en la ciudad de la portada (.oc-en-ciudad). Y el chip «Tu capital» de la cabecera,
+   como en la portada: aquí el selector de capital es «● SEVILLA ▾», que además la guarda para toda la web (dos selectores liaban) */
+html:has(.oc-sd) .oc-cunao-btn, html:has(.oc-sd) .oc-citychip { display: none !important; }
 .oc-sd {
   --sd-plegada: 176px; --sd-visible: var(--sd-plegada); --sd-barra-b: 80px;
   --sd-terciopelo: #1c0e2a; --sd-hoja-t: 320ms;
@@ -30,7 +31,10 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 .oc-sd .oc-c-costa { stroke: rgb(160 192 246 / .75); }
 .oc-sd .oc-c-parque { fill: rgb(104 168 116 / .3); }
 .oc-sd .oc-c-plaza { fill: rgb(226 210 248 / .18); stroke: rgb(226 210 248 / .3); }
-.oc-sd .oc-pl-sede-nom { font-size: 12px; }
+.oc-sd .oc-pl-sede-nom, .oc-sd .oc-pl-calle-n { font-size: 12px; }
+/* el aviso de fallo del plano: blanco sobre el velo (la regla de los botones de aquí le quitaba el color) y en la parte del plano que se
+   ve, sin meterse bajo la barra, la hoja ni la columna del pulgar */
+.oc-sd .oc-calle-reintentar { color: #fff; font: 500 1rem/1.4 var(--sans); padding: calc(var(--sd-barra-b) + 16px) calc(var(--sd-pulgar-w, 48px) + 28px) calc(var(--sd-visible) + 16px) 16px; }
 .oc-pl-yo-halo { fill: rgb(120 170 255 / .22); stroke: rgb(160 196 255 / .55); stroke-width: 1px; }
 .oc-pl-yo-punto { fill: #5b9cff; stroke: #fff; stroke-width: 2.5px; }
 
@@ -61,15 +65,21 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 .oc-sd-capital svg { width: 13px; height: 9px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate 200ms var(--ease-out); }
 .oc-sd-capital[aria-expanded="true"] svg { rotate: 180deg; }
 .oc-sd-capital:focus-visible, .oc-sd-volver:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
-/* el selector: las capitales con plano, cada una con su punto de color */
-.oc-sd-capitales { position: absolute; top: calc(100% + 8px); left: 48px; z-index: 8; display: none; min-width: 220px; margin: 0; padding: 6px; list-style: none; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); }
+/* el selector: las capitales con plano, cada una con su punto de color. Abierto, la barra sube por encima de las dos hojas (si no, la
+   lista quedaba debajo); sedes.js le pone el alto que hay y, si no caben en una columna, van en dos */
+.oc-sd.con-capitales .oc-sd-barra { z-index: 12; }
+.oc-sd-capitales { position: absolute; top: calc(100% + 8px); left: 48px; z-index: 8; display: none; min-width: min(220px, calc(100% - 48px)); margin: 0; padding: 6px; list-style: none; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); }
 .oc-sd-capitales.is-on { display: grid; max-height: min(420px, calc(100dvh - 180px)); overflow-y: auto; overscroll-behavior: contain; }
+.oc-sd-capitales.is-dos { left: 0; right: 0; min-width: 0; grid-template-columns: 1fr 1fr; column-gap: 4px; }
+.oc-sd-capitales.is-dos a { gap: 10px; padding: 0 10px; }
 .oc-sd-capitales a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: var(--ink); font: 500 1rem/1.2 var(--sans); text-decoration: none; }
 .oc-sd-capitales a[aria-current] { background: var(--primary-soft); font-weight: 700; }
 @media (hover: hover) { .oc-sd-capitales a:hover { background: var(--surface-2); } }
 
-/* ---- columna del pulgar: una sola pieza, botones de 48 px; pegada a la hoja ---- */
-.oc-sd-pulgar { position: absolute; z-index: 5; right: max(12px, env(safe-area-inset-right)); bottom: 12px; display: flex; flex-direction: column; width: 48px; border-radius: 24px; overflow: hidden; background: color-mix(in srgb, var(--surface) 95%, transparent); border: 1px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgb(0 0 0 / .9); translate: 0 calc(-1 * var(--sd-visible)); transition: translate var(--sd-hoja-t) var(--ease-drawer), opacity 160ms var(--ease-out), visibility 0s; }
+/* ---- columna del pulgar: una sola pieza, botones de 48 px; pegada a la hoja. Si no cabe entre la barra y la hoja (pantallas bajas,
+   letra grande, una extraordinaria anunciada), sedes.js la pone en dos por dos o en fila, nunca la esconde; y, si se cruzaría con la
+   atribución, por encima de ella (--sd-pulgar-b) ---- */
+.oc-sd-pulgar { position: absolute; z-index: 5; right: max(12px, env(safe-area-inset-right)); bottom: var(--sd-pulgar-b, 12px); display: flex; flex-direction: column; width: 48px; border-radius: 24px; overflow: hidden; background: color-mix(in srgb, var(--surface) 95%, transparent); border: 1px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgb(0 0 0 / .9); translate: 0 calc(-1 * var(--sd-visible)); transition: translate var(--sd-hoja-t) var(--ease-drawer), opacity 160ms var(--ease-out), visibility 0s; }
 .oc-sd-pulgar button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .oc-sd-pulgar button + button { border-top: 1px solid var(--line); }
 .oc-sd-pulgar button > span { font: 500 1.5rem/1 var(--sans); }
@@ -80,11 +90,22 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 .oc-sd-pulgar button[aria-busy="true"] svg { opacity: .5; }
 .oc-sd-pulgar button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 22px; }
 .oc-sd.sin-pulgar .oc-sd-pulgar { opacity: 0; visibility: hidden; transition: translate var(--sd-hoja-t) var(--ease-drawer), opacity 160ms var(--ease-out), visibility 0s 160ms; }
+.oc-sd[data-pulgar="rejilla"] .oc-sd-pulgar { flex-flow: row wrap; width: 98px; }
+.oc-sd[data-pulgar="fila"] .oc-sd-pulgar { flex-direction: row; width: auto; }
+.oc-sd[data-pulgar] .oc-sd-pulgar button + button { border-top: 0; }
+.oc-sd[data-pulgar="rejilla"] .oc-sd-pulgar button:nth-child(2n), .oc-sd[data-pulgar="fila"] .oc-sd-pulgar button + button { border-left: 1px solid var(--line); }
+.oc-sd[data-pulgar="rejilla"] .oc-sd-pulgar button:nth-child(n+3) { border-top: 1px solid var(--line); }
+/* el chip «+N más lejos» solo se aparta si la columna, ya en fila, no le deja sitio (pantallas muy bajas): alejando con «−» se llega
+   a las mismas sedes */
+.oc-sd.sin-mas .oc-pl-mas { visibility: hidden; }
 
 /* «Cómo leer el plano», detrás de la «i»: filas de letra 16. Va por encima de la atribución (40 px), que se ve siempre; si no
    cabe entre la barra y la hoja (letra grande, pantallas bajas), se desliza por dentro */
 .oc-sd-ley { position: absolute; z-index: 10; right: calc(max(12px, env(safe-area-inset-right)) + 58px); bottom: 40px; width: min(300px, calc(100% - 96px)); max-height: calc(100% - var(--sd-visible) - var(--sd-barra-b) - 52px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); translate: 0 calc(-1 * var(--sd-visible)); }
 .oc-sd-ley[hidden] { display: none; }
+/* si junto a la columna no cabe entera (columna en dos por dos o en fila, o poco plano a la vista), es una tarjeta bajo la barra que
+   puede tapar un momento la hoja y la columna: se cierra tocando fuera o con Escape */
+.oc-sd.ley-arriba .oc-sd-ley { top: calc(var(--sd-barra-b) + 8px); bottom: auto; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); width: auto; max-height: calc(100% - var(--sd-barra-b) - 20px); translate: none; }
 .oc-sd-ley-t { margin: 0 0 6px; font: 600 .75rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
 .oc-sd-ley ul { margin: 0; padding: 0; list-style: none; }
 .oc-sd-ley li { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 12px; min-height: 44px; padding: 4px 0; font: 400 1rem/1.3 var(--sans); }
@@ -102,8 +123,9 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 .oc-sd-aviso { position: absolute; z-index: 11; top: calc(var(--sd-barra-b) + 8px); left: 50%; max-width: calc(100% - 32px); margin: 0; padding: 10px 14px; border-radius: 12px; background: rgb(20 8 30 / .94); color: #fff; font: 500 .9375rem/1.35 var(--sans); text-align: center; translate: -50% 0; opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-out); }
 .oc-sd-aviso.is-on { opacity: 1; }
 
-/* ---- la hoja: dos alturas. Plegada asoma su cabecera; desplegada llega hasta poco debajo de la barra ---- */
-.oc-sd-hoja { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: calc(100% - var(--sd-barra-b) - 64px); display: flex; flex-direction: column; background: var(--surface); border-radius: 22px 22px 0 0; border-top: 1px solid rgb(201 161 74 / .4); box-shadow: 0 -14px 34px -12px rgb(0 0 0 / .6); translate: 0 calc(100% - var(--sd-plegada)); transition: translate var(--sd-hoja-t) var(--ease-drawer), visibility 0s; will-change: translate; }
+/* ---- la hoja: dos alturas. Plegada asoma su cabecera; desplegada llega hasta poco debajo de la barra (deja 64 px de plano para la
+   atribución; en pantallas bajas, 44) ---- */
+.oc-sd-hoja { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: calc(100% - var(--sd-barra-b) - clamp(44px, 10%, 64px)); display: flex; flex-direction: column; background: var(--surface); border-radius: 22px 22px 0 0; border-top: 1px solid rgb(201 161 74 / .4); box-shadow: 0 -14px 34px -12px rgb(0 0 0 / .6); translate: 0 calc(100% - var(--sd-plegada)); transition: translate var(--sd-hoja-t) var(--ease-drawer), visibility 0s; will-change: translate; }
 .oc-sd[data-estado="desplegada"] .oc-sd-hoja { translate: none; }
 .oc-sd[data-estado="sede"] .oc-sd-hoja { translate: 0 100%; visibility: hidden; transition: translate 200ms var(--ease-drawer), visibility 0s 200ms; }
 .oc-sd-tirador { flex: none; position: relative; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
@@ -124,6 +146,8 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 /* cabecera: cuenta atrás en positivo y las cifras de la capital; entera se toca y despliega la hoja */
 .oc-sd-cab { position: relative; padding-bottom: 14px; }
 .oc-sd-cuenta { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; margin: 0; }
+.oc-sd-cuenta[hidden] { display: none; }
+.oc-sd-cuenta[hidden] + .oc-sd-cifras { margin-top: 0; padding-top: 0; border-top: 0; }
 .oc-sd-dias { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; height: 66px; padding: 0 8px; border-radius: 14px; background: #2b1140; border: 1px solid rgb(232 201 122 / .6); }
 .oc-sd-dias b { font: 400 2.5rem/.9 var(--display); color: #e8c97a; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .oc-sd-dias small { margin-top: 2px; font: 600 .75rem/1.15 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #e0c27a; }
@@ -142,15 +166,27 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 .oc-sd-abrir { position: absolute; z-index: 1; inset: -24px -16px 0; border: 0; border-radius: 18px 18px 0 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .oc-sd-extras + .oc-sd-cab .oc-sd-abrir { top: 0; }
 .oc-sd-abrir:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
-/* letra grande (1,3 o más) o pantalla muy estrecha: la cuenta atrás en una línea; si no cabe, crece en alto, nunca se corta */
+/* letra grande (1,3 o más) o pantalla muy estrecha: la cuenta atrás en una línea; si no cabe, crece en alto, nunca se corta. «Ver lista»
+   se queda en su flecha, en un círculo de 44 px al lado de las cifras (debajo, la hoja plegada se comía el plano) */
 .oc-sd.is-letra-grande .oc-sd-dias, .oc-sd.is-letra-grande .oc-sd-vuelven { display: none; }
 .oc-sd.is-letra-grande .oc-sd-corta { display: block; }
-.oc-sd.is-letra-grande .oc-sd-cifras { padding-right: 0; padding-bottom: 56px; }
+.oc-sd.is-letra-grande .oc-sd-cifras { padding-right: 56px; }
+.oc-sd.is-letra-grande .oc-sd-ver { width: 44px; padding: 0; justify-content: center; }
+.oc-sd.is-letra-grande .oc-sd-ver > span { display: none; }
 @media (max-width: 340px) {
   .oc-sd .oc-sd-dias, .oc-sd .oc-sd-vuelven { display: none; }
   .oc-sd .oc-sd-corta { display: block; }
-  .oc-sd .oc-sd-cifras { padding-right: 0; padding-bottom: 56px; }
+  .oc-sd .oc-sd-cifras { padding-right: 56px; }
+  .oc-sd .oc-sd-ver { width: 44px; padding: 0; justify-content: center; }
+  .oc-sd .oc-sd-ver > span { display: none; }
 }
+/* desplegada (móvil y tableta): la cabecera se queda en las cifras y «Ocultar lista»; la cuenta atrás y la extraordinaria vuelven al
+   plegarla. Así el buscador y la lista tienen sitio */
+.oc-sd[data-estado="desplegada"] .oc-sd-cuenta, .oc-sd[data-estado="desplegada"] .oc-sd-extras { display: none; }
+.oc-sd[data-estado="desplegada"] .oc-sd-cifras { margin-top: 0; padding-top: 0; border-top: 0; }
+/* y si aun así no caben unas tres filas (pantallas bajas, letra grande), se desliza la hoja entera, cabecera incluida */
+.oc-sd.is-hoja-entera[data-estado="desplegada"] .oc-sd-hoja { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.oc-sd.is-hoja-entera[data-estado="desplegada"] .oc-sd-cuerpo { flex: none; overflow: visible; }
 
 /* desplegada: el buscador, «Semana Santa <año> ›» y la lista */
 .oc-sd-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left)); }
@@ -178,7 +214,7 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 
 /* ---- hoja de sede: sustituye a la de la lista (no se monta encima). Hasta el 62 % de alto y el plano sigue a la vista ---- */
 .oc-sd-ficha { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 62%; display: flex; flex-direction: column; background: var(--surface); border-radius: 22px 22px 0 0; border-top: 1px solid rgb(201 161 74 / .4); box-shadow: 0 -14px 34px -12px rgb(0 0 0 / .6); translate: 0 100%; visibility: hidden; transition: translate 200ms var(--ease-drawer), visibility 0s 200ms; }
-.oc-sd[data-estado="sede"] .oc-sd-ficha { translate: none; visibility: visible; transition: translate 340ms var(--ease-drawer), visibility 0s; }
+.oc-sd[data-estado="sede"] .oc-sd-ficha { translate: none; visibility: visible; transition: translate 300ms var(--ease-drawer), visibility 0s; }
 .oc-sd-ficha-cab { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 0 max(8px, env(safe-area-inset-right)) 4px max(16px, env(safe-area-inset-left)); touch-action: none; cursor: grab; }
 .oc-sd-ficha-cab .oc-sd-asa { grid-column: 1 / -1; margin-bottom: 0; }
 .oc-sd-ficha-t { margin: 0; font: 600 1.25rem/1.25 var(--sans); overflow-wrap: anywhere; }
@@ -200,6 +236,9 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 .oc-sd-habito { flex: none; width: 22px; height: 8px; border-radius: 4px; background: var(--hc); box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
 .oc-sd-ficha-cuerpo .oc-sede-lista button { font-size: 1rem; }
 .oc-sd-ficha-cuerpo .oc-sede-lista small { font-size: .875rem; }
+/* los enlaces dentro de una frase («fuente», «templo», «casa hermandad», el crédito de la foto): 44 px de alto para el dedo, sin mover
+   el texto (lo que crece por arriba y por abajo se compensa con el margen) */
+.oc-sd-ficha-cuerpo .oc-sede-datos a, .oc-sd-ficha-cuerpo .oc-sede-fuente a, .oc-sd-ficha-cuerpo figcaption a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
 
 /* arrastrando: sin transiciones, todo sigue al dedo */
 .oc-sd.is-arrastrando .oc-sd-hoja, .oc-sd.is-arrastrando .oc-sd-ficha, .oc-sd.is-arrastrando .oc-pl-osm, .oc-sd.is-arrastrando .oc-sd-pulgar, .oc-sd.is-arrastrando .oc-sd-ley { transition: none; }
@@ -214,34 +253,36 @@ html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
 }
 
 /* ---- ordenador (900 px o más): la hoja es un panel fijo a la izquierda, con lo mismo y en el mismo orden; el plano, el resto.
-   También el móvil en horizontal (poca altura): ahí no caben las dos alturas de la hoja ---- */
-@media (min-width: 900px), (min-width: 600px) and (max-height: 520px) {
+   También el móvil en horizontal (poca altura, desde el iPhone SE de 568 px): ahí no caben las dos alturas de la hoja. El panel empieza
+   donde acaba la barra (--sd-cab, medido: con letra grande crece) y lo de los lados respeta la isla y la muesca ---- */
+@media (min-width: 900px), (min-width: 560px) and (max-height: 520px) {
   .oc-sd { --sd-panel: clamp(360px, 30vw, 440px); --sd-visible: 0px; }
   .oc-sd-mapa { left: var(--sd-panel); }
-  .oc-sd-barra { top: 0; left: 0; right: auto; width: var(--sd-panel); min-height: 76px; padding: 8px 12px 8px 8px; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .oc-sd-hoja, .oc-sd-ficha { top: 76px; left: 0; right: auto; bottom: 0; width: var(--sd-panel); height: auto; max-height: none; border-radius: 0; border: 0; border-right: 1px solid var(--line); box-shadow: none; translate: none; transition: none; }
+  .oc-sd-barra { top: 0; left: 0; right: auto; width: var(--sd-panel); min-height: 76px; padding: 8px 12px 8px max(8px, env(safe-area-inset-left)); border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .oc-sd-hoja, .oc-sd-ficha { top: var(--sd-cab, 76px); left: 0; right: auto; bottom: 0; width: var(--sd-panel); height: auto; max-height: none; border-radius: 0; border: 0; border-right: 1px solid var(--line); box-shadow: none; translate: none; transition: none; }
   .oc-sd[data-estado] .oc-sd-hoja { translate: none; }
   .oc-sd[data-estado="sede"] .oc-sd-hoja { visibility: hidden; transition: none; }
   .oc-sd-ficha { translate: none; transition: none; }
   .oc-sd[data-estado="sede"] .oc-sd-ficha { transition: none; }
   .oc-sd-tirador { padding-top: 16px; touch-action: auto; cursor: auto; }
   .oc-sd-asa, .oc-sd-ver, .oc-sd-abrir, .oc-sd-ficha-cab .oc-sd-asa { display: none; }
-  .oc-sd-cifras { padding-right: 0; }
+  .oc-sd .oc-sd-cifras, .oc-sd.is-letra-grande .oc-sd-cifras { padding-right: 0; }
   .oc-sd-ficha-cab { padding-top: 12px; touch-action: auto; cursor: auto; }
   .oc-sd-cuerpo { padding-bottom: 24px; }
-  .oc-sd-pulgar { right: 16px; bottom: 16px; translate: none; }
-  .oc-sd-ley { right: 80px; bottom: 44px; max-height: calc(100% - 60px); translate: none; }
+  .oc-sd-pulgar { right: max(16px, env(safe-area-inset-right)); bottom: 16px; translate: none; }
+  .oc-sd-ley { right: calc(max(16px, env(safe-area-inset-right)) + 64px); bottom: 44px; max-height: calc(100% - 60px); translate: none; }
   .oc-sd .oc-pl-mas { top: 16px; left: 16px; }
   .oc-sd .oc-pl-osm { left: 12px; right: auto; bottom: 10px; translate: none; }
+  .oc-sd .oc-calle-reintentar { padding: 16px calc(var(--sd-pulgar-w, 48px) + 36px) 16px 16px; }
   .oc-sd-aviso { top: 16px; left: calc(var(--sd-panel) + (100% - var(--sd-panel)) / 2); }
   .oc-sd-capitales { left: 56px; }
 }
 /* móvil en horizontal: el panel entero se desliza (la cuenta atrás no deja sitio a la lista) */
-@media (min-width: 600px) and (max-height: 520px) {
+@media (min-width: 560px) and (max-height: 520px) {
   .oc-sd-hoja { overflow-y: auto; overscroll-behavior: contain; }
   .oc-sd-cuerpo { flex: none; overflow: visible; }
   .oc-sd-barra { min-height: 64px; }
-  .oc-sd-hoja, .oc-sd-ficha { top: 64px; }
+  .oc-sd-hoja, .oc-sd-ficha { top: var(--sd-cab, 64px); }
   .oc-sd-dias { height: 56px; }
 }
 

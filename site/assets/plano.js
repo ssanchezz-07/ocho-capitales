@@ -76,7 +76,7 @@
     var svg = el('svg', { 'class': 'oc-pl-svg oc-pl-capa', role: 'img', 'aria-label': 'Plano de ' + D.nombre + ' con los recorridos de la jornada' }, mueve);
     var mundo = el('g', {}, base);
     // crédito de OpenStreetMap a la vista (lo pide su licencia, ODbL), arriba a la derecha: como en «En la calle»
-    var cred = document.createElement('p'); cred.className = 'oc-pl-osm'; cred.innerHTML = 'Plano: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a>'; host.appendChild(cred);
+    var cred = document.createElement('p'); cred.className = 'oc-pl-osm'; cred.innerHTML = (o.pantalla ? '' : 'Plano: ') + '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a>'; host.appendChild(cred);
     // Fondo fiel (si el plano lo trae, tools/itinerarios/fondo-osm.mjs): agua, ríos, costa, playas, parques y plazas debajo de las calles
     var A = D.areas || {}, poli = function (ls) { var d = ''; (ls || []).forEach(function (l) { d += pathDe([l]) + 'Z'; }); return d; };
     [['oc-c-agua', poli(A.agua)], ['oc-c-playa', poli(A.playas)], ['oc-c-parque', poli(A.parques)], ['oc-c-plaza', poli(A.plazas)], ['oc-c-rio', D.rios ? pathDe(D.rios) : ''], ['oc-c-costa', D.costa ? pathDe(D.costa) : '']]
@@ -231,9 +231,13 @@
       reescalar();
       clearTimeout(tVista); tVista = setTimeout(aplicar, 140);
     }
+    // Tamaño de los símbolos de sede: en la portada, más pequeños al alejar (hasta un 60 %), para que la ciudad entera no quede tapada.
+    // A pantalla completa (o.pantalla, sedes.js) siempre enteros: el número de un grupo a 13 px y 44 × 46 px para el dedo (al 60 % se
+    // quedaban en 7,8 px y 26 × 28); la densidad se la come la agrupación, que junta más (menos símbolos y más grandes).
+    function escalaSede() { return o.pantalla || Z <= 1.6 ? 1 : Math.max(0.6, 1 - (Z - 1.6) * 0.07); }
     // en caliente: sedes y medallones a su tamaño de pantalla (sin reagrupar); los rótulos de calles, ocultos hasta repintar
     function reescalar() {
-      var f = Z <= 1.6 ? 1 : Math.max(0.6, 1 - (Z - 1.6) * 0.07), Zs = Z * f;
+      var Zs = Z * escalaSede();
       simbolos.forEach(function (s) { if (s.g.style.visibility !== 'hidden' && s.g.hasAttribute('transform')) s.g.setAttribute('transform', 'translate(' + s.x.toFixed(1) + ' ' + s.y.toFixed(1) + ') scale(' + Zs.toFixed(3) + ')'); });
       for (var k in marcas) { var t = marcas[k].getAttribute('transform'); if (t) marcas[k].setAttribute('transform', t.replace(/scale\([^)]*\)/, 'scale(' + Z.toFixed(3) + ')')); }
       colocarYo();
@@ -316,6 +320,15 @@
           var s = { h: h, tipo: k[0], x: k[1][0], y: k[1][1], g: g, tn: tn, etq: etq, miembros: null };
           g.addEventListener('click', function () { tocar(s); });
           g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tocar(s); } });
+          // a pantalla completa, con el teclado (no con el dedo ni el ratón), el plano va a la sede que recibe el foco si está fuera de la
+          // parte que se ve (en el móvil, el tabulador llegaba a sedes tapadas por la hoja o fuera del plano)
+          if (o.pantalla) g.addEventListener('focus', function () {
+            var vis = false; try { vis = g.matches(':focus-visible'); } catch (er) { }
+            if (!vis) return;
+            var m = (o.margenes && o.margenes()) || { arriba: 0, abajo: 0, izq: 0, der: 0 }, sx = (s.x - vb.x) / Z, sy = (s.y - vb.y) / Z;
+            if (sx >= m.izq && sx <= W() - m.der && sy >= m.arriba && sy <= H() - m.abajo) return;
+            api.volar({ x: s.x - (m.izq + W() - m.der) / 2 * Z, y: s.y - (m.arriba + H() - m.abajo) / 2 * Z, w: vb.w }, calm ? 0 : 320);
+          });
           simbolos.push(s);
         });
       });
@@ -386,13 +399,14 @@
     function pista() {
       if (!lejanas.length || gS.style.display === 'none') { mas.hidden = true; return; }
       var n = 0, vistas = {}; lejanas.forEach(function (s) { if ((s.x < vb.x || s.x > vb.x + vb.w || s.y < vb.y || s.y > vb.y + vb.h) && !vistas[s.h.s]) { vistas[s.h.s] = 1; n++; } });
-      mas.hidden = !n; if (n) { var t = '+' + n + ' más lejos'; if (mas.textContent !== t) { mas.textContent = t; mas.setAttribute('aria-label', 'Ver también ' + (n === 1 ? 'la sede más alejada' : 'las ' + n + ' sedes más alejadas')); } }
+      mas.hidden = !n; if (n) { var t = '+' + n + ' más lejos'; if (mas.textContent !== t) { mas.textContent = t; mas.setAttribute('aria-label', t + ': ver también ' + (n === 1 ? 'la sede más alejada' : 'las ' + n + ' sedes más alejadas')); } }
     }
     api.zoom = function (f, ms) { var w = Math.max(250, Math.min(vb.w * f, maxAncho())), cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2; api.volar({ x: cx - w / 2, y: cy - w * H() / W() / 2, w: w }, ms == null ? 320 : ms); };
     function colocarSedes() {
       if (!simbolos.length) return;
-      // más pequeños al alejar (hasta un 60 %), para que la ciudad entera no quede tapada
-      var f = Z <= 1.6 ? 1 : Math.max(0.6, 1 - (Z - 1.6) * 0.07), Zs = Z * f, R = 30 * Zs, grupos = [];
+      // más pequeños al alejar (escalaSede); a pantalla completa, se juntan los que están a menos de 46 px (lo que ocupa su zona de
+      // toque): así ninguna sede tapa la de otra
+      var Zs = Z * escalaSede(), R = (o.pantalla ? 46 : 30) * Zs, grupos = [];
       simbolos.forEach(function (s) {
         var g = null; for (var i = 0; i < grupos.length; i++) if (Math.abs(grupos[i][0].x - s.x) < R && Math.abs(grupos[i][0].y - s.y) < R) { g = grupos[i]; break; }
         if (g) g.push(s); else grupos.push([s]);
@@ -409,7 +423,9 @@
       gS.classList.toggle('con-nombres', Z < 2.4);
     }
     // nombres de las calles (del plano, OpenStreetMap): los que caben en su tramo a esta escala, sin pisarse; durante el vuelo, ninguno
-    var ETQ = (D.etiquetas || []).slice().sort(function (a, b) { return (b[5] || 0) - (a[5] || 0); }).slice(0, 240).map(function (e) { var t = el('text', { 'class': 'oc-pl-calle-n' + (e[4] ? ' is-princ' : ''), dy: '.35em' }, gE); t.textContent = e[3]; t.style.display = 'none'; return { e: e, t: t, w: e[3].length * 5.8 + 10 }; });
+    // (a pantalla completa los rótulos van a 12 px, no a 10,5: su hueco se calcula con esa letra)
+    var anchoLetra = o.pantalla ? 6.65 : 5.8, altoEtq = o.pantalla ? 16 : 14;
+    var ETQ = (D.etiquetas || []).slice().sort(function (a, b) { return (b[5] || 0) - (a[5] || 0); }).slice(0, 240).map(function (e) { var t = el('text', { 'class': 'oc-pl-calle-n' + (e[4] ? ' is-princ' : ''), dy: '.35em' }, gE); t.textContent = e[3]; t.style.display = 'none'; return { e: e, t: t, w: e[3].length * anchoLetra + 10 }; });
     function colocarEtiquetas() {
       if (!ETQ.length) return;
       var volando = base.classList.contains('is-volando'), puestos = [], x0 = vb.x, y0 = vb.y, x1 = vb.x + vb.w, y1 = vb.y + vb.h;
@@ -417,7 +433,7 @@
       ETQ.forEach(function (q) {
         var e = q.e, vis = Z < 7 && e[0] > x0 && e[0] < x1 && e[1] > y0 && e[1] < y1 && (e[5] || 0) / Z > q.w * 1.15;
         if (vis) {
-          var a = e[2] * Math.PI / 180, hw = (q.w * Math.abs(Math.cos(a)) + 14 * Math.abs(Math.sin(a))) / 2 * Z, hh = (q.w * Math.abs(Math.sin(a)) + 14 * Math.abs(Math.cos(a))) / 2 * Z;
+          var a = e[2] * Math.PI / 180, hw = (q.w * Math.abs(Math.cos(a)) + altoEtq * Math.abs(Math.sin(a))) / 2 * Z, hh = (q.w * Math.abs(Math.sin(a)) + altoEtq * Math.abs(Math.cos(a))) / 2 * Z;
           for (var i = 0; i < puestos.length; i++) { var p = puestos[i]; if (Math.abs(p[0] - e[0]) < p[2] + hw && Math.abs(p[1] - e[1]) < p[3] + hh) { vis = false; break; } }
           if (vis) puestos.push([e[0], e[1], hw, hh]);
         }
