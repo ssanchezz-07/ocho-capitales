@@ -1,5 +1,85 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · Huelva, plano: «Palos» otra vez, carrera oficial en La Placeta y el dibujo por las calles del itinerario oficial (revisión del 1-dic, ronda 2; rama `recorridos-30nov`)
+- **Qué estaba mal** (auditor de mapas, NO APTO):
+  1. Sin el alias «Palos», el geocodificador casaba «Palos» por nombre parcial con el Pasaje Alonso de Palos, junto a Pío XII. Está a 1,16 km de la calle Palos que nombra el itinerario oficial, y la cruz de Los Estudiantes iba 1.470 m por calles que el itinerario no nombra y volvía 380 m.
+  2. La lista de la excepción de la ronda 1 no era fiel. Había 41 espolones nuevos que sumaban 3.910 m, y solo 15 estaban en la carrera oficial. Los mayores iban por calles que el itinerario no nombra: Federico Molina en el Prado, 405 m; Av. Santa Marta en El Cautivo, 225 y 130 m; San José en Pasión, 190 m; San Sebastián en El Resucitado, 140 m.
+- **«Palos» vuelve** (`alias-calles-huelva.json`, Calle Palos de la Frontera):
+  - Se quitó el 30-nov por un rodeo de 316 m. Pero ese rodeo va por Palos, la Plaza de Quintero Báez y la Cuesta de las Tres Caídas, que es lo que dice el itinerario. Sin el alias, el punto se iba a 1,16 km.
+  - Cambian tres tramos: la cruz de Los Estudiantes, la cruz de La Borriquita y el paso de El Prendimiento.
+  - La cruz de Los Estudiantes ya no se aleja del palio (medido a 390 px, en modo «semana-santa»). De 21:30 a 22:30 va a 429, 317, 224, 40 y 226 m. Antes, de 21:30 a 22:00, iba a 340, 1.007 y 1.555 m.
+  - Descartado, por ahora, que el geocodificador rechace un nombre parcial que cae a más de 500 m de la recta entre sus vecinos (lo propone el auditor). Con el alias, ningún punto de Huelva casa ya así de lejos. Además, esa regla es común: cambiaría las demás capitales, y no se ha medido en ellas.
+- **La carrera oficial empieza en La Placeta** (`geocodificar.mjs`, FIJOS y LUGARES de Huelva):
+  - La hora de «C. OFICIAL» es la de entrada en La Placeta (según el Consejo y `portal.json`), pero el punto caía en la Plaza de las Monjas, unos 220 m al este.
+  - OSM no tiene ningún sitio llamado así. Es el cruce de Plus Ultra, Bocas y Gravina (nodo compartido por las vías 82921165, 83016259 y 83016266), a 11 m de donde acaba José Nogales. Son las cuatro calles que el Consejo pone junto a «La Placeta»: «José Nogales, Placeta, Plus Ultra», «Rascón, Las Bocas, La Placeta» y «Gravina, La Placeta».
+  - «Placeta» (palio de La Lanzada) deja de ser estimado.
+  - Desaparecen las idas y vueltas Monjas → Placeta → Monjas: Plus Ultra, 270 y 175 m; Rascón/Bocas, 200 m dos veces; San José, 190 m.
+- **El dibujo, por las calles del itinerario oficial** (`enrutar.mjs`, solo Huelva, con el texto de cada itinerario en `huelva-2026-consejo.json`):
+  - El camino entre dos puntos prefiere las calles que nombra el itinerario oficial de la hermandad: sus metros cuentan 0,7 veces.
+    - En el par que sale de «C. OFICIAL» cuentan también las calles de la carrera, que el itinerario no nombra. Son las que «El Llamador» pone justo después: Plaza de las Monjas (en 31 tramos), Espronceda y Concepción (en 4) y Plus Ultra (en 2).
+    - Solo en ese par. En los demás, el atajo por la carrera (Méndez Núñez y Plus Ultra) le ganaba al itinerario (Isabel II y José Nogales).
+  - El par que llega a «C. OFICIAL» pasa por el extremo norte de José Nogales (nodo de las vías 99818882, 99818890 y 137822211) cuando el itinerario pone «José Nogales, La Placeta». Así, La Redención, El Nazareno, La Santa Cruz y Vera Cruz y Oración llegan por Isabel II o Cardenal Albornoz y José Nogales, como dice el Consejo. Ya no vuelven por Plus Ultra (de 100 a 110 m de ida y vuelta).
+  - Un punto de franja que el dibujo pasaba de largo en su propia calle va al nodo donde el dibujo da la vuelta (13 puntos). La Av. Santa Marta de El Cautivo queda en la esquina por la que se sigue hacia Adoratrices, y desaparecen también sus dos rodeos (552 y 312 m).
+  - Si un punto tiene una ida y vuelta de 50 m o más por calles que el itinerario no nombra, sus dos pares se dejan en recta. Son cuatro casos:
+    - Federico Molina, en el Prado: la avenida de OSM no se une con los soportales de Juan Cerrejón en la caché, que solo tiene vías con nombre.
+    - San Sebastián, en El Resucitado: el dibujo iba por Magallanes.
+    - Ismael Serrano, en Las Tres Caídas: iba por el Pasaje García Xalmiento.
+    - Río Salado, en La Salud.
+    - Con menos de 50 m no se aplica: dos rectas de cientos de metros dibujarían peor que el espolón. El de 25 m de María Auxiliadora se cambiaba por 644 m en recta.
+  - El rodeo de un punto estimado (regla de la ronda 1) se mide ahora con el largo del dibujo, contando los trozos del punto a la red, como lo mide el criterio. Pasan a ir en recta:
+    - Parque A. Sánchez → José María Patiño (palio de Los Mutilados): 301 m por Guillermo Poole de Arco, que el itinerario no nombra.
+    - Alto Cuesta → Federico Mayo (cruz de Las Tres Caídas) y José M. Patiño → Av. Federico Mayo (cruz de Los Estudiantes), los dos desde un punto estimado.
+    - A cambio, también la salida de El Perdón (cruz y palio) hasta la Av. Virgen de los Dolores, estimada.
+- **La salida estimada** (`geocodificar.mjs`, `sedeEstimada`, solo Huelva):
+  - Sin templo en OSM, la salida se estima ahora en la calle que el itinerario oficial pone antes, no en la del tramo que sale antes.
+  - La Misericordia: Rábida («Templo, Pasaje Cristo de la Misericordia, Rábida…»), no Hernán Cortés, que va seis calles después. Con Hernán Cortés, el paso iba a Rábida y volvía (315 m).
+  - Probado y descartado: elegir el tramo que llega antes a su primera calle. Arreglaba La Misericordia, pero ponía la salida de El Cautivo en Díaz del Castillo, y el dibujo iba al Pasaje del Cautivo y volvía (140 m).
+- **Probado y descartado**:
+  - Poner cada punto de franja en el vértice de su calle que deja menos camino entre el anterior y el siguiente. Quitaba 1.700 m fuera de las calles y el espolón de Santa Marta, pero creaba otros en los puntos de al lado: Murillo, 180 m; Plaza Constitución, 115 m dos veces; Tendaleras, 85 m. Los espolones nuevos pasaban de 3.345 a 3.730 m.
+  - Preferir las calles de la carrera en todos los pares, no solo en el que sale de ella: aparecían idas y vueltas de 155 a 160 m en «C. OFICIAL» en 17 tramos.
+- **Ningún otro sitio cambia**:
+  - Las otras siete capitales salen iguales byte a byte con los scripts de antes y de ahora (regeneradas en una copia aparte; Sevilla no se ha tocado en la rama).
+  - `huelva.json` se regenera igual byte a byte con `geocodificar.mjs huelva` y `enrutar.mjs huelva`, solo con la caché.
+- **Medido contra lo publicado** (`medir.cjs` del auditor, y el largo real de cada espolón, en pasos de 5 m, con `espolones-largo.cjs`):
+  - Fuera de las calles: de 10.952 a 7.844 m. Al empezar la ronda eran 6.092 m; los 1.752 m de más son las rectas nuevas.
+  - Espolones de 20 m o más: de 62 (10.055 m) a 19 (990 m).
+  - Espolones nuevos: de 41 (3.910 m) a 14 (670 m).
+  - Rodeos: de 21 a 9.
+- **Lo que queda y no cumple el criterio**, con su largo real y sus calles, para que la coordinación (o Pablo) lo acepte o no:
+  - 9 rodeos. Todos van por calles que nombra el itinerario oficial, y en su orden:
+    - «Palos» o «Palos/Palmera» → Cuesta Tres Caídas o Argantonio: 316 m (recta, 127). Va por Palos de la Frontera (155 m), la Plaza de Quintero Báez (55 m) y la Cuesta de las Tres Caídas (120 m). Son la cruz de Los Estudiantes y los palios de Las Tres Caídas, Los Mutilados y La Fe. El Consejo dice: «Palos, Plaza Quintero Báez, Cristo de las Tres Caídas».
+    - Llegada a La Placeta por José Nogales, Vera Cruz y Oración (cruz): de Mora Claros a C. OFICIAL, 373 m (recta, 105). Va por Mora Claros, Puerto, Isabel II, Cardenal Albornoz (10 m) y José Nogales; el Consejo dice «Mora Claros, Puerto, Isabel II, José Nogales, La Placeta». Es el único de los nueve en un tramo ya publicado, que antes iba de Mora Claros a las Monjas por Concepción, fuera de su itinerario.
+    - Llegada a La Placeta por José Nogales, La Santa Cruz: la cruz, 341 m (recta, 105), y el paso desde la salida, 387 m (recta, 147). Va por Méndez Núñez, Mora Claros, Cardenal Albornoz y José Nogales; el Consejo dice «Méndez Núñez, Mora Claros, Cardenal Albornoz, José Nogales, La Placeta».
+    - Llegada a La Placeta por José Nogales, El Nazareno (cruz y palio): de Rafael López a C. OFICIAL, 437 m (recta, 214). Va por Rafael López, Puerto, Isabel II y José Nogales; el Consejo dice «Rafael López, Puerto, Isabel II, José Nogales, La Placeta».
+  - 14 espolones nuevos (670 m).
+    - Por calles del itinerario:
+      - La Salud, paso, Río Guadalquivir: 155 m por Río Chanza y Río Piedras. El templo es la iglesia de San Francisco del centro, a 2 km; ya pasaba.
+      - La Esperanza, palio, Plaza Niña: 125 m por Esperanza Coronada. La salida es estimada.
+      - Los Mutilados, palio, Cuesta Tres Caídas: 45 m por la Plaza de Quintero Báez.
+      - Los Estudiantes, cruz, Av. Federico Mayo: 40 m, al llegar al templo.
+      - El Nazareno, cruz, Tendaleras: 20 m, fuera de las calles.
+    - Con algún trozo que el itinerario no nombra:
+      - El Prado, paso, Av. Federico Molina: 90 m. No va por ninguna calle: son las dos rectas, que salen casi en la misma dirección. La recta pisa Paulino González Mora y Zufre.
+      - Los otros, todos de 40 m o menos:
+        - Pasión, palio, Madreana (estimado): 40 m.
+        - La Buena Muerte, cruz, Plaza Constitución: 30 m (10 de ellos por San Francisco).
+        - El Santo Entierro, cruz, Puerto/C. Albornoz (estimado): 30 m por Ciudad de Aracena.
+        - La Redención, cruz y paso, Cristo Redención (estimado): 25 m por Villa Mundaka.
+        - El Resucitado, paso, María Auxiliadora: 25 m por Canarias.
+        - Las Tres Caídas, palio, Ismael Serrano: 20 m (15 de ellos por García Alonso).
+        - La Esperanza, cruz y palio, Sta. Angela (estimado) y Plaza Constitución: 20 m por San Francisco.
+  - Fuera de las calles, en tramos ya publicados: el palio de El Perdón pasa de 172 a 452 m (en la ronda 1, 392 m). Es la explanada del santuario, la Av. Virgen de los Dolores, que no está en OSM, y ahora también la recta de la salida hasta ella. Los demás tramos publicados tienen menos metros fuera que antes.
+  - Los tramos nuevos con más metros fuera son el paso de El Resucitado, 832 m (las dos rectas de San Sebastián), y el paso del Prado, 532 m (las de Federico Molina). En el plano, una recta de más de 150 m se ve como tramo estimado.
+- **Ficha del plano** (`site/assets/calle.js`, menores de la revisión):
+  - Con cruz de guía, la fila de la salida del paso dice «Salida del palio» (o «del paso»). A las 18:40, la ficha de Vera Cruz y Oración decía «Sale a las 19:10 de su templo» y debajo «19:55 Salida».
+  - La ficha ya no dice «Ahora, aproximadamente, por Salida»: dice «Saliendo de su templo», como la lista (las dos usan la misma función, `porDonde`).
+  - Probado en Chromium y WebKit a 390 px, a las 18:40, 19:30 y 20:00.
+- **Visto y no tocado**:
+  - Las paradas largas en Huelva (30 min o más sin moverse 10 m), aunque bajan con La Placeta: 47 con mi medida, frente a 66 al acabar la ronda 1. En las otras siete capitales, `data/calle` sale igual que al acabar la ronda 1.
+  - El Cautivo de Jaén, 45 min parado en Soriano.
+  - Los 4 puntos de Sevilla que cambian al compilar por la regla de la franja: hay que volver a medirlos después de unir con `sevilla-30nov`.
+- **Aviso para la coordinación**: pasar `unir.mjs` entero cambia también El Resucitado de Jaén y, en Cádiz, El Perdón y Humillación y Piedad en `itinerarios-2026.json`. Esta rama solo ha tomado las entradas de Huelva.
+
 ## 2026-11-30 · Huelva: las horas, del Consejo (fuente oficial); erCuñao y el plano, arreglos de la revisión (ronda 1, hecha el 1-dic; rama `recorridos-30nov`)
 - **Qué estaba mal** (auditor-datos y auditor-mapas, NO APTO): todas las horas de Huelva salían solo de «El Llamador» (Canal Sur Radio). El Consejo de Hermandades y Cofradías de Huelva publica su «Horario e Itinerario Oficial 2026» (`https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf`, 24 páginas), con la salida, la entrada y la salida de la carrera oficial y la entrada en el templo de la cruz de guía y del último paso. En cinco celdas las dos fuentes no coincidían, y vale la oficial. Las seis «por confirmar» tenían hora oficial, y erCuñao daba en ellas la salida del palio como la de la cofradía («El Cautivo sale a las 16:10»).
 - **Las horas del Consejo** (`tools/itinerarios/huelva-2026-consejo.json`, nuevo): leídas con la capa de texto del PDF (PyMuPDF) y cotejadas a ojo con las páginas renderizadas (p. 8, 9 y 12, las de tabla descolocada en el texto). Lleva también el texto de cada itinerario oficial.
@@ -24,7 +104,7 @@
   - Probado y descartado: fijar el punto en el extremo de Cardenal Albornoz con José Nogales (sin espolón, pero el dibujo va por La Palma y San José, no por Puerto); «Barrio Obrero» → «Calle G», como dice el Consejo (2 espolones y 2 rodeos más); quitar «Palos/Palmera» (372 m más fuera de las calles y los mismos rodeos) o «F Junipero Serra» (dos rodeos más); fijar la «Plaza Constitución» en la esquina de Pérez Carasa y Berdigón (8 espolones más).
   - `enrutar.mjs`, solo Huelva: un rodeo (más de 300 m y más del doble de la recta) que sale de un punto «estimado» o llega a él se deja en recta, porque el camino hasta un punto que no es de una calle conocida es inventado. Quita los siete rodeos de «Barrio Obrero» (La Sagrada Cena, La Salud y La Victoria) y el de Virgen de la Amargura (El Nazareno).
   - **Medido contra lo publicado** (`medir.cjs` del auditor de mapas, con la caché `osm-huelva.json`): de 24 tramos a 54; fuera de las calles, de 10.952 a 6.092 m; espolones de 20 m o más, de 62 a 49; rodeos, de 21 a 6; tramos estimados, de 103 a 72. Contra la rama antes de esta ronda: fuera, de 5.528 a 6.092 m (+564: las rectas que sustituyen a los rodeos y el punto de Cardenal Albornoz); espolones, de 58 a 49; rodeos, de 14 a 6.
-  - **Lo que queda y no cumple el criterio**, para que lo acepte o no la coordinación (o Pablo):
+  - **Lo que queda y no cumple el criterio**, para que lo acepte o no la coordinación (o Pablo). *Esta lista ya no vale: la revisión del 1-dic (ronda 2) vio que no era fiel. La buena es la de la entrada de la ronda 2, arriba.*
     - 6 rodeos. Los seis van por calles del itinerario oficial que hay entre sus dos puntos: El Cautivo (cruz y palio), Pasaje del Cautivo o Díaz del Castillo → Av. Santa Marta por Díaz del Castillo y Rubén Darío (552 y 312 m; el Consejo: «Díaz del Castillo, Rubén Darío, Remo, Virgen de Montemayor, Virgen de las Angustias, Avenida Santa Marta»); «Palos/Palmera» → Cuesta Tres Caídas o Argantonio por la Plaza de Quintero Báez (Los Mutilados, Las Tres Caídas y La Fe, 316 m; el Consejo: «Palos, Plaza Quintero Báez, Cristo de las Tres Caídas»); y Parque A. Sánchez → José María Patiño (Los Mutilados, 301 m, por la Cuesta y Guillermo Poole de Arco).
     - 39 espolones nuevos por posición (de 49), casi todos en las 11 hermandades que no estaban publicadas, y la mayoría en la carrera oficial (C. OFICIAL, Plus Ultra, Concepción, Rascón/Bocas, José Nogales, Puerto/Isabel II). En tramos ya publicados: El Silencio, paso, Plaza Constitución, 50 m (la plaza de OSM no está unida a Pérez Carasa, y el camino a Palacios vuelve por la Plaza de las Monjas); Las Tres Caídas, Federico Mayo, Espronceda e Ismael Serrano; La Salud, Río Salado; La Victoria, Rascón/Bocas; La Redención, Cristo Redención (20 m).
     - El Perdón, palio: de 172 a 392 m fuera de las calles. Lo publicado llevaba «Cinta» en la Avenida de la Cinta, a 700 m del santuario; ahora el punto está junto al santuario, y lo que queda fuera es su explanada y la Av. Virgen de los Dolores, que no está en OSM.
