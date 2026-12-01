@@ -1,5 +1,5 @@
 {
- "_leeme": "Uniones de la red de calles de Sevilla para las plazas que quedaban sueltas (islas), porque la caché de OSM solo trae vías con nombre. «vias»: vías de OpenStreetMap sin nombre que no están en la caché (aceras, pasos de peatones, peatonales y algún tramo de calle), elegidas como los caminos más cortos (≤ 300 m por ellas, sin escaleras ni carriles bici) desde cada isla hasta la red principal; se mete la vía entera, así que algún extremo queda en fondo de saco. «contiguos»: vértices de la plaza a menos de 7 m de un nodo de la red (la misma esquina, sin nodo compartido en OSM). Solo las islas que no empeoran ningún dibujo (ver DECISIONS.md, 26-nov): Plaza de España, la glorieta de Covadonga, la Ronda de Padre Pío, Ramón Rueda, San Juan de la Palma, Doña Teresa Enríquez y San Román. «islas» / «isla»: la isla que une cada una. «anclas»: los puntos de cada vía o contiguo que son nodos de la caché (en un contiguo, el otro punto puede ser de una vía de unión); enrutar.mjs comprueba que sigan en ella antes de usar la unión. «tunnel», «layer», «covered», «oneway»: las etiquetas de OSM de la vía, si las tiene (tres vías de la Plaza de España son pasos bajo el edificio, tunnel=building_passage). Las usan enrutar.mjs y geocodificar.mjs como aristas del grafo, nunca como calles; enrutar.mjs comprueba que todas queden en la red principal. Generado con los scripts de la sesión del 26-nov (scratchpad/tanda-plano/islas.mjs, uniones.mjs y variantes.cjs). © colaboradores de OpenStreetMap (ODbL), Overpass 2026-11-26.",
+ "_leeme": "Uniones de la red de calles de Sevilla para las plazas que quedaban sueltas (islas), porque la caché de OSM solo trae vías con nombre. «vias»: vías de OpenStreetMap sin nombre que no están en la caché (aceras, pasos de peatones, peatonales y algún tramo de calle), elegidas como los caminos más cortos (≤ 300 m por ellas, sin escaleras ni carriles bici) desde cada isla hasta la red principal; se mete la vía entera, así que algún extremo queda en fondo de saco. «contiguos»: vértices de la plaza a menos de 7 m de un nodo de la red (la misma esquina, sin nodo compartido en OSM). Solo las islas que no empeoran ningún dibujo (ver DECISIONS.md, 26-nov): Plaza de España, la glorieta de Covadonga, la Ronda de Padre Pío, Ramón Rueda, San Juan de la Palma, Doña Teresa Enríquez y San Román. Desde el 30-nov (DECISIONS.md), también la plazuela de Santa Ana (tres contiguos, los mismos que se quitaron el 26-nov) y el paso del bulevar de la Alameda de Hércules entre Arias Montano y Vulcano (vía 1268431572, Overpass 2026-11-30; por él va la cruz de El Carmen Doloroso, «plaza Alameda de Hércules (bulevar)» en la Nómina). «cortes»: un nodo nuevo («punto») en la recta entre dos vértices seguidos de una calle de la caché («a» y «b», sus anclas), para que una sede salga de la calle frente a su puerta cuando la vía no tiene ningún vértice allí; no es una calle nueva, y enlaces.mjs da error si el punto se aparta más de 1 m de esa recta. Hoy, uno: Condes Bustillo frente a San Juan Bosco (Pasión y Muerte). «islas» / «isla»: la isla que une cada una. «anclas»: los puntos de cada vía o contiguo que son nodos de la caché (en un contiguo, el otro punto puede ser de una vía de unión); enrutar.mjs comprueba que sigan en ella antes de usar la unión. «tunnel», «layer», «covered», «oneway»: las etiquetas de OSM de la vía, si las tiene (tres vías de la Plaza de España son pasos bajo el edificio, tunnel=building_passage). Las usan enrutar.mjs y geocodificar.mjs como aristas del grafo, nunca como calles; enrutar.mjs comprueba que todas queden en la red principal. Generado con los scripts de la sesión del 26-nov (scratchpad/tanda-plano/islas.mjs, uniones.mjs y variantes.cjs). © colaboradores de OpenStreetMap (ODbL), Overpass 2026-11-26.",
  "vias": [
   {
    "id": 40671559,
@@ -597,6 +597,41 @@
      -5.9867378
     ]
    ]
+  },
+  {
+   "id": 1268431572,
+   "islas": [
+    "el-carmen-doloroso:Alameda (bulevar)"
+   ],
+   "highway": "footway",
+   "anclas": [
+    [
+     37.3988356,
+     -5.9940058
+    ],
+    [
+     37.3989127,
+     -5.9934216
+    ]
+   ],
+   "geometry": [
+    [
+     37.3988356,
+     -5.9940058
+    ],
+    [
+     37.3988429,
+     -5.9939588
+    ],
+    [
+     37.3988736,
+     -5.9937597
+    ],
+    [
+     37.3989127,
+     -5.9934216
+    ]
+   ]
   }
  ],
  "contiguos": [
@@ -1135,6 +1170,92 @@
      -5.9864574
     ]
    ]
+  },
+  {
+   "isla": "la-esperanza-de-triana:Plazuela Santa Ana",
+   "a": [
+    37.3825369,
+    -6.0010828
+   ],
+   "b": [
+    37.3825202,
+    -6.0011038
+   ],
+   "d": 2.6,
+   "anclas": [
+    [
+     37.3825369,
+     -6.0010828
+    ],
+    [
+     37.3825202,
+     -6.0011038
+    ]
+   ]
+  },
+  {
+   "isla": "la-esperanza-de-triana:Plazuela Santa Ana",
+   "a": [
+    37.3827228,
+    -6.0008793
+   ],
+   "b": [
+    37.3827252,
+    -6.0008233
+   ],
+   "d": 4.9,
+   "anclas": [
+    [
+     37.3827228,
+     -6.0008793
+    ],
+    [
+     37.3827252,
+     -6.0008233
+    ]
+   ]
+  },
+  {
+   "isla": "la-esperanza-de-triana:Plazuela Santa Ana",
+   "a": [
+    37.3825838,
+    -6.0007578
+   ],
+   "b": [
+    37.3826228,
+    -6.0007363
+   ],
+   "d": 4.7,
+   "anclas": [
+    [
+     37.3825838,
+     -6.0007578
+    ],
+    [
+     37.3826228,
+     -6.0007363
+    ]
+   ]
+  }
+ ],
+ "cortes": [
+  {
+   "via": 29487374,
+   "calle": "Calle Condes Bustillo",
+   "para": "pasion-y-muerte-sevilla",
+   "a": [
+    37.3812405,
+    -6.0086637
+   ],
+   "b": [
+    37.3794744,
+    -6.0069624
+   ],
+   "punto": [
+    37.3804399,
+    -6.0078924
+   ],
+   "motivo": "Pasión y Muerte sale de San Juan Bosco por Condes de Bustillo (Nómina de vísperas de 2026). La vía no tiene vértices frente a la iglesia: «a» y «b» quedan a 112 y 135 m. «punto» es la proyección sobre la recta entre ellos del lado de la iglesia que da a la calle (a 9 m de él), y es el «punto» de su «salida» de 2026 en rutas/sedes-sevilla-correcciones.json"
   }
  ]
 }

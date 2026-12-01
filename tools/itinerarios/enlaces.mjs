@@ -22,12 +22,24 @@ export const ENLACES = {
 // Uniones de las plazas que quedaban sueltas (islas), en uniones-osm-<ciudad>.json: vías de OSM sin nombre (aceras, pasos, peatonales)
 // y vértices de la plaza a menos de 7 m de un nodo de la red (la misma esquina). Devuelve sus líneas ([[lat, lon], …]) para meterlas en el grafo
 // como aristas, nunca como calles; cada línea lleva «anclas» (los puntos que tienen que ser nodos de la caché) y «quien» (para los avisos).
+// Y los «cortes» (30-nov): un nodo nuevo en la recta entre dos vértices seguidos de una calle de la caché («a» y «b», sus anclas), para que
+// una sede pueda salir de la calle frente a su puerta cuando la vía no tiene ningún vértice allí (Pasión y Muerte, en Condes de Bustillo,
+// frente a San Juan Bosco: sus vértices más cercanos quedan a 112 y 135 m). No es una calle nueva: el punto está sobre la misma vía; si
+// se aparta más de 1 m de la recta entre «a» y «b», error.
+const M_GRADO = 111000;
+function sobreRecta(p, a, b) {
+  const k = Math.cos(a[0] * Math.PI / 180), ax = a[1] * k, ay = a[0], dx = b[1] * k - ax, dy = b[0] - ay, l2 = dx * dx + dy * dy;
+  const u = l2 ? ((p[1] * k - ax) * dx + (p[0] - ay) * dy) / l2 : -1;
+  return u > 0 && u < 1 && Math.hypot(ax + u * dx - p[1] * k, ay + u * dy - p[0]) * M_GRADO <= 1;
+}
 export function uniones(ciudad) {
   const f = path.join(path.dirname(fileURLToPath(import.meta.url)), `uniones-osm-${ciudad}.json`);
   if (!fs.existsSync(f)) return [];
   const U = JSON.parse(fs.readFileSync(f, 'utf8'));
   // una vía sin anclas no se podría comprobar: mejor un error que una unión que pase sin mirar
   for (const v of U.vias || []) if (!v.anclas || !v.anclas.length) throw new Error(`uniones-osm-${ciudad}.json: la vía ${v.id} no tiene anclas`);
+  for (const c of U.cortes || []) if (!sobreRecta(c.punto, c.a, c.b)) throw new Error(`uniones-osm-${ciudad}.json: el corte de la vía ${c.via} (${c.para}) no está sobre la recta entre sus dos vértices`);
   return [...(U.vias || []).map((v) => Object.assign(v.geometry.slice(), { anclas: v.anclas, quien: `vía ${v.id} (${(v.islas || []).join(', ')})` })),
-    ...(U.contiguos || []).map((c) => Object.assign([c.a, c.b], { anclas: c.anclas || [c.a, c.b], quien: `contiguo de ${c.isla}` }))];
+    ...(U.contiguos || []).map((c) => Object.assign([c.a, c.b], { anclas: c.anclas || [c.a, c.b], quien: `contiguo de ${c.isla}` })),
+    ...(U.cortes || []).map((c) => Object.assign([c.a, c.punto, c.b], { anclas: [c.a, c.b], quien: `corte de la vía ${c.via} (${c.para})` }))];
 }

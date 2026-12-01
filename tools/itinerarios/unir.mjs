@@ -181,6 +181,10 @@ const CORREGIR = [
   // La Borriquita, Canal Sur p. 22, cruz, franja 16:30: «P. SAN MIGUEL / (16,41)» en dos renglones; el lector perdía el paréntesis y la
   // hora se quedaba pegada al nombre (sin hora, y sin la Puerta de San Miguel en el plano)
   ['la-borriquita-sevilla', 'cruz de guía', '16:30', 'P. SAN MIGUEL 16,41', 'P. SAN MIGUEL', '16:41'],
+  // Cristo de la Corona, Consejo p. 2, cruz: «Salida (Pta / del Perdón)» (19:00) y «Entrada / (Pta del / Perdón)» (23:00). El lector
+  // quita el «)» del último renglón (lo toma por un paréntesis suelto) y, en la entrada, también el «(»; solo cambia el texto
+  ['cristo-de-la-corona-sevilla', 'cruz de guía', '19:00', 'Salida (Pta del Perdón', 'Salida (Pta del Perdón)'],
+  ['cristo-de-la-corona-sevilla', 'cruz de guía', '23:00', 'Entrada Pta del Perdón', 'Entrada (Pta del Perdón)'],
 ];
 function corregir(slug, k, pts) {
   let n = 0;
@@ -339,7 +343,8 @@ const A_MANO = {
   'padre-pio-sevilla': { pdf: 'Itinerario SS Sevilla 2026 2.pdf', pagina: 2, fuente: 'cgh', tramos: {
     'cruz de guía': [['15:00', 'Salida', '15:10'], ['15:30', 'Doctora'], ['16:00', 'Puebla del Río'], ['16:30', 'Doña Francisquita'], ['17:00', 'Doña Francisquita'], ['17:30', 'Puerto de la Mora'], ['18:00', 'Calatayud'], ['18:30', 'Ntra. Sra. Dolores'], ['19:00', 'Párroco A. Gómez Villa.'], ['19:30', 'Párroco A. Gómez Villa.'], ['20:00', 'Galicia'], ['20:30', 'Coimbra'], ['21:00', 'Avda. Gavilanes'], ['21:30', 'Doña Francisquita'], ['22:00', 'Doña Francisquita'], ['22:30', 'Ronda Padre Pío'], ['23:00', 'Carrión de los Céspedes'], ['23:30', 'Puebla de Cazalla'], ['0:00', 'Castillo de las Guardas'], ['0:30', 'Entrada']],
     palio: [['16:00', 'Salida'], ['16:30', 'Avda. La Plata'], ['17:00', 'Doña Francisquita'], ['17:30', 'Doña Francisquita'], ['18:00', 'Puerto de Piedrafita'], ['18:30', 'Fco Carrera Iglesias'], ['19:00', 'Afán de Ribera'], ['19:30', 'Ntra. Sra. Dolores'], ['20:00', 'Párroco A. Gómez Villa.'], ['20:30', 'Galicia'], ['21:00', 'Lisboa'], ['21:30', 'Coimbra'], ['22:00', 'Doña Francisquita'], ['22:30', 'Avda. Plata'], ['23:00', 'Ronda de Padre Pío'], ['23:30', 'Carrión de los Céspedes'], ['0:00', 'Puebla de Cazalla'], ['0:30', 'Castillo de las Guardas'], ['1:00', 'Ronda Padre Pío'], ['1:30', 'Entrada']],
-  }, pendiente: ['Hora exacta de salida del palio: el Consejo (p. 2) solo da la franja de las 16:00 y Canal Sur (p. 14) no la trae.'] },
+  }, nomina: { palio: { Entrada: '1:30' } },
+  pendiente: ['Hora exacta de salida del palio: la rejilla del Consejo (p. 2) solo da la franja de las 16:00, su Nómina de vísperas solo la de la cofradía (15:10, la de la cruz de guía) y Canal Sur (p. 14) no la trae.'] },
   'dolores-de-torreblanca-sevilla': { pdf: 'Itinerario SS Sevilla 2026 2.pdf', pagina: 2, fuente: 'cgh', tramos: {
     'cruz de guía': [['16:30', 'Salida', '16:45'], ['17:00', 'Pl. Platanero'], ['17:30', 'Álamo'], ['18:00', 'Encina'], ['18:30', 'Torresquevedo'], ['19:00', 'Torresquevedo'], ['19:30', 'Torrebermeja'], ['20:00', 'Torres Naharro'], ['20:30', 'Torrenueva'], ['21:00', 'Torredonjimeno'], ['21:30', 'Torrecuadrada'], ['22:00', 'Torres del Río'], ['22:30', 'Torrescarcela'], ['23:00', 'Torrelaguna'], ['23:30', 'Torremegía'], ['0:00', 'Pl. Salvador Valverde'], ['0:30', 'Cedro'], ['1:00', 'Entrada']],
     palio: [['17:30', 'Salida', '17:45'], ['18:00', 'Pl. Platanero'], ['18:30', 'Pl. Platanero'], ['19:00', 'Pl. Acacias'], ['19:30', 'Pino'], ['20:00', 'Torresquevedo'], ['20:30', 'Torrellana'], ['21:00', 'Torres Naharro'], ['21:30', 'Torres Naharro'], ['22:00', 'Torrenueva'], ['22:30', 'Torrelaguna'], ['23:00', 'Torrecuadrada'], ['23:30', 'Torregrosa'], ['0:00', 'Torrescarcela'], ['0:30', 'Torregorda'], ['1:00', 'Acedo'], ['1:30', 'J. M. S. Román'], ['1:30', 'Entrada', '2:15']],
@@ -348,11 +353,23 @@ const A_MANO = {
   'divino-perdon-sevilla': { pdf: 'Itinerario SS Sevilla 2026 2.pdf', pagina: 2, fuente: 'cgh', tramos: {
     'cruz de guía': [['17:30', 'Salida'], ['18:00', 'Carmen Conde'], ['18:30', 'Pintor Alfonso Grosso'], ['19:00', 'Avda. Ciudad de Chiva'], ['19:30', 'Avda. Ciudad de Chiva'], ['20:00', 'Ciudad de Alfafar'], ['20:30', 'Ciudad de Paterna'], ['21:00', 'Ontur'], ['21:30', 'Pl. Zocodover'], ['22:00', 'Avda. Ciudad de Chiva'], ['22:30', 'Pl. Obradoiro'], ['23:00', 'Avda. Ciudad de Chiva'], ['23:30', 'Emilia Barral'], ['0:00', 'Entrada']],
     palio: [['18:00', 'Salida', '18:15'], ['18:30', 'Carmen Conde'], ['19:00', 'Carmen Conde'], ['19:30', 'Pintor Alfonso Grosso'], ['20:00', 'Avda. Ciudad de Chiva'], ['20:30', 'Avda. Ciudad de Chiva'], ['21:00', 'Parroquia'], ['21:30', 'Ciudad de Paterna'], ['22:00', 'Ontur'], ['22:30', 'Pl. Zocodover'], ['23:00', 'Ciudad de Chivas'], ['23:30', 'Pl. Obradoiro'], ['0:00', 'Avda. Ciudad de Chiva'], ['0:30', 'Emilia Barral'], ['1:00', 'Entrada']],
-  }, pendiente: ['Hora exacta de salida de la cruz de guía: ni el Consejo (p. 2) ni Canal Sur (p. 14) la dan, solo la franja de las 17:30 (no se pone como hora).'] },
+  }, nomina: { 'cruz de guía': { Salida: '17:30' }, palio: { Entrada: '1:00' } } },
   'san-jose-obrero-sevilla': { pdf: 'Itinerario SS Sevilla 2026 2.pdf', pagina: 2, fuente: 'cgh', tramos: {
     'cruz de guía': [['17:00', 'Salida', '16:55'], ['17:30', 'Antonio Filpo Rojas'], ['18:00', 'Venecia'], ['18:30', 'Joaquín Morales y T.'], ['19:00', 'Mateos'], ['19:30', 'Sol'], ['20:00', 'María Auxiliadora'], ['20:30', 'Carretera de Carmona'], ['21:00', 'Jabugo'], ['21:30', 'Mamá Margarita'], ['22:00', 'José María de Mena'], ['22:30', 'Arroyo'], ['23:00', 'Luis Álvarez Duarte'], ['23:30', 'Nicasio Gallego'], ['0:00', 'Entrada']],
     palio: [['17:30', 'Salida', '17:35'], ['18:00', 'Antonio Filpo Rojas'], ['18:30', 'Venecia'], ['19:00', 'Arroyo'], ['19:30', 'Mateos'], ['20:00', 'Cristo de las Cinco Llagas'], ['20:30', 'Madre Isabel de la Trinidad'], ['21:00', 'Carretera de Carmona'], ['21:30', 'San Juan Bosco'], ['22:00', 'Pinta'], ['22:30', 'Maestro Góm. Zarzuela'], ['23:00', 'Vicente Alanís'], ['23:30', 'Guanahaní'], ['0:00', 'Luis Álvarez Duarte'], ['0:30', 'Iriarte'], ['1:00', 'Entrada', '0:50']],
   } },
+  //   La Milagrosa (misma página, última hermandad; 30-nov): se usaba la columna única de Canal Sur (p. 14), que es la cruz de guía con
+  //   la recogida del palio en rojo («Entrada (22:40)», «Fernández de Ribera», «Entrada palio»): el plano la dibujaba como un solo
+  //   paso que entraba y volvía a salir. El Consejo trae sus dos columnas, «CRUZ DE GUÍA» y «PALIO». Copiada celda a celda de la capa
+  //   de texto (cada renglón con su posición en la página) y cotejada con la página a 400 ppp: coinciden en todas las celdas. La cruz
+  //   coincide calle a calle con la columna de Canal Sur.
+  'la-milagrosa-sevilla': { pdf: 'Itinerario SS Sevilla 2026 2.pdf', pagina: 2, fuente: 'cgh', tramos: {
+    'cruz de guía': [['16:30', 'Salida'], ['17:00', 'Avda. Ciudad Jardín'], ['17:30', 'Antonio de Nebrija'], ['18:00', 'Almotamid'], ['18:30', 'Arzobispo Salcedo'], ['19:00', 'Gran Plaza'], ['19:30', 'Eduardo Dato'], ['20:00', 'San Juan de Dios'], ['20:30', 'Espinosa y Cárcel'], ['21:00', 'Villegas Marmolejo'], ['21:30', 'Parque García Lorca'], ['22:00', 'Fernández de Ribera'], ['22:30', 'Avda. Ciudad Jardín'], ['23:00', 'Entrada', '22:40']],
+    palio: [['17:00', 'Salida', '17:10'], ['17:30', 'Avda. Ciudad Jardín'], ['18:00', 'Cardenal Rod. de Castro'], ['18:30', 'Antonio de Nebrija'], ['19:00', 'Almotamid'], ['19:30', 'Alfonso XI'], ['20:00', 'Eduardo Dato'], ['20:30', 'San Juan de Dios'], ['21:00', 'San Juan de Dios'], ['21:30', 'Santa María Mazzarello'], ['22:00', 'Villegas y Marmolejo'], ['22:30', 'Parque Fed. García Lorca'], ['23:00', 'Marqués de Nervión'], ['23:30', 'Fernández de Ribera'], ['0:00', 'Entrada']],
+  }, nomina: { 'cruz de guía': { Salida: '16:30' }, palio: { Entrada: '0:00' } } },
+  //   «nomina»: horas que la rejilla no trae y sí la Nómina de vísperas del Consejo (NOMINA_VISPERAS, abajo), que da para cada
+  //   cofradía «Salida» y «Entrada». Su salida es la de la cruz de guía y su entrada la del último paso: lo confirman las que la rejilla
+  //   sí trae (Padre Pío 15:10, Torreblanca 16:45 y 2:15, San José Obrero 16:55 y 0:50, Pino Montano 17:45 y 2:20).
   // · Sevilla, Viernes de Dolores, rejilla del Consejo, p. 2 (mitad izquierda, escala de 17:30 a 2:00): Pino Montano. El lector la
   //   rotulaba Sábado de Pasión, le daba como «paso» la columna de Bendición y Esperanza, pegaba el texto espaciado letra a letra
   //   («Caminodelos Toros», «Corraldel Agua»), partía «Travesía Ntra. Sra. / Consolación» y perdía la «Entrada 1:20» de la cruz.
@@ -410,6 +427,9 @@ const A_MANO = {
 };
 // fuente de las columnas copiadas a mano que no son del PDF de la primera lectura («cgh»: la rejilla del Consejo de Sevilla)
 const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2] };
+// Nómina de las vísperas de Sevilla (Consejo General de Hermandades y Cofradías, marzo de 2026), con la hora de salida y de entrada
+// de cada cofradía y su itinerario: es la fuente de «hora_fuente» de esas fichas en portal.json
+const NOMINA_VISPERAS = 'Horarios e itinerarios de las hermandades de penitencia que efectúan estación en los días previos a la Semana Santa (Consejo General de Hermandades y Cofradías de Sevilla, marzo de 2026): https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/nomina_previas.pdf';
 
 const out = { generado: new Date().toISOString(), anio: 2026, hermandades: {}, sin_emparejar: [] };
 // todas las columnas que caen en cada hermandad y papel (cruz de guía, paso, palio…); se elige al final
@@ -539,7 +559,14 @@ for (const [slug, x] of Object.entries(A_MANO)) {
   const h = D.hermandades.find((y) => y.slug === slug), e = out.hermandades[slug];
   if (!h) { console.warn('A_MANO: no está la ficha', slug); continue; }
   const tramos = Object.fromEntries(Object.entries(x.tramos).map(([k, pts]) => [k, pts.map(([fila, lugar, hora]) => ({ fila, lugar, ...(hora ? { hora } : {}) }))]));
-  out.hermandades[slug] = { ciudad: h.ciudad, dia: h.dia, fuente: x.fuente ? FUENTE_A_MANO[x.fuente] : e ? e.fuente : (FUENTES.find(([c]) => c === h.ciudad) || [])[2] || '', pdf: x.pdf, ...(e && e.horas_fuente ? { horas_fuente: e.horas_fuente } : {}), tramos, a_mano: `${x.pdf}, p. ${x.pagina}`, ...(x.pendiente ? { pendiente: x.pendiente } : {}) };
+  // horas de la Nómina de vísperas: la salida en la primera «Salida» del tramo y la entrada en su última «Entrada», si no llevan hora
+  for (const [k, hs] of Object.entries(x.nomina || {})) for (const [lugar, hora] of Object.entries(hs)) {
+    const pts = tramos[k] || [], es = pts.map((p) => p.lugar === lugar), i = lugar === 'Entrada' ? es.lastIndexOf(true) : es.indexOf(true);
+    if (i < 0 || pts[i].hora) { console.warn('A_MANO, nómina: no pongo', slug, k, lugar, hora); continue; }
+    pts[i].hora = hora;
+  }
+  const hf = x.nomina ? NOMINA_VISPERAS : e && e.horas_fuente;
+  out.hermandades[slug] = { ciudad: h.ciudad, dia: h.dia, fuente: x.fuente ? FUENTE_A_MANO[x.fuente] : e ? e.fuente : (FUENTES.find(([c]) => c === h.ciudad) || [])[2] || '', pdf: x.pdf, ...(hf ? { horas_fuente: hf } : {}), tramos, a_mano: `${x.pdf}, p. ${x.pagina}`, ...(x.pendiente ? { pendiente: x.pendiente } : {}) };
 }
 for (const [slug, e] of Object.entries(out.hermandades)) if (e.ciudad === 'granada') {
   if (PAG_GR[slug]) e.fuente = fuenteGR(slug); else console.warn('Granada sin página en la guía oficial:', slug);

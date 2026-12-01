@@ -151,11 +151,78 @@ const FIJOS_PARENTESIS = {
 // · Sevilla, Los Negritos: «San Esteban» (cruz y palio, a la salida y a la entrada). La calle tiene en OSM un trozo suelto de 20 m
 //   (way 37588748) junto a Puerta de Carmona, y el punto caía en su extremo: el dibujo entraba y volvía (un espolón de 20 m). Va a un
 //   vértice de la calle en el camino (way 31283635), a un tercio de ella (unos 58 m desde Puerta de Carmona), como «calle»: es una calle por la que pasa, no una deducción.
-// Cada lugar es [lat, lon] o { punto: [lat, lon], llega_por: [[lat, lon], …], como: 'calle' } (llega_por: nodos de la caché por los
-// que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado').
+// · Sevilla, La Milagrosa (30-nov): calles de la Nómina de vísperas del Consejo («…Almotamid, Arzobispo Salcedo, Alfonso XI, Gran
+//   Plaza…» y «…Villegas Marmolejo, parque Federico García Lorca, Marqués de Nervión, Fernández de Ribera…»), cada una en un vértice
+//   de la calle en el camino, como «calle». El parque (OSM way 45110558) lo cierran Villegas Marmolejo, Federico García Lorca,
+//   Marqués de Nervión y Fernández de Ribera; la calle Federico García Lorca (way 30184173) es su lado que une Villegas Marmolejo con
+//   Marqués de Nervión (alias «Parque García Lorca» en alias-calles-sevilla.json).
+//   · «Parque García Lorca» (cruz, 21:30): en el extremo de Federico García Lorca en Marqués de Nervión, llegando por el de Villegas
+//     Marmolejo. Con el alias solo, caía en este último y el dibujo seguía por Villegas Marmolejo hasta Fernández de Ribera, por el
+//     otro lado del parque y sin Marqués de Nervión.
+//   · «Marqués de Nervión» (palio, 23:00): el vértice entre Federico García Lorca y Fernández de Ribera (way 335221291). Caía 30 m al
+//     norte de Federico García Lorca, y el dibujo iba y volvía.
+//   · «Alfonso XI» (palio, 19:30): el vértice siguiente al cruce con Arzobispo Salcedo, camino de Gran Plaza (way 245694437), llegando
+//     por los cruces de Arzobispo Salcedo con Almotamid y con Alfonso XI (sin ellos iba por Manuel Machado). Caía en el más cercano a
+//     Almotamid, 40 m al sureste del cruce, y el dibujo iba y volvía.
+// · Sevilla, 30-nov (paso 2), con los itinerarios de la Nómina oficial de 2026 y la de vísperas del Consejo, cada uno en un vértice de su
+//   calle en el camino, como «calle». Al anclar las sedes (rutas/sedes-sevilla-correcciones.json) cambia el punto anterior de la primera
+//   calle, y cercano() la llevaba a otro extremo: el dibujo iba y volvía.
+//   · El Carmen Doloroso, «Belén» (palio, 16:00): el extremo de la calle Belén en la Alameda (way 19909782), donde estaba en lo publicado.
+//     La salida va por Peris Mencheta, Mata y Belén hasta la Alameda («salida_por»); con la sede en Feria, Belén caía en su extremo de
+//     Mata y el dibujo volvía 30 m. Y «Alameda de Hércules» (palio, 16:30): el cruce con Niño Perdido, donde estaba en lo publicado (repartir()
+//     la llevaba ahí desde el extremo de Belén, pegado; con Belén fijo, se quedaba encima de él: una parada de media hora).
+//   · Pasión y Muerte (vísperas: «Condes de Bustillo, Evangelista, Prosperidad, Trabajo, Febo, Evangelista, Pagés del Corro, Victoria,
+//     Rodrigo de Triana, Plazuela de Señora Santa Ana, Párroco Don Eugenio, Pureza, Fabié, Rodrigo de Triana, San Jacinto y Condes de
+//     Bustillo»):
+//     · «Trabajo» (paso, 21:00): el vértice de Trabajo (way 185429129) a mitad de camino entre Prosperidad y Febo (a 129 de 244 m),
+//       llegando por Prosperidad. Caía en el extremo de Trabajo junto a Condes Bustillo, al otro lado de Prosperidad: ida y vuelta de 180 m.
+//     · «Pagés del Corro» (paso, 21:30): el vértice de la esquina de Victoria (way 28604425), llegando por Febo y Evangelista. Caía unos
+//       90 m al oeste de Evangelista, y el dibujo volvía hacia Victoria; en el cruce con Luca de Tena, el dibujo iba por esta (4 m más
+//       corta) y no por Victoria.
+//     · «Pl. Santa Ana» (paso, 22:00) y «Parroquia de Santa Ana» (cruz, 22:00): en la plazuela, donde estaban, llegando por el cruce de
+//       Victoria con Rodrigo de Triana, para que los dos tramos vayan por Victoria y Rodrigo de Triana, como la Nómina.
+//     · «Rodrigo de Triana» (cruz, 23:00): el cruce con Fabié (way 197717492), llegando por Pureza y Fabié. Caía en el otro extremo, en la
+//       plazuela de Santa Ana, y el dibujo volvía de Pureza a la plazuela (espolones de 30 y 50 m, ya en lo publicado).
+//     · «San Jacinto» (cruz, 23:30): el cruce con Rodrigo de Triana. Caía 45 m más allá, camino del Altozano, y el dibujo volvía hacia
+//       Condes de Bustillo. El paso no cambia: sus dos puntos de San Jacinto (23:30 y 0:00) se reparten por la calle.
+//   · La Esperanza de Triana, «Párroco Don Eugenio» (palio, 13:00): su extremo de la plazuela de Santa Ana (way 31290994), donde estaba en
+//     lo publicado. Con la plazuela unida a la red (uniones-osm-sevilla.json), repartir() lo llevaba al de Pureza, encima del punto
+//     siguiente (Pureza, 13:30): una parada de media hora.
+//   · Montesión (Nómina: «Feria, Correduría, Alameda de Hércules, Trajano, Conde Barajas, Jesús del Gran Poder…»): «Alameda de
+//     Hércules» (cruz, 18:30), en el cruce con Niño Perdido (caía 40 m al norte: ida y vuelta de 30 m,
+//     ya en lo publicado); y «Jesús del Gran Poder» (cruz, 19:00; palio, 19:30), en el cruce con Conde Barajas, llegando por Trajano y
+//     Conde Barajas. Caía en el cruce con Arias Montano, 260 m al norte, y el dibujo daba la vuelta por el otro lado de la Alameda (o,
+//     con su bulevar unido a la red, la cruzaba por Vulcano). Y «CAMPANA» (cruz, 19:30; palio, 20:00), en su punto de lo publicado,
+//     llegando por dos nodos de Jesús del Gran Poder: sin ellos, el dibujo daba la vuelta a la manzana por Santa Bárbara y llegaba por
+//     Javier Lasso de la Vega y Tarifa.
+// Cada lugar es [lat, lon] o { punto: [lat, lon], llega_por: [[lat, lon], …], como: 'calle', tramos: […] } (llega_por: nodos de la caché por los
+// que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado'; tramos: si solo vale en esos tramos, por su nombre).
 const LUGARES_HERMANDAD = {
   'divino-perdon-sevilla': { parroquia: { punto: [37.4130882, -5.9288796], llega_por: [[37.4115328, -5.9297337]] } },
   'los-negritos-sevilla': { 'san esteban': { punto: [37.3896701, -5.9855884], como: 'calle' } },
+  'la-milagrosa-sevilla': {
+    'parque garcia lorca': { punto: [37.3771227, -5.9696408], llega_por: [[37.3778228, -5.9709085]], como: 'calle' },
+    'marques de nervion': { punto: [37.3768283, -5.9697777], como: 'calle' },
+    'alfonso xi': { punto: [37.3800719, -5.9642798], llega_por: [[37.3803137, -5.962987], [37.3795961, -5.9637921]], como: 'calle' },
+  },
+  'el-carmen-doloroso-sevilla': {
+    belen: { punto: [37.3995214, -5.993284], como: 'calle' },
+    'alameda de hercules': { punto: [37.3979464, -5.9935892], como: 'calle', tramos: ['palio'] },
+  },
+  'pasion-y-muerte-sevilla': {
+    trabajo: { punto: [37.3796249, -6.0040891], llega_por: [[37.3800299, -6.0063189], [37.3789196, -6.0052558]], como: 'calle' },
+    'pages del corro': { punto: [37.3827161, -6.0027032], llega_por: [[37.3802323, -6.003043], [37.3815151, -6.0044737], [37.3828745, -6.003192]], como: 'calle' },
+    'plaza santa ana': { punto: [37.3825369, -6.0010828], llega_por: [[37.3832593, -6.0023391]], como: 'calle', tramos: ['paso'] },
+    'parroquia de santa ana': { punto: [37.3825369, -6.0010828], llega_por: [[37.3832593, -6.0023391]], como: 'calle', tramos: ['cruz de guía'] },
+    'rodrigo de triana': { punto: [37.3835815, -6.0031519], llega_por: [[37.3848663, -6.0027588]], como: 'calle', tramos: ['cruz de guía'] },
+    'san jacinto': { punto: [37.3841511, -6.0043631], como: 'calle', tramos: ['cruz de guía'] },
+  },
+  'la-esperanza-de-triana-sevilla': { 'parroco don eugenio': { punto: [37.3827984, -6.0009063], como: 'calle', tramos: ['palio'] } },
+  'montesion-sevilla': {
+    'alameda de hercules': { punto: [37.3979377, -5.9934869], como: 'calle', tramos: ['cruz de guía'] },
+    'jesus del gran poder': { punto: [37.3966905, -5.9954026], llega_por: [[37.3968957, -5.9943637], [37.3964974, -5.9945718]], como: 'calle' },
+    campana: { punto: [37.392756, -5.994832], llega_por: [[37.3944802, -5.995904], [37.3936085, -5.9959193]], como: 'calle' },
+  },
 };
 const LUGARES = {
   sevilla: { 'jardines de murillo': [37.3844506, -5.9876507], 'lonja de la universidad': [37.3812818, -5.9894343] },
@@ -197,7 +264,7 @@ const TESTIGOS = { sevilla: ['way/339700035', 'way/43796957'] };
 // del centro. Desde el 25-nov, unir.mjs une los dos renglones y casa con la calle San Juan de Dios de Nervión, junto al hospital. Desde
 // el 26-nov tiene sede con fuente (rutas/sedes-sevilla-correcciones.json: Parroquia de la Concepción, way 72800137), como Los
 // Panaderos y Cristo de Burgos, y su salida ya no se estima.
-function situar(ix, ciudad, h, pts) {
+function situar(ix, ciudad, h, pts, tramo) {
   if (h && FUERA[ciudad] && FUERA[ciudad][h.slug]) return { res: pts.map((p) => ({ ...p, lat: null, lon: null, como: '' })), sin: [], sede: null };
   const sede = h && h.sede ? norm(h.sede) : '';
   // ancla: el primer punto del itinerario que es una calle reconocible (para elegir la sede y la catedral cercanas)
@@ -233,7 +300,8 @@ function situar(ix, ciudad, h, pts) {
     const puertaSM = ciudad === 'sevilla' && l === 'san miguel' && p.hora ? FIJOS.sevilla['puerta de san miguel'] : null;
     const fijoPar = FIJOS_PARENTESIS[ciudad] && /\(/.test(p.lugar) ? FIJOS_PARENTESIS[ciudad][lugarConParentesis(p.lugar)] : null;
     const lugarFijo = LUGARES[ciudad] && LUGARES[ciudad][l];
-    const lugarH = h && LUGARES_HERMANDAD[h.slug] && LUGARES_HERMANDAD[h.slug][l];
+    const lh = h && LUGARES_HERMANDAD[h.slug] && LUGARES_HERMANDAD[h.slug][l];
+    const lugarH = lh && (Array.isArray(lh) || !lh.tramos || lh.tramos.includes(tramo)) ? lh : null; // («tramos»: solo en esos)
     const fijo = fijoPar || lugarFijo || (FIJOS[ciudad] && (FIJOS[ciudad][l.replace(/ puerta perdon$/, '')] || puertaSM));
     let geosCalle = null; // la calle de OSM donde cae el punto (para repartir(), abajo)
     // «Salida/Entrada <lugar>»: es ese lugar (una calle, la carrera oficial…), no la sede; solo «salida», «entrada templo/palio/casa hdad…» son la sede
@@ -521,7 +589,7 @@ function interpolar(res) {
 }
 // sitúa todos los tramos de una hermandad (o de una salida extraordinaria): cada tramo por su cuenta y la sede estimada, en común
 function situarTramos(ix, ciudad, h, src) {
-  const r = Object.entries(src).map(([tramo, pts]) => [tramo, situar(ix, ciudad, h, pts)]);
+  const r = Object.entries(src).map(([tramo, pts]) => [tramo, situar(ix, ciudad, h, pts, tramo)]);
   if (r.length && !r[0][1].sede) sedeEstimada(r.map(([t, x]) => [t, x.res]));
   return r.map(([tramo, x]) => [tramo, { ...x, res: interpolar(x.res) }]);
 }
