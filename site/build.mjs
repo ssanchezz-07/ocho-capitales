@@ -2243,7 +2243,7 @@ function datosCalle(c) {
   const hs = [];
   for (const [slug, e] of Object.entries(R.hermandades)) {
     const h = HERM[slug]; if (!h) continue;
-    const tramos = {};
+    const tramos = {}; let nomPaso = '';
     for (const [nom, pts] of Object.entries(e.tramos)) {
       // tiempo de cada punto: la hora exacta si la hay; si no, la franja de la rejilla. Pasada la medianoche, +24 h
       // Recorridos reconstruidos desde el itinerario oficial (tools/itinerarios/reconstruir-malaga.mjs): solo unos pocos puntos llevan hora
@@ -2300,11 +2300,11 @@ function datosCalle(c) {
       // con varios pasos (misterio y palio), el del plano es el último del cortejo, el que sale más tarde: el cortejo va de la cruz
       // de guía a él (antes mandaba el orden de las columnas en el PDF)
       const k = /cruz/.test(nom) ? 'cruz' : 'paso';
-      if (conCalles.length >= 2 && (k === 'cruz' || !tramos.paso || conCalles[0][2] >= tramos.paso[0][2])) tramos[k] = conCalles;
+      if (conCalles.length >= 2 && (k === 'cruz' || !tramos.paso || conCalles[0][2] >= tramos.paso[0][2])) { tramos[k] = conCalles; if (k === 'paso') nomPaso = nom; }
     }
     if (!Object.keys(tramos).length) continue;
     const im = imCirculo(h);
-    hs.push({ s: slug, n: h.nombre, d: h.dia, o: h.orden, img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), ...(im && im.local && im.foco ? { f: im.foco, ar: +(im.w / im.h).toFixed(3) } : {}), ini: h.nombre.replace(/^(La|El|Los|Las)\s+/i, '').charAt(0), t: tramos, ...habito(slug) });
+    hs.push({ s: slug, n: h.nombre, d: h.dia, o: h.orden, img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), ...(im && im.local && im.foco ? { f: im.foco, ar: +(im.w / im.h).toFixed(3) } : {}), ini: h.nombre.replace(/^(La|El|Los|Las)\s+/i, '').charAt(0), t: tramos, ...(tramos.cruz && nomPaso === 'palio' ? { pa: 1 } : {}), ...habito(slug) });
   }
   // Salidas extraordinarias y magnas (tools/sources/itinerarios-extraordinarios.json): una «jornada» propia con su fecha.
   // Solo hay horas en algunos puntos del cartel: el resto se reparte por la distancia andada (posición 4 = 0, hora no oficial).
@@ -2503,6 +2503,19 @@ function datosCunao() {
         if (!lugarOk(l) && pts.length) continue;
         if (l === prev && pts.length) continue; prev = l;
         pts.push([t, lugarOk(l) ? l : '', p.hora ? 1 : 0, cof]);
+      }
+      // La franja es solo la fila de la rejilla, como en el plano (datosCalle): una hora aproximada que cae antes de la hora exacta
+      // anterior o después de la siguiente se lleva a esa hora exacta (sigue con «≈»). Antes, en «¿Por dónde pasa…?», el palio de
+      // Vera Cruz y Oración de Huelva iba por «Concepción ≈ 00:30» y después entraba en el templo a las 00:10 (revisión del 30-nov).
+      {
+        const mm = pts.map((q) => { const x = /^(\d{1,2}):(\d{2})$/.exec(q[0]); return x ? +x[1] * 60 + +x[2] : null; });
+        let pm = null; for (let i = 0; i < mm.length; i++) { if (mm[i] == null) continue; if (pm != null && mm[i] < pm - 180) mm[i] += 1440; pm = mm[i]; }
+        const ex = (i) => pts[i][2] && mm[i] != null;
+        for (let i = 0; i < pts.length; i++) {
+          if (ex(i) || mm[i] == null) continue;
+          let a = i - 1; while (a >= 0 && !ex(a)) a--; let b = i + 1; while (b < pts.length && !ex(b)) b++;
+          if (a >= 0 && mm[i] < mm[a]) pts[i][0] = pts[a][0]; else if (b < pts.length && mm[i] > mm[b]) pts[i][0] = pts[b][0];
+        }
       }
       // Los demás tramos (la cruz de guía, el otro paso), solo con los sitios que no están en el principal: para «¿pasa por…?».
       // Antes «¿Pasan los Judíos de Huelva por Puerto?» decía que no: Puerto, Vázquez Limón y José Nogales solo están en su cruz de

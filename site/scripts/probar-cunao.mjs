@@ -505,5 +505,17 @@ caso('T2 y por una calle de su palio sigue dando la hora del palio', motor(), '�
 caso('T3 La Buena Muerte de Huelva: «el paso», sin palio', motor(), '¿Por dónde pasa la Buena Muerte de Huelva?', y(contiene('Son las horas del paso'), noDice('palio')));
 caso('T4 «¿qué cofradías pasan por Vázquez Limón en Huelva?» incluye la cruz de los Judíos', motor(), '¿Qué cofradías pasan por Vázquez Limón en Huelva?', y(contiene('Los Judíos', 'cruz de guía')));
 
+console.log('— Huelva con las horas del Consejo; la salida del paso no es la de la cofradía (1-dic)');
+caso('T5 El Cautivo de Huelva sale a las 15:30 (su cruz de guía, Consejo), no a las 16:10 (el palio)', motor(), '¿A qué hora sale el Cautivo de Huelva?', y(contiene('sale el Lunes Santo a las 15:30', 'El palio sale a las 16:10', 'horario oficial'), noDice('estimación', 'aún no la tengo')));
+caso('T6 La Victoria de Huelva: el palio sale a las 17:05 (Consejo), sin «hacia» ni «estimación»', motor(), '¿A qué hora sale la Victoria de Huelva?', y(contiene('El palio sale a las 17:05'), noDice('hacia las 17', 'estimación', '17:15')));
+caso('T7 «¿Por dónde pasa Vera Cruz y Oración de Huelva?»: ninguna hora aproximada va detrás de la entrada (00:10)', motor(), '¿Por dónde pasa Vera Cruz y Oración de Huelva?', y(contiene('Templo', '00:10'), noDice('≈ 00:30')));
+// sin la hora de la cruz de guía, la salida del palio no se da como la de la hermandad (con unos datos donde falta, como el 30-nov)
+{
+  const D2 = JSON.parse(JSON.stringify(D)), h2 = D2.hermandades.find((x) => x.s === 'el-cautivo-huelva');
+  if (h2) { delete h2.h; delete h2.hc; delete h2.lc; }
+  const m2 = crearMotor(D2, { base: '/', azar: (l) => l[0], hoy: (mas) => { const d = new Date(FUERA + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + (mas || 0)); return d.toISOString().slice(0, 10); }, horaAhora: () => 18 });
+  caso('T8 sin hora de la cruz de guía, «el palio sale a las…», no «el Cautivo sale a las 16:10»', m2, '¿A qué hora sale el Cautivo de Huelva?', y(() => (h2 && h2.rk === 'palio' ? true : 'el Cautivo no trae rk «palio» en los datos'), contiene('La hora de salida de la cruz de guía aún no la tengo', 'El palio sale a las 16:10'), noDice('Lunes Santo a las 16:10', 'hacia las 16:10 desde')));
+}
+
 console.log(`\n${ok} correctas, ${mal} fallidas (de ${ok + mal})` + (omit ? `; ${omit} omitida${omit > 1 ? 's' : ''} por la fecha.` : '.'));
 process.exit(mal ? 1 : 0);

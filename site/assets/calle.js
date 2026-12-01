@@ -587,7 +587,7 @@
     var c = $('[data-ficha-cuerpo]'), itiAbierto = fichaDe === h.s && !!c.querySelector('details.oc-calle-iti[open]'); fichaDe = h.s; c.textContent = '';
     var pts = h.t.paso || h.t.cruz, p = enTramo(pts, T);
     var est = document.createElement('p'); est.className = 'oc-calle-estado';
-    est.textContent = !p ? '' : p.estado === 'antes' && soloCruz(h, T) ? 'La cruz de guía salió a las ' + hhmm(h.t.cruz[0][2]) + '; el paso sale a las ' + hhmm(pts[0][2]) : p.estado === 'antes' ? 'Sale a las ' + hhmm(salidaDe(h)) + ' de ' + pts[0][3].toLowerCase().replace(/^salida$/, 'su templo') : p.estado === 'despues' ? 'Ya se ha recogido (' + hhmm(pts[pts.length - 1][2]) + ')' : 'Ahora, aproximadamente, por ' + pts[p.i][3];
+    est.textContent = !p ? '' : p.estado === 'antes' && soloCruz(h, T) ? 'La cruz de guía salió a las ' + hhmm(h.t.cruz[0][2]) + '; ' + (h.pa ? 'el palio' : 'el paso') + ' sale a las ' + hhmm(pts[0][2]) : p.estado === 'antes' ? 'Sale a las ' + hhmm(salidaDe(h)) + ' de ' + pts[0][3].toLowerCase().replace(/^salida$/, 'su templo') : p.estado === 'despues' ? 'Ya se ha recogido (' + hhmm(pts[pts.length - 1][2]) + ')' : 'Ahora, aproximadamente, por ' + pts[p.i][3];
     c.appendChild(est);
     if (h.coln) {
       var hb = document.createElement('p'); hb.className = 'oc-calle-habito';
