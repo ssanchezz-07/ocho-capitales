@@ -14,7 +14,9 @@
 //   - en marchas.json, un «vt» que no sea una posición de «grabaciones», o que vaya en una marcha sin vídeo, o un texto con saltos de línea;
 //   - en hermandades.json, «bandas» junto a «acompanamiento» (la web solo enseña esas bandas sin acompañamiento) o una banda que no
 //     está en bandas.json; o un «horaFuente» o «carrera.fuente» que la lista «Fuentes» de la ficha no enseña como fuente de ese dato,
-//     ni en el paquete ni en la web (acerca/fuentes/<capital>/, la sección de la ficha);
+//     ni en el paquete ni en la web (acerca/fuentes/<capital>/, la sección de la ficha); lo mismo con «horaFuenteTexto» y
+//     «carrera.fuenteTexto», las fuentes sin enlace, en «fuentesTexto» y en las líneas sin enlace de la web; o una línea de
+//     «fuentesTexto» con «url», sin rótulo o sin campos, o que la web no enseña;
 //   - agenda.json no empieza ayer (hora de Madrid; o anteayer, si la compilación cruzó la medianoche), no lleva los mismos actos que
 //     /calendario/ desde ahí (le falta o le sobra alguno, o cambia lo que la web enseña de él: fecha, tipo, capital, título, hora,
 //     hermandad, «Confirmado», nota o fuente), no lleva ninguno cuando el Calendario sí tiene, o su «hasta» no es la última fecha
@@ -121,19 +123,40 @@ if (leidos['hermandades.json'] && Array.isArray(leidos['hermandades.json'].herma
   const enseña = (h, url, re) => (h.fuentes || []).some((f) => f.url === url && (f.campos || []).some((c) => re.test(c)));
   const desHtml = (t) => t.replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   const paginas = new Map();
-  const lineasWeb = (h) => {
+  // la sección de la ficha en acerca/fuentes/<capital>/ (vacía si no está)
+  const seccionWeb = (h) => {
     const f = path.join(DIST, 'acerca', 'fuentes', String(h.c || ''), 'index.html');
     if (!paginas.has(f)) paginas.set(f, fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
     const html = paginas.get(f), i = html.indexOf(`id="${h.s}"`);
-    if (i < 0) return [];
-    const fin = html.indexOf('</section>', i), trozo = html.slice(i, fin < 0 ? undefined : fin);
-    return [...trozo.matchAll(/<li><a href="([^"]*)"[^>]*>[\s\S]*?<\/a><span>([\s\S]*?)<\/span><\/li>/g)].map(([, href, sp]) => ({ url: desHtml(href), campos: desHtml(sp).split(/[,;]\s*/).map((s) => s.trim()) }));
+    if (i < 0) return '';
+    const fin = html.indexOf('</section>', i);
+    return html.slice(i, fin < 0 ? undefined : fin);
   };
+  const lineasWeb = (h) => [...seccionWeb(h).matchAll(/<li><a href="([^"]*)"[^>]*>[\s\S]*?<\/a><span>([\s\S]*?)<\/span><\/li>/g)].map(([, href, sp]) => ({ url: desHtml(href), campos: desHtml(sp).split(/[,;]\s*/).map((s) => s.trim()) }));
   const enseñaWeb = (h, url, re) => lineasWeb(h).some((l) => l.url === url && l.campos.some((c) => re.test(c)));
   const ocultas = H.flatMap((h) => [...(h.horaFuente && (!h.hora || !enseña(h, h.horaFuente, /^hora\b/)) ? [h.s + ' (hora)'] : []), ...(h.carrera && h.carrera.fuente && !enseña(h, h.carrera.fuente, /carrera/) ? [h.s + ' (carrera)'] : [])]);
   if (ocultas.length) mal(`hermandades.json: ${ocultas.length} fuentes de hora o de carrera que la ficha no enseña como tales: ${ocultas.slice(0, 3).join(', ')}`);
   const fueraWeb = H.flatMap((h) => [...(h.horaFuente && !enseñaWeb(h, h.horaFuente, /^hora\b/) ? [h.s + ' (hora)'] : []), ...(h.carrera && h.carrera.fuente && !enseñaWeb(h, h.carrera.fuente, /carrera/) ? [h.s + ' (carrera)'] : [])]);
   if (fueraWeb.length) mal(`hermandades.json: ${fueraWeb.length} fuentes de hora o de carrera que la web no enseña como tales en acerca/fuentes/<capital>/: ${fueraWeb.slice(0, 3).join(', ')}`);
+  // Las fuentes sin enlace (Pablo, 1-dic: «A»; el itinerario impreso de la Agrupación de Córdoba y los programas de Canal Sur Radio):
+  // en el paquete, «fuentesTexto» con { rotulo, campos } y sin «url», y «horaFuenteTexto» o «carrera.fuenteTexto»; en la web, una
+  // línea <li><cite>rótulo</cite><span>campos</span></li> en la misma sección. Cada línea de «fuentesTexto» tiene que estar en la web,
+  // y cada «…FuenteTexto», en «fuentesTexto» y en la web como fuente de ese dato.
+  const textosWeb = (h) => [...seccionWeb(h).matchAll(/<li><cite>([\s\S]*?)<\/cite><span>([\s\S]*?)<\/span><\/li>/g)].map(([, t, sp]) => ({ rotulo: desHtml(t), campos: desHtml(sp).split(/[,;]\s*/).map((s) => s.trim()) }));
+  const enseñaTexto = (lineas, t, re) => lineas.some((l) => l.rotulo === t && (l.campos || []).some((c) => re.test(c)));
+  const malTexto = [];
+  for (const h of H) {
+    if (h.fuentesTexto !== undefined && !Array.isArray(h.fuentesTexto)) { malTexto.push(`${h.s}: «fuentesTexto» no es una lista`); continue; }
+    const web = h.fuentesTexto || h.horaFuenteTexto || (h.carrera && h.carrera.fuenteTexto) ? textosWeb(h) : [];
+    for (const f of h.fuentesTexto || []) {
+      if (!f || 'url' in f || !f.rotulo || !Array.isArray(f.campos) || !f.campos.length) malTexto.push(`${h.s}: una línea de «fuentesTexto» que no es { rotulo, campos } sin «url»`);
+      else if (!f.campos.every((c) => enseñaTexto(web, f.rotulo, new RegExp('^' + c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$')))) malTexto.push(`${h.s}: «${f.rotulo.slice(0, 50)}» no sale así en la web`);
+    }
+    if (h.horaFuenteTexto && (!h.hora || !enseñaTexto(h.fuentesTexto || [], h.horaFuenteTexto, /^hora\b/) || !enseñaTexto(web, h.horaFuenteTexto, /^hora\b/))) malTexto.push(`${h.s}: «horaFuenteTexto» que la ficha no enseña como fuente de la hora`);
+    if (h.carrera && h.carrera.fuenteTexto && (!enseñaTexto(h.fuentesTexto || [], h.carrera.fuenteTexto, /carrera/) || !enseñaTexto(web, h.carrera.fuenteTexto, /carrera/))) malTexto.push(`${h.s}: «carrera.fuenteTexto» que la ficha no enseña como fuente de la carrera`);
+  }
+  malTexto.slice(0, 5).forEach((t) => mal('hermandades.json: ' + t));
+  if (malTexto.length > 5) mal(`hermandades.json: ${malTexto.length} fallos de fuentes sin enlace en total`);
 }
 // agenda.json (coordinación, 1-dic: la app sin red, fiel a la web):
 //   - «desde» es ayer con la hora de Madrid, como lo calcula paqueteApp() (madridNow). Se acepta también anteayer: la red de

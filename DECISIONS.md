@@ -1,5 +1,43 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-01 · La ficha enseña de dónde salen la hora de salida y la de la carrera oficial (rama `fuentes-hora-1dic`)
+Pregunta a Pablo: «¿Enseñamos en cada ficha de dónde salen la hora de salida y la de la carrera oficial? a) Sí: en la lista "Fuentes" de la ficha, con el rótulo "hora de salida" o "carrera oficial"». Contestó: «A». Acerca dice que «cada dato lleva su fuente, que se puede consultar desde su ficha», y hasta hoy la hora no la llevaba.
+- **Lo que se ha elegido** (`pageHerm()`, en `site/build.mjs`):
+  - **Solo la fuente registrada para ese dato**: `hora_fuente` y `carrera_fuente` de `portal.json`, y nunca otra. Si una hora no tiene fuente, no se pone nada (hoy las 249 la tienen).
+  - **Si la dirección ya sale en la lista** con otro rótulo («pasos y cortejo», «datos de la hermandad», «día»…), se añade el rótulo a esa misma línea y no se repite el enlace. En la línea de la ficha oficial va detrás de un «;», como «pasos y cortejo»; en las demás, detrás de una coma.
+  - **Si no sale**, va en una línea suya al final de la lista, con su enlace y el rótulo de siempre (`rotuloFuente()`: la web, o «(documento PDF)»).
+  - **Si es un texto** (el itinerario de la Agrupación de Córdoba, los programas de Canal Sur Radio de Huelva, Almería y Jaén), va por su nombre, sin enlace, en un `<cite>` con el mismo peso que los enlaces y el color del texto (`vida.css`), al final, después de las líneas con enlace.
+  - **La hora y la carrera con la misma fuente van en una sola línea**: «hora de salida, carrera oficial». Pasa en las 106 carreras (61 de Sevilla y 45 de Málaga).
+  - **Las 32 fuentes que son un PDF con la página detrás** (29 de Granada y 3 de Cádiz: «https://….pdf (pág. 10: Guía oficial…)»): se enlaza la dirección y la página va en el rótulo, «hora de salida (pág. 10)». Sin partirlas, el enlace llevaba el texto dentro y no abría, y no se juntaban con la línea del mismo PDF.
+  - **De paso:** los rótulos de los campos rellenados aparte decían «dia» y «hora». Ahora dicen «día» y «hora de salida» (2 fichas: El Sol, de Sevilla, y Ecce Mater Tua, de Cádiz).
+  - **Los textos de Acerca** dicen ahora que la lista lleva la hora de salida y la de la carrera, y que una fuente sin enlace se cita por su nombre («Las fuentes de cada ficha» y la entrada de las ocho páginas de fuentes por capital, registrada de nuevo en `tools/sources/textos-autor.json`).
+- **Resultado** (compilado hoy):
+  - **Cambia la lista de 249 fichas**: Sevilla 72, Málaga 52, Córdoba 44, Granada 29, Huelva 17, Jaén 17, Almería 13 y Cádiz 5. No se quita ninguna línea.
+    - En 104, el rótulo se añade a una línea que ya estaba.
+    - En 61, va una línea nueva con enlace.
+    - En 84, una línea nueva sin enlace: 40 de Córdoba, 15 de Huelva, 12 de Almería y 17 de Jaén.
+  - **Cambian solo** las ocho páginas `acerca/fuentes/<capital>/`, `acerca/`, `vida.css` (y por eso `sw.js` y la huella `?v=` de todas las páginas) y el paquete de la app. Las fichas de hermandad no cambian: ya llevaban todas el enlace «Fuentes de esta ficha».
+- **El paquete de la app (/app/v1/)**: `paqueteApp()` recoge lo que deja `pageHerm()` en `FICHA_APP`, sin regla nueva.
+  - **`horaFuente`**: de 1 a 165. **`carrera.fuente`**: de 0 a 106.
+  - **Las 84 fuentes sin enlace van en campos nuevos**, para no romper /v1/: `horaFuente` y `fuentes[].url` siguen siendo siempre una dirección.
+    - `horaFuenteTexto`: el nombre de la fuente cuando es un texto (84). También existe `carrera.fuenteTexto`, que hoy no lleva ninguna.
+    - `fuentesTexto`: las líneas sin enlace de la lista, `{ rotulo, campos }`, sin `url` (84 fichas, una línea cada una). Van al final de la lista de la web: `fuentes` y después `fuentesTexto` dan la lista de la web, en su orden.
+  - La página del PDF va en `campos` («hora de salida (pág. 10)»), y `horaFuente` es la dirección sola.
+  - `hermandades.json` pasa de 1.644.676 a 1.709.151 bytes, y de 354.575 a 358.189 con gzip -9. Versión `194c5b477361` → `169a17d3b6dd`. No cambia ningún otro archivo del paquete.
+- **Red de seguridad** (`tools/comprobar-app-v1.mjs`): falla también si `horaFuenteTexto` o `carrera.fuenteTexto` no salen en `fuentesTexto` y en la línea sin enlace de la web como fuente de ese dato, y si una línea de `fuentesTexto` lleva `url`, no tiene rótulo ni campos, o no sale así en la web.
+- **Descartado:**
+  - **Poner el texto en `horaFuente`**: una app de /v1/ espera ahí una dirección.
+  - **Meter las líneas sin enlace en `fuentes` con `url` vacía o sin `url`**: una app que lea `fuentes[].url` como dirección dejaría de leer el archivo entero.
+  - **Enlazar el itinerario de Córdoba al PDF de la Agrupación** que ya sale en la lista («LIBRITO-DE-ITINERARIOS-Y-HORARIOS.pdf», con el rótulo «Programa oficial de horarios e itinerarios 2026»). Parece el mismo documento, pero el dato dice un texto. Lo decide quien lleve los datos.
+  - **Poner las líneas nuevas arriba, junto a la ficha oficial**: cambiaría el orden de las que ya había y partiría la lista del paquete.
+- **Comprobado:**
+  - Con `portal.json`, las 249 horas y las 106 carreras salen una vez cada una en la lista de su ficha en la web, con su enlace (o su nombre) y su rótulo. Antes, ninguna con «hora de salida». Ningún enlace lleva espacios, y ninguna ficha repite un enlace.
+  - Fuera de las páginas de fuentes, Acerca, `vida.css`, `sw.js` y el paquete, la web es idéntica a la de antes, salvo la huella `?v=` del CSS y la hora de los .ics.
+  - En el paquete, ninguna ficha cambia en nada más que en sus fuentes.
+  - `comprobar-app-v1.mjs` da 0 y la red de seguridad entera también. La primera vez paró en «fuentes de los textos», porque la entrada nueva de las páginas de fuentes no estaba registrada; registrada, da 0. `portal.json` no ha cambiado.
+  - 9 casos provocados en copias aparte: el paquete sin tocar pasa, y los 8 demás paran (un `horaFuenteTexto` inventado o puesto en otra ficha, una línea de `fuentesTexto` con `url` o que la web no enseña, la línea sin enlace quitada de la web, «carrera oficial» quitada de la web, «hora de salida» quitada del paquete y `horaFuente` cambiado a otra dirección de la lista).
+  - Capturas a 390 px de La Macarena (Sevilla), Entrada Triunfal (Córdoba, también en modo oscuro) y Pollinica (Málaga), antes y después.
+
 ## 2026-12-01 · /app/v1/: arreglos de la revisión, ronda 1 (la red no paraba una agenda vacía ni con «desde» adelantado; rama `app-v1-1dic`)
 La auditoría de la web encontró que la red de seguridad no paraba una `agenda.json` vacía ni una con `desde` adelantado. `comprobar-app-v1.mjs` comparaba con /calendario/ desde el `desde` del propio archivo y nunca miraba que ese `desde` fuese ayer. Con `{desde: '9999-12-31', hasta: '9999-12-31', actos: []}`, o con `desde` en junio de 2027 y los actos recortados a juego (faltaban 6 meses de agenda), la red daba «todo en orden». Lo que decían el comentario de `red-seguridad.sh` y el mensaje para sobremesa no era lo que hacía.
 - **Lo que se ha elegido** (solo cambia la comprobación; `build.mjs` y el paquete siguen igual, versión `9a3addef21e8`):
