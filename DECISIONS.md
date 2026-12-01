@@ -1,5 +1,34 @@
 # Decisiones de diseño y técnicas
 
+## 2026-11-30 · Unión de la tanda del 30-nov: Sevilla, portada, /app/v1/ y protección en una rama (Pablo: «A darle caña con todo» y «Sí, reanuda»; rama `union-30nov`)
+Las cuatro ramas APTO, unidas sobre lo publicado (7c19b81a, que sigue siendo `origin/main`) con `git merge --no-ff`, en este orden: `sevilla-30nov`, `portada-30nov`, `app-v1-30nov` y `proteccion-30nov`. `recorridos-30nov` no entra (no está entre las APTO): Huelva queda como en lo publicado.
+- **Choques y cómo se han resuelto:**
+  - `DECISIONS.md`, en las tres últimas uniones (todas añaden arriba): van todas las entradas, en el orden de unión.
+  - `site/build.mjs`, al unir `app-v1-30nov`: las dos ramas añadían código justo antes de `pageCalle()`. La portada, `MENU_SS`, `menuSemanaSanta()` y `fechasJornadas()`; la app, `CALLE_APP`. Se quedan los dos, y `pageCalle()` hace las dos cosas: guarda sus datos en `CALLE_APP` y escribe `data/menu/ss/`. `menuSemanaSanta()` no toca el objeto de `datosCalle()`, así que el paquete de la app lleva lo mismo que `data/calle/`.
+  - Sin choque, comprobado a mano: `site/despliegue.mjs` (la app no deja que el service worker guarde `/app/`; protección añade la cabecera COOP; las dos reglas salen en `sw.js` y `_headers`), y la minificación de protección, que coge todo `assets/*.js` y `*.css` al compilar, también los cambios de la portada en `site.js`, `vela.js`, `calle.js` y `portada.css`. Ningún archivo se sirve sin minificar: la compilación no da ningún aviso `::warning::` de `minificar.mjs`. `site.js` pasa de 154.381 a 103.465 bytes, y `sw.js` sale minificado con la regla de `/app/`.
+  - Ningún archivo generado choca. Solo `sevilla-30nov` toca `site/data/recorridos/` y `site/data/sedes/`.
+- **El plano, generado otra vez** (`sevilla-30nov` toca código común: `geocodificar.mjs`, `enlaces.mjs` y `unir.mjs`). Con las cachés de `t30-sevilla` y sin bajar nada:
+  - `unir.mjs`: lo mismo que la rama. Contra `itinerarios-2026.json` solo cambian las «4 de siempre» (El Resucitado de Jaén, El Perdón y Humillación y Piedad de Cádiz, La Lanzada de Huelva), y con el código de lo publicado salen las mismas 4. Entre el código publicado y el de la unión cambian solo las 4 hermandades de Sevilla de la rama: Padre Pío, Divino Perdón, La Milagrosa y Cristo de la Corona.
+  - `geocodificar.mjs` y `enrutar.mjs`, las ocho capitales: con el código de la unión y con el publicado, Málaga, Granada, Córdoba, Cádiz, Huelva, Almería y Jaén salen iguales byte a byte. El cambio de código no toca a las otras capitales. Sevilla cambia en las 8 hermandades de la rama, y su archivo coincide con el de la rama menos la salida extraordinaria del Amparo (8-nov). Esa salida ya entra al regenerar con el código publicado, y la rama la deja fuera a propósito. Se dejan los archivos de la rama.
+  - `rutas/sedes.mjs sevilla`: igual que la rama, menos la fecha.
+- **Medidas contra lo publicado** (banco de `local/banco-plano`, con los criterios de `tanda-plano/variantes.cjs`):
+  - **Sevilla**, fuera de las calles: de 13.200 a 12.952 m con la caché sola, y de 12.664 a 12.384 m con las uniones como calles. Son las cifras de la rama.
+  - Rodeos (más de 300 m y más del doble de la recta): de 29 a 27. Espolones de 20 m o más: de 249 a 242.
+  - Con `rodeos.cjs` no sale ningún espolón nuevo. Los tramos que se alargan más de 30 m son de El Carmen Doloroso y Pasión y Muerte: ahora salen y entran en su templo, y antes se estimaban encima del punto siguiente.
+  - `fuera-de-calle.cjs` solo mira los tramos que siguen existiendo, así que da de 12.928 a 12.952. El «paso» de La Milagrosa (272 m fuera) se ha partido en su cruz (68 m) y su palio (68 m), y El Carmen Doloroso suma 32 m por la pasarela del bulevar, que la caché no trae.
+  - **Huelva**: sin cambios (archivo idéntico). 10.952 m fuera de las calles, 21 rodeos y 62 espolones de 20 m o más, antes y después.
+  - Las copias del banco con las rutas ajustadas están en `scratchpad/t30-union-pruebas/` (no van al repositorio).
+- **Comprobado:**
+  - Dos compilaciones (12.143 páginas cada una).
+  - El paquete `/app/v1/`: la versión (31121a0c5778) y las 27 huellas del manifiesto son iguales en las dos. Solo cambia su `fecha`: el manifiesto publicado da 404 y se escribe uno nuevo cada vez, como está previsto. Contra la compilación de la rama de la app cambian `recorridos/sevilla.json` y `sedes/sevilla.json`, que ya llevan lo de Sevilla, y `agenda.json`, por el día.
+  - Los JS y CSS servidos, iguales en las dos.
+  - `news.json`, la agenda y `cambios-bandas.json` no cambian.
+  - Red de seguridad, con 0 (con el paso nuevo del paquete de la app: «todo cuadra»).
+  - El menú «Secciones» con el reloj de prueba (el script de la rama de la portada), servido de una copia, en Chromium y WebKit a 390 px: Domingo de Ramos, Madrugá, Córdoba y fuera de temporada, sin errores en la consola. El plano de sedes de Sevilla sale con 71 sedes (El Carmen Doloroso).
+- **Descartado:**
+  - Dejar el `sevilla.json` regenerado, con la salida del Amparo: la rama la deja fuera a propósito.
+  - Resolver a mano algún archivo generado: no ha hecho falta.
+
 ## 2026-11-30 · Sevilla: lo que quedaba del plano (paso 2): El Carmen Doloroso y Pasión y Muerte salen de su templo, y la plazuela de Santa Ana y el bulevar de la Alameda, unidos a la red (Pablo: «A darle caña con todo» y «Sí, reanuda»; rama `sevilla-30nov`)
 Los cinco pendientes del plano de las tandas del 26 y 27-nov (motivos en las correcciones y en las entradas de esos días). Entran tres; San Pablo y la red con las vías sin nombre del centro se quedan fuera, con sus números.
 - **Revisión 1 (auditor de mapas: NO APTO por tres tramos que no seguían la Nómina; arreglados con los puntos que propuso y probó, medidos otra vez aquí):**
