@@ -13,7 +13,9 @@
 //     Los títulos y demás textos de las marchas no se miran: una marcha puede llamarse «Partitura de…» (ronda 1, 30-nov);
 //   - en marchas.json, un «vt» que no sea una posición de «grabaciones», o que vaya en una marcha sin vídeo, o un texto con saltos de línea;
 //   - en hermandades.json, «bandas» junto a «acompanamiento» (la web solo enseña esas bandas sin acompañamiento) o una banda que no
-//     está en bandas.json;
+//     está en bandas.json; o un «horaFuente» o «carrera.fuente» que la lista «Fuentes» de la ficha no enseña como fuente de ese dato;
+//   - agenda.json no lleva los mismos actos que /calendario/ desde su «desde» (le falta o le sobra alguno), o su «hasta» no es la
+//     última fecha que lleva;
 //   - buscar.json lleva noticias (la app las tiene en su pestaña) o una fila con un número de campos distinto al de «campos».
 // Con otra base (la copia de GitHub Pages) el paquete no se escribe: si no está, no pasa nada.
 // Uso: node tools/comprobar-app-v1.mjs <carpeta de la web> <base, «/» o «/ocho-capitales/»>
@@ -108,6 +110,30 @@ if (leidos['hermandades.json'] && Array.isArray(leidos['hermandades.json'].herma
   const juntas = H.filter((h) => h.acompanamiento && h.bandas).map((h) => h.s);
   if (juntas.length) mal(`hermandades.json: ${juntas.length} hermandades llevan «bandas» junto a «acompanamiento» (la web no las enseña): ${juntas.slice(0, 3).join(', ')}`);
   if (B.size) { const rotas = H.flatMap((h) => (h.bandas || []).filter((s) => !B.has(s)).map((s) => h.s + ' → ' + s)); if (rotas.length) mal(`hermandades.json: ${rotas.length} bandas que no están en bandas.json: ${rotas.slice(0, 3).join(', ')}`); }
+  // horaFuente y carrera.fuente: solo las que la lista «Fuentes» de la ficha enseña como fuente de ese dato (coordinación, 1-dic):
+  // una línea con esa misma dirección que diga «hora» o «carrera». Si la web no la enseña, no va.
+  const enseña = (h, url, re) => (h.fuentes || []).some((f) => f.url === url && (f.campos || []).some((c) => re.test(c)));
+  const ocultas = H.flatMap((h) => [...(h.horaFuente && (!h.hora || !enseña(h, h.horaFuente, /^hora\b/)) ? [h.s + ' (hora)'] : []), ...(h.carrera && h.carrera.fuente && !enseña(h, h.carrera.fuente, /carrera/) ? [h.s + ' (carrera)'] : [])]);
+  if (ocultas.length) mal(`hermandades.json: ${ocultas.length} fuentes de hora o de carrera que la ficha no enseña como tales: ${ocultas.slice(0, 3).join(', ')}`);
+}
+// agenda.json: los mismos actos que /calendario/ desde «desde» (coordinación, 1-dic: la app sin red, fiel a la web), con su fecha,
+// tipo, capital, título y hora; y «hasta», la última fecha del archivo
+const AG = leidos['agenda.json'], CAL = path.join(DIST, 'calendario', 'index.html');
+if (AG && Array.isArray(AG.actos) && fs.existsSync(CAL)) {
+  const x = /<script type="application\/json" id="oc-eventos">([\s\S]*?)<\/script>/.exec(fs.readFileSync(CAL, 'utf8'));
+  let EV = null; try { EV = x ? JSON.parse(x[1]) : null; } catch { EV = null; }
+  if (!Array.isArray(EV)) mal('calendario/index.html: no se pueden leer sus actos (#oc-eventos) para compararlos con agenda.json');
+  else {
+    const cuenta = (l) => l.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());
+    const web = cuenta(EV.filter((e) => e.f >= AG.desde).map((e) => [e.f, e.t, e.c || '', e.n, e.hr || ''].join('|')));
+    const app = cuenta(AG.actos.map((e) => [e.fecha, e.tipo, e.c || '', e.t, e.hora || ''].join('|')));
+    const resta = (a, b) => [...a].flatMap(([k, n]) => Array(Math.max(0, n - (b.get(k) || 0))).fill(k));
+    const faltan = resta(web, app), sobran = resta(app, web);
+    if (faltan.length) mal(`agenda.json: le faltan ${faltan.length} actos que /calendario/ enseña desde ${AG.desde}: ${faltan.slice(0, 2).join(' · ')}`);
+    if (sobran.length) mal(`agenda.json: lleva ${sobran.length} actos que /calendario/ no enseña: ${sobran.slice(0, 2).join(' · ')}`);
+    const ultima = [AG.desde, ...AG.actos.map((e) => e.fecha), ...(AG.extraordinarias || []).map((e) => e.fecha)].reduce((a, b) => (b > a ? b : a));
+    if (AG.hasta !== ultima) mal(`agenda.json: «hasta» es ${AG.hasta} y la última fecha que lleva es ${ultima}`);
+  }
 }
 // marchas.json: «vt» (el texto de la grabación) es una posición de «grabaciones», y va justo en las marchas con vídeo
 if (leidos['marchas.json']) {
