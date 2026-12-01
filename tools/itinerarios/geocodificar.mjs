@@ -121,6 +121,15 @@ const FIJOS = {
   malaga: {
     'tribuna': [36.72088, -4.42172], 'tribuna principal': [36.72088, -4.42172],
   },
+  // Huelva: la carrera oficial empieza en La Placeta, y la hora de la celda «C. OFICIAL» es la de entrada en ella (Consejo de
+  // Hermandades de Huelva, Horario e Itinerario Oficial 2026: «José Nogales, Placeta, Plus Ultra», «Rascón, Las Bocas, La Placeta,
+  // CARRERA OFICIAL», «Gravina, La Placeta, CARRERA OFICIAL»; portal.json, «lugar_carrera»). OSM no tiene ningún sitio con ese nombre:
+  // es el cruce donde se juntan Plus Ultra, Bocas y Gravina (nodo compartido por las vías 82921165, 83016259 y 83016266), a 11 m de
+  // donde acaba José Nogales: las cuatro calles que el Consejo pone junto a «La Placeta». Hasta el 1-dic, «C. OFICIAL» caía en
+  // la Plaza de las Monjas (CARRERA, arriba), unos 220 m al este, y el cortejo iba de Bocas o Plus Ultra a las Monjas y volvía.
+  huelva: {
+    'c oficial': [37.2573537, -6.9545543], 'carrera oficial': [37.2573537, -6.9545543],
+  },
 };
 // Puntos fijos que se buscan con lo que va entre paréntesis (norm() lo quita), y que no son de la carrera oficial.
 // Sevilla: torres de la Plaza de España («Pl. España (Torre Norte)», «(Torre Sur)», palio de La Paz, Canal Sur p. 23); sin esto,
@@ -159,6 +168,8 @@ const LUGARES_HERMANDAD = {
 };
 const LUGARES = {
   sevilla: { 'jardines de murillo': [37.3844506, -5.9876507], 'lonja de la universidad': [37.3812818, -5.9894343] },
+  // Huelva, «Placeta»: el mismo cruce que la carrera oficial (FIJOS.huelva, arriba), como calle. Antes iba como «estimado».
+  huelva: { 'placeta': [37.2573537, -6.9545543], 'la placeta': [37.2573537, -6.9545543] },
 };
 // Nombres cortados o abreviados en los PDF que sí existen en OSM con su nombre completo (comprobado en tools/itinerarios/cache/osm-*.json)
 const ALIAS = {
@@ -477,7 +488,25 @@ function repartir(res, red) {
 const LEJOS_M = 600, LEJOS_RITMO = 20;
 const minFranja = (p) => { const x = /^(\d{1,2})[:.](\d{2})/.exec(p.hora || p.fila || ''); if (!x) return null; const v = +x[1] * 60 + +x[2]; return v < 360 ? v + 1440 : v; };
 const metros = (a, b) => dist([a.lat, a.lon], [b.lat, b.lon]) * 111000;
-function sedeEstimada(tramos) { // tramos: [[nombre, res], …] de una hermandad, ya situados y sin sede
+// Ciudades con el itinerario oficial de cada hermandad, calle a calle (Huelva: el del Consejo, huelva-2026-consejo.json; lo usa también
+// enrutar.mjs). Sin templo situado, la salida se estima en la calle de un tramo junto a la salida (sedeEstimada): con el itinerario
+// oficial, se elige la que el itinerario pone antes (y, para la entrada, la que pone más tarde); si no está o empatan, la regla de
+// siempre (el tramo que sale antes). La Misericordia (sin templo en OSM) sale con la cruz, que está en Hernán Cortés a las 20:30, y su
+// paso está en Rábida a las 20:30; su itinerario oficial empieza «Templo, Pasaje Cristo de la Misericordia, Rábida, Murillo…» y
+// Hernán Cortés va seis calles después. Con la cruz, la salida se estimaba en Hernán Cortés, y el paso iba de allí a Rábida y volvía
+// (315 m de ida y vuelta; revisión del 1-dic, ronda 2). En las demás capitales no se usa.
+const ITINERARIO_OFICIAL = { huelva: 'huelva-2026-consejo.json' };
+const OFICIAL = {};
+for (const [c, fo] of Object.entries(ITINERARIO_OFICIAL)) { const f = path.join(DIR, fo); if (fs.existsSync(f)) OFICIAL[c] = JSON.parse(fs.readFileSync(f, 'utf8')).hermandades; }
+// lugar de un itinerario de calles (núcleos): primera (o última) calle del itinerario oficial que casa con él, o -1
+function enOficial(lista, lugar, ultima) {
+  const n = nucleo(lugar); if (!n) return -1;
+  const casa = (x) => x === n || n.endsWith(' ' + x) || x.endsWith(' ' + n) || (x.length >= 5 && n.includes(x)) || (n.length >= 5 && x.includes(n));
+  if (ultima) { for (let i = lista.length - 1; i >= 0; i--) if (casa(lista[i])) return i; return -1; }
+  return lista.findIndex(casa);
+}
+function sedeEstimada(tramos, oficial) { // tramos: [[nombre, res], …] de una hermandad, ya situados y sin sede; oficial: su itinerario oficial (texto) o null
+  const lista = oficial ? oficial.split(/,|\.(?:\s|$)/).flatMap((x) => x.split(/\s+y\s+/)).map(nucleo).filter((x) => x.length >= 3 && x !== 'templo') : null;
   const fin = (r, lado) => (lado === 'salida' ? r[0] : r[r.length - 1]);
   for (const lado of ['salida', 'entrada']) {
     const d = lado === 'salida' ? 1 : -1;
@@ -498,6 +527,10 @@ function sedeEstimada(tramos) { // tramos: [[nombre, res], …] de una hermandad
     // el tramo que sale antes (o entra después); a igualdad de hora, la cruz de guía para la salida y el paso para la entrada
     const orden = [...cand.keys()].map((nom, i) => [nom, i]).sort(([na, i], [nb, j]) => {
       const ra = tramos.find(([n]) => n === na)[1], rb = tramos.find(([n]) => n === nb)[1], ha = minFranja(fin(ra, lado)), hb = minFranja(fin(rb, lado));
+      if (lista) {
+        const ia = enOficial(lista, cand.get(na).lugar, d === -1), ib = enOficial(lista, cand.get(nb).lugar, d === -1);
+        if (ia >= 0 && ib >= 0 && ia !== ib) return d * (ia - ib);
+      }
       if (ha != null && hb != null && ha !== hb) return d * (ha - hb);
       const ca = /cruz/.test(na), cb = /cruz/.test(nb);
       if (ca !== cb) return (lado === 'salida') === ca ? -1 : 1;
@@ -520,9 +553,9 @@ function interpolar(res) {
   return res;
 }
 // sitúa todos los tramos de una hermandad (o de una salida extraordinaria): cada tramo por su cuenta y la sede estimada, en común
-function situarTramos(ix, ciudad, h, src) {
+function situarTramos(ix, ciudad, h, src, oficial) {
   const r = Object.entries(src).map(([tramo, pts]) => [tramo, situar(ix, ciudad, h, pts)]);
-  if (r.length && !r[0][1].sede) sedeEstimada(r.map(([t, x]) => [t, x.res]));
+  if (r.length && !r[0][1].sede) sedeEstimada(r.map(([t, x]) => [t, x.res]), oficial || null);
   return r.map(([tramo, x]) => [tramo, { ...x, res: interpolar(x.res) }]);
 }
 
@@ -541,7 +574,7 @@ for (const ciudad of Object.keys(CENTRO)) {
   for (const [slug, e] of Object.entries(ITI.hermandades)) {
     if (e.ciudad !== ciudad) continue;
     const h = H[slug]; const tramos = {};
-    for (const [tramo, { res, sin }] of situarTramos(ix, ciudad, h, e.tramos)) {
+    for (const [tramo, { res, sin }] of situarTramos(ix, ciudad, h, e.tramos, OFICIAL[ciudad] && OFICIAL[ciudad][slug] && OFICIAL[ciudad][slug].itinerario)) {
       tramos[tramo] = res; tot += res.length; ok += res.filter((p) => p.lat).length;
       for (const s of sin) fallos[s] = (fallos[s] || 0) + 1;
     }
