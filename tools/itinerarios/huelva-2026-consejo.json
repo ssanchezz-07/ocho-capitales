@@ -201,7 +201,21 @@
     "salida_co": "22:30",
     "entrada": "02:55"
    },
-   "itinerario": "Templo, Presbítero Pablo Rodríguez, Avenida Federico Molina, Alameda Sundheim, Plaza del Punto, Berdigón, Garcí-Fernández, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta. CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, Cristo de las Tres Caídas, Doctor Cantero Cuadrado, Avenida Federico Mayo, Juan de la Plaza, Juan Niño, Pasaje García Sarmiento, Ismael Serrano, Virgen del Amor, Vicente Yáñez Pinzón, Pasaje Alonso de Palos, Presbítero Pablo Rodríguez y Templo."
+   "itinerario": "Templo, Presbítero Pablo Rodríguez, Avenida Federico Molina, Alameda Sundheim, Plaza del Punto, Berdigón, Garcí-Fernández, Plaza Isabel la Católica, Esperanza Coronada, La Paz, Rábida, Murillo, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés, Rascón, Bocas, La Placeta. CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, Cristo de las Tres Caídas, Doctor Cantero Cuadrado, Avenida Federico Mayo, Juan de la Plaza, Juan Niño, Pasaje García Sarmiento, Ismael Serrano, Virgen del Amor, Vicente Yáñez Pinzón, Pasaje Alonso de Palos, Presbítero Pablo Rodríguez y Templo.",
+   "quitar": [
+    {
+     "tramo": "cruz de guía",
+     "fila": "01:00",
+     "lugar": "Juan Niño",
+     "motivo": "El itinerario oficial (p. 10) pasa una sola vez por Juan Niño, antes del Pasaje García Sarmiento y de Ismael Serrano, y sigue por Virgen del Amor, Vicente Yáñez Pinzón, el Pasaje Alonso de Palos y Presbítero Pablo Rodríguez; no vuelve a Juan Niño (cuando el cortejo repite una calle, el Consejo la escribe dos veces, como «Baleares, Plaza de Toledo, Baleares» en El Resucitado). «El Llamador» pone Juan Niño otra vez después de Ismael Serrano, y con esa celda el dibujo volvía por el Pasaje García Sarmiento, por donde había llegado."
+    },
+    {
+     "tramo": "palio",
+     "fila": "01:30",
+     "lugar": "Juan Niño",
+     "motivo": "El itinerario oficial (p. 10) pasa una sola vez por Juan Niño, antes del Pasaje García Sarmiento y de Ismael Serrano, y sigue por Virgen del Amor, Vicente Yáñez Pinzón, el Pasaje Alonso de Palos y Presbítero Pablo Rodríguez; no vuelve a Juan Niño (cuando el cortejo repite una calle, el Consejo la escribe dos veces, como «Baleares, Plaza de Toledo, Baleares» en El Resucitado). «El Llamador» pone Juan Niño otra vez después de Ismael Serrano, y con esa celda el dibujo volvía por el Pasaje García Sarmiento, por donde había llegado."
+    }
+   ]
   },
   "el-calvario-huelva": {
    "nombre": "El Calvario",

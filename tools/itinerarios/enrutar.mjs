@@ -9,8 +9,9 @@
 // puntos), el camino hasta el siguiente pasa por esos nodos, en orden, aunque no sea el más corto. Tienen que ser nodos de la caché;
 // si no lo son o no hay camino, se avisa, no se escribe la ciudad y el script sale con error.
 // Uso: node tools/itinerarios/enrutar.mjs [ciudad]      (después de geocodificar.mjs; antes de build.mjs)
-// En Huelva (ESPOLON_FUERA_ITINERARIO) mueve algunos puntos (al nodo donde el dibujo da la vuelta, abajo): hay que pasarlo siempre justo
-// después de geocodificar.mjs, nunca dos veces seguidas sobre su propia salida (la segunda vez partiría de los puntos ya movidos).
+// En Huelva mueve algunos puntos (ESPOLON_FUERA_ITINERARIO: al nodo donde el dibujo da la vuelta; RODEO_EN_SU_CALLE: a donde el camino
+// entra en su calle o sale de ella; EN_LA_ARISTA: un estimado, al nodo del dibujo): hay que pasarlo siempre justo después de
+// geocodificar.mjs, nunca dos veces seguidas sobre su propia salida (la segunda vez partiría de los puntos ya movidos).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +60,8 @@ const CARRERA_CALLES = { huelva: ['Plus Ultra', 'Concepción', 'Espronceda', 'Pl
 // de metros a través de las manzanas dibujarían peor el recorrido que el espolón (el de 25 m de María Auxiliadora en El Resucitado se
 // cambiaba por 644 m en recta). Las uniones sin nombre (ENLACES y plazas sueltas) no cuentan como calle fuera del itinerario.
 const ESPOLON_FUERA_ITINERARIO = new Set(['huelva']), ESPOLON_FUERA_M = 50;
+const RODEO_EN_SU_CALLE = new Set(['huelva']); // (abajo: el punto de un rodeo, a donde el camino entra en su calle o sale de ella)
+const EN_LA_ARISTA = new Set(['huelva']); // (abajo: el dibujo que va y vuelve de un nodo a un punto que está en la arista)
 // Y antes de eso, si la ida y vuelta va solo por la calle del propio punto (un punto de franja, «calle»), el punto pasa al nodo de esa
 // calle donde el dibujo da la vuelta: el punto se había puesto en el vértice de su calle más cercano al anterior (geocodificar.mjs), a
 // veces al final de la calle, y el cortejo no llega hasta allí. Así, «Av. Santa Marta» en El Cautivo (225 m de ida y vuelta en la cruz y
@@ -186,7 +189,7 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
     const nCarrera = (CARRERA_CALLES[ciudad] || []).map(nucleoN);
     return { tramo: conjunto(lista), carrera: conjunto(carrera), deCarrera: (n) => nombraCalle(nCarrera, n), llega: nLlega, calleLlega: antes, lista, conjunto };
   };
-  let tramos = 0, porCalle = 0, rectas = 0, mismos = 0, espolonRecta = 0, recortados = 0; const malPor = [];
+  let tramos = 0, porCalle = 0, rectas = 0, mismos = 0, espolonRecta = 0, recortados = 0, enArista = 0, enSuCalle = 0; const malPor = [];
   for (const [slug, h] of [...Object.entries(R.hermandades), ...Object.entries(R.extraordinarias || {})]) { const pref = preferidas(slug); for (const pts of Object.values(h.tramos)) {
     const v = pts.map((p, i) => [p, i]).filter(([p]) => p.lat != null);
     for (const [p] of v) delete p.via;
@@ -271,6 +274,49 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
         caminos[ka] = a.slice(0, a.length - j); caminos[k] = b.slice(j);
         v[ka][0].via = viaDe(caminos[ka]); P.via = viaDe(caminos[k]);
       }
+      // Un rodeo (más de 300 m de dibujo y más del doble de la recta) por calles del itinerario, porque un punto de franja está en el
+      // vértice de su calle más cercano al punto anterior (geocodificar.mjs) y no donde el camino entra en ella o sale de ella: el punto
+      // pasa, por su propia calle, a ese nodo, si así el par deja de ser un rodeo y el de al lado no pasa a serlo. Huelva (1-dic): «Mora
+      // Claros» (Vera Cruz y Oración y La Santa Cruz), al final de la calle, donde sigue hacia Puerto o Cardenal Albornoz camino de La Placeta
+      // (de 373 y 340 m a 258 y 225); «Cuesta Tres Caídas», al principio de la cuesta, donde se entra desde la Plaza de Quintero Báez (de 316
+      // a 210 m), y «Palos» o «Palos/Palmera» (Los Mutilados y La Fe), al final de Palos de la Frontera, junto a la Plaza de Quintero Báez.
+      // El cortejo pasa por la misma calle a la misma hora; solo cambia en qué parte de ella se pone el punto («Calle/Calle»: cualquiera de
+      // las dos).
+      if (RODEO_EN_SU_CALLE.has(ciudad)) {
+        const lN = (ns) => { let L = 0; for (let j = 1; j < ns.length; j++) L += ady[ns[j - 1]].find(([x]) => x === ns[j])[1]; return L; };
+        const aN = (Q, i) => { const q = X(Q.lat, Q.lon); return Math.hypot(nodos[i][2] - q[0], nodos[i][3] - q[1]); };
+        // ¿es rodeo el camino ns de P a Q? (pN, qN: el nodo al que se movería P o Q, si se mueve; la recta y el dibujo, desde ahí)
+        const sitio = (Q, i) => (i != null ? [nodos[i][2], nodos[i][3]] : X(Q.lat, Q.lon));
+        const rodeo = (ns, P, Q, pN, qN) => { const p = sitio(P, pN), q = sitio(Q, qN), r = Math.hypot(p[0] - q[0], p[1] - q[1]); const L = lN(ns) + (pN != null ? 0 : aN(P, ns[0])) + (qN != null ? 0 : aN(Q, ns[ns.length - 1])); return L > 300 && L > 2 * r; };
+        const franja = (Q) => Q.como === 'calle' && !Q.hora && Q.fila;
+        const deSuCalle = (Q, i, j) => { const e = ady[i].find(([x]) => x === j); return e && e[2] >= 0 && nombraCalle(String(Q.lugar).split('/').map(nucleoN).filter((x) => x.length >= 3), nucleos[e[2]]); };
+        const poner = (Q, i) => { Q.lat = +nodos[i][0].toFixed(6); Q.lon = +nodos[i][1].toFixed(6); };
+        for (let k = 0; k < v.length - 1; k++) {
+          const c = caminos[k], A = v[k][0], B = v[k + 1][0]; if (!c || !rodeo(c, A, B)) continue;
+          // A, hacia delante: hasta donde el camino deja su calle
+          const a = k > 0 ? caminos[k - 1] : null;
+          if (a && a[a.length - 1] === c[0] && franja(A)) {
+            let i = 0; while (i + 1 < c.length && deSuCalle(A, c[i], c[i + 1])) i++;
+            if (i > 0 && i < c.length - 1) {
+              const a2 = [...a, ...c.slice(1, i + 1)], c2 = c.slice(i);
+              if (!rodeo(c2, A, B, c[i], null) && !rodeo(a2, v[k - 1][0], A, null, c[i])) {
+                poner(A, c[i]); caminos[k - 1] = a2; caminos[k] = c2; v[k - 1][0].via = viaDe(a2); A.via = viaDe(c2); enSuCalle++; continue;
+              }
+            }
+          }
+          // B, hacia atrás: desde donde el camino entra en su calle (el par siguiente sale de su nodo, o va al mismo sitio, a menos de 25 m)
+          const b = caminos[k + 1], C = k + 2 < v.length ? v[k + 2][0] : null;
+          if (C && franja(B) && (b ? b[0] === c[c.length - 1] && b[1] !== c[c.length - 2] : aN(C, c[c.length - 1]) < 2)) {
+            let i = c.length - 1; while (i > 0 && deSuCalle(B, c[i - 1], c[i])) i--;
+            if (i < c.length - 1 && i > 0) {
+              const c2 = c.slice(0, i + 1), b2 = b ? [...c.slice(i), ...b.slice(1)] : c.slice(i);
+              if (!rodeo(c2, A, B, null, c[i]) && !rodeo(b2, B, C, c[i], null)) {
+                poner(B, c[i]); caminos[k] = c2; caminos[k + 1] = b2; A.via = viaDe(c2); B.via = viaDe(b2); enSuCalle++;
+              }
+            }
+          }
+        }
+      }
       const recta2 = new Set();
       for (let k = 1; k < v.length - 1; k++) {
         const a = caminos[k - 1], b = caminos[k]; if (!a || !b || a[a.length - 1] !== b[0]) continue;
@@ -283,8 +329,26 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
       }
       for (const k of recta2) { delete v[k][0].via; porCalle--; rectas++; espolonRecta++; }
     }
+    // El dibujo que llega a un punto por el nodo n y sale otra vez por n (n → punto → n) cuando el punto está en la arista siguiente o en la
+    // anterior: el punto (un «estimado», casi siempre) no cae en un nodo de la red, su nodo más cercano es un extremo suelto junto a n, y el
+    // dibujo iba y volvía de n al punto. Se quita la vuelta: n → punto → siguiente nodo. Huelva (1-dic): «Sta. Angela», en la cruz de La
+    // Esperanza, a 19 m de n en la calle San Francisco, camino de Miguel Redondo (un espolón de 20 m). Solo cambia el dibujo, no el punto.
+    // Y si el punto es «estimado» y no está en la arista (una interpolación en recta entre sus vecinos, dentro de una manzana), pasa a n:
+    // «Virgen del Amor» (Las Tres Caídas, cruz), que no está en OSM, caía a 20 m de la Avenida de Pío XII y el dibujo entraba y salía por
+    // el Pasaje B de Pío XII (un espolón de 25 m).
+    if (EN_LA_ARISTA.has(ciudad)) for (let k = 1; k < v.length - 1; k++) {
+      const A = v[k - 1][0], P = v[k][0], B = v[k + 1][0];
+      if (!Array.isArray(A.via) || !A.via.length || !Array.isArray(P.via) || !P.via.length) continue;
+      const n = A.via[A.via.length - 1]; if (n[0] !== P.via[0][0] || n[1] !== P.via[0][1]) continue;
+      const p = X(P.lat, P.lon), q = X(n[0], n[1]);
+      const enSeg = (r) => { const dx = r[0] - q[0], dy = r[1] - q[1], l2 = dx * dx + dy * dy; if (!l2) return false; const u = ((p[0] - q[0]) * dx + (p[1] - q[1]) * dy) / l2; return u > 0 && u < 1 && Math.hypot(q[0] + u * dx - p[0], q[1] + u * dy - p[1]) < 3; };
+      const w = P.via.length > 1 ? P.via[1] : [B.lat, B.lon], u = A.via.length > 1 ? A.via[A.via.length - 2] : [A.lat, A.lon];
+      if (enSeg(X(w[0], w[1]))) { P.via = P.via.slice(1); enArista++; } else if (enSeg(X(u[0], u[1]))) { A.via = A.via.slice(0, -1); enArista++; }
+      // un punto «estimado» que no está en la arista (cae dentro de una manzana: es una interpolación en recta entre sus vecinos) pasa a n
+      else if (P.como === 'estimado' && Math.hypot(p[0] - q[0], p[1] - q[1]) < 60) { P.lat = n[0]; P.lon = n[1]; A.via = A.via.slice(0, -1); P.via = P.via.slice(1); enArista++; }
+    }
   } }
   if (malPor.length) { console.error(`POR: ${malPor.length} ${malPor.length === 1 ? 'tramo' : 'tramos'} de ${ciudad} sin camino por sus nodos «por»; no se escribe su recorrido:`, malPor.join(' · ')); process.exitCode = 1; continue; }
   fs.writeFileSync(fRec, JSON.stringify(R));
-  console.log(`${ciudad}: ${tramos} tramos · ${porCalle} por calles · ${rectas} en recta${espolonRecta ? ` (${espolonRecta} por ida y vuelta fuera del itinerario oficial)` : ''}${recortados ? ` · ${recortados} puntos llevados a donde el dibujo da la vuelta en su calle` : ''} · ${mismos} en el mismo punto · grafo ${nodos.length} nodos`);
+  console.log(`${ciudad}: ${tramos} tramos · ${porCalle} por calles · ${rectas} en recta${espolonRecta ? ` (${espolonRecta} por ida y vuelta fuera del itinerario oficial)` : ''}${recortados ? ` · ${recortados} puntos llevados a donde el dibujo da la vuelta en su calle` : ''}${enSuCalle ? ` · ${enSuCalle} puntos de un rodeo llevados a donde el camino entra en su calle o sale de ella` : ''}${enArista ? ` · ${enArista} vueltas quitadas a un punto en la arista` : ''} · ${mismos} en el mismo punto · grafo ${nodos.length} nodos`);
 }

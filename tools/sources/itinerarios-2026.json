@@ -3355,10 +3355,6 @@
       "lugar": "Virgen del Amor"
      },
      {
-      "fila": "01:00",
-      "lugar": "Juan Niño"
-     },
-     {
       "fila": "01:30",
       "lugar": "Alonso de Palos"
      },
@@ -3440,10 +3436,6 @@
       "lugar": "Ismael Serrano"
      },
      {
-      "fila": "01:30",
-      "lugar": "Juan Niño"
-     },
-     {
       "fila": "02:00",
       "lugar": "Alonso de Palos"
      },
@@ -3458,7 +3450,11 @@
      }
     ]
    },
-   "a_mano": "HUELVA 26.pdf, p. 12"
+   "a_mano": "HUELVA 26.pdf, p. 12",
+   "consejo": [
+    "cruz de guía: fuera «Juan Niño» (fila de las 01:00), que no está en el itinerario oficial",
+    "palio: fuera «Juan Niño» (fila de las 01:30), que no está en el itinerario oficial"
+   ]
   },
   "la-salud-huelva": {
    "ciudad": "huelva",

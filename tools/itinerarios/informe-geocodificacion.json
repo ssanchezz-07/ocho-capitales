@@ -190,8 +190,8 @@
   ]
  },
  "huelva": {
-  "puntos": 765,
-  "situados": 765,
+  "puntos": 763,
+  "situados": 763,
   "pct": 100,
   "calles_osm": 2048,
   "templos": 18,
@@ -226,10 +226,6 @@
    ],
    [
     "Sta. Angela",
-    2
-   ],
-   [
-    "Palos/Tres Agosto",
     2
    ],
    [

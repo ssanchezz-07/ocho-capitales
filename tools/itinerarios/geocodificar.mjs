@@ -54,8 +54,13 @@ async function overpass(ciudad) {
 // empatados podrían elegir distinto.
 const ANDABLE = /^(primary|secondary|tertiary|residential|pedestrian|living_street|unclassified|footway|steps|service|road|path|cycleway|trunk)(_link)?$/;
 const CELDA = 0.0012; // rejilla de la red, en grados (unos 130 m por 105 m en Sevilla), para nodoCercano()
+// Calles en obras (o solo proyectadas, abandonadas…): no se sitúa un punto en ellas si la calle tiene otro trozo andable con el mismo
+// nombre. Huelva (1-dic): parte de la calle Tendaleras está «en obras» en OSM (way 1547658905, highway=construction), y el punto de las
+// 07:30 de El Nazareno caía en su extremo, a 35 m de la red: la cruz iba y volvía en recta (un espolón de 20 m). Solo si no hay otro
+// trozo se usa el de obras. En las otras siete capitales no cambia ningún punto (ninguno caía en una calle en obras).
+const EN_OBRAS = /^(construction|proposed|abandoned|disused|razed)$/;
 function indice(osm, ciudad) {
-  const calles = new Map(), templos = [], red = { ids: new Map(), nod: [], ady: [] };
+  const calles = new Map(), obras = new Map(), templos = [], red = { ids: new Map(), nod: [], ady: [] };
   const nodo = (q) => { const c = clave(q); let i = red.ids.get(c); if (i === undefined) { i = red.nod.length; red.ids.set(c, i); red.nod.push(q); red.ady.push([]); } return i; };
   for (const e of osm.elements) {
     const t = e.tags || {};
@@ -71,10 +76,12 @@ function indice(osm, ciudad) {
     const geo = e.geometry ? e.geometry.map((p) => [p.lat, p.lon]) : e.lat ? [[e.lat, e.lon]] : e.center ? [[e.center.lat, e.center.lon]] : null;
     if (!geo || !geo.length) continue;
     if (t.amenity === 'place_of_worship') { templos.push({ nombre: norm(t.name), geo }); continue; }
+    const M = EN_OBRAS.test(t.highway || '') ? obras : calles;
     for (const nm of [t.name, t.alt_name, t.old_name, t.official_name].filter(Boolean)) {
-      for (const k of new Set([norm(nm), nucleo(nm)])) { if (!k) continue; if (!calles.has(k)) calles.set(k, []); calles.get(k).push(geo); }
+      for (const k of new Set([norm(nm), nucleo(nm)])) { if (!k) continue; if (!M.has(k)) M.set(k, []); M.get(k).push(geo); }
     }
   }
+  for (const [k, g] of obras) if (!calles.has(k)) calles.set(k, g);
   for (const [a, b] of (ciudad && ENLACES[ciudad]) || []) {
     const i = red.ids.get(clave(a)), j = red.ids.get(clave(b)); if (i === undefined || j === undefined) continue; // enrutar.mjs avisa si falta
     const d = dist(a, b) * 111000; red.ady[i].push([j, d]); red.ady[j].push([i, d]);
@@ -238,6 +245,27 @@ const LUGARES_HERMANDAD = {
   //   (el vértice de la calle Rascón, way 83016264), llegando por el cruce de San Cristóbal con Alfonso XII (nodo de las vías 140828206
   //   y 99708098): así el dibujo va por San Cristóbal y Alfonso XII, como el itinerario oficial.
   'la-esperanza-huelva': { rascon: { punto: [37.2548622, -6.9535007], llega_por: [[37.2550614, -6.9501644]], como: 'calle', tramos: ['palio'] } },
+  // · Huelva, La Buena Muerte (1-dic): «Palos/Tres Agosto» (22:30 la cruz, 23:30 el paso) es la esquina de las dos calles, donde el
+  //   cortejo deja Palos y entra en Tres de Agosto camino del templo (el Consejo: «… Fernando el Católico, Palos, Tres de Agosto y
+  //   Templo»): el nodo que comparten las vías 65372784 (Palos de la Frontera) y 83016260 (Tres de Agosto). Sin alias iba «estimado», en
+  //   la recta entre la Plaza de la Constitución y el templo, y el dibujo volvía 50 m por Martín Alonso Pinzón (un espolón de 30 m en la
+  //   cruz); con el alias a Tres de Agosto (quitado el 30-nov) caía en su otro extremo, junto al templo (espolones de 100 y 90 m).
+  'la-buena-muerte-huelva': { 'palos tres agosto': { punto: [37.2582302, -6.9501784], como: 'calle' } },
+  // · Huelva, El Resucitado, paso (1-dic): «María Auxiliadora» (09:30), en su punto de siempre (el vértice de la calle donde se junta con
+  //   Canarias, way 100002204), llegando por la calle desde la otra punta, donde sale de Baleares (nodo compartido con la vía 63623970), y
+  //   por su esquina sureste (el vértice donde gira al norte): el Consejo dice «Baleares, Plaza de Toledo, Baleares, Maria Auxiliadora,
+  //   Avenida de Adoratrices». Sin eso, el camino más corto llegaba por Canarias, sin pisar María Auxiliadora, y volvía por Canarias hacia
+  //   Adoratrices (un espolón de 25 m); con solo la primera punta, de Baleares a la esquina con Canarias seguía siendo más corto por Canarias.
+  //   Y «San Sebastián» (10:30), donde el cortejo entra en la calle, desde Fray Juan Pérez (nodo compartido por las vías 43164434 y
+  //   100002202), llegando por la esquina de Fray Junípero Serra con Fray Juan Pérez (vías 100002202 y 1476878003): el Consejo dice
+  //   «Avenida de Adoratrices, Fray Junípero Serra, Fray Juan Perez, San Sebastian, Plaza de los Litris». Caía en la otra punta de San
+  //   Sebastián (el vértice más cercano a Adoratrices), y el camino hacia la Plaza de la Merced volvía 138 m por calles que el itinerario
+  //   no nombra: los dos pares iban en recta (265 y 744 m a través de las manzanas, con un espolón oculto de 20 m en Menéndez Pidal).
+  'el-resucitado-huelva': {
+    'maria auxiliadora': { punto: [37.2646934, -6.9415216], llega_por: [[37.2643246, -6.9427201], [37.2643902, -6.9415153]], como: 'calle' },
+    'san sebastian': { punto: [37.2607368, -6.9462086], llega_por: [[37.2624617, -6.9468195]], como: 'calle' },
+    'plaza merced': { punto: [37.2620878, -6.9521927], llega_por: [[37.2608148, -6.9524373]], como: 'calle', tramos: ['paso'] },
+  },
 };
 const LUGARES = {
   sevilla: { 'jardines de murillo': [37.3844506, -5.9876507], 'lonja de la universidad': [37.3812818, -5.9894343] },
