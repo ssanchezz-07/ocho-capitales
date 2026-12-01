@@ -9,6 +9,8 @@
 // puntos), el camino hasta el siguiente pasa por esos nodos, en orden, aunque no sea el más corto. Tienen que ser nodos de la caché;
 // si no lo son o no hay camino, se avisa, no se escribe la ciudad y el script sale con error.
 // Uso: node tools/itinerarios/enrutar.mjs [ciudad]      (después de geocodificar.mjs; antes de build.mjs)
+// En Huelva (ESPOLON_FUERA_ITINERARIO) mueve algunos puntos (al nodo donde el dibujo da la vuelta, abajo): hay que pasarlo siempre justo
+// después de geocodificar.mjs, nunca dos veces seguidas sobre su propia salida (la segunda vez partiría de los puntos ya movidos).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,11 +34,23 @@ const RECTA_SI_ESTIMADO = new Set(['huelva']);
 // 1-dic, ronda 2). Las uniones (ENLACES y plazas sueltas) no tienen nombre y cuentan enteras. En las demás capitales no se usa.
 const ITINERARIO_OFICIAL = { huelva: 'huelva-2026-consejo.json' };
 const PREFERIR_F = 0.7;
+// Y, desde el 1-dic, en su orden: cada punto del programa se empareja con su calle del itinerario oficial (el emparejamiento en orden que
+// casa más puntos, como una subsecuencia común más larga; «Plaza Niña» casa con «Plaza Isabel la Católica» por su alt_name de OSM), y el
+// camino entre dos puntos prefiere (PREFERIR_F) solo las calles que el itinerario pone ENTRE esos dos puntos; las demás cuentan enteras.
+// Antes valía cualquier calle del itinerario, también las de la vuelta: El Resucitado iba de San Sebastián a la Plaza de la Merced por
+// Fray Juan Pérez y Menéndez Pidal y volvía por Menéndez Pidal, y no por Jesús de la Pasión y San Andrés; El Prendimiento (cruz) va
+// ahora por Cristóbal Colón, y no por Navarra, Pérez Galdós y Menéndez Pelayo. Si un punto no casa, valen las calles entre los puntos
+// que sí casan antes y después.
 // En el tramo que sale de la carrera oficial («C. OFICIAL», La Placeta), también las calles de la carrera, que el itinerario oficial no
 // nombra («La Placeta, CARRERA OFICIAL, San Salvador…»): las que «El Llamador» pone en la celda que sigue a «C. OFICIAL» (Plaza de las
 // Monjas en 31 tramos, Espronceda y Concepción en 4, Plus Ultra en 2) y Plus Ultra, la calle que sale de La Placeta hacia ellas. Sin
 // esto, el camino de La Placeta a las Monjas volvía por Bocas o José Nogales, las calles por las que se llega. Solo en ese tramo: en los
 // demás, un atajo por la carrera (Méndez Núñez y Plus Ultra) le ganaba al itinerario oficial (Isabel II y José Nogales).
+// Y en los que siguen, mientras el punto de salida sea una calle de la carrera: «Plus Ultra», la celda que sigue a «C. OFICIAL» en la cruz
+// de Los Estudiantes y el palio de La Esperanza, cae en La Placeta, el mismo nodo (cercano() la pone en su vértice más cercano al punto
+// anterior), y su par hasta «Plaza Constitución» volvía por Bocas, Rascón, Hernán Cortés, Gobernador Alonso y Vázquez López, el camino
+// de llegada (330 y 185 m de ida y vuelta que los medidores no veían, porque el par de 0 m del medio cortaba la comparación; revisión
+// de mapas del 1-dic, ronda 3). Ahora va por Plus Ultra, Concepción y las Monjas, como el palio de Los Estudiantes.
 const CARRERA_CALLES = { huelva: ['Plus Ultra', 'Concepción', 'Espronceda', 'Plaza de las Monjas'] };
 // Ciudades (con ITINERARIO_OFICIAL) donde, si el dibujo llega a un punto y vuelve por el mismo sitio 20 m o más (un espolón) por alguna
 // calle que el itinerario oficial de la hermandad no nombra (ni es de la carrera oficial, CARRERA_CALLES), los dos pares de ese punto se
@@ -58,8 +72,13 @@ const ESPOLON_FUERA_ITINERARIO = new Set(['huelva']), ESPOLON_FUERA_M = 50;
 // Albornoz, José Nogales, La Placeta».
 const LLEGADA_CARRERA = { huelva: { 'jose nogales': [37.2583893, -6.9548648] } };
 const normN = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-const TIPO_N = /^(calle|plaza|avenida|avda|avd|paseo|puente|cuesta|glorieta|callejon|ronda|carrera|camino|pasaje|travesia|alameda|plazuela|explanada|carretera)\s+/;
+const TIPO_N = /^(calle|plaza|avenida|avda|avd|av|paseo|puente|cuesta|glorieta|callejon|ronda|carrera|camino|pasaje|travesia|alameda|plazuela|explanada|carretera)\s+/;
 const nucleoN = (s) => normN(s).replace(TIPO_N, '').replace(/^(de las|de los|de la|del|de)\s+/, '').trim();
+// ¿es este punto del programa («Santuario Cinta») la calle del itinerario x («Santuario de la Cinta»)? Como nombraCalle, o con todas sus
+// palabras (de 3 letras o más, sin artículos) en el nombre del itinerario
+const VACIAS_N = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y']);
+const palabrasN = (s) => s.split(' ').filter((w) => w.length >= 3 && !VACIAS_N.has(w));
+const esLugar = (x, n) => nombraCalle([x], n) || (() => { const p = palabrasN(n), q = new Set(palabrasN(x)); return p.length >= 2 && p.every((w) => q.has(w)); })();
 // ¿nombra el itinerario oficial (lista de núcleos) la calle de OSM con este núcleo? Igual, al final de su nombre, o contenido (5 letras o más)
 const nombraCalle = (lista, n) => !!n && lista.some((x) => x === n || n.endsWith(' ' + x) || x.endsWith(' ' + n) || (x.length >= 5 && n.includes(x)) || (n.length >= 5 && x.includes(n)));
 // Uniones que faltan en el grafo entre calles que se tocan: ENLACES y las uniones de plazas sueltas (uniones-osm-<ciudad>.json), en
@@ -96,8 +115,11 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
   const nombres = [], idNombre = new Map(); // nombre de la vía de cada arista (para preferir las del itinerario oficial)
   const nid = (nm) => { if (!nm) return -1; let k = idNombre.get(nm); if (k === undefined) { k = nombres.length; idNombre.set(nm, k); nombres.push(nm); } return k; };
   const nodo = (la, lo) => { const k = la.toFixed(7) + ',' + lo.toFixed(7); let i = id.get(k); if (i === undefined) { i = nodos.length; id.set(k, i); nodos.push([la, lo, ...X(la, lo)]); ady.push([]); } return i; };
+  const otrosNombres = new Map(); // núcleo de un nombre de una vía → núcleos de sus otros nombres (alt_name…): «Plaza Niña» es la Plaza de Isabel la Católica (way 140828225)
   for (const e of osm.elements) {
     const t = e.tags || {};
+    const nms = [t.name, t.alt_name, t.old_name, t.official_name].filter(Boolean).flatMap((x) => String(x).split(';')).map(nucleoN).filter(Boolean);
+    if (nms.length > 1) for (const n of nms) { if (!otrosNombres.has(n)) otrosNombres.set(n, new Set()); for (const m of nms) if (m !== n) otrosNombres.get(n).add(m); }
     if (!e.geometry || !(ANDABLE.test(t.highway || '') || t.place === 'square')) continue;
     if (t.access === 'private' || t.foot === 'no') continue;
     let prev = -1; const nm = nid(t.name);
@@ -136,12 +158,14 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
   const rej = new Map(), C = 60;
   nodos.forEach((n, i) => { if (!ady[i].length) return; const k = Math.floor(n[2] / C) + ':' + Math.floor(n[3] / C); (rej.get(k) || rej.set(k, []).get(k)).push(i); });
   const cercano = (x, y) => { let best = -1, bd = Infinity; const cx = Math.floor(x / C), cy = Math.floor(y / C); for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (const i of rej.get((cx + a) + ':' + (cy + b)) || []) { const d = Math.hypot(nodos[i][2] - x, nodos[i][3] - y); if (d < bd) { bd = d; best = i; } } return bd <= 90 ? best : -1; };
-  // camino más corto de s a t; con «pref» (nombres de vía del itinerario oficial), sus metros cuentan PREFERIR_F veces. «largo»: metros reales
-  function camino(s, t, limite, pref) {
+  // camino más corto de s a t; con «pref» (nombres de vía del itinerario oficial), sus metros cuentan PREFERIR_F veces; si hay «entre» (las
+  // calles que el itinerario pone entre los dos puntos), solo esas. «largo»: metros reales
+  function camino(s, t, limite, pref, entre) {
     const dist = new Map([[s, 0]]), real = new Map([[s, 0]]), de = new Map(), h = new Monticulo(); h.push(s, 0);
+    const prefiere = entre || pref;
     while (h.size) {
       const [d, u] = h.pop(); if (u === t) break; if (d > dist.get(u) || d > limite) continue;
-      for (const [v, w, nm] of ady[u]) { const nd = d + (pref && pref.has(nm) ? w * PREFERIR_F : w); if (nd < (dist.has(v) ? dist.get(v) : Infinity)) { dist.set(v, nd); real.set(v, real.get(u) + w); de.set(v, u); h.push(v, nd); } }
+      for (const [v, w, nm] of ady[u]) { const nd = d + (prefiere && prefiere.has(nm) ? w * PREFERIR_F : w); if (nd < (dist.has(v) ? dist.get(v) : Infinity)) { dist.set(v, nd); real.set(v, real.get(u) + w); de.set(v, u); h.push(v, nd); } }
     }
     if (!dist.has(t)) return null;
     const ruta = [t]; let u = t; while (u !== s) { u = de.get(u); ruta.push(u); }
@@ -160,15 +184,33 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
     const llega = antes && LLEGADA_CARRERA[ciudad] && LLEGADA_CARRERA[ciudad][antes];
     const nLlega = llega ? id.get(llega[0].toFixed(7) + ',' + llega[1].toFixed(7)) : undefined;
     if (llega && nLlega === undefined) { console.error(`LLEGADA_CARRERA: ${slug}: el nodo de «${antes}» no está en la caché`); process.exitCode = 1; }
-    return { tramo: conjunto(lista), carrera: conjunto(carrera), llega: nLlega, calleLlega: antes };
+    const nCarrera = (CARRERA_CALLES[ciudad] || []).map(nucleoN);
+    return { tramo: conjunto(lista), carrera: conjunto(carrera), deCarrera: (n) => nombraCalle(nCarrera, n), llega: nLlega, calleLlega: antes, lista, conjunto };
   };
   let tramos = 0, porCalle = 0, rectas = 0, mismos = 0, espolonRecta = 0, recortados = 0; const malPor = [];
   for (const [slug, h] of [...Object.entries(R.hermandades), ...Object.entries(R.extraordinarias || {})]) { const pref = preferidas(slug); for (const pts of Object.values(h.tramos)) {
     const v = pts.map((p, i) => [p, i]).filter(([p]) => p.lat != null);
     for (const [p] of v) delete p.via;
     const caminos = []; // nodos del camino de cada par seguido que va por calles (para ESPOLON_FUERA_ITINERARIO, abajo)
+    let enCarrera = false; // desde «C. OFICIAL» y mientras los puntos siguientes sean calles de la carrera (CARRERA_CALLES)
+    // índice de cada punto en el itinerario oficial: el emparejamiento en orden con más puntos (como una subsecuencia común más larga)
+    const idx = v.map(() => -1);
+    if (pref) {
+      const L = pref.lista, n = L.length, m = v.length;
+      const casa = (k, j) => { const P = v[k][0]; if (P.como === 'carrera oficial') return /placeta$/.test(L[j]); const partes = String(P.lugar).split('/').map(nucleoN).filter((x) => x.length >= 3); return partes.some((x) => esLugar(L[j], x) || [...(otrosNombres.get(x) || [])].some((y) => esLugar(L[j], y))); };
+      const ini = v[0][0].como === 'sede' || v[0][0].como === 'estimado' ? 1 : 0, fin = m > 1 && (v[m - 1][0].como === 'sede' || v[m - 1][0].como === 'estimado') ? m - 1 : m;
+      const dp = Array.from({ length: m + 1 }, () => new Int16Array(n + 1));
+      for (let k = fin - 1; k >= ini; k--) for (let j = n - 1; j >= 0; j--) dp[k][j] = Math.max(dp[k + 1][j], dp[k][j + 1], casa(k, j) ? 1 + dp[k + 1][j + 1] : 0);
+      // (el punto repetido en franjas seguidas, «Av. Cristóbal Colón» a las 18:00 y a las 18:30, puede casar con la misma calle: se mira también j sin avanzar)
+      let k = ini, j = 0;
+      while (k < fin && j < n) { if (casa(k, j) && dp[k][j] === 1 + dp[k + 1][j + 1]) { idx[k] = j; k++; j++; } else if (dp[k + 1][j] >= dp[k][j + 1]) { if (k > ini && idx[k - 1] >= 0 && casa(k, idx[k - 1])) idx[k] = idx[k - 1]; k++; } else j++; }
+      if (ini) idx[0] = 0; if (fin < m) idx[m - 1] = n - 1;
+    }
+    // las calles del itinerario entre el punto del par k y el siguiente (o, si no casan, entre los que casan antes y después)
+    const entreDe = (k) => { if (!pref) return null; let a = k; while (a >= 0 && idx[a] < 0) a--; let b = k + 1; while (b < v.length && idx[b] < 0) b++; const ia = a >= 0 ? idx[a] : 0, ib = b < v.length ? idx[b] : pref.lista.length - 1; return ib < ia ? null : pref.conjunto(pref.lista.slice(ia, ib + 1)); };
     for (let k = 0; k < v.length - 1; k++) {
       const A = v[k][0], B = v[k + 1][0]; tramos++;
+      if (A.como === 'carrera oficial') enCarrera = true; else if (enCarrera && !(pref && pref.deCarrera(nucleoN(A.lugar)))) enCarrera = false;
       const [ax, ay] = X(A.lat, A.lon), [bx, by] = X(B.lat, B.lon), recta = Math.hypot(bx - ax, by - ay);
       const sinPor = () => { if (Array.isArray(A.por) && A.por.length) console.warn(`POR: ${A.lugar} → ${B.lugar}: el tramo es de menos de 25 m o cae en un solo nodo, y su «por» no se usa`); };
       if (recta < 25) { sinPor(); mismos++; continue; }
@@ -193,7 +235,7 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
         else c = camino(s, t, recta * 2.6 + 500, pref.tramo);
         if (!c || c.largo > recta * 2.6 + 500) { rectas++; continue; }
       } else {
-        c = camino(s, t, recta * 2.6 + 500, pref && (A.como === 'carrera oficial' ? pref.carrera : pref.tramo));
+        c = camino(s, t, recta * 2.6 + 500, pref && (enCarrera ? pref.carrera : pref.tramo), enCarrera ? null : entreDe(k));
         if (!c || c.largo > recta * 2.6 + 500) { rectas++; continue; }
         // (el largo del dibujo: el camino y, a cada lado, del punto a su nodo; un punto estimado puede quedar a decenas de metros de la red)
         const dibujo = c.largo + Math.hypot(nodos[s][2] - ax, nodos[s][3] - ay) + Math.hypot(nodos[t][2] - bx, nodos[t][3] - by);
@@ -206,18 +248,29 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
     // ida y vuelta por calles que el itinerario oficial no nombra (ESPOLON_FUERA_ITINERARIO): los dos pares, en recta
     if (pref && ESPOLON_FUERA_ITINERARIO.has(ciudad)) {
       const viaDe = (ns) => dp(ns.map((i) => [nodos[i][2], nodos[i][3], nodos[i][0], nodos[i][1]]), 3).slice(1, -1).map((q) => [+q[2].toFixed(6), +q[3].toFixed(6)]);
-      // el punto de franja cuya ida y vuelta va solo por su propia calle, al nodo donde el dibujo da la vuelta
+      // el punto de franja cuya ida y vuelta va solo por su propia calle, al nodo donde el dibujo da la vuelta. Desde el 1-dic:
+      // · varios puntos de franja en el mismo sitio (pares de menos de 2 m, sin camino) cuentan como uno y se mueven juntos: «Av. Federico
+      //   Molina» a las 17:30 y a las 18:00 en la cruz de La Fe (40 m de ida y vuelta), «Hernán Cortés» y «Rascón» en el paso de El Silencio;
+      // · un punto «estimado» (no es de una calle conocida) va también al nodo donde da la vuelta, sea cual sea la calle y desde 5 m:
+      //   «Cristo Redención» en La Redención (25 m en la cruz y en el paso) y «Madreana» en el palio de Pasión (25 m);
+      // · las vías sin nombre (rotondas de callejero-extra-huelva.mjs, uniones) no cuentan como otra calle;
+      // · y no se recorta si el itinerario oficial va y vuelve por la misma calle a ese sitio: «Obispo García La Higuera, Santuario de la
+      //   Cinta, Obispo García La Higuera» (El Perdón): esa ida y vuelta es la del itinerario.
+      const mismoSitio = (q) => { const P = v[q][0], Q = v[q + 1][0], p = X(P.lat, P.lon), r = X(Q.lat, Q.lon); return Math.hypot(p[0] - r[0], p[1] - r[1]) < 2; };
       for (let k = 1; k < v.length - 1; k++) {
-        const P = v[k][0], a = caminos[k - 1], b = caminos[k];
-        if (!a || !b || a[a.length - 1] !== b[0] || P.como !== 'calle' || P.hora || !P.fila) continue;
-        const n = nucleoN(P.lugar); let j = 0, largo = 0, suya = true;
+        let ka = k - 1; while (ka >= 0 && !caminos[ka] && mismoSitio(ka)) ka--;
+        const cadena = v.slice(ka + 1, k + 1).map(([Q]) => Q), P = v[k][0], a = ka >= 0 ? caminos[ka] : null, b = caminos[k];
+        const est = cadena.every((Q) => Q.como === 'estimado');
+        if (!a || !b || a[a.length - 1] !== b[0] || !cadena.every((Q) => (Q.como === 'calle' || Q.como === 'estimado') && !Q.hora && Q.fila)) continue;
+        const ns = cadena.map((Q) => nucleoN(Q.lugar)); let j = 0, largo = 0, suya = true;
         while (j + 1 < a.length && j + 1 < b.length && a[a.length - 2 - j] === b[j + 1]) {
-          const e = ady[b[j]].find(([x]) => x === b[j + 1]); largo += e[1]; if (!(e[2] >= 0 && nombraCalle([n], nucleos[e[2]]))) suya = false; j++;
+          const e = ady[b[j]].find(([x]) => x === b[j + 1]); largo += e[1]; if (e[2] >= 0 && !nombraCalle(ns, nucleos[e[2]])) suya = false; j++;
         }
-        if (!j || largo < 20 || !suya || j >= a.length - 1 || j >= b.length - 1) continue;
-        const D = b[j]; P.lat = +nodos[D][0].toFixed(6); P.lon = +nodos[D][1].toFixed(6); recortados++;
-        caminos[k - 1] = a.slice(0, a.length - j); caminos[k] = b.slice(j);
-        v[k - 1][0].via = viaDe(caminos[k - 1]); P.via = viaDe(caminos[k]);
+        const iyv = pref.lista.some((x, i) => i > 0 && i < pref.lista.length - 1 && pref.lista[i - 1] === pref.lista[i + 1] && ns.some((n) => esLugar(x, n)));
+        if (!j || largo < (est ? 5 : 20) || !(suya || est) || iyv || j >= a.length - 1 || j >= b.length - 1) continue;
+        const D = b[j]; for (const Q of cadena) { Q.lat = +nodos[D][0].toFixed(6); Q.lon = +nodos[D][1].toFixed(6); } recortados++;
+        caminos[ka] = a.slice(0, a.length - j); caminos[k] = b.slice(j);
+        v[ka][0].via = viaDe(caminos[ka]); P.via = viaDe(caminos[k]);
       }
       const recta2 = new Set();
       for (let k = 1; k < v.length - 1; k++) {

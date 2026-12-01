@@ -9,5 +9,9 @@
    "fuente_coordenadas": "OpenStreetMap way 730870746",
    "fuente": "https://www.1minutohuelva.com/2026/03/horarios-e-itinerarios-del-sabado-de-pasion-en-huelva/ · en OSM «Parroquia de San Rafael Arcángel», única con ese nombre en Huelva"
   }
+ },
+ "la-salud-huelva": {
+  "templo": null,
+  "motivo_templo": "templo «Parroquia de San Francisco de Asís» (barriada de Pérez Cubillas, según la ficha de la hermandad en la web del Consejo, https://consejohermandadeshuelva.es/hermandad-sacramental-de-la-salud/): no está en OpenStreetMap (revisado el 1-dic-2026). La «San Francisco» del centro (way 328395530), que se le ponía por las palabras del nombre, es otra iglesia, a unos 2 km de donde empieza y acaba su itinerario oficial (Río Guadalquivir)."
  }
 }

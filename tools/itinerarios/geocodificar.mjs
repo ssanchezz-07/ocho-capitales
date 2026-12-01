@@ -232,6 +232,12 @@ const LUGARES_HERMANDAD = {
     'jesus del gran poder': { punto: [37.3966905, -5.9954026], llega_por: [[37.3968957, -5.9943637], [37.3964974, -5.9945718]], como: 'calle' },
     campana: { punto: [37.392756, -5.994832], llega_por: [[37.3944802, -5.995904], [37.3936085, -5.9959193]], como: 'calle' },
   },
+  // · Huelva, La Esperanza, palio (1-dic): el Consejo dice «Templo, Esperanza Coronada, Plaza Isabel la Católica, San Cristóbal, Alfonso
+  //   XII, La Paz, Rábida…». «Plaza Niña» (21:00) es la Plaza de Isabel la Católica (OSM way 140828225, alt_name «Plaza Niña»), y el
+  //   camino más corto hasta «Rascón» (21:30) volvía por Esperanza Coronada (125 m de ida y vuelta). «Rascón», en su punto de siempre
+  //   (el vértice de la calle Rascón, way 83016264), llegando por el cruce de San Cristóbal con Alfonso XII (nodo de las vías 140828206
+  //   y 99708098): así el dibujo va por San Cristóbal y Alfonso XII, como el itinerario oficial.
+  'la-esperanza-huelva': { rascon: { punto: [37.2548622, -6.9535007], llega_por: [[37.2550614, -6.9501644]], como: 'calle', tramos: ['palio'] } },
 };
 const LUGARES = {
   sevilla: { 'jardines de murillo': [37.3844506, -5.9876507], 'lonja de la universidad': [37.3812818, -5.9894343] },
@@ -269,8 +275,9 @@ for (const ciudad of Object.keys(CENTRO)) {
 // callejero-extra-sevilla.mjs añade esos barrios a la caché, y ya se sitúan.
 const FUERA = {};
 // Testigos de los barrios añadidos a la caché (un elemento de cada recuadro de callejero-extra-<ciudad>.mjs): la parroquia de
-// Bellavista, al sur, y la calle Alberchigo de Torreblanca, al este.
-const TESTIGOS = { sevilla: ['way/339700035', 'way/43796957'] };
+// Bellavista, al sur, y la calle Alberchigo de Torreblanca, al este. Huelva (1-dic): de las vías sin nombre de callejero-extra-huelva.mjs,
+// la rotonda de la Avenida de la Cinta con la Carretera de La Cinta y un paseo de la explanada del templo de El Perdón.
+const TESTIGOS = { sevilla: ['way/339700035', 'way/43796957'], huelva: ['way/336130419', 'way/895188833'] };
 // La Sed (Sevilla): su primera calle, «Hospital San Juan de Dios», salía partida en dos renglones y casaba con una calle de San Juan
 // del centro. Desde el 25-nov, unir.mjs une los dos renglones y casa con la calle San Juan de Dios de Nervión, junto al hospital. Desde
 // el 26-nov tiene sede con fuente (rutas/sedes-sevilla-correcciones.json: Parroquia de la Concepción, way 72800137), como Los
@@ -590,6 +597,10 @@ function sedeEstimada(tramos, oficial) { // tramos: [[nombre, res], …] de una 
         const m = metros(a, b), ta = minFranja(a), tb = minFranja(b), dt = ta != null && tb != null ? Math.max(Math.abs(tb - ta), 30) : 30;
         if (m > LEJOS_M && m / dt > LEJOS_RITMO) { console.log('   dudosa:', nom, lado, `«${a.lugar}»`, Math.round(m), 'm hasta', `«${b.lugar}»`); a.lat = a.lon = null; a.como = ''; continue; }
       }
+      // (con el itinerario oficial: la carrera oficial no es una calle junto al templo. El Calvario de Huelva salía «estimado» en La
+      // Placeta, el mismo punto que «C. OFICIAL», y entraba en Luca de Tena, a 290 m: la misma capilla en dos sitios. Sin candidata,
+      // la salida toma la entrada, abajo; revisión de mapas del 1-dic, ronda 3)
+      if (lista && a.como === 'carrera oficial') continue;
       cand.set(nom, a);
     }
     // el tramo que sale antes (o entra después); a igualdad de hora, la cruz de guía para la salida y el paso para la entrada
@@ -607,6 +618,13 @@ function sedeEstimada(tramos, oficial) { // tramos: [[nombre, res], …] de una 
     if (!orden.length) continue; // ninguna calle fiable: la salida (o la entrada) se queda sin situar
     const p = cand.get(orden[0][0]);
     for (const [, r] of tr) { const q = fin(r, lado); q.lat = p.lat; q.lon = p.lon; q.como = 'estimado'; }
+  }
+  // con el itinerario oficial, un lado sin estimar toma el otro (es el mismo templo)
+  if (lista) for (const lado of ['salida', 'entrada']) {
+    const otro = lado === 'salida' ? 'entrada' : 'salida';
+    const ref = tramos.map(([, r]) => r.length && fin(r, otro)).find((q) => q && q.como === 'estimado' && q.lat != null);
+    if (!ref) continue;
+    for (const [, r] of tramos) { const q = r.length && fin(r, lado); if (q && q.como === 'sede' && q.lat == null) { q.lat = ref.lat; q.lon = ref.lon; q.como = 'estimado'; } }
   }
 }
 // lo que no se pudo situar se estima entre el punto situado anterior y el siguiente (marcado como «estimado»)
@@ -635,7 +653,7 @@ for (const ciudad of Object.keys(CENTRO)) {
   // los barrios que añade callejero-extra-<ciudad>.mjs: si la caché se ha vuelto a bajar y no se ha pasado, sus hermandades se
   // quedarían con todos sus puntos estimados encima de la sede, sin ningún aviso. Se comprueba con un elemento de cada recuadro.
   const faltanTestigos = (TESTIGOS[ciudad] || []).filter((t) => !osm.elements.some((e) => e.type + '/' + e.id === t));
-  if (faltanTestigos.length) { console.error(`${ciudad}: a la caché le faltan los barrios de callejero-extra-${ciudad}.mjs (${faltanTestigos.join(', ')}); pásalo antes. No se escribe ${ciudad}.`); process.exitCode = 1; continue; }
+  if (faltanTestigos.length) { console.error(`${ciudad}: a la caché le faltan los elementos de callejero-extra-${ciudad}.mjs (${faltanTestigos.join(', ')}); pásalo antes. No se escribe ${ciudad}.`); process.exitCode = 1; continue; }
   const ix = indice(osm, ciudad);
   const out = { ciudad, anio: ITI.anio, licencia_mapa: '© colaboradores de OpenStreetMap (ODbL)', hermandades: {} };
   let tot = 0, ok = 0; const fallos = {};
