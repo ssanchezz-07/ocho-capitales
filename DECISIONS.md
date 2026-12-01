@@ -1,5 +1,26 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-01 · /app/v1/: arreglos de la revisión, ronda 1 (la red no paraba una agenda vacía ni con «desde» adelantado; rama `app-v1-1dic`)
+La auditoría de la web encontró que la red de seguridad no paraba una `agenda.json` vacía ni una con `desde` adelantado. `comprobar-app-v1.mjs` comparaba con /calendario/ desde el `desde` del propio archivo y nunca miraba que ese `desde` fuese ayer. Con `{desde: '9999-12-31', hasta: '9999-12-31', actos: []}`, o con `desde` en junio de 2027 y los actos recortados a juego (faltaban 6 meses de agenda), la red daba «todo en orden». Lo que decían el comentario de `red-seguridad.sh` y el mensaje para sobremesa no era lo que hacía.
+- **Lo que se ha elegido** (solo cambia la comprobación; `build.mjs` y el paquete siguen igual, versión `9a3addef21e8`):
+  - **`desde` tiene que ser ayer, con la hora de Madrid**, calculada como en `paqueteApp()` (`Intl.DateTimeFormat` con `Europe/Madrid`, y ayer por fecha, no restando 24 horas, para que el cambio de hora no lo mueva). Falla si es posterior a ayer, si es anterior a anteayer o si no es una fecha `AAAA-MM-DD`.
+  - **Anteayer también vale, y solo anteayer.** En `publicar.yml` la red corre justo después de compilar, con la instalación del navegador en medio (hasta 25 minutos). Si la compilación empieza antes de la medianoche y la red acaba después, el `desde` bueno es el del día anterior. Ese día de margen cubre ese caso y nada más.
+  - **Se compara siempre desde ayer cuando `desde` está mal**, no desde el `desde` del archivo, para decir cuántos actos de la web faltan (en el caso de la agenda vacía, los 197).
+  - **Falla también si `actos` viene vacío** cuando /calendario/ tiene actos desde ayer, con su propio mensaje, aunque la cuenta de los que faltan ya lo diga.
+- **Lo que se ha cerrado de paso**, porque el mismo guion de la auditoría lo dejaba pasar (casos 9, 10 y 11) y la red decía que lo miraba:
+  - **Cada acto se compara con todo lo que la web enseña de él**: además de fecha, tipo, capital, título y hora, la hermandad, «Confirmado», la nota y la fuente (los medios y el primer enlace, que son los que pinta /calendario/). Antes, un acto con la nota, la fuente, la hermandad o «Confirmado» cambiados pasaba.
+  - **Falla si falta `calendario/index.html`**, o si `actos` no es una lista. Antes, sin el Calendario la comparación no se hacía y la red pasaba.
+  - **`horaFuente` y `carrera.fuente` se miran también en la web**: en «Fuentes y metodología» (`acerca/fuentes/<capital>/`, la sección de la ficha, adonde lleva «Fuentes de esta ficha»), un enlace a esa dirección cuyo texto diga «hora» o «carrera». Antes se miraba solo la lista `fuentes` del propio paquete, y una línea inventada solo en el paquete pasaba.
+- **Descartado:**
+  - Exigir `desde` igual a ayer sin margen: una compilación que cruzase la medianoche pararía la publicación sin que hubiera nada mal.
+  - Más de un día de margen: ninguna compilación de `publicar.yml` lo necesita, y dejaría pasar un `desde` que no es el de la especificación (ayer).
+  - Una variable de entorno para fingir la fecha en las pruebas: sería una manera de saltarse la red. Las pruebas cambian `desde` en copias aparte.
+- **Comprobado:**
+  - Compilada la web otra vez: el paquete da la misma versión, `9a3addef21e8`, y `news.json`, las `agenda-*.json` y `cambios-bandas.json` no cambian.
+  - La red de seguridad entera da 0 («todo en orden»).
+  - Con los casos 7 y 8 de la auditoría, en copias enteras de `site/dist` y la red sin la prueba de humo (`SIN_HUMO=1`), la red da 1 y para la publicación.
+  - 22 casos provocados en copias aparte (los 13 de la auditoría y 9 más): 20 paran y los 2 que tienen que pasar pasan (el paquete sin tocar y `desde` en anteayer con los actos de ese día). Los nuevos: `desde` hoy, `desde` mañana, `desde` hace tres días con los actos a juego, `actos` vacío con `desde` ayer, `actos` que no es una lista, `desde` que no es una fecha, solo la hora de un acto cambiada y la página de fuentes de Cádiz quitada.
+
 ## 2026-12-01 · /app/v1/: lo que encontró la revisión de la app (la agenda, como el Calendario; las fuentes de la hora y de la carrera; las marchas sin fuentes; rama `app-v1-1dic`)
 La sesión de la app revisó el paquete publicado el 1-dic (c233afd4) frente a su especificación y encontró tres cosas. Coordinación decidió cómo arreglar cada una.
 - **1. `agenda.json` lleva lo mismo que /calendario/** (coordinación: que la app sin red sea fiel a la web).

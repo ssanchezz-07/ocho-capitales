@@ -11,8 +11,9 @@
 #   3a. Paquete de la app (/app/v1/): cada archivo del manifiesto existe, su sha256 y sus bytes coinciden y JSON.parse no falla
 #       (tools/comprobar-app-v1.mjs). En la raíz del dominio, si falta el manifiesto, también falla. Y de la segunda entrega: que
 #       estén sus seis archivos, que solo las marchas, sus fuentes y su buscador sean «perezoso», que las marchas no citen ni enlacen
-#       ninguna partitura y que buscar.json no lleve noticias. Y que agenda.json lleve los mismos actos que /calendario/ desde ayer,
-#       y las fuentes de hora y de carrera de hermandades.json, solo las que la ficha enseña como tales.
+#       ninguna partitura y que buscar.json no lleve noticias. Y que agenda.json empiece ayer (hora de Madrid; anteayer, si la
+#       compilación cruzó la medianoche) y lleve los mismos actos que /calendario/ desde ahí, tal como los enseña; y las fuentes de
+#       hora y de carrera de hermandades.json, solo las que la ficha enseña como tales (en el paquete y en «Fuentes y metodología»).
 #   3b. erCuñao: la batería de preguntas reales (site/scripts/probar-cunao.mjs) contesta con datos del portal, sin fallos.
 #   3c. Juegos: cada pregunta generada tiene una sola respuesta buena y es cierta según portal.json (site/scripts/probar-juegos.mjs).
 #   4. Prueba de humo con un navegador de verdad (tools/prueba-humo.mjs), servida en local.
