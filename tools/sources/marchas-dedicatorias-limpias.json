@@ -1,5 +1,5 @@
 {
- "nota": "Dedicatorias limpiadas a mano, comparadas una a una con su fuente (1-dic-2026). Solo se cambia el texto, nunca la fuente: cada «despues» sale del mismo sitio que «antes». La BNE junta en una sola nota otras notas de la ficha («Duración aproximada…», «Banda»); Patrimonio Musical corta algunos textos en su propia ficha; y de la ficha de Marchas de Procesión en YouTube se leía solo la primera línea de la dedicatoria. Las aplica tools/unificar-marchas.mjs al escribir el modelo, como AUTOR_GRAFIA: si sale el texto de «antes», lo cambia por el de «despues»; si ya sale «despues», no hace nada; si sale otro, avisa (la fuente ha cambiado: revisar la entrada).",
+ "nota": "Dedicatorias limpiadas a mano, comparadas una a una con su fuente (1-dic-2026). Solo se cambia el texto, nunca la fuente: cada «despues» sale del mismo sitio que «antes». La BNE junta en una sola nota otras notas de la ficha («Duración aproximada…», «Banda»); Patrimonio Musical corta algunos textos en su propia ficha; y de la ficha de Marchas de Procesión en YouTube se leía solo la primera línea de la dedicatoria. Las aplica tools/unificar-marchas.mjs al escribir el modelo, como AUTOR_GRAFIA: si sale el texto de «antes», lo cambia por el de «despues»; si ya sale «despues», no hace nada; si sale otro, avisa (la fuente ha cambiado: revisar la entrada). «campos»: lo mismo para otros campos de la ficha de una marcha (tipo, estreno, lugar), con el nombre del campo que se cambia.",
  "dedicatorias": [
   {
    "slug": "resurexit-jacobo-ferrer-cortell",
@@ -91,6 +91,32 @@
    "antes": "Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz) TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: Si puedes aportar más información o alguna es errónea, deja un comentario bajo la descripción o escríbenos un email a contacto@marchasdeprocesion.com y lo modificaremos lo antes posible.",
    "despues": "Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz)",
    "motivo": "Esta descripción del vídeo viene en una sola línea, y se leyó hasta el final: los campos siguientes de la ficha (TIPO, UBICACIÓN GEOGRÁFICA, MÁS DETALLES) iban pegados. La dedicatoria acaba antes de «TIPO:»."
+  }
+ ],
+ "campos": [
+  {
+   "slug": "lagrimas-de-aniversario-daniel-albarran-acosta",
+   "campo": "tipo",
+   "fuente": "https://www.youtube.com/watch?v=aDKJqlKJrj4",
+   "antes": "Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: Si puedes aportar más información o alguna es errónea, deja un comentario bajo la descripción o escríbenos un email a contacto@marchasdeprocesion.com y lo modificaremos lo antes posible.",
+   "despues": "Marcha para Banda de Música",
+   "motivo": "En la descripción del vídeo, la ficha viene en una sola línea, con los campos seguidos: «BANDA QUE LA ESTRENÓ: BM Carmen de Villalba del Alcor (Huelva) DEDICATORIA: Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz) TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: …». Se leyó cada campo hasta el final de la línea, con los siguientes pegados. El tipo acaba antes de «UBICACIÓN GEOGRÁFICA:»."
+  },
+  {
+   "slug": "lagrimas-de-aniversario-daniel-albarran-acosta",
+   "campo": "estreno",
+   "fuente": "https://www.youtube.com/watch?v=aDKJqlKJrj4",
+   "antes": "BM Carmen de Villalba del Alcor (Huelva) DEDICATORIA: Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz) TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: Si puedes aportar más información o alguna es errónea, deja un comentario bajo la descripción o escríbenos un email a contacto@marchasdeprocesion.com y lo modificaremos lo antes posible.",
+   "despues": "BM Carmen de Villalba del Alcor (Huelva)",
+   "motivo": "En la descripción del vídeo, la ficha viene en una sola línea, con los campos seguidos: «BANDA QUE LA ESTRENÓ: BM Carmen de Villalba del Alcor (Huelva) DEDICATORIA: Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz) TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: …». Se leyó cada campo hasta el final de la línea, con los siguientes pegados. La banda que la estrenó acaba antes de «DEDICATORIA:»."
+  },
+  {
+   "slug": "lagrimas-de-aniversario-daniel-albarran-acosta",
+   "campo": "lugar",
+   "fuente": "https://www.youtube.com/watch?v=aDKJqlKJrj4",
+   "antes": "Cádiz MÁS DETALLES: Si puedes aportar más información o alguna es errónea, deja un comentario bajo la descripción o escríbenos un email a contacto@marchasdeprocesion.com y lo modificaremos lo antes posible.",
+   "despues": "Cádiz",
+   "motivo": "En la descripción del vídeo, la ficha viene en una sola línea, con los campos seguidos: «BANDA QUE LA ESTRENÓ: BM Carmen de Villalba del Alcor (Huelva) DEDICATORIA: Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz) TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: …». Se leyó cada campo hasta el final de la línea, con los siguientes pegados. La ubicación geográfica acaba antes de «MÁS DETALLES:»."
   }
  ]
 }

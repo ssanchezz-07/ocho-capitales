@@ -43,6 +43,9 @@ for (const m of U.marchas) {
       : /\s(?:de|del|y|e|a|al|en|con|por|la|el|los|las|su|sus)$/i.test(t) || (t.match(/\(/g) || []).length > (t.match(/\)/g) || []).length ? 'está cortada al final' : '';
     if (mal) err(m, `dedicatoria que ${mal}: «${t}»`);
   }
+  // lo mismo para el tipo, la banda que la estrenó y el lugar (1-dic-2026): sin otro campo de la ficha pegado detrás («Marcha para
+  // Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES…»). Se arregla en «campos» de marchas-dedicatorias-limpias.json.
+  for (const c of ['tipo', 'estreno', 'lugar']) if (m[c] && (/\b(?:AUTORÍA|INSTRUMENTACIÓN|AÑO DE COMPOSICIÓN|BANDA QUE LA ESTRENÓ|DEDICATORIA|TIPO|UBICACIÓN GEOGRÁFICA|MÁS DETALLES):/.test(m[c]) || /contacto@/i.test(m[c]))) err(m, `«${c}» con texto de la ficha del catálogo: «${m[c]}»`);
   if (d && d.hermandad) {
     const h = HERM[d.hermandad];
     if (!h) { err(m, `dedicada a una hermandad que no está en el portal: ${d.hermandad}`); continue; }

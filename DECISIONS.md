@@ -1,5 +1,61 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-01 · Marchas: «dedicada a» sin repetir y la ficha de «Lágrimas de Aniversario» (rama `marchas-dedicatorias-1dic`)
+Los dos arreglos que vio la revisión de la entrada de abajo. No se toca ninguna fuente: la web sigue citando la BNE donde la cita.
+- **«dedicada a a la…»:** la frase se compone con `fraseDedicatoria()` (`site/build.mjs`). El dato no cambia: solo la frase.
+  - Si el texto empieza por «a» o «al» (en mayúscula o minúscula), no se pone otra «a»: «A la hija del autor» → «dedicada a la hija del autor». Detrás de la «a» o el «al» va un solo espacio: «A  la Semana Santa de Écija» (con dos en el dato) → «dedicada a la Semana Santa de Écija».
+  - Si empieza por «Dedicada a/al» o «Dedicado a/al», la palabra va una sola vez: «Dedicada al Santísimo Cristo…» → «dedicada al Santísimo Cristo…».
+  - Si empieza por «Ofrecida» (también entre comillas, la cita de la partitura), va tal cual, sin «dedicada a» delante.
+  - La usan las tres frases de `build.mjs`: el resumen de la página de la marcha (la descripción y lo que sale al compartir), la lista del compositor y las filas del listado de marchas. El listado ya quitaba la «a» de sobra, pero no la palabra «Dedicada».
+  - Lo mismo en el navegador, con las mismas reglas: `lineaDedicatoria()` en `site.js` (las filas del listado que pinta al filtrar) y `dedicadaTxt()` en `cunao.js`. Antes, erCuñao decía «Está dedicada a Al Viernes Santo». Con la cita entre comillas dice «Dedicatoria: "Ofrecida…"», porque «Está "Ofrecida…"» no se entiende.
+- **Cuántas cambian:** 307 dedicatorias sin ligar. Son 296 por «a»/«al», 10 por «Dedicada» y la de «Ofrecida».
+  - En la web cambian 477 páginas (comparadas con la compilación de antes, sin contar la huella `?v=` de los recursos): 308 fichas de marcha y 169 páginas de compositor. Las 308 fichas son las 307 de la dedicatoria más «Lágrimas de Aniversario».
+  - En el listado de marchas cambian 12 filas: las 10 de «Dedicada», la de «Ofrecida» y la de los dos espacios («Dedicada a  la Semana Santa de Écija»). Ninguna está entre las 50 primeras de la página.
+  - En erCuñao cambia la frase en 65 respuestas: las 54 de «al», las 10 de «Dedicada» y la de «Ofrecida». Otras 41 pierden el espacio de antes del punto: erCuñao lleva el texto cortado a 90 letras, y algunos se cortan detrás de un espacio.
+- **Ejemplos** (antes → después):
+  - Ficha (`resurexit-jacobo-ferrer-cortell`): «…de Jacobo Ferrer Cortell, dedicada a a la Junta Mayor de Hemandades…» → «…dedicada a la Junta Mayor de Hemandades…».
+  - Ficha (`ha-muerto-eduardo-lopez-juarranz`): «…(1880), dedicada a Al Viernes Santo.» → «…(1880), dedicada al Viernes Santo.».
+  - Ficha (`a-mi-cristo-de-santa-ana-ruben-rullo-romo`): «…dedicada a Dedicada al Santísimo Cristo de Santa Ana…» → «…dedicada al Santísimo Cristo de Santa Ana…».
+  - Ficha (`soledad-complutense-manuel-camara-padilla`): «dedicada a dedicada a la Antigua, Ilustre…» → «dedicada a la Antigua, Ilustre…».
+  - Ficha (`sant-vicent-en-lliria-miguel-torres-castellano`): «…de Miguel Torres Castellano, dedicada a "Ofrecida con todo mi cariño a la Cofradía…"» → «…de Miguel Torres Castellano, "Ofrecida con todo mi cariño a la Cofradía…"».
+  - Compositor (Carlos Puelles Cervantes): «Banda de música · dedicada a al Pregón de la Semana Santa 2016…» → «Banda de música · dedicada al Pregón…».
+  - Compositor (Rubén Rullo Romo): «dedicada a Al Nazareno de Villafranca…» → «dedicada al Nazareno de Villafranca…».
+  - Listado (al filtrar «Santa Ana»): «Dedicada a Dedicada al Santísimo Cristo…» → «Dedicada al Santísimo Cristo…».
+  - Listado (al filtrar «Entrando en Mas»): «Dedicada a  la Semana Santa de Écija ( Sevilla)» → «Dedicada a la Semana Santa de Écija ( Sevilla)». El espacio de dentro del paréntesis es del dato y se queda.
+  - erCuñao («¿De quién es la marcha ¡Ha muerto!?»): «Está dedicada a Al Viernes Santo.» → «Está dedicada al Viernes Santo.».
+  - erCuñao («Sant Vicent en Llíria»): «Está dedicada a "Ofrecida con todo mi cariño…"» → «Dedicatoria: "Ofrecida con todo mi cariño…"».
+- **«Lágrimas de Aniversario»** (`lagrimas-de-aniversario-daniel-albarran-acosta`). Su ficha de Marchas de Procesión (la descripción del vídeo `aDKJqlKJrj4`) se ha vuelto a leer hoy. Viene en una sola línea: «BANDA QUE LA ESTRENÓ: BM Carmen de Villalba del Alcor (Huelva) DEDICATORIA: … TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: …».
+  - Tipo de marcha: «Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: Si puedes aportar…» → «Marcha para Banda de Música».
+  - Banda que la estrenó: «BM Carmen de Villalba del Alcor (Huelva) DEDICATORIA: Cofradía de la Cañita… TIPO: …» → «BM Carmen de Villalba del Alcor (Huelva)».
+  - Lugar: «Cádiz MÁS DETALLES: Si puedes aportar…» → «Cádiz».
+  - **Mismo mecanismo que las dedicatorias:** van en `marchas-dedicatorias-limpias.json`, en una lista nueva, «campos», con el nombre del campo, la fuente, el «antes», el «después» y el motivo.
+    - `unificar-marchas.mjs` los aplica al escribir el modelo y avisa si la fuente cambia.
+    - Con el importador ya arreglado, una lectura nueva del vídeo da justo estos tres textos: la entrada no hace nada y no avisa.
+    - `marchas.json` se ha cambiado con esos dos bucles copiados tal cual, porque el unificador entero sigue sin poder lanzarse aquí. Con el de antes cambia esta marcha y nada más; con el de ahora no cambia nada.
+  - **`comprobar-marchas.mjs`:** da error si el tipo, la banda que la estrenó o el lugar llevan otra etiqueta de la ficha o el correo del catálogo. Con el `marchas.json` de antes salen estos 3 errores; con el de ahora, 0.
+  - En el paquete de la app (`/app/v1/marchas.json`) cambia solo esta fila.
+- **Visto y no tocado:**
+  - **La tabla de datos de la ficha** pone el texto tal cual bajo «Dedicada a»: «Dedicada a · a la Junta Mayor…», «Dedicada a · Dedicada al Santísimo Cristo…». Es una etiqueta y su valor, no una frase. Cambiarla (por ejemplo, «Dedicatoria» como etiqueta) es una decisión de diseño.
+  - **Textos que no empiezan por a quién va:**
+    - 10 empiezan por «En memoria de…» o «En recuerdo de…» y salen «dedicada a En memoria de…».
+    - «Noche de Viernes Santo» empieza por «Marcha Fúnebre-Triunfal dedicada a la Asociación…».
+    - «Hic Sum» ya estaba apuntada abajo.
+    - La regla de este encargo es solo para el principio del texto.
+  - Con el importador nuevo, «Lágrimas» traería también «MÁS DETALLES» («Si puedes aportar más información…»), como otras 61 del modelo. La web no enseña ese campo.
+- **Comprobado:**
+  - Compilado con la orden del encargo. La web de antes se ha compilado aparte, en otra carpeta, con lo que hay en d943893f (paquete 0394d764c716). Comparadas las dos webs, solo cambian:
+    - las 477 páginas de arriba (y en ellas, solo la frase de la dedicatoria, la ficha de «Lágrimas» y lo que ahora cabe en la descripción, que se corta a un largo fijo);
+    - `assets/site.js`, `assets/cunao.js` y `sw.js` (por la huella);
+    - en el paquete, `marchas.json` y el manifiesto (versión f546b8ce006d);
+    - y la hora de los `.ics`.
+  - Las 307 fichas de la dedicatoria cambian todas, y las 169 páginas de compositor que cambian son justo las que enlazan alguna de esas 307.
+  - `news.json`, la agenda y `cambios-bandas.json` no cambian.
+  - Las tres funciones (build, `site.js` y erCuñao), sacadas de sus archivos, dan lo mismo con las 1.915 dedicatorias sin ligar. Ninguna empieza ya por «a a», «a al», «a Dedicada» ni «a "Ofrecida».
+  - El listado, filtrando en Chromium y en WebKit (a 390 px), antes y después: «Dedicada al Santísimo Cristo de Santa Ana…», «Dedicada al Viernes Santo», «Dedicada a la Semana Santa de Écija…» y la cita de «Sant Vicent en Llíria» sin «Dedicada a». Sin errores en la página.
+  - erCuñao, en Chromium y en WebKit, preguntado por «¡Ha muerto!», «A mi Cristo de Santa Ana», «Sant Vicent en Llíria» y «Adiós para siempre», antes y después.
+  - «Lágrimas»: la descripción del vídeo, leída hoy, dice lo de arriba. La función `campo()` de `importar-marchas.mjs`, sacada del archivo, da con ella justo «Marcha para Banda de Música», «BM Carmen de Villalba del Alcor (Huelva)» y «Cádiz». `marchas-espana.json` (la caché del importador) sigue con el texto mal partido hasta que se relea el vídeo; por eso hace falta la entrada en «campos».
+  - Red de seguridad, con 0. `comprobar-origen` pasa: no ha hecho falta regenerar `portal.json`.
+
 ## 2026-12-01 · Marchas: dedicatorias limpias, cada una comparada con su fuente (Pablo: «Bueno no deja las fuentes esas en la web»; rama `marchas-dedicatorias-1dic`)
 La revisión de `/app/v1/` (30-nov) vio dedicatorias con texto de la ficha del catálogo y con un «Banda» cortado al final. Pablo ha decidido que la web siga citando la Biblioteca Nacional (BNE) donde la cita. Por eso no se toca ninguna fuente: solo el texto.
 - **Dónde estaba el fallo:** el texto sale de `tools/sources/marchas.json`, que escribe `tools/unificar-marchas.mjs`. Hay tres causas:
