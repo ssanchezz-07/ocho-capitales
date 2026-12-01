@@ -133,6 +133,178 @@ Los siete pendientes de Sevilla del Historial del 25-nov, mirados contra lo publ
   - De 666 px de alto para arriba no cambia nada (375×667, 390×844 y 430×932 miden lo mismo que antes).
 - **Descartado:** que los textos pisen la calle en pantallas bajas (las fachadas son claras de día y el texto no se leería); que la portada bloquee el primer pintado hasta que llegue `vela.js` al volver sin caché (la portada se pintaría más tarde para todos).
 
+## 2026-11-30 · /app/v1/: arreglos de la revisión, ronda 1 (auditoría de datos: NO APTO; rama `app-v1-30nov`)
+- **El bloqueante: `hermandades.json` publicaba en `bandas` relaciones que la web no enseña, y 3 eran falsas.**
+  - **Qué pasaba:** `bandas` llevaba los `bandas_slugs` de las 308 fichas. La web solo enseña esas bandas cuando la hermandad no tiene acompañamiento: `pageHerm()` (ficha y `/musica/`), `datosMenu()` y `datosCunao()`. En las 236 fichas con acompañamiento había 21 relaciones que no están en él. 18 salen en la página de la banda («Dónde sale»). Las otras 3 no salen en ninguna parte de la web y son falsas, porque `tools/build-data.js` une la banda solo por el nombre, sin la localidad:
+    - El Cautivo (Huelva) y La Esperanza (Huelva) → la BCT Cristo de la Expiración **de Jaén** (su música dice la de Huelva).
+    - El Nazareno (Huelva) → la BCT Nuestro Padre Jesús Nazareno **de Arahal** (su música dice «(propia)», la de Huelva).
+  - **Qué se ha hecho:** `bandas` va solo en las hermandades sin acompañamiento, con la misma regla que la web: `bandas: h.acompanamiento ? undefined : …`. Con acompañamiento, la app saca las bandas de `acompanamiento.pasos[].bandas[].slug`, como la web.
+  - **Medido:** ninguna hermandad lleva ya `bandas` junto a `acompanamiento` (antes, 215). De 509 relaciones quedan 53, en 31 hermandades: las que la web enseña en «Bandas en Ocho Capitales». `hermandades.json` pasa de 1.635,4 / 348,5 KB a 1.606,0 / 345,6 KB (sin comprimir / gzip -9 de Node): con acompañamiento, `bandas` repetía además todas las bandas del acompañamiento. La comprobación de la auditoría (`herm-vs-web.mjs`) da 0 diferencias (antes, 21).
+  - **La red de seguridad lo vigila:** `tools/comprobar-app-v1.mjs` falla si una hermandad lleva `bandas` junto a `acompanamiento`, o una banda que no está en `bandas.json`.
+  - **Sin tocar, para Marchas y la base de datos:** la causa de fondo, en `tools/build-data.js` (`bandBySlugName`, hacia la línea 431). Une `h.bandas` por el nombre en minúsculas, y con 7 nombres repetidos en varias localidades gana la última. Habría que unir por nombre y localidad, como `bandKey` unas líneas más abajo. Cambia lo que enseña la web, y no es de esta rama.
+  - **Lo mismo, a la vista en la web (para Marchas):** en Cádiz, 6 relaciones de hermandades sin acompañamiento van a una banda con el nombre repetido en otra localidad. La web y la app las enseñan. 4 no salen en el «Dónde sale» de esa banda, y son las más dudosas:
+    - La Borriquita → BM Nuestra Señora del Carmen (Prado del Rey);
+    - Humildad y Paciencia → BCT Nuestra Señora del Rosario (Linares) y BM Nuestro Padre Jesús Nazareno (San Fernando);
+    - La Columna → BCT Nuestra Señora del Rosario (Linares).
+    No se han quitado de la app: la app enseña lo que enseña la web, y sin la fuente no se puede decir cuál es la buena. Se apunta para Marchas.
+- **Menores arreglados:**
+  - **Textos en una línea:** tres «tipo» de marchas traen un retorno de carro del catálogo (`costaleros-del-cielo-javier-perianez-vega`, `buleria-en-san-roman-jose-pavon-moreno` y `sagradas-vestiduras-antonio-velasco-rodriguez`). El autor del escudo de Montesión (Sevilla), que viene de Commons, trae saltos de línea. En el HTML no se notan, porque el navegador los junta en un espacio; en la app saldrían como saltos. `unaLinea()` los junta igual en `marchas.json` (también en el arreglo de cada banda del repertorio) y en los créditos de las fotos. «Marcha para para Banda de Música» sigue con el «para» repetido, igual que en la web: eso es del catálogo, para Marchas.
+  - **La comprobación de partituras, más precisa:** antes buscaba «partitur» y «Biblioteca Nacional» en todos los textos de las marchas. Una marcha llamada «Partitura de…» (en `bandas.json` ya hay discos con ese nombre) habría parado la publicación de toda la web. Ahora mira solo donde puede ir una cita:
+    - en `marchas-fuentes.json`, el rótulo, el enlace y lo que aporta cada fuente, y que cada marcha solo lleve `f` y `nota`;
+    - en `marchas.json`, que solo vayan las claves de la ficha ligera (ni la lista `partituras` ni otra del catálogo) y ningún enlace a `bne.es`.
+    Falla también si un texto de `marchas.json` lleva saltos de línea.
+- **Medido, para que decida Pablo (la Biblioteca Nacional):** la web cita la BNE en 120 marchas; la app no la cita. Comparadas las líneas «Fuentes» de la web (`acerca/fuentes/marchas/`) con `marchas-fuentes.json`:
+  - **34 marchas** se quedan en la app sin ninguna fuente de su título y su compositor.
+  - **7 dedicatorias** se quedan sin fuente, porque la BNE era la única: `resurexit-jacobo-ferrer-cortell`, `sant-vicent-en-lliria-miguel-torres-castellano`, `m-stma-del-subterraneo-p-gamez-laserna`, `madre-de-los-desamparados-j-albero`, `amparo-jose-albero-frances`, `i-centenario-de-las-penas-jose-albero-frances` y `encrucijada-jose-salazar-rodriguez`.
+  - Tres de esas dedicatorias arrastran además texto de la ficha del catálogo, como «Duración aproximada: 9 minutos y 35 segundos». Dos acaban en «Banda» cortado.
+  - **Las salidas:** volver a citar la BNE como catálogo, sin la línea de la partitura; vaciar esos campos en la app; o citarlos como «Archivo interno». Hasta que Pablo decida, la app los enseña sin fuente.
+- **Visto y dejado como está, con datos:**
+  - **`agenda.json` lleva todas las URL de fuente de cada acto**, y la página del calendario enlaza solo la primera. No es un dato oculto: los `.ics` publicados (`agenda*.ics`, `build.mjs` hacia la línea 1799) llevan todas las URL en la descripción («Fuente: medio url · medio url»). Hoy ningún acto de la ventana de 120 días tiene más de una fuente.
+  - **La música de Almería sin fuente en erCuñao** («… (Acompañamiento oficial 2026)», de `almeria-musica-2026.json`): está en `site/dist/data/cunao/h/*-almeria.json` por `if (h.musica) l.push('Música: ' + h.musica)` en `datosCunao()`. Sale en 17 archivos de erCuñao. Es de la web, no del paquete: ni `hermandades.json` ni el HTML de las fichas la llevan. Para coordinación.
+  - **Sin tocar, porque no son del paquete:**
+    - «Lágrimas de Aniversario», con texto de YouTube mal partido: es de Marchas.
+    - Los posibles duplicados por versión («Cádiz Cofrade», el «Requiem» de Puelles y «Al Cielo el Rey de Triana»): los decide Marchas.
+    - `http://www.pasoyesperanza.es`, que redirige a un https con el certificado mal: es el dato de la banda, y ya estaba en la web.
+- **Comprobado:**
+  - Compilado con la orden del encargo. Los 15.790 archivos fuera de `app/` son idénticos a la compilación anterior, salvo la hora de los `.ics` (DTSTAMP): la web no cambia.
+  - En el paquete solo cambian `hermandades.json`, `marchas.json` y el manifiesto: la versión pasa de 6127edc5e994 a 4fd2327309b4.
+  - `tools/comprobar-app-v1.mjs` acierta en 15 casos, 2 buenos y 13 malos:
+    - da 0 con el paquete bueno, y también con una marcha «Partitura de Pasión» con lugar «Biblioteca Nacional»;
+    - da 1 con cada caso malo: una fuente «Partituras de la banda», una «Biblioteca Nacional de España» sin enlace, un enlace a `datos.bne.es` con otro rótulo, una fuente que aporta «partitura», la clave `partituras` en cualquiera de los dos archivos, un enlace a `bne.es` en una dedicatoria, un retorno de carro en «tipo», `bandas` con `acompanamiento`, una banda que no existe, marchas sin `perezoso`, un `vt` fuera de rango y una noticia en `buscar.json`.
+  - La red de seguridad entera da 0.
+
+## 2026-11-30 · /app/v1/: segunda entrega (bandas, imagineros, marchas, sus fuentes y los dos índices de Buscar; rama `app-v1-30nov`)
+- **Qué:** el paso 2 de 2 de `APP-V1-DATOS.md` (§1.6 y §1.7), en un commit aparte del plan mínimo (Pablo, pregunta 28). Seis archivos más en `/app/v1/`, que pasa de 22 a 28 con el manifiesto:
+  - `bandas.json` e `imagineros.json`, que la app baja siempre;
+  - `marchas.json`, `marchas-fuentes.json` y `buscar-marchas.json`, con `perezoso: true` en el manifiesto: la app solo los baja cuando hacen falta;
+  - `buscar.json`, que la app baja siempre.
+- **Cómo:** igual que el plan mínimo, de las mismas funciones de la web y después de sus filtros, sin cambiar el HTML.
+  - `pageBanda()` deja en `BANDA_APP` las redes oficiales que enlaza (las de su ficha y, si no tiene Instagram en ella, el de `portal.json`), el enlace de «Texto basado en Wikipedia» de su historia y su lista «Fuentes».
+  - `pageImag()` deja en `IMAG_APP` la época (`sigloImag`), la capital de su color (`capPrincipal`), el enlace de Wikipedia de la biografía, sus fuentes y, de cada obra, el detalle sin el nombre del imaginero y la foto de SU talla (nunca la principal de la hermandad).
+  - `searchIndex()` deja en `BUSCAR_APP` los dos índices tal como los escribe.
+  - Para que web y app salgan de la misma función, se han partido en datos y pintado, sin cambiar lo que pintan: `datoFuenteM()` y `enlaceFuente()`, `lineasFuentesM()` y `fuentesMarcha()`, `notaDedicatoriaPartes()` y `notaDedicatoria()`, y `detalleObra()` y `fotoDeObra()` dentro de `pageImag()`.
+  - **Comprobado que la web no cambia:** compilada antes y después, los 15.790 archivos fuera de `app/` son idénticos byte a byte, salvo la hora de compilar de los siete `.ics` (DTSTAMP), que ya cambiaba en cada compilación.
+- **Los archivos:**
+  - **`bandas.json`:** `{ bandas: [...] }`, cada una con `s`, `n`, `tipo`, `localidad`, `origen` (capital de su provincia), `acompana: [{ h, c, rol, propia?, anio }]` (solo las hermandades con ficha, y «Cortejo» si no dice el paso, como la web), `redes`, `ficha: { logo, datos: [[etiqueta, texto]], historia: [párrafos], historiaWiki, fueraCapitales: [texto] }`, `repertorio: [{ s, arreglo?, propia? }]` (por título) y `fuentes: [{ url, rotulo, campos }]`.
+  - **`imagineros.json`:** `{ imagineros: [...] }`, cada uno con `s`, `n`, `vida`, `escuela`, `siglo`, `c`, `bio`, `bioWiki`, `fuentes`, `ciudades` y `obras: [{ titular, h | hermandad, detalle, atrib?, foto?, credito? }]`. La foto de la obra lleva siempre su crédito (licencia o cedida), como en la ficha de la hermandad.
+  - **`marchas.json` (perezoso):** `{ grabaciones: [texto], marchas: [...] }`, cada una con `s`, `t`, `a`, `as` (slug del compositor, si tiene página), `y`, `f` (formación), `ar` (arreglos), `tipo` (tipo de marcha), `h` (hermandad), `ti` (titular), `est` (contrastada, dedicada o sin-verificar), `ded` (el texto de la dedicatoria, solo si no es a una hermandad del portal, que es cuando la web lo enseña), `c`, `v` (vídeo), `vt`, `rep: [{ b, arreglo? }]` (bandas que la tocan), `es` (banda que la estrenó) y `lu` (lugar). Es lo que pidió Pablo el 13-nov («compositor, dedicatoria, año y nombre, y relacionado a la hermandad o imagen») y el 30-nov (b, «el estreno, el lugar y el titular cuando haya fuente»), más lo de la especificación.
+  - **`marchas-fuentes.json` (perezoso):** `{ columnas: ["rotulo", "url", "aporta"], marchas: { slug: { f: [[rotulo, url, [lo que aporta]]], nota } } }`: las mismas líneas «Fuentes» que pinta la web (`lineasFuentesM`), con el rótulo exacto, y la nota de la dedicatoria. La línea de la fuente que solo dice de qué hermandad es la marcha va al final, con «hermandad».
+  - **`buscar.json`:** `{ campos: ["t","n","s","u","c","i","f","k","w"], filas: "…" }`: `search-index.json` sin las noticias, una fila por línea y los campos separados por tabuladores (un tabulador o salto de línea dentro de un campo pasa a espacio).
+  - **`buscar-marchas.json` (perezoso):** `{ campos: ["titulo","compositor","hermandad","formacion","s","c","claves"], filas: "…" }`: `search-marchas.json` tal cual, en filas con tabuladores.
+- **Partituras (Pablo, 13-nov: «no se pueden enseñar partituras»; 30-nov, 31 a: la ficha de marcha va en la app, sin enseñar ni citar partituras):**
+  - Fuera **las partituras de la banda** (fuente `part`), como en la web, que ya no las cita.
+  - Fuera también **la Biblioteca Nacional**: la fuente `bne` («Biblioteca Nacional de España», cuyas fichas de marchas son de partituras, en `datos.bne.es`) y la lista `partituras` de la ficha, que la web enlaza con el rótulo «partitura». Son 120 marchas. La web sí las cita: se apunta para Pablo.
+  - En 34 de esas marchas, la BNE (o la partitura) es la única fuente, y en la app salen sin ninguna línea «Fuentes». Es lo mismo que hace la web con los datos que salen de la partitura de la banda.
+  - «Archivo interno» (Pablo, 13-nov: la fuente que se muestra cuando el dato sale de la partitura) aún no está en la web; cuando Marchas lo ponga en `lineasFuentesM()`, entrará solo en la app.
+  - La red de seguridad lo vigila: falla si en `marchas.json` o `marchas-fuentes.json` aparece «partitura», «Biblioteca Nacional» o `bne.es`, en cualquier texto, clave o enlace. (Cambiado en la ronda 1: solo donde puede ir una cita; ver arriba.)
+- **Dónde se aparta de la especificación, y por qué:**
+  - `bandas.acompana` va sin `n` (está en `hermandades.json`) ni `fuente`, y la banda sin `localidadFuente`: la página de la banda no enseña ninguna de las dos fuentes.
+  - `marchas-fuentes.json` lleva las líneas que pinta la web, no los campos, las direcciones y la tabla de fuentes en bruto: así el rótulo y el orden son los de la web y no puede colarse una fuente oculta.
+  - **`vt` es una posición de `grabaciones`**, no el texto: el texto bajo «Escúchala en YouTube» (`textoGrabacion`) solo tiene 4 valores en más de 6.000 marchas, y repetirlo pesaba 337 KB sin comprimir. `grabaciones` va en orden alfabético, para que no dependa del orden de las marchas.
+  - **Campos añadidos** (compatibles): en bandas, `origen`, `propia`, `redes`, `ficha.historiaWiki`, `ficha.fueraCapitales` y `fuentes`; en imagineros, `siglo`, `c`, `bioWiki`, y en cada obra `detalle` (sin el nombre del imaginero), `foto` y `credito`; en marchas, `as`, `ar`, `ti`, `vt`, `rep`, `es` y `lu`; en `buscar.json`, el campo `w` (vale 1 cuando la miniatura es una foto ancha de los titulares juntos, y la web la encuadra como un díptico: clase `is-dip`).
+- **Pesos** (sin comprimir / gzip -9), frente a la tabla de la especificación:
+
+  | Archivo | Ahora | Especificación |
+  |---|---|---|
+  | `bandas.json` | 357,8 / 84,6 KB | 149,3 / 16,5 KB |
+  | `imagineros.json` | 232,1 / 39,7 KB | 142,2 / 24,9 KB |
+  | `marchas.json` | 2.611,4 / 498,6 KB | 3.049,3 / 513,3 KB |
+  | `marchas-fuentes.json` | 3.564,8 / 255,6 KB | 3.467,9 / 301,2 KB |
+  | `buscar.json` | 338,9 / 72,4 KB | 337,7 / 72,2 KB |
+  | `buscar-marchas.json` | 2.523,4 / 461,4 KB | 2.504,2 / 458,0 KB |
+  | Paquete entero (27 y el manifiesto) | 12.869,6 / 2.066,0 KB | 12.970,6 / 2.065,0 KB |
+
+  - **`bandas.json`** pesa más del doble porque el 12-nov había 1 ficha de banda (`bandas-fichas.json`) y hoy hay 96, con su historia (90 KB), sus datos (60 KB) y sus fuentes (78 KB).
+  - **`imagineros.json`** lleva la foto y el crédito de cada obra (344 fotos), que la especificación no contaba.
+  - **`marchas.json`** pesa un 14 % menos aunque lleva más campos, por `grabaciones`.
+- **Comprobado:**
+  - Dos compilaciones seguidas dan los 27 archivos de datos idénticos (misma `version`, 6127edc5e994). Con el manifiesto de la primera servido como «publicado» (`APP_V1_PUBLICADO`), la tercera escribe ese mismo manifiesto, byte a byte.
+  - `tools/comprobar-app-v1.mjs` da 0 con el paquete bueno y 1 en cada caso malo: sin `perezoso` en las marchas, `perezoso` en bandas, falta un archivo, una fuente «Partituras de la banda», un enlace a `datos.bne.es`, «Biblioteca Nacional» en un campo, un `vt` fuera de `grabaciones`, una noticia en `buscar.json` y una fila con un campo de menos.
+  - Ninguna referencia rota entre archivos (hermandades, bandas, marchas, imagineros), y `buscar-marchas.json` tiene las mismas 10.043 marchas que `marchas.json`.
+  - No entra nada privado ni oculto: ni el nombre de la fuente privada `part`, ni partituras, ni los `detalles`, las `discrepancias`, las `revision`, los vídeos de más o los `alias` del catálogo de marchas, ni la fecha de revisión de las fichas de bandas, ni acompañamientos de hermandades sin ficha, ni noticias.
+  - La red de seguridad entera da 0.
+- **Visto al comprobar, y que también está en la web** (no se toca aquí; para Pablo y para Marchas):
+  - La marcha «Lágrimas de Aniversario» (Daniel Albarrán Acosta) tiene la descripción de YouTube mal partida: su tipo, su lugar, su estreno y su dedicatoria llevan detrás el resto del texto, con la coletilla «Si puedes aportar más información…» y el correo de Marchas de Procesión.
+  - La ficha de la Banda de Música Santa Cecilia (Málaga) enseña como «Contacto» un correo de Gmail, que la banda publica en su cuenta de X.
+- **Descartado:**
+  - Citar la Biblioteca Nacional en la app como hace la web: sus fichas de marchas son de partituras, y Pablo pidió que la partitura no se cite.
+  - Repetir el texto de la grabación en cada marcha: 337 KB sin comprimir para 4 textos.
+  - Volver a calcular en `paqueteApp()` lo que ya calculan `pageBanda()`, `pageImag()` y `searchIndex()`: se guarda lo que ya han calculado, como con `CALLE_APP` y `FICHA_APP`.
+
+## 2026-11-30 · /app/v1/: el paquete de datos de la app, plan mínimo (Pablo: «A» a las preguntas 26-34; rama `app-v1-30nov`)
+- **Qué es:** los datos de la web para la app, en `ochocapitales.com/app/v1/` (y `ocho-capitales.pages.dev/app/v1/`, que es el mismo despliegue), según `APP-V1-DATOS.md` del repo de la app (sobremesa, 12-nov). Este es el paso 1 de 2: el plan mínimo, con 22 archivos.
+  - Los archivos: `manifest.json`, `avisos.json`, `temporada.json`, `capitales.json`, `hermandades.json`, `agenda.json`, y `recorridos/<capital>.json` y `sedes/<capital>.json` de las ocho capitales.
+  - La segunda entrega irá en commits aparte: bandas, imagineros, marchas, marchas-fuentes, buscar y buscar-marchas. Las tres de marchas serán «perezoso». (Hecha: ver la entrada de arriba.)
+- **Lo que decidió Pablo (30-nov):**
+  - 26: en el mismo Pages que la web.
+  - 27 (a): las fotos cedidas van con su crédito, igual que en la web. Son 270 créditos de fotos cedidas y 211 con licencia libre.
+  - 28: lo hace coordinación.
+  - 29: las noticias no van.
+  - 30 (a): `avisos.json` sale vacío.
+  - 31 (a): la ficha de marcha irá en la app, sin partituras (segunda entrega).
+  - 32/33: la app actualiza los datos desde /app/v1/ sobre la copia que lleva dentro.
+  - **34: compromiso con /v1/.** Se mantiene al menos 6 meses después de publicar /v2/, y nunca se retira ni se cambia de forma incompatible entre el Miércoles de Ceniza y el Domingo de Resurrección. Los cambios incompatibles son quitar o renombrar un campo o un archivo, cambiar su tipo, unidades o significado, el formato de las filas, o partir o juntar archivos. Esos van a /v2/, que se genera junto a /v1/ en la misma compilación.
+- **Cómo:**
+  - `paqueteApp()` en `site/build.mjs` se llama al final, después de `pageCalle()` y `pageHerm()`.
+    - `pageCalle()` deja el objeto de `datosCalle()` en `CALLE_APP`.
+    - `pageHerm()` deja en `FICHA_APP` la lista «Fuentes» y las 5 marchas de la ficha. Las saca de las mismas variables con las que pinta el HTML, sin tocarlo.
+    - Todo sale de las mismas funciones de la web, después de sus filtros: `agenda()`, `hermDeEvento()`, `extHome()`, `temporada()`, `ventanaSS()`, `byDay(conSalidas())`, `credit()`/`creditPar()` (sus datos), `dipticoHtml()` (la elección de la foto) y `datosCalle()`/`sedesCiudad()`.
+  - JSON minificado y determinista, sin marcas de tiempo dentro de los datos. Tres compilaciones seguidas dieron los mismos 21 archivos de datos, byte a byte.
+  - No escribe nada:
+    - con `PEOR_CASO` u `OC_TEMPORADA` (comprobado con las dos);
+    - fuera de la raíz del dominio (la copia de GitHub Pages, con base `/ocho-capitales/`);
+    - sin `SITE_URL`.
+  - **El manifiesto** lleva `esquema` 1, `version`, `fecha`, `base`, `web.commit`, `cuentas` (308 / 206 / 10.043 / 172), `licencias` (OpenStreetMap, ODbL), `aviso` (null) y `archivos`.
+    - `version` son los 12 primeros hex del sha256 de las líneas «nombre:sha256», ordenadas por nombre y unidas con «\n».
+    - Al compilar se lee el manifiesto publicado. Si coincide en todo menos `fecha` y `web`, se escribe ese mismo, byte a byte. Si no, o si no se puede leer, se escribe uno nuevo con la hora de Madrid. Las dos cosas están probadas en local, con una copia servida: `APP_V1_PUBLICADO` cambia de dónde se lee, y es solo para probar.
+  - **Avisos:** coordinación los escribe a mano en `site/data/app-v1.json` (`avisos` y el `aviso` del manifiesto), solo con aviso oficial. La compilación falla si un aviso no lleva id, titulo, texto y `fuente.url` con https.
+  - **`_headers`:** una sola regla, `/app/v1/*`, con `Cache-Control: no-cache` y `X-Robots-Tag: noindex`. Ninguna otra pone `Cache-Control` ahí. El `X-Robots-Tag` se junta con el de `/*` y queda en «noai, noimageai, noindex». Hay 35 reglas de las 100 posibles.
+  - **El service worker** se salta `/app/`, como `/api/`.
+  - **La red de seguridad** tiene un paso nuevo, «Paquete de la app» (`tools/comprobar-app-v1.mjs`). Falla en estos casos:
+    - falta el manifiesto en la raíz;
+    - un archivo del manifiesto no existe;
+    - su sha256 o sus bytes no coinciden, o `JSON.parse` falla;
+    - la `version` no sale de las huellas;
+    - sobra o falta un archivo del plan mínimo.
+- **Dónde se aparta de la especificación, y por qué** (para el sobremesa):
+  - **Fuera, porque la web no lo enseña** (regla 2 de la propia especificación: «si un dato no se ve en la web, no va»):
+    - `horaFuente` y `carrera.fuente`, y `carrera` queda en `{ hora, lugar }`;
+    - `fuentes.lema` de `capitales.json`;
+    - `nota` de las ventanas de `temporada.json`.
+  - **`Imagen.v`** es la huella de la foto entera (sha256 de las huellas de todos sus anchos). La de cada archivo, la que usa la web, es distinta para cada ancho, y la especificación pide un solo `v`. Solo sirve para romper cachés (Pages no mira la consulta) y cambia si cambia cualquier ancho.
+  - **Los campos vacíos no van:** ni texto vacío, ni null, ni lista vacía. Hay dos excepciones: `foto` lleva siempre `{ tipo, imagenes, creditos }`, y cada acto de la agenda lleva todos sus campos.
+  - **`titulares[].imaginero`** es ya el slug de `imagineros.json`, y solo cuando esa ficha existe, que es cuando la web enlaza.
+  - **`fuentes[]`** es `{ url, rotulo, campos }`: el rótulo exacto de la web y lo que viene de esa dirección.
+  - **Campos añadidos** (compatibles con /v1/):
+    - `historiaWiki` y `pasosWiki`: el enlace de la línea «Texto basado en Wikipedia (CC BY-SA 4.0)»;
+    - `musica`: el texto de música cuando no hay acompañamiento (38 fichas);
+    - `paso`: el texto si no hay lista de pasos (hoy, ninguna);
+    - `marchas[].g`: tiene grabación;
+    - `Imagen.alt` y `Imagen.escudo`;
+    - en las extraordinarias de la agenda, `hermandad` (el nombre, si no tiene ficha) y `finEstimado`.
+- **Pesos** (sin comprimir / gzip -9), frente a la tabla de la especificación:
+
+  | Archivos | Ahora | Especificación |
+  |---|---|---|
+  | Plan mínimo (22) | 3.240,4 / 653,4 KB | 3.320,1 / 678,9 KB |
+  | `hermandades.json` | 1.635,4 / 349,2 KB | 1.629,6 / 345,0 KB |
+  | `recorridos/` | 1.307,8 / 246,7 KB | 1.431,0 / 279,4 KB |
+  | `sedes/` | 222,8 / 42,5 KB | 216,5 / 41,1 KB |
+  | `agenda.json` | 41,7 / 4,5 KB | 7,3 / 2,8 KB |
+
+  - **`agenda.json`** lleva los 159 actos de `agenda()` en 120 días. El prototipo solo leyó los 14 que pinta el Calendario.
+  - **`recorridos/sevilla.json`** pesa un 19 % menos: los 22 commits de Sevilla desde el 12-nov han quitado rodeos (de 10.532 vértices de calle a 7.383).
+  - **`recorridos/malaga.json`** ya no lleva la extraordinaria de Pasión del 14-nov, que se celebró.
+  - **`sedes/sevilla.json`** pesa un 19 % más: ahora hay 70 sedes con coordenada.
+- **Comprobado:**
+  - Fuera de `app/`, la web generada es idéntica a la de antes del cambio, salvo `_headers`, `sw.js` y la hora de los .ics.
+  - La red de seguridad entera da 0.
+  - No entra nada privado: ni `titular.json`, ni correos, claves o tokens, ni URL de candidatas sin adoptar, ni la auditoría, ni fotos retiradas, ni `musica_oficial`, ni noticias.
+- **Descartado:**
+  - Leer el aviso del manifiesto de una variable de GitHub: el archivo deja historial y se revisa.
+  - Que la copia de GitHub Pages escriba el paquete: sus rutas llevarían `/ocho-capitales/` y su `base` sería la del dominio.
+  - Volver a llamar a `datosCalle()` desde el paquete: duplicaría el trabajo y los avisos. Se guarda el objeto que ya escribió `pageCalle()`.
+
 ## 2026-11-28 · Web: el icono nuevo, el mismo que el de la app («muestra 2» del sobremesa)
 - **Qué:** terciopelo oscuro con un brillo arriba a la izquierda y la estrella dorada en relieve, sin el galón circular. Pablo lo aprobó en el chat del sobremesa («Si hazlo»), y el sobremesa lo pone en la app. La web lleva el mismo.
 - **De dónde:** el icono de 1024 px de la app (opaco), del lienzo del sobremesa (artifact «Cartas y sobres de Ocho Capitales», recurso 3fa81f16e7aaf9796d053e9868af8e05).

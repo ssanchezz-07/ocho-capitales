@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { detectarEventos, tituloDeActo, trozoDeFrase, sigueValiendo, tituloGuardado } from './eventos.mjs';
 import { clasificar, TEMAS } from './filtro-noticias.mjs';
 import { escribeSw as swDespliegue, escribeCabeceras, comprobarLimites } from './despliegue.mjs';
@@ -1269,6 +1270,8 @@ function dipticoHtml(h, c) {
   return `<figure class="oc-diptico"><div class="oc-diptico-par${d.cristo.focoFicha ? " firma-c" : ""}${d.virgen.focoFicha ? " firma-v" : ""}">${lado(d.cristo, true)}${lado(d.virgen, false)}</div><figcaption><span class="oc-diptico-nombres"><b>${nombre(d.cristo)}</b><b>${nombre(d.virgen)}</b></span><span class="oc-diptico-cred">${creditPar(d.cristo, d.virgen)}</span></figcaption></figure>`;
 }
 const DESTACADAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'marchas-destacadas.json'), 'utf8')); } catch (e) { return {}; } })();
+// slug → fuentes y marchas de la ficha, para el paquete de la app (los guarda pageHerm, los lee paqueteApp)
+const FICHA_APP = new Map();
 function pageHerm(h) {
   const c = CAP[h.ciudad];
   const im = h.imagen;
@@ -1357,6 +1360,23 @@ function pageHerm(h) {
   const listaM = (ms) => `<ul class="oc-entries vx-grid fx-marchas">${ms.map(marchaLi).join('')}</ul>`;
   const marchasFx = ordenM.length ? listaM(destacadas) : '';
   const musicaUrl = u('hermandad/' + h.slug + '/musica/');
+  // Paquete de la app (/app/v1/, paqueteApp): la lista «Fuentes» y las 5 marchas de esta misma ficha, con los mismos datos y en el
+  // mismo orden que el HTML de arriba, pero sin HTML. Los «campos» de cada fuente son los trozos del texto que la web pone junto al enlace.
+  const wikiDe = (urls) => (urls || []).find((f) => /wikipedia\.org/.test(f)) || '';
+  FICHA_APP.set(h.slug, {
+    fuentes: !fuente ? [] : [
+      ...(h.fuente_url ? [{ url: h.fuente_url, rotulo: isWiki ? 'Wikipedia (CC BY-SA 4.0)' : host, campos: [isWiki ? 'datos de la hermandad' : /agrupacion|consejo|hermandades|federacion|cofradias/.test(host) ? 'ficha oficial de la hermandad' : 'datos de la hermandad', ...(histDeFicha ? ['historia'] : []), ...(pasosDeFicha ? ['pasos y cortejo'] : []), ...(habEnFicha ? [habTxt] : [])] }] : []),
+      ...[...porUrl].map(([url, cs]) => ({ url, rotulo: rotuloFuente(url), campos: [...new Set(cs)] })),
+      ...histUrls.map((f) => ({ url: f, rotulo: rotuloFuente(f), campos: ['historia', ...(habEnHist && f === habUrl ? [habTxt] : [])] })),
+      ...(deHabito ? [{ url: habUrl, rotulo: rotuloFuente(habUrl), campos: [habTxt] }] : []),
+      ...(deAcomp ? [{ url: h.acompanamiento.fuente, rotulo: h.acompanamiento.medio || nombreWeb(h.acompanamiento.fuente), campos: ['acompañamiento musical ' + h.acompanamiento.anio] }] : []),
+    ],
+    // la línea «Texto basado en Wikipedia (CC BY-SA 4.0)» de la historia y de los pasos (lineaWiki): el enlace que pone la web
+    historiaWiki: h.historia ? wikiDe([...(h.historia_fuentes || []), ...Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'historia').map(([, v]) => v)]) : '',
+    pasosWiki: (h.pasos || []).length ? wikiDe(h.paso_fuentes) : h.paso ? wikiDe(Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'paso').map(([, v]) => v)) : '',
+    marchas: destacadas.map((m) => { const g = MARCHA_POR.get(m.slug); return { s: m.slug, t: m.titulo, a: m.autor || '', y: m.anio || '', f: m.tipo || '', e: m.est || '', ...(g && g.video ? { g: 1 } : {}) }; }),
+    nMarchas: ordenM.length,
+  });
   const habito = (() => { const hb = HABITOS[h.slug]; if (!hb || !hb.texto) return ''; const col = coloresHabito(h.slug); return sec('Hábito de nazareno', `<div class="oc-prose">${para(hb.texto)}</div>${col ? `<div class="oc-habito-cols">${col}</div>` : ''}`); })();
   const nM = ordenM.length; const nTipo = (e) => ordenM.filter((m) => m.est === e).length; const nc = nTipo('contrastada'), nd = nTipo('dedicada'), ns = nTipo('sin-verificar');
   const titM = ns === nM ? 'Marchas asociadas' : 'Marchas dedicadas';
@@ -1425,6 +1445,8 @@ ${secId('marchas', titM, nM ? listaM(relevantes) : '', 'fx-sec-marchas')}
   }
 }
 
+// slug → redes, «Texto basado en Wikipedia» y fuentes de la página de la banda, para el paquete de la app (los guarda pageBanda)
+const BANDA_APP = new Map();
 function pageBanda(b) {
   const prov = CAP[b.origen];
   const col = prov ? prov.color : '#3a1a5c';
@@ -1463,6 +1485,13 @@ function pageBanda(b) {
   if (fb && fb.logo) bxAdd(fb.logo.fuente, 'logo');
   const bxLista = (a) => { const v = [...new Set(a)]; return v.length > 1 ? v.slice(0, -1).join(', ') + ' y ' + v.at(-1) : v[0]; };
   if (bxF.size) FUENTES_FICHAS.bandas.push({ slug: b.slug, nombre: b.nombre + (b.localidad ? ' (' + b.localidad + ')' : ''), html: `<ul class="oc-fuentes">${[...bxF].map(([url, qs]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(/wikipedia\.org/.test(url) ? 'Wikipedia (CC BY-SA 4.0)' : nombreWeb(url))}</a><span>${esc(bxLista(qs))}</span></li>`).join('')}</ul>` });
+  // Paquete de la app (/app/v1/, paqueteApp): las redes oficiales que enlaza esta página (las de su ficha y, si no tiene Instagram en
+  // ella, el de portal.json), la línea «Texto basado en Wikipedia» de la historia y la lista «Fuentes», con los mismos datos y sin HTML
+  BANDA_APP.set(b.slug, {
+    redes: { ...Object.fromEntries(REDES.map(([k]) => [k, k === 'web' ? fb && fb.web : rd[k]]).filter(([, h]) => h)), ...(!rd.instagram && (b.redes || []).length ? { instagram: `https://www.instagram.com/${IGUSER(b.redes[0])}/` } : {}) },
+    historiaWiki: historiaHtml ? (fb.historia_fuentes || []).find((f) => /wikipedia\.org/.test(f)) || '' : '',
+    fuentes: [...bxF].map(([url, qs]) => ({ url, rotulo: /wikipedia\.org/.test(url) ? 'Wikipedia (CC BY-SA 4.0)' : nombreWeb(url), campos: [...new Set(qs)] })),
+  });
   const vecinas = b.origen ? D.bandas.filter((x) => x.slug !== b.slug && x.origen === b.origen).slice(0, 16) : [];
   const nuevas = items.filter((a) => a.anio > 2026);
   const body = `<header class="oc-caphero is-compact" style="--c:${col};--c-plate:${fondoLegible(col)}">
@@ -1498,19 +1527,23 @@ function filaHerm(h, titulo, sub, extra = '') {
   const thumb = h && h.imagen && !h.imagen.escudo ? `<div class="oc-entry-img${dipCls(h.imagen)}">${imgTag(h.imagen, '', { sizes: SIZES_MINI, widths: [120, 250] })}</div>` : h ? `<div class="oc-entry-img is-naz">${nazMini(h)}</div>` : '';
   return `<li class="oc-entry${thumb ? '' : ' is-text'}"${extra}>${thumb}<div class="oc-entry-body"><h3 class="oc-entry-title">${titulo}</h3>${sub ? `<p class="oc-entry-sub">${sub}</p>` : ''}${h ? `<p class="oc-entry-meta">${cityTag(h.ciudad)}<span>${esc(h.dia)}</span></p>` : ''}</div></li>`;
 }
+// slug → época, color, fuentes y obras de la página del imaginero, para el paquete de la app (los guarda pageImag)
+const IMAG_APP = new Map();
 function pageImag(i) {
   // Con el lenguaje de Noticias (oc-diseno, 27-oct): cabecera de terciopelo del color de su capital principal, datos en tarjetas
   // (época, escuela, capitales) y cada obra como una ficha con la imagen de su hermandad. Estilos .ix-* y .fx-* en assets/vida.css.
   const cp = capPrincipal(i), col = CAP[cp] ? CAP[cp].color : '#3a1a5c', siglo = sigloImag(i);
+  // el nombre del imaginero se quita del detalle (ya está en la página), salvo en una autoría anónima con atribución tradicional,
+  // donde el nombre es parte de la nota («Anónimo… atribuido tradicionalmente a Marcos Cabrera, sin base documental…»)
+  const detalleObra = (o) => (/^an[oó]nim/i.test(String(o.detalle || '')) ? String(o.detalle) : String(o.detalle || '').replace(i.nombre + ', ', '').replace(i.nombre, '').trim());
+  // Cada obra lleva la foto de SU talla, nunca la principal de la hermandad (que puede ser de otra: la «Presentación» de Castillo
+  // Lastrucci salía con el Cristo de la Sangre, de Buiza). Solo si el nombre de la obra es el del titular fotografiado
+  // (imagenes.json, ya sin las fotos retiradas); si no, la lámina del nazareno con los colores de la hermandad.
+  const fotoDeObra = (o) => { const h = HERM[o.hermandad_slug]; return h && h.diptico ? [h.diptico.cristo, h.diptico.virgen, h.diptico.juntos].find((p) => p && p.titular && slugify(p.titular) === slugify(o.titular)) : null; };
   const obraCard = (o) => {
     const h = HERM[o.hermandad_slug], c = h ? CAP[h.ciudad] : null;
-    // el nombre del imaginero se quita del detalle (ya está en la página), salvo en una autoría anónima con atribución tradicional,
-    // donde el nombre es parte de la nota («Anónimo… atribuido tradicionalmente a Marcos Cabrera, sin base documental…»)
-    const det = esc(/^an[oó]nim/i.test(String(o.detalle || '')) ? String(o.detalle) : String(o.detalle || '').replace(i.nombre + ', ', '').replace(i.nombre, '').trim());
-    // Cada obra lleva la foto de SU talla, nunca la principal de la hermandad (que puede ser de otra: la «Presentación» de Castillo
-    // Lastrucci salía con el Cristo de la Sangre, de Buiza). Solo si el nombre de la obra es el del titular fotografiado
-    // (imagenes.json, ya sin las fotos retiradas); si no, la lámina del nazareno con los colores de la hermandad.
-    const fotoObra = h && h.diptico ? [h.diptico.cristo, h.diptico.virgen, h.diptico.juntos].find((p) => p && p.titular && slugify(p.titular) === slugify(o.titular)) : null;
+    const det = esc(detalleObra(o));
+    const fotoObra = fotoDeObra(o);
     const foto = fotoObra ? `<div class="ix-foto${dipCls(fotoObra)}">${imgTag(fotoObra, '', { sizes: '120px', widths: [120, 250] })}</div>` : h ? (NAZ_OBRAS.add(h.slug), `<div class="ix-foto is-naz">${nazMini(h)}</div>`) : (console.warn(`Aviso: la obra «${o.titular}» de ${i.nombre} no enlaza con ninguna hermandad: sale con el nazareno sin colores`), `<div class="ix-foto is-sello" aria-hidden="true"><svg viewBox="38 16 164 532">${NAZ_TRAZO}</svg></div>`);
     const titulo = h ? `<a href="${u('hermandad/' + o.hermandad_slug + '/')}">${esc(o.titular)}</a>` : esc(o.titular);
     const meta = [h ? `<span class="vx-autor">${esc(h.nombre)}</span>` : (o.hermandad ? `<span class="vx-autor">${esc(o.hermandad)}</span>` : ''), det ? `<span>${det}</span>` : '', o.atrib ? '<span class="nx-tema">Atribución</span>' : ''].join('');
@@ -1526,6 +1559,13 @@ function pageImag(i) {
   const fuentesBio = (i.fuentes || (i.fuente_url ? [i.fuente_url] : []));
   const conFuentesI = !!(i.bio && fuentesBio.length);
   if (conFuentesI) FUENTES_FICHAS.imagineros.push({ slug: i.slug, nombre: i.nombre, html: `<ul class="oc-fuentes">${fuentesBio.map((f) => `<li><a href="${esc(f)}" target="_blank" rel="noopener">${esc(/wikipedia\.org/.test(f) ? 'Wikipedia (CC BY-SA 4.0)' : nombreWeb(f))}</a><span>biografía</span></li>`).join('')}</ul>` });
+  // Paquete de la app (/app/v1/, paqueteApp): lo que pinta esta página y no está tal cual en portal.json (época, capital de su color,
+  // «Texto basado en Wikipedia», fuentes, y de cada obra el detalle sin su nombre y la foto de SU talla), sin HTML
+  IMAG_APP.set(i.slug, {
+    siglo, cp, bioWiki: i.bio ? fuentesBio.find((f) => /wikipedia\.org/.test(f)) || '' : '',
+    fuentes: conFuentesI ? fuentesBio.map((f) => ({ url: f, rotulo: /wikipedia\.org/.test(f) ? 'Wikipedia (CC BY-SA 4.0)' : nombreWeb(f), campos: ['biografía'] })) : [],
+    obras: i.obras.map((o) => ({ o, detalle: detalleObra(o), foto: fotoDeObra(o) || null })),
+  });
   const qi = encodeURIComponent(i.nombre + ' imaginero');
   const body = `<article class="fx ix" style="--c:${col}">
 <header class="nx-head vx-head ix-head" style="--nx-c:${col}"><div class="nx-head-in"><p class="fx-kicker">Imaginero${siglo !== 'Sin datar' ? ' · ' + esc(siglo.toLowerCase()) : ''}</p><h1 class="oc-title nx-title${i.nombre.length > 26 ? ' is-long' : ''}">${esc(i.nombre)}</h1>${i.vida ? `<p class="nx-lead">${esc(i.vida)}${i.escuela ? ' · ' + esc(i.escuela) : ''}</p>` : (i.escuela ? `<p class="nx-lead">${esc(i.escuela)}</p>` : '')}<div class="oc-actions fx-acc">${favBtn('imaginero', i.slug, i.nombre)}${shareBtn()}</div></div></header>
@@ -1562,38 +1602,45 @@ ${section('Escucha su música', `<ul class="oc-linklist"><li><a class="oc-btn is
 // La dedicatoria a una hermandad: contrastada (dos fuentes fiables), dedicada (una fiable) o sin verificar (solo el foro de 2008 o Wikipedia).
 const NOMBRE_F = { mdp: 'Marchas de Procesión', pm: 'Patrimonio Musical', fgr: 'Federación de Hermandades de Granada', wiki: 'Wikipedia', foro: 'foro de Patrimonio Musical (2008)', bne: 'Biblioteca Nacional de España', rev: 'revisión con fuente', part: (FUENTES_M.part && FUENTES_M.part.nombre) || 'Partituras de la banda', cyh: (FUENTES_M.cyh && FUENTES_M.cyh.nombre) || 'Cofradías y Hermandades' };
 const FICHA_MDP = new Set(['anio', 'dedicatoria', 'tipo', 'estreno', 'lugar', 'detalles']);
-function enlaceFuente(m, f, campo) {
+// Una fuente de una marcha como datos: { f, rotulo, url, pronto }. pronto: fuente sin enlace todavía (la banda que la estrenó), y se
+// avisa de que lo tendrá (Pablo, 27-oct). La web la pinta con enlaceFuente(); el paquete de la app (/app/v1/) la lleva tal cual.
+function datoFuenteM(m, f, campo) {
   let url = f === 'part' ? '' : (m.urls || {})[f] || (FUENTES_M[f] && FUENTES_M[f].url) || ''; // las partituras de una banda son privadas: sin enlace
   if (f === 'mdp' && FICHA_MDP.has(campo) && m.urls.mdpFicha) url = m.urls.mdpFicha;
   const nombre = f === 'rev' && m.revision && m.revision.at(-1).fuente ? m.revision.at(-1).fuente : NOMBRE_F[f] || (FUENTES_M[f] && FUENTES_M[f].nombre) || f;
-  // fuente sin enlace todavía (la banda que la estrenó): se avisa de que lo tendrá (Pablo, 27-oct)
-  if (!url && FUENTES_M[f] && FUENTES_M[f].privada && f !== 'part') return `${esc(nombre)} (pronto aparecerá el enlace)`;
-  return url ? `<a href="${esc(url)}" target="_blank" rel="noopener nofollow">${esc(nombre)}</a>` : esc(nombre);
+  return { f, rotulo: nombre, url, pronto: !url && !!(FUENTES_M[f] && FUENTES_M[f].privada) && f !== 'part' };
 }
-function fuentesMarcha(m) {
-  // Una línea por fuente, con su enlace una sola vez y lo que aporta («Marchas de Procesión · título, compositor y grabación»)
+const enlaceFuente = (x) => (x.pronto ? `${esc(x.rotulo)} (pronto aparecerá el enlace)` : x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.rotulo)}</a>` : esc(x.rotulo));
+// Las líneas «Fuentes» de una marcha como datos: una por fuente, con su enlace una sola vez y lo que aporta («Marchas de Procesión ·
+// título, compositor y grabación»), y al final la que solo dice de qué hermandad es (f: «desambigua»). Sin las partituras de la banda.
+function lineasFuentesM(m) {
   const campos = [['título', ['titulo'], true], ['compositor', ['autor'], m.autor], ['año', ['anio'], m.anio], ['formación', ['formacion'], m.tipo], ['dedicatoria', ['dedicatoria'], m.h || m.dedicatoria], ['grabación', ['video'], m.video], ['tipo, estreno y lugar', ['tipo', 'estreno', 'lugar', 'detalles'], m.tipoMarcha || m.estreno || m.lugar], ['capital', ['ciudad'], !m.h && ciudadMarcha(m)]];
-  const porFuente = new Map(); // fuente → { enlace, aporta: [] }
+  const porFuente = new Map(); // fuente → { f, rotulo, url, pronto, aporta: [] }
   for (const [et, cs, hay] of campos) {
     if (!hay) continue;
     const fs_ = [...new Set(cs.flatMap((c) => (m.fuentes || {})[c] || []))].filter((f) => f !== 'part'); /* las partituras privadas no se citan en la web */
-    for (const f of fs_) { if (!porFuente.has(f)) porFuente.set(f, { enlace: enlaceFuente(m, f, cs[0]), aporta: [] }); porFuente.get(f).aporta.push(et); }
+    for (const f of fs_) { if (!porFuente.has(f)) porFuente.set(f, { ...datoFuenteM(m, f, cs[0]), aporta: [] }); porFuente.get(f).aporta.push(et); }
   }
-  const lista = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a.at(-1) : a[0] || '');
-  const filas = [...porFuente.values()].map((x) => `<li>${x.enlace}<span>${lista(x.aporta)}</span></li>`);
+  const lineas = [...porFuente.values()];
   // Fuente que solo dice de qué hermandad es la marcha (la dedicatoria la dan las de arriba)
-  if (m.urls && m.urls.desambigua) { const rv = (m.revision || []).find((x) => x.url === m.urls.desambigua); filas.push(`<li><a href="${esc(m.urls.desambigua)}" target="_blank" rel="noopener nofollow">${esc((rv && rv.fuente) || 'fuente')}</a><span>hermandad</span></li>`); }
+  if (m.urls && m.urls.desambigua) { const rv = (m.revision || []).find((x) => x.url === m.urls.desambigua); lineas.push({ f: 'desambigua', rotulo: (rv && rv.fuente) || 'fuente', url: m.urls.desambigua, pronto: false, aporta: ['hermandad'] }); }
+  return lineas;
+}
+function fuentesMarcha(m) {
+  const filas = lineasFuentesM(m).map((x) => `<li>${enlaceFuente(x)}<span>${listaY(x.aporta)}</span></li>`);
   // Partituras en la Biblioteca Nacional: una por edición o manuscrito
   if ((m.partituras || []).length) filas.push(`<li>${m.partituras.slice(0, 4).map((p, k) => `<a href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${k ? '' : 'Biblioteca Nacional '}${p.fecha ? '(' + esc(p.fecha) + (p.tipo ? ', ' + esc(p.tipo.replace(/^Música /, '')) : '') + ')' : k ? '(otra)' : ''}</a>`).join(' ')}<span>partitura</span></li>`);
   return filas.length ? `<ul class="oc-fuentes">${filas.join('')}</ul>` : '';
 }
 const DEBIL = (m) => ((m.fuentes || {}).dedicatoria || []).filter((f) => f === 'foro' || f === 'wiki').map((f) => (f === 'foro' ? 'el ' : '') + NOMBRE_F[f]).join(' y ') || 'una fuente sin contrastar'; // con su artículo: «el foro…», «Wikipedia»
-function notaDedicatoria(m) {
-  if (!m.h) return '';
-  if (m.est === 'contrastada') return `La dedicatoria a ${esc(m.h.nombre)} la dan dos fuentes independientes.`;
-  if (m.est === 'dedicada') return `La dedicatoria a ${esc(m.h.nombre)} la da una fuente fiable.`;
-  return `<strong>Dedicatoria sin verificar:</strong> solo la recoge ${esc(DEBIL(m))}; no se ha podido confirmar en una fuente fiable.`;
+// La nota de la dedicatoria en texto: [lo que va en negrita, el resto]. La web la pinta con notaDedicatoria(); la app la lleva tal cual.
+function notaDedicatoriaPartes(m) {
+  if (!m.h) return null;
+  if (m.est === 'contrastada') return ['', `La dedicatoria a ${m.h.nombre} la dan dos fuentes independientes.`];
+  if (m.est === 'dedicada') return ['', `La dedicatoria a ${m.h.nombre} la da una fuente fiable.`];
+  return ['Dedicatoria sin verificar:', ` solo la recoge ${DEBIL(m)}; no se ha podido confirmar en una fuente fiable.`];
 }
+function notaDedicatoria(m) { const n = notaDedicatoriaPartes(m); return !n ? '' : (n[0] ? `<strong>${esc(n[0])}</strong>` : '') + esc(n[1]); }
 const textoGrabacion = (m) => { const f = (m.fuentes || {}).video || []; const rev = f.includes('rev') && m.revision && m.revision.at(-1).fuente; return f.includes('mdp') ? 'Grabación del canal «Marchas de Procesión»' : f.includes('fgr') ? 'Grabación enlazada en la ficha de la Federación' : rev && /^canal /.test(rev) ? 'Grabación del ' + rev : 'Grabación en YouTube'; };
 function pageMarcha(m) {
   const h = m.h; const c = h ? CAP[h.ciudad] : null; const sinVer = h && m.est === 'sin-verificar';
@@ -2095,6 +2142,8 @@ function page404() {
 }
 
 // ---------- índices y extras ----------
+// Los dos índices de Buscar tal como se escriben, para el paquete de la app (los guarda searchIndex, los lee paqueteApp)
+const BUSCAR_APP = { idx: [], im: [] };
 function searchIndex() {
   const idx = [];
   // i: miniatura (foto del titular); c: capital, para el monograma de color si no hay foto
@@ -2109,6 +2158,7 @@ function searchIndex() {
   fs.writeFileSync(path.join(DIST, 'search-marchas.json'), JSON.stringify(im));
   for (const n of NEWS.items.slice(0, 200)) idx.push({ t: 'n', n: n.titulo, s: n.fuente + ', ' + fmtDay(n.ts, { day: 'numeric', month: 'short' }), u: n.url, d: n.ts, k: norm(n.titulo + ' ' + (n.extracto || '') + ' ' + n.ciudades.map((c) => CAP[c]?.nombre).join(' ')) });
   fs.writeFileSync(path.join(DIST, 'search-index.json'), JSON.stringify(idx));
+  BUSCAR_APP.idx = idx; BUSCAR_APP.im = im; // para el paquete de la app (buscar.json sin las noticias, y buscar-marchas.json)
 }
 function extras() {
   fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
@@ -2484,8 +2534,11 @@ function fechasJornadas() {
   f['Viernes de Dolores'] = isoDay(P - 9 * 864e5); f['Sábado de Pasión'] = isoDay(P - 8 * 864e5);
   return { anio, f };
 }
+// capital → el objeto de datosCalle() que se acaba de escribir en /data/calle/ (paqueteApp lo parte en recorridos y sedes)
+const CALLE_APP = new Map();
 function pageCalle(c) {
   const datos = datosCalle(c); if (!datos) return;
+  CALLE_APP.set(c.slug, datos);
   fs.mkdirSync(path.join(DIST, 'data', 'calle'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'data', 'calle', c.slug + '.json'), JSON.stringify(datos));
   fs.mkdirSync(path.join(DIST, 'data', 'menu'), { recursive: true });
@@ -2800,6 +2853,184 @@ function pageJuegos() {
   write('juegos/index.html', layout({ title: 'Juegos de Semana Santa', desc: 'Trivial de las ocho capitales, ¿qué hermandad es?, el intruso y el reto diario, con erCuñao. Para jugar mientras esperas a la cofradía, sin conexión y sin cuentas.', body, path: 'juegos/', active: 'juegos/', crumbs: [['Portada', u()], ['Juegos', '']], head: `<script src="${u('assets/juegos.js')}?v=${HUELLA.juegos}" defer></script>` }));
 }
 
+// ---------- /app/v1/: el paquete de datos de la app (APP-V1-DATOS.md del repo de la app; Pablo, 30-nov: «A» a las preguntas 26-34) ----------
+// Lo mismo que pinta la web, de sus mismas funciones y después de todos sus filtros (fotos retiradas, música sin fuente…), en JSON
+// minificado y determinista: sin marcas de tiempo dentro de los datos, para que un archivo que no cambia salga idéntico byte a byte y su
+// huella no cambie. Plan mínimo: manifest, avisos, temporada, capitales, hermandades, agenda, y recorridos/ y sedes/ de cada capital.
+// Segunda entrega: bandas, imagineros, buscar, y (perezosos: la app los baja cuando hacen falta) marchas, marchas-fuentes y buscar-marchas.
+// Las noticias no van (la app las lee en directo). Solo en la compilación de la raíz del dominio (Cloudflare) y con SITE_URL; nunca con
+// PEOR_CASO ni OC_TEMPORADA, que son datos de prueba. Los avisos y el aviso del manifiesto los escribe coordinación a mano en
+// site/data/app-v1.json, y solo con aviso oficial.
+const APP_V1_FILE = path.join(DIR, 'data', 'app-v1.json');
+// Un campo vacío (texto vacío, null o lista vacía) no va: la app lo lee como vacío
+const limpio = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
+// Imagen: la app pide el ancho que quiera de «anchos» sustituyendo {w} en «ruta» (que se resuelve contra «base») y añade ?v=<v>.
+// v: huella de la foto, de las huellas de todos sus anchos (huellaImg): cambia si cambia cualquiera de sus archivos.
+function imagenApp(im) {
+  if (!im) return null;
+  if (!im.local) { const t = isThumb(im.src); return limpio({ ruta: t ? wmAt(im.src, '{w}') : clean(im.src), anchos: t ? [330, 500, 960] : [], w: im.w, h: im.h, alt: im.alt, escudo: im.escudo || undefined }); }
+  const v = createHash('sha256').update(im.sizes.map((w) => huellaImg(`${im.kind}-${im.slug}-${w}.webp`)).join(' ')).digest('hex').slice(0, 8);
+  return limpio({ ruta: u(`assets/img/${im.kind}-${im.slug}-{w}.webp`), anchos: im.sizes, v, w: im.w, h: im.h, foco: im.foco, focoFicha: im.focoFicha, titular: im.titular, alt: im.alt, escudo: im.escudo || undefined });
+}
+// Un texto corto en una sola línea, como lo enseña el HTML (que junta los saltos de línea en un espacio): «Marcha para\r Cornetas y
+// Tambores» del catálogo de marchas o el autor de un escudo de Commons con saltos de línea. En la app saldrían como saltos (ronda 1, 30-nov).
+const unaLinea = (t) => (typeof t === 'string' ? t.replace(/\s*[\r\n]+\s*/g, ' ') : t);
+// Crédito: los mismos datos con los que credit() y creditPar() escriben el pie de la foto
+const creditoApp = (im) => (!im ? null : im.cedida
+  ? limpio({ autor: unaLinea(im.autor), pagina: im.pagina, cedida: true, recortada: im.recorte || undefined })
+  : limpio({ autor: unaLinea(im.autor), licencia: im.licencia, licenciaUrl: im.licurl, pagina: im.pagina, recortada: im.recorte || undefined }));
+// La foto de la cabecera de la ficha, con la misma elección que dipticoHtml() y pageHerm(); sin foto, la estampa (estampaHtml)
+function fotoApp(h) {
+  const d = h.diptico, im = h.imagen, F = (tipo, ims) => ({ tipo, imagenes: ims.map(imagenApp), creditos: ims.map(creditoApp) });
+  if (d) {
+    if (d.juntos) return F('juntos', [d.juntos]);
+    if (d.cristo && d.virgen) return F('diptico', [d.cristo, d.virgen]);
+    if (d.cristo || d.virgen) return F('uno', [d.cristo || d.virgen]);
+    if (d.sede && (!im || im === d.sede)) return F('sede', [d.sede]);
+  }
+  if (im) return F(im.escudo ? 'escudo' : 'foto', [im]);
+  return F('estampa', []);
+}
+// Fecha y hora de Madrid con su zona: «2026-11-30T17:05:00+01:00»
+function isoMadrid(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, x.value]));
+  const off = Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - Math.floor(d.getTime() / 1000) * 1000) / 60000), a = Math.abs(off);
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}${off < 0 ? '-' : '+'}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+}
+async function paqueteApp() {
+  if (process.env.PEOR_CASO || process.env.OC_TEMPORADA) { console.log('/app/v1/: no se escribe (PEOR_CASO u OC_TEMPORADA puestas)'); return; }
+  if (BASE !== '/' || !SITE) { console.log('/app/v1/: no se escribe (solo en la raíz del dominio y con SITE_URL)'); return; }
+  const dirApp = path.join(DIST, 'app', 'v1'), archivos = {};
+  // perezoso: la app solo lo baja cuando lo necesita (las marchas, sus fuentes y el buscador de marchas)
+  const escribe = (nombre, obj, perezoso = false) => {
+    const f = path.join(dirApp, nombre), buf = Buffer.from(JSON.stringify(obj), 'utf8');
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, buf);
+    archivos[nombre] = { sha256: createHash('sha256').update(buf).digest('hex'), bytes: buf.length, ...(perezoso ? { perezoso: true } : {}) };
+  };
+  // avisos.json (reservado; vacío hasta que haya un aviso oficial) y el aviso del manifiesto (retirada de /v1/)
+  const A = fs.existsSync(APP_V1_FILE) ? JSON.parse(fs.readFileSync(APP_V1_FILE, 'utf8')) : { aviso: null, avisos: [] };
+  if (!Array.isArray(A.avisos)) throw new Error('site/data/app-v1.json: «avisos» tiene que ser una lista');
+  for (const a of A.avisos) if (!a || !a.id || !a.titulo || !a.texto || !a.fuente || !/^https:\/\//.test(a.fuente.url || '')) throw new Error(`site/data/app-v1.json: el aviso «${(a && a.id) || '?'}» necesita id, titulo, texto y su fuente oficial (fuente.url con https)`);
+  if (A.aviso != null && (typeof A.aviso !== 'object' || !A.aviso.texto)) throw new Error('site/data/app-v1.json: «aviso» es null o { texto, url, desde }');
+  escribe('avisos.json', { avisos: A.avisos });
+  // temporada.json: el interruptor de la web y las ventanas de este año y el siguiente (sin «fuera»: lo decide la app con la hora de Madrid)
+  const T = temporada();
+  escribe('temporada.json', { modo: T.modo, ventanas: Object.fromEntries([T.anio, T.anio + 1].map((y) => { const [desde, hasta] = ventanaSS(y); return [String(y), { desde, hasta, pascua: isoDay(easter(y)), ramos: isoDay(easter(y) - 7 * 864e5) }]; })), diasOrden: D.dias_orden });
+  // capitales.json: lo de pageCapital() y la portada (cifra oficial tal cual, textos, fuentes que enseña la web, foto y crédito de la cabecera)
+  const unicas = (l) => [...new Set((l || []).flat())];
+  escribe('capitales.json', { capitales: D.capitales.map((c, i) => limpio({ s: c.slug, n: c.nombre, color: c.color, orden: i + 1, coord: COORD[c.slug].slice(0, 2), cifra: c.cifra, lema: c.lema, intro: c.intro, datos: c.datos, claves: c.claves,
+    fuentes: limpio({ intro: c.intro_fuentes, datos: c.datos.length ? unicas(c.datos_fuentes) : undefined, claves: c.claves.length ? unicas(c.claves_fuentes) : undefined }),
+    dias: byDay(conSalidas(hermsOf(c.slug))).map(([d]) => d), foto: imagenApp(c.imagen), credito: creditoApp(c.imagen),
+    enLaCalle: fs.existsSync(path.join(DIR, 'data', 'recorridos', c.slug + '.json')), nFichas: hermsOf(c.slug).length })), diasOrden: D.dias_orden });
+  // hermandades.json: la ficha A (pageHerm), con sus 5 marchas y su lista «Fuentes» tal como las ha dejado pageHerm en FICHA_APP
+  escribe('hermandades.json', { anioHorarios: ANIO_HORARIOS, hermandades: D.hermandades.map((h) => {
+    const F = FICHA_APP.get(h.slug) || { fuentes: [], marchas: [], nMarchas: 0 }, hb = HABITOS[h.slug], conPasos = (h.pasos || []).length > 0;
+    return limpio({ s: h.slug, n: h.nombre, oficial: h.nombre_oficial, c: h.ciudad, foto: fotoApp(h), mini: imagenApp(h.imagen),
+      d: h.dia, o: h.orden, hora: h.hora, carrera: h.hora_carrera ? limpio({ hora: h.hora_carrera, lugar: h.lugar_carrera }) : undefined,
+      sede: h.sede, fundacion: h.fundacion, web: h.web,
+      titulares: (h.titulares || []).map((t) => limpio({ n: t.nombre, autor: t.autor, imaginero: IMAG[imagSlug(t.imaginero)] ? imagSlug(t.imaginero) : undefined, atrib: t.atrib || undefined })),
+      historia: h.historia, historiaWiki: F.historiaWiki,
+      pasos: conPasos ? h.pasos.map((p) => ({ nombre: p.nombre, texto: p.texto })) : undefined, paso: conPasos ? undefined : h.paso, cortejo: conPasos ? h.cortejo : undefined, pasosWiki: F.pasosWiki,
+      // el acompañamiento del año, tal cual; sin él, el texto de música de la ficha (nunca la música oficial de Almería, que no tiene fuente)
+      acompanamiento: h.acompanamiento || undefined, musica: h.acompanamiento ? undefined : h.musica,
+      // las fichas de banda enlazadas, con la misma regla que la web (pageHerm, datosMenu, datosCunao): solo sin acompañamiento. Con
+      // él, la web no las enseña, y en 3 venían de unir por nombre sin localidad (tools/build-data.js): una banda de Jaén en El Cautivo
+      // y La Esperanza de Huelva, y la de Arahal en El Nazareno de Huelva (auditoría de la ronda 1, 30-nov)
+      bandas: h.acompanamiento ? undefined : (h.bandas_slugs || []).filter((s) => BANDA[s]),
+      habito: hb && hb.texto ? { texto: hb.texto, colores: (HABCOL[h.slug] || []).filter(([, p]) => Object.keys(p).length) } : undefined,
+      marchas: F.marchas, nMarchas: F.nMarchas, salidas: h.salidas, fuentes: F.fuentes });
+  }) });
+  // agenda.json: los actos de agenda() desde ayer (las salidas cruzan la medianoche) hasta 120 días después, y las extraordinarias de
+  // extHome() en esa misma ventana. Cambia cada día (por la ventana), y por eso no lleva nada más que dependa de la hora.
+  const N = madridNow(), hoyMs = Date.UTC(N.y, N.m - 1, N.d), hoy = isoDay(hoyMs), desde = isoDay(hoyMs - 864e5), hasta = isoDay(hoyMs + 120 * 864e5);
+  const EXT = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, '..', 'tools', 'sources', 'itinerarios-extraordinarios.json'), 'utf8')).salidas || {}; } catch { return {}; } })();
+  escribe('agenda.json', { desde, hasta, tipos: TIPOS, grupos: GRUPO_DE,
+    actos: agenda().filter((e) => e.fecha >= desde && e.fecha <= hasta).map((e) => ({ fecha: e.fecha, hora: e.hora || '', tipo: e.tipo, c: e.ciudad || '', h: hermDeEvento(e), t: e.titulo, ok: !!e.verificado, nota: e.nota || '', fuentes: (e.fuentes || []).map((f) => ({ medio: f.medio, url: f.url })) })),
+    extraordinarias: extHome(hoy, 120).map((x) => { const e = EXT[x.k] || {}; return limpio({ id: x.k, h: HERM[e.hermandad] ? e.hermandad : undefined, hermandad: HERM[e.hermandad] ? undefined : e.nombre_hermandad, c: x.c, fecha: x.f, tipo: e.tipo, corto: e.corto, titulo: e.titulo, acto: e.acto, fuente: e.fuente, url: e.fuente_url, inicio: x.i, fin: x.e, finEstimado: x.he ? undefined : true }); }) });
+  // recorridos/ y sedes/: el objeto de /data/calle/<capital>.json (datosCalle) partido en dos y sin el plano; las sedes, sin «ev»
+  // (los próximos actos, que cambian con la fecha: la app los saca de agenda.json por «h»). El archivo existe siempre.
+  for (const c of D.capitales) {
+    const dc = CALLE_APP.get(c.slug);
+    if (!dc) console.warn(`/app/v1/: ${c.nombre} no tiene plano o recorridos; sus recorridos y sedes van vacíos`);
+    escribe(`recorridos/${c.slug}.json`, dc ? { ciudad: dc.ciudad, origen: dc.origen, kx: dc.kx, ky: dc.ky, anio: dc.anio, fuente: dc.fuente, nFichas: dc.nFichas, hermandades: dc.hermandades } : { ciudad: c.slug, nFichas: hermsOf(c.slug).length, hermandades: [] });
+    escribe(`sedes/${c.slug}.json`, dc ? { ciudad: dc.ciudad, origen: dc.origen, kx: dc.kx, ky: dc.ky, sedes: dc.sedes.map(({ ev, ...s }) => s) } : { ciudad: c.slug, sedes: [] });
+  }
+  // ---- Segunda entrega (Pablo, 30-nov, pregunta 28): bandas, imagineros, marchas y sus fuentes, y los dos índices de Buscar ----
+  // bandas.json: lo que pinta pageBanda(): datos, dónde sale (solo con las hermandades que tienen ficha, y «Cortejo» si no dice el
+  // paso), redes oficiales, la ficha de su web (logo, datos, historia y salidas fuera de las capitales), repertorio y lista «Fuentes»
+  escribe('bandas.json', { bandas: D.bandas.map((b) => {
+    const fb = BFICHAS[b.slug] || null, X = BANDA_APP.get(b.slug) || { redes: {}, historiaWiki: '', fuentes: [] };
+    const logo = fb && fb.logo ? limpio({ ruta: u(fb.logo.src), v: /^assets\/img\//.test(fb.logo.src) ? huellaImg(fb.logo.src.slice(11)) : undefined, w: fb.logo.ancho, h: fb.logo.alto, alt: fb.logo.nota }) : undefined;
+    const ficha = fb ? limpio({ logo, datos: (fb.datos || []).map(([k, v]) => [k, v]), historia: fb.historia, historiaWiki: X.historiaWiki, fueraCapitales: (fb.fuera_capitales || []).map((x) => x.texto) }) : null;
+    return limpio({ s: b.slug, n: b.nombre, tipo: b.tipo, localidad: b.localidad, origen: CAP[b.origen] ? b.origen : undefined,
+      acompana: b.acompana.filter((a) => HERM[a.hermandad_slug]).map((a) => limpio({ h: a.hermandad_slug, c: a.ciudad, rol: a.rol || 'Cortejo', propia: a.propia || undefined, anio: a.anio })),
+      redes: Object.keys(X.redes).length ? X.redes : undefined, ficha: ficha && Object.keys(ficha).length ? ficha : undefined,
+      repertorio: [...(REPERTORIO.get(b.slug) || [])].sort((x, y) => x.m.titulo.localeCompare(y.m.titulo, 'es')).map(({ m, arreglo, propia }) => limpio({ s: m.slug, arreglo, propia: propia || undefined })),
+      fuentes: X.fuentes });
+  }) });
+  // imagineros.json: lo que pinta pageImag(): época, escuela, capitales, biografía con sus fuentes y sus obras, cada una con la foto de
+  // SU talla y su crédito cuando la hay (si no, la app pone su nazareno)
+  escribe('imagineros.json', { imagineros: D.imagineros.map((i) => {
+    const X = IMAG_APP.get(i.slug) || { siglo: '', cp: '', bioWiki: '', fuentes: [], obras: [] };
+    return limpio({ s: i.slug, n: i.nombre, vida: i.vida, escuela: i.escuela, siglo: X.siglo, c: CAP[X.cp] ? X.cp : undefined, bio: i.bio, bioWiki: X.bioWiki, fuentes: X.fuentes,
+      ciudades: (i.ciudades || []).filter((s) => CAP[s]),
+      obras: X.obras.map(({ o, detalle, foto }) => limpio({ titular: o.titular, h: HERM[o.hermandad_slug] ? o.hermandad_slug : undefined, hermandad: HERM[o.hermandad_slug] ? undefined : o.hermandad, detalle, atrib: o.atrib || undefined, foto: imagenApp(foto), credito: creditoApp(foto) })) });
+  }) });
+  // marchas.json (perezoso): la ficha ligera de cada marcha, con lo que pinta pageMarcha() y nada más (Pablo, 13-nov: título, año,
+  // compositor, dedicatoria, hermandad e imagen; estreno, lugar y arreglos si se saben). Las partituras NI se enseñan NI se citan: aquí
+  // no va ninguna (ni la lista «partituras» del catálogo, ni sus enlaces). La dedicatoria a una hermandad va como «h» (y el titular en
+  // «ti»); el texto de la dedicatoria, solo cuando no es de una hermandad del portal, que es cuando lo enseña la web.
+  // vt: el texto bajo «Escúchala en YouTube» (textoGrabacion), como posición en «grabaciones»: son 4 textos para más de 6.000 marchas
+  // (330 KB menos sin comprimir que repetirlo en cada una). «grabaciones» va en orden alfabético, para que no dependa del orden de las marchas.
+  // Los textos van en una sola línea (unaLinea), como los enseña la web: 3 «tipo» del catálogo traen un retorno de carro.
+  const grabaciones = [...new Set(MARCHAS.filter((m) => m.video).map(textoGrabacion))].sort((x, y) => x.localeCompare(y, 'es'));
+  const enUnaLinea = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, unaLinea(v)]));
+  escribe('marchas.json', { grabaciones, marchas: MARCHAS.map((m) => enUnaLinea(limpio({ s: m.slug, t: m.titulo, a: m.autor, as: m.autorSlug, y: m.anio, f: m.tipo, ar: m.arreglos, tipo: m.tipoMarcha,
+    h: m.h ? m.h.slug : undefined, ti: m.h ? m.titularDed : undefined, est: m.h ? m.est : undefined, ded: m.h ? undefined : m.dedicatoria, c: ciudadMarcha(m),
+    v: m.video, vt: m.video ? grabaciones.indexOf(textoGrabacion(m)) : undefined, rep: (m.repertorio || []).filter((r) => r && BANDA[r.banda]).map((r) => limpio({ b: r.banda, arreglo: unaLinea(r.arreglo) })),
+    es: m.estreno, lu: m.lugar }))) }, true);
+  // marchas-fuentes.json (perezoso): la lista «Fuentes» de cada marcha (lineasFuentesM, la misma que pinta la web) y la nota de la
+  // dedicatoria. Sin partituras: ni las de la banda (que la web tampoco cita), ni el catálogo de la Biblioteca Nacional, cuyas fichas
+  // son de partituras («bne» y la lista «partituras», que la web sí enlaza). Pablo, 13-nov: la partitura no se enseña ni se cita.
+  const PARTITURA = new Set(['part', 'bne']);
+  const MF = {};
+  for (const m of MARCHAS) {
+    const web = lineasFuentesM(m), lineas = web.filter((x) => !PARTITURA.has(x.f)).map((x) => [x.pronto ? x.rotulo + ' (pronto aparecerá el enlace)' : x.rotulo, x.url, x.aporta]);
+    const nota = m.h && (web.length || (m.partituras || []).length) ? notaDedicatoriaPartes(m).join('') : ''; // la web la pone junto a sus fuentes
+    if (lineas.length || nota) MF[m.slug] = limpio({ f: lineas, nota });
+  }
+  escribe('marchas-fuentes.json', { columnas: ['rotulo', 'url', 'aporta'], marchas: MF }, true);
+  // buscar.json y buscar-marchas.json (perezoso): los índices de Buscar de la web (searchIndex), el primero sin las noticias (la app las
+  // tiene en su pestaña), en filas de campos separados por tabuladores; un tabulador o salto de línea dentro de un campo pasa a espacio
+  const fila = (vals) => vals.map((v) => String(v ?? '').replace(/[\t\r\n]/g, ' ')).join('\t');
+  const CB = ['t', 'n', 's', 'u', 'c', 'i', 'f', 'k', 'w'];
+  escribe('buscar.json', { campos: CB, filas: BUSCAR_APP.idx.filter((e) => e.t !== 'n').map((e) => fila(CB.map((k) => e[k]))).join('\n') });
+  escribe('buscar-marchas.json', { campos: ['titulo', 'compositor', 'hermandad', 'formacion', 's', 'c', 'claves'], filas: BUSCAR_APP.im.map(fila).join('\n') }, true);
+  // manifest.json. version: los 12 primeros hex del sha256 de las líneas «nombre:sha256» de todos los archivos, por orden de nombre y
+  // unidas con «\n». Si el publicado coincide en todo salvo «fecha» y «web», se escribe ese mismo, byte a byte (mismo ETag); si no, o si
+  // no se puede leer, uno nuevo con la fecha de ahora (hora de Madrid).
+  const ordenados = Object.fromEntries(Object.keys(archivos).sort().map((k) => [k, archivos[k]]));
+  const version = createHash('sha256').update(Object.entries(ordenados).map(([k, a]) => k + ':' + a.sha256).join('\n')).digest('hex').slice(0, 12);
+  let commit = process.env.GITHUB_SHA || '';
+  if (!commit) try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: DIR, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { commit = ''; }
+  const manifiesto = { esquema: 1, version, fecha: '', base: new URL(SITE).origin, web: { commit }, cuentas: { hermandades: D.hermandades.length, bandas: D.bandas.length, marchas: MARCHAS.length, imagineros: D.imagineros.length },
+    licencias: [{ id: 'osm', texto: '© colaboradores de OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', licencia: 'ODbL' }], aviso: A.aviso ?? null, archivos: ordenados };
+  const canon = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((kk) => [kk, v[kk]])) : v));
+  const comparable = ({ fecha, web, ...m }) => canon(m);
+  // APP_V1_PUBLICADO: otra dirección para leer «el publicado» (solo para probar esta regla en local, con una copia servida)
+  const publicado = /^https?:\/\/\S+$/.test(process.env.APP_V1_PUBLICADO || '') ? process.env.APP_V1_PUBLICADO : SITE + '/app/v1/manifest.json';
+  let texto = '', origen = 'nuevo';
+  try {
+    const r = await fetch(publicado, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (r.ok) { const t = await r.text(), p = JSON.parse(t); if (p && p.esquema === 1 && comparable(p) === comparable(manifiesto)) { texto = t; origen = 'el publicado, sin cambios'; } else origen = 'nuevo: cambia algún archivo o algún dato del manifiesto'; }
+    else origen = 'nuevo: el publicado da ' + r.status;
+  } catch (e) { origen = 'nuevo: no se pudo leer el publicado'; }
+  if (!texto) { manifiesto.fecha = isoMadrid(); texto = JSON.stringify(manifiesto); }
+  fs.writeFileSync(path.join(dirApp, 'manifest.json'), texto);
+  console.log(`/app/v1/: ${Object.keys(archivos).length + 1} archivos, versión ${version} (manifiesto ${origen})`);
+}
+
 fs.rmSync(DIST, { recursive: true, force: true });
 pageHome(); pageHoy(); pageProxima(); pageCalleIndice(); pageNews(); pageCapitales(); pageCalendario(); pageDirHerm(); pageDirBandas(); pageDirMarchas(); pageDirImag(); pageBuscar(); pageFavoritos(); pageAcerca(); pagesLegales(); pageColabora(); pageOffline(); page404();
 // Láminas de respaldo de las hermandades sin foto de un titular (las enlazan el listado, el buscador y el plano)
@@ -2828,5 +3059,6 @@ for (const s of NAZ_OBRAS) write('assets/naz/' + s + '-r.svg', medallonNaz(HERM[
 pagesFuentes(); // después de todas las fichas: cada una ha guardado ya sus fuentes
 if (ogViejas.size || ogFaltan.size) console.warn(`Aviso: ${ogViejas.size + ogFaltan.size} fichas sin foto comparten la imagen genérica (${ogViejas.size} con el nazareno cambiado, ${ogFaltan.size} sin imagen); ejecuta tools/diseno/og-respaldo.py`);
 searchIndex(); extras(); datosCunao(); datosMenu(); pageJuegos(); escribeIcs(); escribeSw(); if (BASE === '/') escribeCabeceras({ DIST, BASE, SITE, redirecciones: REDIR_301 }); // _headers y _redirects: solo para Cloudflare (raíz del dominio)
+await paqueteApp(); // /app/v1/: después de pageCalle() y pageHerm(), que dejan sus datos en CALLE_APP y FICHA_APP
 const LIM = comprobarLimites(DIST); for (const e of [LIM.aviso, ...LIM.errores].filter(Boolean)) console.warn('Cloudflare Pages: ' + e);
 console.log(`${BRAND}: ${pages.length} páginas generadas en dist/ (base ${BASE}).`);
