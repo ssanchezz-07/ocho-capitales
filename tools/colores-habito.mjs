@@ -8,6 +8,10 @@
 // El color no es el puro del hábito: cada color se traduce a un tono de una gama común (luminosidad y saturación parecidas)
 // que se lee sobre el terciopelo morado del plano y convive con el oro del cortejo.
 // Uso: node tools/colores-habito.mjs
+// Con --sedes escribe lo mismo, pero en site/data/colores-habito-sedes.json y con todas las hermandades de la tabla: lo usan solo
+// las sedes del plano fuera de Semana Santa (build.mjs, habitoSede), para las hermandades que aún no están en colores-habito.json.
+// Así las sedes de Sevilla, Granada, Córdoba, Almería y Jaén llevan el color de su hábito sin cambiar el color de ningún
+// recorrido de Semana Santa (que sigue leyendo colores-habito.json tal cual; 1-dic-2026).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +19,8 @@ import { fileURLToPath } from 'node:url';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const TABLA = JSON.parse(fs.readFileSync(path.join(DIR, 'sources', 'habitos-colores.json'), 'utf8'));
 const HAB = JSON.parse(fs.readFileSync(path.join(DIR, 'sources', 'habitos.json'), 'utf8'));
-const OUT = path.join(DIR, '..', 'site', 'data', 'colores-habito.json');
+const SEDES = process.argv.includes('--sedes');
+const OUT = path.join(DIR, '..', 'site', 'data', SEDES ? 'colores-habito-sedes.json' : 'colores-habito.json');
 
 // nombre de la tabla → tono en la gama del plano
 const GAMA = {
@@ -51,4 +56,4 @@ for (const [slug, secs] of Object.entries(TABLA)) {
   out[slug] = { c: GAMA[t], n: (nombres.length ? nombres : [elegido]).join(' y '), f };
 }
 fs.writeFileSync(OUT, JSON.stringify(out));
-console.log(`colores-habito.json: ${Object.keys(out).length} hermandades (${faltan.length} sin color en el texto, en tono neutro: ${faltan.join(', ')})`);
+console.log(`${path.basename(OUT)}: ${Object.keys(out).length} hermandades (${faltan.length} sin color en el texto, en tono neutro: ${faltan.join(', ')})`);

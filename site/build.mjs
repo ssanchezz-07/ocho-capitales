@@ -2226,6 +2226,12 @@ const COLHAB_FILE = path.join(DIR, 'data', 'colores-habito.json');
 const COLHAB = fs.existsSync(COLHAB_FILE) ? JSON.parse(fs.readFileSync(COLHAB_FILE, 'utf8')) : {};
 // sin color escrito en el texto (nombre vacío): solo el tono neutro del recorrido, sin «Hábito» en la ficha
 const habito = (slug) => (!COLHAB[slug] ? {} : COLHAB[slug].n ? { col: COLHAB[slug].c, coln: COLHAB[slug].n, colf: COLHAB[slug].f } : { coln0: COLHAB[slug].c });
+// Las sedes del plano fuera de Semana Santa: el mismo color y, si la hermandad aún no está en colores-habito.json, el de
+// colores-habito-sedes.json (tools/colores-habito.mjs --sedes: la misma tabla de hábitos, la misma regla y la misma fuente).
+// Los recorridos no lo leen, así que el plano de Semana Santa no cambia (1-dic-2026).
+const COLSEDE_FILE = path.join(DIR, 'data', 'colores-habito-sedes.json');
+const COLSEDE = fs.existsSync(COLSEDE_FILE) ? JSON.parse(fs.readFileSync(COLSEDE_FILE, 'utf8')) : {};
+const habitoSede = (slug) => (COLHAB[slug] ? habito(slug) : !COLSEDE[slug] ? {} : COLSEDE[slug].n ? { col: COLSEDE[slug].c, coln: COLSEDE[slug].n, colf: COLSEDE[slug].f } : { coln0: COLSEDE[slug].c });
 // Sedes para el plano fuera de temporada: templo y casa hermandad de cada hermandad, cada punto con su fuente.
 // Si existe site/data/sedes/<ciudad>.json (lo cargan las sesiones de rutas), manda. Si no, de forma provisional: el punto de salida
 // del itinerario oficial (casa hermandad si así lo dice) y el templo de su ficha si OpenStreetMap tiene uno con ese mismo nombre.
@@ -2251,7 +2257,7 @@ function sedesCiudad(c, P, R, xy) {
     // si la casa está en el mismo edificio que el templo (a menos de 25 m), un solo símbolo
     if (tp && cs && Math.hypot(tp[0] - cs[0], tp[1] - cs[1]) < 25) cs = null;
     const im = h.imagen;
-    out.push({ s: slug, n: h.nombre, ini: h.nombre.replace(/^(La|El|Los|Las)\s+/i, '').charAt(0), img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), ...(im && im.local && im.foco ? { f: im.foco, ar: +(im.w / im.h).toFixed(3) } : {}), foto: im && im.local && !im.escudo ? u(localUrl(im, im.sizes.at(-1))) : '', ...(sinDipCalle(h) ? { naz: nazUrl(h), nazl: nazRespaldo(h, 'x').label } : {}), d: h.dia || '', sede: h.sede || '', tp, cs, ev: agendaDeHerm(slug), ...habito(slug), ...dipCalle(h) });
+    out.push({ s: slug, n: h.nombre, ini: h.nombre.replace(/^(La|El|Los|Las)\s+/i, '').charAt(0), img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), ...(im && im.local && im.foco ? { f: im.foco, ar: +(im.w / im.h).toFixed(3) } : {}), foto: im && im.local && !im.escudo ? u(localUrl(im, im.sizes.at(-1))) : '', ...(sinDipCalle(h) ? { naz: nazUrl(h), nazl: nazRespaldo(h, 'x').label } : {}), d: h.dia || '', sede: h.sede || '', tp, cs, ev: agendaDeHerm(slug), ...habitoSede(slug), ...dipCalle(h) });
   };
   if (fs.existsSync(fS)) {
     const S = JSON.parse(fs.readFileSync(fS, 'utf8')), lista = Array.isArray(S) ? S : Array.isArray(S.hermandades) ? S.hermandades : Object.entries(S.hermandades || S).filter(([k]) => !k.startsWith('_')).map(([k, v]) => ({ slug: k, ...v }));
