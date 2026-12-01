@@ -37,10 +37,9 @@ const PREFERIR_F = 0.7;
 // Y, desde el 1-dic, en su orden: cada punto del programa se empareja con su calle del itinerario oficial (el emparejamiento en orden que
 // casa más puntos, como una subsecuencia común más larga; «Plaza Niña» casa con «Plaza Isabel la Católica» por su alt_name de OSM), y el
 // camino entre dos puntos prefiere (PREFERIR_F) solo las calles que el itinerario pone ENTRE esos dos puntos; las demás cuentan enteras.
-// Antes valía cualquier calle del itinerario, también las de la vuelta: El Resucitado iba de San Sebastián a la Plaza de la Merced por
-// Fray Juan Pérez y Menéndez Pidal y volvía por Menéndez Pidal, y no por Jesús de la Pasión y San Andrés; El Prendimiento (cruz) va
-// ahora por Cristóbal Colón, y no por Navarra, Pérez Galdós y Menéndez Pelayo. Si un punto no casa, valen las calles entre los puntos
-// que sí casan antes y después.
+// Antes valía cualquier calle del itinerario, también las de la vuelta: El Prendimiento (cruz) iba de Cristóbal Colón a Cristóbal Colón
+// por Navarra, Pérez Galdós y Menéndez Pelayo, y El Prado volvía 90 m por Federico Molina. Si un punto no casa, valen las calles entre
+// los puntos que sí casan antes y después.
 // En el tramo que sale de la carrera oficial («C. OFICIAL», La Placeta), también las calles de la carrera, que el itinerario oficial no
 // nombra («La Placeta, CARRERA OFICIAL, San Salvador…»): las que «El Llamador» pone en la celda que sigue a «C. OFICIAL» (Plaza de las
 // Monjas en 31 tramos, Espronceda y Concepción en 4, Plus Ultra en 2) y Plus Ultra, la calle que sale de La Placeta hacia ellas. Sin
