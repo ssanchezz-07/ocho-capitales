@@ -1,5 +1,15 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-01 · Jaén: El Resucitado, con su rejilla de horas (de 10:00 a 15:30) y no con la de la página de al lado
+En el programa «Nazareno» de Canal Sur Radio (JAEN 26.pdf, p. 43), El Resucitado comparte página con el Santo Sepulcro y la Soledad del Viernes Santo, pero tiene su propia columna de horas, de 10:00 a 15:30. La lectura del PDF (`jaen-2026.json`) le puso las filas de la rejilla del Viernes Santo (de 19:00 a 0:30) y el día «VIERNES SANTO». Con las horas oficiales de la mañana (11:55 en Bernabé Soriano, 15:15 en la entrada del palio), el plano lo daba 28 horas en la calle, y la compilación avisaba y lo quitaba del menú «Secciones».
+- **Qué se cambia:**
+  - en `jaen-2026.json` y en `itinerarios-2026.json`, las filas de sus dos columnas bajan 9 horas: la cruz de guía, de 10:00 (salida) a 14:30 (entrada); el palio, de 10:30 (salida) a 15:30 (entrada, a las 15:15 oficiales);
+  - en la lectura del PDF, el día es «DOMINGO DE RESURRECCIÓN»;
+  - los nombres que la lectura partió: «Pza.» es «Pza. Constitución» (palio, 12:30), «Pza. S.» es «Pza. S. Francisco» y «TEMPLO» es «ENTRADA TEMPLO»; «Cuatro Torres /» es «Cuatro Torres / Constitución».
+  - El palio recupera «Pza. Constitución» a las 12:30, que el emparejado había perdido. Queda en el mismo punto que el final de Roldán y Marín, donde la calle desemboca en la plaza.
+- **El plano:** `geocodificar.mjs` y `enrutar.mjs` de Jaén se pasaron con la caché del 15-oct, pero en `site/data/recorridos/jaen.json` solo entra El Resucitado. Al volver a generar Jaén entera cambiaban otras 16 hermandades (sedes y caminos corregidos después del 18-oct, que nadie ha revisado) y eso queda para otra tanda. «Pz. S. Francisco» pasa de estimado a calle.
+- **Fuente:** las horas siguen siendo las del programa de Canal Sur. La cabecera de la columna dice «CRUZ DE GUÍA» y «PASO DE PALIO»; el primer tramo se sigue llamando «paso», como antes, y no se cambia aquí.
+
 ## 2026-11-30 · Unión de la tanda del 30-nov: Sevilla, portada, /app/v1/ y protección en una rama (Pablo: «A darle caña con todo» y «Sí, reanuda»; rama `union-30nov`)
 Las cuatro ramas APTO, unidas sobre lo publicado (7c19b81a, que sigue siendo `origin/main`) con `git merge --no-ff`, en este orden: `sevilla-30nov`, `portada-30nov`, `app-v1-30nov` y `proteccion-30nov`. `recorridos-30nov` no entra (no está entre las APTO): Huelva queda como en lo publicado.
 - **Choques y cómo se han resuelto:**
