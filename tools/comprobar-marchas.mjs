@@ -32,6 +32,17 @@ for (const m of U.marchas) {
   const dAnio = (m.discrepancias || []).find((d) => d.campo === 'anio');
   if (dAnio && m.anio && !dAnio.elegido) err(m, 'año con discrepancia sin fuente elegida');
   const d = m.dedicatoria;
+  // la dedicatoria es solo la dedicatoria (1-dic-2026): sin otra nota de la ficha pegada («Duración aproximada…», «TIPO: …», el
+  // «Banda» de la nota siguiente de la BNE), sin la fecha delante («en 1975 a la…», la web diría «Dedicada a en 1975…») y sin
+  // cortar al final («…de San Gil de», un paréntesis sin cerrar). Se arregla comparando con la fuente, en marchas-dedicatorias-limpias.json.
+  if (d && d.texto) {
+    const t = d.texto.trim(); const ant = (t.match(/(\S+)\s+Banda$/) || [])[1];
+    const mal = /duraci[oó]n aprox/i.test(t) || /\b(?:AUTORÍA|INSTRUMENTACIÓN|AÑO DE COMPOSICIÓN|BANDA QUE LA ESTRENÓ|DEDICATORIA|TIPO|UBICACIÓN GEOGRÁFICA|MÁS DETALLES):/.test(t) || /contacto@/i.test(t) ? 'lleva texto de la ficha del catálogo'
+      : ant && !/^(?:la|una|su|sus|de|del|al|a|y|esta|nuestra|mi|tu)$/i.test(ant) ? 'acaba en «Banda», la nota siguiente de la ficha'
+      : /^(?:respectivamente\s|en (?:\d{4}|(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de \d{4})\s)/i.test(t) ? 'empieza por lo que iba tras «Dedicada»'
+      : /\s(?:de|del|y|e|a|al|en|con|por|la|el|los|las|su|sus)$/i.test(t) || (t.match(/\(/g) || []).length > (t.match(/\)/g) || []).length ? 'está cortada al final' : '';
+    if (mal) err(m, `dedicatoria que ${mal}: «${t}»`);
+  }
   if (d && d.hermandad) {
     const h = HERM[d.hermandad];
     if (!h) { err(m, `dedicada a una hermandad que no está en el portal: ${d.hermandad}`); continue; }

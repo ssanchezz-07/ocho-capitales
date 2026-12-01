@@ -1,0 +1,96 @@
+{
+ "nota": "Dedicatorias limpiadas a mano, comparadas una a una con su fuente (1-dic-2026). Solo se cambia el texto, nunca la fuente: cada «despues» sale del mismo sitio que «antes». La BNE junta en una sola nota otras notas de la ficha («Duración aproximada…», «Banda»); Patrimonio Musical corta algunos textos en su propia ficha; y de la ficha de Marchas de Procesión en YouTube se leía solo la primera línea de la dedicatoria. Las aplica tools/unificar-marchas.mjs al escribir el modelo, como AUTOR_GRAFIA: si sale el texto de «antes», lo cambia por el de «despues»; si ya sale «despues», no hace nada; si sale otro, avisa (la fuente ha cambiado: revisar la entrada).",
+ "dedicatorias": [
+  {
+   "slug": "resurexit-jacobo-ferrer-cortell",
+   "fuente": "https://datos.bne.es/resource/a5758555",
+   "antes": "a la Junta Mayor de Hemandades de la Semana Santa de Gandía, con sincero afecto\" Duración aproximada: 9 minutos y 35 segundos",
+   "despues": "a la Junta Mayor de Hemandades de la Semana Santa de Gandía, con sincero afecto",
+   "motivo": "La nota de la BNE dice: En la cubierta: \"Dedicada a la Junta Mayor de Hemandades de la Semana Santa de Gandía, con sincero afecto\", y sigue otra nota, «Duración aproximada: 9 minutos y 35 segundos». La dedicatoria acaba en las comillas. «Hemandades» va como en la BNE."
+  },
+  {
+   "slug": "sant-vicent-en-lliria-miguel-torres-castellano",
+   "fuente": "https://datos.bne.es/resource/a5754881",
+   "antes": "\"Ofrecida con todo mi cariño a la Cofradía San Vicente Ferrer de Llíria\" Duración aproximada: 6 minutos y 20 segundos",
+   "despues": "\"Ofrecida con todo mi cariño a la Cofradía San Vicente Ferrer de Llíria\"",
+   "motivo": "La nota de la BNE dice: Dedicatoria: \"Ofrecida con todo mi cariño a la Cofradía San Vicente Ferrer de Llíria\", y sigue otra nota, «Duración aproximada: 6 minutos y 20 segundos». La dedicatoria es lo que va entre comillas."
+  },
+  {
+   "slug": "encrucijada-jose-salazar-rodriguez",
+   "fuente": "https://datos.bne.es/resource/bipa0000030559",
+   "antes": "a la Cofradía del Santísimo Cristo de la Encrucijada y María Santísima de las Lágrimas, Parroquia de San José con motivo de su cincuentenario (1950-2000) Duración aprox. 5 min., 33 seg.",
+   "despues": "a la Cofradía del Santísimo Cristo de la Encrucijada y María Santísima de las Lágrimas, Parroquia de San José con motivo de su cincuentenario (1950-2000)",
+   "motivo": "Detrás de la dedicatoria, la BNE pega otra nota de la ficha: «Duración aprox. 5 min., 33 seg.»."
+  },
+  {
+   "slug": "madre-de-los-desamparados-j-albero",
+   "fuente": "https://datos.bne.es/resource/bipa0000026102",
+   "antes": "a la Cofradía de Nazarenos de Nuestro Padre Jesús de la Salud y Buen Viaje, María Santísima de los Desamparados, San Juan de Ribera y protomártir San Esteban (Iglesia de San Esteban) Banda",
+   "despues": "a la Cofradía de Nazarenos de Nuestro Padre Jesús de la Salud y Buen Viaje, María Santísima de los Desamparados, San Juan de Ribera y protomártir San Esteban (Iglesia de San Esteban)",
+   "motivo": "«Banda» es otra nota de la ficha de la BNE (la formación), pegada detrás de la dedicatoria."
+  },
+  {
+   "slug": "m-stma-del-subterraneo-p-gamez-laserna",
+   "fuente": "https://datos.bne.es/resource/bipa0000066890",
+   "antes": "respectivamente a la Antigua Real e Ilustre y Fervorosa Hermandad Sacramental y Cofradía de Nazarenos de la Sagrada Cena, Santísimo Cristo de la Humildad y Paciencia y María Santísima del Subterráneo y, a la Real e Ilustre Hermandad del Santísimo Cristo de la Expiración (El cachorro) y María Santísima del Patrocinio Banda",
+   "despues": "a la Antigua Real e Ilustre y Fervorosa Hermandad Sacramental y Cofradía de Nazarenos de la Sagrada Cena, Santísimo Cristo de la Humildad y Paciencia y María Santísima del Subterráneo",
+   "motivo": "La partitura de la BNE trae dos obras: «Mª. Stma. del Subterráneo» (marcha de procesión) y «El cachorro» (saeta sevillana), «Dedicadas respectivamente» a la Sagrada Cena y a la Expiración (El Cachorro). A esta marcha le toca la primera. «Banda» es otra nota de la ficha (la formación)."
+  },
+  {
+   "slug": "amparo-jose-albero-frances",
+   "fuente": "https://datos.bne.es/resource/bipa0000058160",
+   "antes": "en febrero de 1982 a la Muy Venerable Cofradía de Nuestro Padre Jesús Orando en el Huerto, Jesús Preso y María Santísima del Amparo.",
+   "despues": "a la Muy Venerable Cofradía de Nuestro Padre Jesús Orando en el Huerto, Jesús Preso y María Santísima del Amparo, en febrero de 1982",
+   "motivo": "La BNE dice «Banda Dedicada en febrero de 1982 a la…». Al quitar «Dedicada», el texto empezaba por «en febrero de 1982» y la web decía «Dedicada a en febrero de 1982 a la…». Las mismas palabras, con la fecha al final (y sin el punto, que la web ya pone)."
+  },
+  {
+   "slug": "i-centenario-de-las-penas-jose-albero-frances",
+   "fuente": "https://datos.bne.es/resource/bipa0000005884",
+   "antes": "en 1975 a la Hermandad y Cofradía de Nazarenos de Nuestro Padre Jesús de las Penas y María Santísima de los Dolores (Parroquia de San Vicente)",
+   "despues": "a la Hermandad y Cofradía de Nazarenos de Nuestro Padre Jesús de las Penas y María Santísima de los Dolores (Parroquia de San Vicente), en 1975",
+   "motivo": "La BNE dice «Banda Dedicada en 1975 a la…». Al quitar «Dedicada», la web decía «Dedicada a en 1975 a la…». Las mismas palabras, con el año al final."
+  },
+  {
+   "slug": "reina-de-la-albarizuela-martin-salas-martinez",
+   "fuente": "https://www.patrimoniomusical.com/bd-marcha-870",
+   "antes": "Virgen de la Paz en su Mayor Aflicción (Hdad. de la Coronaci",
+   "despues": "Virgen de la Paz en su Mayor Aflicción",
+   "motivo": "La ficha de Patrimonio Musical está cortada así en su propia página. No se sabe cómo acaba el paréntesis: se quita el paréntesis cortado y queda lo que la fuente dice entero."
+  },
+  {
+   "slug": "en-tu-primera-caida-ruben-ruiperez-jimenez",
+   "fuente": "https://www.patrimoniomusical.com/bd-marcha-3845",
+   "antes": "Paso del Auxilio a Nuestro Señor (Hdad. de Ntro. Padre Jesús Nazareno) de Cuenc",
+   "despues": "Paso del Auxilio a Nuestro Señor (Hdad. de Ntro. Padre Jesús Nazareno)",
+   "motivo": "La ficha de Patrimonio Musical está cortada así en su propia página («de Cuenc»). No se completa: se quita la palabra cortada y queda lo que la fuente dice entero."
+  },
+  {
+   "slug": "maria-inmaculada-antonio-martin-munoz",
+   "fuente": "https://www.patrimoniomusical.com/bd-marcha-475",
+   "antes": "A la hija del autor, Inmaculada Martín, y a la Hdad. del Divino Perdón (Sevilla",
+   "despues": "A la hija del autor, Inmaculada Martín, y a la Hdad. del Divino Perdón (Sevilla)",
+   "motivo": "La ficha de Patrimonio Musical está cortada justo antes del paréntesis de cierre: el texto está entero y solo falta cerrarlo."
+  },
+  {
+   "slug": "dolores-de-san-gil-jose-luis-sanchez-vega",
+   "fuente": "https://www.youtube.com/watch?v=DYjzakuo_tM",
+   "antes": "A la Títular de la Hermandad Sacramental de San Gil de",
+   "despues": "A la Títular de la Hermandad Sacramental de San Gil de Écija (Sevilla)",
+   "motivo": "En la ficha de Marchas de Procesión (descripción del vídeo) la dedicatoria ocupa dos líneas y solo se leyó la primera: «…de San Gil de» / «Écija (Sevilla)». «Títular» va como en la fuente."
+  },
+  {
+   "slug": "en-tu-rostro-soledad-alejandro-fargas-gavira",
+   "fuente": "https://www.youtube.com/watch?v=O6iOE1NFVvU",
+   "antes": "María Santísima de la Soledad de",
+   "despues": "María Santísima de la Soledad de Moriles y Alcaudete (Jaén)",
+   "motivo": "En la ficha de Marchas de Procesión (descripción del vídeo) la dedicatoria ocupa dos líneas y solo se leyó la primera: «…de la Soledad de» / «Moriles y Alcaudete (Jaén)»."
+  },
+  {
+   "slug": "lagrimas-de-aniversario-daniel-albarran-acosta",
+   "fuente": "https://www.youtube.com/watch?v=aDKJqlKJrj4",
+   "antes": "Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz) TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: Si puedes aportar más información o alguna es errónea, deja un comentario bajo la descripción o escríbenos un email a contacto@marchasdeprocesion.com y lo modificaremos lo antes posible.",
+   "despues": "Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz)",
+   "motivo": "Esta descripción del vídeo viene en una sola línea, y se leyó hasta el final: los campos siguientes de la ficha (TIPO, UBICACIÓN GEOGRÁFICA, MÁS DETALLES) iban pegados. La dedicatoria acaba antes de «TIPO:»."
+  }
+ ]
+}
