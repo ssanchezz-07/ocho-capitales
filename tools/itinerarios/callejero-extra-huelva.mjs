@@ -8,6 +8,11 @@
 // fuera de las calles, un espolón (ida y vuelta) nuevo de 20 m o más o un rodeo nuevo, y alguno mejora. No entraron: todas las vías sin
 // nombre (26 espolones nuevos, de aceras y pasos de cebra), todas las que no son aceras (22 espolones nuevos), el resto de calzadas sin
 // nombre (no cambian nada), las de La Fe en Pío XII (dos rodeos de más de 1.200 m) ni las aceras de El Prado (no cambian su dibujo).
+// Revisión de mapas del 1-dic (ronda 4): hasta entonces no se cumplía en El Perdón. Con las rotondas, el punto «Santuario Cinta» (que caía
+// en la Carretera de La Cinta, 95 m al sur del santuario) se dibujaba con una ida y vuelta por la carretera (espolones nuevos de 125 m en
+// la cruz y 105 m en el palio), y no era la del itinerario. Con ese punto en Obispo García Lahiguera (LUGARES_HERMANDAD de
+// geocodificar.mjs), se volvió a medir con la caché sin estas vías (salvo los TESTIGOS) y con ellas: ningún tramo empeora y 9 mejoran
+// (fuera de las calles, de 4.868 a 3.492 m; espolones de 20 m o más, de 7 a 3; rodeos, 1 y 1).
 // No toca ningún elemento que ya esté en la caché (manda la caché de la ciudad). Misma caja que geocodificar.mjs (CENTRO.huelva).
 // geocodificar.mjs avisa y no escribe Huelva si faltan (TESTIGOS).
 // Uso (antes de geocodificar.mjs y enrutar.mjs, cada vez que se vuelva a bajar la caché):

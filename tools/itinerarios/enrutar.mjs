@@ -35,6 +35,14 @@ const RECTA_SI_ESTIMADO = new Set(['huelva']);
 // 1-dic, ronda 2). Las uniones (ENLACES y plazas sueltas) no tienen nombre y cuentan enteras. En las demás capitales no se usa.
 const ITINERARIO_OFICIAL = { huelva: 'huelva-2026-consejo.json' };
 const PREFERIR_F = 0.7;
+// Nombres del itinerario oficial que OpenStreetMap escribe de otra manera (por su núcleo, nucleoN), comprobados en la caché el 1-dic:
+// «Obispo Garcia La Higuera» es la Calle Obispo García Lahiguera (way 130276999, la que sube del Santuario de la Cinta a San Bartolomé
+// de la Torre; El Perdón); «Camarada Juan Cerrejón», la Calle Camarada Cerrejón Limón (El Prado; el mismo alias que alias-calles-huelva.json
+// da a «El Llamador»); «Plaza XII de Octubre», la Plaza del 12 de Octubre (El Nazareno); «Escacena de Campo», errata del Consejo por
+// Escacena del Campo, que el mismo itinerario escribe bien dos veces (El Prado), y «Rio Guadaira», la Calle Río Guadaría (La Salud;
+// también en alias-calles-huelva.json). Sin ellos, esas calles no contaban como del itinerario
+// (ni para preferirlas en el camino ni para la ida y vuelta que el itinerario dice).
+const ALIAS_OFICIAL = { huelva: { 'obispo garcia la higuera': 'Obispo García Lahiguera', 'camarada juan cerrejon': 'Camarada Cerrejón Limón', 'xii de octubre': '12 de Octubre', 'escacena de campo': 'Escacena del Campo', 'rio guadaira': 'Río Guadaría' } };
 // Y, desde el 1-dic, en su orden: cada punto del programa se empareja con su calle del itinerario oficial (el emparejamiento en orden que
 // casa más puntos, como una subsecuencia común más larga; «Plaza Niña» casa con «Plaza Isabel la Católica» por su alt_name de OSM), y el
 // camino entre dos puntos prefiere (PREFERIR_F) solo las calles que el itinerario pone ENTRE esos dos puntos; las demás cuentan enteras.
@@ -179,7 +187,8 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
   const nucleos = nombres.map(nucleoN);
   const preferidas = (slug) => {
     const it = OF[slug] && OF[slug].itinerario; if (!it) return null;
-    const lista = it.split(/,|\.(?:\s|$)/).flatMap((x) => x.split(/\s+y\s+/)).map(nucleoN).filter((x) => x.length >= 3 && x !== 'templo');
+    const alias = ALIAS_OFICIAL[ciudad] || {};
+    const lista = it.split(/,|\.(?:\s|$)/).flatMap((x) => x.split(/\s+y\s+/)).map(nucleoN).map((x) => (alias[x] ? nucleoN(alias[x]) : x)).filter((x) => x.length >= 3 && x !== 'templo');
     const carrera = [...lista, ...(CARRERA_CALLES[ciudad] || []).map(nucleoN)];
     const conjunto = (l) => new Set(nucleos.map((n, k) => (nombraCalle(l, n) ? k : -1)).filter((k) => k >= 0));
     const iP = lista.findIndex((x) => /placeta$/.test(x)), antes = iP > 0 ? lista[iP - 1] : null;
@@ -257,7 +266,8 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
       //   «Cristo Redención» en La Redención (25 m en la cruz y en el paso) y «Madreana» en el palio de Pasión (25 m);
       // · las vías sin nombre (rotondas de callejero-extra-huelva.mjs, uniones) no cuentan como otra calle;
       // · y no se recorta si el itinerario oficial va y vuelve por la misma calle a ese sitio: «Obispo García La Higuera, Santuario de la
-      //   Cinta, Obispo García La Higuera» (El Perdón): esa ida y vuelta es la del itinerario.
+      //   Cinta, Obispo García La Higuera» (El Perdón): esa ida y vuelta es la del itinerario (desde el 1-dic, ronda 4, el punto está en la
+      //   punta de Obispo García Lahiguera junto al santuario, LUGARES_HERMANDAD de geocodificar.mjs, y el dibujo ya no va y vuelve).
       const mismoSitio = (q) => { const P = v[q][0], Q = v[q + 1][0], p = X(P.lat, P.lon), r = X(Q.lat, Q.lon); return Math.hypot(p[0] - r[0], p[1] - r[1]) < 2; };
       for (let k = 1; k < v.length - 1; k++) {
         let ka = k - 1; while (ka >= 0 && !caminos[ka] && mismoSitio(ka)) ka--;

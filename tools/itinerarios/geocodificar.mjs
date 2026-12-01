@@ -212,7 +212,8 @@ const FIJOS_PARENTESIS = {
 //     llegando por dos nodos de Jesús del Gran Poder: sin ellos, el dibujo daba la vuelta a la manzana por Santa Bárbara y llegaba por
 //     Javier Lasso de la Vega y Tarifa.
 // Cada lugar es [lat, lon] o { punto: [lat, lon], llega_por: [[lat, lon], …], como: 'calle', tramos: […] } (llega_por: nodos de la caché por los
-// que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado'; tramos: si solo vale en esos tramos, por su nombre).
+// que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado'; tramos: si solo vale en esos tramos, por su nombre;
+// celdas: [[tramo, fila], …], si solo vale en esas celdas, cuando el mismo lugar sale dos veces en un tramo, a la ida y a la vuelta).
 const LUGARES_HERMANDAD = {
   'divino-perdon-sevilla': { parroquia: { punto: [37.4130882, -5.9288796], llega_por: [[37.4115328, -5.9297337]] } },
   'los-negritos-sevilla': { 'san esteban': { punto: [37.3896701, -5.9855884], como: 'calle' } },
@@ -244,7 +245,15 @@ const LUGARES_HERMANDAD = {
   //   camino más corto hasta «Rascón» (21:30) volvía por Esperanza Coronada (125 m de ida y vuelta). «Rascón», en su punto de siempre
   //   (el vértice de la calle Rascón, way 83016264), llegando por el cruce de San Cristóbal con Alfonso XII (nodo de las vías 140828206
   //   y 99708098): así el dibujo va por San Cristóbal y Alfonso XII, como el itinerario oficial.
-  'la-esperanza-huelva': { rascon: { punto: [37.2548622, -6.9535007], llega_por: [[37.2550614, -6.9501644]], como: 'calle', tramos: ['palio'] } },
+  // · Huelva, La Esperanza, palio, a la vuelta (revisión de mapas del 1-dic, ronda 4): «Plaza Niña» (01:30, la Plaza de Isabel la
+  //   Católica), en su punto de siempre, llegando por la esquina de Alfonso XII con Esperanza Coronada (nodo de las vías 99708098 y
+  //   140828204): el Consejo dice, a la vuelta, «Avenida Italia, Alfonso XII, Esperanza Coronada y Templo». El camino más corto desde
+  //   «Alfonso XII» (01:00) bajaba por San Cristóbal, la calle por la que el palio había salido a las 21:00 (130 m por la misma calle,
+  //   que el itinerario solo nombra a la ida). Solo en esa celda: a las 21:00 la plaza es la de la ida, y de ahí sigue por San Cristóbal.
+  'la-esperanza-huelva': {
+    rascon: { punto: [37.2548622, -6.9535007], llega_por: [[37.2550614, -6.9501644]], como: 'calle', tramos: ['palio'] },
+    'plaza nina': { punto: [37.2544665, -6.9489063], llega_por: [[37.2546539, -6.9503969]], como: 'calle', celdas: [['palio', '01:30']] },
+  },
   // · Huelva, La Buena Muerte (1-dic): «Palos/Tres Agosto» (22:30 la cruz, 23:30 el paso) es la esquina de las dos calles, donde el
   //   cortejo deja Palos y entra en Tres de Agosto camino del templo (el Consejo: «… Fernando el Católico, Palos, Tres de Agosto y
   //   Templo»): el nodo que comparten las vías 65372784 (Palos de la Frontera) y 83016260 (Tres de Agosto). Sin alias iba «estimado», en
@@ -266,6 +275,53 @@ const LUGARES_HERMANDAD = {
     'san sebastian': { punto: [37.2607368, -6.9462086], llega_por: [[37.2624617, -6.9468195]], como: 'calle' },
     'plaza merced': { punto: [37.2620878, -6.9521927], llega_por: [[37.2608148, -6.9524373]], como: 'calle', tramos: ['paso'] },
   },
+  // · Huelva, salida por la Plaza de San Pedro (revisión de mapas del 1-dic, ronda 4). El Consejo dice, a la ida, «Plaza de San Pedro,
+  //   Daoiz, Paseo de Santa Fe, Puerto» (El Cautivo, La Redención) y «Plaza de San Pedro (Lateral Porche), Daoiz, Paseo Santa Fe, Plaza
+  //   Quintero Báez» (La Borriquita); La Fuente solo la nombra a la vuelta. «Puerto» caía en el vértice de la calle más cercano al punto
+  //   anterior, que es su punta de la Plaza de Quintero Báez (el nodo de las vías 65372768, 65372774 y 852640549), y el camino más corto
+  //   desde San Pedro bajaba por La Fuente (185 m en la cruz de La Redención y en la de El Cautivo) y volvía por ella a las 21:30. En el
+  //   palio de El Cautivo y en el paso de La Redención «Puerto» ya caía en su otra punta, donde entra el Paseo de Santa Fe (nodo de las
+  //   vías 64044447 y 487137305), 36 m al oeste, y el dibujo iba por Daoiz y Santa Fe. La cruz, ahí también: la misma calle, a la misma
+  //   media hora en las dos columnas («Puerto», 19:00 y 19:30), y el punto donde el cortejo entra en ella según el itinerario oficial.
+  //   «Pl. Quintero Báez» de La Borriquita (16:30 la cruz, 17:00 el palio), en la punta de Puerto en la plaza (la misma de la vuelta, por
+  //   La Fuente), llegando por la esquina de Puerto con el Paseo de Santa Fe: el camino más corto, también con la preferencia por las
+  //   calles del itinerario, iba por La Fuente (120 m en la cruz y en el palio). Solo en esas dos celdas («celdas»): la cruz pasa otra
+  //   vez por la plaza a las 20:30, de vuelta, desde Palos.
+  'el-cautivo-huelva': { puerto: { punto: [37.2584911, -6.9508718], como: 'calle', tramos: ['cruz de guía'] } },
+  'la-redencion-huelva': { puerto: { punto: [37.2584911, -6.9508718], como: 'calle', tramos: ['cruz de guía'] } },
+  //   Y de la Plaza de las Monjas a Rascón, a la ida: el Consejo dice «Plaza de las Monjas, Vázquez López, Palacio, Rico, Hernán Cortés,
+  //   Rascón, Las Bocas». «Plaza Monjas» (17:00 la cruz, 17:30 el palio) caía en el vértice de la plaza más cercano a Quintero Báez, en
+  //   su punta norte, y el camino más corto seguía por Espronceda (35 m que el itinerario no nombra y por los que la cruz y el palio
+  //   vuelven a pasar en la carrera oficial, de Concepción a las Monjas); la cruz, además, por Concepción (95 m), y volvía por ella a las
+  //   18:30. Ahora la plaza va a su esquina sur, donde sale Vázquez López (nodo de las vías 83016251 y 996889198), y lo que sigue
+  //   («Rascón/Bocas» de la cruz, 17:30; «Hernán Cortés» del palio, 18:00, en la esquina de Rico con Hernán Cortés, nodo de las vías
+  //   83016257 y 83016265, donde ya estaba) llega por la esquina de Vázquez López con Palacios, la de Palacios con Rico y, la cruz, la de
+  //   Rico con Hernán Cortés. Solo a la ida: las Monjas de la vuelta (19:00 y 19:30) son las de la carrera oficial.
+  'la-borriquita-huelva': {
+    'plaza quintero baez': { punto: [37.2585801, -6.9504658], llega_por: [[37.2584911, -6.9508718]], como: 'calle', celdas: [['cruz de guía', '16:30'], ['palio', '17:00']] },
+    'plaza monjas': { punto: [37.2567561, -6.9511424], como: 'calle', celdas: [['cruz de guía', '17:00'], ['palio', '17:30']] },
+    'rascon bocas': { punto: [37.2564212, -6.9532651], llega_por: [[37.2564251, -6.9513587], [37.2569254, -6.9522739], [37.2560192, -6.9526028]], como: 'calle', celdas: [['cruz de guía', '17:30']] },
+    'hernan cortes': { punto: [37.2560192, -6.9526028], llega_por: [[37.2564251, -6.9513587], [37.2569254, -6.9522739]], como: 'calle', celdas: [['palio', '18:00']] },
+  },
+  // · Huelva, El Perdón (revisión de mapas del 1-dic, ronda 4): «Santuario Cinta» (23:30 la cruz, 00:00 el palio). El Consejo dice «Avd.
+  //   Manuel Siurot, Obispo Garcia La Higuera, Santuario de la Cinta, Obispo Garcia La Higuera, San Bartolomé de la Torre». El punto caía
+  //   en la Carretera de La Cinta (37.276926, -6.944128), unos 95 m al sur del santuario (OSM way 715694993), y el dibujo subía por la
+  //   carretera y volvía por ella (espolones de 125 y 105 m). Va a la punta sur de la calle Obispo García Lahiguera (way 130276999), en su
+  //   cruce con la Avenida de la Cinta, a unos 50 m del edificio: la calle que nombra el Consejo, pegada al santuario.
+  'el-perdon-huelva': { 'santuario cinta': { punto: [37.278444, -6.9439332], como: 'calle' } },
+  // · Huelva, El Descendimiento, cruz (revisión de mapas del 1-dic, ronda 4): el Consejo dice «Paseo de Santa Fe, Puerto, Plaza Quintero
+  //   Báez, Tres de Agosto, Plaza de las Monjas, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés», como su palio. La cruz
+  //   iba de «Paseo Santa Fe» (18:00) a «Plaza Monjas» (18:30) por Puerto y Méndez Núñez hasta la punta norte de la plaza, y de ahí a
+  //   «Hernán Cortés» (19:00) por Espronceda y Rico, calles que el itinerario no nombra (y Espronceda, otra vez a las 20:30, en la carrera
+  //   oficial). La plaza, en su esquina sur, donde sale Vázquez López (como La Borriquita, arriba), llegando por la punta de Puerto en la
+  //   Plaza de Quintero Báez: así va por Quintero Báez, Tres de Agosto, Vázquez López, Coto Mora y Gobernador Alonso, como el palio.
+  'el-descendimiento-huelva': { 'plaza monjas': { punto: [37.2567561, -6.9511424], llega_por: [[37.2585801, -6.9504658]], como: 'calle', celdas: [['cruz de guía', '18:30']] } },
+  // · Huelva, Los Judíos (La Merced), palio, a la vuelta (revisión de mapas del 1-dic, ronda 4): el Consejo dice «Puerto, San Jose, Amado
+  //   de Lázaro, Vázquez Limón, Plaza de la Merced, Porche de la S.I. Catedral». De «Amado de Lázaro» (02:00) a la «Plaza Merced» (02:30)
+  //   el dibujo iba en recta por el Paseo de la Independencia, la calle de la salida (480 m por donde había bajado a las 21:30). La plaza,
+  //   donde llega Vázquez Limón (el mismo punto que el paso de El Resucitado, arriba), llegando por la esquina de Amado de Lázaro con
+  //   Vázquez Limón (nodo de las vías 64044455 y 487137312).
+  'los-judios-la-merced-huelva': { 'plaza merced': { punto: [37.2620878, -6.9521927], llega_por: [[37.2608148, -6.9524373]], como: 'calle', tramos: ['palio'] } },
 };
 const LUGARES = {
   sevilla: { 'jardines de murillo': [37.3844506, -5.9876507], 'lonja de la universidad': [37.3812818, -5.9894343] },
@@ -347,7 +403,7 @@ function situar(ix, ciudad, h, pts, tramo) {
     const fijoPar = FIJOS_PARENTESIS[ciudad] && /\(/.test(p.lugar) ? FIJOS_PARENTESIS[ciudad][lugarConParentesis(p.lugar)] : null;
     const lugarFijo = LUGARES[ciudad] && LUGARES[ciudad][l];
     const lh = h && LUGARES_HERMANDAD[h.slug] && LUGARES_HERMANDAD[h.slug][l];
-    const lugarH = lh && (Array.isArray(lh) || !lh.tramos || lh.tramos.includes(tramo)) ? lh : null; // («tramos»: solo en esos)
+    const lugarH = lh && (Array.isArray(lh) || ((!lh.tramos || lh.tramos.includes(tramo)) && (!lh.celdas || lh.celdas.some(([t, f]) => t === tramo && f === p.fila)))) ? lh : null; // («tramos», «celdas»: solo en esos)
     const fijo = fijoPar || lugarFijo || (FIJOS[ciudad] && (FIJOS[ciudad][l.replace(/ puerta perdon$/, '')] || puertaSM));
     let geosCalle = null; // la calle de OSM donde cae el punto (para repartir(), abajo)
     // «Salida/Entrada <lugar>»: es ese lugar (una calle, la carrera oficial…), no la sede; solo «salida», «entrada templo/palio/casa hdad…» son la sede
