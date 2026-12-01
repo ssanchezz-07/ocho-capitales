@@ -13,7 +13,12 @@
 //     Los títulos y demás textos de las marchas no se miran: una marcha puede llamarse «Partitura de…» (ronda 1, 30-nov);
 //   - en marchas.json, un «vt» que no sea una posición de «grabaciones», o que vaya en una marcha sin vídeo, o un texto con saltos de línea;
 //   - en hermandades.json, «bandas» junto a «acompanamiento» (la web solo enseña esas bandas sin acompañamiento) o una banda que no
-//     está en bandas.json;
+//     está en bandas.json; o un «horaFuente» o «carrera.fuente» que la lista «Fuentes» de la ficha no enseña como fuente de ese dato,
+//     ni en el paquete ni en la web (acerca/fuentes/<capital>/, la sección de la ficha);
+//   - agenda.json no empieza ayer (hora de Madrid; o anteayer, si la compilación cruzó la medianoche), no lleva los mismos actos que
+//     /calendario/ desde ahí (le falta o le sobra alguno, o cambia lo que la web enseña de él: fecha, tipo, capital, título, hora,
+//     hermandad, «Confirmado», nota o fuente), no lleva ninguno cuando el Calendario sí tiene, o su «hasta» no es la última fecha
+//     que lleva; y también si falta calendario/index.html, con el que se compara;
 //   - buscar.json lleva noticias (la app las tiene en su pestaña) o una fila con un número de campos distinto al de «campos».
 // Con otra base (la copia de GitHub Pages) el paquete no se escribe: si no está, no pasa nada.
 // Uso: node tools/comprobar-app-v1.mjs <carpeta de la web> <base, «/» o «/ocho-capitales/»>
@@ -108,6 +113,69 @@ if (leidos['hermandades.json'] && Array.isArray(leidos['hermandades.json'].herma
   const juntas = H.filter((h) => h.acompanamiento && h.bandas).map((h) => h.s);
   if (juntas.length) mal(`hermandades.json: ${juntas.length} hermandades llevan «bandas» junto a «acompanamiento» (la web no las enseña): ${juntas.slice(0, 3).join(', ')}`);
   if (B.size) { const rotas = H.flatMap((h) => (h.bandas || []).filter((s) => !B.has(s)).map((s) => h.s + ' → ' + s)); if (rotas.length) mal(`hermandades.json: ${rotas.length} bandas que no están en bandas.json: ${rotas.slice(0, 3).join(', ')}`); }
+  // horaFuente y carrera.fuente: solo las que la lista «Fuentes» de la ficha enseña como fuente de ese dato (coordinación, 1-dic):
+  // una línea con esa misma dirección que diga «hora» o «carrera». Si la web no la enseña, no va.
+  // Se mira en la lista «fuentes» del paquete y en la web de verdad: la sección de la ficha en «Fuentes y metodología»
+  // (acerca/fuentes/<capital>/, adonde lleva «Fuentes de esta ficha»), con un enlace a esa dirección cuyo texto diga «hora» o
+  // «carrera» (ronda 1 de la revisión, 1-dic: una línea inventada solo en el paquete pasaba).
+  const enseña = (h, url, re) => (h.fuentes || []).some((f) => f.url === url && (f.campos || []).some((c) => re.test(c)));
+  const desHtml = (t) => t.replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const paginas = new Map();
+  const lineasWeb = (h) => {
+    const f = path.join(DIST, 'acerca', 'fuentes', String(h.c || ''), 'index.html');
+    if (!paginas.has(f)) paginas.set(f, fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
+    const html = paginas.get(f), i = html.indexOf(`id="${h.s}"`);
+    if (i < 0) return [];
+    const fin = html.indexOf('</section>', i), trozo = html.slice(i, fin < 0 ? undefined : fin);
+    return [...trozo.matchAll(/<li><a href="([^"]*)"[^>]*>[\s\S]*?<\/a><span>([\s\S]*?)<\/span><\/li>/g)].map(([, href, sp]) => ({ url: desHtml(href), campos: desHtml(sp).split(/[,;]\s*/).map((s) => s.trim()) }));
+  };
+  const enseñaWeb = (h, url, re) => lineasWeb(h).some((l) => l.url === url && l.campos.some((c) => re.test(c)));
+  const ocultas = H.flatMap((h) => [...(h.horaFuente && (!h.hora || !enseña(h, h.horaFuente, /^hora\b/)) ? [h.s + ' (hora)'] : []), ...(h.carrera && h.carrera.fuente && !enseña(h, h.carrera.fuente, /carrera/) ? [h.s + ' (carrera)'] : [])]);
+  if (ocultas.length) mal(`hermandades.json: ${ocultas.length} fuentes de hora o de carrera que la ficha no enseña como tales: ${ocultas.slice(0, 3).join(', ')}`);
+  const fueraWeb = H.flatMap((h) => [...(h.horaFuente && !enseñaWeb(h, h.horaFuente, /^hora\b/) ? [h.s + ' (hora)'] : []), ...(h.carrera && h.carrera.fuente && !enseñaWeb(h, h.carrera.fuente, /carrera/) ? [h.s + ' (carrera)'] : [])]);
+  if (fueraWeb.length) mal(`hermandades.json: ${fueraWeb.length} fuentes de hora o de carrera que la web no enseña como tales en acerca/fuentes/<capital>/: ${fueraWeb.slice(0, 3).join(', ')}`);
+}
+// agenda.json (coordinación, 1-dic: la app sin red, fiel a la web):
+//   - «desde» es ayer con la hora de Madrid, como lo calcula paqueteApp() (madridNow). Se acepta también anteayer: la red de
+//     seguridad corre justo después de compilar, y si la compilación empezó antes de la medianoche y la red acaba después, el
+//     «desde» bueno es el del día anterior. Nada más: ni adelantado (faltarían los actos de en medio) ni más atrasado;
+//   - los mismos actos que #oc-eventos de /calendario/ desde ese «desde», con todo lo que la web enseña de cada uno: fecha, tipo,
+//     capital, título, hora, hermandad, «Confirmado» (v), nota y fuente (los medios y el primer enlace, los que pinta la web);
+//   - con actos, si el Calendario los tiene desde ayer; y «hasta», la última fecha del archivo.
+// Ronda 1 de la revisión (1-dic): se comparaba desde el «desde» del propio archivo sin mirar que fuese ayer, y una agenda vacía con
+// «desde» 9999-12-31, o empezando en junio de 2027 con los actos recortados a juego, pasaba la red.
+const AG = leidos['agenda.json'], CAL = path.join(DIST, 'calendario', 'index.html');
+if (AG) {
+  const pm = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const hoyMs = Date.UTC(+pm.year, +pm.month - 1, +pm.day), dia = (n) => new Date(hoyMs + n * 864e5).toISOString().slice(0, 10);
+  const AYER = dia(-1), ANTEAYER = dia(-2);
+  const esFecha = (f) => typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f);
+  const desdeBueno = esFecha(AG.desde) && AG.desde <= AYER && AG.desde >= ANTEAYER;
+  if (!esFecha(AG.desde)) mal(`agenda.json: «desde» (${AG.desde}) no es una fecha AAAA-MM-DD; tiene que ser ayer, ${AYER} (hora de Madrid)`);
+  else if (AG.desde > AYER) mal(`agenda.json: «desde» es ${AG.desde}, después de ayer (${AYER}, hora de Madrid): le faltarían los actos de en medio`);
+  else if (AG.desde < ANTEAYER) mal(`agenda.json: «desde» es ${AG.desde} y tiene que ser ayer, ${AYER} (hora de Madrid; o ${ANTEAYER} si la compilación cruzó la medianoche)`);
+  if (!Array.isArray(AG.actos)) mal('agenda.json: «actos» no es una lista');
+  if (!fs.existsSync(CAL)) mal('falta calendario/index.html: sin él no se puede comparar agenda.json con /calendario/');
+  else if (Array.isArray(AG.actos)) {
+    const x = /<script type="application\/json" id="oc-eventos">([\s\S]*?)<\/script>/.exec(fs.readFileSync(CAL, 'utf8'));
+    let EV = null; try { EV = x ? JSON.parse(x[1]) : null; } catch { EV = null; }
+    if (!Array.isArray(EV)) mal('calendario/index.html: no se pueden leer sus actos (#oc-eventos) para compararlos con agenda.json');
+    else {
+      // con un «desde» malo se compara desde ayer, para decir cuántos actos de la web faltan
+      const desde = desdeBueno ? AG.desde : AYER;
+      const cuenta = (l) => l.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());
+      const delWeb = EV.filter((e) => e.f >= desde);
+      const web = cuenta(delWeb.map((e) => [e.f, e.t, e.c || '', e.n, e.hr || '', e.h || '', e.v ? 1 : 0, e.o || '', e.m || '', e.u || ''].join('|')));
+      const app = cuenta(AG.actos.map((e) => [e.fecha, e.tipo, e.c || '', e.t, e.hora || '', e.h || '', e.ok ? 1 : 0, e.nota || '', (e.fuentes || []).map((f) => f.medio).join(', '), (e.fuentes && e.fuentes[0] && e.fuentes[0].url) || ''].join('|')));
+      const resta = (a, b) => [...a].flatMap(([k, n]) => Array(Math.max(0, n - (b.get(k) || 0))).fill(k));
+      const faltan = resta(web, app), sobran = resta(app, web), corto = (l) => l.slice(0, 2).map((k) => k.split('|').slice(0, 5).join('|')).join(' · ');
+      if (!AG.actos.length && delWeb.length) mal(`agenda.json: no lleva ningún acto y /calendario/ enseña ${delWeb.length} desde ${desde}`);
+      if (faltan.length) mal(`agenda.json: le faltan ${faltan.length} actos que /calendario/ enseña desde ${desde} (o los lleva distintos): ${corto(faltan)}`);
+      if (sobran.length) mal(`agenda.json: lleva ${sobran.length} actos que /calendario/ no enseña así: ${corto(sobran)}`);
+      const ultima = [AG.desde, ...AG.actos.map((e) => e.fecha), ...(AG.extraordinarias || []).map((e) => e.fecha)].filter(esFecha).reduce((a, b) => (b > a ? b : a), '');
+      if (AG.hasta !== ultima) mal(`agenda.json: «hasta» es ${AG.hasta} y la última fecha que lleva es ${ultima}`);
+    }
+  }
 }
 // marchas.json: «vt» (el texto de la grabación) es una posición de «grabaciones», y va justo en las marchas con vídeo
 if (leidos['marchas.json']) {

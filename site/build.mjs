@@ -1036,11 +1036,12 @@ const HEAD_ENTRADA = `<style>:root{--oc-cielo:${CIELO_ESTRELLAS.img};--oc-cielo-
 // y el script del hueco la pinte antes del primer fotograma. La entrada (el globo) sale siempre, también ese día (Pablo, 11-nov).
 const EXT_CALC = `(function(){var D=window.OCX||[],L=window.ocExt=[];try{var p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var m=+p.hour*60+ +p.minute,h=Date.UTC(+p.year,+p.month-1,+p.day);D.forEach(function(e){var f=e.f.split('-'),d=Math.round((h-Date.UTC(+f[0],+f[1]-1,+f[2]))/864e5),s='';if(d===-1)s='man';else if(d===0)s=m>=e.i&&m<=e.e?'ahora':m<e.i?'hoy':'fin';else if(d===1&&e.e>1440&&m<=e.e-1440)s='ahora';if(s){e.s=s;L.push(e)}});var r=function(x){return x.s==='ahora'?0:x.s==='fin'?2:1};L.sort(function(a,b){return r(a)-r(b)||a.f.localeCompare(b.f)||a.i-b.i})}catch(x){}})();`;
 const EXT_PINTA = `(function(){var a=document.querySelector('[data-ext]'),L=window.ocExt||[];if(!a||!L.length)return;var e=L[0],k=e.s==='man'?'Mañana':e.s==='ahora'?'Ahora en la calle':'Hoy',t=e.s==='man'?e.hi:e.s==='ahora'?(e.he?'hasta las '+e.he:e.hi):(e.he?e.hi+'–'+e.he:e.hi),p=document.createElement('p'),b=document.createElement('strong'),A=document.createElement('a');p.className='oc-hero2-count oc-ext-t';b.textContent=k;p.appendChild(b);p.appendChild(document.createTextNode(' · '+e.n+' · '+t));A.className='oc-ext-b';A.href=e.u;A.textContent='Seguirla en el plano ';var g=document.createElement('span');g.setAttribute('aria-hidden','true');g.textContent='›';A.appendChild(g);a.appendChild(p);a.appendChild(A);a.hidden=false;var H=document.querySelector('[data-home]');if(H)H.classList.add('hay-ext')})();`;
-// dias: hasta cuántos días por delante (la portada, 8; el menú «Secciones», 45). c y k: capital e id de la salida (miniplano del menú).
+// dias: hasta cuántos días por delante (la portada, 8; el menú «Secciones», 45; el paquete de la app, Infinity: todas, como el plano).
+// c y k: capital e id de la salida (miniplano del menú).
 function extHome(hoy, dias = 8) {
   const f = path.join(DIR, '..', 'tools', 'sources', 'itinerarios-extraordinarios.json');
   if (!fs.existsSync(f)) return [];
-  const [y, m, d] = hoy.split('-').map(Number), tope = isoDay(Date.UTC(y, m - 1, d) + dias * 864e5), ayer = isoDay(Date.UTC(y, m - 1, d) - 864e5);
+  const [y, m, d] = hoy.split('-').map(Number), tope = Number.isFinite(dias) ? isoDay(Date.UTC(y, m - 1, d) + dias * 864e5) : '9999-12-31', ayer = isoDay(Date.UTC(y, m - 1, d) - 864e5);
   const mm = (t) => { const x = /^(\d{1,2})[:.](\d{2})/.exec(t || ''); return x ? +x[1] * 60 + +x[2] : null; };
   const hh = (t) => { const x = /^(\d{1,2})[:.](\d{2})/.exec(t || ''); return x ? x[1].padStart(2, '0') + ':' + x[2] : ''; };
   const TIPO = { extraordinaria: 'extraordinaria', magna: 'magna', traslado: 'traslado', procesion: 'procesión' };
@@ -1377,14 +1378,22 @@ function pageHerm(h) {
   // Paquete de la app (/app/v1/, paqueteApp): la lista «Fuentes» y las 5 marchas de esta misma ficha, con los mismos datos y en el
   // mismo orden que el HTML de arriba, pero sin HTML. Los «campos» de cada fuente son los trozos del texto que la web pone junto al enlace.
   const wikiDe = (urls) => (urls || []).find((f) => /wikipedia\.org/.test(f)) || '';
+  const fuentesApp = !fuente ? [] : [
+    ...(h.fuente_url ? [{ url: h.fuente_url, rotulo: isWiki ? 'Wikipedia (CC BY-SA 4.0)' : host, campos: [isWiki ? 'datos de la hermandad' : /agrupacion|consejo|hermandades|federacion|cofradias/.test(host) ? 'ficha oficial de la hermandad' : 'datos de la hermandad', ...(histDeFicha ? ['historia'] : []), ...(pasosDeFicha ? ['pasos y cortejo'] : []), ...(habEnFicha ? [habTxt] : [])] }] : []),
+    ...[...porUrl].map(([url, cs]) => ({ url, rotulo: rotuloFuente(url), campos: [...new Set(cs)] })),
+    ...histUrls.map((f) => ({ url: f, rotulo: rotuloFuente(f), campos: ['historia', ...(habEnHist && f === habUrl ? [habTxt] : [])] })),
+    ...(deHabito ? [{ url: habUrl, rotulo: rotuloFuente(habUrl), campos: [habTxt] }] : []),
+    ...(deAcomp ? [{ url: h.acompanamiento.fuente, rotulo: h.acompanamiento.medio || nombreWeb(h.acompanamiento.fuente), campos: ['acompañamiento musical ' + h.acompanamiento.anio] }] : []),
+  ];
+  // La fuente de la hora de salida y la de la carrera oficial (horaFuente y carrera.fuente del paquete): solo cuando la lista
+  // «Fuentes» de esta ficha la enseña como tal (una línea con esa dirección que diga «hora» o «carrera») y es la registrada para ese
+  // dato (hora_fuente, carrera_fuente). Si la web no enseña la fuente de una hora, no va (coordinación, 1-dic). Hoy la ficha solo
+  // la enseña cuando la hora se rellenó aparte (relleno_fuentes.hora, en una ficha); la de la carrera, en ninguna.
+  const enLaLista = (url, re) => (url && fuentesApp.some((f) => f.url === url && f.campos.some((c) => re.test(c))) ? url : '');
   FICHA_APP.set(h.slug, {
-    fuentes: !fuente ? [] : [
-      ...(h.fuente_url ? [{ url: h.fuente_url, rotulo: isWiki ? 'Wikipedia (CC BY-SA 4.0)' : host, campos: [isWiki ? 'datos de la hermandad' : /agrupacion|consejo|hermandades|federacion|cofradias/.test(host) ? 'ficha oficial de la hermandad' : 'datos de la hermandad', ...(histDeFicha ? ['historia'] : []), ...(pasosDeFicha ? ['pasos y cortejo'] : []), ...(habEnFicha ? [habTxt] : [])] }] : []),
-      ...[...porUrl].map(([url, cs]) => ({ url, rotulo: rotuloFuente(url), campos: [...new Set(cs)] })),
-      ...histUrls.map((f) => ({ url: f, rotulo: rotuloFuente(f), campos: ['historia', ...(habEnHist && f === habUrl ? [habTxt] : [])] })),
-      ...(deHabito ? [{ url: habUrl, rotulo: rotuloFuente(habUrl), campos: [habTxt] }] : []),
-      ...(deAcomp ? [{ url: h.acompanamiento.fuente, rotulo: h.acompanamiento.medio || nombreWeb(h.acompanamiento.fuente), campos: ['acompañamiento musical ' + h.acompanamiento.anio] }] : []),
-    ],
+    fuentes: fuentesApp,
+    horaFuente: h.hora ? enLaLista(h.hora_fuente, /^hora\b/) : '',
+    carreraFuente: h.hora_carrera ? enLaLista(h.carrera_fuente, /carrera/) : '',
     // la línea «Texto basado en Wikipedia (CC BY-SA 4.0)» de la historia y de los pasos (lineaWiki): el enlace que pone la web
     historiaWiki: h.historia ? wikiDe([...(h.historia_fuentes || []), ...Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'historia').map(([, v]) => v)]) : '',
     pasosWiki: (h.pasos || []).length ? wikiDe(h.paso_fuentes) : h.paso ? wikiDe(Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'paso').map(([, v]) => v)) : '',
@@ -1835,8 +1844,11 @@ function escribeIcs() {
   fs.writeFileSync(path.join(DIST, 'agenda.ics'), icsDe(EV, 'Ocho Capitales: agenda cofrade'));
   for (const c of D.capitales) fs.writeFileSync(path.join(DIST, 'agenda-' + c.slug + '.ics'), icsDe(EV.filter((e) => e.ciudad === c.slug), 'Ocho Capitales: ' + c.nombre));
 }
+// Los actos que pinta /calendario/, para el paquete de la app (los guarda pageCalendario, los lee paqueteApp)
+let CALENDARIO_APP = [];
 function pageCalendario() {
   const EV = agenda();
+  CALENDARIO_APP = EV;
   const N = madridNow();
   const today = isoDay(Date.UTC(N.y, N.m - 1, N.d));
   const EVD = EV.map((e) => ({ f: e.fecha, t: e.tipo, g: GRUPO_DE[e.tipo], n: e.titulo, c: e.ciudad, o: e.nota || '', u: e.fuentes ? e.fuentes[0].url : '', m: e.fuentes ? e.fuentes.map((x) => x.medio).join(', ') : '', ...(e.hora ? { hr: e.hora } : {}), ...(hermDeEvento(e) ? { h: hermDeEvento(e), hn: HERM[hermDeEvento(e)].nombre, hu: u('hermandad/' + hermDeEvento(e) + '/') } : {}), ...(e.verificado ? { v: 1 } : {}) }));
@@ -2944,7 +2956,8 @@ async function paqueteApp() {
   escribe('hermandades.json', { anioHorarios: ANIO_HORARIOS, hermandades: D.hermandades.map((h) => {
     const F = FICHA_APP.get(h.slug) || { fuentes: [], marchas: [], nMarchas: 0 }, hb = HABITOS[h.slug], conPasos = (h.pasos || []).length > 0;
     return limpio({ s: h.slug, n: h.nombre, oficial: h.nombre_oficial, c: h.ciudad, foto: fotoApp(h), mini: imagenApp(h.imagen),
-      d: h.dia, o: h.orden, hora: h.hora, carrera: h.hora_carrera ? limpio({ hora: h.hora_carrera, lugar: h.lugar_carrera }) : undefined,
+      // horaFuente y carrera.fuente: las que enseña la lista «Fuentes» de la ficha como fuente de ese dato (pageHerm); si no, no van
+      d: h.dia, o: h.orden, hora: h.hora, horaFuente: F.horaFuente, carrera: h.hora_carrera ? limpio({ hora: h.hora_carrera, lugar: h.lugar_carrera, fuente: F.carreraFuente }) : undefined,
       sede: h.sede, fundacion: h.fundacion, web: h.web,
       titulares: (h.titulares || []).map((t) => limpio({ n: t.nombre, autor: t.autor, imaginero: IMAG[imagSlug(t.imaginero)] ? imagSlug(t.imaginero) : undefined, atrib: t.atrib || undefined })),
       historia: h.historia, historiaWiki: F.historiaWiki,
@@ -2958,13 +2971,18 @@ async function paqueteApp() {
       habito: hb && hb.texto ? { texto: hb.texto, colores: (HABCOL[h.slug] || []).filter(([, p]) => Object.keys(p).length) } : undefined,
       marchas: F.marchas, nMarchas: F.nMarchas, salidas: h.salidas, fuentes: F.fuentes });
   }) });
-  // agenda.json: los actos de agenda() desde ayer (las salidas cruzan la medianoche) hasta 120 días después, y las extraordinarias de
-  // extHome() en esa misma ventana. Cambia cada día (por la ventana), y por eso no lleva nada más que dependa de la hora.
-  const N = madridNow(), hoyMs = Date.UTC(N.y, N.m - 1, N.d), hoy = isoDay(hoyMs), desde = isoDay(hoyMs - 864e5), hasta = isoDay(hoyMs + 120 * 864e5);
+  // agenda.json: los mismos actos que /calendario/ (los que ha pintado pageCalendario) desde ayer, porque las salidas cruzan la
+  // medianoche, y sin tope: la app sin red enseña lo mismo que la web (coordinación, 1-dic; antes eran 120 días y faltaban los de
+  // después). Las extraordinarias de extHome(), también todas las que no se han celebrado, como el plano. «hasta» es la última fecha
+  // que lleva el archivo (la de su último acto o extraordinaria; sin ninguno, «desde»): después no hay nada en el Calendario.
+  // Cambia cada día (por «desde»), y por eso no lleva nada más que dependa de la hora.
+  const N = madridNow(), hoyMs = Date.UTC(N.y, N.m - 1, N.d), hoy = isoDay(hoyMs), desde = isoDay(hoyMs - 864e5);
   const EXT = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, '..', 'tools', 'sources', 'itinerarios-extraordinarios.json'), 'utf8')).salidas || {}; } catch { return {}; } })();
+  const actosApp = CALENDARIO_APP.filter((e) => e.fecha >= desde), extApp = extHome(hoy, Infinity);
+  const hasta = [desde, ...actosApp.map((e) => e.fecha), ...extApp.map((x) => x.f)].reduce((a, b) => (b > a ? b : a));
   escribe('agenda.json', { desde, hasta, tipos: TIPOS, grupos: GRUPO_DE,
-    actos: agenda().filter((e) => e.fecha >= desde && e.fecha <= hasta).map((e) => ({ fecha: e.fecha, hora: e.hora || '', tipo: e.tipo, c: e.ciudad || '', h: hermDeEvento(e), t: e.titulo, ok: !!e.verificado, nota: e.nota || '', fuentes: (e.fuentes || []).map((f) => ({ medio: f.medio, url: f.url })) })),
-    extraordinarias: extHome(hoy, 120).map((x) => { const e = EXT[x.k] || {}; return limpio({ id: x.k, h: HERM[e.hermandad] ? e.hermandad : undefined, hermandad: HERM[e.hermandad] ? undefined : e.nombre_hermandad, c: x.c, fecha: x.f, tipo: e.tipo, corto: e.corto, titulo: e.titulo, acto: e.acto, fuente: e.fuente, url: e.fuente_url, inicio: x.i, fin: x.e, finEstimado: x.he ? undefined : true }); }) });
+    actos: actosApp.map((e) => ({ fecha: e.fecha, hora: e.hora || '', tipo: e.tipo, c: e.ciudad || '', h: hermDeEvento(e), t: e.titulo, ok: !!e.verificado, nota: e.nota || '', fuentes: (e.fuentes || []).map((f) => ({ medio: f.medio, url: f.url })) })),
+    extraordinarias: extApp.map((x) => { const e = EXT[x.k] || {}; return limpio({ id: x.k, h: HERM[e.hermandad] ? e.hermandad : undefined, hermandad: HERM[e.hermandad] ? undefined : e.nombre_hermandad, c: x.c, fecha: x.f, tipo: e.tipo, corto: e.corto, titulo: e.titulo, acto: e.acto, fuente: e.fuente, url: e.fuente_url, inicio: x.i, fin: x.e, finEstimado: x.he ? undefined : true }); }) });
   // recorridos/ y sedes/: el objeto de /data/calle/<capital>.json (datosCalle) partido en dos y sin el plano; las sedes, sin «ev»
   // (los próximos actos, que cambian con la fecha: la app los saca de agenda.json por «h»). El archivo existe siempre.
   for (const c of D.capitales) {

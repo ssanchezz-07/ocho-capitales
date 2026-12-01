@@ -1,5 +1,61 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-01 · /app/v1/: arreglos de la revisión, ronda 1 (la red no paraba una agenda vacía ni con «desde» adelantado; rama `app-v1-1dic`)
+La auditoría de la web encontró que la red de seguridad no paraba una `agenda.json` vacía ni una con `desde` adelantado. `comprobar-app-v1.mjs` comparaba con /calendario/ desde el `desde` del propio archivo y nunca miraba que ese `desde` fuese ayer. Con `{desde: '9999-12-31', hasta: '9999-12-31', actos: []}`, o con `desde` en junio de 2027 y los actos recortados a juego (faltaban 6 meses de agenda), la red daba «todo en orden». Lo que decían el comentario de `red-seguridad.sh` y el mensaje para sobremesa no era lo que hacía.
+- **Lo que se ha elegido** (solo cambia la comprobación; `build.mjs` y el paquete siguen igual, versión `9a3addef21e8`):
+  - **`desde` tiene que ser ayer, con la hora de Madrid**, calculada como en `paqueteApp()` (`Intl.DateTimeFormat` con `Europe/Madrid`, y ayer por fecha, no restando 24 horas, para que el cambio de hora no lo mueva). Falla si es posterior a ayer, si es anterior a anteayer o si no es una fecha `AAAA-MM-DD`.
+  - **Anteayer también vale, y solo anteayer.** En `publicar.yml` la red corre justo después de compilar, con la instalación del navegador en medio (hasta 25 minutos). Si la compilación empieza antes de la medianoche y la red acaba después, el `desde` bueno es el del día anterior. Ese día de margen cubre ese caso y nada más.
+  - **Se compara siempre desde ayer cuando `desde` está mal**, no desde el `desde` del archivo, para decir cuántos actos de la web faltan (en el caso de la agenda vacía, los 197).
+  - **Falla también si `actos` viene vacío** cuando /calendario/ tiene actos desde ayer, con su propio mensaje, aunque la cuenta de los que faltan ya lo diga.
+- **Lo que se ha cerrado de paso**, porque el mismo guion de la auditoría lo dejaba pasar (casos 9, 10 y 11) y la red decía que lo miraba:
+  - **Cada acto se compara con todo lo que la web enseña de él**: además de fecha, tipo, capital, título y hora, la hermandad, «Confirmado», la nota y la fuente (los medios y el primer enlace, que son los que pinta /calendario/). Antes, un acto con la nota, la fuente, la hermandad o «Confirmado» cambiados pasaba.
+  - **Falla si falta `calendario/index.html`**, o si `actos` no es una lista. Antes, sin el Calendario la comparación no se hacía y la red pasaba.
+  - **`horaFuente` y `carrera.fuente` se miran también en la web**: en «Fuentes y metodología» (`acerca/fuentes/<capital>/`, la sección de la ficha, adonde lleva «Fuentes de esta ficha»), un enlace a esa dirección cuyo texto diga «hora» o «carrera». Antes se miraba solo la lista `fuentes` del propio paquete, y una línea inventada solo en el paquete pasaba.
+- **Descartado:**
+  - Exigir `desde` igual a ayer sin margen: una compilación que cruzase la medianoche pararía la publicación sin que hubiera nada mal.
+  - Más de un día de margen: ninguna compilación de `publicar.yml` lo necesita, y dejaría pasar un `desde` que no es el de la especificación (ayer).
+  - Una variable de entorno para fingir la fecha en las pruebas: sería una manera de saltarse la red. Las pruebas cambian `desde` en copias aparte.
+- **Comprobado:**
+  - Compilada la web otra vez: el paquete da la misma versión, `9a3addef21e8`, y `news.json`, las `agenda-*.json` y `cambios-bandas.json` no cambian.
+  - La red de seguridad entera da 0 («todo en orden»).
+  - Con los casos 7 y 8 de la auditoría, en copias enteras de `site/dist` y la red sin la prueba de humo (`SIN_HUMO=1`), la red da 1 y para la publicación.
+  - 22 casos provocados en copias aparte (los 13 de la auditoría y 9 más): 20 paran y los 2 que tienen que pasar pasan (el paquete sin tocar y `desde` en anteayer con los actos de ese día). Los nuevos: `desde` hoy, `desde` mañana, `desde` hace tres días con los actos a juego, `actos` vacío con `desde` ayer, `actos` que no es una lista, `desde` que no es una fecha, solo la hora de un acto cambiada y la página de fuentes de Cádiz quitada.
+
+## 2026-12-01 · /app/v1/: lo que encontró la revisión de la app (la agenda, como el Calendario; las fuentes de la hora y de la carrera; las marchas sin fuentes; rama `app-v1-1dic`)
+La sesión de la app revisó el paquete publicado el 1-dic (c233afd4) frente a su especificación y encontró tres cosas. Coordinación decidió cómo arreglar cada una.
+- **1. `agenda.json` lleva lo mismo que /calendario/** (coordinación: que la app sin red sea fiel a la web).
+  - Los actos son los que pinta `pageCalendario()`. Los deja en `CALENDARIO_APP`, como `pageCalle()` en `CALLE_APP` y `pageHerm()` en `FICHA_APP`.
+  - Van desde ayer, porque las salidas cruzan la medianoche, y **sin tope**. Antes, `paqueteApp()` volvía a llamar a `agenda()` y cortaba a los 120 días: quedaban fuera actos que el Calendario sí enseña.
+  - Las `extraordinarias` también van todas: las que no se han celebrado, como en el plano, que no tiene tope (`extHome(hoy, Infinity)`). Hoy no hay ninguna.
+  - `desde` sigue siendo ayer. `hasta` se queda, para no cambiar la forma, y ahora es la última fecha del archivo: la de su último acto o extraordinaria, o `desde` si no hay ninguno. Después de `hasta`, el Calendario no tiene nada.
+  - **Peso**, compilado hoy con los datos de la rama:
+    - de 158 a 197 actos (39 más, de abril a noviembre de 2027);
+    - de 42.418 a 52.120 bytes, y de 4.550 a 5.387 con gzip -9;
+    - `hasta` pasa de 2027-03-31 a 2027-11-14.
+  - La revisión de la app contó 232 actos y 48 que faltaban, con lo publicado. Las agendas externas de la rama `datos` cambian cada hora: la diferencia es de datos, no de regla.
+  - **Red de seguridad:** `comprobar-app-v1.mjs` compara los actos de `agenda.json` con los de `#oc-eventos` de `/calendario/` desde `desde`: fecha, tipo, capital, título y hora. Comprueba también que `hasta` sea la última fecha. Probado con un acto quitado y otro inventado: falla.
+  - **Descartado:** subir el tope (a 365 días, por ejemplo). Podría seguir dejando fuera algo que el Calendario enseña.
+- **2. `horaFuente` y `carrera.fuente`, solo cuando la ficha los enseña.**
+  - `pageHerm()` deja en `FICHA_APP` la fuente de la hora y la de la carrera solo si la lista «Fuentes» de la ficha la enseña como tal. Es decir: una línea con esa dirección que diga «hora» (o «carrera»), y que sea la fuente registrada para ese dato (`hora_fuente`, `carrera_fuente`). `paqueteApp()` las pone en `horaFuente` y en `carrera.fuente`. Son campos añadidos, compatibles con /v1/.
+  - **Resultado: 1 `horaFuente` y 0 `carrera.fuente`.** El único es Ecce Mater Tua, de Cádiz (okdiario.com).
+    - La ficha de la web no enseña de dónde sale la hora. Solo lo hace cuando la hora se rellenó aparte (`relleno_fuentes.hora`), que es el caso de esa ficha: su línea dice «dia, hora».
+    - La carrera oficial ni siquiera sale en la ficha. Sale en el orden de paso (Calendario, Semana Santa de cada capital, Hoy), y sin fuente.
+  - **En los datos sí están:**
+    - Las 249 horas de salida tienen `hora_fuente`: 165 con enlace y 84 con texto. Los textos son el itinerario oficial de la Agrupación de Córdoba y los programas de Canal Sur Radio de Huelva, Almería y Jaén.
+    - De las 165 con enlace, 74 salen en la lista «Fuentes»: 1 con «hora» (Ecce Mater Tua) y 73 con otro rótulo («pasos y cortejo» en 58, «datos de la hermandad» en 12…).
+    - Las 106 horas de carrera (61 de Sevilla y 45 de Málaga) tienen `carrera_fuente`, que es siempre la misma que `hora_fuente`.
+  - **Red de seguridad:** falla si un `horaFuente` o un `carrera.fuente` no sale en la lista «Fuentes» de su ficha como fuente de ese dato. Probado: falla.
+  - **Descartado:** poner `hora_fuente` y `carrera_fuente` tal cual. No se ven en la web, así que lo impiden la regla 2 de la especificación («si un dato no se ve en la web, no va») y la de coordinación. Ya se descartó el 30-nov.
+  - **Lo decide Pablo:** si la ficha tiene que enseñar la fuente de la hora y la de la carrera. Acerca dice que «cada dato lleva su fuente, que se puede consultar desde su ficha». Si la lista «Fuentes» las pone con «hora de salida» y «carrera oficial», el paquete las recoge solo, sin tocar `paqueteApp()`.
+- **3. Las 34 marchas que no están en `marchas-fuentes.json`:**
+  - Son justo las que solo tienen la Biblioteca Nacional como fuente: en título y compositor (y en 6, también la dedicatoria), con una partitura cada una.
+  - La web las cita en «Fuentes y metodología» («Biblioteca Nacional de España» y la línea «partitura»). El paquete quita esas citas (Pablo, 13-nov: la partitura no se enseña ni se cita), así que se quedan sin ninguna.
+  - No faltan por otro motivo. **No se cambia nada:** lo decide Pablo.
+- **Comprobado:**
+  - Dos compilaciones seguidas dan la misma versión (`9a3addef21e8`) y las mismas huellas.
+  - Fuera de `app/`, la web es idéntica byte a byte a la de antes del cambio, salvo la hora de los .ics (`DTSTAMP`).
+  - La red de seguridad entera da 0.
+
 ## 2026-11-30 · Unión de la tanda del 30-nov: Sevilla, portada, /app/v1/ y protección en una rama (Pablo: «A darle caña con todo» y «Sí, reanuda»; rama `union-30nov`)
 Las cuatro ramas APTO, unidas sobre lo publicado (7c19b81a, que sigue siendo `origin/main`) con `git merge --no-ff`, en este orden: `sevilla-30nov`, `portada-30nov`, `app-v1-30nov` y `proteccion-30nov`. `recorridos-30nov` no entra (no está entre las APTO): Huelva queda como en lo publicado.
 - **Choques y cómo se han resuelto:**
