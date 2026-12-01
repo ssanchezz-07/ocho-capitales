@@ -294,7 +294,7 @@ const SERVIDO = (() => {
   for (const r of minificaJsComprobado(js)) { m.set(r.nombre, r.codigo); if (r.motivo) console.warn(`::warning::assets/${r.nombre} se sirve sin minificar: ${r.motivo}`); }
   return m;
 })();
-const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
 // Precarga de la página siguiente (Chrome y Edge; los demás lo ignoran): las pestañas de abajo se piden en cuanto se ven,
 // y cualquier otro enlace de la web al empezar a tocarlo. Solo se descarga el HTML (prefetch, sin ejecutar nada).
 const ESPECULA = `<script type="speculationrules">${JSON.stringify({ prefetch: [
@@ -2559,6 +2559,97 @@ function fechasJornadas() {
 }
 // capital → el objeto de datosCalle() que se acaba de escribir en /data/calle/ (paqueteApp lo parte en recorridos y sedes)
 const CALLE_APP = new Map();
+// «En la calle» fuera de Semana Santa (rediseño del 1-dic-2026: la opción A con retoques que eligió Pablo; especificación en
+// EQUIPO/REDISENO-PLANO-SEDES.md). El plano de las sedes casi a pantalla completa, con:
+//   · una barra fina con «En la calle» y la capital, que es su selector;
+//   · la columna del pulgar («i», dónde estoy, acercar y alejar) y el chip «+N más lejos» (plano.js);
+//   · una hoja con dos alturas: plegada, la cuenta atrás y las cifras; desplegada, el buscador, «Semana Santa <año>» y la lista.
+// En el ordenador (900 px o más) la hoja es un panel fijo a la izquierda, con lo mismo y en el mismo orden. Lo mueve assets/sedes.js
+// con assets/plano.js; sin JavaScript se ve la lista. En el HTML van la barra, la hoja, los botones y el plano, en ese orden
+// (lo de encima lo pone el z-index): con el teclado y el lector de pantalla se llega antes a la lista que a cada sede del plano. Las cifras salen de los datos: las sedes con coordenada y las fichas de la capital.
+// Con una salida extraordinaria anunciada, una fila en oro encima de la cuenta atrás lleva a su recorrido (?dia=…): es el plano de
+// recorridos de siempre, guardado en una <template> («ex»). La otra («ss») es el plano de Semana Santa entero, que sedes.js pone si
+// la fecha de Madrid (o el reloj de prueba) ya cae en Semana Santa: así el plano de recorridos nunca cambia.
+function pageSedes(c, datos, ex, ss) {
+  const sedes = datos.sedes || [], nf = datos.nFichas || sedes.length, faltan = Math.max(0, nf - sedes.length), enPlano = new Set(sedes.map((h) => h.s));
+  // la lista, ordenada sin contar el artículo («La Macarena», en la eme)
+  const clave = (n) => norm(String(n).replace(/^(el|la|los|las)\s+/i, ''));
+  const porNombre = (a, b) => clave(a.n).localeCompare(clave(b.n), 'es');
+  const sedeDe = (h) => h.sede || (h.tp && h.tp[2]) || (h.cs && h.cs[2]) || '';
+  const med = (img, f) => `<img class="oc-sd-med" src="${esc(img)}" alt="" width="48" height="48" loading="lazy" decoding="async"${f ? ` style="object-position:${esc(f)}"` : ''}>`;
+  const flecha = '<svg class="oc-sd-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>';
+  const filas = sedes.slice().sort(porNombre).map((h) => `<li><button type="button" class="oc-sd-fila" data-s="${esc(h.s)}" data-q="${esc(norm([h.n, sedeDe(h), h.tp && h.tp[2], h.cs && h.cs[2]].filter(Boolean).join(' ')))}">${med(h.img, h.f)}<span class="oc-sd-fila-t"><strong>${esc(h.n)}</strong><span>${esc(sedeDe(h))}</span></span>${flecha}</button></li>`).join('');
+  // las que aún no tienen su sede comprobada, al final, con su nota y un enlace a su ficha
+  const sinUbicar = Object.values(HERM).filter((h) => h.ciudad === c.slug && !enPlano.has(h.slug)).map((h) => { const im = h.imagen; return { s: h.slug, n: h.nombre, sede: h.sede || '', img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), f: im && im.local && im.foco ? im.foco : '' }; }).sort(porNombre);
+  const filasSin = sinUbicar.map((h) => `<li><a class="oc-sd-fila is-sin" href="${u('hermandad/' + h.s + '/')}" data-q="${esc(norm(h.n + ' ' + h.sede))}">${med(h.img, h.f)}<span class="oc-sd-fila-t"><strong>${esc(h.n)}</strong><span>${h.sede ? esc(h.sede) + ' · ' : ''}<em>Aún sin ubicar en el plano</em></span></span>${flecha}</a></li>`).join('');
+  // cuenta atrás al Domingo de Ramos (sedes.js la corrige con la fecha de Madrid de quien la mira; «mañana» y «hoy» al final)
+  const N = madridNow(), ramos = TEMPORADA.ramos, [ry, rm, rd] = ramos.split('-').map(Number), msR = Date.UTC(ry, rm - 1, rd);
+  const faltanDias = Math.max(0, Math.round((msR - Date.UTC(N.y, N.m - 1, N.d)) / 864e5));
+  const numero = faltanDias > 1 ? String(faltanDias) : faltanDias === 1 ? 'Mañana' : 'Hoy', unidad = faltanDias > 1 ? 'días' : '';
+  const fechaR = fmtDay(msR, { day: 'numeric', month: 'long', year: 'numeric' }), fechaRc = fmtDay(msR, { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
+  const corta = (faltanDias > 1 ? `${faltanDias} días` : numero) + ` · Domingo de Ramos, ${fechaRc}`;
+  const cifra = sedes.length ? `${sedes.length === 1 ? '1 hermandad' : sedes.length + ' hermandades'} en el plano` : 'Aún no hay sedes con ubicación comprobada';
+  const cifra2 = faltan && sedes.length ? (faltan === 1 ? '1 aún sin ubicar' : faltan + ' aún sin ubicar') : '';
+  // salida extraordinaria anunciada: una fila en oro por cada una (sedes.js quita las que ya han pasado); si no hay, no se dice nada
+  const TIPO_X = { magna: 'Procesión magna', traslado: 'Traslado', procesion: 'Procesión' };
+  const diaX = (f) => { const [y, m, d] = f.split('-').map(Number); return fmtDay(Date.UTC(y, m - 1, d), { weekday: 'long', day: 'numeric', month: 'long' }); };
+  const filaEx = (h) => `<a class="oc-sd-extra" href="?dia=${encodeURIComponent(h.d)}" data-fecha="${h.x.fecha}"><span class="oc-sd-extra-t"><small>${esc(TIPO_X[h.x.tipo] || 'Salida extraordinaria')}</small><strong>${esc(h.n)}</strong><time datetime="${h.x.fecha}">${esc(diaX(h.x.fecha))}</time></span>${flecha}</a>`;
+  const extras = ex.extras.map(filaEx).join('');
+  // «Cómo leer el plano»: el color, solo si las sedes de la capital lo llevan (con unas muestras de sus colores)
+  const colores = [...new Set(sedes.map((h) => h.col).filter(Boolean))].slice(0, 3), conColor = sedes.filter((h) => h.col).length;
+  const ESP = '<svg viewBox="-12 -38 24 40" aria-hidden="true" focusable="false"><path class="oc-sd-ley-esp" d="M-10 0V-17Q-10 -25 0 -29Q10 -25 10 -17V0Z"/><path class="oc-sd-ley-cruz" d="M0 -29V-36M-3 -33.2H3"/></svg>';
+  const CASA = '<svg viewBox="-12 -24 24 26" aria-hidden="true" focusable="false"><path class="oc-sd-ley-casa" d="M-9 0V-14L0 -21L9 -14V0Z"/></svg>';
+  const ley = `<li>${ESP}<span>Templo</span></li><li>${CASA}<span>Casa hermandad</span></li><li><i class="oc-sd-ley-n" aria-hidden="true">3</i><span>Varias juntas: toca para separarlas</span></li>${conColor ? `<li><span class="oc-sd-ley-col" aria-hidden="true">${colores.map((x) => `<i style="background:${x}"></i>`).join('')}</span><span>El color es el de su hábito${conColor < sedes.length ? '; sin hábito descrito, el de la capital' : ''}</span></li>` : ''}`;
+  const caps = D.capitales.filter((x) => fs.existsSync(path.join(DIR, 'data', 'recorridos', x.slug + '.json')));
+  const icoYo = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/></svg>';
+  const temporada = { modo: TEMPORADA.modo, desde: TEMPORADA.desde, hasta: TEMPORADA.hasta, ramos };
+  const body = `<section class="oc-sd" data-sedes="${u('data/calle/' + c.slug + '.json')}" data-temporada='${esc(JSON.stringify(temporada))}' data-calle-js="${u('assets/calle.js')}?v=${HUELLA.calle}" data-nombre="${esc(c.nombre)}" data-estado="plegada" aria-labelledby="sd-t" style="--c:${c.color}">
+  <header class="oc-sd-barra">
+    <a class="oc-sd-volver" href="${capHref(c)}" aria-label="Volver a la Semana Santa de ${esc(c.nombre)}">${icon('back')}</a>
+    <div class="oc-sd-tit">
+      <h1 class="oc-sd-kicker" id="sd-t">En la calle<span class="oc-sr"> · ${esc(c.nombre)}: sedes de las hermandades</span></h1>
+      <button class="oc-sd-capital" type="button" data-sd-capital aria-expanded="false" aria-controls="sd-capitales"><i aria-hidden="true"></i><span>${esc(c.nombre)}</span><span class="oc-sr">. Cambiar de capital</span><svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1.5 1.8 6 6.2l4.5-4.4"/></svg></button>
+    </div>
+    <ul class="oc-sd-capitales" id="sd-capitales" data-sd-capitales aria-label="Elige capital">${caps.map((x) => `<li><a href="${u('en-la-calle/' + x.slug + '/')}" data-slug="${x.slug}" style="--c:${x.color}"${x.slug === c.slug ? ' aria-current="page"' : ''}><i aria-hidden="true"></i>${esc(x.nombre)}</a></li>`).join('')}</ul>
+  </header>
+  <section class="oc-sd-hoja" data-sd-hoja aria-label="Hermandades de ${esc(c.nombre)}">
+    <div class="oc-sd-tirador" data-sd-tirador>
+      <span class="oc-sd-asa" aria-hidden="true"></span>
+      ${extras ? `<div class="oc-sd-extras">${extras}</div>` : ''}
+      <div class="oc-sd-cab">
+        <p class="oc-sd-cuenta" data-sd-cuenta data-ramos="${ramos}"><span class="oc-sd-dias"><b data-sd-num>${numero}</b><small data-sd-uni${unidad ? '' : ' hidden'}>días</small></span><span class="oc-sd-vuelven"><strong>Los recorridos vuelven el Domingo de Ramos</strong><span>${esc(fechaR)}</span></span><span class="oc-sd-corta" data-sd-corta>${esc(corta)}</span></p>
+        <p class="oc-sd-cifras"><span class="oc-sd-cifra">${cifra}</span>${cifra2 ? `<span class="oc-sd-faltan"><span class="oc-sd-punto"> · </span>${cifra2}</span>` : ''}</p>
+        <span class="oc-sd-ver" aria-hidden="true"><span data-sd-ver>Ver lista</span><svg viewBox="0 0 12 8" focusable="false"><path d="M1.5 6.2 6 1.8l4.5 4.4"/></svg></span>
+        <button class="oc-sd-abrir" type="button" data-sd-abrir aria-expanded="false" aria-controls="sd-cuerpo"><span class="oc-sr">Lista de hermandades</span></button>
+      </div>
+    </div>
+    <div class="oc-sd-cuerpo" id="sd-cuerpo" data-sd-cuerpo>
+      <div class="oc-sd-buscar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="sd-q" data-sd-q placeholder="Busca tu hermandad o su templo" aria-label="Busca tu hermandad o su templo" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+      <a class="oc-sd-ss" href="${u('proxima-semana-santa/')}#${c.slug}">Semana Santa ${TEMPORADA.anio}${flecha}</a>
+      <p class="oc-sr" data-sd-res role="status" aria-live="polite"></p>
+      <ul class="oc-sd-lista" data-sd-lista aria-label="Hermandades de ${esc(c.nombre)}">${filas}${filasSin}</ul>
+      <p class="oc-sd-nada" data-sd-nada hidden>Ninguna hermandad ni templo se llama así.</p>
+    </div>
+  </section>
+  <section class="oc-sd-ficha" data-sd-ficha aria-labelledby="sd-ficha-t" inert>
+    <div class="oc-sd-ficha-cab" data-sd-tirador-ficha><span class="oc-sd-asa" aria-hidden="true"></span><h2 class="oc-sd-ficha-t" id="sd-ficha-t" data-sd-ficha-t tabindex="-1"></h2><button class="oc-iconbtn" type="button" data-sd-cerrar aria-label="Cerrar y volver a la lista">${icon('x')}</button></div>
+    <div class="oc-sd-ficha-cuerpo" data-sd-ficha-c></div>
+  </section>
+  <div class="oc-sd-pulgar" role="group" aria-label="Plano">
+    <button type="button" data-sd-ley aria-expanded="false" aria-controls="sd-ley" aria-label="Cómo leer el plano"><span aria-hidden="true">i</span></button>
+    <button type="button" data-sd-yo aria-label="Dónde estoy">${icoYo}</button>
+    <button type="button" data-sd-zoom="0.6" aria-label="Acercar"><span aria-hidden="true">+</span></button>
+    <button type="button" data-sd-zoom="1.6" aria-label="Alejar"><span aria-hidden="true">−</span></button>
+  </div>
+  <div class="oc-sd-ley" id="sd-ley" data-sd-ley-caja role="dialog" aria-labelledby="sd-ley-t" hidden><p class="oc-sd-ley-t" id="sd-ley-t">Cómo leer el plano</p><ul>${ley}</ul></div>
+  <p class="oc-sd-aviso" data-sd-aviso role="status" aria-live="polite"></p>
+  <div class="oc-sd-mapa" data-sd-mapa></div>
+</section>
+<noscript><style>html:has(.oc-sd),html:has(.oc-sd) body{overflow:visible}html:has(.oc-sd) .oc-footer,html:has(.oc-sd) .oc-crumbs{display:revert!important}.oc-sd{position:static;background:none;overflow:visible;contain:none}.oc-sd-mapa,.oc-sd-pulgar,.oc-sd-ley,.oc-sd-aviso,.oc-sd-ficha,.oc-sd-asa,.oc-sd-ver,.oc-sd-abrir,.oc-sd-capital{display:none!important}.oc-sd-barra,.oc-sd-hoja{position:static;transform:none;height:auto;margin:12px 0;box-shadow:none;border-radius:14px}.oc-sd-capitales{display:flex;flex-wrap:wrap;position:static;box-shadow:none;border:0}.oc-sd-cuerpo{overflow:visible}</style><p class="oc-note">El plano necesita JavaScript; aquí tienes la lista de las hermandades de ${esc(c.nombre)}.</p></noscript>
+${ex.extras.length ? `<template data-sd-plantilla="ex">${ex.body}</template>` : ''}
+<template data-sd-plantilla="ss">${ss.body}</template>`;
+  write(`en-la-calle/${c.slug}/index.html`, layout({ title: `En la calle: ${c.nombre}`, desc: `Las sedes de las hermandades de ${c.nombre} en el plano, la cuenta atrás para la Semana Santa y las salidas extraordinarias anunciadas.`, body, path: `en-la-calle/${c.slug}/`, active: 'capitales/', head: `<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}"><link rel="stylesheet" href="${u('assets/sedes.css')}?v=${HUELLA.sedescss}"><script src="${u('assets/plano.js')}?v=${HUELLA.plano}" defer></script><script src="${u('assets/sedes.js')}?v=${HUELLA.sedes}" defer></script>`, crumbs: [['Portada', u()], [c.nombre, capHref(c)], ['En la calle', '']] }));
+}
 function pageCalle(c) {
   const datos = datosCalle(c); if (!datos) return;
   CALLE_APP.set(c.slug, datos);
@@ -2570,23 +2661,20 @@ function pageCalle(c) {
   fs.mkdirSync(path.join(DIST, 'data', 'cunao', 'g'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'data', 'cunao', 'g', c.slug + '.json'), JSON.stringify(miniRutas(datos)));
   const N = madridNow(); const anio = (Date.UTC(N.y, N.m - 1, N.d) > easter(N.y) + 864e5) ? N.y + 1 : N.y; const P = easter(anio);
-  const fechas = {}; for (const sl of SLOTS) for (const d of sl.dias) fechas[d] = isoDay(P + sl.off * 864e5);
-  fechas['Viernes de Dolores'] = isoDay(P - 9 * 864e5); fechas['Sábado de Pasión'] = isoDay(P - 8 * 864e5);
-  // Fuera de temporada (site/data/temporada.json) no se enseñan los recorridos de la última Semana Santa: solo las extraordinarias vigentes
-  const FUERA = TEMPORADA.fuera, hoyC = isoDay(Date.UTC(N.y, N.m - 1, N.d));
-  const dias = FUERA ? [] : [...new Set(datos.hermandades.filter((h) => !h.x).map((h) => h.d))].sort((a, b) => dayIdx(a) - dayIdx(b));
-  // salidas extraordinarias y magnas: su propio grupo de pestañas, por fecha (calle.js apaga las ya celebradas)
-  const extras = datos.hermandades.filter((h) => h.x && (!FUERA || h.x.fecha >= hoyC)).sort((a, b) => a.x.fecha.localeCompare(b.x.fecha));
-  if (FUERA && !extras.length) {
-    const vacio = `<header class="oc-calle-head"><h1 class="oc-title">En la calle · ${esc(c.nombre)}</h1></header>
-<p class="oc-lead">Fuera de Semana Santa no se enseñan los recorridos de ${datos.anio}, y ahora mismo no hay ninguna salida extraordinaria anunciada en ${esc(c.nombre)}.</p>
-<p class="oc-calle-fuera">${tieneSedes(c.slug) ? `<a class="oc-btn" href="${u('')}#${c.slug}">Sus hermandades en el plano${icon('arrow')}</a> ` : ''}<a class="oc-btn is-quiet" href="${u('proxima-semana-santa/')}#${c.slug}">Semana Santa ${TEMPORADA.anio}</a></p>`;
-    write(`en-la-calle/${c.slug}/index.html`, layout({ title: `En la calle: ${c.nombre}`, desc: `Salidas extraordinarias y recorridos de las cofradías de ${c.nombre} en el plano.`, body: vacio, path: `en-la-calle/${c.slug}/`, active: 'capitales/', crumbs: [['Portada', u()], [c.nombre, capHref(c)], ['En la calle', '']] }));
-    return;
-  }
-  for (const h of extras) fechas[h.d] = h.x.fecha;
-  const tabExtra = (h) => `<button type="button" role="tab" aria-selected="false" class="is-extra" data-dia="${esc(h.d)}" data-fecha="${h.x.fecha}" title="${esc(h.x.titulo)}">${esc(h.d)}</button>`;
-  const body = `<header class="oc-calle-head"><h1 class="oc-title">En la calle · ${esc(c.nombre)}</h1><p class="oc-lead">${FUERA ? `Las salidas extraordinarias anunciadas en ${esc(c.nombre)}, sobre su plano: dónde va la cofradía a cada hora. Fuera de Semana Santa no se enseñan los recorridos de ${datos.anio}.` : `Dónde va cada cofradía, minuto a minuto, sobre el plano de ${esc(c.nombre)}. Elige jornada${extras.length ? ' o salida extraordinaria' : ''} y hora, o pulsa reproducir.`}</p></header>
+  const fechasSS = {}; for (const sl of SLOTS) for (const d of sl.dias) fechasSS[d] = isoDay(P + sl.off * 864e5);
+  fechasSS['Viernes de Dolores'] = isoDay(P - 9 * 864e5); fechasSS['Sábado de Pasión'] = isoDay(P - 8 * 864e5);
+  // En Semana Santa, el plano de recorridos, tal cual. Fuera, la pantalla de las sedes (pageSedes), que guarda este mismo plano en una
+  // <template> por si hace falta: el de las salidas extraordinarias vigentes (lo que antes era esta página fuera de temporada) y el de
+  // Semana Santa entero (para el reloj de prueba y por si la fecha llega antes que la compilación del día)
+  const FUERA_HOY = TEMPORADA.fuera, hoyC = isoDay(Date.UTC(N.y, N.m - 1, N.d));
+  const recorridos = (FUERA) => {
+    const fechas = { ...fechasSS };
+    const dias = FUERA ? [] : [...new Set(datos.hermandades.filter((h) => !h.x).map((h) => h.d))].sort((a, b) => dayIdx(a) - dayIdx(b));
+    // salidas extraordinarias y magnas: su propio grupo de pestañas, por fecha (calle.js apaga las ya celebradas)
+    const extras = datos.hermandades.filter((h) => h.x && (!FUERA || h.x.fecha >= hoyC)).sort((a, b) => a.x.fecha.localeCompare(b.x.fecha));
+    for (const h of extras) fechas[h.d] = h.x.fecha;
+    const tabExtra = (h) => `<button type="button" role="tab" aria-selected="false" class="is-extra" data-dia="${esc(h.d)}" data-fecha="${h.x.fecha}" title="${esc(h.x.titulo)}">${esc(h.d)}</button>`;
+    const body = `<header class="oc-calle-head"><h1 class="oc-title">En la calle · ${esc(c.nombre)}</h1><p class="oc-lead">${FUERA ? `Las salidas extraordinarias anunciadas en ${esc(c.nombre)}, sobre su plano: dónde va la cofradía a cada hora. Fuera de Semana Santa no se enseñan los recorridos de ${datos.anio}.` : `Dónde va cada cofradía, minuto a minuto, sobre el plano de ${esc(c.nombre)}. Elige jornada${extras.length ? ' o salida extraordinaria' : ''} y hora, o pulsa reproducir.`}</p></header>
 <section class="oc-calle" data-calle="${u('data/calle/' + c.slug + '.json')}" data-fechas='${esc(JSON.stringify(fechas))}' style="--c:${c.color};--c-plate:${fondoLegible(c.color)}">
   <div class="oc-calle-dias" role="tablist" aria-label="Jornada">${dias.map((d, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" data-dia="${esc(d)}">${esc(d)}</button>`).join('')}${extras.length ? `<span class="oc-calle-dias-sep" aria-hidden="true">Extraordinarias y magnas</span>${extras.map(tabExtra).join('')}` : ''}</div>
   <div class="oc-calle-mapa" data-mapa><svg class="oc-calle-svg" aria-label="Plano de ${esc(c.nombre)} con los recorridos" role="img"></svg>
@@ -2613,6 +2701,10 @@ function pageCalle(c) {
 </section>
 <p class="oc-note"${FUERA ? ' hidden' : ''}>Recorridos del último itinerario publicado (${datos.anio}: ${/^https?:\/\//.test(datos.fuente || '') ? `<a href="${esc(datos.fuente)}" target="_blank" rel="noopener nofollow">documento de la fuente</a>` : esc(datos.fuente)}). La posición es una <strong>estimación</strong> a partir de las horas de paso: el cortejo puede ir adelantado o retrasado. Cuando se publiquen los itinerarios de ${anio}, se actualizarán.</p>
 <noscript><p class="oc-note">El mapa necesita JavaScript. Consulta los horarios en la página de <a href="${capHref(c)}">la Semana Santa de ${esc(c.nombre)}</a>.</p></noscript>`;
+    return { extras, body };
+  };
+  if (FUERA_HOY) return pageSedes(c, datos, recorridos(true), recorridos(false));
+  const { body } = recorridos(false);
   write(`en-la-calle/${c.slug}/index.html`, layout({ title: `En la calle: recorridos de ${c.nombre}`, desc: `Mapa de los recorridos de las cofradías de ${c.nombre}, con la posición estimada de cada una a cada hora y cómo llegar.`, body, path: `en-la-calle/${c.slug}/`, active: 'capitales/', head: `<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}"><script src="${u('assets/calle.js')}?v=${HUELLA.calle}" defer></script>`, crumbs: [['Portada', u()], [c.nombre, capHref(c)], ['En la calle', '']] }));
 }
 

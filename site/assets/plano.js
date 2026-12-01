@@ -236,6 +236,7 @@
       var f = Z <= 1.6 ? 1 : Math.max(0.6, 1 - (Z - 1.6) * 0.07), Zs = Z * f;
       simbolos.forEach(function (s) { if (s.g.style.visibility !== 'hidden' && s.g.hasAttribute('transform')) s.g.setAttribute('transform', 'translate(' + s.x.toFixed(1) + ' ' + s.y.toFixed(1) + ') scale(' + Zs.toFixed(3) + ')'); });
       for (var k in marcas) { var t = marcas[k].getAttribute('transform'); if (t) marcas[k].setAttribute('transform', t.replace(/scale\([^)]*\)/, 'scale(' + Z.toFixed(3) + ')')); }
+      colocarYo();
       gE.style.display = 'none';
     }
     api.vista = function () { return { x: vb.x, y: vb.y, w: vb.w, h: vb.h }; };
@@ -288,6 +289,13 @@
     // ---- Sedes (fuera de temporada): un símbolo por hermandad en su templo (una espadaña) y otro en su casa hermandad (una fachada),
     // en el color de su hábito y con el hilo de oro de las catedrales de la portada. Si se pisan en pantalla, se juntan con su número.
     var gHilo = el('g', { 'class': 'oc-pl-hilos' }, mundo), gS = el('g', { 'class': 'oc-pl-sedes' }, capa), simbolos = [], alTocar = null, sel = '';
+    // «Dónde estoy» (solo lo usa assets/sedes.js): un punto a tamaño de pantalla, encima de las sedes
+    var gYo = el('g', { 'class': 'oc-pl-yo', 'aria-hidden': 'true' }, capa), yoP = null;
+    function colocarYo() { if (yoP) gYo.setAttribute('transform', 'translate(' + yoP[0].toFixed(1) + ' ' + yoP[1].toFixed(1) + ') scale(' + Z.toFixed(3) + ')'); }
+    api.yo = function (x, y) {
+      yoP = x == null ? null : [x, y]; gYo.textContent = '';
+      if (yoP) { el('circle', { 'class': 'oc-pl-yo-halo', r: '17' }, gYo); el('circle', { 'class': 'oc-pl-yo-punto', r: '7' }, gYo); colocarYo(); }
+    };
     var ESPADANA = 'M-10 0V-17Q-10 -25 0 -29Q10 -25 10 -17V0Z', CAMPANA = 'M-3.6 -11V-16.5a3.6 3.6 0 0 1 7.2 0V-11Z', CRUZ = 'M0 -29V-36M-3 -33.2H3';
     var FACHADA = 'M-9 0V-14L0 -21L9 -14V0Z', PUERTA = 'M-2.6 0V-5.6a2.6 2.6 0 0 1 5.2 0V0', BALCON = 'M-6 -10.5H6';
     api.ponerSedes = function (lista, fn) {
@@ -335,6 +343,7 @@
       simbolos.forEach(function (s) { s.g.classList.toggle('is-sel', s.h.s === sel); });
       var h = simbolos.filter(function (s) { return s.h.s === sel; })[0]; h = h && h.h;
       if (h && h.tp && h.cs) el('path', { 'class': 'oc-pl-hilo-sede', d: 'M' + h.tp[0] + ' ' + h.tp[1] + 'L' + h.cs[0] + ' ' + h.cs[1] }, gHilo);
+      if (o.pantalla) colocarSedes();
     };
     // Para el vuelo de la portada (site.js lleva la cámara fotograma a fotograma): fija el encuadre sin animación; con «volando»,
     // solo las calles principales y sin rótulos, como en el vuelo propio
@@ -389,6 +398,8 @@
         if (g) g.push(s); else grupos.push([s]);
       });
       grupos.forEach(function (gr) {
+        // a pantalla completa (sedes.js), la elegida da la cara por su grupo: así se ve, en oro, dónde está
+        if (o.pantalla && sel) { var ks = -1; gr.forEach(function (q, i) { if (ks < 0 && q.h.s === sel) ks = i; }); if (ks > 0) gr.unshift(gr.splice(ks, 1)[0]); }
         var r = gr[0], n = 0, v = {}, nombres = []; gr.forEach(function (q) { if (!v[q.h.s]) { v[q.h.s] = 1; n++; nombres.push(q.h.n); } });
         gr.forEach(function (q, i) { q.miembros = gr; q.g.style.visibility = i ? 'hidden' : ''; });
         r.g.setAttribute('transform', 'translate(' + r.x.toFixed(1) + ' ' + r.y.toFixed(1) + ') scale(' + Zs.toFixed(3) + ')');
@@ -415,7 +426,7 @@
       });
     }
     function colocar() {
-      colocarEtiquetas(); colocarSedes();
+      colocarEtiquetas(); colocarSedes(); colocarYo();
       var ms = [];
       hs.forEach(function (h) { var p = enTramo(ruta(h), T), g = marcas[h.s]; if (g && p) ms.push({ g: g, x: p.x, y: p.y }); });
       var R = 44 * Z; // si dos medallones se pisan en pantalla, se separan
@@ -466,9 +477,29 @@
       var w = wLim(vb.w * f), wx = vb.x + px * Z, wy = vb.y + py * Z, k = w / vb.w;
       api.volar({ x: wx - (wx - vb.x) * k, y: wy - (wy - vb.y) * k, w: w }, ms);
     }
-    var aviso = document.createElement('div'); host.appendChild(aviso); aviso.className = 'oc-pl-aviso'; aviso.setAttribute('role', 'status'); aviso.textContent = 'Usa dos dedos para mover y ampliar el plano';
-    var gesto = null, toque = null, ultimo = null, tAviso = 0;
+    var aviso = document.createElement('div'); host.appendChild(aviso); aviso.className = 'oc-pl-aviso'; aviso.setAttribute('role', 'status'); aviso.textContent = o.pantalla ? '' : 'Usa dos dedos para mover y ampliar el plano';
+    var gesto = null, toque = null, ultimo = null, tAviso = 0, inercia = 0;
+    // o.pantalla («En la calle» fuera de Semana Santa, assets/sedes.js): el plano ocupa la pantalla y la página no se desplaza, así
+    // que un dedo arrastra el plano (con algo de inercia al soltar, salvo con «reducir movimiento») y la rueda amplía sin Ctrl.
+    // Sin esa opción (la portada), todo sigue como antes: un dedo baja por la página.
+    function arrastreDedo(e) {
+      var t = e.touches[0];
+      if (!toque.pan) {
+        if (Math.hypot(t.clientX - toque.x, t.clientY - toque.y) < 8) return;
+        toque.pan = { x: t.clientX, y: t.clientY, t: performance.now(), vx: 0, vy: 0 }; toque.movido = true; cancelAnimationFrame(anim); cancelAnimationFrame(inercia); base.classList.remove('is-volando'); svg.classList.add('is-arrastrando');
+      }
+      e.preventDefault();
+      var ahora = performance.now(), dx = t.clientX - toque.pan.x, dy = t.clientY - toque.pan.y, dt = Math.max(1, ahora - toque.pan.t);
+      vb.x -= dx * Z; vb.y -= dy * Z; toque.pan = { x: t.clientX, y: t.clientY, t: ahora, vx: dx / dt, vy: dy / dt }; mover();
+    }
+    function soltarDedo(pan) {
+      svg.classList.remove('is-arrastrando'); finArr = performance.now();
+      if (calm || performance.now() - pan.t > 80) return;
+      var vx = pan.vx * 16, vy = pan.vy * 16; if (Math.hypot(vx, vy) < 2) return;
+      (function des() { vx *= 0.92; vy *= 0.92; vb.x -= vx * Z; vb.y -= vy * Z; mover(); if (Math.hypot(vx, vy) > 0.3) inercia = requestAnimationFrame(des); })();
+    }
     svg.addEventListener('touchstart', function (e) {
+      if (o.pantalla) cancelAnimationFrame(inercia);
       if (e.touches.length === 2) {
         e.preventDefault(); cancelAnimationFrame(anim); base.classList.remove('is-volando'); toque = null;
         var a = e.touches[0], b = e.touches[1], r = host.getBoundingClientRect();
@@ -484,6 +515,7 @@
         vb.x = gesto.x + gesto.mx * gesto.Z - mx * z; vb.y = gesto.y + gesto.my * gesto.Z - my * z; vb.w = w; mover();
         return;
       }
+      if (toque && e.touches.length === 1 && o.pantalla) { arrastreDedo(e); return; }
       if (toque && e.touches.length === 1) {
         var dx = e.touches[0].clientX - toque.x, dy = e.touches[0].clientY - toque.y;
         if (Math.hypot(dx, dy) > 10) toque.movido = true;
@@ -494,6 +526,7 @@
     svg.addEventListener('touchend', function (e) {
       if (gesto && e.touches.length < 2) { gesto = null; finArr = performance.now(); return; }
       if (!toque || e.touches.length) return;
+      if (toque.pan) { var pan = toque.pan; toque = null; ultimo = null; soltarDedo(pan); return; }
       var p = e.changedTouches[0], ahora = performance.now(), tap = !toque.movido && ahora - toque.t < 300; toque = null;
       if (!tap) { ultimo = null; return; }
       // doble toque: acerca alrededor del dedo (y no abre lo que haya debajo)
@@ -505,8 +538,10 @@
     svg.addEventListener('touchcancel', function () { gesto = null; toque = null; });
     // en el ordenador: pellizco del panel táctil (llega como rueda con Ctrl) y Ctrl + rueda amplían donde está el puntero
     svg.addEventListener('wheel', function (e) {
-      if (!e.ctrlKey) return; e.preventDefault(); cancelAnimationFrame(anim); var r = host.getBoundingClientRect();
-      var w = wLim(vb.w * Math.exp(Math.max(-1, Math.min(1, e.deltaY * 0.01)))), wx = vb.x + (e.clientX - r.left) * Z, wy = vb.y + (e.clientY - r.top) * Z, k = w / vb.w;
+      if (!e.ctrlKey && !o.pantalla) return; e.preventDefault(); cancelAnimationFrame(anim); cancelAnimationFrame(inercia); var r = host.getBoundingClientRect();
+      // la rueda del ratón sin Ctrl (solo con o.pantalla) da saltos de 100: más suave que el pellizco del panel táctil
+      var d = e.ctrlKey ? e.deltaY : e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY, f = e.ctrlKey ? 0.01 : 0.002;
+      var w = wLim(vb.w * Math.exp(Math.max(-1, Math.min(1, d * f)))), wx = vb.x + (e.clientX - r.left) * Z, wy = vb.y + (e.clientY - r.top) * Z, k = w / vb.w;
       vb.x = wx - (wx - vb.x) * k; vb.y = wy - (wy - vb.y) * k; vb.w = w; mover();
     }, { passive: false });
     svg.addEventListener('dblclick', function (e) { var r = host.getBoundingClientRect(); zoomEn(e.shiftKey ? 2 : 0.5, e.clientX - r.left, e.clientY - r.top, 320); });

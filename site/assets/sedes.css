@@ -1,0 +1,252 @@
+/* Ocho Capitales · «En la calle» fuera de Semana Santa: el plano de las sedes (rediseño del 1-dic-2026, opción A con retoques;
+   EQUIPO/REDISENO-PLANO-SEDES.md). Lo escribe build.mjs (pageSedes) y lo mueve assets/sedes.js con assets/plano.js.
+   El plano es siempre terciopelo (como «En la calle» en Semana Santa); la barra, la columna del pulgar y las hojas siguen el tema
+   claro u oscuro de la web. Letra en rem (crece con la letra grande del navegador), 16 de cuerpo y nada por debajo de 12. */
+
+/* ---- la pantalla: entre la cabecera y la barra de abajo, sin desplazar la página (en el iPhone, la hoja no pelea con el scroll) ---- */
+html:has(.oc-sd), html:has(.oc-sd) body { overflow: hidden; overscroll-behavior: none; }
+html:has(.oc-sd) { scrollbar-gutter: auto; } /* sin hueco de barra de desplazamiento a la derecha del plano */
+html:has(.oc-sd) .oc-footer, html:has(.oc-sd) .oc-crumbs, html:has(.oc-sd) .oc-arriba { display: none !important; }
+/* erCuñao se esconde con el plano a la vista, como en la ciudad de la portada (.oc-en-ciudad) */
+html:has(.oc-sd) .oc-cunao-btn { display: none !important; }
+.oc-sd {
+  --sd-plegada: 176px; --sd-visible: var(--sd-plegada); --sd-barra-b: 80px;
+  --sd-terciopelo: #1c0e2a; --sd-hoja-t: 320ms;
+  position: fixed; z-index: 20; left: 0; right: 0;
+  top: var(--sd-top, calc(var(--header-h) + 1px + env(safe-area-inset-top)));
+  bottom: var(--sd-bot, calc(var(--tabbar-h) + env(safe-area-inset-bottom)));
+  /* clip y no hidden: así nada (el foco, el teclado de Safari) puede desplazar la pantalla por dentro */
+  overflow: hidden; overflow: clip; contain: layout paint; color: var(--ink); font-family: var(--sans);
+  background: radial-gradient(120% 90% at 30% 0%, #3a1a52, #1a0b26 70%);
+}
+.oc-sd button { font: inherit; color: inherit; }
+
+/* ---- el plano: siempre terciopelo; sus piezas leen los tonos del modo oscuro también con la web en claro ---- */
+.oc-sd-mapa { position: absolute; inset: 0; z-index: 0; --ink: #f4eff9; --bg: #14081d; --gold: #d9b560; --gold-ink: #e0c27a; --focus: #e2c47a; }
+.oc-sd .oc-pl-svg { touch-action: none; }
+.oc-sd .oc-pl-calles { stroke: rgb(226 212 246 / .32); stroke-width: 1.25; }
+.oc-sd .oc-pl-princ { stroke: rgb(242 230 255 / .56); stroke-width: 2.8; }
+.oc-sd .oc-c-agua { fill: rgb(78 120 200 / .46); }
+.oc-sd .oc-c-costa { stroke: rgb(160 192 246 / .75); }
+.oc-sd .oc-c-parque { fill: rgb(104 168 116 / .3); }
+.oc-sd .oc-c-plaza { fill: rgb(226 210 248 / .18); stroke: rgb(226 210 248 / .3); }
+.oc-sd .oc-pl-sede-nom { font-size: 12px; }
+.oc-pl-yo-halo { fill: rgb(120 170 255 / .22); stroke: rgb(160 196 255 / .55); stroke-width: 1px; }
+.oc-pl-yo-punto { fill: #5b9cff; stroke: #fff; stroke-width: 2.5px; }
+
+/* chip «+N más lejos» (plano.js): bajo la barra, 44 px de alto */
+.oc-sd .oc-pl-mas { top: calc(var(--sd-barra-b) + 8px); left: max(12px, env(safe-area-inset-left)); min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(240 215 156 / .55); background: rgb(30 16 48 / .94); color: #f0d79c; font: 600 .9375rem/1 var(--sans); box-shadow: 0 12px 26px -16px rgb(0 0 0 / .9); }
+.oc-sd .oc-pl-mas::before { inset: 0; }
+/* con la hoja desplegada el plano es una franja: el chip se va y deja sitio a la atribución */
+.oc-sd[data-estado="desplegada"] .oc-pl-mas { display: none; }
+@media (min-width: 900px) { .oc-sd[data-estado="desplegada"] .oc-pl-mas:not([hidden]) { display: block; } }
+/* la sede elegida dentro de un grupo: el número, en oro */
+.oc-sd .oc-pl-sede.is-grupo.is-sel .oc-pl-sede-n circle { fill: #e8c97a; stroke: #fff; stroke-width: 2.5px; }
+.oc-sd .oc-pl-sede.is-grupo.is-sel .oc-pl-sede-n text { fill: #1c0e2a; }
+/* atribución de OpenStreetMap: siempre a la vista, abajo a la izquierda y pegada a la hoja; el enlace tiene 44 px de zona táctil */
+.oc-sd .oc-pl-osm { top: auto; right: auto; left: max(10px, env(safe-area-inset-left)); bottom: 8px; translate: 0 calc(-1 * var(--sd-visible)); padding: 3px 10px; border-radius: 999px; background: rgb(20 8 29 / .84); color: #ded4ea; font: 400 .75rem/1.35 var(--sans); pointer-events: auto; transition: translate var(--sd-hoja-t) var(--ease-drawer); }
+.oc-sd .oc-pl-osm a { display: inline-block; padding-block: 14px; margin-block: -14px; text-decoration-color: rgb(222 212 234 / .6); }
+.oc-sd .oc-pl-osm a:focus-visible { outline: 3px solid #e2c47a; outline-offset: 1px; }
+
+/* ---- barra de arriba, fina: volver, «EN LA CALLE» en oro y la capital, que es el selector ---- */
+.oc-sd-barra { position: absolute; z-index: 7; top: 10px; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 2px; min-height: 60px; padding: 4px 6px 4px 4px; border-radius: 30px; background: color-mix(in srgb, var(--surface) 95%, transparent); border: 1px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgb(0 0 0 / .9); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+@media (prefers-reduced-transparency: reduce) { .oc-sd-barra { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.oc-sd-volver { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; color: var(--ink); }
+.oc-sd-volver .oc-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.oc-sd-tit { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 2px 0; }
+.oc-sd-kicker { margin: 0; font: 600 .75rem/1.15 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
+.oc-sd-capital { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -4px 0 -6px; padding: 0 6px 0 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.oc-sd-capital > span:first-of-type { font: 400 2rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; color: var(--ink); }
+.oc-sd-capital i, .oc-sd-capitales i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--gold); }
+.oc-sd-capital svg { width: 13px; height: 9px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate 200ms var(--ease-out); }
+.oc-sd-capital[aria-expanded="true"] svg { rotate: 180deg; }
+.oc-sd-capital:focus-visible, .oc-sd-volver:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+/* el selector: las capitales con plano, cada una con su punto de color */
+.oc-sd-capitales { position: absolute; top: calc(100% + 8px); left: 48px; z-index: 8; display: none; min-width: 220px; margin: 0; padding: 6px; list-style: none; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); }
+.oc-sd-capitales.is-on { display: grid; max-height: min(420px, calc(100dvh - 180px)); overflow-y: auto; overscroll-behavior: contain; }
+.oc-sd-capitales a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: var(--ink); font: 500 1rem/1.2 var(--sans); text-decoration: none; }
+.oc-sd-capitales a[aria-current] { background: var(--primary-soft); font-weight: 700; }
+@media (hover: hover) { .oc-sd-capitales a:hover { background: var(--surface-2); } }
+
+/* ---- columna del pulgar: una sola pieza, botones de 48 px; pegada a la hoja ---- */
+.oc-sd-pulgar { position: absolute; z-index: 5; right: max(12px, env(safe-area-inset-right)); bottom: 12px; display: flex; flex-direction: column; width: 48px; border-radius: 24px; overflow: hidden; background: color-mix(in srgb, var(--surface) 95%, transparent); border: 1px solid var(--line-strong); box-shadow: 0 12px 26px -16px rgb(0 0 0 / .9); translate: 0 calc(-1 * var(--sd-visible)); transition: translate var(--sd-hoja-t) var(--ease-drawer), opacity 160ms var(--ease-out), visibility 0s; }
+.oc-sd-pulgar button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.oc-sd-pulgar button + button { border-top: 1px solid var(--line); }
+.oc-sd-pulgar button > span { font: 500 1.5rem/1 var(--sans); }
+.oc-sd-pulgar [data-sd-ley] > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.8px solid currentColor; font: 700 .875rem/1 Georgia, serif; font-style: italic; }
+.oc-sd-pulgar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.oc-sd-pulgar button:active { background: var(--surface-2); }
+.oc-sd-pulgar button[aria-expanded="true"] { color: var(--gold-ink); }
+.oc-sd-pulgar button[aria-busy="true"] svg { opacity: .5; }
+.oc-sd-pulgar button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 22px; }
+.oc-sd.sin-pulgar .oc-sd-pulgar { opacity: 0; visibility: hidden; transition: translate var(--sd-hoja-t) var(--ease-drawer), opacity 160ms var(--ease-out), visibility 0s 160ms; }
+
+/* «Cómo leer el plano», detrás de la «i»: filas de letra 16. Va por encima de la atribución (40 px), que se ve siempre; si no
+   cabe entre la barra y la hoja (letra grande, pantallas bajas), se desliza por dentro */
+.oc-sd-ley { position: absolute; z-index: 10; right: calc(max(12px, env(safe-area-inset-right)) + 58px); bottom: 40px; width: min(300px, calc(100% - 96px)); max-height: calc(100% - var(--sd-visible) - var(--sd-barra-b) - 52px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); translate: 0 calc(-1 * var(--sd-visible)); }
+.oc-sd-ley[hidden] { display: none; }
+.oc-sd-ley-t { margin: 0 0 6px; font: 600 .75rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+.oc-sd-ley ul { margin: 0; padding: 0; list-style: none; }
+.oc-sd-ley li { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 12px; min-height: 44px; padding: 4px 0; font: 400 1rem/1.3 var(--sans); }
+.oc-sd-ley li + li { border-top: 1px solid var(--line); }
+.oc-sd-ley svg { width: 22px; height: 30px; justify-self: center; overflow: visible; }
+.oc-sd-ley-esp { fill: var(--c); stroke: #c9a14a; stroke-width: 1.5px; stroke-linejoin: round; }
+.oc-sd-ley-cruz { fill: none; stroke: #c9a14a; stroke-width: 1.5px; stroke-linecap: round; }
+.oc-sd-ley-casa { fill: #f4ecdc; stroke: var(--c); stroke-width: 2.2px; stroke-linejoin: round; }
+.oc-sd-ley-n { display: inline-grid; place-items: center; justify-self: center; width: 26px; height: 26px; border-radius: 50%; background: #1c0e2a; border: 2px solid #c9a14a; color: #f6e2a8; font: 700 .8125rem/1 var(--sans); font-style: normal; }
+.oc-sd-ley-col { display: flex; justify-self: center; }
+.oc-sd-ley-col i { width: 14px; height: 14px; margin-left: -4px; border-radius: 50%; box-shadow: 0 0 0 1.5px #c9a14a; }
+.oc-sd-ley-col i:first-child { margin-left: 0; }
+
+/* aviso breve («Estás aquí», «Estás fuera del plano…») */
+.oc-sd-aviso { position: absolute; z-index: 11; top: calc(var(--sd-barra-b) + 8px); left: 50%; max-width: calc(100% - 32px); margin: 0; padding: 10px 14px; border-radius: 12px; background: rgb(20 8 30 / .94); color: #fff; font: 500 .9375rem/1.35 var(--sans); text-align: center; translate: -50% 0; opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-out); }
+.oc-sd-aviso.is-on { opacity: 1; }
+
+/* ---- la hoja: dos alturas. Plegada asoma su cabecera; desplegada llega hasta poco debajo de la barra ---- */
+.oc-sd-hoja { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: calc(100% - var(--sd-barra-b) - 64px); display: flex; flex-direction: column; background: var(--surface); border-radius: 22px 22px 0 0; border-top: 1px solid rgb(201 161 74 / .4); box-shadow: 0 -14px 34px -12px rgb(0 0 0 / .6); translate: 0 calc(100% - var(--sd-plegada)); transition: translate var(--sd-hoja-t) var(--ease-drawer), visibility 0s; will-change: translate; }
+.oc-sd[data-estado="desplegada"] .oc-sd-hoja { translate: none; }
+.oc-sd[data-estado="sede"] .oc-sd-hoja { translate: 0 100%; visibility: hidden; transition: translate 200ms var(--ease-drawer), visibility 0s 200ms; }
+.oc-sd-tirador { flex: none; position: relative; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.oc-sd.is-arrastrando .oc-sd-tirador, .oc-sd.is-arrastrando .oc-sd-ficha-cab { cursor: grabbing; }
+.oc-sd-asa { display: block; width: 38px; height: 5px; margin: 9px auto 10px; border-radius: 3px; background: var(--line-strong); }
+/* salida extraordinaria anunciada: una fila en oro encima de la cuenta atrás (si no hay ninguna, no se dice nada) */
+.oc-sd-extras { display: grid; gap: 8px; margin-bottom: 12px; }
+.oc-sd-extras[hidden], .oc-sd-extra[hidden] { display: none; }
+.oc-sd-extra { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px 8px 16px; border-radius: 14px; background: var(--gold); color: #1b1024; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.oc-sd-extra-t { flex: 1; min-width: 0; display: grid; }
+.oc-sd-extra small { font: 700 .75rem/1.25 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.oc-sd-extra strong { font: 700 1rem/1.3 var(--sans); }
+.oc-sd-extra time { font: 500 .875rem/1.3 var(--sans); }
+.oc-sd-extra time::first-letter { text-transform: uppercase; }
+.oc-sd-extra .oc-sd-chev { stroke: #1b1024; }
+.oc-sd-extra:active { scale: .985; }
+.oc-sd-extra:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* cabecera: cuenta atrás en positivo y las cifras de la capital; entera se toca y despliega la hoja */
+.oc-sd-cab { position: relative; padding-bottom: 14px; }
+.oc-sd-cuenta { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; margin: 0; }
+.oc-sd-dias { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; height: 66px; padding: 0 8px; border-radius: 14px; background: #2b1140; border: 1px solid rgb(232 201 122 / .6); }
+.oc-sd-dias b { font: 400 2.5rem/.9 var(--display); color: #e8c97a; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.oc-sd-dias small { margin-top: 2px; font: 600 .75rem/1.15 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #e0c27a; }
+.oc-sd-cuenta.is-palabra .oc-sd-dias b { font-size: 1.75rem; }
+.oc-sd-vuelven { min-width: 0; }
+.oc-sd-vuelven strong { display: block; font: 600 1.0625rem/1.3 var(--sans); }
+.oc-sd-vuelven span { display: block; margin-top: 2px; font: 400 .9375rem/1.3 var(--sans); color: var(--muted); }
+.oc-sd-corta { display: none; grid-column: 1 / -1; font: 600 1rem/1.35 var(--sans); }
+.oc-sd-cifras { margin: 12px 0 0; padding: 12px 136px 0 0; border-top: 1px solid var(--line); min-height: 44px; font: 400 1rem/1.3 var(--sans); }
+.oc-sd-cifra { display: block; font-weight: 600; }
+.oc-sd-faltan { display: block; margin-top: 2px; font-size: .9375rem; color: var(--muted); }
+.oc-sd-punto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.oc-sd-ver { position: absolute; right: 0; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 16px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-strong); font: 600 .9375rem/1 var(--sans); white-space: nowrap; pointer-events: none; }
+.oc-sd-ver svg { width: 13px; height: 9px; fill: none; stroke: var(--gold-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate 200ms var(--ease-out); }
+.oc-sd[data-estado="desplegada"] .oc-sd-ver svg { rotate: 180deg; }
+.oc-sd-abrir { position: absolute; z-index: 1; inset: -24px -16px 0; border: 0; border-radius: 18px 18px 0 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.oc-sd-extras + .oc-sd-cab .oc-sd-abrir { top: 0; }
+.oc-sd-abrir:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
+/* letra grande (1,3 o más) o pantalla muy estrecha: la cuenta atrás en una línea; si no cabe, crece en alto, nunca se corta */
+.oc-sd.is-letra-grande .oc-sd-dias, .oc-sd.is-letra-grande .oc-sd-vuelven { display: none; }
+.oc-sd.is-letra-grande .oc-sd-corta { display: block; }
+.oc-sd.is-letra-grande .oc-sd-cifras { padding-right: 0; padding-bottom: 56px; }
+@media (max-width: 340px) {
+  .oc-sd .oc-sd-dias, .oc-sd .oc-sd-vuelven { display: none; }
+  .oc-sd .oc-sd-corta { display: block; }
+  .oc-sd .oc-sd-cifras { padding-right: 0; padding-bottom: 56px; }
+}
+
+/* desplegada: el buscador, «Semana Santa <año> ›» y la lista */
+.oc-sd-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left)); }
+.oc-sd-buscar { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--field-line, var(--line-strong)); }
+.oc-sd-buscar:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.oc-sd-buscar svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
+.oc-sd-buscar input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; background: transparent; color: var(--ink); font: 400 1rem/1.2 var(--sans); outline: none; -webkit-appearance: none; appearance: none; }
+.oc-sd-buscar input::placeholder { color: var(--muted); opacity: 1; }
+.oc-sd-ss { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; margin-top: 6px; border-bottom: 1px solid var(--line); color: var(--primary); font: 600 1rem/1.3 var(--sans); text-decoration: none; }
+.oc-sd-ss:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.oc-sd-chev { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.oc-sd-ss .oc-sd-chev { stroke: currentColor; }
+.oc-sd-lista { margin: 0; padding: 0; list-style: none; }
+.oc-sd-lista li[hidden] { display: none; }
+.oc-sd-fila { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.oc-sd-fila:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 10px; }
+@media (hover: hover) { .oc-sd-fila:hover strong { text-decoration: underline; text-underline-offset: 3px; } }
+.oc-sd-fila:active { background: var(--surface-2); }
+.oc-sd-med { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #2b1140; box-shadow: 0 0 0 2px var(--gold); color: transparent; }
+.oc-sd-fila-t { min-width: 0; display: grid; gap: 2px; }
+.oc-sd-fila-t strong { font: 600 1rem/1.3 var(--sans); overflow-wrap: anywhere; }
+.oc-sd-fila-t span { font: 400 .875rem/1.35 var(--sans); color: var(--muted); }
+.oc-sd-fila-t em { font-style: normal; color: var(--gold-ink); }
+.oc-sd-nada { margin: 16px 0; color: var(--muted); font-size: 1rem; }
+
+/* ---- hoja de sede: sustituye a la de la lista (no se monta encima). Hasta el 62 % de alto y el plano sigue a la vista ---- */
+.oc-sd-ficha { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 62%; display: flex; flex-direction: column; background: var(--surface); border-radius: 22px 22px 0 0; border-top: 1px solid rgb(201 161 74 / .4); box-shadow: 0 -14px 34px -12px rgb(0 0 0 / .6); translate: 0 100%; visibility: hidden; transition: translate 200ms var(--ease-drawer), visibility 0s 200ms; }
+.oc-sd[data-estado="sede"] .oc-sd-ficha { translate: none; visibility: visible; transition: translate 340ms var(--ease-drawer), visibility 0s; }
+.oc-sd-ficha-cab { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 0 max(8px, env(safe-area-inset-right)) 4px max(16px, env(safe-area-inset-left)); touch-action: none; cursor: grab; }
+.oc-sd-ficha-cab .oc-sd-asa { grid-column: 1 / -1; margin-bottom: 0; }
+.oc-sd-ficha-t { margin: 0; font: 600 1.25rem/1.25 var(--sans); overflow-wrap: anywhere; }
+.oc-sd-ficha-t:focus { outline: none; }
+.oc-sd-ficha-t:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.oc-sd-ficha-cab .oc-iconbtn { width: 48px; height: 48px; border-radius: 50%; }
+.oc-sd-ficha-cab .oc-iconbtn .oc-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.oc-sd-ficha-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: grid; align-content: start; gap: 14px; padding: 8px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+/* «Ver su ficha», siempre a la vista: su franja se queda al pie (opaca y a todo lo ancho) mientras se desliza el contenido */
+.oc-sd-ficha-pie { position: sticky; bottom: 0; z-index: 1; margin: 0 calc(-1 * max(16px, env(safe-area-inset-right))) 0 calc(-1 * max(16px, env(safe-area-inset-left))); padding: 10px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left)); background: var(--surface); box-shadow: 0 -14px 14px -4px var(--surface); }
+.oc-sd-ficha-pie .oc-btn { width: 100%; border-radius: 999px; }
+.oc-sd-ficha-cuerpo > .oc-sede-fuente { padding-bottom: 16px; }
+.oc-sd-ficha-cuerpo .oc-sede-dip img, .oc-sd-ficha-cuerpo .oc-sede-foto.is-naz { max-height: 30vh; }
+.oc-sd-ficha-cuerpo .oc-sede-dip img { aspect-ratio: 1; }
+.oc-sd-ficha-cuerpo .oc-sede-dip.is-uno img { aspect-ratio: 16 / 9; }
+.oc-sd-ficha-cuerpo .oc-sede-foto.is-naz { object-fit: contain; }
+.oc-sd-ficha-cuerpo .oc-sede-datos dt { font-size: .875rem; }
+.oc-sd-ficha-cuerpo .oc-sede-datos dd { font-size: 1rem; }
+.oc-sd-habito { flex: none; width: 22px; height: 8px; border-radius: 4px; background: var(--hc); box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
+.oc-sd-ficha-cuerpo .oc-sede-lista button { font-size: 1rem; }
+.oc-sd-ficha-cuerpo .oc-sede-lista small { font-size: .875rem; }
+
+/* arrastrando: sin transiciones, todo sigue al dedo */
+.oc-sd.is-arrastrando .oc-sd-hoja, .oc-sd.is-arrastrando .oc-sd-ficha, .oc-sd.is-arrastrando .oc-pl-osm, .oc-sd.is-arrastrando .oc-sd-pulgar, .oc-sd.is-arrastrando .oc-sd-ley { transition: none; }
+
+/* ---- tableta (600–899 px): la hoja es una tarjeta a la izquierda y el plano se ve a su derecha; la columna se queda abajo ---- */
+@media (min-width: 600px) and (max-width: 899px) {
+  .oc-sd-barra { right: auto; width: min(440px, calc(100% - 24px)); }
+  .oc-sd-hoja, .oc-sd-ficha { left: max(12px, env(safe-area-inset-left)); right: auto; width: min(440px, calc(100% - 24px)); border: 1px solid var(--line-strong); border-bottom: 0; }
+  .oc-sd-pulgar, .oc-sd-ley { translate: none; }
+  .oc-sd-ley { max-height: calc(100% - 60px); }
+  .oc-sd .oc-pl-osm { left: auto; right: calc(max(12px, env(safe-area-inset-right)) + 60px); translate: none; }
+}
+
+/* ---- ordenador (900 px o más): la hoja es un panel fijo a la izquierda, con lo mismo y en el mismo orden; el plano, el resto.
+   También el móvil en horizontal (poca altura): ahí no caben las dos alturas de la hoja ---- */
+@media (min-width: 900px), (min-width: 600px) and (max-height: 520px) {
+  .oc-sd { --sd-panel: clamp(360px, 30vw, 440px); --sd-visible: 0px; }
+  .oc-sd-mapa { left: var(--sd-panel); }
+  .oc-sd-barra { top: 0; left: 0; right: auto; width: var(--sd-panel); min-height: 76px; padding: 8px 12px 8px 8px; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .oc-sd-hoja, .oc-sd-ficha { top: 76px; left: 0; right: auto; bottom: 0; width: var(--sd-panel); height: auto; max-height: none; border-radius: 0; border: 0; border-right: 1px solid var(--line); box-shadow: none; translate: none; transition: none; }
+  .oc-sd[data-estado] .oc-sd-hoja { translate: none; }
+  .oc-sd[data-estado="sede"] .oc-sd-hoja { visibility: hidden; transition: none; }
+  .oc-sd-ficha { translate: none; transition: none; }
+  .oc-sd[data-estado="sede"] .oc-sd-ficha { transition: none; }
+  .oc-sd-tirador { padding-top: 16px; touch-action: auto; cursor: auto; }
+  .oc-sd-asa, .oc-sd-ver, .oc-sd-abrir, .oc-sd-ficha-cab .oc-sd-asa { display: none; }
+  .oc-sd-cifras { padding-right: 0; }
+  .oc-sd-ficha-cab { padding-top: 12px; touch-action: auto; cursor: auto; }
+  .oc-sd-cuerpo { padding-bottom: 24px; }
+  .oc-sd-pulgar { right: 16px; bottom: 16px; translate: none; }
+  .oc-sd-ley { right: 80px; bottom: 44px; max-height: calc(100% - 60px); translate: none; }
+  .oc-sd .oc-pl-mas { top: 16px; left: 16px; }
+  .oc-sd .oc-pl-osm { left: 12px; right: auto; bottom: 10px; translate: none; }
+  .oc-sd-aviso { top: 16px; left: calc(var(--sd-panel) + (100% - var(--sd-panel)) / 2); }
+  .oc-sd-capitales { left: 56px; }
+}
+/* móvil en horizontal: el panel entero se desliza (la cuenta atrás no deja sitio a la lista) */
+@media (min-width: 600px) and (max-height: 520px) {
+  .oc-sd-hoja { overflow-y: auto; overscroll-behavior: contain; }
+  .oc-sd-cuerpo { flex: none; overflow: visible; }
+  .oc-sd-barra { min-height: 64px; }
+  .oc-sd-hoja, .oc-sd-ficha { top: 64px; }
+  .oc-sd-dias { height: 56px; }
+}
+
+/* ---- «reducir movimiento»: sin animaciones de la hoja ---- */
+@media (prefers-reduced-motion: reduce) {
+  .oc-sd-hoja, .oc-sd[data-estado] .oc-sd-hoja, .oc-sd-ficha, .oc-sd[data-estado="sede"] .oc-sd-ficha, .oc-sd .oc-pl-osm, .oc-sd-pulgar, .oc-sd.sin-pulgar .oc-sd-pulgar, .oc-sd-ver svg, .oc-sd-capital svg, .oc-sd-aviso { transition: none; }
+  .oc-sd-extra:active { scale: none; }
+}
