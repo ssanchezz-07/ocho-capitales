@@ -2638,6 +2638,26 @@ function datosCunao() {
   const iIdx = new Map(D.imagineros.map((i, k) => [i.slug, k]));
   const hhmm = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(t || ''); return m ? m[1].padStart(2, '0') + ':' + m[2] : ''; };
   const lugarOk = (s) => /[a-záéíóúñ]{3}/i.test(s || '') && !/^(.)\1+$/.test(s);
+  // El itinerario oficial calle a calle de cada hermandad, donde lo hay (Huelva: el del Consejo de Hermandades, en
+  // tools/itinerarios/huelva-2026-consejo.json): itiOficial(ciudad, slug) da una función que dice si nombra un sitio del programa. Se
+  // empareja como en enrutar.mjs: por el núcleo del nombre (sin «Calle», «Plaza»…), cada parte de «Rascón/Bocas» por separado, con
+  // los alias de «El Llamador» (alias-calles-<ciudad>.json: «Hernán Crtés») y los del Consejo que OSM escribe de otra manera.
+  const OFICIAL_CIUDAD = { huelva: 'huelva-2026-consejo.json' }, ALIAS_OFI = { 'obispo garcia la higuera': 'obispo garcia lahiguera', 'camarada juan cerrejon': 'camarada cerrejon limon', 'xii de octubre': '12 de octubre', 'escacena de campo': 'escacena del campo', 'rio guadaira': 'rio guadaria' };
+  const normO = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const nucO = (s) => normO(s).replace(/^(calle|plaza|pl|pza|avenida|avda|avd|av|paseo|puente|cuesta|glorieta|callejon|ronda|carrera|camino|pasaje|travesia|alameda|plazuela|explanada|carretera)\s+/, '').replace(/^(de las|de los|de la|del|de)\s+/, '').trim();
+  const casaO = (x, n) => !!n && (x === n || n.endsWith(' ' + x) || x.endsWith(' ' + n) || (x.length >= 5 && n.includes(x)) || (n.length >= 5 && x.includes(n)) || (() => { const pa = (z) => z.split(' ').filter((w) => w.length >= 3 && !/^(del|las|los)$/.test(w)), q = new Set(pa(x)), w = pa(n); return w.length >= 2 && w.every((t) => q.has(t)); })());
+  const OFI_CACHE = {};
+  const itiOficial = (ciudad, slug) => {
+    if (!OFICIAL_CIUDAD[ciudad]) return null;
+    if (!OFI_CACHE[ciudad]) {
+      const fo = path.join(DIR, '..', 'tools', 'itinerarios', OFICIAL_CIUDAD[ciudad]), fa = path.join(DIR, '..', 'tools', 'itinerarios', 'alias-calles-' + ciudad + '.json');
+      const al = fs.existsSync(fa) ? Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(fa, 'utf8'))).filter(([k, v]) => !/^[_@]/.test(k) && typeof v === 'string').map(([k, v]) => [normO(k), v])) : {};
+      OFI_CACHE[ciudad] = { H: fs.existsSync(fo) ? JSON.parse(fs.readFileSync(fo, 'utf8')).hermandades : {}, al };
+    }
+    const { H, al } = OFI_CACHE[ciudad], it = H[slug] && H[slug].itinerario; if (!it) return null;
+    const lista = it.split(/,|\.(?:\s|$)/).flatMap((x) => x.split(/\s+y\s+/)).map(nucO).map((x) => ALIAS_OFI[x] || x).filter((x) => x.length >= 3 && x !== 'templo' && !/oficial$/.test(x));
+    return (lugar) => [lugar, ...String(lugar).split('/'), al[normO(lugar)] || ''].map(nucO).filter((n) => n.length >= 3).some((n) => lista.some((x) => casaO(x, n)));
+  };
   // Recorridos: el tramo principal (paso; si no, palio o cruz de guía) como [hora, lugar, exacta]
   const R = {};
   for (const c of D.capitales) {
@@ -2671,8 +2691,11 @@ function datosCunao() {
       }
       // Los demás tramos (la cruz de guía, el otro paso), solo con los sitios que no están en el principal: para «¿pasa por…?».
       // Antes «¿Pasan los Judíos de Huelva por Puerto?» decía que no: Puerto, Vázquez Limón y José Nogales solo están en su cruz de
-      // guía (30-nov). [tramo, [[hora, lugar, exacta], …]]
+      // guía (30-nov). [tramo, [[hora, lugar, exacta(, 1 si el itinerario oficial de la hermandad lo nombra)], …]]: «El Llamador» da una
+      // calle por media hora y columna, y que salga en la de la cruz y no en la del palio solo dice que a esa hora el palio iba por otro
+      // sitio; el itinerario oficial (Huelva: el del Consejo) es de toda la cofradía (revisión de datos del 1-dic, ronda 4).
       const clave = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const oficial = itiOficial(c.slug, slug);
       const ya = new Set([...pts.map((q) => clave(q[1])), ...calles.map(clave)]), o = [];
       for (const [k2, tr] of Object.entries(e.tramos)) {
         if (k2 === k) continue;
@@ -2680,7 +2703,7 @@ function datosCunao() {
         for (const p of tr) {
           const l = limpiaLugar(p.lugar || '').replace(/\s*\(\d{1,2}[,.:]\d{2}\)/g, '').replace(/\b\d{1,2}[:.]\d{2}\b/g, '').replace(/\s+/g, ' ').trim();
           if (!lugarOk(l) || /^(salida|entrada|templo|encierro|recogida)\b/i.test(l) || ya.has(clave(l)) || l2.some((x) => clave(x[1]) === clave(l))) continue;
-          l2.push([hhmm(p.hora) || hhmm(p.fila), l, p.hora ? 1 : 0]);
+          l2.push([hhmm(p.hora) || hhmm(p.fila), l, p.hora ? 1 : 0, ...(oficial && oficial(l) ? [1] : [])]);
         }
         if (l2.length) o.push([k2, l2]);
       }

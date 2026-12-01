@@ -387,8 +387,13 @@
     // después de ella, antes de que la cruz llegue a la carrera oficial, y con su paso por la carrera después del de la cruz (si no,
     // el tramo de la fuente puede ser de otra hermandad, como pasa en algunos del programa de Canal Sur).
     const relH = (h, t) => { const a = minutos(h.h), b = minutos(t); return a == null || b == null ? null : (b - a + 1440) % 1440; };
+    // Las horas exactas del horario oficial (Huelva: el Consejo da la salida de la cruz de guía y la del último paso) no se comprueban: son
+    // de la fuente oficial y de esa hermandad. Con la regla de arriba, La Santa Cruz (paso cinco minutos después que la cruz) y El Calvario
+    // (palio a las 21:25, la cruz en la carrera a las 21:20) salían como «no cuadran» (revisión de datos del 1-dic, ronda 4).
+    const horasOficiales = (h) => !!(h.r && h.r[1] && /^Horario oficial /.test(h.rf || ''));
     function coherente(h) {
       if (!h.rk || h.rk === 'cruz de guía' || !h.h || !h.r) return false;
+      if (horasOficiales(h)) return true;
       const s = relH(h, h.r[0]), c = h.hc ? relH(h, h.hc) : null;
       if (s == null || s < 10 || (c != null ? s >= c : s > 300)) return false;
       if (c != null && h.r[5]) { const pc = relH(h, h.r[5]); if (pc == null || pc < c + 10) return false; }
@@ -477,7 +482,9 @@
             const co = coherente(h), k = h.rk && h.rk !== 'cruz de guía' ? h.rk : null;
             const ini = minutos(co ? h.h : h.r[0]); let fin = minutos(h.r[2]); if (fin < ini) fin += 1440; const d = fin - ini;
             const dur = ' unas ' + Math.floor(d / 60) + ' h' + (d % 60 ? ' y ' + (d % 60) + ' min' : '') + ' en la calle';
-            if (d > 0 && co) P(r, Cab(h) + V(h, ' está', ' están') + dur + ': la cruz de guía sale a las ' + h.h + ' (hora oficial) y ' + (k === 'palio' ? 'el palio' : 'el paso') + ' se recoge hacia las ' + h.r[2] + ', ' + (segun(h.rf) || 'según los programas de los medios') + ' (es una estimación).');
+            // (con la entrada exacta del horario oficial, sin «hacia» ni «estimación»)
+            const ofiE = horasOficiales(h) && !!h.r[3];
+            if (d > 0 && co) P(r, Cab(h) + V(h, ' está', ' están') + dur + ': la cruz de guía sale a las ' + h.h + ' (hora oficial) y ' + (k === 'palio' ? 'el palio' : 'el paso') + ' se recoge ' + (ofiE ? 'a las ' : 'hacia las ') + h.r[2] + ', ' + (segun(h.rf) || 'según los programas de los medios') + (ofiE ? '.' : ' (es una estimación).'));
             // horas del palio que no cuadran con la cruz de guía (el tramo puede ser de otra hermandad): no se saca duración de ellas
             else if (k) { P(r, cap1(cabecera(h, 'de')) + ' no te puedo decir cuánto está en la calle: ' + (h.h ? 'la salida oficial, la de la cruz de guía, es a las ' + h.h + ', y las horas de recogida que tengo son ' + (k === 'palio' ? 'del palio' : 'del paso') + ' y no cuadran con ella.' : 'las horas que tengo son ' + (k === 'palio' ? 'del palio' : 'del paso') + ' y no sé a qué hora sale la cruz de guía.')); r.flojo = true; }
             else if (d > 0) P(r, Cab(h) + V(h, ' está', ' están') + dur + ': ' + V(h, 'sale ', 'salen ') + horaTxt(h.r[0], h.r[1]) + V(h, ' y se recoge ', ' y se recogen ') + horaTxt(h.r[2], h.r[3]) + ' (itinerario ' + (D.anio - 1) + ').');
@@ -578,13 +585,24 @@
         case 'pasapor': {
           const R = CD.r[h.s];
           if (!R) { P(r, 'No tengo el itinerario ' + cabecera(h, 'de') + ', así que no sé decirte por dónde pasa.'); break; }
-          const hits = buscarLugar(R.p, e.lugar || '', h), sinHora = hits.length ? [] : buscarLugar((R.c || []).map((l) => ['', l, 0, 0]), e.lugar || '', h);
-          // si el tramo principal (el paso o el palio) no pasa por ahí, los otros tramos de la fuente: la cruz de guía puede ir por
-          // otras calles («¿Pasan los Judíos de Huelva por Puerto?»: solo su cruz de guía, hacia la 01:00)
-          const otro = hits.length || sinHora.length ? null : (R.o || []).map(([k2, l2]) => [k2, buscarLugar(l2.map((x) => [x[0], x[1], x[2], 0]), e.lugar || '', h)]).find((x) => x[1].length);
+          // el tramo principal, sus calles sin hora y los otros tramos de la fuente (la cruz de guía, el otro paso); gana el sitio que
+          // casa con más palabras de la consulta: «¿Pasan los Judíos por Vázquez Limón?» no es su Vázquez López (revisión del 1-dic, ronda 4)
+          let hits = buscarLugar(R.p, e.lugar || '', h), sinHora = buscarLugar((R.c || []).map((l) => ['', l, 0, 0]), e.lugar || '', h);
+          let otro = (R.o || []).map(([k2, l2]) => [k2, buscarLugar(l2.map((x) => [x[0], x[1], x[2], 0, x[3] || 0]), e.lugar || '', h)]).filter((x) => x[1].length).sort((a, b) => b[1].s - a[1].s)[0] || null;
+          const tope = Math.max(hits.length ? hits.s : 0, sinHora.length ? sinHora.s : 0, otro ? otro[1].s : 0);
+          if (hits.length && hits.s < tope - 0.5) hits = [];
+          if (sinHora.length && sinHora.s < tope - 0.5) sinHora = [];
+          if (otro && (otro[1].s < tope - 0.5 || hits.length || sinHora.length)) otro = null;
           if (otro) {
-            const [k2, l2] = otro, quien = k2 === 'cruz de guía' ? 'la cruz de guía' : 'el ' + k2;
-            P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + quien + ' ' + nom(h, 'de') + ' pasa por ' + bonito(l2[0][1]) + (l2[0][0] ? ' ' + horaTxt(l2[0][0], l2[0][2]) : '') + ' (' + art(h.d) + '). ' + cap1(R.k === 'cruz de guía' ? 'la cruz de guía' : 'el ' + R.k) + ' no pasa por ahí.');
+            // Solo está en otra columna de la fuente. «El Llamador» da una calle por media hora y columna: que una calle salga en la de la
+            // cruz de guía y no en la del palio no quiere decir que el palio no pase por ella, sino que a esa hora iba por otro sitio. Si el
+            // itinerario oficial de la hermandad la nombra (Huelva: el del Consejo), pasa toda la cofradía. Antes se decía «El palio no pasa
+            // por ahí», que ninguna fuente dice (revisión de datos del 1-dic, ronda 4).
+            const [k2, l2] = otro, x = l2[0], quien = k2 === 'cruz de guía' ? 'la cruz de guía' : 'el ' + k2, prin = R.k === 'cruz de guía' ? 'la cruz de guía' : 'el ' + R.k;
+            const deQuien = k2 === 'cruz de guía' ? 'de la cruz de guía' : 'del ' + k2, cuando = x[0] ? ' ' + horaTxt(x[0], x[2]) : '';
+            const resto = 'el programa no da a qué hora pasa ' + prin + ' por ahí' + (k2 === 'cruz de guía' ? ' (pasa después)' : '') + '.';
+            if (x[4]) P(r, 'Según el itinerario oficial de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(x[1]) + ' (' + art(h.d) + '): toda la cofradía. ' + cap1(quien) + ' pasa' + (cuando || ' por ahí') + '; ' + resto);
+            else P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + quien + ' ' + nom(h, 'de') + ' pasa por ' + bonito(x[1]) + cuando + ' (' + art(h.d) + '). Esa es la hora ' + deQuien + '; ' + resto);
           } else if (sinHora.length) {
             P(r, 'Según el itinerario de ' + (CD.anio || '') + ', ' + nom(h) + V(h, ' pasa', ' pasan') + ' por ' + bonito(sinHora[0][1]) + ' (' + art(h.d) + '). La hora de ese punto no está publicada.');
           } else if (hits.length) {
@@ -678,7 +696,9 @@
         if (s > best) { best = s; res.length = 0; }
         if (s && s === best) res.push(x);
       });
-      return best >= Math.min(1, qq.length * 0.6) ? res : [];
+      const out = best >= Math.min(1, qq.length * 0.6) ? res : [];
+      out.s = best; // (respPasanPor y «pasapor» prefieren el sitio que casa con más palabras de la consulta)
+      return out;
     }
     function respDia(dia, ciudad) {
       const r = Resp(), g = grupo(dia);
@@ -924,17 +944,23 @@
       const r = Resp(), CD = CIUDADES[c], g = e.dia ? grupo(e.dia) : null, hits = [];
       for (const [s, R] of Object.entries(CD.r || {})) {
         const h = POR_SLUG.get(s); if (!h || (g && g.indexOf(h.d) < 0)) continue;
-        const l = buscarLugar(R.p, e.lugar || '', null); if (l.length) { hits.push({ h, p: l[0] }); continue; }
-        // calle sin hora publicada: pasa, pero sin hora
-        const c_ = buscarLugar((R.c || []).map((x) => ['', x, 0, 0]), e.lugar || '', null); if (c_.length) { hits.push({ h, p: c_[0] }); continue; }
-        // o solo su cruz de guía (u otro tramo de la fuente): se dice de cuál es la hora
-        const o_ = (R.o || []).map(([k2, l2]) => [k2, buscarLugar(l2.map((x) => [x[0], x[1], x[2], 0]), e.lugar || '', null)]).find((x) => x[1].length); if (o_) hits.push({ h, p: o_[1][0], k: o_[0] });
+        const l = buscarLugar(R.p, e.lugar || '', null), c_ = buscarLugar((R.c || []).map((x) => ['', x, 0, 0]), e.lugar || '', null);
+        // o solo su cruz de guía (u otro tramo de la fuente): se dice de cuál es la hora (y si la calle es del itinerario oficial)
+        const o_ = (R.o || []).map(([k2, l2]) => [k2, buscarLugar(l2.map((x) => [x[0], x[1], x[2], 0, x[3] || 0]), e.lugar || '', null)]).filter((x) => x[1].length).sort((a, b) => b[1].s - a[1].s)[0];
+        // (de los tres, el que casa con más palabras: Vázquez Limón, no Vázquez López)
+        const top = Math.max(l.length ? l.s : 0, c_.length ? c_.s : 0, o_ ? o_[1].s : 0);
+        if (l.length && l.s >= top - 0.5) hits.push({ h, p: l[0], s: l.s });
+        else if (c_.length && c_.s >= top - 0.5) hits.push({ h, p: c_[0], s: c_.s }); // calle sin hora publicada: pasa, pero sin hora
+        else if (o_) hits.push({ h, p: o_[1][0], k: o_[0], s: o_[1].s });
       }
+      // si alguna cofradía pasa por un sitio que casa con todas las palabras de la consulta, fuera las que casan con menos: «¿Qué
+      // cofradías pasan por Vázquez Limón en Huelva?» daba siete de Vázquez López (revisión de datos del 1-dic, ronda 4)
+      { const top = Math.max(0, ...hits.map((x) => x.s || 0)); for (let i = hits.length - 1; i >= 0; i--) if ((hits[i].s || 0) < top - 0.5) hits.splice(i, 1); }
       ctx.ciudad = c; ctx.intent = 'pasapor';
       if (!hits.length) { P(r, 'No encuentro «' + (e.lugar || '') + '» en los itinerarios de ' + nombreCiudad(c) + (e.dia ? ' ' + art(e.dia) : '') + ' que tengo.'); return cerrar(r); }
       hits.sort((a, b) => CANON.indexOf(a.h.d) - CANON.indexOf(b.h.d) || (minutos(a.p[0]) || 9999) - (minutos(b.p[0]) || 9999));
       P(r, 'Por ' + bonito(hits[0].p[1]) + (e.dia ? ' ' + art(e.dia) : '') + ' pasan (itinerarios ' + (CD.anio || '') + '):');
-      LI(r, hits.slice(0, 20).map((x) => ({ x: x.h.n, href: L.herm(x.h), sub: (e.dia ? '' : x.h.d + ' · ') + (x.p[0] ? (x.p[2] ? '' : '≈ ') + x.p[0] : 'hora sin publicar') + (x.k ? ' (' + x.k + ')' : '') })));
+      LI(r, hits.slice(0, 20).map((x) => ({ x: x.h.n, href: L.herm(x.h), sub: (e.dia ? '' : x.h.d + ' · ') + (x.p[0] ? (x.p[2] ? '' : '≈ ') + x.p[0] : 'hora sin publicar') + (x.k ? ' (' + x.k + (x.p[4] ? '; pasa toda la cofradía, según el itinerario oficial' : '') + ')' : '') })));
       if (D.mapa.indexOf(c) >= 0) A(r, [['Verlo en el mapa', L.calle(c, e.dia || hits[0].h.d)]]);
       return cerrar(r);
     }
