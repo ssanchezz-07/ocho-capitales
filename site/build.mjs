@@ -8,6 +8,7 @@ import { detectarEventos, tituloDeActo, trozoDeFrase, sigueValiendo, tituloGuard
 import { clasificar, TEMAS } from './filtro-noticias.mjs';
 import { escribeSw as swDespliegue, escribeCabeceras, comprobarLimites } from './despliegue.mjs';
 import { escenaVela, cabezaVela } from './vela.mjs';
+import { minificaCss, minificaJsComprobado } from './minificar.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(DIR, process.env.DIST_DIR || 'dist');
@@ -280,7 +281,20 @@ const NX = (() => { const sb = {}; vm.runInNewContext(fs.readFileSync(path.join(
 // Huella del contenido de la CSS y el JS: cambia la URL al publicar para que ni el navegador ni el service worker sirvan una versión vieja.
 // los juegos de erCuñao (assets/juegos.js y /juegos/): si están, erCuñao los propone
 const HAY_JUEGOS = fs.existsSync(path.join(DIR, 'assets', 'juegos.js'));
-const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+// El JS y el CSS propios de assets/ se sirven sin comentarios ni espacios (minificar.mjs). El JS solo sale minificado si el
+// analizador de Node da el mismo árbol de sintaxis que el original; si no, o si no se puede comprobar, se sirve el original.
+// La huella ?v= sale de lo que se sirve: si cambia el minificado, cambia la dirección aunque el original sea el mismo.
+const SERVIDO = (() => {
+  const m = new Map(), js = [];
+  for (const f of fs.readdirSync(path.join(DIR, 'assets'))) {
+    if (!/\.(js|css)$/.test(f) || !fs.statSync(path.join(DIR, 'assets', f)).isFile()) continue;
+    const txt = fs.readFileSync(path.join(DIR, 'assets', f), 'utf8');
+    if (f.endsWith('.css')) m.set(f, minificaCss(txt)); else js.push([f, txt]);
+  }
+  for (const r of minificaJsComprobado(js)) { m.set(r.nombre, r.codigo); if (r.motivo) console.warn(`::warning::assets/${r.nombre} se sirve sin minificar: ${r.motivo}`); }
+  return m;
+})();
+const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
 // Precarga de la página siguiente (Chrome y Edge; los demás lo ignoran): las pestañas de abajo se piden en cuanto se ven,
 // y cualquier otro enlace de la web al empezar a tocarlo. Solo se descarga el HTML (prefetch, sin ejecutar nada).
 const ESPECULA = `<script type="speculationrules">${JSON.stringify({ prefetch: [
@@ -2136,6 +2150,9 @@ function escribeSw() {
   const carcasa = [BASE, BASE + 'offline/', BASE + 'assets/site.css?v=' + HUELLA.css, BASE + 'assets/vida.css?v=' + HUELLA.vida, BASE + 'assets/site.js?v=' + HUELLA.js, BASE + 'assets/cunao-ui.js?v=' + HUELLA.cunaoui, // el motor (cunao.js) no: se pide y se guarda al abrir erCuñao, con sus datos
     ...['karantina-latin.woff2', 'heebo-latin.woff2'].map((f) => BASE + 'assets/fonts/' + f), ...D.capitales.map((c) => BASE + 'assets/plates/colgadura-' + c.slug + '.webp'), BASE + 'assets/icon.svg?v=3'];
   swDespliegue({ DIST, BASE, carcasa });
+  // el service worker también se sirve minificado, con la misma comprobación que el resto del JS
+  const sw = path.join(DIST, 'sw.js'), [r] = minificaJsComprobado([['sw.js', fs.readFileSync(sw, 'utf8')]]);
+  fs.writeFileSync(sw, r.codigo); if (r.motivo) console.warn(`::warning::sw.js se sirve sin minificar: ${r.motivo}`);
 }
 function page404() {
   write('404.html', layout({ title: 'Página no encontrada', desc: 'Esta página no existe.', body: `<div class="oc-emptystate is-404"><h1 class="oc-title">No encontramos esta página</h1><p>Puede que el enlace haya cambiado. Búscala o vuelve a la portada.</p><form class="oc-searchform" action="${u('buscar/')}" role="search"><label class="oc-label" for="q404">Buscar en ${BRAND}</label><div class="oc-searchform-row"><input id="q404" name="q" type="search" enterkeyhint="search"><button class="oc-btn" type="submit" aria-label="Buscar">${icon('search')}<span>Buscar</span></button></div></form><p><a class="oc-link" href="${u()}">${icon('back')}Volver a la portada</a></p></div>`, path: '404.html' }));
@@ -2165,7 +2182,7 @@ function extras() {
   for (const f of fs.readdirSync(path.join(DIR, 'assets'))) {
     const src = path.join(DIR, 'assets', f), dst = path.join(DIST, 'assets', f);
     if (fs.statSync(src).isDirectory()) fs.cpSync(src, dst, { recursive: true });
-    else if (f.endsWith('.css')) fs.writeFileSync(dst, fs.readFileSync(src, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,>])\s*/g, '$1').replace(/;}/g, '}').trim());
+    else if (SERVIDO.has(f)) fs.writeFileSync(dst, SERVIDO.get(f)); // JS y CSS minificados (los mismos de la huella)
     else fs.copyFileSync(src, dst);
   }
   fs.writeFileSync(path.join(DIST, 'assets', 'icon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">${MARK_INNER}</svg>`);
