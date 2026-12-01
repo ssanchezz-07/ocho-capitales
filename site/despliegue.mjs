@@ -73,6 +73,7 @@ self.addEventListener('fetch', (e) => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url); if (url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
   if (url.pathname.startsWith(BASE + 'api/')) return;
+  if (url.pathname.startsWith(BASE + 'app/')) return; // el paquete de la app (/app/v1/): solo lo pide la app, no se guarda aquí
   if (r.headers.get('X-OC-Precarga')) { e.respondWith(precarga(e, url)); return; }
   const pre = r.mode === 'navigate' && RECIEN.get(url.href.split('#')[0]);
   if (pre && Date.now() - pre.t < VIGENCIA) {
@@ -113,6 +114,8 @@ export function escribeCabeceras({ DIST, BASE, SITE, redirecciones = [] }) {
       'Referrer-Policy: strict-origin-when-cross-origin',
       'X-Frame-Options: DENY',
       "Content-Security-Policy: frame-ancestors 'none'",
+      // la ventana de la web no comparte grupo con las que abre ni con las que la abren (los enlaces externos ya van sin opener)
+      'Cross-Origin-Opener-Policy: same-origin',
       'Permissions-Policy: camera=(), microphone=(), payment=(), usb=()',
       'Strict-Transport-Security: max-age=31536000',
       // contenido reservado: ni minería de textos y datos ni entrenamiento de IA (Google y Bing ignoran «noai» y siguen indexando)
@@ -141,6 +144,10 @@ export function escribeCabeceras({ DIST, BASE, SITE, redirecciones = [] }) {
     [b + 'manifest.webmanifest', ['Cache-Control: public, max-age=86400']],
     // el service worker se comprueba siempre: así llega enseguida cualquier arreglo
     [b + 'sw.js', ['Cache-Control: no-cache']],
+    // el paquete de datos de la app (build.mjs, paqueteApp): se revalida siempre (la app pide el manifiesto con If-None-Match y solo
+    // baja lo que cambia) y fuera de los buscadores. Una sola regla: ninguna otra pone Cache-Control en /app/; el X-Robots-Tag se
+    // junta con el de /* («noai, noimageai, noindex»)
+    [b + 'app/v1/*', ['Cache-Control: no-cache', 'X-Robots-Tag: noindex']],
     // vistas previas de cada despliegue (<hash>.ocho-capitales.pages.dev): fuera de Google
     ['https://:hash.ocho-capitales.pages.dev/*', ['X-Robots-Tag: noindex']],
   ];

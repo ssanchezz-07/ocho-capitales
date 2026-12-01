@@ -425,7 +425,7 @@
     var si = corre();
     if (ANIM) ANIM.forEach(function (a) { if (si) a.play(); else a.pause(); });
     if (ESTA) { if (si) ESTA.play(); else ESTA.pause(); }
-    if (si && andando && !tic) { frases(); tic = setInterval(frases, 200); } else if ((!si || !andando) && tic) { clearInterval(tic); tic = 0; }
+    if (si && andando && !tic) { frases(); tic = setInterval(function () { frases(); guarda(); }, 200); } else if ((!si || !andando) && tic) { clearInterval(tic); tic = 0; guarda(); }
     arranca();
   }
 
@@ -447,8 +447,40 @@
     }
     arranca();
   }
-  // al irse a «Próxima Semana Santa», allí la calle sigue por donde iba (u: lo que mide aquí una unidad de la calle, en px)
-  function guarda() { if (!andando) return; try { sessionStorage.setItem('oc-vela', JSON.stringify({ w: tiempoAndar(), t: Date.now(), u: L.calle ? L.calle.s : 0 })); } catch (e) {} }
+  // al irse a «Próxima Semana Santa», allí la calle sigue por donde iba (u: lo que mide aquí una unidad de la calle, en px).
+  // Desde el 30-nov, en las dos escenas y también mientras se anda (cada 0,2 s, con las frases, y al pararse), para la vuelta con
+  // Atrás (vuelve, abajo): de, de qué escena es; anda, si seguía andando (entonces, a lo guardado se suma lo que ha pasado desde t).
+  // Al volver con Atrás, Chrome enseña la portada antes de que «Próxima» reciba su pagehide: lo que se guarda ahí llega tarde
+  var ESTA_ESCENA = portada ? 'portada' : 'proxima';
+  function guarda() { if (!andando) return; try { sessionStorage.setItem('oc-vela', JSON.stringify({ w: tiempoAndar(), t: Date.now(), u: L.calle ? L.calle.s : 0, de: ESTA_ESCENA, anda: corre() && rampa >= 1 ? 1 : 0 })); } catch (e) {} }
+  // Vuelta con Atrás (o Adelante) desde la otra escena, con la página guardada entera en la caché de ida y vuelta (bfcache: pageshow
+  // con persisted). Sin esto, la calle seguía donde se quedó al irse (en «Próxima» había andado unos segundos más: a 390×844,
+  // 3,0 s) y, durante la transición, se veían a la vez dos calles de distinto tamaño, una encima de otra. Ahora sigue por donde iba
+  // la otra y la transición encaja las dos escenas por abajo a la izquierda, como al ir de la portada a «Próxima» (acerca).
+  // Solo si aquí ya se anda (una vela que no se encendió se queda apagada) y lo guardado es de hace menos de 15 s
+  function deLaOtra() {
+    var v = null; try { v = JSON.parse(sessionStorage.getItem('oc-vela') || 'null'); } catch (x) {}
+    if (!v || v.de === ESTA_ESCENA || !(v.w > 0) || Date.now() - v.t > 15000) return null;
+    v.w += v.anda ? Date.now() - v.t : 0; return v;
+  }
+  function vuelve(e) {
+    if (!e.persisted || !andando) return;
+    var v = deLaOtra(); if (!v) return;
+    twJS = v.w; if (AND) animaAndar(v.w, rampa);
+    fraseI = fraseO = -1; frases();
+    if (v.u > 0) acerca(v.u);
+    repinta();
+  }
+  // Atrás sin esa caché (la portada se vuelve a cargar; así vuelve el WebKit de las pruebas, y puede hacerlo Safari): si se llega de
+  // «Próxima», andando, la vela ya está encendida y la calle sigue por donde iba, en vez de empezar otra vez con la vela apagada.
+  // Los textos salen ya puestos (is-ya les quita la transición durante dos fotogramas)
+  function yaEncendida(v) {
+    encendida = true; tEnc = reloj - FIN_ZOOM - T.rampa; claseTexto = claseCielo = true;
+    sec.classList.add('is-encendida', 'is-texto', 'is-cielo', 'is-ya'); if (boton) boton.hidden = true;
+    echaAndar(v.w);
+    if (v.u > 0) acerca(v.u);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sec.classList.remove('is-ya'); }); });
+  }
   // Llegando de la portada a «Próxima», donde la escena es más baja y la calle más pequeña, la transición entre páginas encaja
   // las dos escenas por abajo a la izquierda y lleva la calle de un tamaño al otro (portada.css, .oc-vela-vt). Solo si la
   // transición empieza después de este script (pagereveal), para no cambiarla a medias
@@ -470,6 +502,9 @@
       var w = 0;
       try { var v = JSON.parse(sessionStorage.getItem('oc-vela') || 'null'); if (v && Date.now() - v.t < 15000 && v.w > 0) { w = v.w; if (v.u > 0) acerca(v.u); } } catch (e) {}
       echaAndar(w);
+    } else {
+      var nv = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0], v2 = nv && nv.type === 'back_forward' && deLaOtra();
+      if (v2) yaEncendida(v2);
     }
     repinta(); sec.classList.add('is-lienzo');
     if (boton) {
@@ -477,7 +512,8 @@
       // como en el prototipo, un toque en cualquier punto de la escena también la enciende (menos en un enlace)
       esc.addEventListener('click', function (ev) { if (!encendida && ev.target !== boton && !boton.contains(ev.target) && !(ev.target.closest && ev.target.closest('a'))) enciende(ev); });
     }
-    if (portada) { var b = sec.querySelector('.oc-vela-btn'); if (b) b.addEventListener('click', guarda); addEventListener('pagehide', guarda); }
+    if (portada) { var b = sec.querySelector('.oc-vela-btn'); if (b) b.addEventListener('click', guarda); }
+    addEventListener('pagehide', guarda); addEventListener('pageshow', vuelve);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; ritmo(); }, { rootMargin: '80px 0px' }).observe(esc);
     else { visible = true; ritmo(); }
     document.addEventListener('visibilitychange', ritmo);

@@ -257,6 +257,8 @@
 .oc-vela-js [data-vela="portada"].is-texto .oc-vela-cab > :nth-child(2) { transition-delay: .08s; }
 .oc-vela-js [data-vela="portada"].is-texto .oc-vela-cab > :nth-child(3) { transition-delay: .16s; }
 .oc-vela-js [data-vela="portada"].is-texto .oc-vela-cab > :nth-child(4) { transition-delay: .24s; }
+/* de vuelta de «Próxima» con la portada recargada (vela.js, yaEncendida): los textos, ya puestos, sin entrar */
+.oc-vela-js [data-vela="portada"].is-ya .oc-vela-cab > *, .oc-vela-js [data-vela="portada"].is-ya .oc-vela-boton { transition: none; }
 .oc-vela-js [data-vela="portada"]:not(.is-texto) .oc-vela-txt a { pointer-events: none; }
 /* en el móvil la calle baja un poco para dejar sitio a los textos, y la estrella va a la derecha del título.
    En pantallas bajas (375×667) la calle mengua en vez de subir detrás de los textos: lo más alto de su dibujo, la cruz de la
@@ -276,6 +278,27 @@
   .oc-vela-escena { --est-y: calc(clamp(64px, 9%, 92px) - 24px); }
   .oc-vela-frase { max-width: min(30ch, calc(100% + 10px - var(--est-s))); }
 }
+/* Móvil de pantalla baja (30-nov): en un iPhone SE con las barras de Safari (ventana de 375×548) entre la cabecera y la barra de
+   pestañas quedan 443 px (en «Próxima», con las migas, 403), y la escena medía al menos 560 (520): el suelo quedaba 117 px detrás
+   de la barra y los pies del nazareno, 72 (en «Próxima», 82). Con menos de 560 px libres (ventana de menos de 666 px de alto),
+   la escena mide lo que queda libre (como mucho 400 y 360 px menos, en ventanas aún más bajas) y los textos se aprietan: van más
+   arriba, con la letra algo menor (frase de 15 px, título de 46 y cifra de 50), y ocupan unos 300 px en vez de 388. La calle
+   empieza debajo del botón, como siempre, y no pasa del tamaño que tiene a 375×667 (172 px de alto) */
+@media (max-width: 700px) and (max-height: 665px) {
+  .oc-vela-escena { --vh: clamp(400px, calc(100vh - var(--header-h) - var(--tabbar-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 8px), 920px); --u: calc(min(var(--vh) * .44, var(--vh) - 300px, 172px) / 214); }
+  @supports (height: 100svh) { .oc-vela-escena { --vh: clamp(400px, calc(100svh - var(--header-h) - var(--tabbar-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 8px), 920px); } }
+  .oc-vela[data-vela="proxima"] .oc-vela-escena { --vh: clamp(360px, calc(100vh - var(--header-h) - var(--tabbar-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 8px - var(--migas)), 920px); }
+  @supports (height: 100svh) { .oc-vela[data-vela="proxima"] .oc-vela-escena { --vh: clamp(360px, calc(100svh - var(--header-h) - var(--tabbar-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 8px - var(--migas)), 920px); } }
+  .oc-vela-txt { top: 24px; }
+  .oc-vela-frase { margin-bottom: 10px; font-size: 15px; }
+  .oc-vela-titulo { font-size: 46px; }
+  .oc-vela .oc-hero2-count { row-gap: 4px; margin-top: .35em; }
+  .oc-vela .oc-hero2-count strong { font-size: 50px; }
+  .oc-vela-btn { margin-top: 10px; }
+}
+/* la estrella, en el cielo de la derecha: arriba del todo hasta 420 px de ancho; más ancho, a la altura del título */
+@media (max-width: 420px) and (max-height: 665px) { .oc-vela-escena { --est-y: 4px; } }
+@media (min-width: 421px) and (max-width: 700px) and (max-height: 665px) { .oc-vela-escena { --est-y: calc(118px - var(--est-s) / 2); } }
 /* Portada → «Próxima Semana Santa» (Pablo, 13-nov: «más fluida y simétrica»): las dos abren con la misma calle, los mismos
    textos y el botón en el mismo sitio (en la portada lleva a las fechas; allí baja a las jornadas). Entre páginas, la escena y
    sus textos pasan de una a otra con View Transitions, y la calle sigue por donde iba (vela.js). */

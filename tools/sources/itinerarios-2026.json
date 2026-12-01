@@ -13053,6 +13053,7 @@
    "dia": "Sábado de Pasión",
    "fuente": "Horarios e itinerarios de Sevilla 2026 (vísperas y jornadas)",
    "pdf": "Itinerario SS Sevilla 2026 2.pdf",
+   "horas_fuente": "Horarios e itinerarios de las hermandades de penitencia que efectúan estación en los días previos a la Semana Santa (Consejo General de Hermandades y Cofradías de Sevilla, marzo de 2026): https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/nomina_previas.pdf",
    "tramos": {
     "cruz de guía": [
      {
@@ -13216,13 +13217,14 @@
      },
      {
       "fila": "1:30",
-      "lugar": "Entrada"
+      "lugar": "Entrada",
+      "hora": "1:30"
      }
     ]
    },
    "a_mano": "Itinerario SS Sevilla 2026 2.pdf, p. 2",
    "pendiente": [
-    "Hora exacta de salida del palio: el Consejo (p. 2) solo da la franja de las 16:00 y Canal Sur (p. 14) no la trae."
+    "Hora exacta de salida del palio: la rejilla del Consejo (p. 2) solo da la franja de las 16:00, su Nómina de vísperas solo la de la cofradía (15:10, la de la cruz de guía) y Canal Sur (p. 14) no la trae."
    ]
   },
   "dolores-de-torreblanca-sevilla": {
@@ -13390,11 +13392,13 @@
    "dia": "Sábado de Pasión",
    "fuente": "Horarios e itinerarios de Sevilla 2026 (vísperas y jornadas)",
    "pdf": "Itinerario SS Sevilla 2026 2.pdf",
+   "horas_fuente": "Horarios e itinerarios de las hermandades de penitencia que efectúan estación en los días previos a la Semana Santa (Consejo General de Hermandades y Cofradías de Sevilla, marzo de 2026): https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/nomina_previas.pdf",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "17:30",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "17:30"
      },
      {
       "fila": "18:00",
@@ -13509,14 +13513,12 @@
      },
      {
       "fila": "1:00",
-      "lugar": "Entrada"
+      "lugar": "Entrada",
+      "hora": "1:00"
      }
     ]
    },
-   "a_mano": "Itinerario SS Sevilla 2026 2.pdf, p. 2",
-   "pendiente": [
-    "Hora exacta de salida de la cruz de guía: ni el Consejo (p. 2) ni Canal Sur (p. 14) la dan, solo la franja de las 17:30 (no se pone como hora)."
-   ]
+   "a_mano": "Itinerario SS Sevilla 2026 2.pdf, p. 2"
   },
   "san-jose-obrero-sevilla": {
    "ciudad": "sevilla",
@@ -13661,13 +13663,15 @@
   "la-milagrosa-sevilla": {
    "ciudad": "sevilla",
    "dia": "Sábado de Pasión",
-   "fuente": "Programa de Canal Sur Radio, Semana Santa de Sevilla 2026",
-   "pdf": "SEVILLA 26.pdf",
+   "fuente": "Horarios e itinerarios de Sevilla 2026 (vísperas y jornadas)",
+   "pdf": "Itinerario SS Sevilla 2026 2.pdf",
+   "horas_fuente": "Horarios e itinerarios de las hermandades de penitencia que efectúan estación en los días previos a la Semana Santa (Consejo General de Hermandades y Cofradías de Sevilla, marzo de 2026): https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/nomina_previas.pdf",
    "tramos": {
-    "paso": [
+    "cruz de guía": [
      {
       "fila": "16:30",
-      "lugar": "Salida"
+      "lugar": "Salida",
+      "hora": "16:30"
      },
      {
       "fila": "17:00",
@@ -13711,7 +13715,7 @@
      },
      {
       "fila": "22:00",
-      "lugar": "Fernández"
+      "lugar": "Fernández de Ribera"
      },
      {
       "fila": "22:30",
@@ -13721,6 +13725,61 @@
       "fila": "23:00",
       "lugar": "Entrada",
       "hora": "22:40"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "17:00",
+      "lugar": "Salida",
+      "hora": "17:10"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Avda. Ciudad Jardín"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Cardenal Rod. de Castro"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Antonio de Nebrija"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Almotamid"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Alfonso XI"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Eduardo Dato"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "San Juan de Dios"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "San Juan de Dios"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Santa María Mazzarello"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Villegas y Marmolejo"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Parque Fed. García Lorca"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Marqués de Nervión"
      },
      {
       "fila": "23:30",
@@ -13728,10 +13787,12 @@
      },
      {
       "fila": "0:00",
-      "lugar": "Entrada palio"
+      "lugar": "Entrada",
+      "hora": "0:00"
      }
     ]
-   }
+   },
+   "a_mano": "Itinerario SS Sevilla 2026 2.pdf, p. 2"
   },
   "la-borriquita-sevilla": {
    "ciudad": "sevilla",
@@ -40465,7 +40526,7 @@
     "cruz de guía": [
      {
       "fila": "19:00",
-      "lugar": "Salida (Pta del Perdón"
+      "lugar": "Salida (Pta del Perdón)"
      },
      {
       "fila": "19:30",
@@ -40497,7 +40558,7 @@
      },
      {
       "fila": "23:00",
-      "lugar": "Entrada Pta del Perdón"
+      "lugar": "Entrada (Pta del Perdón)"
      }
     ],
     "paso": [
