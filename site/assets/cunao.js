@@ -1153,13 +1153,21 @@
     }
     const autorDe = (m) => (MD['m/autores'][m[1]] || [''])[0];
     const formDe = (m) => (m[3] ? NOMBRE_FORM[m[3]] : '');
-    const dedicadaTxt = (m) => { if (!m[4]) return ''; const h = POR_SLUG.get(m[4]); return h ? 'dedicada ' + cabecera(h, 'a') : 'dedicada a ' + m[4].replace(/^a\s+/i, ''); };
+    // La dedicatoria sin hermandad, sin repetir lo que el texto ya trae, como fraseDedicatoria() de build.mjs (1-dic-2026): «Al Viernes
+    // Santo» → «dedicada al Viernes Santo», «Dedicada al Santísimo…» → la palabra una vez; entre comillas («"Ofrecida con…"»), la cita tal cual
+    const dedicadaTxt = (m) => {
+      if (!m[4]) return ''; const h = POR_SLUG.get(m[4]); if (h) return 'dedicada ' + cabecera(h, 'a');
+      const t = m[4].trim(); if (/^["«“]?ofrecid[ao]\s/i.test(t)) return /^["«“]/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+      const sin = t.replace(/^dedicad[ao]\s+/i, ''); if (sin !== t) return 'dedicada ' + sin;
+      const prep = t.match(/^(al?)\s+/i); // con un solo espacio detrás: «A  la Semana Santa…» → «dedicada a la Semana Santa…»
+      return prep ? 'dedicada ' + prep[1].toLowerCase() + ' ' + t.slice(prep[0].length) : 'dedicada a ' + t;
+    };
     function respMarchaTitulo(l) {
       const r = Resp(); ctx.intent = 'compositor';
       if (l.length === 1) {
         const m = l[0].m, a = autorDe(m);
         if (!l[0].exacto) P(r, 'Con ese título exacto no la tengo, cuñao. La más parecida:');
-        P(r, '«' + m[0] + '» es de ' + (a || 'autor desconocido en mis datos') + (m[2] ? ', de ' + m[2] : '') + (formDe(m) ? ', para ' + formDe(m) : '') + '.' + (dedicadaTxt(m) ? ' Está ' + dedicadaTxt(m) + '.' : ''));
+        P(r, '«' + m[0] + '» es de ' + (a || 'autor desconocido en mis datos') + (m[2] ? ', de ' + m[2] : '') + (formDe(m) ? ', para ' + formDe(m) : '') + '.' + (dedicadaTxt(m) ? (/^["«“]/.test(dedicadaTxt(m)) ? ' Dedicatoria: ' : ' Está ') + dedicadaTxt(m) + '.' : ''));
         const au = MD['m/autores'][m[1]];
         A(r, [['Ver la marcha', L.marcha(m[5])], au && au[1] ? ['Más de ' + au[0], L.compositor(au[1])] : null]);
         return cerrar(r);

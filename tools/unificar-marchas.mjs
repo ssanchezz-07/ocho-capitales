@@ -962,6 +962,24 @@ const FUENTES = {
 // («José Luís» con tilde, que en castellano no lleva; Marketing y Coordinación, 9-nov-2026)
 const AUTOR_GRAFIA = { 'José Luís de la Torre Castellano': 'José Luis de la Torre Castellano' };
 limpio.forEach((m) => { if (AUTOR_GRAFIA[m.autor]) m.autor = AUTOR_GRAFIA[m.autor]; });
+// dedicatorias limpiadas a mano, cada una comparada con su fuente (1-dic-2026, tools/sources/marchas-dedicatorias-limpias.json): la
+// nota de la BNE trae pegadas otras notas («Duración aproximada…», «Banda»), Patrimonio Musical corta algunos textos y de la ficha de
+// Marchas de Procesión solo se leía la primera línea. Solo cambia el texto, nunca la fuente. Si ya no sale el texto de «antes», avisa.
+// En «campos», lo mismo para otro campo de la ficha (tipo, estreno, lugar): la ficha de «Lágrimas de Aniversario» venía en una sola
+// línea y cada campo llevaba pegados los siguientes («Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES…»).
+const LIMPIAS = leer(path.join(DIR, 'sources/marchas-dedicatorias-limpias.json'), { dedicatorias: [] });
+for (const x of LIMPIAS.dedicatorias) {
+  const m = limpio.find((y) => y.slug === x.slug || (y.alias || []).includes(x.slug));
+  const t = m && m.dedicatoria ? m.dedicatoria.texto : null;
+  if (t === x.antes) m.dedicatoria.texto = x.despues;
+  else if (t !== x.despues) console.warn(`marchas-dedicatorias-limpias.json: ${x.slug} ya no trae el texto de «antes» (${t === null ? 'sin dedicatoria' : '«' + t + '»'}): revisa la entrada`);
+}
+for (const x of LIMPIAS.campos || []) {
+  const m = limpio.find((y) => y.slug === x.slug || (y.alias || []).includes(x.slug));
+  const t = m && m[x.campo] ? m[x.campo] : null;
+  if (t === x.antes) m[x.campo] = x.despues;
+  else if (t !== x.despues) console.warn(`marchas-dedicatorias-limpias.json: ${x.slug} ya no trae en «${x.campo}» el texto de «antes» (${t === null ? 'vacío' : '«' + t + '»'}): revisa la entrada`);
+}
 fs.writeFileSync(OUT, '{"generado":' + JSON.stringify(new Date().toISOString().slice(0, 10)) + ',\n"nota":' + JSON.stringify('Modelo único de marchas (tools/unificar-marchas.mjs). Por campo, las fuentes que lo dan; dedicatoria.estado: contrastada (dos fuentes fiables), dedicada (una fiable), sin-verificar (solo foro o Wikipedia). De Patrimonio Musical solo se guarda el enlace.') + ',\n"fuentes":' + JSON.stringify(FUENTES) + ',\n"resumen":' + JSON.stringify(resumen) + ',\n"redirecciones":' + JSON.stringify(redirecciones) + ',\n"marchas":[\n' + limpio.map((m) => JSON.stringify(m)).join(',\n') + '\n]}\n');
 fs.mkdirSync(path.join(RAIZ, 'auditoria'), { recursive: true });
 fs.writeFileSync(path.join(RAIZ, 'auditoria/marchas-informe.json'), JSON.stringify({ ...informe, revision_sin_usar: sinUsar, cyh_sin_casar: [...cyhSinCasarH.keys()] }, null, 1));
