@@ -1,0 +1,16 @@
+{
+ "_leeme": "Correcciones a mano de site/data/sedes/jaen.json (las aplica tools/itinerarios/rutas/sedes.mjs). Mismo formato que sedes-sevilla-correcciones.json: «templo» manda sobre lo que se deduce de la ficha y de OpenStreetMap; «punto» y «punto_entrada» [lat, lon] son el nodo de la red de calles por el que sale y por el que entra según su itinerario oficial (si faltan, el centro del edificio), con su «fuente_punto». Los usa geocodificar.mjs para el dibujo, no el plano. Hoy, una: la entrada de El Resucitado en San Ildefonso, por Hurtado (DECISIONS.md, 2026-12-01).",
+ "el-resucitado-jaen": {
+  "templo": {
+   "nombre": "Basílica de San Ildefonso",
+   "lat": 37.7665191,
+   "lon": -3.7865077,
+   "osm": "way/960001635",
+   "nombre_osm": "Basílica Menor de San Ildefonso",
+   "fuente": "https://web.archive.org/web/20260124045627/https://cofradiasjaen.org/resucitado/",
+   "fuente_coordenadas": "OpenStreetMap way 960001635",
+   "punto_entrada": [37.7666679, -3.7869898],
+   "fuente_punto": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026 (JAEN 26.pdf, p. 43): el palio entra por Hurtado («Hurtado (14:50)» y «ENTRADA TEMPLO (15:15)»). El nodo es el extremo de la calle Hurtado (OSM way 99738756) junto a la basílica, donde se cruza con Ignacio Figueroa: a 14 m del edificio y a 45 m de su centro. Sin él, la entrada se pegaba al nodo de la red más cercano al centro del edificio, el final sin salida de Reja de la Capilla, al norte, y el dibujo daba la vuelta a la basílica (552 m desde Hurtado, con 258 en recta). La salida no cambia: sigue en el centro del edificio."
+  }
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "_leeme": "Uniones de la red de calles de Jaén (las usan enrutar.mjs y geocodificar.mjs como aristas del grafo, nunca como calles; formato y regla de uniones-osm-sevilla.json). «contiguos»: vértices de una plaza que quedaba suelta (isla) a menos de 7 m del nodo más cercano de la red principal (la misma esquina, sin nodo compartido en OSM), con «anclas», los dos puntos, que tienen que seguir en la caché. Hoy, una isla: la plaza de San Francisco (OSM way 182711415, con el Callejón de San Francisco y el Callejón de las Flores), por la que pasa El Resucitado el Domingo de Resurrección («Pz. S. Francisco», cruz de guía, 14:00; «Pza. S. Francisco», palio, 14:30; programa «Nazareno» de Canal Sur, JAEN 26.pdf, p. 43). Sin unir, sus tramos se dibujaban en recta. Sus siete vértices a menos de 7 m de la red dan a Campanas y Bernabé Soriano (sur), a Calle Parra y a Los Álamos (noroeste); en OpenStreetMap esas mismas esquinas las unen aceras y pasos sin nombre que la caché no trae (vías 592464087, 593125134, 593125135, 593125181 y el paso 1376566204; Overpass, 2026-12-01). Caché osm-jaen.json del 15-oct; elegidos con la regla de tanda-plano/uniones.mjs (26-nov). Ver DECISIONS.md, 2026-12-01. © colaboradores de OpenStreetMap (ODbL).",
+ "contiguos": [
+  {
+   "isla": "el-resucitado:Pza. S. Francisco",
+   "a": [
+    37.7656669,
+    -3.789613
+   ],
+   "b": [
+    37.7656282,
+    -3.7896215
+   ],
+   "d": 4.4,
+   "anclas": [
+    [
+     37.7656669,
+     -3.789613
+    ],
+    [
+     37.7656282,
+     -3.7896215
+    ]
+   ]
+  },
+  {
+   "isla": "el-resucitado:Pza. S. Francisco",
+   "a": [
+    37.7659695,
+    -3.7901286
+   ],
+   "b": [
+    37.7660202,
+    -3.790159
+   ],
+   "d": 6.2,
+   "anclas": [
+    [
+     37.7659695,
+     -3.7901286
+    ],
+    [
+     37.7660202,
+     -3.790159
+    ]
+   ]
+  },
+  {
+   "isla": "el-resucitado:Pza. S. Francisco",
+   "a": [
+    37.7659829,
+    -3.7901219
+   ],
+   "b": [
+    37.7660202,
+    -3.790159
+   ],
+   "d": 5.3,
+   "anclas": [
+    [
+     37.7659829,
+     -3.7901219
+    ],
+    [
+     37.7660202,
+     -3.790159
+    ]
+   ]
+  },
+  {
+   "isla": "el-resucitado:Pza. S. Francisco",
+   "a": [
+    37.7660376,
+    -3.7901971
+   ],
+   "b": [
+    37.7660202,
+    -3.790159
+   ],
+   "d": 3.9,
+   "anclas": [
+    [
+     37.7660376,
+     -3.7901971
+    ],
+    [
+     37.7660202,
+     -3.790159
+    ]
+   ]
+  },
+  {
+   "isla": "el-resucitado:Pza. S. Francisco",
+   "a": [
+    37.7660798,
+    -3.7901516
+   ],
+   "b": [
+    37.7660546,
+    -3.7901583
+   ],
+   "d": 2.9,
+   "anclas": [
+    [
+     37.7660798,
+     -3.7901516
+    ],
+    [
+     37.7660546,
+     -3.7901583
+    ]
+   ]
+  },
+  {
+   "isla": "el-resucitado:Pza. S. Francisco",
+   "a": [
+    37.7660883,
+    -3.7901266
+   ],
+   "b": [
+    37.7660546,
+    -3.7901583
+   ],
+   "d": 4.7,
+   "anclas": [
+    [
+     37.7660883,
+     -3.7901266
+    ],
+    [
+     37.7660546,
+     -3.7901583
+    ]
+   ]
+  },
+  {
+   "isla": "el-resucitado:Pza. S. Francisco",
+   "a": [
+    37.7657254,
+    -3.7895867
+   ],
+   "b": [
+    37.7656913,
+    -3.789546
+   ],
+   "d": 5.2,
+   "anclas": [
+    [
+     37.7657254,
+     -3.7895867
+    ],
+    [
+     37.7656913,
+     -3.789546
+    ]
+   ]
+  }
+ ]
+}

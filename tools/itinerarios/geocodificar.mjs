@@ -195,6 +195,15 @@ const FIJOS_PARENTESIS = {
 //     con su bulevar unido a la red, la cruzaba por Vulcano). Y «CAMPANA» (cruz, 19:30; palio, 20:00), en su punto de lo publicado,
 //     llegando por dos nodos de Jesús del Gran Poder: sin ellos, el dibujo daba la vuelta a la manzana por Santa Bárbara y llegaba por
 //     Javier Lasso de la Vega y Tarifa.
+// · Jaén, El Resucitado, palio (programa «Nazareno» de Canal Sur, JAEN 26.pdf, p. 43; 1-dic):
+//   · «Cuatro Torres / Constitución» (11:30): dos calles en una celda. Por el nombre parcial («constitucion») caía en la esquina
+//     sureste de la plaza de la Constitución, y el dibujo hacía idas y vueltas de 30 y 50 m y un rodeo de 389 m desde Melchor
+//     Cobo (que se estima a medio camino de la salida). Va al vértice de Calle Cuatro Torres (way 182706713) donde estaba en lo publicado,
+//     cuando la celda se leía «Cuatro Torres»: el más cercano a la salida.
+//   · «Pza. S. Francisco» (14:30): por el nombre parcial («san francisco») caía en el extremo del Callejón de San Francisco, que no
+//     tiene salida, y el dibujo entraba y volvía. Va al vértice de la plaza (way 182711415, unida a la red en uniones-osm-jaen.json)
+//     más cercano a Colón, el punto anterior: la esquina por la que se llega desde Colón y Los Álamos. (La cruz de guía, «Pz. S.
+//     Francisco», 14:00, ya cae en la plaza, en su vértice sur.)
 // Cada lugar es [lat, lon] o { punto: [lat, lon], llega_por: [[lat, lon], …], como: 'calle', tramos: […] } (llega_por: nodos de la caché por los
 // que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado'; tramos: si solo vale en esos tramos, por su nombre).
 const LUGARES_HERMANDAD = {
@@ -222,6 +231,10 @@ const LUGARES_HERMANDAD = {
     'alameda de hercules': { punto: [37.3979377, -5.9934869], como: 'calle', tramos: ['cruz de guía'] },
     'jesus del gran poder': { punto: [37.3966905, -5.9954026], llega_por: [[37.3968957, -5.9943637], [37.3964974, -5.9945718]], como: 'calle' },
     campana: { punto: [37.392756, -5.994832], llega_por: [[37.3944802, -5.995904], [37.3936085, -5.9959193]], como: 'calle' },
+  },
+  'el-resucitado-jaen': {
+    'cuatro torres constitucion': { punto: [37.7670344, -3.7865837], como: 'calle', tramos: ['palio'] },
+    'plaza san francisco': { punto: [37.7660376, -3.7901971], como: 'calle', tramos: ['palio'] },
   },
 };
 const LUGARES = {
