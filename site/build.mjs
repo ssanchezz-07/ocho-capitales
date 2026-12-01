@@ -975,13 +975,24 @@ function menuSecciones() {
 // capital y su id para el miniplano); caps: cada capital con su plano; cu: curiosidades cortas de erCuñao (las de «Dime una
 // curiosidad»), 160 elegidas cada día para que pese poco y repartidas por tipo (imagineros, compositores, bandas, hermandades,
 // jornadas, marchas): las de compositores son las más cortas y, sin repartir, erCuñao casi solo hablaba de ellas.
+// ss (Semana Santa, 30-nov): la temporada (t, la de temporada.json, para la misma regla que el plano de la portada), la fecha de
+// cada jornada (f), su año (a) y dónde está data/menu/ss.json (u), que solo se pide si hoy, ayer o mañana es una jornada.
+// data/menu/ss.json: por capital, el año de sus recorridos (y), su fondo (f) y, por jornada, su archivo de recorridos (u) y
+// cuándo está en la calle cada cofradía (h). Lo escribe menuSemanaSanta (pageCalle va antes).
 function datosMenu() {
   const N = madridNow(), hoy = isoDay(Date.UTC(N.y, N.m - 1, N.d)), dia = Math.floor(Date.UTC(N.y, N.m - 1, N.d) / 864e5);
   const tipos = new Map();
   for (const k of curiosidades()) { if (k.t.length > 110) continue; const t = k.u.replace(BASE, '').split('/')[0]; if (!tipos.has(t)) tipos.set(t, []); tipos.get(t).push(k); }
   const G = [...tipos.values()], cu = [];
   for (let r = 0; cu.length < 160 && G.some((g) => r < g.length); r++) for (const g of G) { if (r < g.length && cu.length < 160) { const k = g[(dia * 7919 + r) % g.length]; cu.push([k.t, k.u, k.l]); } }
-  fs.writeFileSync(path.join(DIST, 'data', 'menu.json'), JSON.stringify({ v: 1, sal: extHome(hoy, 45), caps: D.capitales.map((c) => [c.slug, c.nombre, u('en-la-calle/' + c.slug + '/')]), cu }));
+  const FJ = fechasJornadas();
+  let ss;
+  if (Object.keys(MENU_SS).length) {
+    fs.mkdirSync(path.join(DIST, 'data', 'menu'), { recursive: true });
+    fs.writeFileSync(path.join(DIST, 'data', 'menu', 'ss.json'), JSON.stringify({ c: MENU_SS }));
+    ss = { t: { modo: TEMPORADA.modo, desde: TEMPORADA.desde, hasta: TEMPORADA.hasta }, f: FJ.f, a: FJ.anio, u: u('data/menu/ss.json') };
+  }
+  fs.writeFileSync(path.join(DIST, 'data', 'menu.json'), JSON.stringify({ v: 1, sal: extHome(hoy, 45), caps: D.capitales.map((c) => [c.slug, c.nombre, u('en-la-calle/' + c.slug + '/')]), cu, ...(ss ? { ss } : {}) }));
 }
 function curiosidadDelDia() {
   const L = curiosidades(); if (!L.length) return '';
@@ -2403,12 +2414,83 @@ function menuPlano(datos) {
   }
   return out;
 }
+// Menú «Secciones» en Semana Santa (pendiente desde el 13-nov; tanda del 30-nov): en la Semana Santa, el bloque «En la calle» enseña
+// las cofradías de la jornada que están en la calle, con su recorrido. site.js decide en el navegador, con la hora de Madrid y solo en
+// temporada (la misma regla que el plano de la portada), qué jornada toca. Aquí se prepara lo que necesita, de los mismos datos que el
+// plano (datosCalle). Se escribe todo el año, como data/calle (que ya lleva estos recorridos): fuera de la Semana Santa no se pide.
+//  · MENU_SS[capital]: por jornada, [slug, nombre, desde, hasta, salida] en minutos del día de su jornada (pasada la medianoche, más de
+//    1.440). «En la calle», con el criterio de calle.js (actualizar: lo está si la cruz de guía o el paso van por su tramo, y enTramo
+//    da «calle» de la primera hora a la última, sin esta): desde que sale la cruz de guía (o el paso, si saliera antes) hasta que entra
+//    el último paso. salida: la hora de la cruz de guía. Lo lee data/menu/ss.json (datosMenu).
+//  · data/menu/ss/<capital>-<jornada>.json: el recorrido de cada una (el del paso, como en calle.js), simplificado para el bloque
+//    (Douglas-Peucker a 5 m), con la hora de cada punto y el nombre de cada lugar oficial donde cambia.
+//  · data/menu/ss/<capital>.json: el fondo, las calles principales y el río alrededor de todos sus recorridos (1,5 km), en un solo
+//    trazado. Por jornada habría que repetirlo (en Sevilla, de 30 a 180 KB cada una); así se pide una vez por capital.
+const MENU_SS = {};
+// Douglas-Peucker: los índices de los puntos que se quedan (p: [[x, y], …]; t: tolerancia, en metros)
+function dpIdx(p, t, a = 0, b = p.length - 1, out = new Set([0, p.length - 1])) {
+  if (b - a < 2) return out;
+  const [ax, ay] = p[a], [bx, by] = p[b], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy);
+  let md = 0, mi = -1;
+  for (let i = a + 1; i < b; i++) { const d = L < 1e-9 ? Math.hypot(p[i][0] - ax, p[i][1] - ay) : Math.abs(dy * p[i][0] - dx * p[i][1] + bx * ay - by * ax) / L; if (d > md) { md = d; mi = i; } }
+  if (md > t) { out.add(mi); dpIdx(p, t, a, mi, out); dpIdx(p, t, mi, b, out); }
+  return out;
+}
+function menuSemanaSanta(datos, c) {
+  const J = {}, xs = [], ys = [];
+  for (const h of datos.hermandades) { if (h.x) continue; (J[h.d] = J[h.d] || []).push(h); }
+  if (!Object.keys(J).length) return;
+  const dir = path.join(DIST, 'data', 'menu', 'ss'); fs.mkdirSync(dir, { recursive: true });
+  const jornadas = {};
+  for (const [d, hs] of Object.entries(J).sort((a, b) => dayIdx(a[0]) - dayIdx(b[0]))) {
+    const ventanas = [], rutas = {};
+    for (const h of hs.sort((a, b) => (a.o || 0) - (b.o || 0))) {
+      const p = h.t.paso || h.t.cruz, cz = h.t.cruz || p, i0 = Math.min(p[0][2], cz[0][2]), i1 = Math.max(p[p.length - 1][2], cz[cz.length - 1][2]);
+      // la más larga, El Cerro, está 15 h en la calle: más de 18 es un horario mal leído (Jaén, El Resucitado, el 30-nov: de 19:30 a
+      // las 23:30 del día siguiente), que tendría la cofradía «en la calle» en el menú todo el lunes. Se queda fuera y se avisa
+      if (i1 - i0 > 18 * 60) { console.warn(`Aviso: ${h.n} (${c.nombre}, ${d}) estaría ${Math.round((i1 - i0) / 60)} h en la calle según su recorrido; no sale en el menú «Secciones» hasta corregir sus horas`); continue; }
+      ventanas.push([h.s, h.n, i0, i1, cz[0][2]]);
+      const keep = dpIdx(p.map((q) => [q[0], q[1]]), 5);
+      let ant = ''; p.forEach((q, i) => { if (!q[6] && q[3] && q[3] !== ant) keep.add(i); if (q[3]) ant = q[3]; });
+      ant = '';
+      rutas[h.s] = [...keep].sort((a, b) => a - b).map((i) => { const q = p[i], l = q[3] && q[3] !== ant ? q[3] : ''; if (q[3]) ant = q[3]; return l ? [q[0], q[1], q[2], l] : [q[0], q[1], q[2]]; });
+      for (const q of p) { xs.push(q[0]); ys.push(q[1]); }
+    }
+    const f = `${c.slug}-${slugify(d)}.json`;
+    fs.writeFileSync(path.join(dir, f), JSON.stringify({ h: rutas }));
+    jornadas[d] = { u: u('data/menu/ss/' + f), h: ventanas };
+  }
+  // el fondo: lo que cae a menos de 1,5 km de algún recorrido (por caja), partido donde sale de ella; cada línea, de vértice a vértice
+  const m = 1500, B = [Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m];
+  const dentro = (x, y) => x > B[0] && x < B[2] && y > B[1] && y < B[3];
+  const trazado = (lineas) => {
+    let d = '';
+    for (const l of lineas) {
+      let tramo = [];
+      // en coordenadas relativas, como celdasCalles (pesa la mitad)
+      const cierra = () => { if (tramo.length >= 4) { d += 'M' + tramo[0] + ' ' + tramo[1] + 'l'; for (let i = 2; i < tramo.length; i += 2) { const dx = tramo[i] - tramo[i - 2], dy = tramo[i + 1] - tramo[i - 1]; d += (i > 2 && dx >= 0 ? ' ' : '') + dx + (dy >= 0 ? ' ' : '') + dy; } } tramo = []; };
+      for (let i = 0; i + 1 < l.length; i += 2) { if (dentro(l[i], l[i + 1]) || (i >= 2 && dentro(l[i - 2], l[i - 1])) || (i + 3 < l.length && dentro(l[i + 2], l[i + 3]))) tramo.push(l[i], l[i + 1]); else cierra(); }
+      cierra();
+    }
+    return d;
+  };
+  fs.writeFileSync(path.join(dir, c.slug + '.json'), JSON.stringify({ f: trazado(datos.principales || []), ri: trazado(datos.rios || []) }));
+  MENU_SS[c.slug] = { y: datos.anio || '', f: u('data/menu/ss/' + c.slug + '.json'), j: jornadas };
+}
+// Fechas de cada jornada de la próxima Semana Santa (o de la que está en curso), como las de la portada y las de «En la calle»
+function fechasJornadas() {
+  const N = madridNow(), anio = (Date.UTC(N.y, N.m - 1, N.d) > easter(N.y) + 864e5) ? N.y + 1 : N.y, P = easter(anio), f = {};
+  for (const sl of SLOTS) for (const d of sl.dias) f[d] = isoDay(P + sl.off * 864e5);
+  f['Viernes de Dolores'] = isoDay(P - 9 * 864e5); f['Sábado de Pasión'] = isoDay(P - 8 * 864e5);
+  return { anio, f };
+}
 function pageCalle(c) {
   const datos = datosCalle(c); if (!datos) return;
   fs.mkdirSync(path.join(DIST, 'data', 'calle'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'data', 'calle', c.slug + '.json'), JSON.stringify(datos));
   fs.mkdirSync(path.join(DIST, 'data', 'menu'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'data', 'menu', c.slug + '.json'), JSON.stringify(menuPlano(datos)));
+  menuSemanaSanta(datos, c);
   fs.mkdirSync(path.join(DIST, 'data', 'cunao', 'g'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'data', 'cunao', 'g', c.slug + '.json'), JSON.stringify(miniRutas(datos)));
   const N = madridNow(); const anio = (Date.UTC(N.y, N.m - 1, N.d) > easter(N.y) + 864e5) ? N.y + 1 : N.y; const P = easter(anio);

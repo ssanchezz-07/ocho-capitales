@@ -2371,6 +2371,8 @@ html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 .oc-mcalle-plano .m-halo { fill: rgb(231 200 119 / .24); transform-box: fill-box; transform-origin: center; }
 .oc-mcalle-plano .m-cruz { fill: var(--m-oro); stroke: var(--m-noche); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .oc-mcalle-plano .m-sede { fill: var(--m-oro); fill-opacity: .85; }
+/* en Semana Santa, las demás cofradías que están en la calle (la que se destaca va con .m-cruz y su halo) */
+.oc-mcalle-plano .m-otra { fill: var(--m-oro); fill-opacity: .8; stroke: var(--m-noche); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 @media (prefers-reduced-motion: no-preference) {
   .oc-mcalle.is-ahora .m-halo { animation: oc-mlatido 1.8s cubic-bezier(.2, .7, .3, 1) infinite; }
   .oc-mcalle-plano > * { animation: oc-maparece 360ms var(--ease-out) both; }

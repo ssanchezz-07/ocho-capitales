@@ -476,6 +476,7 @@
     delDia().forEach(function (h) {
       var paso = enTramo(h.t.paso || h.t.cruz, T), cruz = enTramo(h.t.cruz || h.t.paso, T);
       var g = capas.marcas.querySelector('.oc-c-marca[data-s="' + h.s + '"]'), cz = capas.marcas.querySelector('[data-cruz="' + h.s + '"]');
+      // (el menú «Secciones» usa este mismo criterio en Semana Santa: build.mjs, menuSemanaSanta; si cambia aquí, cámbialo allí)
       var est = !paso ? 'fuera' : (cruz && cruz.estado === 'calle') || paso.estado === 'calle' ? 'calle' : paso.estado === 'antes' && (!cruz || cruz.estado === 'antes') ? 'antes' : 'despues';
       if (h.est0 !== est) {
         h.est0 = est;
