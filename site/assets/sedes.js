@@ -148,7 +148,7 @@
     if (ancho.matches && e === 'desplegada') e = 'plegada';
     var antes = estado; estado = e; sec.setAttribute('data-estado', e);
     abrirB.setAttribute('aria-expanded', e === 'desplegada' ? 'true' : 'false');
-    verT.textContent = e === 'desplegada' ? 'Ocultar lista' : 'Ver lista';
+    verT.textContent = e === 'desplegada' ? 'Ocultar lista' : 'Ver lista'; var verS = $('[data-sd-ver-sr]'); if (verS) verS.textContent = (e === 'desplegada' ? 'Ocultar lista' : 'Ver lista') + ' de hermandades';
     setInert(cuerpo, ancho.matches ? e === 'sede' : e !== 'desplegada');
     setInert(hoja, e === 'sede'); setInert(ficha, e !== 'sede');
     // al plegar, el foco no se queda dentro de la lista escondida

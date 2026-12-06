@@ -2666,7 +2666,7 @@ function pageSedes(c, datos, ex, ss) {
   const N = madridNow(), ramos = TEMPORADA.ramos, [ry, rm, rd] = ramos.split('-').map(Number), msR = Date.UTC(ry, rm - 1, rd);
   const faltanDias = Math.max(0, Math.round((msR - Date.UTC(N.y, N.m - 1, N.d)) / 864e5));
   const numero = faltanDias > 1 ? String(faltanDias) : faltanDias === 1 ? 'Mañana' : 'Hoy', unidad = faltanDias > 1 ? 'días' : '';
-  const fechaR = fmtDay(msR, { day: 'numeric', month: 'long', year: 'numeric' }), fechaRc = fmtDay(msR, { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
+  const fechaR = fmtDay(msR, { day: 'numeric', month: 'long', year: 'numeric' }), fechaRc = fmtDay(msR, { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '').replace(/ /g, '\u00a0');
   const corta = (faltanDias > 1 ? `${faltanDias} días` : numero) + ` · Domingo de Ramos, ${fechaRc}`;
   const cifra = sedes.length ? `${sedes.length === 1 ? '1 hermandad' : sedes.length + ' hermandades'} en el plano` : 'Aún no hay sedes con ubicación comprobada';
   const cifra2 = faltan && sedes.length ? (faltan === 1 ? '1 aún sin ubicar' : faltan + ' aún sin ubicar') : '';
@@ -2700,7 +2700,7 @@ function pageSedes(c, datos, ex, ss) {
         <p class="oc-sd-cuenta" data-sd-cuenta data-ramos="${ramos}"><span class="oc-sd-dias"><b data-sd-num>${numero}</b><small data-sd-uni${unidad ? '' : ' hidden'}>días</small></span><span class="oc-sd-vuelven"><strong>Los recorridos vuelven el Domingo de Ramos</strong><span>${esc(fechaR)}</span></span><span class="oc-sd-corta" data-sd-corta>${esc(corta)}</span></p>
         <p class="oc-sd-cifras"><span class="oc-sd-cifra">${cifra}</span>${cifra2 ? `<span class="oc-sd-faltan"><span class="oc-sd-punto"> · </span>${cifra2}</span>` : ''}</p>
         <span class="oc-sd-ver" aria-hidden="true"><span data-sd-ver>Ver lista</span><svg viewBox="0 0 12 8" focusable="false"><path d="M1.5 6.2 6 1.8l4.5 4.4"/></svg></span>
-        <button class="oc-sd-abrir" type="button" data-sd-abrir aria-expanded="false" aria-controls="sd-cuerpo"><span class="oc-sr">Lista de hermandades</span></button>
+        <button class="oc-sd-abrir" type="button" data-sd-abrir aria-expanded="false" aria-controls="sd-cuerpo"><span class="oc-sr" data-sd-ver-sr>Ver lista de hermandades</span></button>
       </div>
     </div>
     <div class="oc-sd-cuerpo" id="sd-cuerpo" data-sd-cuerpo>
@@ -2725,7 +2725,7 @@ function pageSedes(c, datos, ex, ss) {
   <p class="oc-sd-aviso" data-sd-aviso role="status" aria-live="polite"></p>
   <div class="oc-sd-mapa" data-sd-mapa></div>
 </section>
-<noscript><style>html:has(.oc-sd),html:has(.oc-sd) body{overflow:visible}html:has(.oc-sd) .oc-footer,html:has(.oc-sd) .oc-crumbs{display:revert!important}.oc-sd{position:static;background:none;overflow:visible;contain:none}.oc-sd-mapa,.oc-sd-pulgar,.oc-sd-ley,.oc-sd-aviso,.oc-sd-ficha,.oc-sd-asa,.oc-sd-ver,.oc-sd-abrir,.oc-sd-capital{display:none!important}.oc-sd-barra,.oc-sd-hoja{position:static;transform:none;height:auto;margin:12px 0;box-shadow:none;border-radius:14px}.oc-sd-capitales{display:flex;flex-wrap:wrap;position:static;box-shadow:none;border:0}.oc-sd-cuerpo{overflow:visible}</style><p class="oc-note">El plano necesita JavaScript; aquí tienes la lista de las hermandades de ${esc(c.nombre)}.</p></noscript>
+<noscript><style>html:has(.oc-sd),html:has(.oc-sd) body{overflow:visible}html:has(.oc-sd) .oc-footer,html:has(.oc-sd) .oc-crumbs{display:revert!important}.oc-sd{position:static;background:none;overflow:visible;contain:none}.oc-sd-mapa,.oc-sd-pulgar,.oc-sd-ley,.oc-sd-aviso,.oc-sd-ficha,.oc-sd-asa,.oc-sd-ver,.oc-sd-abrir,.oc-sd-capital{display:none!important}.oc-sd-barra,.oc-sd-hoja{position:static;transform:none;translate:none;height:auto;margin:12px 0;box-shadow:none;border-radius:14px}.oc-sd-capitales{display:flex;flex-wrap:wrap;position:static;box-shadow:none;border:0}.oc-sd-cuerpo{overflow:visible}</style><p class="oc-note">El plano necesita JavaScript; aquí tienes la lista de las hermandades de ${esc(c.nombre)}.</p></noscript>
 ${ex.extras.length ? `<template data-sd-plantilla="ex">${ex.body}</template>` : ''}
 <template data-sd-plantilla="ss">${ss.body}</template>`;
   write(`en-la-calle/${c.slug}/index.html`, layout({ title: `En la calle: ${c.nombre}`, desc: `Las sedes de las hermandades de ${c.nombre} en el plano, la cuenta atrás para la Semana Santa y las salidas extraordinarias anunciadas.`, body, path: `en-la-calle/${c.slug}/`, active: 'capitales/', head: `<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}"><link rel="stylesheet" href="${u('assets/sedes.css')}?v=${HUELLA.sedescss}"><script src="${u('assets/plano.js')}?v=${HUELLA.plano}" defer></script><script src="${u('assets/sedes.js')}?v=${HUELLA.sedes}" defer></script>`, crumbs: [['Portada', u()], [c.nombre, capHref(c)], ['En la calle', '']] }));
