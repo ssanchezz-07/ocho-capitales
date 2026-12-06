@@ -1,5 +1,5 @@
 {
- "_leeme": "Uniones de la red de calles de Sevilla para las plazas que quedaban sueltas (islas), porque la caché de OSM solo trae vías con nombre. «vias»: vías de OpenStreetMap sin nombre que no están en la caché (aceras, pasos de peatones, peatonales y algún tramo de calle), elegidas como los caminos más cortos (≤ 300 m por ellas, sin escaleras ni carriles bici) desde cada isla hasta la red principal; se mete la vía entera, así que algún extremo queda en fondo de saco. «contiguos»: vértices de la plaza a menos de 7 m de un nodo de la red (la misma esquina, sin nodo compartido en OSM). Solo las islas que no empeoran ningún dibujo (ver DECISIONS.md, 26-nov): Plaza de España, la glorieta de Covadonga, la Ronda de Padre Pío, Ramón Rueda, San Juan de la Palma, Doña Teresa Enríquez y San Román. Desde el 30-nov (DECISIONS.md), también la plazuela de Santa Ana (tres contiguos, los mismos que se quitaron el 26-nov) y el paso del bulevar de la Alameda de Hércules entre Arias Montano y Vulcano (vía 1268431572, Overpass 2026-11-30; por él va la cruz de El Carmen Doloroso, «plaza Alameda de Hércules (bulevar)» en la Nómina). «cortes»: un nodo nuevo («punto») en la recta entre dos vértices seguidos de una calle de la caché («a» y «b», sus anclas), para que una sede salga de la calle frente a su puerta cuando la vía no tiene ningún vértice allí; no es una calle nueva, y enlaces.mjs da error si el punto se aparta más de 1 m de esa recta. Hoy, uno: Condes Bustillo frente a San Juan Bosco (Pasión y Muerte). «islas» / «isla»: la isla que une cada una. «anclas»: los puntos de cada vía o contiguo que son nodos de la caché (en un contiguo, el otro punto puede ser de una vía de unión); enrutar.mjs comprueba que sigan en ella antes de usar la unión. «tunnel», «layer», «covered», «oneway»: las etiquetas de OSM de la vía, si las tiene (tres vías de la Plaza de España son pasos bajo el edificio, tunnel=building_passage). Las usan enrutar.mjs y geocodificar.mjs como aristas del grafo, nunca como calles; enrutar.mjs comprueba que todas queden en la red principal. Generado con los scripts de la sesión del 26-nov (scratchpad/tanda-plano/islas.mjs, uniones.mjs y variantes.cjs). © colaboradores de OpenStreetMap (ODbL), Overpass 2026-11-26.",
+ "_leeme": "Uniones de la red de calles de Sevilla para las plazas que quedaban sueltas (islas), porque la caché de OSM solo trae vías con nombre. «vias»: vías de OpenStreetMap sin nombre que no están en la caché (aceras, pasos de peatones, peatonales y algún tramo de calle), elegidas como los caminos más cortos (≤ 300 m por ellas, sin escaleras ni carriles bici) desde cada isla hasta la red principal; se mete la vía entera, así que algún extremo queda en fondo de saco. «contiguos»: vértices de la plaza a menos de 7 m de un nodo de la red (la misma esquina, sin nodo compartido en OSM). Solo las islas que no empeoran ningún dibujo (ver DECISIONS.md, 26-nov): Plaza de España, la glorieta de Covadonga, la Ronda de Padre Pío, Ramón Rueda, San Juan de la Palma, Doña Teresa Enríquez y San Román. Desde el 30-nov (DECISIONS.md), también la plazuela de Santa Ana (tres contiguos, los mismos que se quitaron el 26-nov) y el paso del bulevar de la Alameda de Hércules entre Arias Montano y Vulcano (vía 1268431572, Overpass 2026-11-30; por él va la cruz de El Carmen Doloroso, «plaza Alameda de Hércules (bulevar)» en la Nómina). «cortes»: un nodo nuevo («punto») en la recta entre dos vértices seguidos de una calle de la caché («a» y «b», sus anclas), para que una sede salga de la calle frente a su puerta cuando la vía no tiene ningún vértice allí; no es una calle nueva, y enlaces.mjs da error si el punto se aparta más de 1 m de esa recta. Hoy, uno: Condes Bustillo frente a San Juan Bosco (Pasión y Muerte). Desde el 6-dic (DECISIONS.md), también la peatonal sin nombre del lado norte de la Parroquia de San Ignacio de Loyola (vía 1155299130, API de OSM 2026-12-06, versión 1 del 18-03-2023), de la Avenida de Pedro Romero a José Val de Omar, por la que sale y entra San Pablo (su web: «Parroquia de San Ignacio de Loyola, Virgen del Rosario, Avda. de Pedro Romero…»; el Consejo: «Salida-P.Romero»). «islas» / «isla»: la isla que une cada una. «anclas»: los puntos de cada vía o contiguo que son nodos de la caché (en un contiguo, el otro punto puede ser de una vía de unión); enrutar.mjs comprueba que sigan en ella antes de usar la unión. «tunnel», «layer», «covered», «oneway»: las etiquetas de OSM de la vía, si las tiene (tres vías de la Plaza de España son pasos bajo el edificio, tunnel=building_passage). Las usan enrutar.mjs y geocodificar.mjs como aristas del grafo, nunca como calles; enrutar.mjs comprueba que todas queden en la red principal. Generado con los scripts de la sesión del 26-nov (scratchpad/tanda-plano/islas.mjs, uniones.mjs y variantes.cjs). © colaboradores de OpenStreetMap (ODbL), Overpass 2026-11-26.",
  "vias": [
   {
    "id": 40671559,
@@ -630,6 +630,45 @@
     [
      37.3989127,
      -5.9934216
+    ]
+   ]
+  },
+  {
+   "id": 1155299130,
+   "islas": [
+    "san-pablo:Salida (Virgen del Rosario)"
+   ],
+   "highway": "pedestrian",
+   "anclas": [
+    [
+     37.3992252,
+     -5.9586051
+    ],
+    [
+     37.3991118,
+     -5.9577934
+    ],
+    [
+     37.3991317,
+     -5.9575545
+    ]
+   ],
+   "geometry": [
+    [
+     37.3992252,
+     -5.9586051
+    ],
+    [
+     37.3990684,
+     -5.9583169
+    ],
+    [
+     37.3991118,
+     -5.9577934
+    ],
+    [
+     37.3991317,
+     -5.9575545
     ]
    ]
   }

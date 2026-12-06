@@ -201,6 +201,10 @@ const FIJOS_PARENTESIS = {
 //       plazuela de Santa Ana, y el dibujo volvía de Pureza a la plazuela (espolones de 30 y 50 m, ya en lo publicado).
 //     · «San Jacinto» (cruz, 23:30): el cruce con Rodrigo de Triana. Caía 45 m más allá, camino del Altozano, y el dibujo volvía hacia
 //       Condes de Bustillo. El paso no cambia: sus dos puntos de San Jacinto (23:30 y 0:00) se reparten por la calle.
+//     · «Febo» (cruz, 21:00; 6-dic): en su sitio (el cruce con Evangelista), llegando por el cruce de Prosperidad con Trabajo y el de
+//       Trabajo con Febo. La Nómina no da un itinerario aparte para la cruz: toda la cofradía va «Evangelista, Prosperidad, Trabajo,
+//       Febo, Evangelista». Sin eso, la cruz iba de Prosperidad a Febo por Evangelista (232 m) y se saltaba la vuelta, que sí da el paso.
+//       Es un rodeo por el criterio del plano (589 m entre dos puntos a 232 m en recta), pero es el recorrido oficial (Pablo, 6-dic).
 //   · La Esperanza de Triana, «Párroco Don Eugenio» (palio, 13:00): su extremo de la plazuela de Santa Ana (way 31290994), donde estaba en
 //     lo publicado. Con la plazuela unida a la red (uniones-osm-sevilla.json), repartir() lo llevaba al de Pureza, encima del punto
 //     siguiente (Pureza, 13:30): una parada de media hora.
@@ -242,6 +246,7 @@ const LUGARES_HERMANDAD = {
     'parroquia de santa ana': { punto: [37.3825369, -6.0010828], llega_por: [[37.3832593, -6.0023391]], como: 'calle', tramos: ['cruz de guía'] },
     'rodrigo de triana': { punto: [37.3835815, -6.0031519], llega_por: [[37.3848663, -6.0027588]], como: 'calle', tramos: ['cruz de guía'] },
     'san jacinto': { punto: [37.3841511, -6.0043631], como: 'calle', tramos: ['cruz de guía'] },
+    febo: { punto: [37.3815151, -6.0044737], llega_por: [[37.3789196, -6.0052558], [37.3802323, -6.003043]], como: 'calle', tramos: ['cruz de guía'] },
   },
   'la-esperanza-de-triana-sevilla': { 'parroco don eugenio': { punto: [37.3827984, -6.0009063], como: 'calle', tramos: ['palio'] } },
   'montesion-sevilla': {

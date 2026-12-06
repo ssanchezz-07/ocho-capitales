@@ -271,9 +271,13 @@
    "osm": "way/117010401",
    "nombre_osm": "Parroquia San Ignacio de Loyola",
    "fuente": "https://jesuscautivoyrescatado.com/hermandad/historia/",
-   "fuente_coordenadas": "OpenStreetMap way 117010401 («Parroquia San Ignacio de Loyola»): media de 13 vértices, Polígono San Pablo"
-  },
-  "nota_punto": "Sin «punto» (27-nov): su itinerario oficial (su web y la Nómina de 2026) empieza y acaba en la calle «Virgen del Rosario» o «Señora del Rosario», que no está en OSM con nombre (junto a la parroquia hay una peatonal sin nombre, way 1155299130); no se le pone nombre a mano. Los últimos metros hasta el templo siguen en recta"
+   "fuente_coordenadas": "OpenStreetMap way 117010401 («Parroquia San Ignacio de Loyola»): media de 13 vértices, Polígono San Pablo",
+   "punto": [
+    37.3990684,
+    -5.9583169
+   ],
+   "fuente_punto": "Su web (jesuscautivoyrescatado.com/cofradia/estacion-de-penitencia/): «Parroquia de San Ignacio de Loyola, Virgen del Rosario, Avda. de Pedro Romero…» y, a la vuelta, «…Avda. de Pedro Romero, Virgen del Rosario»; la rejilla del Consejo de 2026 pone la salida de la cruz en Pedro Romero («Salida-P.Romero»). La calle «Virgen del Rosario» no tiene nombre en OSM ni en Google Maps: es la peatonal del lado norte de la parroquia (OSM way 1155299130), la única que la une con Pedro Romero (Google Maps da la parroquia en Av. de Pedro Romero 12). El nodo es el vértice de esa peatonal junto a la parroquia (a 9 m de su borde), y la peatonal entra en la red como unión (uniones-osm-sevilla.json). No se le pone nombre (6-dic)"
+  }
  },
  "santa-genoveva-sevilla": {
   "templo": {
