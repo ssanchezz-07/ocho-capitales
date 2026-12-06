@@ -1036,11 +1036,12 @@ const HEAD_ENTRADA = `<style>:root{--oc-cielo:${CIELO_ESTRELLAS.img};--oc-cielo-
 // y el script del hueco la pinte antes del primer fotograma. La entrada (el globo) sale siempre, también ese día (Pablo, 11-nov).
 const EXT_CALC = `(function(){var D=window.OCX||[],L=window.ocExt=[];try{var p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var m=+p.hour*60+ +p.minute,h=Date.UTC(+p.year,+p.month-1,+p.day);D.forEach(function(e){var f=e.f.split('-'),d=Math.round((h-Date.UTC(+f[0],+f[1]-1,+f[2]))/864e5),s='';if(d===-1)s='man';else if(d===0)s=m>=e.i&&m<=e.e?'ahora':m<e.i?'hoy':'fin';else if(d===1&&e.e>1440&&m<=e.e-1440)s='ahora';if(s){e.s=s;L.push(e)}});var r=function(x){return x.s==='ahora'?0:x.s==='fin'?2:1};L.sort(function(a,b){return r(a)-r(b)||a.f.localeCompare(b.f)||a.i-b.i})}catch(x){}})();`;
 const EXT_PINTA = `(function(){var a=document.querySelector('[data-ext]'),L=window.ocExt||[];if(!a||!L.length)return;var e=L[0],k=e.s==='man'?'Mañana':e.s==='ahora'?'Ahora en la calle':'Hoy',t=e.s==='man'?e.hi:e.s==='ahora'?(e.he?'hasta las '+e.he:e.hi):(e.he?e.hi+'–'+e.he:e.hi),p=document.createElement('p'),b=document.createElement('strong'),A=document.createElement('a');p.className='oc-hero2-count oc-ext-t';b.textContent=k;p.appendChild(b);p.appendChild(document.createTextNode(' · '+e.n+' · '+t));A.className='oc-ext-b';A.href=e.u;A.textContent='Seguirla en el plano ';var g=document.createElement('span');g.setAttribute('aria-hidden','true');g.textContent='›';A.appendChild(g);a.appendChild(p);a.appendChild(A);a.hidden=false;var H=document.querySelector('[data-home]');if(H)H.classList.add('hay-ext')})();`;
-// dias: hasta cuántos días por delante (la portada, 8; el menú «Secciones», 45). c y k: capital e id de la salida (miniplano del menú).
+// dias: hasta cuántos días por delante (la portada, 8; el menú «Secciones», 45; el paquete de la app, Infinity: todas, como el plano).
+// c y k: capital e id de la salida (miniplano del menú).
 function extHome(hoy, dias = 8) {
   const f = path.join(DIR, '..', 'tools', 'sources', 'itinerarios-extraordinarios.json');
   if (!fs.existsSync(f)) return [];
-  const [y, m, d] = hoy.split('-').map(Number), tope = isoDay(Date.UTC(y, m - 1, d) + dias * 864e5), ayer = isoDay(Date.UTC(y, m - 1, d) - 864e5);
+  const [y, m, d] = hoy.split('-').map(Number), tope = Number.isFinite(dias) ? isoDay(Date.UTC(y, m - 1, d) + dias * 864e5) : '9999-12-31', ayer = isoDay(Date.UTC(y, m - 1, d) - 864e5);
   const mm = (t) => { const x = /^(\d{1,2})[:.](\d{2})/.exec(t || ''); return x ? +x[1] * 60 + +x[2] : null; };
   const hh = (t) => { const x = /^(\d{1,2})[:.](\d{2})/.exec(t || ''); return x ? x[1].padStart(2, '0') + ':' + x[2] : ''; };
   const TIPO = { extraordinaria: 'extraordinaria', magna: 'magna', traslado: 'traslado', procesion: 'procesión' };
@@ -1296,7 +1297,22 @@ function pageHerm(h) {
   const isWiki = /wikipedia\.org/.test(h.fuente_url || '');
   let host = ''; try { host = h.fuente_url ? new URL(h.fuente_url).hostname.replace(/^www\./, '') : ''; } catch (e) { host = ''; }
   // además de la ficha, la fuente de cada campo rellenado o corregido aparte (complementos.json, fichas-correcciones.json)
-  const ETQ = { fundacion: 'fundación', sede: 'sede', nombre_oficial: 'nombre oficial', web: 'web oficial', historia: 'historia', paso: 'pasos', titulares: 'titulares' };
+  const ETQ = { fundacion: 'fundación', sede: 'sede', nombre_oficial: 'nombre oficial', web: 'web oficial', historia: 'historia', paso: 'pasos', titulares: 'titulares', dia: 'día', hora: 'hora de salida' };
+  // La fuente de la hora de salida y la de la carrera oficial (Pablo, 1-dic: «A»): solo la registrada para ese dato (hora_fuente,
+  // carrera_fuente), y nunca otra. Si su dirección ya sale en otra línea, el rótulo se añade a esa línea y no se repite el enlace;
+  // si no, va en una línea suya, después de las demás, con su enlace. Si es un texto (el itinerario impreso de la Agrupación de
+  // Córdoba, los programas de Canal Sur Radio), va por su nombre y sin enlace. Sin fuente registrada, no se pone nada.
+  // En Granada y en Cádiz la fuente es la dirección de un PDF con la página detrás («https://….pdf (pág. 10: Guía oficial…)»):
+  // se enlaza la dirección y la página va en el rótulo, «hora de salida (pág. 10)».
+  const fuenteDato = (f) => { const m = /^(https?:\/\/\S+)\s+\((.+)\)$/.exec(f || ''); if (!m) return { f: f || '', pag: '' }; const p = /^pág\.\s*\d+/.exec(m[2]); return { f: m[1], pag: p ? p[0] : '' }; };
+  const horaF = h.hora ? fuenteDato(h.hora_fuente) : { f: '', pag: '' }, carreraF = h.hora_carrera ? fuenteDato(h.carrera_fuente) : { f: '', pag: '' };
+  const deDato = new Map();
+  const ponDato = ({ f, pag }, etq) => { if (f) (deDato.get(f) || deDato.set(f, []).get(f)).push(etq + (pag ? ` (${pag})` : '')); };
+  ponDato(horaF, 'hora de salida');
+  ponDato(carreraF, 'carrera oficial');
+  const datoPuesto = new Set();
+  const datoEn = (url) => { if (!url || !deDato.has(url) || datoPuesto.has(url)) return []; datoPuesto.add(url); return deDato.get(url); };
+  const datoFicha = h.fuente_url ? datoEn(h.fuente_url) : [];
   const porUrl = new Map(); for (const [c, url] of Object.entries(h.relleno_fuentes || {})) if (url && url !== h.fuente_url) (porUrl.get(url) || porUrl.set(url, []).get(url)).push(ETQ[c] || c);
   for (const t of h.titulares || []) if (t.nombre_fuente && t.nombre_fuente !== h.fuente_url) (porUrl.get(t.nombre_fuente) || porUrl.set(t.nombre_fuente, []).get(t.nombre_fuente)).push('titulares');
   // «Pasos y cortejo» (tools/sources/pasos-cortejo.json): cada fuente con su etiqueta; si es la misma ficha oficial, se dice en su línea
@@ -1312,6 +1328,7 @@ function pageHerm(h) {
   for (const f of h.historia ? h.historia_fuentes || [] : []) if (f !== h.fuente_url && porUrl.has(f)) porUrl.get(f).push('historia');
   const acompUnido = !!(h.acompanamiento && h.acompanamiento.fuente && porUrl.has(h.acompanamiento.fuente));
   if (acompUnido) porUrl.get(h.acompanamiento.fuente).push('acompañamiento musical ' + h.acompanamiento.anio);
+  for (const [url, cs] of porUrl) cs.push(...datoEn(url));
   const otras = [...porUrl].map(([url, cs]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(rotuloFuente(url))}</a><span>${esc([...new Set(cs)].join(', '))}</span></li>`).join('');
   // las fuentes de la historia y del hábito también van al apartado de la hermandad en «Fuentes y metodología»
   const histDeFicha = !!(h.historia && h.fuente_url && (h.historia_fuentes || []).includes(h.fuente_url)); // la misma web: una sola línea
@@ -1320,10 +1337,21 @@ function pageHerm(h) {
   const habEnFicha = !!(habUrl && !habUnido && habUrl === h.fuente_url);
   const histUrls = [...new Set((h.historia ? h.historia_fuentes || [] : []).filter((f) => (!histDeFicha || f !== h.fuente_url) && !porUrl.has(f)))];
   const habEnHist = !!(habUrl && !habUnido && !habEnFicha && histUrls.includes(habUrl));
-  const deHistoria = histUrls.map((f) => `<li><a href="${esc(f)}" target="_blank" rel="noopener">${esc(rotuloFuente(f))}</a><span>historia${habEnHist && f === habUrl ? ', ' + esc(habTxt) : ''}</span></li>`).join('');
-  const deHabito = habUrl && !habUnido && !habEnFicha && !habEnHist ? `<li><a href="${esc(HABITOS[h.slug].fuente_url)}" target="_blank" rel="noopener">${esc(rotuloFuente(HABITOS[h.slug].fuente_url))}</a><span>hábito de nazareno${HABITOS[h.slug].fuente_nombre ? ' · ' + esc(HABITOS[h.slug].fuente_nombre) : ''}</span></li>` : '';
-  const deAcomp = h.acompanamiento && h.acompanamiento.fuente && !acompUnido ? `<li><a href="${esc(h.acompanamiento.fuente)}" target="_blank" rel="noopener">${esc(h.acompanamiento.medio || nombreWeb(h.acompanamiento.fuente))}</a><span>acompañamiento musical ${esc(h.acompanamiento.anio)}</span></li>` : '';
-  const fuente = h.fuente_url || otras || deHistoria ? `<ul class="oc-fuentes">${h.fuente_url ? `<li><a href="${esc(h.fuente_url)}" target="_blank" rel="noopener">${isWiki ? 'Wikipedia (CC BY-SA 4.0)' : esc(host)}</a><span>${isWiki ? 'datos de la hermandad' : /agrupacion|consejo|hermandades|federacion|cofradias/.test(host) ? 'ficha oficial de la hermandad' : 'datos de la hermandad'}${histDeFicha ? ' e historia' : ''}${pasosDeFicha ? '; pasos y cortejo' : ''}${habEnFicha ? '; ' + esc(habTxt) : ''}</span></li>` : ''}${otras}${deHistoria}${deHabito}${deAcomp}</ul>` : '';
+  const datoHist = new Map(histUrls.map((f) => [f, datoEn(f)]));
+  const masDato = (cs) => (cs.length ? ', ' + esc(cs.join(', ')) : '');
+  const deHistoria = histUrls.map((f) => `<li><a href="${esc(f)}" target="_blank" rel="noopener">${esc(rotuloFuente(f))}</a><span>historia${habEnHist && f === habUrl ? ', ' + esc(habTxt) : ''}${masDato(datoHist.get(f))}</span></li>`).join('');
+  const conHabito = !!(habUrl && !habUnido && !habEnFicha && !habEnHist);
+  const datoHab = conHabito ? datoEn(habUrl) : [];
+  const deHabito = conHabito ? `<li><a href="${esc(HABITOS[h.slug].fuente_url)}" target="_blank" rel="noopener">${esc(rotuloFuente(HABITOS[h.slug].fuente_url))}</a><span>hábito de nazareno${HABITOS[h.slug].fuente_nombre ? ' · ' + esc(HABITOS[h.slug].fuente_nombre) : ''}${masDato(datoHab)}</span></li>` : '';
+  const conAcomp = !!(h.acompanamiento && h.acompanamiento.fuente && !acompUnido);
+  const datoAcomp = conAcomp ? datoEn(h.acompanamiento.fuente) : [];
+  const deAcomp = conAcomp ? `<li><a href="${esc(h.acompanamiento.fuente)}" target="_blank" rel="noopener">${esc(h.acompanamiento.medio || nombreWeb(h.acompanamiento.fuente))}</a><span>acompañamiento musical ${esc(h.acompanamiento.anio)}${masDato(datoAcomp)}</span></li>` : '';
+  // la hora y la carrera cuya fuente no sale en ninguna otra línea: primero las que tienen enlace, después las que solo tienen nombre
+  const datoSolos = [...deDato].filter(([f]) => !datoPuesto.has(f));
+  const datoConEnlace = datoSolos.filter(([f]) => /^https?:\/\//.test(f)), datoSinEnlace = datoSolos.filter(([f]) => !/^https?:\/\//.test(f));
+  const deDatos = datoConEnlace.map(([f, cs]) => `<li><a href="${esc(f)}" target="_blank" rel="noopener">${esc(rotuloFuente(f))}</a><span>${esc(cs.join(', '))}</span></li>`).join('')
+    + datoSinEnlace.map(([f, cs]) => `<li><cite>${esc(f)}</cite><span>${esc(cs.join(', '))}</span></li>`).join('');
+  const fuente = h.fuente_url || otras || deHistoria || deDatos ? `<ul class="oc-fuentes">${h.fuente_url ? `<li><a href="${esc(h.fuente_url)}" target="_blank" rel="noopener">${isWiki ? 'Wikipedia (CC BY-SA 4.0)' : esc(host)}</a><span>${isWiki ? 'datos de la hermandad' : /agrupacion|consejo|hermandades|federacion|cofradias/.test(host) ? 'ficha oficial de la hermandad' : 'datos de la hermandad'}${histDeFicha ? ' e historia' : ''}${pasosDeFicha ? '; pasos y cortejo' : ''}${habEnFicha ? '; ' + esc(habTxt) : ''}${datoFicha.length ? '; ' + esc(datoFicha.join(', ')) : ''}</span></li>` : ''}${otras}${deHistoria}${deHabito}${deAcomp}${deDatos}</ul>` : '';
   if (fuente) fuentesCapDe(h.ciudad).hermandades.push({ slug: h.slug, nombre: h.nombre, dia: h.dia, orden: h.orden, html: fuente });
   const vecinos = D.hermandades.filter((x) => x.ciudad === h.ciudad && x.dia === h.dia).sort((a, b) => a.orden - b.orden);
   const idx = vecinos.findIndex((x) => x.slug === h.slug);
@@ -1377,14 +1405,32 @@ function pageHerm(h) {
   // Paquete de la app (/app/v1/, paqueteApp): la lista «Fuentes» y las 5 marchas de esta misma ficha, con los mismos datos y en el
   // mismo orden que el HTML de arriba, pero sin HTML. Los «campos» de cada fuente son los trozos del texto que la web pone junto al enlace.
   const wikiDe = (urls) => (urls || []).find((f) => /wikipedia\.org/.test(f)) || '';
+  const fuentesApp = !fuente ? [] : [
+    ...(h.fuente_url ? [{ url: h.fuente_url, rotulo: isWiki ? 'Wikipedia (CC BY-SA 4.0)' : host, campos: [isWiki ? 'datos de la hermandad' : /agrupacion|consejo|hermandades|federacion|cofradias/.test(host) ? 'ficha oficial de la hermandad' : 'datos de la hermandad', ...(histDeFicha ? ['historia'] : []), ...(pasosDeFicha ? ['pasos y cortejo'] : []), ...(habEnFicha ? [habTxt] : []), ...datoFicha] }] : []),
+    ...[...porUrl].map(([url, cs]) => ({ url, rotulo: rotuloFuente(url), campos: [...new Set(cs)] })),
+    ...histUrls.map((f) => ({ url: f, rotulo: rotuloFuente(f), campos: ['historia', ...(habEnHist && f === habUrl ? [habTxt] : []), ...datoHist.get(f)] })),
+    ...(deHabito ? [{ url: habUrl, rotulo: rotuloFuente(habUrl), campos: [habTxt, ...datoHab] }] : []),
+    ...(deAcomp ? [{ url: h.acompanamiento.fuente, rotulo: h.acompanamiento.medio || nombreWeb(h.acompanamiento.fuente), campos: ['acompañamiento musical ' + h.acompanamiento.anio, ...datoAcomp] }] : []),
+    ...datoConEnlace.map(([f, cs]) => ({ url: f, rotulo: rotuloFuente(f), campos: cs })),
+  ];
+  // Las líneas sin enlace (la hora con su fuente en un texto): van aparte, en «fuentesTexto», con { rotulo, campos } y sin «url»,
+  // para que «fuentes» siga siendo { url, rotulo, campos } como en /v1/. En la web van al final de la lista, después de las de
+  // «fuentes»: las dos listas seguidas son la lista de la web, en su orden.
+  const fuentesTextoApp = !fuente ? [] : datoSinEnlace.map(([f, cs]) => ({ rotulo: f, campos: cs }));
+  // La fuente de la hora de salida y la de la carrera oficial (horaFuente y carrera.fuente del paquete): solo cuando la lista
+  // «Fuentes» de esta ficha la enseña como tal (una línea con esa dirección que diga «hora» o «carrera») y es la registrada para ese
+  // dato (hora_fuente, carrera_fuente). Si la web no enseña la fuente de una hora, no va (coordinación, 1-dic). Desde el 1-dic la
+  // lista enseña siempre las dos (Pablo: «A»). Si la fuente es un texto, va en horaFuenteTexto (o carrera.fuenteTexto), no en
+  // horaFuente: una app de /v1/ espera ahí una dirección.
+  const enLaLista = (url, re) => (url && fuentesApp.some((f) => f.url === url && f.campos.some((c) => re.test(c))) ? url : '');
+  const enLosTextos = (t, re) => (t && fuentesTextoApp.some((f) => f.rotulo === t && f.campos.some((c) => re.test(c))) ? t : '');
   FICHA_APP.set(h.slug, {
-    fuentes: !fuente ? [] : [
-      ...(h.fuente_url ? [{ url: h.fuente_url, rotulo: isWiki ? 'Wikipedia (CC BY-SA 4.0)' : host, campos: [isWiki ? 'datos de la hermandad' : /agrupacion|consejo|hermandades|federacion|cofradias/.test(host) ? 'ficha oficial de la hermandad' : 'datos de la hermandad', ...(histDeFicha ? ['historia'] : []), ...(pasosDeFicha ? ['pasos y cortejo'] : []), ...(habEnFicha ? [habTxt] : [])] }] : []),
-      ...[...porUrl].map(([url, cs]) => ({ url, rotulo: rotuloFuente(url), campos: [...new Set(cs)] })),
-      ...histUrls.map((f) => ({ url: f, rotulo: rotuloFuente(f), campos: ['historia', ...(habEnHist && f === habUrl ? [habTxt] : [])] })),
-      ...(deHabito ? [{ url: habUrl, rotulo: rotuloFuente(habUrl), campos: [habTxt] }] : []),
-      ...(deAcomp ? [{ url: h.acompanamiento.fuente, rotulo: h.acompanamiento.medio || nombreWeb(h.acompanamiento.fuente), campos: ['acompañamiento musical ' + h.acompanamiento.anio] }] : []),
-    ],
+    fuentes: fuentesApp,
+    fuentesTexto: fuentesTextoApp,
+    horaFuente: enLaLista(horaF.f, /^hora\b/),
+    horaFuenteTexto: enLosTextos(horaF.f, /^hora\b/),
+    carreraFuente: enLaLista(carreraF.f, /carrera/),
+    carreraFuenteTexto: enLosTextos(carreraF.f, /carrera/),
     // la línea «Texto basado en Wikipedia (CC BY-SA 4.0)» de la historia y de los pasos (lineaWiki): el enlace que pone la web
     historiaWiki: h.historia ? wikiDe([...(h.historia_fuentes || []), ...Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'historia').map(([, v]) => v)]) : '',
     pasosWiki: (h.pasos || []).length ? wikiDe(h.paso_fuentes) : h.paso ? wikiDe(Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'paso').map(([, v]) => v)) : '',
@@ -1600,13 +1646,30 @@ for (const m of MARCHAS) {
   AUTORES.get(k).marchas.push(m); m.autorSlug = k;
 }
 for (const [k, v] of AUTORES) if (v.marchas.length < 2) { v.marchas.forEach((m) => { delete m.autorSlug; }); AUTORES.delete(k); }
+// La dedicatoria sin hermandad en la frase «dedicada a…», sin repetir lo que el texto ya trae (1-dic-2026; antes salía «dedicada a a
+// la…» y «Dedicada a Dedicada al…»). Solo cambia la frase, nunca el dato:
+//   «A la hija del autor» → «dedicada a la hija del autor» · «Al Viernes Santo» → «dedicada al Viernes Santo»
+//   «Dedicada al Santísimo Cristo…» (o «Dedicado a…») → «dedicada al Santísimo Cristo…»: la palabra va una sola vez
+//   «"Ofrecida con todo mi cariño a…"» (u «Ofrecida a…») → tal cual, sin «dedicada a» delante: ya dice a quién se ofrece
+// En minúscula, para ir dentro de una frase; al principio de una línea, con mayuscula(). site.js (lineaDedicatoria) y cunao.js
+// (dedicadaTxt) hacen lo mismo en el navegador.
+function fraseDedicatoria(texto) {
+  const t = String(texto || '').trim(); if (!t) return '';
+  const minus = (s) => s[0].toLowerCase() + s.slice(1);
+  if (/^["«“]?ofrecid[ao]\s/i.test(t)) return /^["«“]/.test(t) ? t : minus(t);
+  const sinPalabra = t.replace(/^dedicad[ao]\s+/i, '');
+  if (sinPalabra !== t) return 'dedicada ' + sinPalabra;
+  const prep = t.match(/^(al?)\s+/i); // con un solo espacio detrás: «A  la Semana Santa…» → «dedicada a la Semana Santa…»
+  return prep ? 'dedicada ' + prep[1].toLowerCase() + ' ' + t.slice(prep[0].length) : 'dedicada a ' + t;
+}
+function mayuscula(s) { return s ? s[0].toUpperCase() + s.slice(1) : ''; }
 function pageCompositor(a) {
   const ms = [...a.marchas].sort((x, y) => (x.anio || '9999').localeCompare(y.anio || '9999') || x.titulo.localeCompare(y.titulo, 'es'));
   const q = encodeURIComponent(a.nombre + ' marchas procesionales');
   const rows = ms.map((m) => [`<a href="${u('marcha/' + m.slug + '/')}"><strong>${esc(m.titulo)}</strong></a>`, esc(m.anio), esc(m.tipo), m.h ? `<a href="${u('hermandad/' + m.h.slug + '/')}">${esc(m.h.nombre)}</a> (${esc(CAP[m.h.ciudad].nombre)})${m.est === 'sin-verificar' ? ' <span class="oc-muted">(sin verificar)</span>' : ''}` : esc(m.dedicatoria)]);
   const ciudades = [...new Set(ms.filter((m) => m.h).map((m) => CAP[m.h.ciudad].nombre))];
   const resumen = `${a.nombre}, compositor de marchas procesionales: ${plural(ms.length, 'marcha', 'marchas')} en el catálogo${ciudades.length ? ', algunas dedicadas a cofradías de ' + listaY(ciudades) : ''}.`;
-  const lista = ms.map((m) => filaHerm(m.h, `<a href="${u('marcha/' + m.slug + '/')}">${esc(m.titulo)}</a>`, [esc(m.anio), esc(m.tipo), m.h ? '' : m.dedicatoria ? 'dedicada a ' + esc(m.dedicatoria) : ''].filter(Boolean).join(' · '))).join('');
+  const lista = ms.map((m) => filaHerm(m.h, `<a href="${u('marcha/' + m.slug + '/')}">${esc(m.titulo)}</a>`, [esc(m.anio), esc(m.tipo), m.h ? '' : esc(fraseDedicatoria(m.dedicatoria))].filter(Boolean).join(' · '))).join('');
   const body = `<header class="oc-dossier"><p class="oc-kicker" style="--c:var(--primary)">Compositor</p><h1 class="oc-title">${esc(a.nombre)}</h1>${cifras([[ms.length, 'marcha', 'marchas'], [ciudades.length, 'capital', 'capitales']])}<p class="oc-lead">${esc(resumen)}</p></header>
 ${section('Marchas', `<ul class="oc-entries">${lista}</ul>`)}
 ${section('Escucha su música', `<ul class="oc-linklist"><li><a class="oc-btn is-quiet" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener nofollow">Buscar en YouTube${icon('out')}</a></li><li><a class="oc-btn is-quiet" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener nofollow">Buscar en Spotify${icon('out')}</a></li></ul>`)}`;
@@ -1661,7 +1724,7 @@ function pageMarcha(m) {
   const fuentesM = fuentesMarcha(m);
   const q = encodeURIComponent(m.titulo + ' ' + (m.autor || '') + ' marcha procesional');
   const otras = MARCHAS.filter((x) => x.slug !== m.slug && ((m.autor && x.autor === m.autor) || (h && x.h && x.h.slug === h.slug))).slice(0, 14);
-  const resumen = `«${m.titulo}»${m.autor ? ', marcha procesional de ' + m.autor : ', marcha procesional'}${m.anio ? ' (' + m.anio + ')' : ''}, ${h ? (sinVer ? 'asociada a ' : 'dedicada a ') + h.nombre + ' (' + c.nombre + ')' + (sinVer ? ', sin verificar.' : '.') : (m.dedicatoria ? 'dedicada a ' + m.dedicatoria + '.' : '')}${m.tipo ? ' Formación: ' + m.tipo.toLowerCase() + '.' : ''}`;
+  const resumen = `«${m.titulo}»${m.autor ? ', marcha procesional de ' + m.autor : ', marcha procesional'}${m.anio ? ' (' + m.anio + ')' : ''}, ${h ? (sinVer ? 'asociada a ' : 'dedicada a ') + h.nombre + ' (' + c.nombre + ')' + (sinVer ? ', sin verificar.' : '.') : (m.dedicatoria ? fraseDedicatoria(m.dedicatoria) + '.' : '')}${m.tipo ? ' Formación: ' + m.tipo.toLowerCase() + '.' : ''}`;
   const yt = m.video ? 'https://www.youtube.com/watch?v=' + m.video : `https://www.youtube.com/results?search_query=${q}`;
   const escucha = `<div class="oc-escucha"><a class="oc-escucha-play" href="${esc(yt)}" target="_blank" rel="noopener nofollow" aria-label="${m.video ? 'Escuchar' : 'Buscar'} «${esc(m.titulo)}» en YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></a><div class="oc-escucha-txt"><strong>${m.video ? 'Escúchala en YouTube' : 'Búscala en YouTube'}</strong><span>${m.video ? textoGrabacion(m) : 'La grabación depende de la banda que la interprete'}</span><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener nofollow">Buscar en Spotify${icon('out')}</a></div></div>`;
   const ded = h ? `<a href="${u('hermandad/' + h.slug + '/')}">${esc(h.nombre)}</a>${m.titularDed ? ' · ' + esc(m.titularDed) : ''}${sinVer ? ' <span class="oc-muted">(sin verificar)</span>' : m.est === 'contrastada' ? ' <span class="oc-muted">(contrastada)</span>' : ''}` : esc(m.dedicatoria);
@@ -1683,7 +1746,7 @@ const bandasMarcha = (m) => (m.repertorio || []).filter((r) => r && BANDA[r.band
 function entryMarcha(m) {
   const c = ciudadMarcha(m), col = c ? CAP[c].color : '';
   const meta = [m.autor ? `<span class="vx-autor">${esc(m.autor)}</span>` : '', m.anio ? `<span>${esc(m.anio)}</span>` : '', m.tipo ? `<span class="nx-tema">${esc(m.tipo)}</span>` : ''].join('');
-  const ded = m.h ? `<p class="vx-ded">${m.est === 'sin-verificar' ? 'Asociada a' : 'Dedicada a'} <b>${esc(m.h.nombre)}</b></p>` : m.dedicatoria ? `<p class="vx-ded">Dedicada ${/^(a|al)\s/i.test(m.dedicatoria) ? esc(m.dedicatoria[0].toLowerCase() + m.dedicatoria.slice(1)) : 'a ' + esc(m.dedicatoria)}</p>` : ''; /* «A la Macarena» → «Dedicada a la Macarena» */
+  const ded = m.h ? `<p class="vx-ded">${m.est === 'sin-verificar' ? 'Asociada a' : 'Dedicada a'} <b>${esc(m.h.nombre)}</b></p>` : m.dedicatoria ? `<p class="vx-ded">${esc(mayuscula(fraseDedicatoria(m.dedicatoria)))}</p>` : ''; /* «A la Macarena» → «Dedicada a la Macarena» */
   const pie = (c ? cityTag(c) : '') + (m.video ? '<span class="vx-play">Grabación</span>' : '');
   return `<li class="oc-entry vx-m" data-t="${esc(norm(m.titulo))}" data-q="${esc(norm([m.titulo, m.autor, m.h ? m.h.nombre : m.dedicatoria, m.tipo].join(' ')))}"${bandasMarcha(m).length ? ` data-b="${esc(bandasMarcha(m).join('|'))}"` : ''} data-ciudad="${c}" data-tipo="${slugify(m.tipo || 'sin-formacion')}"><span class="vx-sello" aria-hidden="true"${col ? ` style="--c:${col}"` : ''}><span>${esc(inicialesM(m.autor || m.titulo))}</span></span><div class="vx-body"><h3 class="vx-tit"><a href="${u('marcha/' + m.slug + '/')}"${tLargo(m.titulo)}>${esc(m.titulo)}</a></h3>${meta ? `<p class="vx-meta">${meta}</p>` : ''}${ded}${pie ? `<p class="vx-pie">${pie}</p>` : ''}</div></li>`;
 }
@@ -1835,8 +1898,11 @@ function escribeIcs() {
   fs.writeFileSync(path.join(DIST, 'agenda.ics'), icsDe(EV, 'Ocho Capitales: agenda cofrade'));
   for (const c of D.capitales) fs.writeFileSync(path.join(DIST, 'agenda-' + c.slug + '.ics'), icsDe(EV.filter((e) => e.ciudad === c.slug), 'Ocho Capitales: ' + c.nombre));
 }
+// Los actos que pinta /calendario/, para el paquete de la app (los guarda pageCalendario, los lee paqueteApp)
+let CALENDARIO_APP = [];
 function pageCalendario() {
   const EV = agenda();
+  CALENDARIO_APP = EV;
   const N = madridNow();
   const today = isoDay(Date.UTC(N.y, N.m - 1, N.d));
   const EVD = EV.map((e) => ({ f: e.fecha, t: e.tipo, g: GRUPO_DE[e.tipo], n: e.titulo, c: e.ciudad, o: e.nota || '', u: e.fuentes ? e.fuentes[0].url : '', m: e.fuentes ? e.fuentes.map((x) => x.medio).join(', ') : '', ...(e.hora ? { hr: e.hora } : {}), ...(hermDeEvento(e) ? { h: hermDeEvento(e), hn: HERM[hermDeEvento(e)].nombre, hu: u('hermandad/' + hermDeEvento(e) + '/') } : {}), ...(e.verificado ? { v: 1 } : {}) }));
@@ -2080,7 +2146,7 @@ function pageAcerca() {
 <li><strong>Sevilla:</strong> el Consejo General no publica fichas por hermandad; se usan los artículos de Wikipedia (CC BY-SA 4.0) para sede, fundación y titulares.</li></ul>
 <p>Las reseñas están redactadas a partir de esas fuentes y cada ficha enlaza a la suya. Si detectas un error, prevalece la ficha oficial de la hermandad.</p>
 <h2 class="oc-h2" id="fichas">Las fuentes de cada ficha</h2>
-<p>Cada ficha lleva, al final, el enlace «Fuentes de esta ficha», que lleva a su apartado en estas páginas. Ahí está cada fuente, con su enlace y el dato que aporta: la ficha oficial, la historia, los titulares, la sede, el hábito…</p>
+<p>Cada ficha lleva, al final, el enlace «Fuentes de esta ficha», que lleva a su apartado en estas páginas. Ahí está cada fuente, con su enlace (o con su nombre, si no lo tiene, como un programa de radio o un itinerario impreso) y el dato que aporta: la ficha oficial, la hora de salida y la de la carrera oficial, la historia, los titulares, la sede, el hábito…</p>
 ${chips([...D.capitales.map((c) => [c.nombre, u('acerca/fuentes/' + c.slug + '/')]), ['Marchas', u('acerca/fuentes/marchas/a/')], ['Imagineros', u('acerca/fuentes/imagineros/')], ['Bandas', u('acerca/fuentes/bandas/')]])}
 ${buscaFuentes()}
 <p>Si las fuentes no coinciden, manda la oficial: la de la propia hermandad o la de su consejo, agrupación o federación.</p>
@@ -2109,7 +2175,7 @@ ${buscaFuentes()}
     const dias = byDay(F.hermandades);
     pagF({ ruta: `acerca/fuentes/${c.slug}/`, titulo: 'Fuentes de la Semana Santa de ' + c.nombre, miga: c.nombre,
       desc: `De dónde sale cada dato de la Semana Santa de ${c.nombre} y de sus hermandades en ${BRAND}, con el enlace a cada fuente.`,
-      lead: `<p class="oc-lead">De dónde sale cada dato de la Semana Santa de ${esc(c.nombre)} y de sus hermandades: primero la capital y después cada hermandad, por días. Cada línea enlaza a su fuente y dice qué dato aporta.</p>`,
+      lead: `<p class="oc-lead">De dónde sale cada dato de la Semana Santa de ${esc(c.nombre)} y de sus hermandades: primero la capital y después cada hermandad, por días. Cada línea enlaza a su fuente (o la nombra, si no tiene enlace) y dice qué dato aporta.</p>`,
       cuerpo: indice('Días', [...(F.capital ? [['#capital', 'La capital']] : []), ...dias.map(([d]) => ['#dia-' + slugify(d), d])]) + (F.capital ? bloque({ slug: 'capital', nombre: 'Semana Santa de ' + c.nombre, html: F.capital }, `semana-santa/${c.slug}/`, 'h2') : '') + dias.map(([d, hs]) => `<h2 class="oc-h2" id="dia-${slugify(d)}">${esc(d)} <small>${plural(hs.length, 'hermandad', 'hermandades')}</small></h2>${rejilla(hs.map((x) => bloque(x, `hermandad/${x.slug}/`)).join(''))}`).join('') });
   }
   const letras = [...FUENTES_FICHAS.marchas.keys()].sort((a, b) => (a === '0-9' ? -1 : b === '0-9' ? 1 : a.localeCompare(b)));
@@ -3015,7 +3081,10 @@ async function paqueteApp() {
   escribe('hermandades.json', { anioHorarios: ANIO_HORARIOS, hermandades: D.hermandades.map((h) => {
     const F = FICHA_APP.get(h.slug) || { fuentes: [], marchas: [], nMarchas: 0 }, hb = HABITOS[h.slug], conPasos = (h.pasos || []).length > 0;
     return limpio({ s: h.slug, n: h.nombre, oficial: h.nombre_oficial, c: h.ciudad, foto: fotoApp(h), mini: imagenApp(h.imagen),
-      d: h.dia, o: h.orden, hora: h.hora, carrera: h.hora_carrera ? limpio({ hora: h.hora_carrera, lugar: h.lugar_carrera }) : undefined,
+      // horaFuente y carrera.fuente: las que enseña la lista «Fuentes» de la ficha como fuente de ese dato (pageHerm); si no, no van.
+      // Si esa fuente es un texto sin enlace (un programa de radio, un itinerario impreso), va en horaFuenteTexto o carrera.fuenteTexto
+      d: h.dia, o: h.orden, hora: h.hora, horaFuente: F.horaFuente, horaFuenteTexto: F.horaFuenteTexto,
+      carrera: h.hora_carrera ? limpio({ hora: h.hora_carrera, lugar: h.lugar_carrera, fuente: F.carreraFuente, fuenteTexto: F.carreraFuenteTexto }) : undefined,
       sede: h.sede, fundacion: h.fundacion, web: h.web,
       titulares: (h.titulares || []).map((t) => limpio({ n: t.nombre, autor: t.autor, imaginero: IMAG[imagSlug(t.imaginero)] ? imagSlug(t.imaginero) : undefined, atrib: t.atrib || undefined })),
       historia: h.historia, historiaWiki: F.historiaWiki,
@@ -3027,15 +3096,20 @@ async function paqueteApp() {
       // y La Esperanza de Huelva, y la de Arahal en El Nazareno de Huelva (auditoría de la ronda 1, 30-nov)
       bandas: h.acompanamiento ? undefined : (h.bandas_slugs || []).filter((s) => BANDA[s]),
       habito: hb && hb.texto ? { texto: hb.texto, colores: (HABCOL[h.slug] || []).filter(([, p]) => Object.keys(p).length) } : undefined,
-      marchas: F.marchas, nMarchas: F.nMarchas, salidas: h.salidas, fuentes: F.fuentes });
+      marchas: F.marchas, nMarchas: F.nMarchas, salidas: h.salidas, fuentes: F.fuentes, fuentesTexto: F.fuentesTexto });
   }) });
-  // agenda.json: los actos de agenda() desde ayer (las salidas cruzan la medianoche) hasta 120 días después, y las extraordinarias de
-  // extHome() en esa misma ventana. Cambia cada día (por la ventana), y por eso no lleva nada más que dependa de la hora.
-  const N = madridNow(), hoyMs = Date.UTC(N.y, N.m - 1, N.d), hoy = isoDay(hoyMs), desde = isoDay(hoyMs - 864e5), hasta = isoDay(hoyMs + 120 * 864e5);
+  // agenda.json: los mismos actos que /calendario/ (los que ha pintado pageCalendario) desde ayer, porque las salidas cruzan la
+  // medianoche, y sin tope: la app sin red enseña lo mismo que la web (coordinación, 1-dic; antes eran 120 días y faltaban los de
+  // después). Las extraordinarias de extHome(), también todas las que no se han celebrado, como el plano. «hasta» es la última fecha
+  // que lleva el archivo (la de su último acto o extraordinaria; sin ninguno, «desde»): después no hay nada en el Calendario.
+  // Cambia cada día (por «desde»), y por eso no lleva nada más que dependa de la hora.
+  const N = madridNow(), hoyMs = Date.UTC(N.y, N.m - 1, N.d), hoy = isoDay(hoyMs), desde = isoDay(hoyMs - 864e5);
   const EXT = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, '..', 'tools', 'sources', 'itinerarios-extraordinarios.json'), 'utf8')).salidas || {}; } catch { return {}; } })();
+  const actosApp = CALENDARIO_APP.filter((e) => e.fecha >= desde), extApp = extHome(hoy, Infinity);
+  const hasta = [desde, ...actosApp.map((e) => e.fecha), ...extApp.map((x) => x.f)].reduce((a, b) => (b > a ? b : a));
   escribe('agenda.json', { desde, hasta, tipos: TIPOS, grupos: GRUPO_DE,
-    actos: agenda().filter((e) => e.fecha >= desde && e.fecha <= hasta).map((e) => ({ fecha: e.fecha, hora: e.hora || '', tipo: e.tipo, c: e.ciudad || '', h: hermDeEvento(e), t: e.titulo, ok: !!e.verificado, nota: e.nota || '', fuentes: (e.fuentes || []).map((f) => ({ medio: f.medio, url: f.url })) })),
-    extraordinarias: extHome(hoy, 120).map((x) => { const e = EXT[x.k] || {}; return limpio({ id: x.k, h: HERM[e.hermandad] ? e.hermandad : undefined, hermandad: HERM[e.hermandad] ? undefined : e.nombre_hermandad, c: x.c, fecha: x.f, tipo: e.tipo, corto: e.corto, titulo: e.titulo, acto: e.acto, fuente: e.fuente, url: e.fuente_url, inicio: x.i, fin: x.e, finEstimado: x.he ? undefined : true }); }) });
+    actos: actosApp.map((e) => ({ fecha: e.fecha, hora: e.hora || '', tipo: e.tipo, c: e.ciudad || '', h: hermDeEvento(e), t: e.titulo, ok: !!e.verificado, nota: e.nota || '', fuentes: (e.fuentes || []).map((f) => ({ medio: f.medio, url: f.url })) })),
+    extraordinarias: extApp.map((x) => { const e = EXT[x.k] || {}; return limpio({ id: x.k, h: HERM[e.hermandad] ? e.hermandad : undefined, hermandad: HERM[e.hermandad] ? undefined : e.nombre_hermandad, c: x.c, fecha: x.f, tipo: e.tipo, corto: e.corto, titulo: e.titulo, acto: e.acto, fuente: e.fuente, url: e.fuente_url, inicio: x.i, fin: x.e, finEstimado: x.he ? undefined : true }); }) });
   // recorridos/ y sedes/: el objeto de /data/calle/<capital>.json (datosCalle) partido en dos y sin el plano; las sedes, sin «ev»
   // (los próximos actos, que cambian con la fecha: la app los saca de agenda.json por «h»). El archivo existe siempre.
   for (const c of D.capitales) {

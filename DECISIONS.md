@@ -297,6 +297,215 @@
   - Jaén: el que más cambia es El Resucitado, que tenía las horas del palio empujadas hasta las 23:30 por franjas mal leídas (Hurtado, 14:50; Templo, 15:15). Lo demás son 5-30 min.
   - Sevilla (no se toca ningún archivo de Sevilla: es el plano que se construye): cambian 4 puntos sin hora exacta en La Paz (Pl. Triunfo, de 20:14 a 20:20), San Benito (Sierpes, de 19:25 a 19:26; Francos, de 22:04 a 22:14) y Santa Cruz (Pl. Alianza, de 20:05 a 20:15). Antes se quedaban quietos a la hora del punto anterior.
 
+## 2026-12-01 · La ficha enseña de dónde salen la hora de salida y la de la carrera oficial (rama `fuentes-hora-1dic`)
+Pregunta a Pablo: «¿Enseñamos en cada ficha de dónde salen la hora de salida y la de la carrera oficial? a) Sí: en la lista "Fuentes" de la ficha, con el rótulo "hora de salida" o "carrera oficial"». Contestó: «A». Acerca dice que «cada dato lleva su fuente, que se puede consultar desde su ficha», y hasta hoy la hora no la llevaba.
+- **Lo que se ha elegido** (`pageHerm()`, en `site/build.mjs`):
+  - **Solo la fuente registrada para ese dato**: `hora_fuente` y `carrera_fuente` de `portal.json`, y nunca otra. Si una hora no tiene fuente, no se pone nada (hoy las 249 la tienen).
+  - **Si la dirección ya sale en la lista** con otro rótulo («pasos y cortejo», «datos de la hermandad», «día»…), se añade el rótulo a esa misma línea y no se repite el enlace. En la línea de la ficha oficial va detrás de un «;», como «pasos y cortejo»; en las demás, detrás de una coma.
+  - **Si no sale**, va en una línea suya al final de la lista, con su enlace y el rótulo de siempre (`rotuloFuente()`: la web, o «(documento PDF)»).
+  - **Si es un texto** (el itinerario de la Agrupación de Córdoba, los programas de Canal Sur Radio de Huelva, Almería y Jaén), va por su nombre, sin enlace, en un `<cite>` con el mismo peso que los enlaces y el color del texto (`vida.css`), al final, después de las líneas con enlace.
+  - **La hora y la carrera con la misma fuente van en una sola línea**: «hora de salida, carrera oficial». Pasa en las 106 carreras (61 de Sevilla y 45 de Málaga).
+  - **Las 32 fuentes que son un PDF con la página detrás** (29 de Granada y 3 de Cádiz: «https://….pdf (pág. 10: Guía oficial…)»): se enlaza la dirección y la página va en el rótulo, «hora de salida (pág. 10)». Sin partirlas, el enlace llevaba el texto dentro y no abría, y no se juntaban con la línea del mismo PDF.
+  - **De paso:** los rótulos de los campos rellenados aparte decían «dia» y «hora». Ahora dicen «día» y «hora de salida» (2 fichas: El Sol, de Sevilla, y Ecce Mater Tua, de Cádiz).
+  - **Los textos de Acerca** dicen ahora que la lista lleva la hora de salida y la de la carrera, y que una fuente sin enlace se cita por su nombre («Las fuentes de cada ficha» y la entrada de las ocho páginas de fuentes por capital, registrada de nuevo en `tools/sources/textos-autor.json`).
+- **Resultado** (compilado hoy):
+  - **Cambia la lista de 249 fichas**: Sevilla 72, Málaga 52, Córdoba 44, Granada 29, Huelva 17, Jaén 17, Almería 13 y Cádiz 5. No se quita ninguna línea.
+    - En 104, el rótulo se añade a una línea que ya estaba.
+    - En 61, va una línea nueva con enlace.
+    - En 84, una línea nueva sin enlace: 40 de Córdoba, 15 de Huelva, 12 de Almería y 17 de Jaén.
+  - **Cambian solo** las ocho páginas `acerca/fuentes/<capital>/`, `acerca/`, `vida.css` (y por eso `sw.js` y la huella `?v=` de todas las páginas) y el paquete de la app. Las fichas de hermandad no cambian: ya llevaban todas el enlace «Fuentes de esta ficha».
+- **El paquete de la app (/app/v1/)**: `paqueteApp()` recoge lo que deja `pageHerm()` en `FICHA_APP`, sin regla nueva.
+  - **`horaFuente`**: de 1 a 165. **`carrera.fuente`**: de 0 a 106.
+  - **Las 84 fuentes sin enlace van en campos nuevos**, para no romper /v1/: `horaFuente` y `fuentes[].url` siguen siendo siempre una dirección.
+    - `horaFuenteTexto`: el nombre de la fuente cuando es un texto (84). También existe `carrera.fuenteTexto`, que hoy no lleva ninguna.
+    - `fuentesTexto`: las líneas sin enlace de la lista, `{ rotulo, campos }`, sin `url` (84 fichas, una línea cada una). Van al final de la lista de la web: `fuentes` y después `fuentesTexto` dan la lista de la web, en su orden.
+  - La página del PDF va en `campos` («hora de salida (pág. 10)»), y `horaFuente` es la dirección sola.
+  - `hermandades.json` pasa de 1.644.676 a 1.709.151 bytes, y de 354.575 a 358.189 con gzip -9. Versión `194c5b477361` → `169a17d3b6dd`. No cambia ningún otro archivo del paquete.
+- **Red de seguridad** (`tools/comprobar-app-v1.mjs`): falla también si `horaFuenteTexto` o `carrera.fuenteTexto` no salen en `fuentesTexto` y en la línea sin enlace de la web como fuente de ese dato, y si una línea de `fuentesTexto` lleva `url`, no tiene rótulo ni campos, o no sale así en la web.
+- **Descartado:**
+  - **Poner el texto en `horaFuente`**: una app de /v1/ espera ahí una dirección.
+  - **Meter las líneas sin enlace en `fuentes` con `url` vacía o sin `url`**: una app que lea `fuentes[].url` como dirección dejaría de leer el archivo entero.
+  - **Enlazar el itinerario de Córdoba al PDF de la Agrupación** que ya sale en la lista («LIBRITO-DE-ITINERARIOS-Y-HORARIOS.pdf», con el rótulo «Programa oficial de horarios e itinerarios 2026»). Parece el mismo documento, pero el dato dice un texto. Lo decide quien lleve los datos.
+  - **Poner las líneas nuevas arriba, junto a la ficha oficial**: cambiaría el orden de las que ya había y partiría la lista del paquete.
+- **Comprobado:**
+  - Con `portal.json`, las 249 horas y las 106 carreras salen una vez cada una en la lista de su ficha en la web, con su enlace (o su nombre) y su rótulo. Antes, ninguna con «hora de salida». Ningún enlace lleva espacios, y ninguna ficha repite un enlace.
+  - Fuera de las páginas de fuentes, Acerca, `vida.css`, `sw.js` y el paquete, la web es idéntica a la de antes, salvo la huella `?v=` del CSS y la hora de los .ics.
+  - En el paquete, ninguna ficha cambia en nada más que en sus fuentes.
+  - `comprobar-app-v1.mjs` da 0 y la red de seguridad entera también. La primera vez paró en «fuentes de los textos», porque la entrada nueva de las páginas de fuentes no estaba registrada; registrada, da 0. `portal.json` no ha cambiado.
+  - 9 casos provocados en copias aparte: el paquete sin tocar pasa, y los 8 demás paran (un `horaFuenteTexto` inventado o puesto en otra ficha, una línea de `fuentesTexto` con `url` o que la web no enseña, la línea sin enlace quitada de la web, «carrera oficial» quitada de la web, «hora de salida» quitada del paquete y `horaFuente` cambiado a otra dirección de la lista).
+  - Capturas a 390 px de La Macarena (Sevilla), Entrada Triunfal (Córdoba, también en modo oscuro) y Pollinica (Málaga), antes y después.
+
+## 2026-12-01 · /app/v1/: arreglos de la revisión, ronda 1 (la red no paraba una agenda vacía ni con «desde» adelantado; rama `app-v1-1dic`)
+La auditoría de la web encontró que la red de seguridad no paraba una `agenda.json` vacía ni una con `desde` adelantado. `comprobar-app-v1.mjs` comparaba con /calendario/ desde el `desde` del propio archivo y nunca miraba que ese `desde` fuese ayer. Con `{desde: '9999-12-31', hasta: '9999-12-31', actos: []}`, o con `desde` en junio de 2027 y los actos recortados a juego (faltaban 6 meses de agenda), la red daba «todo en orden». Lo que decían el comentario de `red-seguridad.sh` y el mensaje para sobremesa no era lo que hacía.
+- **Lo que se ha elegido** (solo cambia la comprobación; `build.mjs` y el paquete siguen igual, versión `9a3addef21e8`):
+  - **`desde` tiene que ser ayer, con la hora de Madrid**, calculada como en `paqueteApp()` (`Intl.DateTimeFormat` con `Europe/Madrid`, y ayer por fecha, no restando 24 horas, para que el cambio de hora no lo mueva). Falla si es posterior a ayer, si es anterior a anteayer o si no es una fecha `AAAA-MM-DD`.
+  - **Anteayer también vale, y solo anteayer.** En `publicar.yml` la red corre justo después de compilar, con la instalación del navegador en medio (hasta 25 minutos). Si la compilación empieza antes de la medianoche y la red acaba después, el `desde` bueno es el del día anterior. Ese día de margen cubre ese caso y nada más.
+  - **Se compara siempre desde ayer cuando `desde` está mal**, no desde el `desde` del archivo, para decir cuántos actos de la web faltan (en el caso de la agenda vacía, los 197).
+  - **Falla también si `actos` viene vacío** cuando /calendario/ tiene actos desde ayer, con su propio mensaje, aunque la cuenta de los que faltan ya lo diga.
+- **Lo que se ha cerrado de paso**, porque el mismo guion de la auditoría lo dejaba pasar (casos 9, 10 y 11) y la red decía que lo miraba:
+  - **Cada acto se compara con todo lo que la web enseña de él**: además de fecha, tipo, capital, título y hora, la hermandad, «Confirmado», la nota y la fuente (los medios y el primer enlace, que son los que pinta /calendario/). Antes, un acto con la nota, la fuente, la hermandad o «Confirmado» cambiados pasaba.
+  - **Falla si falta `calendario/index.html`**, o si `actos` no es una lista. Antes, sin el Calendario la comparación no se hacía y la red pasaba.
+  - **`horaFuente` y `carrera.fuente` se miran también en la web**: en «Fuentes y metodología» (`acerca/fuentes/<capital>/`, la sección de la ficha, adonde lleva «Fuentes de esta ficha»), un enlace a esa dirección cuyo texto diga «hora» o «carrera». Antes se miraba solo la lista `fuentes` del propio paquete, y una línea inventada solo en el paquete pasaba.
+- **Descartado:**
+  - Exigir `desde` igual a ayer sin margen: una compilación que cruzase la medianoche pararía la publicación sin que hubiera nada mal.
+  - Más de un día de margen: ninguna compilación de `publicar.yml` lo necesita, y dejaría pasar un `desde` que no es el de la especificación (ayer).
+  - Una variable de entorno para fingir la fecha en las pruebas: sería una manera de saltarse la red. Las pruebas cambian `desde` en copias aparte.
+- **Comprobado:**
+  - Compilada la web otra vez: el paquete da la misma versión, `9a3addef21e8`, y `news.json`, las `agenda-*.json` y `cambios-bandas.json` no cambian.
+  - La red de seguridad entera da 0 («todo en orden»).
+  - Con los casos 7 y 8 de la auditoría, en copias enteras de `site/dist` y la red sin la prueba de humo (`SIN_HUMO=1`), la red da 1 y para la publicación.
+  - 22 casos provocados en copias aparte (los 13 de la auditoría y 9 más): 20 paran y los 2 que tienen que pasar pasan (el paquete sin tocar y `desde` en anteayer con los actos de ese día). Los nuevos: `desde` hoy, `desde` mañana, `desde` hace tres días con los actos a juego, `actos` vacío con `desde` ayer, `actos` que no es una lista, `desde` que no es una fecha, solo la hora de un acto cambiada y la página de fuentes de Cádiz quitada.
+
+## 2026-12-01 · /app/v1/: lo que encontró la revisión de la app (la agenda, como el Calendario; las fuentes de la hora y de la carrera; las marchas sin fuentes; rama `app-v1-1dic`)
+La sesión de la app revisó el paquete publicado el 1-dic (c233afd4) frente a su especificación y encontró tres cosas. Coordinación decidió cómo arreglar cada una.
+- **1. `agenda.json` lleva lo mismo que /calendario/** (coordinación: que la app sin red sea fiel a la web).
+  - Los actos son los que pinta `pageCalendario()`. Los deja en `CALENDARIO_APP`, como `pageCalle()` en `CALLE_APP` y `pageHerm()` en `FICHA_APP`.
+  - Van desde ayer, porque las salidas cruzan la medianoche, y **sin tope**. Antes, `paqueteApp()` volvía a llamar a `agenda()` y cortaba a los 120 días: quedaban fuera actos que el Calendario sí enseña.
+  - Las `extraordinarias` también van todas: las que no se han celebrado, como en el plano, que no tiene tope (`extHome(hoy, Infinity)`). Hoy no hay ninguna.
+  - `desde` sigue siendo ayer. `hasta` se queda, para no cambiar la forma, y ahora es la última fecha del archivo: la de su último acto o extraordinaria, o `desde` si no hay ninguno. Después de `hasta`, el Calendario no tiene nada.
+  - **Peso**, compilado hoy con los datos de la rama:
+    - de 158 a 197 actos (39 más, de abril a noviembre de 2027);
+    - de 42.418 a 52.120 bytes, y de 4.550 a 5.387 con gzip -9;
+    - `hasta` pasa de 2027-03-31 a 2027-11-14.
+  - La revisión de la app contó 232 actos y 48 que faltaban, con lo publicado. Las agendas externas de la rama `datos` cambian cada hora: la diferencia es de datos, no de regla.
+  - **Red de seguridad:** `comprobar-app-v1.mjs` compara los actos de `agenda.json` con los de `#oc-eventos` de `/calendario/` desde `desde`: fecha, tipo, capital, título y hora. Comprueba también que `hasta` sea la última fecha. Probado con un acto quitado y otro inventado: falla.
+  - **Descartado:** subir el tope (a 365 días, por ejemplo). Podría seguir dejando fuera algo que el Calendario enseña.
+- **2. `horaFuente` y `carrera.fuente`, solo cuando la ficha los enseña.**
+  - `pageHerm()` deja en `FICHA_APP` la fuente de la hora y la de la carrera solo si la lista «Fuentes» de la ficha la enseña como tal. Es decir: una línea con esa dirección que diga «hora» (o «carrera»), y que sea la fuente registrada para ese dato (`hora_fuente`, `carrera_fuente`). `paqueteApp()` las pone en `horaFuente` y en `carrera.fuente`. Son campos añadidos, compatibles con /v1/.
+  - **Resultado: 1 `horaFuente` y 0 `carrera.fuente`.** El único es Ecce Mater Tua, de Cádiz (okdiario.com).
+    - La ficha de la web no enseña de dónde sale la hora. Solo lo hace cuando la hora se rellenó aparte (`relleno_fuentes.hora`), que es el caso de esa ficha: su línea dice «dia, hora».
+    - La carrera oficial ni siquiera sale en la ficha. Sale en el orden de paso (Calendario, Semana Santa de cada capital, Hoy), y sin fuente.
+  - **En los datos sí están:**
+    - Las 249 horas de salida tienen `hora_fuente`: 165 con enlace y 84 con texto. Los textos son el itinerario oficial de la Agrupación de Córdoba y los programas de Canal Sur Radio de Huelva, Almería y Jaén.
+    - De las 165 con enlace, 74 salen en la lista «Fuentes»: 1 con «hora» (Ecce Mater Tua) y 73 con otro rótulo («pasos y cortejo» en 58, «datos de la hermandad» en 12…).
+    - Las 106 horas de carrera (61 de Sevilla y 45 de Málaga) tienen `carrera_fuente`, que es siempre la misma que `hora_fuente`.
+  - **Red de seguridad:** falla si un `horaFuente` o un `carrera.fuente` no sale en la lista «Fuentes» de su ficha como fuente de ese dato. Probado: falla.
+  - **Descartado:** poner `hora_fuente` y `carrera_fuente` tal cual. No se ven en la web, así que lo impiden la regla 2 de la especificación («si un dato no se ve en la web, no va») y la de coordinación. Ya se descartó el 30-nov.
+  - **Lo decide Pablo:** si la ficha tiene que enseñar la fuente de la hora y la de la carrera. Acerca dice que «cada dato lleva su fuente, que se puede consultar desde su ficha». Si la lista «Fuentes» las pone con «hora de salida» y «carrera oficial», el paquete las recoge solo, sin tocar `paqueteApp()`.
+- **3. Las 34 marchas que no están en `marchas-fuentes.json`:**
+  - Son justo las que solo tienen la Biblioteca Nacional como fuente: en título y compositor (y en 6, también la dedicatoria), con una partitura cada una.
+  - La web las cita en «Fuentes y metodología» («Biblioteca Nacional de España» y la línea «partitura»). El paquete quita esas citas (Pablo, 13-nov: la partitura no se enseña ni se cita), así que se quedan sin ninguna.
+  - No faltan por otro motivo. **No se cambia nada:** lo decide Pablo.
+- **Comprobado:**
+  - Dos compilaciones seguidas dan la misma versión (`9a3addef21e8`) y las mismas huellas.
+  - Fuera de `app/`, la web es idéntica byte a byte a la de antes del cambio, salvo la hora de los .ics (`DTSTAMP`).
+  - La red de seguridad entera da 0.
+## 2026-12-01 · Marchas: «dedicada a» sin repetir y la ficha de «Lágrimas de Aniversario» (rama `marchas-dedicatorias-1dic`)
+Los dos arreglos que vio la revisión de la entrada de abajo. No se toca ninguna fuente: la web sigue citando la BNE donde la cita.
+- **«dedicada a a la…»:** la frase se compone con `fraseDedicatoria()` (`site/build.mjs`). El dato no cambia: solo la frase.
+  - Si el texto empieza por «a» o «al» (en mayúscula o minúscula), no se pone otra «a»: «A la hija del autor» → «dedicada a la hija del autor». Detrás de la «a» o el «al» va un solo espacio: «A  la Semana Santa de Écija» (con dos en el dato) → «dedicada a la Semana Santa de Écija».
+  - Si empieza por «Dedicada a/al» o «Dedicado a/al», la palabra va una sola vez: «Dedicada al Santísimo Cristo…» → «dedicada al Santísimo Cristo…».
+  - Si empieza por «Ofrecida» (también entre comillas, la cita de la partitura), va tal cual, sin «dedicada a» delante.
+  - La usan las tres frases de `build.mjs`: el resumen de la página de la marcha (la descripción y lo que sale al compartir), la lista del compositor y las filas del listado de marchas. El listado ya quitaba la «a» de sobra, pero no la palabra «Dedicada».
+  - Lo mismo en el navegador, con las mismas reglas: `lineaDedicatoria()` en `site.js` (las filas del listado que pinta al filtrar) y `dedicadaTxt()` en `cunao.js`. Antes, erCuñao decía «Está dedicada a Al Viernes Santo». Con la cita entre comillas dice «Dedicatoria: "Ofrecida…"», porque «Está "Ofrecida…"» no se entiende.
+- **Cuántas cambian:** 307 dedicatorias sin ligar. Son 296 por «a»/«al», 10 por «Dedicada» y la de «Ofrecida».
+  - En la web cambian 477 páginas (comparadas con la compilación de antes, sin contar la huella `?v=` de los recursos): 308 fichas de marcha y 169 páginas de compositor. Las 308 fichas son las 307 de la dedicatoria más «Lágrimas de Aniversario».
+  - En el listado de marchas cambian 12 filas: las 10 de «Dedicada», la de «Ofrecida» y la de los dos espacios («Dedicada a  la Semana Santa de Écija»). Ninguna está entre las 50 primeras de la página.
+  - En erCuñao cambia la frase en 65 respuestas: las 54 de «al», las 10 de «Dedicada» y la de «Ofrecida». Otras 41 pierden el espacio de antes del punto: erCuñao lleva el texto cortado a 90 letras, y algunos se cortan detrás de un espacio.
+- **Ejemplos** (antes → después):
+  - Ficha (`resurexit-jacobo-ferrer-cortell`): «…de Jacobo Ferrer Cortell, dedicada a a la Junta Mayor de Hemandades…» → «…dedicada a la Junta Mayor de Hemandades…».
+  - Ficha (`ha-muerto-eduardo-lopez-juarranz`): «…(1880), dedicada a Al Viernes Santo.» → «…(1880), dedicada al Viernes Santo.».
+  - Ficha (`a-mi-cristo-de-santa-ana-ruben-rullo-romo`): «…dedicada a Dedicada al Santísimo Cristo de Santa Ana…» → «…dedicada al Santísimo Cristo de Santa Ana…».
+  - Ficha (`soledad-complutense-manuel-camara-padilla`): «dedicada a dedicada a la Antigua, Ilustre…» → «dedicada a la Antigua, Ilustre…».
+  - Ficha (`sant-vicent-en-lliria-miguel-torres-castellano`): «…de Miguel Torres Castellano, dedicada a "Ofrecida con todo mi cariño a la Cofradía…"» → «…de Miguel Torres Castellano, "Ofrecida con todo mi cariño a la Cofradía…"».
+  - Compositor (Carlos Puelles Cervantes): «Banda de música · dedicada a al Pregón de la Semana Santa 2016…» → «Banda de música · dedicada al Pregón…».
+  - Compositor (Rubén Rullo Romo): «dedicada a Al Nazareno de Villafranca…» → «dedicada al Nazareno de Villafranca…».
+  - Listado (al filtrar «Santa Ana»): «Dedicada a Dedicada al Santísimo Cristo…» → «Dedicada al Santísimo Cristo…».
+  - Listado (al filtrar «Entrando en Mas»): «Dedicada a  la Semana Santa de Écija ( Sevilla)» → «Dedicada a la Semana Santa de Écija ( Sevilla)». El espacio de dentro del paréntesis es del dato y se queda.
+  - erCuñao («¿De quién es la marcha ¡Ha muerto!?»): «Está dedicada a Al Viernes Santo.» → «Está dedicada al Viernes Santo.».
+  - erCuñao («Sant Vicent en Llíria»): «Está dedicada a "Ofrecida con todo mi cariño…"» → «Dedicatoria: "Ofrecida con todo mi cariño…"».
+- **«Lágrimas de Aniversario»** (`lagrimas-de-aniversario-daniel-albarran-acosta`). Su ficha de Marchas de Procesión (la descripción del vídeo `aDKJqlKJrj4`) se ha vuelto a leer hoy. Viene en una sola línea: «BANDA QUE LA ESTRENÓ: BM Carmen de Villalba del Alcor (Huelva) DEDICATORIA: … TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: …».
+  - Tipo de marcha: «Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: Si puedes aportar…» → «Marcha para Banda de Música».
+  - Banda que la estrenó: «BM Carmen de Villalba del Alcor (Huelva) DEDICATORIA: Cofradía de la Cañita… TIPO: …» → «BM Carmen de Villalba del Alcor (Huelva)».
+  - Lugar: «Cádiz MÁS DETALLES: Si puedes aportar…» → «Cádiz».
+  - **Mismo mecanismo que las dedicatorias:** van en `marchas-dedicatorias-limpias.json`, en una lista nueva, «campos», con el nombre del campo, la fuente, el «antes», el «después» y el motivo.
+    - `unificar-marchas.mjs` los aplica al escribir el modelo y avisa si la fuente cambia.
+    - Con el importador ya arreglado, una lectura nueva del vídeo da justo estos tres textos: la entrada no hace nada y no avisa.
+    - `marchas.json` se ha cambiado con esos dos bucles copiados tal cual, porque el unificador entero sigue sin poder lanzarse aquí. Con el de antes cambia esta marcha y nada más; con el de ahora no cambia nada.
+  - **`comprobar-marchas.mjs`:** da error si el tipo, la banda que la estrenó o el lugar llevan otra etiqueta de la ficha o el correo del catálogo. Con el `marchas.json` de antes salen estos 3 errores; con el de ahora, 0.
+  - En el paquete de la app (`/app/v1/marchas.json`) cambia solo esta fila.
+- **Visto y no tocado:**
+  - **La tabla de datos de la ficha** pone el texto tal cual bajo «Dedicada a»: «Dedicada a · a la Junta Mayor…», «Dedicada a · Dedicada al Santísimo Cristo…». Es una etiqueta y su valor, no una frase. Cambiarla (por ejemplo, «Dedicatoria» como etiqueta) es una decisión de diseño.
+  - **Textos que no empiezan por a quién va:**
+    - 10 empiezan por «En memoria de…» o «En recuerdo de…» y salen «dedicada a En memoria de…».
+    - «Noche de Viernes Santo» empieza por «Marcha Fúnebre-Triunfal dedicada a la Asociación…».
+    - «Hic Sum» ya estaba apuntada abajo.
+    - La regla de este encargo es solo para el principio del texto.
+  - Con el importador nuevo, «Lágrimas» traería también «MÁS DETALLES» («Si puedes aportar más información…»), como otras 61 del modelo. La web no enseña ese campo.
+- **Comprobado:**
+  - Compilado con la orden del encargo. La web de antes se ha compilado aparte, en otra carpeta, con lo que hay en d943893f (paquete 0394d764c716). Comparadas las dos webs, solo cambian:
+    - las 477 páginas de arriba (y en ellas, solo la frase de la dedicatoria, la ficha de «Lágrimas» y lo que ahora cabe en la descripción, que se corta a un largo fijo);
+    - `assets/site.js`, `assets/cunao.js` y `sw.js` (por la huella);
+    - en el paquete, `marchas.json` y el manifiesto (versión f546b8ce006d);
+    - y la hora de los `.ics`.
+  - Las 307 fichas de la dedicatoria cambian todas, y las 169 páginas de compositor que cambian son justo las que enlazan alguna de esas 307.
+  - `news.json`, la agenda y `cambios-bandas.json` no cambian.
+  - Las tres funciones (build, `site.js` y erCuñao), sacadas de sus archivos, dan lo mismo con las 1.915 dedicatorias sin ligar. Ninguna empieza ya por «a a», «a al», «a Dedicada» ni «a "Ofrecida».
+  - El listado, filtrando en Chromium y en WebKit (a 390 px), antes y después: «Dedicada al Santísimo Cristo de Santa Ana…», «Dedicada al Viernes Santo», «Dedicada a la Semana Santa de Écija…» y la cita de «Sant Vicent en Llíria» sin «Dedicada a». Sin errores en la página.
+  - erCuñao, en Chromium y en WebKit, preguntado por «¡Ha muerto!», «A mi Cristo de Santa Ana», «Sant Vicent en Llíria» y «Adiós para siempre», antes y después.
+  - «Lágrimas»: la descripción del vídeo, leída hoy, dice lo de arriba. La función `campo()` de `importar-marchas.mjs`, sacada del archivo, da con ella justo «Marcha para Banda de Música», «BM Carmen de Villalba del Alcor (Huelva)» y «Cádiz». `marchas-espana.json` (la caché del importador) sigue con el texto mal partido hasta que se relea el vídeo; por eso hace falta la entrada en «campos».
+  - Red de seguridad, con 0. `comprobar-origen` pasa: no ha hecho falta regenerar `portal.json`.
+
+## 2026-12-01 · Marchas: dedicatorias limpias, cada una comparada con su fuente (Pablo: «Bueno no deja las fuentes esas en la web»; rama `marchas-dedicatorias-1dic`)
+La revisión de `/app/v1/` (30-nov) vio dedicatorias con texto de la ficha del catálogo y con un «Banda» cortado al final. Pablo ha decidido que la web siga citando la Biblioteca Nacional (BNE) donde la cita. Por eso no se toca ninguna fuente: solo el texto.
+- **Dónde estaba el fallo:** el texto sale de `tools/sources/marchas.json`, que escribe `tools/unificar-marchas.mjs`. Hay tres causas:
+  - **BNE:** la nota de la dedicatoria llega pegada a las notas siguientes de la ficha («Duración aproximada…» o «Banda», que es la formación). El unificador quita «Dedicada» del principio. Así, dos se quedaban empezando por la fecha («en 1975 a la…»), y la web decía «Dedicada a en 1975 a la…».
+  - **Patrimonio Musical:** tres textos están cortados en su propia ficha. Se ha comprobado en la página de cada una.
+  - **Marchas de Procesión** (la ficha de cada vídeo en YouTube): `tools/importar-marchas.mjs` leía solo la primera línea de cada campo. Dos dedicatorias ocupan dos líneas. Una descripción viene en una sola línea, con todos los campos seguidos.
+- **Buscado en todo el catálogo**, en las 6.902 dedicatorias (ligadas o no):
+  - Qué se ha buscado: texto de ficha («Duración», «Instrumentación», «Signatura», «Notas:», etiquetas en mayúsculas, correos), «Banda» al final, una palabra vacía al final («de», «la»…), paréntesis sin cerrar, una última palabra que no sale en ningún otro texto y comillas sueltas.
+  - Qué sale: las 13 de abajo. Las demás coincidencias están bien («al pie de la Santa Cruz», «…de Jaén»).
+  - Además, 60 dedicatorias de Marchas de Procesión (la mitad, las más largas; la otra mitad, al azar) contra la descripción de hoy de su vídeo: 59 iguales, y la de «Lágrimas de Aniversario».
+- **Los 13 cambios** (antes → después). La fuente de cada uno y el motivo están en `tools/sources/marchas-dedicatorias-limpias.json`.
+  - **De la BNE:**
+    - `resurexit-jacobo-ferrer-cortell`: «a la Junta Mayor de Hemandades de la Semana Santa de Gandía, con sincero afecto" Duración aproximada: 9 minutos y 35 segundos» → «a la Junta Mayor de Hemandades de la Semana Santa de Gandía, con sincero afecto». La dedicatoria acaba en las comillas. «Hemandades» va como en la BNE.
+    - `sant-vicent-en-lliria-miguel-torres-castellano`: «"Ofrecida con todo mi cariño a la Cofradía San Vicente Ferrer de Llíria" Duración aproximada: 6 minutos y 20 segundos» → «"Ofrecida con todo mi cariño a la Cofradía San Vicente Ferrer de Llíria"».
+    - `encrucijada-jose-salazar-rodriguez`: «a la Cofradía del Santísimo Cristo de la Encrucijada y María Santísima de las Lágrimas, Parroquia de San José con motivo de su cincuentenario (1950-2000) Duración aprox. 5 min., 33 seg.» → «a la Cofradía del Santísimo Cristo de la Encrucijada y María Santísima de las Lágrimas, Parroquia de San José con motivo de su cincuentenario (1950-2000)».
+    - `madre-de-los-desamparados-j-albero`: «a la Cofradía de Nazarenos de Nuestro Padre Jesús de la Salud y Buen Viaje, María Santísima de los Desamparados, San Juan de Ribera y protomártir San Esteban (Iglesia de San Esteban) Banda» → lo mismo sin « Banda».
+    - `m-stma-del-subterraneo-p-gamez-laserna`: «respectivamente a la Antigua Real e Ilustre y Fervorosa Hermandad Sacramental y Cofradía de Nazarenos de la Sagrada Cena, Santísimo Cristo de la Humildad y Paciencia y María Santísima del Subterráneo y, a la Real e Ilustre Hermandad del Santísimo Cristo de la Expiración (El cachorro) y María Santísima del Patrocinio Banda» → «a la Antigua Real e Ilustre y Fervorosa Hermandad Sacramental y Cofradía de Nazarenos de la Sagrada Cena, Santísimo Cristo de la Humildad y Paciencia y María Santísima del Subterráneo». La partitura trae dos obras, la marcha y «El cachorro» (saeta sevillana), «Dedicadas respectivamente» a la Cena y al Cachorro. A esta marcha le toca la primera.
+    - `amparo-jose-albero-frances`: «en febrero de 1982 a la Muy Venerable Cofradía de Nuestro Padre Jesús Orando en el Huerto, Jesús Preso y María Santísima del Amparo.» → «a la Muy Venerable Cofradía de Nuestro Padre Jesús Orando en el Huerto, Jesús Preso y María Santísima del Amparo, en febrero de 1982». Son las mismas palabras, con la fecha al final y sin el punto (la web ya lo pone).
+    - `i-centenario-de-las-penas-jose-albero-frances`: «en 1975 a la Hermandad y Cofradía de Nazarenos de Nuestro Padre Jesús de las Penas y María Santísima de los Dolores (Parroquia de San Vicente)» → «a la Hermandad y Cofradía de Nazarenos de Nuestro Padre Jesús de las Penas y María Santísima de los Dolores (Parroquia de San Vicente), en 1975».
+  - **De Patrimonio Musical** (cortadas en su propia ficha):
+    - `reina-de-la-albarizuela-martin-salas-martinez`: «Virgen de la Paz en su Mayor Aflicción (Hdad. de la Coronaci» → «Virgen de la Paz en su Mayor Aflicción».
+    - `en-tu-primera-caida-ruben-ruiperez-jimenez`: «Paso del Auxilio a Nuestro Señor (Hdad. de Ntro. Padre Jesús Nazareno) de Cuenc» → «Paso del Auxilio a Nuestro Señor (Hdad. de Ntro. Padre Jesús Nazareno)».
+    - `maria-inmaculada-antonio-martin-munoz`: «A la hija del autor, Inmaculada Martín, y a la Hdad. del Divino Perdón (Sevilla» → lo mismo con el paréntesis cerrado. Está ligada al Divino Perdón, así que este texto no se ve en la ficha.
+  - **De Marchas de Procesión** (la descripción del vídeo):
+    - `dolores-de-san-gil-jose-luis-sanchez-vega`: «A la Títular de la Hermandad Sacramental de San Gil de» → «A la Títular de la Hermandad Sacramental de San Gil de Écija (Sevilla)». «Títular» va como en la fuente.
+    - `en-tu-rostro-soledad-alejandro-fargas-gavira`: «María Santísima de la Soledad de» → «María Santísima de la Soledad de Moriles y Alcaudete (Jaén)».
+    - `lagrimas-de-aniversario-daniel-albarran-acosta`: «Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz) TIPO: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES: Si puedes aportar más información o alguna es errónea, deja un comentario bajo la descripción o escríbenos un email a contacto@marchasdeprocesion.com y lo modificaremos lo antes posible.» → «Cofradía de la Cañita de Sanlúcar de Barrameda (Cádiz)».
+- **Ninguna se quita entera:** en todas se sabe dónde acaba la dedicatoria. En las dos de Patrimonio Musical cortadas a media palabra se quita solo el trozo cortado, sin completarlo: «(Hdad. de la Coronaci» y «de Cuenc» (que será Cuenca).
+- **Para que no vuelva:**
+  - **`unificar-marchas.mjs`** aplica `marchas-dedicatorias-limpias.json` al escribir el modelo, como `AUTOR_GRAFIA`. Si sale el texto de «antes», pone el de «después». Si ya sale el de «después», no hace nada. Si sale otro, avisa.
+    - Probado aparte: con el `marchas.json` de antes da el de ahora, y con el de ahora no cambia nada.
+    - El unificador entero no se puede lanzar aquí: le faltan `auditoria/patrimonio-marchas.json` y `auditoria/cyh-marchas.json`, que no están en git.
+  - **`importar-marchas.mjs`:** cada campo llega ahora hasta la etiqueta siguiente, una línea en blanco o el «===».
+    - Probado con 44 vídeos: 41 salen iguales que antes, y los 3 de aquí salen bien.
+    - Los vídeos ya leídos no se vuelven a leer (caché), así que `marchas-espana.json` no cambia hasta que se relea un vídeo.
+  - **`comprobar-marchas.mjs`** (red de seguridad) da error si una dedicatoria:
+    - lleva texto de la ficha;
+    - acaba en «Banda» detrás de un nombre;
+    - empieza por «respectivamente» o por la fecha;
+    - acaba en «de», «la»… o deja un paréntesis sin cerrar.
+    Con el `marchas.json` de antes salen 12 errores: estas 13 menos «de Cuenc», que no se puede reconocer sin la fuente. Con el de ahora, 0.
+- **Visto y no tocado** (no es de esta parte):
+  - **«Lágrimas de Aniversario»** sigue con el tipo, el estreno y la ubicación mal partidos en la web («Tipo de marcha: Marcha para Banda de Música UBICACIÓN GEOGRÁFICA: Cádiz MÁS DETALLES…»). Lo que dice la misma ficha: tipo «Marcha para Banda de Música», estreno «BM Carmen de Villalba del Alcor (Huelva)» y ubicación «Cádiz».
+  - **La web escribe «dedicada a a la…» o «dedicada a A la…»** cuando el texto empieza por «a» o «al»: en la descripción de la página de la marcha (`resumen` en `build.mjs`, hacia la línea 1664) y en la lista del compositor (hacia la línea 1609). La lista de marchas (hacia la línea 1686) ya lo hace bien. Pasa con 296 dedicatorias sin ligar, también con `amparo` e `i-centenario` después del cambio. Las 10 que empiezan por «Dedicada» salen «Dedicada a Dedicada al…».
+  - **Textos que describen la obra y no son dedicatoria** (de Marchas de Procesión): «Con Aromas de Madrugá» («Adaptación a varias marchas…»), «Saeta de las Aguas» («Basado sobre un poema…»), «La Conversión de Sarah» («Inspira en la tradición oral…»), «Aparta de mí este Cáliz» («Inspirada en la escena…») y «Hic Sum» (descripción y dedicatoria juntas).
+  - **Iguales que en su fuente:** el «)» de más de `maria-santisima-del-subterraneo-pedro-gamez-laserna` (Marchas de Procesión) y las comillas de `elogio-a-cristo-crucificado-pablo-toribio-gil`. No se tocan.
+  - **`piedad-manuel-marvizon-carvallo`** («…y a Manuel Cabalgante») tiene 80 letras, el largo de otros textos que Patrimonio Musical corta. No se puede saber si está entera.
+  - **Siguen sin ligar**, aunque nombran por su nombre una hermandad del portal en Sevilla (la BNE no da la ciudad): `madre-de-los-desamparados-j-albero` (San Esteban), `i-centenario-de-las-penas-jose-albero-frances` (Las Penas) y `m-stma-del-subterraneo-p-gamez-laserna` (La Cena). Esta última es la misma obra que `maria-santisima-del-subterraneo-pedro-gamez-laserna`, que ya está ligada a La Cena. Ligar es cosa de una revisión con fuente.
+  - **No sale en la web:** la discrepancia guardada de `el-prendimiento-francisco-j-gil` («a la Semana Santa de Málaga Banda», de la BNE).
+- **Comprobado:**
+  - Compilado con la orden del encargo, y otra vez con el `marchas.json` de antes en otra carpeta. Entre las dos solo cambian:
+    - las 12 fichas de marcha (la 13.ª, ligada, no enseña el texto);
+    - 9 páginas de compositor;
+    - `marchas/resto.json`, `search-marchas.json` y 8 trozos de `data/cunao/m/`;
+    - en el paquete, `marchas.json`, `buscar-marchas.json` y el manifiesto (versión 0394d764c716);
+    - y la hora de los `.ics`.
+  - `news.json`, la agenda y `cambios-bandas.json` no cambian.
+  - Red de seguridad, con 0. `comprobar-origen` pasa: no ha hecho falta regenerar `portal.json`.
+  - Las fuentes de las 13 se han mirado una a una: la nota de la BNE en `marchas-bne.json`, la ficha de Patrimonio Musical en su página y la descripción del vídeo en YouTube.
+
 ## 2026-11-30 · Unión de la tanda del 30-nov: Sevilla, portada, /app/v1/ y protección en una rama (Pablo: «A darle caña con todo» y «Sí, reanuda»; rama `union-30nov`)
 Las cuatro ramas APTO, unidas sobre lo publicado (7c19b81a, que sigue siendo `origin/main`) con `git merge --no-ff`, en este orden: `sevilla-30nov`, `portada-30nov`, `app-v1-30nov` y `proteccion-30nov`. `recorridos-30nov` no entra (no está entre las APTO): Huelva queda como en lo publicado.
 - **Choques y cómo se han resuelto:**

@@ -1252,10 +1252,20 @@
         }).catch(function () { fallo = true; restoP = null; });
       var p = restoP; p.then(fn);
     }
+    // «Dedicada a…» sin repetir lo que la dedicatoria ya trae, como fraseDedicatoria() de build.mjs (1-dic-2026): «A la hija…» →
+    // «Dedicada a la hija…», «Dedicada al Santísimo…» → la palabra una vez, «"Ofrecida con todo mi cariño a…"» → tal cual
+    function lineaDedicatoria(t) {
+      t = String(t || '').replace(/^\s+|\s+$/g, ''); if (!t) return '';
+      if (/^["«“]?ofrecid[ao]\s/i.test(t)) return t[0].toUpperCase() + t.slice(1);
+      var sin = t.replace(/^dedicad[ao]\s+/i, '');
+      if (sin !== t) return 'Dedicada ' + sin;
+      var prep = t.match(/^(al?)\s+/i); // con un solo espacio detrás: «A  la Semana Santa…» → «Dedicada a la Semana Santa…»
+      return prep ? 'Dedicada ' + prep[1].toLowerCase() + ' ' + t.slice(prep[0].length) : 'Dedicada a ' + t;
+    }
     function filaMarcha(x) {
       var f = x.f, cap = caps[f[5]], li = document.createElement('li'), c = cap ? ' style="--c:' + esc(cap[0]) + '"' : '', d = f[6];
       var meta = (f[2] ? '<span class="vx-autor">' + esc(f[2]) + '</span>' : '') + (f[3] ? '<span>' + esc(f[3]) + '</span>' : '') + (x.tipo ? '<span class="nx-tema">' + esc(x.tipo) + '</span>' : '');
-      var ded = d[0] === 3 ? 'Dedicada ' + esc(/^(a|al)\s/i.test(d[1]) ? d[1][0].toLowerCase() + d[1].slice(1) : 'a ' + d[1]) : d[0] ? (d[0] === 2 ? 'Asociada a' : 'Dedicada a') + ' <b>' + esc(d[1]) + '</b>' : '';
+      var ded = d[0] === 3 ? esc(lineaDedicatoria(d[1])) : d[0] ? (d[0] === 2 ? 'Asociada a' : 'Dedicada a') + ' <b>' + esc(d[1]) + '</b>' : '';
       var pie = (cap ? '<span class="oc-city"' + c + '>' + esc(cap[1]) + '</span>' : '') + (f[7] ? '<span class="vx-play">Grabación</span>' : '');
       li.className = 'oc-entry vx-m';
       li.innerHTML = '<span class="vx-sello" aria-hidden="true"' + c + '><span>' + esc(f[8]) + '</span></span><div class="vx-body"><h3 class="vx-tit"><a href="' + BASE + 'marcha/' + esc(f[0]) + '/"' + (String(f[1]).length > 60 ? ' title="' + esc(f[1]) + '"' : '') + '>' + esc(f[1]) + '</a></h3>'
