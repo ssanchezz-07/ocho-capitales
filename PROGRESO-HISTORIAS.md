@@ -95,7 +95,11 @@ Huelva San Pedro, Sagrado Corazón; Almería San Ildefonso; Jaén San Ildefonso.
   - Pendientes sin fuente: Escucha, Lanzada, Divino Maestro, La O, Traslado, Higuerón y Presentación al Pueblo.
 - **Lemas de las 8 capitales:** reescritos solo con su historia o su fuente (`LEMAS` en `build-data.js`, con `lema_fuentes`), auditados. Están en la rama `lemas-capitales` y esperan el sí de Pablo.
 
-## RETOMAR AQUÍ
+## Estado a 6-dic-2026 (comprobado contra main)
+- **Ya está en main y no espera ningún sí:** historias de las 308 fichas (`tools/sources/historias.json`), cifras, lemas, templos, hábitos y la orden de verificar textos (`capitales-textos.json`, `textos-autor.json`, `tools/comprobar-fuentes-textos.mjs`).
+- **Sigue abierto:** los 14 hábitos sin fuente, el lote de datos (titulares que no cuadran con su fuente, sede del Silencio de Granada, marca `propia` de bandas) y lo «para el domingo» del punto 6.
+
+## (Antiguo) RETOMAR AQUÍ
 1. **Subido a main** (3-nov, e8c7bee, con el sí de Pablo): lemas, historias de las 307 hermandades y hábitos de 291 (159 nuevos).
 2. **Hábitos sin fuente todavía** (14): Escucha, Lanzada, Divino Maestro, La O, Traslado, Higuerón y Presentación (Almería/Jaén/Córdoba); Resucitado, Desamparados, Verdad y Sagrario, Luz y Mar y Gamarra (Málaga); Humillación y Piedad (Cádiz); Carmen Doloroso (Sevilla); Facundillos (Granada). Macarena y Pasión y Muerte salen de Wikipedia: buscar fuente oficial.
 3. **Orden `EQUIPO/ORDEN-VERIFICAR-TEXTOS.md`: hecha y auditada** (3-nov, rama historias-hermandades, a la espera del sí de Pablo para subir): datos clave e imprescindibles en `tools/sources/capitales-textos.json`, textos fijos registrados en `tools/sources/textos-autor.json`, comprobación `tools/comprobar-fuentes-textos.mjs` en la red de seguridad y lista para Pablo en `EQUIPO/LISTA-TEXTOS-VERIFICADOS.md`. Tras subir, avisar a Marketing. Queda sin mostrar el acompañamiento musical de Almería de 2026 hasta encontrar su documento.
