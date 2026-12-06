@@ -51,7 +51,8 @@ Deshacer: poner Max Age a 0. Los navegadores que ya lo vieron lo recuerdan hasta
 
 Deshacer: volver a `p=none`.
 
-### 4. Hacer el repositorio privado (solo con el «sí» de Pablo)
+### 4. Hacer el repositorio privado: NO por ahora
+**Pablo, 6-dic: «Dejarlo público».** El flujo ya está preparado por si cambia de idea; esto es lo que habría que tener en cuenta.
 Settings → General → Danger Zone → Change visibility → Make private.
 
 Qué cambia:
