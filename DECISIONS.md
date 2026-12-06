@@ -18,7 +18,10 @@ Dos de los pendientes del plano de Sevilla del 30-nov (entrada del 30-nov «Sevi
   - **San Pablo, palio:** de 10.286 a 10.306 m; fuera de las calles, de 931 a 814 m (de 931 a 864 con la caché sola).
   - En los dos tramos de San Pablo, la salida va de la parroquia por la peatonal (31 m) a Pedro Romero, y la entrada vuelve igual. Antes eran 59 m en recta por dentro de la manzana. Ningún espolón de 20 m o más ni rodeo nuevo: los que ya tenía (20 m en la cruz; 54 y 20 m en el palio) son de la mitad del recorrido, que no cambia.
   - **El plano de fondo** (`site/data/planos/sevilla.json`) no se regenera. `plano.mjs` necesita `cache/fondo-sevilla.json`, que no está en este PC, y sin él el fondo perdería detalle. No hace falta: la peatonal ya está dibujada en el fondo publicado (sus cuatro vértices, a menos de 0,5 m de una de sus líneas), y Prosperidad, Trabajo y Febo son calles con nombre.
-- **Queda para Pablo:** la hora del palio de Padre Pío sigue sin fuente oficial. Ni su web (hermandadpadrepio.com) ni el Consejo la publican.
+- **Padre Pío, salida del palio: se queda en las 16:00** (Pablo, 6-dic: «Investiga», y decidir con lo que se encuentre). No hay hora exacta en ninguna fuente:
+  - su web (hermandadpadrepio.com) no la da en 2026 (solo la llegada de los nazarenos al templo, 13:30) ni en años anteriores: en 2019 dio la salida de la cofradía (15:10), la entrada de la cruz (23:45) y la del palio (0:45), no la salida del palio;
+  - la prensa (La Voz de Sevilla, Gente de Paz) solo repite la Nómina (15:10 y 1:30), y el Llamador de Canal Sur (p. 14) no la trae;
+  - la rejilla oficial del Consejo pone «Salida» del palio en la fila de las 16:00 (la cruz, «Salida 15:10», va en la fila de las 15:00): sale entre las 16:00 y las 16:29. Es lo que ya da la web; no cambia ningún dato.
 
 ## 2026-12-01 · «En la calle» fuera de Semana Santa: el plano de las sedes, opción A con retoques (Pablo: «A, con los retoques (lo recomiendo). Esta»)
 Pablo, con una captura de la app: «En esta seccion hay como mucha informacion y la forma en la que se muestra puede liar al que lo ve». Eligió la opción A con retoques (especificación en `EQUIPO/REDISENO-PLANO-SEDES.md` de la carpeta del equipo; manda sobre la maqueta). Rama `plano-sedes-1dic`.
