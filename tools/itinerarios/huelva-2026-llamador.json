@@ -1,0 +1,1023 @@
+{
+ "_leeme": [
+   "Rejillas de «El Llamador» (Canal Sur Radio), Semana Santa de Huelva 2026 (HUELVA 26.pdf), copiadas celda a celda: [fila, lugar, hora exacta si la celda la trae].",
+   "Se leyeron con la capa de texto del PDF y las líneas de la tabla (cada palabra, a la celda donde cae su centro) y se cotejaron una a una con las páginas renderizadas a 220-230 ppp (30-nov-2026). En seis celdas una palabra se sale de su columna (p. 12, 23:00; p. 26, 19:30; p. 33, 19:00): van como se ven en la página.",
+   "Se copian tal cual, también las erratas de la fuente («Alameda Shundeim», «Hernán Crtés», «Palacio»/«Palacios»); el plano las casa con su calle por alias-calles-huelva.json. En la p. 4 la columna de horas salta de las 19.00 a las 20.00 (no hay fila de las 19.30): se copia así.",
+   "Tramos: «cruz de guía»; «palio» (PASO PALIO); «paso» (PASO MISTERIO, PASO CRISTO o PASO VIRGEN: La Buena Muerte, el Prado y la Soledad van sin palio, y El Resucitado rotula «PASO VIRGEN» su único paso).",
+   "No se copian: «LOS DOLORES» (p. 4, Viernes de Dolores), que según el Consejo (p. 5) es una salida de La Sagrada Lanzada desde la Parroquia de los Dolores; el portal la tiene como «otra salida» de La Lanzada (complementos.json), sin recorrido. La Bendición (Sábado de Pasión) no está en el programa.",
+   "Las horas exactas de salida, carrera oficial y entrada no salen de aquí: las pone el Consejo (huelva-2026-consejo.json, fuente oficial), también donde «El Llamador» solo da la fila de media hora (la salida de la cruz de guía del Prado, El Cautivo, El Calvario, Los Estudiantes, El Nazareno, El Santo Entierro y El Resucitado) o da otra hora (cinco celdas). Ver unir.mjs.",
+   "Lo lee tools/itinerarios/unir.mjs (A_MANO)."
+ ],
+ "pdf": "HUELVA 26.pdf",
+ "hermandades": {
+  "nuestra-senora-del-prado-huelva": {
+   "pagina": 4, "cabecera": "EL PRADO (Capilla de Nuestra Señora del Prado)", "columnas": {"cruz de guía":"CRUZ DE GUIA","paso":"PASO VIRGEN"},
+   "tramos": {
+    "cruz de guía": [
+     ["18:00","Salida"],
+     ["18:30","Costa Rica"],
+     ["19:00","Plaza Fuentepiña"],
+     ["20:00","Sainete"],
+     ["20:30","Antonio Machado"],
+     ["21:00","Sanlúcar de Guadiana"],
+     ["21:30","Cartagenera"],
+     ["22:00","Camarada Juan Cerrejón"],
+     ["22:30","Fernando Alvarado"],
+     ["23:00","Cabeza Rubias"],
+     ["23:30","Templo","23:20"]
+    ],
+    "paso": [
+     ["18:30","Salida","18:30"],
+     ["19:00","Plaza Fuentepiña"],
+     ["20:00","Costa Rica"],
+     ["20:30","El Granado"],
+     ["21:00","Alanís de la Sierra"],
+     ["21:30","Camarada López Luque"],
+     ["22:00","Camarada Jaime Beneyto"],
+     ["22:30","Camarada López Luque"],
+     ["23:00","Av. Federico Molina"],
+     ["23:30","Escacena del Campo"],
+     ["00:00","Templo","23:30"]
+    ]
+   }
+  },
+  "la-borriquita-huelva": {
+   "pagina": 9, "cabecera": "BORRIQUITA (Parroquia de San Pedro)", "columnas": {"cruz de guía":"CRUZ DE GUIA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["15:30","Salida","15:45"],
+     ["16:00","Plaza San Pedro"],
+     ["16:30","Pl. Quintero Báez"],
+     ["17:00","Plaza Monjas"],
+     ["17:30","Rascón/Bocas"],
+     ["18:00","C. OFICIAL","18:15"],
+     ["18:30","Concepción"],
+     ["19:00","Plaza Monjas"],
+     ["19:30","Gran Vía"],
+     ["20:00","Palos"],
+     ["20:30","Pl. Quintero Báez"],
+     ["21:00","La Fuente"],
+     ["21:30","Templo","21:45"]
+    ],
+    "palio": [
+     ["16:00","Salida","16:15"],
+     ["16:30","Pl. San Pedro"],
+     ["17:00","Pl. Quintero Báez"],
+     ["17:30","Plaza Monjas"],
+     ["18:00","Hernán Cortés"],
+     ["18:30","Rascón/Bocas"],
+     ["19:00","C. OFICIAL","18:50"],
+     ["19:30","Plaza Monjas"],
+     ["20:00","Gran Vía"],
+     ["20:30","Fernando el Católico"],
+     ["21:00","Palos/La Fuente"],
+     ["21:30","Plaza San Pedro"],
+     ["22:00","Templo","22:15"]
+    ]
+   }
+  },
+  "la-sagrada-cena-huelva": {
+   "pagina": 9, "cabecera": "SAGRADA CENA (Parroquia Sagrado Corazón de Jesús)", "columnas": {"cruz de guía":"CRUZ DE GUIA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["15:00","Salida","15:00"],
+     ["15:30","Puebla de Guzmán"],
+     ["16:00","Barrio Obrero"],
+     ["16:30","Plaza de España"],
+     ["17:00","Plaza del Punto"],
+     ["17:30","Plaza Niña"],
+     ["18:00","Rábida/Murillo"],
+     ["18:30","Hernán Cortés"],
+     ["19:00","C. OFICIAL","18:50"],
+     ["19:30","Plaza Monjas"],
+     ["20:00","Plaza Constitución"],
+     ["20:30","Alameda Sundheim"],
+     ["21:00","Barrio Obrero"],
+     ["21:30","Paseo Circunvalación"],
+     ["22:00","Cortelazor"],
+     ["22:30","Niebla"],
+     ["23:00","Puebla de Guzmán"],
+     ["23:30","Templo","23:20"]
+    ],
+    "palio": [
+     ["15:30","Salida","15:45"],
+     ["16:00","Puebla de Guzmán"],
+     ["16:30","Calle G"],
+     ["17:00","Virgen de la Victoria"],
+     ["17:30","Alameda Sundheim"],
+     ["18:00","Plaza del Punto"],
+     ["18:30","Vázquez López"],
+     ["19:00","Bocas"],
+     ["19:30","C. OFICIAL","19:30"],
+     ["20:00","Espronceda"],
+     ["20:30","Plaza Constitución"],
+     ["21:00","Plaza del Punto"],
+     ["21:30","Alameda Sundheim"],
+     ["22:00","Barrio Obrero"],
+     ["22:30","Paseo Circunvalación"],
+     ["23:00","Virgen del Rosario"],
+     ["23:30","Puebla de Guzmán"],
+     ["00:00","Pablo Rodríguez"],
+     ["00:30","Templo","00:45"]
+    ]
+   }
+  },
+  "la-redencion-huelva": {
+   "pagina": 9, "cabecera": "REDENCIÓN (Parroquia de Cristo Sacerdote)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","paso":"PASO MISTERIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["16:00","Salida","16:00"],
+     ["16:30","Avda. Santa Marta"],
+     ["17:00","Cristo Redención"],
+     ["17:30","F Junipero Serra"],
+     ["18:00","Cabezo de la Joya"],
+     ["18:30","Plaza de San Pedro"],
+     ["19:00","Puerto"],
+     ["19:30","C. OFICIAL","19:30"],
+     ["20:00","Plaza Monjas"],
+     ["20:30","Plaza Constitución"],
+     ["21:00","Palos de la Frontera"],
+     ["21:30","La Fuente"],
+     ["22:00","San Andrés"],
+     ["22:30","Manuel Siurot"],
+     ["23:00","Avda. San Antonio"],
+     ["23:30","Plaza Huerto Paco"],
+     ["00:00","Avda. Santa Marta"],
+     ["00:30","Templo","00:35"]
+    ],
+    "paso": [
+     ["16:30","Salida","16:20"],
+     ["17:00","Avda. Santa Marta"],
+     ["17:30","Cristo Redención"],
+     ["18:00","F Junipero Serra"],
+     ["18:30","Cabezo de la Joya"],
+     ["19:00","Plaza de San Pedro"],
+     ["19:30","José Nogales"],
+     ["20:00","C. OFICIAL","20:00"],
+     ["20:30","Plaza Monjas"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Palos de la Frontera"],
+     ["22:00","La Fuente"],
+     ["22:30","San Andrés"],
+     ["23:00","Manuel Siurot"],
+     ["23:30","Avda. San Antonio"],
+     ["00:00","Cristo Redención"],
+     ["00:30","Avda. Santa Marta"],
+     ["01:00","Templo","01:00"]
+    ]
+   }
+  },
+  "los-mutilados-huelva": {
+   "pagina": 9, "cabecera": "MUTILAOS (Parroquia de San Sebastián)", "columnas": {"cruz de guía":"CRUZ DE GUIA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["17:30","Salida","17:45"],
+     ["18:00","Parque A. Sánchez"],
+     ["18:30","La Fuente"],
+     ["19:00","Pl. Quintero Báez"],
+     ["19:30","Puerto/Isabel II"],
+     ["20:00","C. OFICIAL","20:00"],
+     ["20:30","Plaza Monjas"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Pl. Quintero Báez"],
+     ["22:00","Cuesta Tres Caídas"],
+     ["22:30","Parque A. Sánchez"],
+     ["23:00","Federico Mayo"],
+     ["23:30","Rodrigo Triana"],
+     ["00:00","Templo","00:15"]
+    ],
+    "palio": [
+     ["18:00","Salida","18:25"],
+     ["18:30","Cuesta Tres Caídas"],
+     ["19:00","La Fuente"],
+     ["19:30","Pl. Quintero Báez"],
+     ["20:00","Puerto/Isabel II"],
+     ["20:30","C. OFICIAL","20:35"],
+     ["21:00","Plaza Monjas"],
+     ["21:30","Plaza Constitución"],
+     ["22:00","Palos/Palmera"],
+     ["22:30","Cuesta Tres Caídas"],
+     ["23:00","Parque A. Sánchez"],
+     ["23:30","José María Patiño"],
+     ["00:00","Federico Mayo"],
+     ["00:30","Cantero Cuadrado"],
+     ["01:00","Templo","01:00"]
+    ]
+   }
+  },
+  "el-perdon-huelva": {
+   "pagina": 12, "cabecera": "PERDÓN (Parroquia de Santa Teresa de Jesús)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["15:30","Salida","15:00"],
+     ["16:00","Av. Virgen Dolores"],
+     ["16:30","Manuel Siurot"],
+     ["17:00","Manuel Siurot"],
+     ["17:30","Plaza I. Cazenave"],
+     ["18:00","San Andrés"],
+     ["18:30","Santa Fe"],
+     ["19:00","Isabel II"],
+     ["19:30","C. OFICIAL","19:15"],
+     ["20:00","Plaza Monjas"],
+     ["20:30","Plaza Constitución"],
+     ["21:00","La Fuente"],
+     ["21:30","San Andrés"],
+     ["22:00","Av. Manuel Siurot"],
+     ["22:30","Av. Manuel Siurot"],
+     ["23:00","Av. Manuel Siurot"],
+     ["23:30","Santuario Cinta"],
+     ["00:00","San Bartolomé"],
+     ["00:30","Nicaragua"],
+     ["01:00","Av. Virgen Dolores"],
+     ["01:30","Plaza Perdón"],
+     ["02:00","Templo","01:45"]
+    ],
+    "palio": [
+     ["16:00","Salida","15:45"],
+     ["16:30","Av. Virgen Dolores"],
+     ["17:00","Manuel Siurot"],
+     ["17:30","Alonso Barba"],
+     ["18:00","Plaza San Pedro"],
+     ["18:30","Santa Fe"],
+     ["19:00","Puerto"],
+     ["19:30","José Nogales"],
+     ["20:00","C. OFICIAL","19:55"],
+     ["20:30","Plaza Monjas"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Palos/Palmera"],
+     ["22:00","Pl. Ivonne Cazenave"],
+     ["22:30","Av. Manuel Siurot"],
+     ["23:00","Av. Manuel Siurot"],
+     ["23:30","Av. Manuel Siurot"],
+     ["00:00","Santuario Cinta"],
+     ["00:30","Rio de la Plata"],
+     ["01:00","Nicaragua"],
+     ["01:30","Av. Virgen Dolores"],
+     ["02:00","Plaza Perdón"],
+     ["02:30","Templo"]
+    ]
+   }
+  },
+  "el-cautivo-huelva": {
+   "pagina": 12, "cabecera": "CAUTIVO (Capilla del Santo Cristo Cautivo)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["15:30","Salida"],
+     ["16:00","Pasaje del Cautivo"],
+     ["16:30","Av. Santa Marta"],
+     ["17:00","Av. Adoratrices"],
+     ["17:30","Fray Junípero Serra"],
+     ["18:00","San Sebastián"],
+     ["18:30","Plaza San Pedro"],
+     ["19:00","Puerto"],
+     ["19:30","José Nogales"],
+     ["20:00","C. OFICIAL","19:55"],
+     ["20:30","Plaza Monjas"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Pl. Quintero Báez"],
+     ["22:00","San Andrés"],
+     ["22:30","Av. Manuel Siurot"],
+     ["23:00","Huerto Paco"],
+     ["23:30","Virgen Montemayor"],
+     ["00:00","Pl. Misericordia"],
+     ["00:30","Templo","00:50"]
+    ],
+    "palio": [
+     ["16:00","Salida","16:10"],
+     ["16:30","Díaz del Castillo"],
+     ["17:00","Av. Santa Marta"],
+     ["17:30","Av. Adoratrices"],
+     ["18:00","San Sebastián"],
+     ["18:30","Jesús Pasión"],
+     ["19:00","Santa Fe"],
+     ["19:30","Puerto"],
+     ["20:00","José Nogales"],
+     ["20:30","C. OFICIAL","20:35"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Palos/Palmera"],
+     ["22:00","La Fuente"],
+     ["22:30","Pl. Ivonne Cazenave"],
+     ["23:00","Av. Manuel Siurot"],
+     ["23:30","Huerto Paco"],
+     ["00:00","Avda. Santa Marta"],
+     ["00:30","Virgen del Reposo"],
+     ["01:00","Pl. Misericordia"],
+     ["01:30","Templo","01:35"]
+    ]
+   }
+  },
+  "las-tres-caidas-huelva": {
+   "pagina": 12, "cabecera": "TRES CAÍDAS (Parroquia Sagrado Corazón de Jesús)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["17:00","Salida","16:45"],
+     ["17:30","Av. Federico Molina"],
+     ["18:00","Alameda Shundeim"],
+     ["18:30","Plaza del Punto"],
+     ["19:00","Plaza Niña"],
+     ["19:30","Rábida"],
+     ["20:00","Gobernador Alonso"],
+     ["20:30","C. OFICIAL","20:35"],
+     ["21:00","Espronceda"],
+     ["21:30","Plaza Constitución"],
+     ["22:00","Cuesta Tres Caídas"],
+     ["22:30","Alto Cuesta"],
+     ["23:00","Federico Mayo"],
+     ["23:30","Juan Niño"],
+     ["00:00","Ismael Serrano"],
+     ["00:30","Virgen del Amor"],
+     ["01:00","Juan Niño"],
+     ["01:30","Alonso de Palos"],
+     ["02:00","P. Pablo Rodríguez"],
+     ["02:30","Templo","02:15"]
+    ],
+    "palio": [
+     ["17:30","Salida","17:30"],
+     ["18:00","Av. Federico Molina"],
+     ["18:30","Av. Federico Molina"],
+     ["19:00","Alameda Shundeim"],
+     ["19:30","Plaza del Punto"],
+     ["20:00","Plaza Niña"],
+     ["20:30","Rábida"],
+     ["21:00","Gobernador Alonso"],
+     ["21:30","C.OFICIAL","21:20"],
+     ["22:00","Concepción"],
+     ["22:30","Plaza Constitución"],
+     ["23:00","Palos/Palmera"],
+     ["23:30","Cuesta Tres Caídas"],
+     ["00:00","Federico Mayo"],
+     ["00:30","Juan Niño"],
+     ["01:00","Ismael Serrano"],
+     ["01:30","Juan Niño"],
+     ["02:00","Alonso de Palos"],
+     ["02:30","P. Pablo Rodríguez"],
+     ["03:00","Templo","02:55"]
+    ]
+   }
+  },
+  "el-calvario-huelva": {
+   "pagina": 12, "cabecera": "CALVARIO (Capilla de Jesús del Calvario)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["21:00","Salida"],
+     ["21:30","C. OFICIAL","21:20"],
+     ["22:00","Plaza Monjas"],
+     ["22:30","Plaza Constitución"],
+     ["23:00","Rábida"],
+     ["23:30","Gobernador Alonso"],
+     ["00:00","Templo","00:05"]
+    ],
+    "palio": [
+     ["21:30","Salida","21:25"],
+     ["22:00","C. OFICIAL","21:50"],
+     ["22:30","Plaza Monjas"],
+     ["23:00","Plaza Constitución"],
+     ["23:30","Rábida"],
+     ["00:00","Luca de Tena"],
+     ["00:30","Templo","00:35"]
+    ]
+   }
+  },
+  "la-salud-huelva": {
+   "pagina": 17, "cabecera": "SENTENCIA (Parroquia de San Francisco de Asís)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","paso":"PASO MISTERIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["15:00","Salida","15:15"],
+     ["15:30","Río Ebro"],
+     ["16:00","Ángel Serradilla"],
+     ["16:30","Mazagón"],
+     ["17:00","Av. Guatemala"],
+     ["17:30","Alameda Sundheim"],
+     ["18:00","Berdigón"],
+     ["18:30","Rábida/Murillo"],
+     ["19:00","Rascón"],
+     ["19:30","C. Oficial","19:35"],
+     ["20:00","Plaza Monjas"],
+     ["20:30","Plaza Constitución"],
+     ["21:00","Gran Vía"],
+     ["21:30","Plaza España"],
+     ["22:00","Barrio Obrero"],
+     ["22:30","Puebla de Guzmán"],
+     ["23:00","Cortelazor"],
+     ["23:30","Puebla Sanabria"],
+     ["00:00","Jabugo"],
+     ["00:30","Rio Chanza"],
+     ["01:00","Templo","01:25"]
+    ],
+    "paso": [
+     ["15:30","Salida","15:30"],
+     ["16:00","Río Salado"],
+     ["16:30","Mazagón"],
+     ["17:00","Plaza América"],
+     ["17:30","Plaza España"],
+     ["18:00","Plaza Punto"],
+     ["18:30","Garcí Fernández"],
+     ["19:00","La Paz"],
+     ["19:30","Hernán Cortés"],
+     ["20:00","C. OFICIAL","19:55"],
+     ["20:30","Plaza Monjas"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Plaza Punto"],
+     ["22:00","Av. Guatemala"],
+     ["22:30","Barrio Obrero"],
+     ["23:00","Puebla de Guzmán"],
+     ["23:30","Cortelazor"],
+     ["00:00","Puebla Sanabria"],
+     ["00:30","Rio Guadaira"],
+     ["01:00","Rio Piedras"],
+     ["01:30","Rio Guadalquivir"],
+     ["02:00","Templo","01:45"]
+    ]
+   }
+  },
+  "la-lanzada-huelva": {
+   "pagina": 17, "cabecera": "LANZADA (Parroquia de los Dolores)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["17:30","Salida","17:35"],
+     ["18:00","Manuel López Vega"],
+     ["18:30","Av. Cristóbal Colón"],
+     ["19:00","Paseo Independencia"],
+     ["19:30","San José"],
+     ["20:00","C. OFICIAL","19:55"],
+     ["20:30","Espronceda"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Pérez Carasa"],
+     ["22:00","Gobernador Alonso"],
+     ["22:30","Bocas"],
+     ["23:00","San José"],
+     ["23:30","Plaza Merced"],
+     ["00:00","Paseo Independencia"],
+     ["00:30","Av. Cristóbal Colón"],
+     ["01:00","Manuel López Vega"],
+     ["01:30","Templo","01:35"]
+    ],
+    "palio": [
+     ["18:00","Salida","18:15"],
+     ["18:30","Manuel López Vega"],
+     ["19:00","Av. Cristóbal Colón"],
+     ["19:30","Paseo Independencia"],
+     ["20:00","San José"],
+     ["20:30","José Nogales"],
+     ["21:00","C. OFICIAL","20:35"],
+     ["21:30","Plaza Constitución"],
+     ["22:00","Pérez Carasa"],
+     ["22:30","Vázquez López"],
+     ["23:00","Hernán Cortés"],
+     ["23:30","Placeta"],
+     ["00:00","Plaza Merced"],
+     ["00:30","Paseo Independencia"],
+     ["01:00","Av. Cristóbal Colón"],
+     ["01:30","Manuel López Vega"],
+     ["02:00","Templo","02:15"]
+    ]
+   }
+  },
+  "los-estudiantes-huelva": {
+   "pagina": 17, "cabecera": "ESTUDIANTES (Parroquia de San Sebastián)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["18:00","Salida"],
+     ["18:30","Cantero Cuadrado"],
+     ["19:00","Cristo Tres Caídas"],
+     ["19:30","Fernando el Católico"],
+     ["20:00","Rábida/Murillo"],
+     ["20:30","C. OFICIAL","20:35"],
+     ["21:00","Plus Ultra"],
+     ["21:30","Plaza Constitución"],
+     ["22:00","Palos"],
+     ["22:30","Cuesta Tres Caídas"],
+     ["23:00","Argantonio"],
+     ["23:30","José M. Patiño"],
+     ["00:00","Av. Federico Mayo"],
+     ["00:30","Templo","00:05"]
+    ],
+    "palio": [
+     ["18:30","Salida"],
+     ["19:00","Cantero Cuadrado"],
+     ["19:30","Quintero Báez"],
+     ["20:00","Plaza Niña"],
+     ["20:30","Vázquez López"],
+     ["21:00","Rascón/Bocas"],
+     ["21:30","C. OFICIAL","21:15"],
+     ["22:00","Plaza Monjas"],
+     ["22:30","Plaza Constitución"],
+     ["23:00","Quintero Báez"],
+     ["23:30","Argantonio"],
+     ["00:00","Cristo de la Sangre"],
+     ["00:30","Av. Federico Mayo"],
+     ["01:00","Templo","00:30"]
+    ]
+   }
+  },
+  "pasion-huelva": {
+   "pagina": 17, "cabecera": "PASIÓN (Parroquia de San Pedro)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["19:30","Salida","19:15"],
+     ["20:00","Santa Fe"],
+     ["20:30","Isaac Peral"],
+     ["21:00","José Nogales"],
+     ["21:30","C.Oficial","21:15"],
+     ["22:00","Concepción"],
+     ["22:30","Plaza Constitución"],
+     ["23:00","Fernando Católico"],
+     ["23:30","La Fuente"],
+     ["00:00","Jesús de la Pasión"],
+     ["00:30","Templo"]
+    ],
+    "palio": [
+     ["20:00","Salida","20:05"],
+     ["20:30","Porche San Pedro"],
+     ["21:00","Ciudad de Aracena"],
+     ["21:30","San José"],
+     ["22:00","C. OFICIAL","22:05"],
+     ["22:30","Plaza Monjas"],
+     ["23:00","Gran Vía"],
+     ["23:30","Plaza Constitución"],
+     ["00:00","Palos/Palmera"],
+     ["00:30","Madreana"],
+     ["01:00","Plaza San Pedro"],
+     ["01:30","Templo"]
+    ]
+   }
+  },
+  "el-prendimiento-huelva": {
+   "pagina": 22, "cabecera": "PRENDIMIENTO (Parroquia de Nuestra Señora del Carmen)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","paso":"PASO MISTERIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["16:30","Salida","16:30"],
+     ["17:00","Antonio Rengel"],
+     ["17:30","Av. Cristóbal Colón"],
+     ["18:00","Av. Cristóbal Colón"],
+     ["18:30","Paseo Independencia"],
+     ["19:00","San José/Isabel II"],
+     ["19:30","C. OFICIAL","19:25"],
+     ["20:00","Concepción"],
+     ["20:30","Plaza Constitución"],
+     ["21:00","Fernando Católico"],
+     ["21:30","Pl. Quintero Báez"],
+     ["22:00","Plaza San Pedro"],
+     ["22:30","Vázquez Limón"],
+     ["23:00","Av. Cristóbal Colón"],
+     ["23:30","Av. De la Raza"],
+     ["00:00","Templo","00:15"]
+    ],
+    "paso": [
+     ["17:00","Salida","16:55"],
+     ["17:30","Tres Carabelas"],
+     ["18:00","Av. Cristóbal Colón"],
+     ["18:30","Av. Cristóbal Colón"],
+     ["19:00","San José"],
+     ["19:30","José Nogales"],
+     ["20:00","C. OFICIAL","19:40"],
+     ["20:30","Gran Vía"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Palos"],
+     ["22:00","La Fuente"],
+     ["22:30","Paseo Independencia"],
+     ["23:00","Av. Cristóbal Colón"],
+     ["23:30","Av. Del Ancla"],
+     ["00:00","Tres Carabelas"],
+     ["00:30","Templo","00:50"]
+    ]
+   }
+  },
+  "la-santa-cruz-huelva": {
+   "pagina": 22, "cabecera": "SANTA CRUZ (Parroquia de la Concepción)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","paso":"PASO MISTERIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["19:00","Salida","19:15"],
+     ["19:30","Mora Claros"],
+     ["20:00","C. OFICIAL","19:40"],
+     ["20:30","Plaza Monjas"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Rábida"],
+     ["22:00","Concepción"],
+     ["22:30","Templo","22:25"]
+    ],
+    "paso": [
+     ["19:30","Salida","19:20"],
+     ["20:00","C. OFICIAL"],
+     ["20:30","Plaza Constitución"],
+     ["21:00","Pérez Carasa"],
+     ["21:30","Murillo"],
+     ["22:00","Rascón"],
+     ["22:30","Concepción"],
+     ["23:00","Templo","22:40"]
+    ]
+   }
+  },
+  "la-victoria-huelva": {
+   "pagina": 22, "cabecera": "VICTORIA (Parroquia Sagrado Corazón de Jesús)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["16:30","Salida","16:20"],
+     ["17:00","Av. Federico Molina"],
+     ["17:30","Barrio Obrero"],
+     ["18:00","Alameda Sundheim"],
+     ["18:30","Alonso Sánchez"],
+     ["19:00","Hernán Cortés"],
+     ["19:30","Rascón/Bocas"],
+     ["20:00","C. OFICIAL"],
+     ["20:30","Gran Vía"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Plaza del Punto"],
+     ["22:00","Ramón Franco"],
+     ["22:30","Miss Whitney"],
+     ["23:00","Av. Guatemala"],
+     ["23:30","Barrio Obrero"],
+     ["00:00","Puebla de Guzmán"],
+     ["00:30","Templo","00:55"]
+    ],
+    "palio": [
+     ["17:30","Salida","17:15"],
+     ["18:00","Av. Federico Molina"],
+     ["18:30","Av. Federico Molina"],
+     ["19:00","Barrio Obrero"],
+     ["19:30","Alameda Sundheim"],
+     ["20:00","Vázquez López"],
+     ["20:30","Rascón/Bocas"],
+     ["21:00","C. OFICIAL","20:55"],
+     ["21:30","Plaza Monjas"],
+     ["22:00","Plaza Constitución"],
+     ["22:30","Plaza del Punto"],
+     ["23:00","Alameda Sundheim"],
+     ["23:30","Miss Whitney"],
+     ["00:00","Av. Guatemala"],
+     ["00:30","Barrio Obrero"],
+     ["01:00","Calle G"],
+     ["01:30","Puebla de Guzmán"],
+     ["02:00","Templo","02:10"]
+    ]
+   }
+  },
+  "la-esperanza-huelva": {
+   "pagina": 22, "cabecera": "ESPERANZA (Capilla Sta. María de la Esperanza)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["19:30","Salida","19:20"],
+     ["20:00","Esperanza Coronada"],
+     ["20:30","Hernán Cortés"],
+     ["21:00","C. OFICIAL","20:55"],
+     ["21:30","Plaza Monjas"],
+     ["22:00","Plaza Constitución"],
+     ["22:30","Gran Vía"],
+     ["23:00","Sta. Angela"],
+     ["23:30","Miguel Redondo"],
+     ["00:00","Alfonso XII"],
+     ["00:30","Plaza Niña"],
+     ["01:00","Esperanza Coronada"],
+     ["01:30","Templo","01:20"]
+    ],
+    "palio": [
+     ["20:30","Salida","20:10"],
+     ["21:00","Plaza Niña"],
+     ["21:30","Rascón"],
+     ["22:00","C. OFICIAL","21:50"],
+     ["22:30","Plus Ultra"],
+     ["23:00","Plaza Constitución"],
+     ["23:30","Sta. Angela"],
+     ["00:00","Pérez Carasa"],
+     ["00:30","Miguel Redondo"],
+     ["01:00","Alfonso XII"],
+     ["01:30","Plaza Niña"],
+     ["02:00","Templo"]
+    ]
+   }
+  },
+  "vera-cruz-y-oracion-huelva": {
+   "pagina": 26, "cabecera": "ORACIÓN EN EL HUERTO (Parroquia de la Concepción)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["19:00","Salida","19:10"],
+     ["19:30","Mora Claros"],
+     ["20:00","C. OFICIAL"],
+     ["20:30","Plaza Constitución"],
+     ["21:00","Alfonso XII"],
+     ["21:30","Plaza Niña"],
+     ["22:00","Rábida/Murillo"],
+     ["22:30","Vázquez López"],
+     ["23:00","Rico/Concepción"],
+     ["23:30","Méndez Núñez"],
+     ["00:00","Templo","23:15"]
+    ],
+    "palio": [
+     ["19:30","Salida","19:55"],
+     ["20:00","José Nogales"],
+     ["20:30","C. OFICIAL","20:45"],
+     ["21:00","Gran Vía"],
+     ["21:30","Plaza Constitución"],
+     ["22:00","Plaza Niña"],
+     ["22:30","Rábida"],
+     ["23:00","Vázquez López"],
+     ["23:30","Hernán Cortés"],
+     ["00:00","Rico"],
+     ["00:30","Concepción"],
+     ["01:00","Templo","00:10"]
+    ]
+   }
+  },
+  "la-misericordia-huelva": {
+   "pagina": 26, "cabecera": "MISERICORDIA (Capilla del Cristo de la Misericordia)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","paso":"PASO CRISTO"},
+   "tramos": {
+    "cruz de guía": [
+     ["20:00","Salida","19:40"],
+     ["20:30","Hernán Cortés"],
+     ["21:00","C. OFICIAL","20:45"],
+     ["21:30","Plaza Monjas"],
+     ["22:00","Plaza Constitución"],
+     ["22:30","Sta. Ángela Cruz"],
+     ["23:00","La Paz/Rábida"],
+     ["23:30","Templo","23:20"]
+    ],
+    "paso": [
+     ["20:00","Salida"],
+     ["20:30","Rábida"],
+     ["21:00","C. OFICIAL"],
+     ["21:30","Plaza Constitución"],
+     ["22:00","Berdigón"],
+     ["22:30","Alonso Sánchez"],
+     ["23:00","La Paz"],
+     ["23:30","Rábida"],
+     ["00:00","Templo","23:40"]
+    ]
+   }
+  },
+  "la-buena-muerte-huelva": {
+   "pagina": 26, "cabecera": "BUENA MUERTE (Iglesia de Santa María de Gracia)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","paso":"PASO VIRGEN"},
+   "tramos": {
+    "cruz de guía": [
+     ["19:00","Salida","19:20"],
+     ["19:30","Plaza de las Monjas"],
+     ["20:00","Pérez Carasa"],
+     ["20:30","Rábida"],
+     ["21:00","C. OFICIAL"],
+     ["21:30","Espronceda"],
+     ["22:00","Plaza Constitución"],
+     ["22:30","Palos/Tres Agosto"],
+     ["23:00","Templo","23:15"]
+    ],
+    "paso": [
+     ["19:30","Salida","19:50"],
+     ["20:00","Pérez Carasa"],
+     ["20:30","Murillo"],
+     ["21:00","Hernán Cortés"],
+     ["21:30","Bocas"],
+     ["22:00","C. OFICIAL","21:40"],
+     ["22:30","Plaza de las Monjas"],
+     ["23:00","Plaza Constitución"],
+     ["23:30","Palos/Tres Agosto"],
+     ["00:00","Templo"]
+    ]
+   }
+  },
+  "los-judios-la-merced-huelva": {
+   "pagina": 26, "cabecera": "JUDÍOS (Parroquia de la Merced)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["19:30","Salida","20:30"],
+     ["20:00","Paseo Independencia"],
+     ["20:30","San José"],
+     ["21:00","Isabel II"],
+     ["21:30","José Nogales"],
+     ["22:00","C. OFICIAL","21:40"],
+     ["22:30","Plaza Monjas"],
+     ["23:00","Plaza Constitución"],
+     ["23:30","Pérez Carasa"],
+     ["00:00","Plaza Coto Mora"],
+     ["00:30","Concepción"],
+     ["01:00","Puerto"],
+     ["01:30","Vázquez Limón"],
+     ["02:00","Templo","01:30"]
+    ],
+    "palio": [
+     ["21:00","Salida","21:20"],
+     ["21:30","Paseo Independencia"],
+     ["22:00","Isabel II"],
+     ["22:30","C. OFICIAL","22:35"],
+     ["23:00","Plaza Monjas"],
+     ["23:30","Plaza Constitución"],
+     ["00:00","Berdigón"],
+     ["00:30","Gobernador Alonso"],
+     ["01:00","Concepción"],
+     ["01:30","San José"],
+     ["02:00","Amado de Lázaro"],
+     ["02:30","Plaza Merced"],
+     ["03:00","Templo","02:30"]
+    ]
+   }
+  },
+  "el-nazareno-huelva": {
+   "pagina": 28, "cabecera": "NAZARENO (Parroquia de la Concepción)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["04:00","Salida"],
+     ["04:30","Rafael López"],
+     ["05:00","C. OFICIAL","04:50"],
+     ["05:30","Plaza de las Monjas"],
+     ["06:00","Garcí Fernández"],
+     ["06:30","Plaza Niña"],
+     ["07:00","Gobernador Alonso"],
+     ["07:30","Tendaleras"],
+     ["08:00","Plaza 12 de Octubre"],
+     ["08:30","Jesús Nazareno"],
+     ["09:00","Méndez Núñez"],
+     ["09:30","Templo","09:50"]
+    ],
+    "palio": [
+     ["04:30","Salida","04:35"],
+     ["05:00","Rafael López"],
+     ["05:30","C. OFICIAL","05:35"],
+     ["06:00","Plaza de las Monjas"],
+     ["06:30","Garcí Fernández"],
+     ["07:00","Plaza Niña"],
+     ["07:30","La Paz"],
+     ["08:00","Vázquez López"],
+     ["08:30","Gobernador Alonso"],
+     ["09:00","Virgen de la Amargura"],
+     ["09:30","Tendaleras"],
+     ["10:00","Plaza 12 de Octubre"],
+     ["10:30","Jesús Nazareno"],
+     ["11:00","Templo"]
+    ]
+   }
+  },
+  "el-descendimiento-huelva": {
+   "pagina": 33, "cabecera": "DESCENDIMIENTO (Parroquia de San Pedro)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["17:30","Salida","17:40"],
+     ["18:00","Paseo Santa Fe"],
+     ["18:30","Plaza Monjas"],
+     ["19:00","Hernán Cortés"],
+     ["19:30","Bocas"],
+     ["20:00","C. OFICIAL"],
+     ["20:30","Plaza Monjas"],
+     ["21:00","Plaza Constitución"],
+     ["21:30","Fernando Católico"],
+     ["22:00","Plaza Quintero Báez"],
+     ["22:30","La Fuente"],
+     ["23:00","Templo","22:45"]
+    ],
+    "palio": [
+     ["18:00","Salida","18:15"],
+     ["18:30","Plaza San Pedro"],
+     ["19:00","Tres de Agosto"],
+     ["19:30","Plaza Coto Mora"],
+     ["20:00","Rascón"],
+     ["20:30","C. OFICIAL","20:35"],
+     ["21:00","Plaza Monjas"],
+     ["21:30","Plaza Constitución"],
+     ["22:00","Fernando el Católico"],
+     ["22:30","Plaza Quintero Báez"],
+     ["23:00","Plaza San Pedro"],
+     ["23:30","Templo"]
+    ]
+   }
+  },
+  "la-fe-huelva": {
+   "pagina": 33, "cabecera": "LA FE (Parroquia Sta. María Madre Iglesia)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["16:30","Salida","16:45"],
+     ["17:00","Alosno"],
+     ["17:30","Av. Federico Molina"],
+     ["18:00","Av. Federico Molina"],
+     ["18:30","Plaza del Punto"],
+     ["19:00","Plaza Niña"],
+     ["19:30","La Paz/Rábida"],
+     ["20:00","Rascón/Bocas"],
+     ["20:30","C. OFICIAL","20:35"],
+     ["21:00","Plaza Monjas"],
+     ["21:30","Plaza Constitución"],
+     ["22:00","Pl. Quintero Báez"],
+     ["22:30","Argantonio"],
+     ["23:00","Cristo de la Sangre"],
+     ["23:30","Pio XII"],
+     ["00:00","José Fariñas"],
+     ["00:30","San Marcos"],
+     ["01:00","Cristo de la Fe"],
+     ["01:30","Templo","01:30"]
+    ],
+    "palio": [
+     ["17:30","Salida","17:25"],
+     ["18:00","Av. Federico Molina"],
+     ["18:30","Av. Federico Molina"],
+     ["19:00","Alameda Sundheim"],
+     ["19:30","Plaza Niña"],
+     ["20:00","Rábida/Murillo"],
+     ["20:30","Hernán Cortés"],
+     ["21:00","C. OFICIAL","21:15"],
+     ["21:30","Plaza Monjas"],
+     ["22:00","Plaza Constitución"],
+     ["22:30","Palos/Palmera"],
+     ["23:00","Argantonio"],
+     ["23:30","Cantero Cuadrado"],
+     ["00:00","Pio XII"],
+     ["00:30","José Fariñas"],
+     ["01:00","Pastillo"],
+     ["01:30","San Marcos"],
+     ["02:00","Cristo de la Fe"],
+     ["02:30","Templo","02:40"]
+    ]
+   }
+  },
+  "el-santo-entierro-huelva": {
+   "pagina": 33, "cabecera": "SANTO ENTIERRO (Ermita de la Soledad)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","palio":"PASO PALIO"},
+   "tramos": {
+    "cruz de guía": [
+     ["19:30","Salida"],
+     ["20:00","Plaza San Pedro"],
+     ["20:30","Puerto/C. Albornoz"],
+     ["21:00","C. OFICIAL","21:15"],
+     ["21:30","Plaza Monjas"],
+     ["22:00","Plaza Constitución"],
+     ["22:30","Gran Vía"],
+     ["23:00","Palos/Palmera"],
+     ["23:30","Plaza San Pedro"],
+     ["00:00","Templo"]
+    ],
+    "palio": [
+     ["20:00","Salida","20:10"],
+     ["20:30","Plaza San Pedro"],
+     ["21:00","Paseo Santa Fe"],
+     ["21:30","Puerto/C. Albornoz"],
+     ["22:00","C. OFICIAL","21:50"],
+     ["22:30","Plaza Monjas"],
+     ["23:00","Plaza Constitución"],
+     ["23:30","Palos/Palmera"],
+     ["00:00","Plaza San Pedro"],
+     ["00:30","Templo","00:45"]
+    ]
+   }
+  },
+  "el-silencio-la-soledad-huelva": {
+   "pagina": 33, "cabecera": "SOLEDAD (Parroquia de la Concepción)", "columnas": {"cruz de guía":"CRUZ DE GUÍA","paso":"PASO VIRGEN"},
+   "tramos": {
+    "cruz de guía": [
+     ["19:30","Salida","19:45"],
+     ["20:00","Concepción"],
+     ["20:30","Pérez Carasa"],
+     ["21:00","La Paz"],
+     ["21:30","Bocas"],
+     ["22:00","C. OFICIAL","21:50"],
+     ["22:30","Plaza Monjas"],
+     ["23:00","Plaza Constitución"],
+     ["23:30","Pérez Carasa"],
+     ["00:00","Templo"]
+    ],
+    "paso": [
+     ["20:00","Salida","20:00"],
+     ["20:30","Méndez Núñez"],
+     ["21:00","Palacio"],
+     ["21:30","Hernán Crtés"],
+     ["22:00","Rascón"],
+     ["22:30","C. OFICIAL","22:05"],
+     ["23:00","Plaza Constitución"],
+     ["23:30","Palacios"],
+     ["00:00","Concepción"],
+     ["00:30","Templo","00:15"]
+    ]
+   }
+  },
+  "el-resucitado-huelva": {
+   "pagina": 34, "cabecera": "EL RESUCITADO (Parroquia del Pilar)", "columnas": {"cruz de guía":"CRUZ DE GUIA","paso":"PASO VIRGEN"},
+   "tramos": {
+    "cruz de guía": [
+     ["08:00","Salida"],
+     ["08:30","Plaza Descubridores"],
+     ["09:00","Plaza de Toledo"],
+     ["09:30","Avenida Adoratrices"],
+     ["10:00","Fray Junípero Serra"],
+     ["10:30","Plaza Los Litri"],
+     ["11:00","La Palma"],
+     ["11:30","Plaza de la Merced"],
+     ["12:00","Menéndez Pidal"],
+     ["12:30","Avenida San Antonio"],
+     ["13:00","Avenida Santa Marta"],
+     ["13:30","Pasaje Cautivo"],
+     ["14:00","Plaza de la Misericordia"],
+     ["14:30","Plaza Descubridores"],
+     ["15:00","Templo","14:45"]
+    ],
+    "paso": [
+     ["08:30","Salida","08:15"],
+     ["09:00","Rubén Darío"],
+     ["09:30","María Auxiliadora"],
+     ["10:00","Avenida Adoratrices"],
+     ["10:30","San Sebastián"],
+     ["11:00","Plaza Niña"],
+     ["11:30","Plaza Merced","11:45"],
+     ["12:00","Menéndez Pidal"],
+     ["12:30","Avda. Manuel Siurot"],
+     ["13:00","Cristo Redención"],
+     ["13:30","Díaz del Castillo"],
+     ["14:00","Capilla del Cautivo"],
+     ["14:30","Lateral Parroquia"],
+     ["15:00","Templo"]
+    ]
+   }
+  }
+ }
+}

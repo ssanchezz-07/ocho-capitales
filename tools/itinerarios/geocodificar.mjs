@@ -54,8 +54,13 @@ async function overpass(ciudad) {
 // empatados podrían elegir distinto.
 const ANDABLE = /^(primary|secondary|tertiary|residential|pedestrian|living_street|unclassified|footway|steps|service|road|path|cycleway|trunk)(_link)?$/;
 const CELDA = 0.0012; // rejilla de la red, en grados (unos 130 m por 105 m en Sevilla), para nodoCercano()
+// Calles en obras (o solo proyectadas, abandonadas…): no se sitúa un punto en ellas si la calle tiene otro trozo andable con el mismo
+// nombre. Huelva (1-dic): parte de la calle Tendaleras está «en obras» en OSM (way 1547658905, highway=construction), y el punto de las
+// 07:30 de El Nazareno caía en su extremo, a 35 m de la red: la cruz iba y volvía en recta (un espolón de 20 m). Solo si no hay otro
+// trozo se usa el de obras. En las otras siete capitales no cambia ningún punto (ninguno caía en una calle en obras).
+const EN_OBRAS = /^(construction|proposed|abandoned|disused|razed)$/;
 function indice(osm, ciudad) {
-  const calles = new Map(), templos = [], red = { ids: new Map(), nod: [], ady: [] };
+  const calles = new Map(), obras = new Map(), templos = [], red = { ids: new Map(), nod: [], ady: [] };
   const nodo = (q) => { const c = clave(q); let i = red.ids.get(c); if (i === undefined) { i = red.nod.length; red.ids.set(c, i); red.nod.push(q); red.ady.push([]); } return i; };
   for (const e of osm.elements) {
     const t = e.tags || {};
@@ -71,10 +76,12 @@ function indice(osm, ciudad) {
     const geo = e.geometry ? e.geometry.map((p) => [p.lat, p.lon]) : e.lat ? [[e.lat, e.lon]] : e.center ? [[e.center.lat, e.center.lon]] : null;
     if (!geo || !geo.length) continue;
     if (t.amenity === 'place_of_worship') { templos.push({ nombre: norm(t.name), geo }); continue; }
+    const M = EN_OBRAS.test(t.highway || '') ? obras : calles;
     for (const nm of [t.name, t.alt_name, t.old_name, t.official_name].filter(Boolean)) {
-      for (const k of new Set([norm(nm), nucleo(nm)])) { if (!k) continue; if (!calles.has(k)) calles.set(k, []); calles.get(k).push(geo); }
+      for (const k of new Set([norm(nm), nucleo(nm)])) { if (!k) continue; if (!M.has(k)) M.set(k, []); M.get(k).push(geo); }
     }
   }
+  for (const [k, g] of obras) if (!calles.has(k)) calles.set(k, g);
   for (const [a, b] of (ciudad && ENLACES[ciudad]) || []) {
     const i = red.ids.get(clave(a)), j = red.ids.get(clave(b)); if (i === undefined || j === undefined) continue; // enrutar.mjs avisa si falta
     const d = dist(a, b) * 111000; red.ady[i].push([j, d]); red.ady[j].push([i, d]);
@@ -120,6 +127,15 @@ const FIJOS = {
   // Marqués de Larios»); coordenada de la plaza en OSM. (La «Tribuna de los Pobres» es otro punto y no se toca.)
   malaga: {
     'tribuna': [36.72088, -4.42172], 'tribuna principal': [36.72088, -4.42172],
+  },
+  // Huelva: la carrera oficial empieza en La Placeta, y la hora de la celda «C. OFICIAL» es la de entrada en ella (Consejo de
+  // Hermandades de Huelva, Horario e Itinerario Oficial 2026: «José Nogales, Placeta, Plus Ultra», «Rascón, Las Bocas, La Placeta,
+  // CARRERA OFICIAL», «Gravina, La Placeta, CARRERA OFICIAL»; portal.json, «lugar_carrera»). OSM no tiene ningún sitio con ese nombre:
+  // es el cruce donde se juntan Plus Ultra, Bocas y Gravina (nodo compartido por las vías 82921165, 83016259 y 83016266), a 11 m de
+  // donde acaba José Nogales: las cuatro calles que el Consejo pone junto a «La Placeta». Hasta el 1-dic, «C. OFICIAL» caía en
+  // la Plaza de las Monjas (CARRERA, arriba), unos 220 m al este, y el cortejo iba de Bocas o Plus Ultra a las Monjas y volvía.
+  huelva: {
+    'c oficial': [37.2573537, -6.9545543], 'carrera oficial': [37.2573537, -6.9545543],
   },
 };
 // Puntos fijos que se buscan con lo que va entre paréntesis (norm() lo quita), y que no son de la carrera oficial.
@@ -195,8 +211,18 @@ const FIJOS_PARENTESIS = {
 //     con su bulevar unido a la red, la cruzaba por Vulcano). Y «CAMPANA» (cruz, 19:30; palio, 20:00), en su punto de lo publicado,
 //     llegando por dos nodos de Jesús del Gran Poder: sin ellos, el dibujo daba la vuelta a la manzana por Santa Bárbara y llegaba por
 //     Javier Lasso de la Vega y Tarifa.
+// · Jaén, El Resucitado, palio (programa «Nazareno» de Canal Sur, JAEN 26.pdf, p. 43; 1-dic):
+//   · «Cuatro Torres / Constitución» (11:30): dos calles en una celda. Por el nombre parcial («constitucion») caía en la esquina
+//     sureste de la plaza de la Constitución, y el dibujo hacía idas y vueltas de 30 y 50 m y un rodeo de 389 m desde Melchor
+//     Cobo (que se estima a medio camino de la salida). Va al vértice de Calle Cuatro Torres (way 182706713) donde estaba en lo publicado,
+//     cuando la celda se leía «Cuatro Torres»: el más cercano a la salida.
+//   · «Pza. S. Francisco» (14:30): por el nombre parcial («san francisco») caía en el extremo del Callejón de San Francisco, que no
+//     tiene salida, y el dibujo entraba y volvía. Va al vértice de la plaza (way 182711415, unida a la red en uniones-osm-jaen.json)
+//     más cercano a Colón, el punto anterior: la esquina por la que se llega desde Colón y Los Álamos. (La cruz de guía, «Pz. S.
+//     Francisco», 14:00, ya cae en la plaza, en su vértice sur.)
 // Cada lugar es [lat, lon] o { punto: [lat, lon], llega_por: [[lat, lon], …], como: 'calle', tramos: […] } (llega_por: nodos de la caché por los
-// que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado'; tramos: si solo vale en esos tramos, por su nombre).
+// que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado'; tramos: si solo vale en esos tramos, por su nombre;
+// celdas: [[tramo, fila], …], si solo vale en esas celdas, cuando el mismo lugar sale dos veces en un tramo, a la ida y a la vuelta).
 const LUGARES_HERMANDAD = {
   'divino-perdon-sevilla': { parroquia: { punto: [37.4130882, -5.9288796], llega_por: [[37.4115328, -5.9297337]] } },
   'los-negritos-sevilla': { 'san esteban': { punto: [37.3896701, -5.9855884], como: 'calle' } },
@@ -223,9 +249,131 @@ const LUGARES_HERMANDAD = {
     'jesus del gran poder': { punto: [37.3966905, -5.9954026], llega_por: [[37.3968957, -5.9943637], [37.3964974, -5.9945718]], como: 'calle' },
     campana: { punto: [37.392756, -5.994832], llega_por: [[37.3944802, -5.995904], [37.3936085, -5.9959193]], como: 'calle' },
   },
+  // · Huelva, La Esperanza, palio (1-dic): el Consejo dice «Templo, Esperanza Coronada, Plaza Isabel la Católica, San Cristóbal, Alfonso
+  //   XII, La Paz, Rábida…». «Plaza Niña» (21:00) es la Plaza de Isabel la Católica (OSM way 140828225, alt_name «Plaza Niña»), y el
+  //   camino más corto hasta «Rascón» (21:30) volvía por Esperanza Coronada (125 m de ida y vuelta). «Rascón», en su punto de siempre
+  //   (el vértice de la calle Rascón, way 83016264), llegando por el cruce de San Cristóbal con Alfonso XII (nodo de las vías 140828206
+  //   y 99708098): así el dibujo va por San Cristóbal y Alfonso XII, como el itinerario oficial.
+  // · Huelva, La Esperanza, palio, a la vuelta (revisión de mapas del 1-dic, ronda 4): «Plaza Niña» (01:30, la Plaza de Isabel la
+  //   Católica), en su punto de siempre, llegando por la esquina de Alfonso XII con Esperanza Coronada (nodo de las vías 99708098 y
+  //   140828204): el Consejo dice, a la vuelta, «Avenida Italia, Alfonso XII, Esperanza Coronada y Templo». El camino más corto desde
+  //   «Alfonso XII» (01:00) bajaba por San Cristóbal, la calle por la que el palio había salido a las 21:00 (130 m por la misma calle,
+  //   que el itinerario solo nombra a la ida). Solo en esa celda: a las 21:00 la plaza es la de la ida, y de ahí sigue por San Cristóbal.
+  'la-esperanza-huelva': {
+    rascon: { punto: [37.2548622, -6.9535007], llega_por: [[37.2550614, -6.9501644]], como: 'calle', tramos: ['palio'] },
+    'plaza nina': { punto: [37.2544665, -6.9489063], llega_por: [[37.2546539, -6.9503969]], como: 'calle', celdas: [['palio', '01:30']] },
+  },
+  // · Huelva, La Buena Muerte (1-dic): «Palos/Tres Agosto» (22:30 la cruz, 23:30 el paso) es la esquina de las dos calles, donde el
+  //   cortejo deja Palos y entra en Tres de Agosto camino del templo (el Consejo: «… Fernando el Católico, Palos, Tres de Agosto y
+  //   Templo»): el nodo que comparten las vías 65372784 (Palos de la Frontera) y 83016260 (Tres de Agosto). Sin alias iba «estimado», en
+  //   la recta entre la Plaza de la Constitución y el templo, y el dibujo volvía 50 m por Martín Alonso Pinzón (un espolón de 30 m en la
+  //   cruz); con el alias a Tres de Agosto (quitado el 30-nov) caía en su otro extremo, junto al templo (espolones de 100 y 90 m).
+  'la-buena-muerte-huelva': { 'palos tres agosto': { punto: [37.2582302, -6.9501784], como: 'calle' } },
+  // · Huelva, El Resucitado, paso (1-dic): «María Auxiliadora» (09:30), en su punto de siempre (el vértice de la calle donde se junta con
+  //   Canarias, way 100002204), llegando por la calle desde la otra punta, donde sale de Baleares (nodo compartido con la vía 63623970), y
+  //   por su esquina sureste (el vértice donde gira al norte): el Consejo dice «Baleares, Plaza de Toledo, Baleares, Maria Auxiliadora,
+  //   Avenida de Adoratrices». Sin eso, el camino más corto llegaba por Canarias, sin pisar María Auxiliadora, y volvía por Canarias hacia
+  //   Adoratrices (un espolón de 25 m); con solo la primera punta, de Baleares a la esquina con Canarias seguía siendo más corto por Canarias.
+  //   Y «San Sebastián» (10:30), donde el cortejo entra en la calle, desde Fray Juan Pérez (nodo compartido por las vías 43164434 y
+  //   100002202), llegando por la esquina de Fray Junípero Serra con Fray Juan Pérez (vías 100002202 y 1476878003): el Consejo dice
+  //   «Avenida de Adoratrices, Fray Junípero Serra, Fray Juan Perez, San Sebastian, Plaza de los Litris». Caía en la otra punta de San
+  //   Sebastián (el vértice más cercano a Adoratrices), y el camino hacia la Plaza de la Merced volvía 138 m por calles que el itinerario
+  //   no nombra: los dos pares iban en recta (265 y 744 m a través de las manzanas, con un espolón oculto de 20 m en Menéndez Pidal).
+  'el-resucitado-huelva': {
+    'maria auxiliadora': { punto: [37.2646934, -6.9415216], llega_por: [[37.2643246, -6.9427201], [37.2643902, -6.9415153]], como: 'calle' },
+    'san sebastian': { punto: [37.2607368, -6.9462086], llega_por: [[37.2624617, -6.9468195]], como: 'calle' },
+    'plaza merced': { punto: [37.2620878, -6.9521927], llega_por: [[37.2608148, -6.9524373]], como: 'calle', tramos: ['paso'] },
+  },
+  // · Huelva, salida por la Plaza de San Pedro (revisión de mapas del 1-dic, ronda 4). El Consejo dice, a la ida, «Plaza de San Pedro,
+  //   Daoiz, Paseo de Santa Fe, Puerto» (El Cautivo, La Redención) y «Plaza de San Pedro (Lateral Porche), Daoiz, Paseo Santa Fe, Plaza
+  //   Quintero Báez» (La Borriquita); La Fuente solo la nombra a la vuelta. «Puerto» caía en el vértice de la calle más cercano al punto
+  //   anterior, que es su punta de la Plaza de Quintero Báez (el nodo de las vías 65372768, 65372774 y 852640549), y el camino más corto
+  //   desde San Pedro bajaba por La Fuente (185 m en la cruz de La Redención y en la de El Cautivo) y volvía por ella a las 21:30. En el
+  //   palio de El Cautivo y en el paso de La Redención «Puerto» ya caía en su otra punta, donde entra el Paseo de Santa Fe (nodo de las
+  //   vías 64044447 y 487137305), 36 m al oeste, y el dibujo iba por Daoiz y Santa Fe. La cruz, ahí también: la misma calle, a la misma
+  //   media hora en las dos columnas («Puerto», 19:00 y 19:30), y el punto donde el cortejo entra en ella según el itinerario oficial.
+  //   «Pl. Quintero Báez» de La Borriquita (16:30 la cruz, 17:00 el palio), en la punta de Puerto en la plaza (la misma de la vuelta, por
+  //   La Fuente), llegando por la esquina de Puerto con el Paseo de Santa Fe: el camino más corto, también con la preferencia por las
+  //   calles del itinerario, iba por La Fuente (120 m en la cruz y en el palio). Solo en esas dos celdas («celdas»): la cruz pasa otra
+  //   vez por la plaza a las 20:30, de vuelta, desde Palos.
+  'el-cautivo-huelva': { puerto: { punto: [37.2584911, -6.9508718], como: 'calle', tramos: ['cruz de guía'] } },
+  'la-redencion-huelva': { puerto: { punto: [37.2584911, -6.9508718], como: 'calle', tramos: ['cruz de guía'] } },
+  //   Y de la Plaza de las Monjas a Rascón, a la ida: el Consejo dice «Plaza de las Monjas, Vázquez López, Palacio, Rico, Hernán Cortés,
+  //   Rascón, Las Bocas». «Plaza Monjas» (17:00 la cruz, 17:30 el palio) caía en el vértice de la plaza más cercano a Quintero Báez, en
+  //   su punta norte, y el camino más corto seguía por Espronceda (35 m que el itinerario no nombra y por los que la cruz y el palio
+  //   vuelven a pasar en la carrera oficial, de Concepción a las Monjas); la cruz, además, por Concepción (95 m), y volvía por ella a las
+  //   18:30. Ahora la plaza va a su esquina sur, donde sale Vázquez López (nodo de las vías 83016251 y 996889198), y lo que sigue
+  //   («Rascón/Bocas» de la cruz, 17:30; «Hernán Cortés» del palio, 18:00, en la esquina de Rico con Hernán Cortés, nodo de las vías
+  //   83016257 y 83016265, donde ya estaba) llega por la esquina de Vázquez López con Palacios, la de Palacios con Rico y, la cruz, la de
+  //   Rico con Hernán Cortés. Solo a la ida: las Monjas de la vuelta (19:00 y 19:30) son las de la carrera oficial.
+  'la-borriquita-huelva': {
+    'plaza quintero baez': { punto: [37.2585801, -6.9504658], llega_por: [[37.2584911, -6.9508718]], como: 'calle', celdas: [['cruz de guía', '16:30'], ['palio', '17:00']] },
+    'plaza monjas': { punto: [37.2567561, -6.9511424], como: 'calle', celdas: [['cruz de guía', '17:00'], ['palio', '17:30']] },
+    'rascon bocas': { punto: [37.2564212, -6.9532651], llega_por: [[37.2564251, -6.9513587], [37.2569254, -6.9522739], [37.2560192, -6.9526028]], como: 'calle', celdas: [['cruz de guía', '17:30']] },
+    'hernan cortes': { punto: [37.2560192, -6.9526028], llega_por: [[37.2564251, -6.9513587], [37.2569254, -6.9522739]], como: 'calle', celdas: [['palio', '18:00']] },
+  },
+  // · Huelva, El Perdón (revisión de mapas del 1-dic, ronda 4): «Santuario Cinta» (23:30 la cruz, 00:00 el palio). El Consejo dice «Avd.
+  //   Manuel Siurot, Obispo Garcia La Higuera, Santuario de la Cinta, Obispo Garcia La Higuera, San Bartolomé de la Torre». El punto caía
+  //   en la Carretera de La Cinta (37.276926, -6.944128), unos 95 m al sur del santuario (OSM way 715694993), y el dibujo subía por la
+  //   carretera y volvía por ella (espolones de 125 y 105 m). Va a la punta sur de la calle Obispo García Lahiguera (way 130276999), en su
+  //   cruce con la Avenida de la Cinta, a unos 50 m del edificio: la calle que nombra el Consejo, pegada al santuario.
+  // · Y la vuelta del santuario (revisión con Google Maps del 6-dic; Pablo: «Por San Bartolomé y Diego Morón»): el Consejo dice
+  //   «Santuario de la Cinta, Obispo Garcia La Higuera, San Bartolomé de la Torre, Avenida Virgen de los Dolores del Perdón, Plaza Cristo
+  //   del Perdón y Templo». «El Llamador» ponía después de San Bartolomé «Nicaragua» (la cruz, 00:30) y «Rio de la Plata» y «Nicaragua»
+  //   (el palio, 00:30 y 01:00), que el Consejo no nombra: quitadas en huelva-2026-consejo.json («quitar»). Google Maps no tiene ninguna
+  //   «Avenida Virgen de los Dolores»; San Bartolomé de la Torre llega a la Avenida de Diego Morón, que sube a la plaza del templo, y
+  //   Pablo eligió ese camino (unos 500 m desde el santuario). «Av. Virgen Dolores» de la vuelta (01:00 la cruz, 01:30 el palio), en la
+  //   esquina de San Bartolomé de la Torre con Diego Morón (nodo de las vías 975667604 y 975778735), estimado (OSM no da ese nombre),
+  //   llegando por la punta oeste de San Bartolomé de la Torre (vía 975667605), donde ya caía «San Bartolomé» de la cruz (00:00): el
+  //   palio no tiene esa celda, y sin ella el camino más corto desde el santuario subía por la rotonda de Manuel Siurot y Diego Morón.
+  //   Antes iba por Río de la Plata y Nicaragua hasta la plaza (y la recta de Nicaragua a la avenida, 104 m fuera de las calles).
+  'el-perdon-huelva': {
+    'santuario cinta': { punto: [37.278444, -6.9439332], como: 'calle' },
+    'avenida virgen dolores': { punto: [37.2786016, -6.9420172], llega_por: [[37.2791528, -6.9435574]], celdas: [['cruz de guía', '01:00'], ['palio', '01:30']] },
+  },
+  // · Huelva, El Prado, paso, a la vuelta (revisión con Google Maps del 6-dic): el Consejo dice «Cabezas Rubias, Escacena de Campo, Plaza
+  //   de Fuentepiña y Templo», y la capilla está en la calle Costa Rica (sedes-huelva-correcciones.json, Catastro). «Escacena del Campo»
+  //   (23:30) caía en la punta oeste de la calle, 135 m más allá de donde llega Cabezas Rubias, y como no había templo situado la
+  //   entrada se estimaba ahí también (a 177 m de la capilla). Va a la punta este (nodo de las vías 99696433 y 65234839), la esquina con
+  //   Cabezas Rubias, junto a la Plaza de Fuentepiña.
+  'nuestra-senora-del-prado-huelva': { 'escacena del campo': { punto: [37.2654386, -6.9271513], como: 'calle', celdas: [['paso', '23:30']] } },
+  // · Huelva, La Salud, cruz (revisión con Google Maps del 6-dic): con el templo en la calle Río Guadalquivir (sedes-huelva-correcciones.json,
+  //   Catastro), «Río Ebro» (15:30, de «El Llamador»; el Consejo no la nombra) caía en la esquina de Río Ebro con Río Guadalquivir, y el
+  //   dibujo bajaba 35 m por Río Guadalquivir y volvía por ella (un espolón de 30 m); en la esquina de Río Ebro con el lado este de la
+  //   Plaza de Juan XXIII (donde se estimaba antes la salida), el camino a Ángel Serradilla volvía 35 m por la plaza. Va a la esquina de
+  //   Río Ebro con el lado oeste de la plaza (nodo de las vías 99715006 y 99715013), llegando por la esquina de Río Turia con la plaza y
+  //   por la del lado este con Río Ebro: el Consejo dice «Templo, Río Guadalquivir, Rio Turia, Plaza Juan XXIII, Río Júcar, Río Salado»,
+  //   y Río Júcar sale del lado oeste de la plaza. Así va por Río Turia, la plaza, 15 m de Río Ebro, la plaza y Río Júcar, sin volver.
+  //   Y «Río Salado» del paso (16:00): no está en OSM; se estimaba a mitad de camino entre la salida y Mazagón, dentro de las manzanas.
+  //   En el Catastro, los números 1, 2 y 3 de la calle Río Salado (parcelas 3856410PB8235N, 3956501PB8235N y 3956712PB8235N) están a
+  //   menos de 35 m del final de Río Júcar, la calle anterior del itinerario oficial, donde la calle sigue sin ese nombre en OSM hacia
+  //   Río Guadaría, la siguiente («Río Júcar, Río Salado, Rio Guadaira»). Va ahí, estimado: el nodo de las vías 99714995 y 190914308.
+  'la-salud-huelva': {
+    'rio ebro': { punto: [37.2570278, -6.926814], llega_por: [[37.2574094, -6.9268445], [37.2571617, -6.926605]], como: 'calle', tramos: ['cruz de guía'] },
+    'rio salado': { punto: [37.2569043, -6.9276487], tramos: ['paso'] },
+  },
+  // · Huelva, El Descendimiento, cruz (revisión de mapas del 1-dic, ronda 4): el Consejo dice «Paseo de Santa Fe, Puerto, Plaza Quintero
+  //   Báez, Tres de Agosto, Plaza de las Monjas, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés», como su palio. La cruz
+  //   iba de «Paseo Santa Fe» (18:00) a «Plaza Monjas» (18:30) por Puerto y Méndez Núñez hasta la punta norte de la plaza, y de ahí a
+  //   «Hernán Cortés» (19:00) por Espronceda y Rico, calles que el itinerario no nombra (y Espronceda, otra vez a las 20:30, en la carrera
+  //   oficial). La plaza, en su esquina sur, donde sale Vázquez López (como La Borriquita, arriba), llegando por la punta de Puerto en la
+  //   Plaza de Quintero Báez: así va por Quintero Báez, Tres de Agosto, Vázquez López, Coto Mora y Gobernador Alonso, como el palio.
+  'el-descendimiento-huelva': { 'plaza monjas': { punto: [37.2567561, -6.9511424], llega_por: [[37.2585801, -6.9504658]], como: 'calle', celdas: [['cruz de guía', '18:30']] } },
+  // · Huelva, Los Judíos (La Merced), palio, a la vuelta (revisión de mapas del 1-dic, ronda 4): el Consejo dice «Puerto, San Jose, Amado
+  //   de Lázaro, Vázquez Limón, Plaza de la Merced, Porche de la S.I. Catedral». De «Amado de Lázaro» (02:00) a la «Plaza Merced» (02:30)
+  //   el dibujo iba en recta por el Paseo de la Independencia, la calle de la salida (480 m por donde había bajado a las 21:30). La plaza,
+  //   donde llega Vázquez Limón (el mismo punto que el paso de El Resucitado, arriba), llegando por la esquina de Amado de Lázaro con
+  //   Vázquez Limón (nodo de las vías 64044455 y 487137312).
+  'los-judios-la-merced-huelva': { 'plaza merced': { punto: [37.2620878, -6.9521927], llega_por: [[37.2608148, -6.9524373]], como: 'calle', tramos: ['palio'] } },
+  'el-resucitado-jaen': {
+    'cuatro torres constitucion': { punto: [37.7670344, -3.7865837], como: 'calle', tramos: ['palio'] },
+    'plaza san francisco': { punto: [37.7660376, -3.7901971], como: 'calle', tramos: ['palio'] },
+  },
 };
 const LUGARES = {
   sevilla: { 'jardines de murillo': [37.3844506, -5.9876507], 'lonja de la universidad': [37.3812818, -5.9894343] },
+  // Huelva, «Placeta»: el mismo cruce que la carrera oficial (FIJOS.huelva, arriba), como calle. Antes iba como «estimado».
+  huelva: { 'placeta': [37.2573537, -6.9545543], 'la placeta': [37.2573537, -6.9545543] },
 };
 // Nombres cortados o abreviados en los PDF que sí existen en OSM con su nombre completo (comprobado en tools/itinerarios/cache/osm-*.json)
 const ALIAS = {
@@ -258,8 +406,9 @@ for (const ciudad of Object.keys(CENTRO)) {
 // callejero-extra-sevilla.mjs añade esos barrios a la caché, y ya se sitúan.
 const FUERA = {};
 // Testigos de los barrios añadidos a la caché (un elemento de cada recuadro de callejero-extra-<ciudad>.mjs): la parroquia de
-// Bellavista, al sur, y la calle Alberchigo de Torreblanca, al este.
-const TESTIGOS = { sevilla: ['way/339700035', 'way/43796957'] };
+// Bellavista, al sur, y la calle Alberchigo de Torreblanca, al este. Huelva (1-dic): de las vías sin nombre de callejero-extra-huelva.mjs,
+// la rotonda de la Avenida de la Cinta con la Carretera de La Cinta y un paseo de la explanada del templo de El Perdón.
+const TESTIGOS = { sevilla: ['way/339700035', 'way/43796957'], huelva: ['way/336130419', 'way/895188833'] };
 // La Sed (Sevilla): su primera calle, «Hospital San Juan de Dios», salía partida en dos renglones y casaba con una calle de San Juan
 // del centro. Desde el 25-nov, unir.mjs une los dos renglones y casa con la calle San Juan de Dios de Nervión, junto al hospital. Desde
 // el 26-nov tiene sede con fuente (rutas/sedes-sevilla-correcciones.json: Parroquia de la Concepción, way 72800137), como Los
@@ -301,7 +450,7 @@ function situar(ix, ciudad, h, pts, tramo) {
     const fijoPar = FIJOS_PARENTESIS[ciudad] && /\(/.test(p.lugar) ? FIJOS_PARENTESIS[ciudad][lugarConParentesis(p.lugar)] : null;
     const lugarFijo = LUGARES[ciudad] && LUGARES[ciudad][l];
     const lh = h && LUGARES_HERMANDAD[h.slug] && LUGARES_HERMANDAD[h.slug][l];
-    const lugarH = lh && (Array.isArray(lh) || !lh.tramos || lh.tramos.includes(tramo)) ? lh : null; // («tramos»: solo en esos)
+    const lugarH = lh && (Array.isArray(lh) || ((!lh.tramos || lh.tramos.includes(tramo)) && (!lh.celdas || lh.celdas.some(([t, f]) => t === tramo && f === p.fila)))) ? lh : null; // («tramos», «celdas»: solo en esos)
     const fijo = fijoPar || lugarFijo || (FIJOS[ciudad] && (FIJOS[ciudad][l.replace(/ puerta perdon$/, '')] || puertaSM));
     let geosCalle = null; // la calle de OSM donde cae el punto (para repartir(), abajo)
     // «Salida/Entrada <lugar>»: es ese lugar (una calle, la carrera oficial…), no la sede; solo «salida», «entrada templo/palio/casa hdad…» son la sede
@@ -545,7 +694,25 @@ function repartir(res, red) {
 const LEJOS_M = 600, LEJOS_RITMO = 20;
 const minFranja = (p) => { const x = /^(\d{1,2})[:.](\d{2})/.exec(p.hora || p.fila || ''); if (!x) return null; const v = +x[1] * 60 + +x[2]; return v < 360 ? v + 1440 : v; };
 const metros = (a, b) => dist([a.lat, a.lon], [b.lat, b.lon]) * 111000;
-function sedeEstimada(tramos) { // tramos: [[nombre, res], …] de una hermandad, ya situados y sin sede
+// Ciudades con el itinerario oficial de cada hermandad, calle a calle (Huelva: el del Consejo, huelva-2026-consejo.json; lo usa también
+// enrutar.mjs). Sin templo situado, la salida se estima en la calle de un tramo junto a la salida (sedeEstimada): con el itinerario
+// oficial, se elige la que el itinerario pone antes (y, para la entrada, la que pone más tarde); si no está o empatan, la regla de
+// siempre (el tramo que sale antes). La Misericordia (sin templo en OSM) sale con la cruz, que está en Hernán Cortés a las 20:30, y su
+// paso está en Rábida a las 20:30; su itinerario oficial empieza «Templo, Pasaje Cristo de la Misericordia, Rábida, Murillo…» y
+// Hernán Cortés va seis calles después. Con la cruz, la salida se estimaba en Hernán Cortés, y el paso iba de allí a Rábida y volvía
+// (315 m de ida y vuelta; revisión del 1-dic, ronda 2). En las demás capitales no se usa.
+const ITINERARIO_OFICIAL = { huelva: 'huelva-2026-consejo.json' };
+const OFICIAL = {};
+for (const [c, fo] of Object.entries(ITINERARIO_OFICIAL)) { const f = path.join(DIR, fo); if (fs.existsSync(f)) OFICIAL[c] = JSON.parse(fs.readFileSync(f, 'utf8')).hermandades; }
+// lugar de un itinerario de calles (núcleos): primera (o última) calle del itinerario oficial que casa con él, o -1
+function enOficial(lista, lugar, ultima) {
+  const n = nucleo(lugar); if (!n) return -1;
+  const casa = (x) => x === n || n.endsWith(' ' + x) || x.endsWith(' ' + n) || (x.length >= 5 && n.includes(x)) || (n.length >= 5 && x.includes(n));
+  if (ultima) { for (let i = lista.length - 1; i >= 0; i--) if (casa(lista[i])) return i; return -1; }
+  return lista.findIndex(casa);
+}
+function sedeEstimada(tramos, oficial) { // tramos: [[nombre, res], …] de una hermandad, ya situados y sin sede; oficial: su itinerario oficial (texto) o null
+  const lista = oficial ? oficial.split(/,|\.(?:\s|$)/).flatMap((x) => x.split(/\s+y\s+/)).map(nucleo).filter((x) => x.length >= 3 && x !== 'templo') : null;
   const fin = (r, lado) => (lado === 'salida' ? r[0] : r[r.length - 1]);
   for (const lado of ['salida', 'entrada']) {
     const d = lado === 'salida' ? 1 : -1;
@@ -561,11 +728,19 @@ function sedeEstimada(tramos) { // tramos: [[nombre, res], …] de una hermandad
         const m = metros(a, b), ta = minFranja(a), tb = minFranja(b), dt = ta != null && tb != null ? Math.max(Math.abs(tb - ta), 30) : 30;
         if (m > LEJOS_M && m / dt > LEJOS_RITMO) { console.log('   dudosa:', nom, lado, `«${a.lugar}»`, Math.round(m), 'm hasta', `«${b.lugar}»`); a.lat = a.lon = null; a.como = ''; continue; }
       }
+      // (con el itinerario oficial: la carrera oficial no es una calle junto al templo. El Calvario de Huelva salía «estimado» en La
+      // Placeta, el mismo punto que «C. OFICIAL», y entraba en Luca de Tena, a 290 m: la misma capilla en dos sitios. Sin candidata,
+      // la salida toma la entrada, abajo; revisión de mapas del 1-dic, ronda 3)
+      if (lista && a.como === 'carrera oficial') continue;
       cand.set(nom, a);
     }
     // el tramo que sale antes (o entra después); a igualdad de hora, la cruz de guía para la salida y el paso para la entrada
     const orden = [...cand.keys()].map((nom, i) => [nom, i]).sort(([na, i], [nb, j]) => {
       const ra = tramos.find(([n]) => n === na)[1], rb = tramos.find(([n]) => n === nb)[1], ha = minFranja(fin(ra, lado)), hb = minFranja(fin(rb, lado));
+      if (lista) {
+        const ia = enOficial(lista, cand.get(na).lugar, d === -1), ib = enOficial(lista, cand.get(nb).lugar, d === -1);
+        if (ia >= 0 && ib >= 0 && ia !== ib) return d * (ia - ib);
+      }
       if (ha != null && hb != null && ha !== hb) return d * (ha - hb);
       const ca = /cruz/.test(na), cb = /cruz/.test(nb);
       if (ca !== cb) return (lado === 'salida') === ca ? -1 : 1;
@@ -574,6 +749,13 @@ function sedeEstimada(tramos) { // tramos: [[nombre, res], …] de una hermandad
     if (!orden.length) continue; // ninguna calle fiable: la salida (o la entrada) se queda sin situar
     const p = cand.get(orden[0][0]);
     for (const [, r] of tr) { const q = fin(r, lado); q.lat = p.lat; q.lon = p.lon; q.como = 'estimado'; }
+  }
+  // con el itinerario oficial, un lado sin estimar toma el otro (es el mismo templo)
+  if (lista) for (const lado of ['salida', 'entrada']) {
+    const otro = lado === 'salida' ? 'entrada' : 'salida';
+    const ref = tramos.map(([, r]) => r.length && fin(r, otro)).find((q) => q && q.como === 'estimado' && q.lat != null);
+    if (!ref) continue;
+    for (const [, r] of tramos) { const q = r.length && fin(r, lado); if (q && q.como === 'sede' && q.lat == null) { q.lat = ref.lat; q.lon = ref.lon; q.como = 'estimado'; } }
   }
 }
 // lo que no se pudo situar se estima entre el punto situado anterior y el siguiente (marcado como «estimado»)
@@ -588,9 +770,9 @@ function interpolar(res) {
   return res;
 }
 // sitúa todos los tramos de una hermandad (o de una salida extraordinaria): cada tramo por su cuenta y la sede estimada, en común
-function situarTramos(ix, ciudad, h, src) {
+function situarTramos(ix, ciudad, h, src, oficial) {
   const r = Object.entries(src).map(([tramo, pts]) => [tramo, situar(ix, ciudad, h, pts, tramo)]);
-  if (r.length && !r[0][1].sede) sedeEstimada(r.map(([t, x]) => [t, x.res]));
+  if (r.length && !r[0][1].sede) sedeEstimada(r.map(([t, x]) => [t, x.res]), oficial || null);
   return r.map(([tramo, x]) => [tramo, { ...x, res: interpolar(x.res) }]);
 }
 
@@ -602,14 +784,14 @@ for (const ciudad of Object.keys(CENTRO)) {
   // los barrios que añade callejero-extra-<ciudad>.mjs: si la caché se ha vuelto a bajar y no se ha pasado, sus hermandades se
   // quedarían con todos sus puntos estimados encima de la sede, sin ningún aviso. Se comprueba con un elemento de cada recuadro.
   const faltanTestigos = (TESTIGOS[ciudad] || []).filter((t) => !osm.elements.some((e) => e.type + '/' + e.id === t));
-  if (faltanTestigos.length) { console.error(`${ciudad}: a la caché le faltan los barrios de callejero-extra-${ciudad}.mjs (${faltanTestigos.join(', ')}); pásalo antes. No se escribe ${ciudad}.`); process.exitCode = 1; continue; }
+  if (faltanTestigos.length) { console.error(`${ciudad}: a la caché le faltan los elementos de callejero-extra-${ciudad}.mjs (${faltanTestigos.join(', ')}); pásalo antes. No se escribe ${ciudad}.`); process.exitCode = 1; continue; }
   const ix = indice(osm, ciudad);
   const out = { ciudad, anio: ITI.anio, licencia_mapa: '© colaboradores de OpenStreetMap (ODbL)', hermandades: {} };
   let tot = 0, ok = 0; const fallos = {};
   for (const [slug, e] of Object.entries(ITI.hermandades)) {
     if (e.ciudad !== ciudad) continue;
     const h = H[slug]; const tramos = {};
-    for (const [tramo, { res, sin }] of situarTramos(ix, ciudad, h, e.tramos)) {
+    for (const [tramo, { res, sin }] of situarTramos(ix, ciudad, h, e.tramos, OFICIAL[ciudad] && OFICIAL[ciudad][slug] && OFICIAL[ciudad][slug].itinerario)) {
       tramos[tramo] = res; tot += res.length; ok += res.filter((p) => p.lat).length;
       for (const s of sin) fallos[s] = (fallos[s] || 0) + 1;
     }

@@ -21,6 +21,8 @@ const LISTAS = [
 ];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const FORMACION = { AM: 'Agrupación musical', CT: 'Banda de cornetas y tambores', BM: 'Banda de música', CM: 'Capilla musical' };
+// Etiquetas de la ficha de cada vídeo («=== INFORMACIÓN GENERAL ===»), para saber dónde acaba cada campo
+const ETIQUETAS = ['AUTORÍA', 'INSTRUMENTACIÓN', 'AÑO DE COMPOSICIÓN', 'BANDA QUE LA ESTRENÓ', 'DEDICATORIA', 'TIPO', 'UBICACIÓN GEOGRÁFICA', 'MÁS DETALLES'].join('|');
 
 async function lista(id) {
   const html = await (await fetch(`https://www.youtube.com/playlist?list=${id}&hl=es&gl=ES`, { headers: HDR })).text();
@@ -45,7 +47,9 @@ async function ficha(id) {
   const h = await (await fetch(`https://www.youtube.com/watch?v=${id}&hl=es`, { headers: HDR })).text();
   const m = h.match(/"shortDescription":"((?:[^"\\]|\\.)*)"/); if (!m) throw new Error('sin descripción (YouTube limita las lecturas)');
   const d = JSON.parse('"' + m[1] + '"');
-  const campo = (n) => { const x = d.match(new RegExp(n + ':\\s*([^\\n]*)')); const v = x ? x[1].trim() : ''; return v === '-' ? '' : v; };
+  // Cada campo llega hasta la etiqueta siguiente, una línea en blanco o el «===» de otra sección (1-dic-2026): una dedicatoria puede
+  // ocupar dos líneas («…de San Gil de» / «Écija (Sevilla)») y alguna descripción viene en una sola línea, con todas las etiquetas seguidas.
+  const campo = (n) => { const x = d.match(new RegExp(n + ':[^\\S\\n]*([\\s\\S]*?)\\s*(?=(?:' + ETIQUETAS + '):|\\n\\s*[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ ]+:|\\n\\s*\\n|===|$)')); const v = x ? x[1].replace(/\s*\n\s*/g, ' ').trim() : ''; return v === '-' ? '' : v; };
   return { anio: (campo('AÑO DE COMPOSICIÓN').match(/\d{4}/) || [''])[0], dedicatoria: campo('DEDICATORIA'), tipo: campo('TIPO'), estreno: campo('BANDA QUE LA ESTRENÓ'), lugar: campo('UBICACIÓN GEOGRÁFICA'), detalles: campo('MÁS DETALLES') };
 }
 

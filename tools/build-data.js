@@ -258,15 +258,17 @@ for (const c of raw) {
         return { nombre: nom.trim(), autor: autorRaw, imaginero: a ? a.nombre : '', atrib: a ? a.atrib : false, ...(autorFuente ? { autor_fuente: autorFuente } : {}) };
       });
       const bs = parseBandas(h.m, c.id, h.n, slug);
+      const bandKeys = []; // clave nombre|localidad de cada banda de la guía, para enlazar con su pueblo y no solo por el nombre
       for (const b of bs) {
         const key = (b.nombre + '|' + (b.propia ? c.id : b.loc)).toLowerCase();
+        bandKeys.push(key);
         if (!bandas.has(key)) bandas.set(key, { nombre: b.nombre, tipo: b.tipo, localidad: b.propia ? CITY_NAMES[c.id] : b.loc, acompana: [] });
         bandas.get(key).acompana.push({ hermandad: h.n, hermandad_slug: slug, ciudad: c.id, rol: b.rol, propia: b.propia });
       }
       hermandades.push({
         slug, nombre: h.n, ciudad: c.id, dia: diaN, orden: idx + 1, sede: h.s || '', fundacion: h.f || '',
         titulares, paso: h.p || '', musica: h.m || '', historia: h.h || '', nombre_oficial: h.no || '', fuente_url: h.src || '', web: h.web || '', imagen: imgOf(slug), marchas: h.marchas || [], musica_oficial: h.musOf || [],
-        bandas: bs.map((b) => expandName(b.nombre)),
+        bandas: bs.map((b) => expandName(b.nombre)), _bandKeys: bandKeys,
         ...(e && e.al ? { alias: e.al, alias_fuente: e.alFuente } : {}), // nombre popular, con su fuente (entra en el buscador)
       });
     });
@@ -337,6 +339,7 @@ const MNEWS = fs.existsSync(MN_FILE) ? JSON.parse(fs.readFileSync(MN_FILE, 'utf8
 }
 
 // fusionar bandas sin localidad con la homónima que sí la tiene (misma ciudad o única candidata)
+const KEY_MOVIDA = new Map(); // clave de la ficha fusionada → clave de la que queda
 for (const [key, b] of [...bandas.entries()]) {
   if (b.localidad) continue;
   const cands = [...bandas.entries()].filter(([k, o]) => o !== b && o.nombre === b.nombre && o.localidad);
@@ -347,7 +350,7 @@ for (const [key, b] of [...bandas.entries()]) {
     const same = cands.filter(([k, o]) => ciu.has(o.localidad));
     if (same.length === 1) target = same[0];
   }
-  if (target) { target[1].acompana.push(...b.acompana); bandas.delete(key); }
+  if (target) { target[1].acompana.push(...b.acompana); bandas.delete(key); KEY_MOVIDA.set(key, target[0]); }
 }
 // asignar slugs a imagineros/bandas
 const imgOut = [...imagineros.values()].map((im) => ({
@@ -361,11 +364,12 @@ const norm0 = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').to
 const LOCB = (() => { const f = path.join(__dirname, 'sources', 'bandas-localidad.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).bandas || {} : {}; })();
 const SIN_LOC = new Set(); // nombres que tenían la localidad vacía en la guía (para enlazar sus acompañamientos)
 for (const b of bandas.values()) { const x = !b.localidad && LOCB[norm0(b.nombre)]; if (x && x.localidad) { SIN_LOC.add(b.nombre); b.localidad = x.localidad; b.localidad_fuente = x.fuente; } }
-const bandOut = [...bandas.values()].map((b) => {
+const BAND_DE_CLAVE = new Map(); // clave nombre|localidad de la guía → ficha (el objeto cambia de dirección al unir)
+const bandOut = [...bandas.entries()].map(([clave, b]) => {
   const base = slugify(b.nombre + (b.localidad ? ' ' + b.localidad : ''));
   const loc = norm0(b.localidad); const LOCS = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'localidades.json'), 'utf8'));
   const origen = (capitales.find((c) => norm0(c.nombre) === loc) || {}).slug || LOCS[loc] || '';
-  return { ...b, slug: base, origen };
+  const o = { ...b, slug: base, origen }; BAND_DE_CLAVE.set(clave, o); return o;
 }).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 // Nombre con la localidad pegada al final y sin localidad («AM Nuestro Padre Jesús Despojado de Jaén», sin localidad) es la misma
 // ficha que la que tiene ese nombre y esa localidad: pasa a su nombre, localidad y dirección (27-oct).
@@ -428,7 +432,13 @@ for (const b of bandOut) {
 // ids de banda por hermandad
 const bandBySlugName = new Map(bandOut.map((b) => [b.nombre.toLowerCase(), b.slug]));
 for (const [n, sl] of ALIAS_BANDA) bandBySlugName.set(n, sl);
-for (const h of hermandades) h.bandas_slugs = h.bandas.map((n) => bandBySlugName.get(n.toLowerCase())).filter(Boolean);
+// Con la localidad que da la guía entre paréntesis (6-dic): «BM Ntro. Padre Jesús Nazareno (Rota)» es la de Rota y no otra con el
+// mismo nombre (San Fernando, Almogía). Solo si la guía no trae la banda con su clave se busca por el nombre.
+const slugDeClave = (k) => { const seen = new Set(); while (KEY_MOVIDA.has(k) && !seen.has(k)) { seen.add(k); k = KEY_MOVIDA.get(k); } const b = BAND_DE_CLAVE.get(k); return b ? b.slug : ''; };
+for (const h of hermandades) {
+  const ks = h._bandKeys || []; delete h._bandKeys;
+  h.bandas_slugs = h.bandas.map((n, i) => (ks[i] && slugDeClave(ks[i])) || bandBySlugName.get(n.toLowerCase())).filter(Boolean);
+}
 
 // enlazar el acompañamiento de cada hermandad con la ficha de cada banda
 const bandKey = new Map(bandOut.map((b) => [(b.nombre + '|' + b.localidad).toLowerCase(), b.slug]));
@@ -489,13 +499,18 @@ for (const [slug, x] of Object.entries(COMP.hermandades || {})) {
   }
 }
 // Lo mismo con los recorridos geolocalizados (site/data/recorridos/<ciudad>.json): la hora del punto «SALIDA» del itinerario oficial.
+// No con los itinerarios copiados a mano de la rejilla («a_mano» en itinerarios-2026.json): el bloque de arriba ya los ha mirado y, si
+// su salida no trae hora, es que la fuente solo da la fila de media hora. Esa fila no se da como hora de salida (30-nov). (En Huelva,
+// desde el 1-dic, todas las salidas llevan la hora del Consejo, y la hora de la ficha la pone orden-paso.json, abajo.)
 {
   const RD = path.join(__dirname, '..', 'site', 'data', 'recorridos');
+  const ITF = path.join(__dirname, 'sources', 'itinerarios-2026.json');
+  const AM = fs.existsSync(ITF) ? JSON.parse(fs.readFileSync(ITF, 'utf8')).hermandades : {};
   if (fs.existsSync(RD)) {
     const REC = {};
     for (const f of fs.readdirSync(RD)) { try { Object.assign(REC, JSON.parse(fs.readFileSync(path.join(RD, f), 'utf8')).hermandades); } catch (e) { } }
     for (const h of hermandades) {
-      const e = REC[h.slug]; if (!e || h.hora) continue;
+      const e = REC[h.slug]; if (!e || h.hora || (AM[h.slug] && AM[h.slug].a_mano)) continue;
       const pts = e.tramos['cruz de guía'] || e.tramos.paso || Object.values(e.tramos)[0] || [];
       const s = pts[0];
       const t = s && (s.hora || s.fila);

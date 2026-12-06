@@ -306,31 +306,16 @@ function salidaDe(ciudad, pts) {
   return h && /^\d{1,2}:\d{2}$/.test(h) ? minutos(h) : null;
 }
 // Columnas que el lector mezcla con la vecina, copiadas a mano de la rejilla, celda a celda ([franja, lugar, hora exacta]).
-// · Huelva, Jueves Santo, «El Llamador» 2026 (HUELVA 26.pdf), p. 26: la cabecera «CRUZ DE / GUÍA» va en dos renglones y el lector
-//   no separó las columnas: el paso de La Misericordia salió pegado a la cruz de guía de La Buena Muerte (Salida 19:20, Plaza de
-//   las Monjas…), su cruz de guía se quedó sin la salida (19:40) y el paso de La Buena Muerte, mezclado con el de al lado.
+// · Huelva, «El Llamador» 2026 (HUELVA 26.pdf): todas las hermandades, en tools/itinerarios/huelva-2026-llamador.json (30-nov), que se
+//   añaden abajo. El lector pegaba columnas en todas las páginas (la cabecera «CRUZ DE / GUÍA» va en dos renglones): mezclaba la
+//   cruz de guía y el paso, y a veces la columna de la hermandad vecina («Plaza San Salida Barrio Obrero Pedro»). Hasta el 30-nov
+//   solo iban a mano las cuatro del Jueves Santo (p. 26, 25-nov), con las mismas celdas que ahora (el paso de La Buena Muerte, «PASO
+//   VIRGEN», iba como «palio»). Los Judíos: su «Salida (20.30)» está
+//   en la fila de las 19:30 y las dos celdas siguientes van una franja por delante; la hora es la buena (cuadra con el palio, que
+//   sale 50 min después, pasa por la carrera oficial 55 min después y entra 60 min después). build.mjs reparte esas franjas por
+//   distancia (ver DECISIONS, 30-nov). Desde el 1-dic, las horas exactas de salida, carrera oficial y entrada son las del Consejo
+//   (abajo, huelva-2026-consejo.json).
 const A_MANO = {
-  'la-misericordia-huelva': { pdf: 'HUELVA 26.pdf', pagina: 26, tramos: {
-    'cruz de guía': [['20:00', 'Salida', '19:40'], ['20:30', 'Hernán Cortés'], ['21:00', 'C. OFICIAL', '20:45'], ['21:30', 'Plaza Monjas'], ['22:00', 'Plaza Constitución'], ['22:30', 'Sta. Ángela Cruz'], ['23:00', 'La Paz/Rábida'], ['23:30', 'Templo', '23:20']],
-    paso: [['20:00', 'Salida'], ['20:30', 'Rábida'], ['21:00', 'C. OFICIAL'], ['21:30', 'Plaza Constitución'], ['22:00', 'Berdigón'], ['22:30', 'Alonso Sánchez'], ['23:00', 'La Paz'], ['23:30', 'Rábida'], ['00:00', 'Templo', '23:40']],
-  } },
-  'la-buena-muerte-huelva': { pdf: 'HUELVA 26.pdf', pagina: 26, tramos: {
-    'cruz de guía': [['19:00', 'Salida', '19:20'], ['19:30', 'Plaza de las Monjas'], ['20:00', 'Pérez Carasa'], ['20:30', 'Rábida'], ['21:00', 'C. OFICIAL'], ['21:30', 'Espronceda'], ['22:00', 'Plaza Constitución'], ['22:30', 'Palos/Tres Agosto'], ['23:00', 'Templo', '23:15']],
-    palio: [['19:30', 'Salida', '19:50'], ['20:00', 'Pérez Carasa'], ['20:30', 'Murillo'], ['21:00', 'Hernán Cortés'], ['21:30', 'Bocas'], ['22:00', 'C. OFICIAL', '21:40'], ['22:30', 'Plaza de las Monjas'], ['23:00', 'Plaza Constitución'], ['23:30', 'Palos/Tres Agosto'], ['00:00', 'Templo']],
-  } },
-  //   Misma página: «ORACIÓN EN EL HUERTO» (Parroquia de la Concepción) salía en una sola columna con la cruz y el palio mezclados
-  //   («Mora Claros Salida», «Méndez Hernán Cortés Núñez») y la hora del palio (19:55) como salida; su cruz sale a las 19.10.
-  //   «JUDÍOS» (Parroquia de la Merced) no tenía itinerario. Su «Salida (20.30)» está en la fila de las 19:30 y las dos celdas
-  //   siguientes van una franja por delante; la hora es la buena: cuadra con el palio (sale 50 min después, pasa por la carrera
-  //   oficial 55 min después y entra 60 min después). Se copia tal cual; build.mjs no deja que el tiempo retroceda.
-  'vera-cruz-y-oracion-huelva': { pdf: 'HUELVA 26.pdf', pagina: 26, tramos: {
-    'cruz de guía': [['19:00', 'Salida', '19:10'], ['19:30', 'Mora Claros'], ['20:00', 'C. OFICIAL'], ['20:30', 'Plaza Constitución'], ['21:00', 'Alfonso XII'], ['21:30', 'Plaza Niña'], ['22:00', 'Rábida/Murillo'], ['22:30', 'Vázquez López'], ['23:00', 'Rico/Concepción'], ['23:30', 'Méndez Núñez'], ['00:00', 'Templo', '23:15']],
-    palio: [['19:30', 'Salida', '19:55'], ['20:00', 'José Nogales'], ['20:30', 'C. OFICIAL', '20:45'], ['21:00', 'Gran Vía'], ['21:30', 'Plaza Constitución'], ['22:00', 'Plaza Niña'], ['22:30', 'Rábida'], ['23:00', 'Vázquez López'], ['23:30', 'Hernán Cortés'], ['00:00', 'Rico'], ['00:30', 'Concepción'], ['01:00', 'Templo', '00:10']],
-  } },
-  'los-judios-la-merced-huelva': { pdf: 'HUELVA 26.pdf', pagina: 26, tramos: {
-    'cruz de guía': [['19:30', 'Salida', '20:30'], ['20:00', 'Paseo Independencia'], ['20:30', 'San José'], ['21:00', 'Isabel II'], ['21:30', 'José Nogales'], ['22:00', 'C. OFICIAL', '21:40'], ['22:30', 'Plaza Monjas'], ['23:00', 'Plaza Constitución'], ['23:30', 'Pérez Carasa'], ['00:00', 'Plaza Coto Mora'], ['00:30', 'Concepción'], ['01:00', 'Puerto'], ['01:30', 'Vázquez Limón'], ['02:00', 'Templo', '01:30']],
-    palio: [['21:00', 'Salida', '21:20'], ['21:30', 'Paseo Independencia'], ['22:00', 'Isabel II'], ['22:30', 'C. OFICIAL', '22:35'], ['23:00', 'Plaza Monjas'], ['23:30', 'Plaza Constitución'], ['00:00', 'Berdigón'], ['00:30', 'Gobernador Alonso'], ['01:00', 'Concepción'], ['01:30', 'San José'], ['02:00', 'Amado de Lázaro'], ['02:30', 'Plaza Merced'], ['03:00', 'Templo', '02:30']],
-  } },
   // · Sevilla, Sábado de Pasión, rejilla del Consejo (Itinerario SS Sevilla 2026 2.pdf), p. 2: la página tiene dos escalas de horas,
   //   la del Viernes de Dolores a la izquierda (de 17:30 a 2:00, 18 filas) y la del Sábado de Pasión a la derecha (de 15:00 a 1:30,
   //   22 filas más estrechas). El lector usó la de la izquierda para todo: las franjas del Sábado de Pasión iban de 2 h 30 min a 30 min
@@ -426,7 +411,43 @@ const A_MANO = {
   } },
 };
 // fuente de las columnas copiadas a mano que no son del PDF de la primera lectura («cgh»: la rejilla del Consejo de Sevilla)
-const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2] };
+// · Huelva: las horas, del Consejo (1-dic). El Consejo de Hermandades y Cofradías de Huelva publica su «Horario e Itinerario
+//   Oficial 2026» (huelva-2026-consejo.json): salida, entrada en la carrera oficial y entrada en el templo de la cruz de guía y del
+//   último paso. Es la fuente oficial: sus horas van en las celdas «Salida», «C. OFICIAL» y «Templo» de cada columna (la cruz de
+//   guía con las de la cruz; el palio o el paso, que es el último, con las del último paso), tanto si «El Llamador» solo da la fila
+//   de media hora como si da otra hora (cinco celdas: La Borriquita, La Sagrada Cena, El Cautivo y La Victoria). «El Llamador» se
+//   queda para las calles de cada media hora. Las celdas que contradicen el itinerario oficial («quitar») no pasan al plano.
+//   En «consejo» queda escrito, por hermandad, lo que cambia sobre «El Llamador».
+{
+  const J = JSON.parse(fs.readFileSync(path.join(DIR, 'huelva-2026-llamador.json'), 'utf8'));
+  const C = JSON.parse(fs.readFileSync(path.join(DIR, 'huelva-2026-consejo.json'), 'utf8'));
+  // [campo del Consejo, celda de «El Llamador», la última de la columna (la entrada) o la primera]
+  const CAMPOS = [['salida', /^Salida$/i, false], ['entrada_co', /^C\.\s*OFICIAL$/i, false], ['entrada', /^Templo$/i, true]];
+  for (const [slug, e] of Object.entries(J.hermandades)) {
+    const o = C.hermandades[slug];
+    if (!o) { console.warn('Huelva: sin horas del Consejo', slug); A_MANO[slug] = { pdf: J.pdf, pagina: e.pagina, tramos: e.tramos }; continue; }
+    const quitar = o.quitar || [], cambios = [], tramos = {};
+    for (const q of quitar) if (!(e.tramos[q.tramo] || []).some(([f, l]) => f === q.fila && l === q.lugar)) console.warn('Huelva: no encuentro la celda que se quita', slug, q.tramo, q.fila, q.lugar);
+    for (const [k, pts0] of Object.entries(e.tramos)) {
+      const pts = [];
+      for (const p of pts0) {
+        if (quitar.some((q) => q.tramo === k && q.fila === p[0] && q.lugar === p[1])) { cambios.push(`${k}: fuera «${p[1]}» (fila de las ${p[0]}), que no está en el itinerario oficial`); continue; }
+        pts.push([...p]);
+      }
+      const of = k === 'cruz de guía' ? o.cruz : o.ultimo;
+      for (const [campo, re, ultima] of CAMPOS) {
+        if (!of[campo]) continue;
+        const v = pts.filter((p) => re.test(p[1])), p = ultima ? v[v.length - 1] : v[0];
+        if (!p) { console.warn('Huelva: sin celda para la hora del Consejo', slug, k, campo); continue; }
+        if (p[2] !== of[campo]) cambios.push(`${k}, ${p[1]}: ${of[campo]} (El Llamador: ${p[2] ? p[2] : 'sin hora, fila de las ' + p[0]})`);
+        p[2] = of[campo];
+      }
+      tramos[k] = pts;
+    }
+    A_MANO[slug] = { pdf: J.pdf, pagina: e.pagina, tramos, fuente: 'consejo-huelva', horas_fuente: `${C.url} (p. ${o.pagina}: ${C.titulo})`, ...(cambios.length ? { consejo: cambios } : {}) };
+  }
+}
+const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2], 'consejo-huelva': 'Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio' };
 // Nómina de las vísperas de Sevilla (Consejo General de Hermandades y Cofradías, marzo de 2026), con la hora de salida y de entrada
 // de cada cofradía y su itinerario: es la fuente de «hora_fuente» de esas fichas en portal.json
 const NOMINA_VISPERAS = 'Horarios e itinerarios de las hermandades de penitencia que efectúan estación en los días previos a la Semana Santa (Consejo General de Hermandades y Cofradías de Sevilla, marzo de 2026): https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/nomina_previas.pdf';
@@ -565,8 +586,8 @@ for (const [slug, x] of Object.entries(A_MANO)) {
     if (i < 0 || pts[i].hora) { console.warn('A_MANO, nómina: no pongo', slug, k, lugar, hora); continue; }
     pts[i].hora = hora;
   }
-  const hf = x.nomina ? NOMINA_VISPERAS : e && e.horas_fuente;
-  out.hermandades[slug] = { ciudad: h.ciudad, dia: h.dia, fuente: x.fuente ? FUENTE_A_MANO[x.fuente] : e ? e.fuente : (FUENTES.find(([c]) => c === h.ciudad) || [])[2] || '', pdf: x.pdf, ...(hf ? { horas_fuente: hf } : {}), tramos, a_mano: `${x.pdf}, p. ${x.pagina}`, ...(x.pendiente ? { pendiente: x.pendiente } : {}) };
+  const hf = x.nomina ? NOMINA_VISPERAS : x.horas_fuente || (e && e.horas_fuente);
+  out.hermandades[slug] = { ciudad: h.ciudad, dia: h.dia, fuente: x.fuente ? FUENTE_A_MANO[x.fuente] : e ? e.fuente : (FUENTES.find(([c]) => c === h.ciudad) || [])[2] || '', pdf: x.pdf, ...(hf ? { horas_fuente: hf } : {}), tramos, a_mano: `${x.pdf}, p. ${x.pagina}`, ...(x.consejo ? { consejo: x.consejo } : {}), ...(x.pendiente ? { pendiente: x.pendiente } : {}) };
 }
 for (const [slug, e] of Object.entries(out.hermandades)) if (e.ciudad === 'granada') {
   if (PAG_GR[slug]) e.fuente = fuenteGR(slug); else console.warn('Granada sin página en la guía oficial:', slug);

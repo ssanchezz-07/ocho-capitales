@@ -496,6 +496,35 @@ caso('B7-18 Vera Cruz: «a qué hora sale» da la cruz oficial y el palio aparte
 caso('B6-35 «¿cómo llego a ver la Macarena?» es cofrade', motor(), '¿cómo llego a ver la Macarena?', noDice('lo mío son las cofradías'));
 caso('B6-34 «del Perchel»', motor(), 'hermandades del perchel', contiene('Perchel', 'Expiración'));
 caso('B6-10 la lista de la tarde sigue funcionando', motor(), '¿qué hermandades salen el Lunes Santo en Sevilla por la tarde?', contiene('por la tarde', 'San Gonzalo'));
+// 30-nov: erCuñao mira también la cruz de guía (y el otro paso) cuando el tramo principal no pasa por ese sitio; y La Buena Muerte de
+// Huelva va sin palio («PASO VIRGEN» en «El Llamador», p. 26). Horas de la p. 26: la cruz de Los Judíos, Puerto a la 01:00 (fila).
+console.log('— Tramos de la cruz de guía y del paso (30-nov)');
+{ const o = (CIU.huelva.r['los-judios-la-merced-huelva'] || {}).o || [], cz = (o.find((x) => x[0] === 'cruz de guía') || [, []])[1].find((x) => /^Puerto$/.test(x[1]));
+  // (revisión de datos del 1-dic, ronda 4) Puerto es del itinerario oficial del Consejo (p. 16: «…Alcalde Mora Claros, Puerto, San Jose…»):
+  // pasa toda la cofradía; la hora es la de la cruz de guía. Nunca «El palio no pasa por ahí», que ninguna fuente dice.
+  caso('T1 «¿Pasan los Judíos de Huelva por Puerto?»: sí, toda la cofradía (itinerario oficial); la cruz de guía hacia la ' + (cz ? cz[0] : '?'), motor(), '¿Pasan los Judíos de Huelva por Puerto?', y(() => (cz ? true : 'Puerto no está en la cruz de guía de los datos'), () => (cz && cz[3] === 1 ? true : 'Puerto no va marcado como del itinerario oficial'), contiene('itinerario oficial', 'pasan por Puerto', 'toda la cofradía', 'La cruz de guía pasa', cz ? cz[0] : '01:00', 'el programa no da a qué hora pasa el palio por ahí'), noDice('No veo', 'no pasa por ahí'))); }
+caso('T1b La Santa Cruz de Huelva y Mora Claros: toda la cofradía (el Consejo; el plano dibuja el paso por ahí), nunca «el paso no pasa por ahí»', motor(), '¿Pasa la Santa Cruz de Huelva por Mora Claros?', y(contiene('itinerario oficial', 'Mora Claros', 'toda la cofradía'), noDice('no pasa por ahí', 'No veo')));
+caso('T1c La Esperanza de Huelva y Hernán Cortés (Consejo: «…Gobernador Alonso, Hernán Cortés, Rascón…»)', motor(), '¿Pasa la Esperanza de Huelva por Hernán Cortés?', y(contiene('Hernán Cortés'), noDice('no pasa por ahí', 'No veo')));
+{ const mac = (CIU.sevilla && CIU.sevilla.r['la-macarena-sevilla'] || {}).o || [], cr = (mac.find((x) => x[0] === 'cruz de guía') || [, []])[1].find((x) => /rosario/i.test(x[1]));
+  caso('T1d sin itinerario oficial calle a calle (Sevilla): la hora es de la cruz de guía y no se niega el palio', motor(), '¿Pasa la Macarena de Sevilla por la Cuesta del Rosario?', cr ? y(contiene('la cruz de guía', 'Esa es la hora de la cruz de guía', 'el programa no da a qué hora pasa'), noDice('no pasa por ahí', 'toda la cofradía')) : noDice('no pasa por ahí')); }
+caso('T2 y por una calle de su palio sigue dando la hora del palio', motor(), '¿A qué hora pasan los Judíos de Huelva por Berdigón?', y(contiene('pasan por Berdigón', 'hora del palio'), noDice('la cruz de guía')));
+caso('T3 La Buena Muerte de Huelva: «el paso», sin palio', motor(), '¿Por dónde pasa la Buena Muerte de Huelva?', y(contiene('Son las horas del paso'), noDice('palio')));
+caso('T4 «¿qué cofradías pasan por Vázquez Limón en Huelva?» incluye la cruz de los Judíos, y no las de Vázquez López', motor(), '¿Qué cofradías pasan por Vázquez Limón en Huelva?', y(contiene('Por Vázquez Limón', 'Los Judíos', 'cruz de guía'), noDice('Vázquez López', 'La Buena Muerte', 'La Esperanza')));
+caso('T4b «¿Pasan los Judíos de Huelva por Vázquez Limón?»: Vázquez Limón (su cruz), no su Vázquez López', motor(), '¿Pasan los Judíos de Huelva por Vázquez Limón?', y(contiene('Vázquez Limón'), noDice('Vázquez López', 'no pasa por ahí')));
+caso('T4c «cuánto dura» La Santa Cruz de Huelva: las horas del Consejo cuadran (paso 5 min después de la cruz)', motor(), '¿Cuánto tiempo está en la calle la Santa Cruz de Huelva?', y(contiene('en la calle', 'la cruz de guía sale a las', 'se recoge a las', 'horario oficial'), noDice('no cuadran', 'estimación')));
+caso('T4d «cuánto dura» El Calvario de Huelva: el palio sale a las 21:25 y la cruz entra en la carrera a las 21:20; cuadra', motor(), '¿Cuánto tiempo está en la calle el Calvario de Huelva?', y(contiene('en la calle', 'la cruz de guía sale a las', 'se recoge a las'), noDice('no cuadran', 'estimación')));
+
+console.log('— Huelva con las horas del Consejo; la salida del paso no es la de la cofradía (1-dic)');
+caso('T5 El Cautivo de Huelva sale a las 15:30 (su cruz de guía, Consejo), no a las 16:10 (el palio)', motor(), '¿A qué hora sale el Cautivo de Huelva?', y(contiene('sale el Lunes Santo a las 15:30', 'El palio sale a las 16:10', 'horario oficial'), noDice('estimación', 'aún no la tengo')));
+caso('T6 La Victoria de Huelva: el palio sale a las 17:05 (Consejo), sin «hacia» ni «estimación»', motor(), '¿A qué hora sale la Victoria de Huelva?', y(contiene('El palio sale a las 17:05'), noDice('hacia las 17', 'estimación', '17:15')));
+caso('T7 «¿Por dónde pasa Vera Cruz y Oración de Huelva?»: ninguna hora aproximada va detrás de la entrada (00:10)', motor(), '¿Por dónde pasa Vera Cruz y Oración de Huelva?', y(contiene('Templo', '00:10'), noDice('≈ 00:30')));
+// sin la hora de la cruz de guía, la salida del palio no se da como la de la hermandad (con unos datos donde falta, como el 30-nov)
+{
+  const D2 = JSON.parse(JSON.stringify(D)), h2 = D2.hermandades.find((x) => x.s === 'el-cautivo-huelva');
+  if (h2) { delete h2.h; delete h2.hc; delete h2.lc; }
+  const m2 = crearMotor(D2, { base: '/', azar: (l) => l[0], hoy: (mas) => { const d = new Date(FUERA + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + (mas || 0)); return d.toISOString().slice(0, 10); }, horaAhora: () => 18 });
+  caso('T8 sin hora de la cruz de guía, «el palio sale a las…», no «el Cautivo sale a las 16:10»', m2, '¿A qué hora sale el Cautivo de Huelva?', y(() => (h2 && h2.rk === 'palio' ? true : 'el Cautivo no trae rk «palio» en los datos'), contiene('La hora de salida de la cruz de guía aún no la tengo', 'El palio sale a las 16:10'), noDice('Lunes Santo a las 16:10', 'hacia las 16:10 desde')));
+}
 
 console.log(`\n${ok} correctas, ${mal} fallidas (de ${ok + mal})` + (omit ? `; ${omit} omitida${omit > 1 ? 's' : ''} por la fecha.` : '.'));
 process.exit(mal ? 1 : 0);
