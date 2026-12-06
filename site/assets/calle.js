@@ -609,7 +609,8 @@
     var dest = oficiales[Math.min(1, oficiales.length - 1)] || pts[pts.length - 1];
     var acc = document.createElement('div'); acc.className = 'oc-calle-acc';
     [['Cómo llegar · Google Maps', enlaceMapa(dest[0], dest[1], false)], ['Apple Maps', enlaceMapa(dest[0], dest[1], true)]].forEach(function (x, i) { var a = document.createElement('a'); a.className = 'oc-btn' + (i ? ' is-quiet' : ''); a.href = x[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x[0]; acc.appendChild(a); });
-    var f = document.createElement('a'); f.className = 'oc-btn is-quiet'; f.href = (window.OC_BASE || '/') + 'hermandad/' + h.s + '/'; f.textContent = 'Ver la hermandad'; acc.appendChild(f);
+    // una hermandad sin ficha en el portal (de gloria, por ejemplo) no lleva el enlace: daría una página que no existe
+    if (!(x && x.sf)) { var f = document.createElement('a'); f.className = 'oc-btn is-quiet'; f.href = (window.OC_BASE || '/') + 'hermandad/' + h.s + '/'; f.textContent = 'Ver la hermandad'; acc.appendChild(f); }
     c.appendChild(acc);
     if (x) {
       // itinerario completo, tal cual el cartel: solo las horas oficiales

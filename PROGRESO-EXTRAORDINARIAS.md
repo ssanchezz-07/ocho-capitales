@@ -29,8 +29,9 @@ _Órdenes: `EQUIPO/ORDEN-rutas.md` (rutas-malaga · 2). Solo con fuente. Con iti
 - **Cádiz, Huelva y Jaén:** nada en el periodo. Lo de septiembre y octubre ya pasó, y lo de 2027 cae después de la Cuaresma.
 
 ## Pendientes
-- **oc-portada:**
-  - Mostrar en el plano las salidas con una sola hora: recorrido y salida, sin posición del cortejo.
-  - Mostrar las de hermandades sin ficha (el Amparo; nombre en `nombre_hermandad`).
+- **oc-portada (hecho, 6-dic, comprobado con una salida de prueba en una copia):**
+  - Salidas con una sola hora: salen en el plano, la portada y el menú. La posición del cortejo se estima con el paso medio de las cofradías de la ciudad, y la ficha dice que es una estimación. En la portada, mientras está en la calle: «salió a las …».
+  - Hermandades sin ficha: salen con su `nombre_hermandad`, y la ficha del plano ya no enlaza a «Ver la hermandad» (daba una página que no existe).
+  - El Amparo, la Santa Cena y el Santo Traslado ya están celebrados: no salen.
 - **Volver a mirar en noviembre:** los itinerarios de Rosario del Mar, San Esteban y Kerygma.
 - **Con un solo tramo:** el Amparo, la Santa Cena y el Santo Traslado. La fuente no separa ida y regreso.
