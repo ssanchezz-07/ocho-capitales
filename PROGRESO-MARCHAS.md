@@ -1,6 +1,11 @@
 # Progreso · marchas (sesión especializada, desde 2026-10-25)
 
-## RETOMAR AQUÍ (2026-11-04 · bandas con dos fichas hechas; en marcha por orden de Pablo: «quitar duplicidades YA»)
+## Estado a 6-dic-2026 (comprobado contra main)
+- **Ya está en main y no espera ningún sí:** bandas con dos fichas (`tools/sources/bandas-unidas.json`: 29 unidas, 9 distintas; 206 bandas en portal.json) y duplicados bloque 1 (70 fichas con `versiones`). Lo que sigue de los puntos 0 y A es historia.
+- **Hecho el 6-dic:** las hermandades ya se enlazan con la banda de su pueblo (la localidad entre paréntesis de la guía, `_bandKeys` en `build-data.js`). Corregidas 6 fichas: Humildad y Paciencia (Rota y Arriate), Columna y Borriquita (Cádiz), Cautivo, Esperanza y Nazareno (Huelva).
+- **Sigue abierto:** B (repertorios de YouTube, sin commit, en un PC), C (34 probables duplicados y 17 sin compositor), D (datos de Pablo de «Jesús Lacerado» y «Siervos de tu Humildad») y las observaciones menores del auditor.
+
+## (Antiguo) RETOMAR AQUÍ (2026-11-04 · bandas con dos fichas hechas; en marcha por orden de Pablo: «quitar duplicidades YA»)
 Rama `marchas-campana` (worktree `.claude/worktrees/marchas-campana`), rebasada sobre origin/main `2a368d4`. **No hay nada subido de los bloques 0 y A.** Se suben juntos.
 
 **0. Bandas con dos fichas: hecho, auditado (auditor-datos: APTO tras quitar Cruz del Humilladero) y en commit (`f1c507f`, `5744ec2`); falta el sí de Pablo.**
