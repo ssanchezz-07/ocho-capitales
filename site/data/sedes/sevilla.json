@@ -1,7 +1,7 @@
 {
  "capital": "sevilla",
  "nombre": "Sevilla",
- "actualizado": "2026-11-30",
+ "actualizado": "2026-12-06",
  "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas, punto?, punto_entrada?, salida_por?, entrada_por?} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «salida» {anio, nombre, lat, lon, osm, punto?, punto_entrada?, salida_por?, entrada_por?, fuente, motivo} (punto y lo demás, como en «templo»: los usa geocodificar.mjs para el dibujo, no el plano): el templo del que salió la cofradía ese año, si no fue su sede (el plano de ese año sale y entra ahí; el de fuera de temporada sigue en la sede); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "la-borriquita-sevilla": {
@@ -130,7 +130,12 @@
     "osm": "way/117010401",
     "nombre_osm": "Parroquia San Ignacio de Loyola",
     "fuente": "https://jesuscautivoyrescatado.com/hermandad/historia/",
-    "fuente_coordenadas": "OpenStreetMap way 117010401 («Parroquia San Ignacio de Loyola»): media de 13 vértices, Polígono San Pablo"
+    "fuente_coordenadas": "OpenStreetMap way 117010401 («Parroquia San Ignacio de Loyola»): media de 13 vértices, Polígono San Pablo",
+    "punto": [
+     37.3990684,
+     -5.9583169
+    ],
+    "fuente_punto": "Su web (jesuscautivoyrescatado.com/cofradia/estacion-de-penitencia/): «Parroquia de San Ignacio de Loyola, Virgen del Rosario, Avda. de Pedro Romero…» y, a la vuelta, «…Avda. de Pedro Romero, Virgen del Rosario»; la rejilla del Consejo de 2026 pone la salida de la cruz en Pedro Romero («Salida-P.Romero»). La calle «Virgen del Rosario» no tiene nombre en OSM ni en Google Maps: es la peatonal del lado norte de la parroquia (OSM way 1155299130), la única que la une con Pedro Romero (Google Maps da la parroquia en Av. de Pedro Romero 12). El nodo es el vértice de esa peatonal junto a la parroquia (a 9 m de su borde), y la peatonal entra en la red como unión (uniones-osm-sevilla.json). No se le pone nombre (6-dic)"
    },
    "casa_hermandad": null
   },

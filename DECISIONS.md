@@ -1,5 +1,25 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-06 · Sevilla: la cruz de Pasión y Muerte da la vuelta por Prosperidad, Trabajo y Febo, y San Pablo sale por la peatonal de Virgen del Rosario (Pablo: «Todo investigar y hacer»)
+Dos de los pendientes del plano de Sevilla del 30-nov (entrada del 30-nov «Sevilla: lo que quedaba del plano (paso 2)»: «Probado y descartado» en Pasión y Muerte y «3. San Pablo: no entra»). Rama `claude/project-thread-kum0h8`, sobre 6c113f7 de main.
+- **Fuentes:**
+  - **Pasión y Muerte:** la Nómina de vísperas de 2026 del Consejo. La cofradía entera va «Evangelista, Prosperidad, Trabajo, Febo…»; no hay un itinerario aparte para la cruz de guía. Así que la cruz da la misma vuelta que el paso.
+  - **San Pablo:** su web (jesuscautivoyrescatado.com/cofradia/estacion-de-penitencia/): «Parroquia de San Ignacio de Loyola, Virgen del Rosario, Avda. de Pedro Romero…» y, a la vuelta, «…Avda. de Pedro Romero, Virgen del Rosario». La rejilla del Consejo de 2026 pone la salida de la cruz en Pedro Romero («Salida-P.Romero»). Google Maps da la parroquia en Av. de Pedro Romero 12. La calle no tiene nombre en Google ni en OSM: es la peatonal del lado norte de la parroquia (vía 1155299130), la única que la une con Pedro Romero. No se le pone nombre.
+- **Qué cambia en el código** (commit 8161a8f):
+  - `geocodificar.mjs`, LUGARES_HERMANDAD: «Febo» (cruz, 21:00) en el cruce con Evangelista, llegando por el cruce de Prosperidad con Trabajo y el de Trabajo con Febo.
+  - `uniones-osm-sevilla.json`: entra la peatonal (vía 1155299130, API de OSM del 6-dic, versión 1 del 18-03-2023), como unión, nunca como calle.
+  - `rutas/sedes-sevilla-correcciones.json`: San Pablo tiene «punto» en el vértice de esa peatonal junto a la parroquia (a 9 m de su borde), con su fuente.
+- **Regenerado** con la caché de OSM del 27-nov (`osm-sevilla.json`, 6.459.292 bytes, y `sitios-sevilla.json`; no van a git), sin descargar nada: `rutas/sedes.mjs`, `geocodificar.mjs` y `enrutar.mjs` para Sevilla.
+  - **Comprobación previa:** la misma cadena sobre 6c113f7, sin los cambios, solo cambia las extraordinarias (entraba el Amparo, una gloria, que no se sube) y la fecha de `sedes/sevilla.json`. Ninguna hermandad.
+  - **Con los cambios**, frente a 6c113f7, solo cambian la cruz de guía de Pasión y Muerte y los dos tramos de San Pablo (cruz de guía y palio). Las extraordinarias se dejan como en main (vacías). En `sedes/sevilla.json` cambian la fecha y el «punto» de San Pablo.
+- **Efecto** (medido con un script de la sesión que no va al repositorio. «Fuera de las calles»: los metros del dibujo a más de 6 m de cualquier vía de la caché, de las uniones o de los ENLACES; entre paréntesis, con la caché sola, sin las uniones. «Espolón»: el dibujo vuelve sobre sí mismo):
+  - **Pasión y Muerte, cruz de guía:** de 2.203 a 2.559 m. Entre «Prosperidad» y «Febo» va por Prosperidad (155 m), Trabajo (232 m) y Febo (190 m): 588 m, donde antes iba por Evangelista (232 m). Fuera de las calles, 0 m antes y después. Sin espolones. Es un rodeo por el criterio del plano (588 m entre dos puntos a 232 m en recta), pero es el recorrido oficial. El paso no cambia (2.519 m).
+  - **San Pablo, cruz de guía:** de 10.446 a 10.466 m; fuera de las calles, de 1.036 a 919 m (de 1.036 a 969 con la caché sola).
+  - **San Pablo, palio:** de 10.286 a 10.306 m; fuera de las calles, de 931 a 814 m (de 931 a 864 con la caché sola).
+  - En los dos tramos de San Pablo, la salida va de la parroquia por la peatonal (31 m) a Pedro Romero, y la entrada vuelve igual. Antes eran 59 m en recta por dentro de la manzana. Ningún espolón de 20 m o más ni rodeo nuevo: los que ya tenía (20 m en la cruz; 54 y 20 m en el palio) son de la mitad del recorrido, que no cambia.
+  - **El plano de fondo** (`site/data/planos/sevilla.json`) no se regenera. `plano.mjs` necesita `cache/fondo-sevilla.json`, que no está en este PC, y sin él el fondo perdería detalle. No hace falta: la peatonal ya está dibujada en el fondo publicado (sus cuatro vértices, a menos de 0,5 m de una de sus líneas), y Prosperidad, Trabajo y Febo son calles con nombre.
+- **Queda para Pablo:** la hora del palio de Padre Pío sigue sin fuente oficial. Ni su web (hermandadpadrepio.com) ni el Consejo la publican.
+
 ## 2026-12-01 · «En la calle» fuera de Semana Santa: el plano de las sedes, opción A con retoques (Pablo: «A, con los retoques (lo recomiendo). Esta»)
 Pablo, con una captura de la app: «En esta seccion hay como mucha informacion y la forma en la que se muestra puede liar al que lo ve». Eligió la opción A con retoques (especificación en `EQUIPO/REDISENO-PLANO-SEDES.md` de la carpeta del equipo; manda sobre la maqueta). Rama `plano-sedes-1dic`.
 **Elegido**
