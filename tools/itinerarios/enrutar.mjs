@@ -20,6 +20,16 @@ import { ENLACES, uniones } from './enlaces.mjs';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(DIR, '..', '..');
 const ANDABLE = /^(primary|secondary|tertiary|residential|pedestrian|living_street|unclassified|footway|steps|service|road|path|cycleway|trunk)(_link)?$/;
+// Vías que OSM tiene «en obras» (highway=construction) por las que se sabe que pasaron las cofradías de 2026, y que entran en el grafo como
+// cualquier calle. Solo estas, por su id: las demás vías en obras siguen fuera. Huelva (6-dic): Calle Carmen (ways 487138335 y 83016268) y el
+// trozo de Tendaleras que llega a ella (way 1547658905), en obras en OSM por la urbanización del antiguo Mercado del Carmen. El Calvario pasó
+// por ellas el Lunes Santo de 2026: el itinerario oficial del Consejo («Templo, Jesús del Calvario, Tendaleras, Carmen, Avenida Portugal,
+// Béjar, Gravina, Placeta, Carrera Oficial…», https://consejohermandadeshuelva.es/horarios-e-itinerarios-del-lunes-santo-2026/) y la crónica
+// de Huelva Buenas Noticias del 30-mar-2026 («transita por calles como Tendaleras, Carmen o Béjar»,
+// https://huelvabuenasnoticias.com/2026/03/30/el-calvario-que-exhala-esperanza-silencia-las-calles-de-huelva/). Sin ellas, su salida daba
+// la vuelta por Luca de Tena, Rascón y Las Bocas (un rodeo de 497 m para una recta de 199). El trozo sin nombre que une Tendaleras con
+// esa esquina (way 1547660991, también en obras) va en uniones-osm-huelva.json.
+const OBRAS_ANDABLES = { huelva: new Set([487138335, 83016268, 1547658905]) };
 const solo = process.argv[2];
 // Ciudades donde un rodeo (camino de más de 300 m y más del doble de la recta) que sale de un punto «estimado» o llega a él se deja
 // en recta: el punto no es de una calle conocida, y el camino por calles hasta él sería inventado. Huelva (1-dic): los siete rodeos
@@ -130,7 +140,8 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'site', 'data', 'recorridos'))) {
     const t = e.tags || {};
     const nms = [t.name, t.alt_name, t.old_name, t.official_name].filter(Boolean).flatMap((x) => String(x).split(';')).map(nucleoN).filter(Boolean);
     if (nms.length > 1) for (const n of nms) { if (!otrosNombres.has(n)) otrosNombres.set(n, new Set()); for (const m of nms) if (m !== n) otrosNombres.get(n).add(m); }
-    if (!e.geometry || !(ANDABLE.test(t.highway || '') || t.place === 'square')) continue;
+    const obraAndable = t.highway === 'construction' && OBRAS_ANDABLES[ciudad] && OBRAS_ANDABLES[ciudad].has(e.id);
+    if (!e.geometry || !(ANDABLE.test(t.highway || '') || t.place === 'square' || obraAndable)) continue;
     if (t.access === 'private' || t.foot === 'no') continue;
     let prev = -1; const nm = nid(t.name);
     for (const g of e.geometry) {
