@@ -1,8 +1,8 @@
 {
  "capital": "jaen",
  "nombre": "Jaén",
- "actualizado": "2026-10-26",
- "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
+ "actualizado": "2026-12-01",
+ "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas, punto?, punto_entrada?, salida_por?, entrada_por?} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «salida» {anio, nombre, lat, lon, osm, punto?, punto_entrada?, salida_por?, entrada_por?, fuente, motivo} (punto y lo demás, como en «templo»: los usa geocodificar.mjs para el dibujo, no el plano): el templo del que salió la cofradía ese año, si no fue su sede (el plano de ese año sale y entra ahí; el de fuera de temporada sigue en la sede); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "la-borriquilla-jaen": {
    "nombre": "La Borriquilla",
@@ -258,7 +258,12 @@
     "osm": "way/960001635",
     "nombre_osm": "Basílica Menor de San Ildefonso",
     "fuente": "https://web.archive.org/web/20260124045627/https://cofradiasjaen.org/resucitado/",
-    "fuente_coordenadas": "OpenStreetMap way 960001635"
+    "fuente_coordenadas": "OpenStreetMap way 960001635",
+    "punto_entrada": [
+     37.7666679,
+     -3.7869898
+    ],
+    "fuente_punto": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026 (JAEN 26.pdf, p. 43): el palio entra por Hurtado («Hurtado (14:50)» y «ENTRADA TEMPLO (15:15)»). El nodo es el extremo de la calle Hurtado (OSM way 99738756) junto a la basílica, donde se cruza con Ignacio Figueroa: a 14 m del edificio y a 45 m de su centro. Sin él, la entrada se pegaba al nodo de la red más cercano al centro del edificio, el final sin salida de Reja de la Capilla, al norte, y el dibujo daba la vuelta a la basílica (552 m desde Hurtado, con 258 en recta). La salida no cambia: sigue en el centro del edificio."
    },
    "casa_hermandad": null
   }

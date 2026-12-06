@@ -8505,97 +8505,101 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "paso": [
+    "cruz de guía": [
      {
-      "fila": "19:00",
+      "fila": "10:00",
       "lugar": "SALIDA"
      },
      {
-      "fila": "19:30",
+      "fila": "10:30",
       "lugar": "Chinchilla"
      },
      {
-      "fila": "20:00",
+      "fila": "11:00",
       "lugar": "Virgen Capilla"
      },
      {
-      "fila": "20:30",
+      "fila": "11:30",
       "lugar": "Roldán y Marín"
      },
      {
-      "fila": "20:30",
+      "fila": "11:30",
       "lugar": "(Venia)"
      },
      {
-      "fila": "21:00",
+      "fila": "12:00",
       "lugar": "Bernabé Soriano",
       "hora": "11:55"
      },
      {
-      "fila": "21:30",
+      "fila": "12:30",
       "lugar": "Campanas"
      },
      {
-      "fila": "22:00",
+      "fila": "13:00",
       "lugar": "Maestra",
       "hora": "12:50"
      },
      {
-      "fila": "22:30",
+      "fila": "13:30",
       "lugar": "Cerón"
      },
      {
-      "fila": "23:00",
+      "fila": "14:00",
       "lugar": "Pz. S. Francisco"
      },
      {
-      "fila": "23:30",
+      "fila": "14:30",
       "lugar": "ENTRADA TEMPLO"
      }
     ],
     "palio": [
      {
-      "fila": "19:30",
+      "fila": "10:30",
       "lugar": "SALIDA"
      },
      {
-      "fila": "20:00",
+      "fila": "11:00",
       "lugar": "Melchor Cobo"
      },
      {
-      "fila": "20:30",
-      "lugar": "Cuatro Torres"
+      "fila": "11:30",
+      "lugar": "Cuatro Torres / Constitución"
      },
      {
-      "fila": "21:00",
+      "fila": "12:00",
       "lugar": "Roldán y Marín",
       "hora": "12:15"
      },
      {
-      "fila": "22:00",
+      "fila": "12:30",
+      "lugar": "Pza. Constitución"
+     },
+     {
+      "fila": "13:00",
       "lugar": "Bernabé Soriano",
       "hora": "12:40"
      },
      {
-      "fila": "22:30",
+      "fila": "13:30",
       "lugar": "Maestra"
      },
      {
-      "fila": "23:00",
+      "fila": "14:00",
       "lugar": "Colón"
      },
      {
-      "fila": "23:30",
-      "lugar": "Pza. S."
+      "fila": "14:30",
+      "lugar": "Pza. S. Francisco"
      },
      {
-      "fila": "00:00",
+      "fila": "15:00",
       "lugar": "Hurtado",
       "hora": "14:50"
      },
      {
-      "fila": "00:30",
-      "lugar": "TEMPLO",
+      "fila": "15:30",
+      "lugar": "ENTRADA TEMPLO",
       "hora": "15:15"
      }
     ]
