@@ -57,7 +57,9 @@ Pablo, con una captura de la app: «En esta seccion hay como mucha informacion y
 - **No repetido en esta ronda** (lo comprobado el 1-dic con el primer envío no se da por bueno hasta volver a pasarlo): WebKit, los gestos con toques de verdad (arrastrar la hoja, lista, pellizco), «reducir movimiento», el plano de Semana Santa con `?reloj=` y la comparación página a página con lo publicado.
 - Red de seguridad (`tools/red-seguridad.sh`): ver el commit de esta revisión (0).
 
-**Revisión independiente (6-dic): APTO** con menores. Arreglados antes de publicar (Pablo: «Pulir detalles y publicar»): sin JavaScript la hoja ya no baja 5.400 px (`translate:none` en el `<noscript>`); el botón de la hoja se llama «Ver lista de hermandades» / «Ocultar lista de hermandades», como lo que se ve (WCAG 2.5.3); la fecha corta lleva espacios irrompibles («21 mar 2027» no se parte). Quedan: «Cómo leer el plano» y el selector tapan la atribución mientras están abiertos a 375×667; arrastrar la hoja con el ratón; la cuenta atrás no llega a «Mañana»/«Hoy» (pregunta a Pablo); WebKit e iPhone sin probar.
+**Cuenta atrás (Pablo, 6-dic: «Po claro»):** cuenta hasta el Viernes de Dolores (`TEMPORADA.desde`, 19-mar-2027), el día que vuelven los recorridos, con «Los recorridos vuelven el Viernes de Dolores». Contando hasta el Domingo de Ramos no llegaba nunca a «Mañana».
+
+**Revisión independiente (6-dic): APTO** con menores. Arreglados antes de publicar (Pablo: «Pulir detalles y publicar»): sin JavaScript la hoja ya no baja 5.400 px (`translate:none` en el `<noscript>`); el botón de la hoja se llama «Ver lista de hermandades» / «Ocultar lista de hermandades», como lo que se ve (WCAG 2.5.3); la fecha corta lleva espacios irrompibles («21 mar 2027» no se parte). Quedan: «Cómo leer el plano» y el selector tapan la atribución mientras están abiertos a 375×667; arrastrar la hoja con el ratón;  WebKit e iPhone sin probar.
 
 **Pendiente de confirmar**
 - «Los recorridos vuelven el Domingo de Ramos» es el texto de la especificación, pero la web enseña los recorridos desde el Viernes de Dolores (`temporada.json`, 19-mar-2027).

@@ -2662,12 +2662,12 @@ function pageSedes(c, datos, ex, ss) {
   // las que aún no tienen su sede comprobada, al final, con su nota y un enlace a su ficha
   const sinUbicar = Object.values(HERM).filter((h) => h.ciudad === c.slug && !enPlano.has(h.slug)).map((h) => { const im = h.imagen; return { s: h.slug, n: h.nombre, sede: h.sede || '', img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), f: im && im.local && im.foco ? im.foco : '' }; }).sort(porNombre);
   const filasSin = sinUbicar.map((h) => `<li><a class="oc-sd-fila is-sin" href="${u('hermandad/' + h.s + '/')}" data-q="${esc(norm(h.n + ' ' + h.sede))}">${med(h.img, h.f)}<span class="oc-sd-fila-t"><strong>${esc(h.n)}</strong><span>${h.sede ? esc(h.sede) + ' · ' : ''}<em>Aún sin ubicar en el plano</em></span></span>${flecha}</a></li>`).join('');
-  // cuenta atrás al Domingo de Ramos (sedes.js la corrige con la fecha de Madrid de quien la mira; «mañana» y «hoy» al final)
-  const N = madridNow(), ramos = TEMPORADA.ramos, [ry, rm, rd] = ramos.split('-').map(Number), msR = Date.UTC(ry, rm - 1, rd);
+  // cuenta atrás al Viernes de Dolores, el día que vuelven los recorridos (TEMPORADA.desde; Pablo, 6-dic) (sedes.js la corrige con la fecha de Madrid de quien la mira; «mañana» y «hoy» al final)
+  const N = madridNow(), ramos = TEMPORADA.ramos, vuelven = TEMPORADA.desde, [ry, rm, rd] = vuelven.split('-').map(Number), msR = Date.UTC(ry, rm - 1, rd);
   const faltanDias = Math.max(0, Math.round((msR - Date.UTC(N.y, N.m - 1, N.d)) / 864e5));
   const numero = faltanDias > 1 ? String(faltanDias) : faltanDias === 1 ? 'Mañana' : 'Hoy', unidad = faltanDias > 1 ? 'días' : '';
   const fechaR = fmtDay(msR, { day: 'numeric', month: 'long', year: 'numeric' }), fechaRc = fmtDay(msR, { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '').replace(/ /g, '\u00a0');
-  const corta = (faltanDias > 1 ? `${faltanDias} días` : numero) + ` · Domingo de Ramos, ${fechaRc}`;
+  const corta = (faltanDias > 1 ? `${faltanDias} días` : numero) + ` · Viernes de Dolores, ${fechaRc}`;
   const cifra = sedes.length ? `${sedes.length === 1 ? '1 hermandad' : sedes.length + ' hermandades'} en el plano` : 'Aún no hay sedes con ubicación comprobada';
   const cifra2 = faltan && sedes.length ? (faltan === 1 ? '1 aún sin ubicar' : faltan + ' aún sin ubicar') : '';
   // salida extraordinaria anunciada: una fila en oro por cada una (sedes.js quita las que ya han pasado); si no hay, no se dice nada
@@ -2697,7 +2697,7 @@ function pageSedes(c, datos, ex, ss) {
       <span class="oc-sd-asa" aria-hidden="true"></span>
       ${extras ? `<div class="oc-sd-extras">${extras}</div>` : ''}
       <div class="oc-sd-cab">
-        <p class="oc-sd-cuenta" data-sd-cuenta data-ramos="${ramos}"><span class="oc-sd-dias"><b data-sd-num>${numero}</b><small data-sd-uni${unidad ? '' : ' hidden'}>días</small></span><span class="oc-sd-vuelven"><strong>Los recorridos vuelven el Domingo de Ramos</strong><span>${esc(fechaR)}</span></span><span class="oc-sd-corta" data-sd-corta>${esc(corta)}</span></p>
+        <p class="oc-sd-cuenta" data-sd-cuenta data-ramos="${vuelven}"><span class="oc-sd-dias"><b data-sd-num>${numero}</b><small data-sd-uni${unidad ? '' : ' hidden'}>días</small></span><span class="oc-sd-vuelven"><strong>Los recorridos vuelven el Viernes de Dolores</strong><span>${esc(fechaR)}</span></span><span class="oc-sd-corta" data-sd-corta>${esc(corta)}</span></p>
         <p class="oc-sd-cifras"><span class="oc-sd-cifra">${cifra}</span>${cifra2 ? `<span class="oc-sd-faltan"><span class="oc-sd-punto"> · </span>${cifra2}</span>` : ''}</p>
         <span class="oc-sd-ver" aria-hidden="true"><span data-sd-ver>Ver lista</span><svg viewBox="0 0 12 8" focusable="false"><path d="M1.5 6.2 6 1.8l4.5 4.4"/></svg></span>
         <button class="oc-sd-abrir" type="button" data-sd-abrir aria-expanded="false" aria-controls="sd-cuerpo"><span class="oc-sr" data-sd-ver-sr>Ver lista de hermandades</span></button>
