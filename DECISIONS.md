@@ -1,5 +1,48 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-06 · Huelva, plano: revisión con Google Maps (casos a-i) y arreglos de El Prado, El Calvario, La Salud y la vuelta de El Perdón (Pablo: «Arcipreste» y «San Bartolomé»; rama `claude/project-thread-xa4wqp`, PR 11)
+- **Qué se pedía**: Pablo, 6-dic: «verificar recorridos usando google maps y así no se falla en nada nunca». Se miró en Google Maps (sin iniciar sesión) cada duda que quedaba de la ronda 4 y se compararon las distancias a pie de Google con las del dibujo. Google solo sirve para comprobar: ningún dato suyo pasa a la web. Las coordenadas nuevas son del Catastro o de OpenStreetMap. Capturas en la carpeta de trabajo (`capturas-gmaps/`, fuera del repositorio).
+- **Revisión, caso a caso**:
+  - **a) De la carrera oficial a Palos**: Arcipreste Manuel González García existe y une la Plaza de la Constitución con Palos. Google da 90 m, igual que el dibujo. Por Gran Vía, San Salvador y Fernando el Católico, como dice el Consejo, da 450 m. **Pablo: «Arcipreste»**: se queda como está (26 tramos de 13 hermandades).
+  - **b) Plaza Rogelio Buendía** (El Resucitado, 11:45): según Google está a 293 m del templo de El Resucitado y a 2,1 km a pie de la Plaza de la Merced. El punto de la Merced del dibujo está a 17 m de la plaza de Google, y la plaza toca Vázquez Limón. APTO: se queda la celda de «El Llamador». En el PDF, «rogelio_buendia» parece el título de una columna de horas, no un sitio del itinerario.
+  - **c) Paseo de la Independencia y San José** (Los Judíos, palio): en Google son una sola calle. San José llega a Amado de Lázaro, y ahí empieza el Paseo de la Independencia («P.º Independencia, 1» es la esquina). De San José a Amado de Lázaro, Google da 280 m «por C. San José» y el dibujo 275. APTO: los 125 m que OSM llama Independencia son San José.
+  - **d) Callejón del Santo Entierro**: Google no lo tiene. Tiene el «Cjón. San Andrés», al norte de la ermita, igual que OSM. Sin comprobar: se deja como estaba.
+  - **e) Tres de Agosto y la Plaza de Quintero Báez**: en Google, Tres de Agosto acaba en Palos, a unos 40 m de la plaza. De la plaza a la Plaza de las Monjas, Google da 260 m «por C. Tres de Agosto» y el dibujo 262. APTO.
+  - **f) El Perdón**: Google no tiene ninguna «Avenida Virgen de los Dolores». De la parroquia (Pl. del Cristo del Perdón 4) a Manuel Siurot, Google da 450 m por la Avenida de Diego Morón y el dibujo 421. El punto del santuario está en Obispo García Lahiguera, y Google lo da como el santuario. En la vuelta, San Bartolomé de la Torre llega a Diego Morón: son 500 m, y el dibujo iba por Río de la Plata y Nicaragua (485 m). **Pablo: «San Bartolomé»** (arreglo abajo).
+  - **g) La Fuente**: a la ida ya no se baja por La Fuente. De San Pedro a Puerto por Daoiz y el Paseo de Santa Fe, Google da 300 m y el dibujo 276. A la vuelta se pasa por La Fuente porque lo dice el Consejo. APTO.
+  - **h) La Salud**: Google sí tiene la parroquia de San Francisco de Asís (C. Río Guadalquivir 9). La salida estimada caía a 84 m y la entrada a 56 m. NO APTO (arreglo abajo).
+  - **i) El Calvario y El Prado**: NO APTO. Google pone la capilla del Calvario en la calle Jesús del Calvario, a 151 m del templo estimado (la punta de Luca de Tena que da a Rascón). La capilla del Prado (C. Costa Rica 6) estaba a 15 m de la salida estimada, pero a 177 m de la entrada (la punta oeste de Escacena del Campo). Calle Carmen: Google la trata como calle normal (160 m por Tendaleras y Carmen hasta la Avenida de Portugal), pero no enseña obras. Hasta confirmarlo, sigue «en obras», como en OSM, sin cambios. Cabezas Rubias: la vuelta a la manzana del Consejo mide en Google unos 950 m; se queda por Cabezas Rubias.
+- **Elegido** (`rutas/sedes-huelva-correcciones.json`, `geocodificar.mjs` `LUGARES_HERMANDAD`, `huelva-2026-consejo.json` «quitar»):
+  - **La Salud, templo**: Parroquia de San Francisco de Asís. Sus coordenadas son las de la parcela del Catastro 4057106PB8245N («CL RIO GUADALQUIVIR 9», uso religioso, 358 m²). Sale y entra por la esquina de Río Guadalquivir con Río Turia, el nodo más cercano (a 14 m). OSM no tiene el edificio.
+    - «Río Ebro» (cruz, 15:30): en la esquina de Río Ebro con el lado oeste de la Plaza de Juan XXIII, llegando por Río Turia y la plaza («Templo, Río Guadalquivir, Rio Turia, Plaza Juan XXIII, Río Júcar»). Con el templo nuevo había un espolón de 30-35 m.
+    - «Río Salado» (paso, 16:00): no está en OSM. Va estimado al final de Río Júcar, porque los números 1, 2 y 3 de la calle están en el Catastro a menos de 35 m. Antes caía en medio de las manzanas.
+  - **El Prado, templo**: Capilla de Nuestra Señora del Prado en su Dolor, en la parcela del Catastro 4065701PB8246N («CL COSTA RICA 6»). Su local de la planta baja es de uso religioso (54 m²). Sale y entra por la esquina de Costa Rica con Sainete, donde ya se estimaba la salida.
+    - «Escacena del Campo» (paso, 23:30): en la punta este, donde llega Cabezas Rubias. Antes caía 135 m más allá, y la entrada se estimaba ahí.
+  - **El Calvario, templo**: Capilla de Nuestro Padre Jesús del Calvario. El punto es aproximado: el vértice central de la calle Jesús del Calvario (OSM way 83016258). La fuente (el Consejo) da la calle, no el número. En el Catastro, ningún local de los números 1, 2, 3 y 5 es de uso religioso (el 9 y el 11 son industriales). Sale y entra por Jesús del Calvario y Periodista Luca de Tena. Carmen, sin cambios.
+  - **El Perdón, vuelta** (Pablo: «Por San Bartolomé y Diego Morón»):
+    - Se quitan las celdas de «El Llamador» que el Consejo no nombra: «Nicaragua» (cruz, 00:30) y «Rio de la Plata» y «Nicaragua» (palio, 00:30 y 01:00). En `itinerarios-2026.json` solo cambia esa entrada, igual que la da `unir.mjs`. Ese script, sobre esta rama, también cambiaría Jaén y Cádiz: no se usa su salida entera.
+    - «Av. Virgen Dolores» (01:00 la cruz, 01:30 el palio): estimado en la esquina de San Bartolomé de la Torre con Diego Morón, llegando por la punta oeste de San Bartolomé.
+    - Ninguna hora nueva: se quitan celdas, no se inventan.
+- **Medido** (`criterios.cjs`, `espolones-largo.cjs` y `vueltas.cjs` de la ronda 4; red solo con nombre y, entre paréntesis, la caché completa):
+  - **Fuera de las calles**:
+    - Contra lo publicado: de 10.952 a 3.804 m (de 10.852 a 3.432).
+    - La rama, al empezar: 3.864 (3.492).
+    - Ningún tramo ya publicado tiene más.
+    - Mejoran tres tramos: El Perdón, cruz y palio, de 180 a 164 m cada uno, sin la recta de Nicaragua a la avenida; La Salud, paso, de 152 a 124 m, con Río Salado al final de Río Júcar.
+  - **Espolones de 20 m o más**: 3 (230 m), los mismos de antes, sin ninguno nuevo.
+  - **Rodeos nuevos: 2**, los dos de El Calvario. La salida (cruz y palio), del templo a la carrera oficial, mide 497 m para una recta de 199. Va por Jesús del Calvario, Luca de Tena, Rascón, Las Bocas y La Placeta, porque Carmen y parte de Tendaleras están «en obras» en OSM. El Consejo sale por Tendaleras, Carmen, la Avenida de Portugal, Béjar y Gravina. **Empeora.**
+  - **Rachas repetidas por calles que el itinerario no nombra dos veces**: contra lo publicado, de 23 (1.215 m) a 24 (1.765 m). Nuevas frente a la rama: 5 (920 m).
+    - El Calvario, cruz y palio: 275 m cada una (Rascón 155, Luca de Tena 110 y Jesús del Calvario 10). Antes eran 150 m de Rascón. **Empeora**, por la misma razón que el rodeo.
+    - El Perdón, cruz y palio: 175 m cada una, por Nicaragua 75, Argentina 60 y Diego Morón 40. Es la salida de la plaza a la avenida: el Consejo dice «Plaza Cristo del Perdón, Avenida Virgen de los Dolores» a la ida y a la vuelta, y con el camino de Pablo se vuelve por ella.
+    - El Prado, cruz: 20 m de la esquina de Cabezas Rubias con Costa Rica.
+  - **Las otras siete capitales**: regeneradas con el código de antes y con el de ahora, salen iguales byte a byte.
+- **Comprobado**:
+  - Compilación: 12.143 páginas. El plano de Huelva (`data/calle/huelva.json`) pasa de 307.211 a 311.051 B.
+  - Red de seguridad, compilada como el paso de Cloudflare: «todo en orden». erCuñao, 318 de 318; juegos, 16.626 preguntas sin fallos; enlaces rotos, 0; paquete de la app, «todo cuadra»; prueba de humo, bien.
+- **Sin subir**: por el rodeo y las rachas de El Calvario (y las de El Perdón, que vienen de la decisión de Pablo), la rama no se sube hasta que se decida. Dos opciones:
+  - subir así, con el templo de El Calvario en su calle;
+  - confirmar que Carmen ya no está en obras y sacar la salida por Tendaleras y Carmen, como el Consejo.
+
 ## 2026-12-01 · Huelva, plano y erCuñao: arreglos de la revisión del 1-dic, ronda 4 (mapas y datos: NO APTO; Pablo: «B»; rama `recorridos-30nov`)
 - **Qué se pedía**: la revisión de mapas encontró idas y vueltas por La Fuente que ningún medidor veía (la cruz de La Redención, la de El Cautivo y la cruz y el palio de La Borriquita bajaban por La Fuente a la ida, cuando el Consejo dice «Plaza de San Pedro, Daoiz, Paseo de Santa Fe, Puerto»), y que los dos espolones del Santuario de la Cinta (El Perdón) no eran «la ida y vuelta del Consejo», sino una ida y vuelta por la Carretera de La Cinta. La de datos, que erCuñao decía «El palio no pasa por ahí» de calles que el Consejo pone para toda la cofradía. Cada cambio se probó por separado contra la rama al empezar (0b172e56) y después todos juntos.
 - **Elegido, plano** (`geocodificar.mjs`, `LUGARES_HERMANDAD`; todo con el itinerario del Consejo, sin puntos nuevos):

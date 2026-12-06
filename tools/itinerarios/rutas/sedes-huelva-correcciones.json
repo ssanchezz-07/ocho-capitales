@@ -11,7 +11,48 @@
   }
  },
  "la-salud-huelva": {
-  "templo": null,
-  "motivo_templo": "templo «Parroquia de San Francisco de Asís» (barriada de Pérez Cubillas, según la ficha de la hermandad en la web del Consejo, https://consejohermandadeshuelva.es/hermandad-sacramental-de-la-salud/): no está en OpenStreetMap (revisado el 1-dic-2026). La «San Francisco» del centro (way 328395530), que se le ponía por las palabras del nombre, es otra iglesia, a unos 2 km de donde empieza y acaba su itinerario oficial (Río Guadalquivir)."
+  "templo": {
+   "nombre": "Parroquia de San Francisco de Asís",
+   "lat": 37.2579028,
+   "lon": -6.9262128,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 6-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-sacramental-de-la-salud/ · la ficha del Consejo la pone en la barriada de Pérez Cubillas; el itinerario oficial de 2026 empieza «Templo, Río Guadalquivir» y acaba «Río Chanza, Río Guadalquivir y Templo»",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicio OVCCoordenadas): parcela 4057106PB8245N, «CL RIO GUADALQUIVIR 9 21007 HUELVA», uso «Religioso», 358 m²; centro de la parcela. Comprobado con Google Maps (Parroquia católica San Francisco de Asís, C. Río Guadalquivir 9), sin copiar de ahí ningún dato",
+   "punto": [
+    37.2577834,
+    -6.9262587
+   ],
+   "fuente_punto": "OpenStreetMap: nodo de la calle Río Guadalquivir (way 99714994) más cercano a la parcela (14 m), su esquina con Río Turia, la calle que sigue en el itinerario oficial"
+  }
+ },
+ "nuestra-senora-del-prado-huelva": {
+  "templo": {
+   "nombre": "Capilla de Nuestra Señora del Prado en su Dolor",
+   "lat": 37.26556,
+   "lon": -6.9267803,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 6-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-penitencia-de-nuestra-senora-del-prado-en-su-dolor/ · «se ubica junto al centro social del barrio, en la calle Costa Rica»; el itinerario oficial de 2026 empieza «Templo, Costa Rica, Plaza de Fuentepiña» y acaba «Cabezas Rubias, Escacena de Campo, Plaza de Fuentepiña y Templo»",
+   "fuente_coordenadas": "Catastro (servicio OVCCoordenadas): parcela 4065701PB8246N, «CL COSTA RICA 6 HUELVA», con un local de uso «Religioso» de 54 m² en la planta baja (0003); centro de la parcela. Comprobado con Google Maps (Capilla de Ntra. Sra. del Prado en su Dolor, C. Costa Rica 6), sin copiar de ahí ningún dato",
+   "punto": [
+    37.2656844,
+    -6.9266193
+   ],
+   "fuente_punto": "OpenStreetMap: nodo de la calle Costa Rica (way 99696449) más cercano a la parcela (16 m), su esquina con Sainete; donde ya se estimaba la salida"
+  }
+ },
+ "el-calvario-huelva": {
+  "templo": {
+   "nombre": "Capilla de Nuestro Padre Jesús del Calvario",
+   "lat": 37.25564,
+   "lon": -6.9552014,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 6-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-del-calvario/ · «el actual templo en la calle Jesús del Calvario» (1992); el itinerario oficial de 2026 empieza «Templo, Jesús del Calvario, Tendaleras, Carmen» y acaba «Rascón, Periodista Luca de Tena, Jesús del Calvario y Templo»",
+   "fuente_coordenadas": "Aproximado, en su calle: el vértice central de la calle Jesús del Calvario en OpenStreetMap (way 83016258). La fuente da la calle y no el número, y en el Catastro ningún local de los números 1, 2, 3 y 5 de la calle es de uso religioso (el 9 y el 11, industrial). Comprobado con Google Maps, que pone la capilla a unos 20 m de este punto, sin copiar de ahí ningún dato",
+   "punto": [
+    37.25564,
+    -6.9552014
+   ],
+   "fuente_punto": "el mismo vértice de la calle Jesús del Calvario: sale y entra por ella, por Periodista Luca de Tena (Carmen y parte de Tendaleras están «en obras» en OSM)"
+  }
  }
 }

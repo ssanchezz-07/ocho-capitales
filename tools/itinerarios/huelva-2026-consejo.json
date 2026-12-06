@@ -163,7 +163,27 @@
     "salida_co": "21:05",
     "entrada": "02:30"
    },
-   "itinerario": "Templo, Plaza Cristo del Perdón, Avenida Virgen de los Dolores del Perdon, Avda. Manuel Siurot, Plaza Ivonne Cazenave, Calle San Andrés, Alonso Barba, Plaza de San Pedro, Daoiz, Paseo Santa Fe, Puerto, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, San Andrés, Plaza Ivonne Cazenave, Avd. Manuel Siurot, Obispo Garcia La Higuera, Santuario de la Cinta, Obispo Garcia La Higuera, San Bartolomé de la Torre, Avenida Virgen de los Dolores del Perdón, Plaza Cristo del Perdón y Templo."
+   "itinerario": "Templo, Plaza Cristo del Perdón, Avenida Virgen de los Dolores del Perdon, Avda. Manuel Siurot, Plaza Ivonne Cazenave, Calle San Andrés, Alonso Barba, Plaza de San Pedro, Daoiz, Paseo Santa Fe, Puerto, Isabel II, José Nogales, La Placeta, CARRERA OFICIAL, San Salvador, Fernando el Católico, Palos, Plaza Quintero Báez, La Fuente, Plaza de San Pedro, San Andrés, Plaza Ivonne Cazenave, Avd. Manuel Siurot, Obispo Garcia La Higuera, Santuario de la Cinta, Obispo Garcia La Higuera, San Bartolomé de la Torre, Avenida Virgen de los Dolores del Perdón, Plaza Cristo del Perdón y Templo.",
+   "quitar": [
+    {
+     "tramo": "cruz de guía",
+     "fila": "00:30",
+     "lugar": "Nicaragua",
+     "motivo": "El itinerario oficial (p. 9) vuelve del Santuario de la Cinta por «Obispo Garcia La Higuera, San Bartolomé de la Torre, Avenida Virgen de los Dolores del Perdón, Plaza Cristo del Perdón y Templo»: no nombra Río de la Plata ni Nicaragua. En Google Maps (comprobado el 6-dic) San Bartolomé de la Torre llega a la Avenida de Diego Morón, que sube a la Plaza del Cristo del Perdón (unos 500 m desde el santuario). Pablo (6-dic): «Por San Bartolomé y Diego Morón»."
+    },
+    {
+     "tramo": "palio",
+     "fila": "00:30",
+     "lugar": "Rio de la Plata",
+     "motivo": "El itinerario oficial (p. 9) vuelve del Santuario de la Cinta por «Obispo Garcia La Higuera, San Bartolomé de la Torre, Avenida Virgen de los Dolores del Perdón, Plaza Cristo del Perdón y Templo»: no nombra Río de la Plata ni Nicaragua. En Google Maps (comprobado el 6-dic) San Bartolomé de la Torre llega a la Avenida de Diego Morón, que sube a la Plaza del Cristo del Perdón (unos 500 m desde el santuario). Pablo (6-dic): «Por San Bartolomé y Diego Morón»."
+    },
+    {
+     "tramo": "palio",
+     "fila": "01:00",
+     "lugar": "Nicaragua",
+     "motivo": "El itinerario oficial (p. 9) vuelve del Santuario de la Cinta por «Obispo Garcia La Higuera, San Bartolomé de la Torre, Avenida Virgen de los Dolores del Perdón, Plaza Cristo del Perdón y Templo»: no nombra Río de la Plata ni Nicaragua. En Google Maps (comprobado el 6-dic) San Bartolomé de la Torre llega a la Avenida de Diego Morón, que sube a la Plaza del Cristo del Perdón (unos 500 m desde el santuario). Pablo (6-dic): «Por San Bartolomé y Diego Morón»."
+    }
+   ]
   },
   "el-cautivo-huelva": {
    "nombre": "El Cautivo",

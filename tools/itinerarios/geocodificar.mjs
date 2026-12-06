@@ -308,7 +308,41 @@ const LUGARES_HERMANDAD = {
   //   en la Carretera de La Cinta (37.276926, -6.944128), unos 95 m al sur del santuario (OSM way 715694993), y el dibujo subía por la
   //   carretera y volvía por ella (espolones de 125 y 105 m). Va a la punta sur de la calle Obispo García Lahiguera (way 130276999), en su
   //   cruce con la Avenida de la Cinta, a unos 50 m del edificio: la calle que nombra el Consejo, pegada al santuario.
-  'el-perdon-huelva': { 'santuario cinta': { punto: [37.278444, -6.9439332], como: 'calle' } },
+  // · Y la vuelta del santuario (revisión con Google Maps del 6-dic; Pablo: «Por San Bartolomé y Diego Morón»): el Consejo dice
+  //   «Santuario de la Cinta, Obispo Garcia La Higuera, San Bartolomé de la Torre, Avenida Virgen de los Dolores del Perdón, Plaza Cristo
+  //   del Perdón y Templo». «El Llamador» ponía después de San Bartolomé «Nicaragua» (la cruz, 00:30) y «Rio de la Plata» y «Nicaragua»
+  //   (el palio, 00:30 y 01:00), que el Consejo no nombra: quitadas en huelva-2026-consejo.json («quitar»). Google Maps no tiene ninguna
+  //   «Avenida Virgen de los Dolores»; San Bartolomé de la Torre llega a la Avenida de Diego Morón, que sube a la plaza del templo, y
+  //   Pablo eligió ese camino (unos 500 m desde el santuario). «Av. Virgen Dolores» de la vuelta (01:00 la cruz, 01:30 el palio), en la
+  //   esquina de San Bartolomé de la Torre con Diego Morón (nodo de las vías 975667604 y 975778735), estimado (OSM no da ese nombre),
+  //   llegando por la punta oeste de San Bartolomé de la Torre (vía 975667605), donde ya caía «San Bartolomé» de la cruz (00:00): el
+  //   palio no tiene esa celda, y sin ella el camino más corto desde el santuario subía por la rotonda de Manuel Siurot y Diego Morón.
+  //   Antes iba por Río de la Plata y Nicaragua hasta la plaza (y la recta de Nicaragua a la avenida, 104 m fuera de las calles).
+  'el-perdon-huelva': {
+    'santuario cinta': { punto: [37.278444, -6.9439332], como: 'calle' },
+    'avenida virgen dolores': { punto: [37.2786016, -6.9420172], llega_por: [[37.2791528, -6.9435574]], celdas: [['cruz de guía', '01:00'], ['palio', '01:30']] },
+  },
+  // · Huelva, El Prado, paso, a la vuelta (revisión con Google Maps del 6-dic): el Consejo dice «Cabezas Rubias, Escacena de Campo, Plaza
+  //   de Fuentepiña y Templo», y la capilla está en la calle Costa Rica (sedes-huelva-correcciones.json, Catastro). «Escacena del Campo»
+  //   (23:30) caía en la punta oeste de la calle, 135 m más allá de donde llega Cabezas Rubias, y como no había templo situado la
+  //   entrada se estimaba ahí también (a 177 m de la capilla). Va a la punta este (nodo de las vías 99696433 y 65234839), la esquina con
+  //   Cabezas Rubias, junto a la Plaza de Fuentepiña.
+  'nuestra-senora-del-prado-huelva': { 'escacena del campo': { punto: [37.2654386, -6.9271513], como: 'calle', celdas: [['paso', '23:30']] } },
+  // · Huelva, La Salud, cruz (revisión con Google Maps del 6-dic): con el templo en la calle Río Guadalquivir (sedes-huelva-correcciones.json,
+  //   Catastro), «Río Ebro» (15:30, de «El Llamador»; el Consejo no la nombra) caía en la esquina de Río Ebro con Río Guadalquivir, y el
+  //   dibujo bajaba 35 m por Río Guadalquivir y volvía por ella (un espolón de 30 m); en la esquina de Río Ebro con el lado este de la
+  //   Plaza de Juan XXIII (donde se estimaba antes la salida), el camino a Ángel Serradilla volvía 35 m por la plaza. Va a la esquina de
+  //   Río Ebro con el lado oeste de la plaza (nodo de las vías 99715006 y 99715013), llegando por la esquina de Río Turia con la plaza y
+  //   por la del lado este con Río Ebro: el Consejo dice «Templo, Río Guadalquivir, Rio Turia, Plaza Juan XXIII, Río Júcar, Río Salado»,
+  //   y Río Júcar sale del lado oeste de la plaza. Así va por Río Turia, la plaza, 15 m de Río Ebro, la plaza y Río Júcar, sin volver.
+  //   Y «Río Salado» del paso (16:00): no está en OSM; se estimaba a mitad de camino entre la salida y Mazagón, dentro de las manzanas.
+  //   En el Catastro, los números 1, 2 y 3 de la calle Río Salado (parcelas 3856410PB8235N, 3956501PB8235N y 3956712PB8235N) están a
+  //   menos de 35 m del final de Río Júcar, la calle anterior del itinerario oficial, donde la calle sigue sin ese nombre en OSM hacia
+  //   Río Guadaría, la siguiente («Río Júcar, Río Salado, Rio Guadaira»). Va ahí, estimado: el nodo de las vías 99714995 y 190914308.
+  'la-salud-huelva': {
+    'rio ebro': { punto: [37.2570278, -6.926814], llega_por: [[37.2574094, -6.9268445], [37.2571617, -6.926605]], como: 'calle', tramos: ['cruz de guía'] },
+    'rio salado': { punto: [37.2569043, -6.9276487], tramos: ['paso'] },
+  },
   // · Huelva, El Descendimiento, cruz (revisión de mapas del 1-dic, ronda 4): el Consejo dice «Paseo de Santa Fe, Puerto, Plaza Quintero
   //   Báez, Tres de Agosto, Plaza de las Monjas, Vázquez López, Plaza Coto Mora, Gobernador Alonso, Hernán Cortés», como su palio. La cruz
   //   iba de «Paseo Santa Fe» (18:00) a «Plaza Monjas» (18:30) por Puerto y Méndez Núñez hasta la punta norte de la plaza, y de ahí a

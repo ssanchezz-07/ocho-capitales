@@ -3164,10 +3164,6 @@
       "lugar": "San Bartolomé"
      },
      {
-      "fila": "00:30",
-      "lugar": "Nicaragua"
-     },
-     {
       "fila": "01:00",
       "lugar": "Av. Virgen Dolores"
      },
@@ -3253,14 +3249,6 @@
       "lugar": "Santuario Cinta"
      },
      {
-      "fila": "00:30",
-      "lugar": "Rio de la Plata"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Nicaragua"
-     },
-     {
       "fila": "01:30",
       "lugar": "Av. Virgen Dolores"
      },
@@ -3277,6 +3265,9 @@
    },
    "a_mano": "HUELVA 26.pdf, p. 12",
    "consejo": [
+    "cruz de guía: fuera «Nicaragua» (fila de las 00:30), que no está en el itinerario oficial",
+    "palio: fuera «Rio de la Plata» (fila de las 00:30), que no está en el itinerario oficial",
+    "palio: fuera «Nicaragua» (fila de las 01:00), que no está en el itinerario oficial",
     "palio, Templo: 02:30 (El Llamador: sin hora, fila de las 02:30)"
    ]
   },

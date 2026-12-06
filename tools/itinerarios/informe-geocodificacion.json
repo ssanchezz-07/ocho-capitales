@@ -190,19 +190,19 @@
   ]
  },
  "huelva": {
-  "puntos": 763,
-  "situados": 763,
+  "puntos": 760,
+  "situados": 760,
   "pct": 100,
   "calles_osm": 2048,
   "templos": 18,
   "no_situados": [
    [
     "Salida",
-    28
+    22
    ],
    [
     "Templo",
-    28
+    22
    ],
    [
     "Barrio Obrero",
@@ -213,12 +213,12 @@
     4
    ],
    [
-    "Av. Virgen Dolores",
-    4
-   ],
-   [
     "Parque A. Sánchez",
     3
+   ],
+   [
+    "Av. Virgen Dolores",
+    2
    ],
    [
     "Miss Whitney",
@@ -246,10 +246,6 @@
    ],
    [
     "Virgen del Amor",
-    1
-   ],
-   [
-    "Río Salado",
     1
    ],
    [
