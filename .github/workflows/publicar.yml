@@ -49,8 +49,9 @@ jobs:
           REPO: ${{ github.repository }}
           NOTICIAS_URL: ${{ vars.NOTICIAS_URL }}
         run: |
-          # lo publicado está en R2; si no responde, se mira la rama datos
-          git init -q d && (cd d && git fetch -q --depth=1 "https://github.com/$REPO" datos && git show FETCH_HEAD:site/data/news.json > ../news.json) || echo '{}' > news.json
+          # lo publicado está en R2; si no responde, se mira la rama datos. Con «origin» se usan las credenciales del checkout:
+          # así sigue funcionando si el repositorio pasa a privado (antes se leía sin token de https://github.com/$REPO)
+          (git fetch -q --depth=1 origin datos && git show FETCH_HEAD:site/data/news.json > news.json) || echo '{}' > news.json
           node tools/noticias-hoy.mjs
   construir:
     needs: comprobar
@@ -146,12 +147,14 @@ jobs:
           name: noticias
           path: site/dist/news.json
           retention-days: 1
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      # Copia en GitHub Pages solo con el repositorio público: con el plan gratuito, un repositorio privado no tiene Pages
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: site/dist
   desplegar:
     needs: construir
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
     runs-on: ubuntu-24.04   # fijo: ubuntu-latest está pasando a Ubuntu 26 (aviso de GitHub); el 11-nov la instalación del navegador falló dos veces a los 10 min
     permissions:
       pages: write
@@ -278,8 +281,9 @@ jobs:
           exit 1   # el trabajo queda en rojo para que se vea
   noticias:
     # Último paso: la fecha de R2 es la marca de «publicada hoy». Solo se escribe si la web ya salió bien; si no, se reintenta.
+    # Con el repositorio privado no hay copia en GitHub Pages: «desplegar» se salta y basta con que Cloudflare salga bien.
     needs: [desplegar, cloudflare]
-    if: ${{ vars.NOTICIAS_URL != '' && github.ref == 'refs/heads/main' && github.event_name != 'push' }}
+    if: ${{ always() && needs.cloudflare.result == 'success' && (needs.desplegar.result == 'success' || (needs.desplegar.result == 'skipped' && github.event.repository.private)) && vars.NOTICIAS_URL != '' && github.ref == 'refs/heads/main' && github.event_name != 'push' }}
     runs-on: ubuntu-24.04   # fijo: ubuntu-latest está pasando a Ubuntu 26 (aviso de GitHub); el 11-nov la instalación del navegador falló dos veces a los 10 min
     permissions:
       contents: read

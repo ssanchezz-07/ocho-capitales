@@ -100,7 +100,7 @@ Después te paso Lighthouse en móvil, antes y después.
   - `www` y `http` llevan a `https://ochocapitales.com/` con un 301 (el 11-nov: `https://www`, `http://` y `http://www`, los tres a `https://ochocapitales.com/`);
   - los enlaces con `?utm_…` y cualquier ruta abren la landing (el 11-nov: `/?utm_source=…` y `/sevilla/macarena/` dan 200).
 - [x] **Antes del 14:** subidos los arreglos de velocidad (Marchas, precarga, `site.js`/`cunao.js`) y, de Portada, el toque que se pierde con el globo. Comprobado el 11-nov: la rama de velocidad está dentro de `main`, y el `globo.js` publicado ya lleva el arreglo (el toque que cierra el globo abre lo que hay debajo; `f31fdafb`, 2-nov).
-- [ ] **HSTS de la zona** (Cloudflare → SSL/TLS → Edge Certificates): solo con el «sí» de Pablo. La web ya manda `Strict-Transport-Security: max-age=31536000`, sin `includeSubDomains` ni `preload`. Activarlo en la zona cubriría también la landing y `datos`. Si Pablo dice sí, empezar sin `preload`, porque `preload` es difícil de deshacer.
+- [ ] **HSTS de la zona** (Cloudflare → SSL/TLS → Edge Certificates): Pablo dijo sí el 6-dic; pasos en `EQUIPO/PROTECCION.md`. Desde el 6-dic la web manda `includeSubDomains`. La web ya manda `Strict-Transport-Security: max-age=31536000`, sin `includeSubDomains` ni `preload`. Activarlo en la zona cubriría también la landing y `datos`. Si Pablo dice sí, empezar sin `preload`, porque `preload` es difícil de deshacer.
 
 **El día 14**
 - [ ] **7:00-7:15:** la publicación de noticias del día está en R2 y verde en Actions. El cambio, nunca mientras se publica: comprobar que no hay ninguna ejecución en marcha.

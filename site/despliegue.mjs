@@ -117,7 +117,9 @@ export function escribeCabeceras({ DIST, BASE, SITE, redirecciones = [] }) {
       // la ventana de la web no comparte grupo con las que abre ni con las que la abren (los enlaces externos ya van sin opener)
       'Cross-Origin-Opener-Policy: same-origin',
       'Permissions-Policy: camera=(), microphone=(), payment=(), usb=()',
-      'Strict-Transport-Security: max-age=31536000',
+      // includeSubDomains (6-dic-2026, Pablo: «investigar y hacer»): www y datos ya van solo por HTTPS con el proxy de Cloudflare.
+      // Sin preload a propósito: entrar en la lista de los navegadores casi no tiene vuelta atrás.
+      'Strict-Transport-Security: max-age=31536000; includeSubDomains',
       // contenido reservado: ni minería de textos y datos ni entrenamiento de IA (Google y Bing ignoran «noai» y siguen indexando)
       'tdm-reservation: 1',
       'X-Robots-Tag: noai, noimageai',

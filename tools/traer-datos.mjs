@@ -13,7 +13,9 @@ const ARCHIVOS = ['site/data/news.json', 'tools/sources/agenda-externa.json', 't
 let fallos = 0;
 for (const f of ARCHIVOS) {
   try {
-    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/datos/${f}`, { headers: { 'cache-control': 'no-cache' } });
+    // Con el repositorio privado hace falta un token de GitHub en GH_TOKEN (p. ej. GH_TOKEN=$(gh auth token) node tools/traer-datos.mjs)
+    const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/datos/${f}`, { headers: { 'cache-control': 'no-cache', ...(token ? { Authorization: 'Bearer ' + token } : {}) } });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const txt = await r.text(); JSON.parse(txt);
     fs.mkdirSync(path.dirname(path.join(RAIZ, f)), { recursive: true });
