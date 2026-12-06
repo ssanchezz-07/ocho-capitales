@@ -30,7 +30,7 @@ _Órdenes: `EQUIPO/ORDEN-rutas.md` (rutas-malaga · 2). Solo con fuente. Con iti
 
 ## Pendientes
 - **oc-portada (revisado 6-dic):** el plano, la portada y el menú ya enseñan las salidas con una sola hora y las de hermandades sin ficha (con `nombre_hermandad`). Probado con una salida de prueba en una copia.
-- **Todas las hermandades deben tener ficha (Pablo, 6-dic).** Falta la del Amparo (Sevilla, de gloria): no está en `portal-cofrade/data/portal.json`. Las demás de este archivo sí la tienen.
+- **Todas las hermandades deben tener ficha (Pablo, 6-dic).** Las de este archivo la tienen, menos el Amparo (Sevilla): es de gloria, y las glorias aún no se suben al portal (Pablo, 6-dic).
 - El Amparo, la Santa Cena y el Santo Traslado ya se celebraron: no salen en el plano.
 - **Volver a mirar en noviembre:** los itinerarios de Rosario del Mar, San Esteban y Kerygma.
 - **Con un solo tramo:** el Amparo, la Santa Cena y el Santo Traslado. La fuente no separa ida y regreso.
