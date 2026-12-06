@@ -2387,7 +2387,7 @@ function datosCalle(c) {
   const hs = [];
   for (const [slug, e] of Object.entries(R.hermandades)) {
     const h = HERM[slug]; if (!h) continue;
-    const tramos = {};
+    const tramos = {}; let nomPaso = '';
     for (const [nom, pts] of Object.entries(e.tramos)) {
       // tiempo de cada punto: la hora exacta si la hay; si no, la franja de la rejilla. Pasada la medianoche, +24 h
       // Recorridos reconstruidos desde el itinerario oficial (tools/itinerarios/reconstruir-malaga.mjs): solo unos pocos puntos llevan hora
@@ -2399,12 +2399,26 @@ function datosCalle(c) {
       // En una jornada «… y Madrugada» (Cádiz, Córdoba), la que sale pasada la medianoche va detrás de la tarde, no al principio
       const t0 = tt.find((t) => t != null);
       if (/ y madrugada$/i.test(h.dia) && t0 != null && t0 < 720) for (let i = 0; i < tt.length; i++) if (tt[i] != null) tt[i] += 1440;
+      // La franja es solo la fila de la rejilla: manda la hora exacta. Un punto sin hora exacta cuya franja no cae entre las horas
+      // exactas de sus vecinos (la anterior y la siguiente que la tengan) se queda sin franja y se reparte por la distancia andada,
+      // como los puntos sin hora. Antes la franja empujaba la hora oficial (abajo, «el tiempo nunca retrocede»): en Vera Cruz y
+      // Oración de Huelva el palio entraba «00:30» y no a las 00:10, y la cruz de Los Judíos saltaba 400 m al salir (sus dos
+      // primeras calles van en las filas de las 20:00 y las 20:30 y la cruz sale a las 20:30). Ver DECISIONS (30-nov).
+      const exacta = (i) => !!pl[i].hora && tt[i] != null, fuera = [];
+      for (let i = 0; i < tt.length; i++) {
+        if (tt[i] == null || exacta(i)) continue;
+        let a = i - 1; while (a >= 0 && !exacta(a)) a--; let b = i + 1; while (b < tt.length && !exacta(b)) b++;
+        if ((a >= 0 && tt[i] <= tt[a]) || (b < tt.length && tt[i] >= tt[b])) fuera.push(i);
+      }
+      for (const i of fuera) tt[i] = null;
       const xyp = pl.map((p) => xy(p.lat, p.lon)), acum = [0];
       for (let i = 1; i < xyp.length; i++) acum.push(acum[i - 1] + Math.hypot(xyp[i][0] - xyp[i - 1][0], xyp[i][1] - xyp[i - 1][1]));
       for (let i = 0; i < tt.length; i++) if (tt[i] == null) {
         let a0 = i - 1; while (a0 >= 0 && tt[a0] == null) a0--; let b0 = i + 1; while (b0 < tt.length && tt[b0] == null) b0++;
         if (a0 >= 0 && b0 < tt.length) tt[i] = tt[a0] + (tt[b0] - tt[a0]) * ((acum[i] - acum[a0]) / ((acum[b0] - acum[a0]) || 1));
       }
+      // una franja quitada antes de la primera hora o después de la última no tiene entre qué repartirse: la de su vecino
+      for (const i of fuera) if (tt[i] == null) { let a0 = i - 1; while (a0 >= 0 && tt[a0] == null) a0--; let b0 = i + 1; while (b0 < tt.length && tt[b0] == null) b0++; tt[i] = a0 >= 0 ? tt[a0] : b0 < tt.length ? tt[b0] : null; }
       pl.forEach((p, i) => {
         if (tt[i] == null) return;
         // a décimas de minuto, como los vértices de calle de abajo: si no, un vértice redondeado hacia arriba podía quedar por
@@ -2430,11 +2444,11 @@ function datosCalle(c) {
       // con varios pasos (misterio y palio), el del plano es el último del cortejo, el que sale más tarde: el cortejo va de la cruz
       // de guía a él (antes mandaba el orden de las columnas en el PDF)
       const k = /cruz/.test(nom) ? 'cruz' : 'paso';
-      if (conCalles.length >= 2 && (k === 'cruz' || !tramos.paso || conCalles[0][2] >= tramos.paso[0][2])) tramos[k] = conCalles;
+      if (conCalles.length >= 2 && (k === 'cruz' || !tramos.paso || conCalles[0][2] >= tramos.paso[0][2])) { tramos[k] = conCalles; if (k === 'paso') nomPaso = nom; }
     }
     if (!Object.keys(tramos).length) continue;
     const im = imCirculo(h);
-    hs.push({ s: slug, n: h.nombre, d: h.dia, o: h.orden, img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), ...(im && im.local && im.foco ? { f: im.foco, ar: +(im.w / im.h).toFixed(3) } : {}), ini: h.nombre.replace(/^(La|El|Los|Las)\s+/i, '').charAt(0), t: tramos, ...habito(slug) });
+    hs.push({ s: slug, n: h.nombre, d: h.dia, o: h.orden, img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), ...(im && im.local && im.foco ? { f: im.foco, ar: +(im.w / im.h).toFixed(3) } : {}), ini: h.nombre.replace(/^(La|El|Los|Las)\s+/i, '').charAt(0), t: tramos, ...(tramos.cruz && nomPaso === 'palio' ? { pa: 1 } : {}), ...habito(slug) });
   }
   // Salidas extraordinarias y magnas (tools/sources/itinerarios-extraordinarios.json): una «jornada» propia con su fecha.
   // Solo hay horas en algunos puntos del cartel: el resto se reparte por la distancia andada (posición 4 = 0, hora no oficial).
@@ -2690,6 +2704,26 @@ function datosCunao() {
   const iIdx = new Map(D.imagineros.map((i, k) => [i.slug, k]));
   const hhmm = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(t || ''); return m ? m[1].padStart(2, '0') + ':' + m[2] : ''; };
   const lugarOk = (s) => /[a-záéíóúñ]{3}/i.test(s || '') && !/^(.)\1+$/.test(s);
+  // El itinerario oficial calle a calle de cada hermandad, donde lo hay (Huelva: el del Consejo de Hermandades, en
+  // tools/itinerarios/huelva-2026-consejo.json): itiOficial(ciudad, slug) da una función que dice si nombra un sitio del programa. Se
+  // empareja como en enrutar.mjs: por el núcleo del nombre (sin «Calle», «Plaza»…), cada parte de «Rascón/Bocas» por separado, con
+  // los alias de «El Llamador» (alias-calles-<ciudad>.json: «Hernán Crtés») y los del Consejo que OSM escribe de otra manera.
+  const OFICIAL_CIUDAD = { huelva: 'huelva-2026-consejo.json' }, ALIAS_OFI = { 'obispo garcia la higuera': 'obispo garcia lahiguera', 'camarada juan cerrejon': 'camarada cerrejon limon', 'xii de octubre': '12 de octubre', 'escacena de campo': 'escacena del campo', 'rio guadaira': 'rio guadaria' };
+  const normO = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const nucO = (s) => normO(s).replace(/^(calle|plaza|pl|pza|avenida|avda|avd|av|paseo|puente|cuesta|glorieta|callejon|ronda|carrera|camino|pasaje|travesia|alameda|plazuela|explanada|carretera)\s+/, '').replace(/^(de las|de los|de la|del|de)\s+/, '').trim();
+  const casaO = (x, n) => !!n && (x === n || n.endsWith(' ' + x) || x.endsWith(' ' + n) || (x.length >= 5 && n.includes(x)) || (n.length >= 5 && x.includes(n)) || (() => { const pa = (z) => z.split(' ').filter((w) => w.length >= 3 && !/^(del|las|los)$/.test(w)), q = new Set(pa(x)), w = pa(n); return w.length >= 2 && w.every((t) => q.has(t)); })());
+  const OFI_CACHE = {};
+  const itiOficial = (ciudad, slug) => {
+    if (!OFICIAL_CIUDAD[ciudad]) return null;
+    if (!OFI_CACHE[ciudad]) {
+      const fo = path.join(DIR, '..', 'tools', 'itinerarios', OFICIAL_CIUDAD[ciudad]), fa = path.join(DIR, '..', 'tools', 'itinerarios', 'alias-calles-' + ciudad + '.json');
+      const al = fs.existsSync(fa) ? Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(fa, 'utf8'))).filter(([k, v]) => !/^[_@]/.test(k) && typeof v === 'string').map(([k, v]) => [normO(k), v])) : {};
+      OFI_CACHE[ciudad] = { H: fs.existsSync(fo) ? JSON.parse(fs.readFileSync(fo, 'utf8')).hermandades : {}, al };
+    }
+    const { H, al } = OFI_CACHE[ciudad], it = H[slug] && H[slug].itinerario; if (!it) return null;
+    const lista = it.split(/,|\.(?:\s|$)/).flatMap((x) => x.split(/\s+y\s+/)).map(nucO).map((x) => ALIAS_OFI[x] || x).filter((x) => x.length >= 3 && x !== 'templo' && !/oficial$/.test(x));
+    return (lugar) => [lugar, ...String(lugar).split('/'), al[normO(lugar)] || ''].map(nucO).filter((n) => n.length >= 3).some((n) => lista.some((x) => casaO(x, n)));
+  };
   // Recorridos: el tramo principal (paso; si no, palio o cruz de guía) como [hora, lugar, exacta]
   const R = {};
   for (const c of D.capitales) {
@@ -2708,7 +2742,42 @@ function datosCunao() {
         if (l === prev && pts.length) continue; prev = l;
         pts.push([t, lugarOk(l) ? l : '', p.hora ? 1 : 0, cof]);
       }
-      if (pts.length >= 2) R[c.slug].r[slug] = { k, f: e.fuente || '', p: pts, ...(calles.length ? { c: calles.filter((l) => !pts.some((p) => p[1] === l)) } : {}) };
+      // La franja es solo la fila de la rejilla, como en el plano (datosCalle): una hora aproximada que cae antes de la hora exacta
+      // anterior o después de la siguiente se lleva a esa hora exacta (sigue con «≈»). Antes, en «¿Por dónde pasa…?», el palio de
+      // Vera Cruz y Oración de Huelva iba por «Concepción ≈ 00:30» y después entraba en el templo a las 00:10 (revisión del 30-nov).
+      {
+        const mm = pts.map((q) => { const x = /^(\d{1,2}):(\d{2})$/.exec(q[0]); return x ? +x[1] * 60 + +x[2] : null; });
+        let pm = null; for (let i = 0; i < mm.length; i++) { if (mm[i] == null) continue; if (pm != null && mm[i] < pm - 180) mm[i] += 1440; pm = mm[i]; }
+        const ex = (i) => pts[i][2] && mm[i] != null;
+        for (let i = 0; i < pts.length; i++) {
+          if (ex(i) || mm[i] == null) continue;
+          let a = i - 1; while (a >= 0 && !ex(a)) a--; let b = i + 1; while (b < pts.length && !ex(b)) b++;
+          if (a >= 0 && mm[i] < mm[a]) pts[i][0] = pts[a][0]; else if (b < pts.length && mm[i] > mm[b]) pts[i][0] = pts[b][0];
+        }
+      }
+      // Los demás tramos (la cruz de guía, el otro paso), solo con los sitios que no están en el principal: para «¿pasa por…?».
+      // Antes «¿Pasan los Judíos de Huelva por Puerto?» decía que no: Puerto, Vázquez Limón y José Nogales solo están en su cruz de
+      // guía (30-nov). [tramo, [[hora, lugar, exacta(, 1 si el itinerario oficial de la hermandad lo nombra)], …]]: «El Llamador» da una
+      // calle por media hora y columna, y que salga en la de la cruz y no en la del palio solo dice que a esa hora el palio iba por otro
+      // sitio; el itinerario oficial (Huelva: el del Consejo) es de toda la cofradía (revisión de datos del 1-dic, ronda 4).
+      const clave = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const oficial = itiOficial(c.slug, slug);
+      const ya = new Set([...pts.map((q) => clave(q[1])), ...calles.map(clave)]), o = [];
+      for (const [k2, tr] of Object.entries(e.tramos)) {
+        if (k2 === k) continue;
+        const l2 = [];
+        for (const p of tr) {
+          const l = limpiaLugar(p.lugar || '').replace(/\s*\(\d{1,2}[,.:]\d{2}\)/g, '').replace(/\b\d{1,2}[:.]\d{2}\b/g, '').replace(/\s+/g, ' ').trim();
+          if (!lugarOk(l) || /^(salida|entrada|templo|encierro|recogida)\b/i.test(l) || ya.has(clave(l)) || l2.some((x) => clave(x[1]) === clave(l))) continue;
+          l2.push([hhmm(p.hora) || hhmm(p.fila), l, p.hora ? 1 : 0, ...(oficial && oficial(l) ? [1] : [])]);
+        }
+        if (l2.length) o.push([k2, l2]);
+      }
+      if (pts.length >= 2) {
+        R[c.slug].r[slug] = { k, f: e.fuente || '', p: pts, ...(calles.length ? { c: calles.filter((l) => !pts.some((p) => p[1] === l)) } : {}), ...(o.length ? { o } : {}) };
+        // cuántos tramos trae la fuente (solo para el texto de la ficha de abajo; no va al JSON)
+        Object.defineProperty(R[c.slug].r[slug], 'n', { value: Object.keys(e.tramos).length });
+      }
     }
   }
   const resumen = (c, s) => {
@@ -2826,7 +2895,9 @@ function datosCunao() {
     if (h.fundacion) l.push(`Fundación: ${h.fundacion}.`);
     if (hhmm(h.hora_carrera)) l.push(`Paso por la carrera oficial (${h.lugar_carrera || 'carrera oficial'}): ${hhmm(h.hora_carrera)}.`);
     const r = R[h.ciudad] && R[h.ciudad].r[h.slug];
-    if (r) l.push(`Recorrido (itinerario ${R[h.ciudad].anio}, hora aproximada si lleva ≈): ${r.p.map((p) => `${p[1] || '?'} ${p[2] ? '' : '≈'}${p[0]}`).join('; ')}.`);
+    // con cruz de guía y paso, el recorrido dice de cuál es: la «Salida 19:55» del palio de Vera Cruz y Oración (Huelva) iba
+    // detrás de «Sale … a las 19:10», que es la de la cruz (30-nov)
+    if (r) l.push(`Recorrido${r.n > 1 ? (/cruz/.test(r.k) ? ' de la ' : ' del ') + r.k : ''} (itinerario ${R[h.ciudad].anio}, hora aproximada si lleva ≈): ${r.p.map((p) => `${p[1] || '?'} ${p[2] ? '' : '≈'}${p[0]}`).join('; ')}.`);
     if ((h.titulares || []).length) l.push('Titulares: ' + h.titulares.map((t) => t.nombre + (t.autor ? ` (autor: ${t.autor})` : ' (autor sin documentar)')).join('; ') + '.');
     if (h.paso) l.push('Pasos: ' + h.paso);
     const ac = h.acompanamiento && h.acompanamiento.pasos || [];

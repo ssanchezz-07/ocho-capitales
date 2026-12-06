@@ -499,13 +499,18 @@ for (const [slug, x] of Object.entries(COMP.hermandades || {})) {
   }
 }
 // Lo mismo con los recorridos geolocalizados (site/data/recorridos/<ciudad>.json): la hora del punto «SALIDA» del itinerario oficial.
+// No con los itinerarios copiados a mano de la rejilla («a_mano» en itinerarios-2026.json): el bloque de arriba ya los ha mirado y, si
+// su salida no trae hora, es que la fuente solo da la fila de media hora. Esa fila no se da como hora de salida (30-nov). (En Huelva,
+// desde el 1-dic, todas las salidas llevan la hora del Consejo, y la hora de la ficha la pone orden-paso.json, abajo.)
 {
   const RD = path.join(__dirname, '..', 'site', 'data', 'recorridos');
+  const ITF = path.join(__dirname, 'sources', 'itinerarios-2026.json');
+  const AM = fs.existsSync(ITF) ? JSON.parse(fs.readFileSync(ITF, 'utf8')).hermandades : {};
   if (fs.existsSync(RD)) {
     const REC = {};
     for (const f of fs.readdirSync(RD)) { try { Object.assign(REC, JSON.parse(fs.readFileSync(path.join(RD, f), 'utf8')).hermandades); } catch (e) { } }
     for (const h of hermandades) {
-      const e = REC[h.slug]; if (!e || h.hora) continue;
+      const e = REC[h.slug]; if (!e || h.hora || (AM[h.slug] && AM[h.slug].a_mano)) continue;
       const pts = e.tramos['cruz de guía'] || e.tramos.paso || Object.values(e.tramos)[0] || [];
       const s = pts[0];
       const t = s && (s.hora || s.fila);

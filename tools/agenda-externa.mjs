@@ -66,7 +66,11 @@ async function infocofrade() {
     if (/^\d{4}$/.test(l)) { year = +l; mes = 0; continue; } // un encabezado de año reinicia el mes: no se suma otro año al llegar a enero
     const mm = norm(l).match(/^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)$/);
     if (mm) { const n = MESES[mm[1]]; if (mes && n < mes) year++; mes = n; continue; }
-    const d = l.match(/^(?:LUNES|MARTES|MI[ÉE]RCOLES|JUEVES|VIERNES|S[ÁA]BADO|DOMINGO)\s+(\d{1,2})/i);
+    // el mes puede venir en la propia línea del día («MIÉRCOLES 25 NOVIEMBRE», «MARTES 1 DE DICIEMBRE»): el mes en curso no lleva
+    // encabezado propio, y sin esto se perdían sus días (del 25 al 30-nov, revisión del 25-nov)
+    const d = l.match(/^(?:LUNES|MARTES|MI[ÉE]RCOLES|JUEVES|VIERNES|S[ÁA]BADO|DOMINGO)\s+(\d{1,2})(?:\s+(?:DE\s+)?(\p{L}+))?/iu);
+    const dm = d && d[2] && MESES[norm(d[2])];
+    if (dm && year) { if (mes && dm < mes) year++; mes = dm; }
     if (d && year && mes) { dia = +d[1]; prev = null; continue; }
     if (!dia || l === '-' || l.length < 8) continue;
     if (/^🎺/.test(l)) { if (prev) prev.nota = (prev.nota ? prev.nota + ' ' : '') + limpia(l).replace(/^Acompa[ñn]amientos? musicales?:\s*/i, 'Música: '); continue; }
