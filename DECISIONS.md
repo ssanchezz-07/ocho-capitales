@@ -1,5 +1,35 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Granada: nueve templos más en el plano; La Lanzada y La Concha, sin situar (encargo: «situar los templos que faltan»; rama `claude/project-thread-o1xk5z`)
+- **Tres, sin tocar nada:** La Sentencia, Los Dolores y El Silencio. La ficha ya dice «Iglesia Parroquial de San Pedro y San Pablo», y `sedes.mjs` los casa solo con OSM (way 120444476). El programa «Pasión» de Canal Sur 2026 da ese templo a los tres (pp. 4, 10 y 26).
+- **Seis, en `rutas/sedes-granada-correcciones.json`.** Cada uno con el templo que da el programa de Canal Sur (cabecera de cada cofradía) y su edificio de OSM:
+  - **El Cautivo:** «Parroquia del Sagrario (Centro)» (p. 5), la Iglesia del Sagrario (way 124069121).
+    - La Federación dice que sale del Sagrario-Catedral desde 1987, y el itinerario de 2026 empieza por Pasiegas.
+    - La ficha dice «Capilla junto al convento de la Encarnación; sale del Sagrario». La capilla no tiene fuente con su sitio, así que el plano pone el templo del que sale.
+  - **El Trabajo:** «Parroquia del Corpus Christi (Zaidín)» (p. 10), la «Iglesia Corpus Cristi» de OSM en la calle Flandes 2 (way 123581005).
+    - La Federación la da en Garellano 3, una calle que linda con esa parcela.
+    - En el Catastro, la parcela 6925001VG4162F tiene construcción de uso religioso.
+  - **El Rescate:** «Parroquia de Santa María Magdalena (Centro)» (p. 11), way 124062537, en Puentezuelas 20. Está pegada al «Convento del Santísimo Corpus»: de ahí el «Iglesia del Corpus Christi» de la ficha.
+  - **Los Estudiantes:** «Parroquia de los Santos Justo y Pastor» (p. 20), relation 14940720. El punto es el centro de su recuadro, porque la caché no trae la geometría de las relaciones.
+  - **Tres Caídas y Rosario:** «Iglesia de Santo Domingo (Realejo)» (p. 21), way 155265056. La ficha decía «Santa Isabel la Real / Santo Domingo».
+  - **La Resurrección:** «Parroquia de San Miguel Arcángel (Vergeles)» (p. 38), en la calle Primavera 27 (way 130532614).
+    - En el Catastro, su parcela (7531042VG4173B) es de uso religioso.
+    - La otra «Iglesia Parroquial de San Miguel» de OSM, a 4 km, no es.
+- **Sin situar:**
+  - **La Lanzada:** «Parroquia de Ntra. Sra. de los Dolores (Zaidín)» (p. 13).
+    - No está en OSM.
+    - En el Catastro no aparece ninguna parcela de uso religioso donde la sitúa el mapa de la web de la hermandad (Avenida de Barcelona y Escultor López Azaustre). Esa web no da la dirección.
+    - Hace falta una dirección con fuente.
+  - **La Concha:** queda como estaba, a la espera de Pablo.
+- **Planos de Semana Santa** regenerados con la caché local, y solo entran estas nueve. Antes salían de templos casados por palabras, y varios eran de otro barrio:
+  - Los Estudiantes salía de Santo Tomás de Villanueva: de 4,8 a 2,3 km.
+  - La Resurrección salía de la otra San Miguel, a 4 km: de 11,8 a 5,1 km.
+  - El Rescate salía de San Francisco: de 4,6 a 3,1 km.
+  - El Cautivo salía del Convento del Corpus.
+- **Lo publicado se conserva:** las horas de la guía de la Federación en cada punto («hora») y el texto de la fuente («itinerario y horario») se copian de lo publicado. Solo cambian los puntos y el dibujo.
+- **Rectas nuevas:** El Cautivo y El Rescate tienen dos tramos en recta nuevos en el centro (Pasiegas-Alhóndiga-San Antón y Romanilla-Alhóndiga), donde faltan uniones en la caché. Quedan apuntados.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Huelva: los once templos que faltaban, situados con la dirección de la Guía Diocesana y la parcela del Catastro (encargo: «situar los templos que faltan»; rama `claude/project-thread-o1xk5z`)
 - **Por qué no salían:** ninguno de los once está en OpenStreetMap, ni en la caché (`osm-huelva.json`) ni en Nominatim.
 - **Método:** el mismo que La Salud y El Prado (6-dic).

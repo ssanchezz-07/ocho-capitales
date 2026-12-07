@@ -2,7 +2,7 @@
  "capital": "granada",
  "nombre": "Granada",
  "actualizado": "2026-12-07",
- "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
+ "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas, punto?, punto_entrada?, salida_por?, entrada_por?} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «salida» {anio, nombre, lat, lon, osm, punto?, punto_entrada?, salida_por?, entrada_por?, fuente, motivo} (punto y lo demás, como en «templo»: los usa geocodificar.mjs para el dibujo, no el plano): el templo del que salió la cofradía ese año, si no fue su sede (el plano de ese año sale y entra ahí; el de fuera de temporada sigue en la sede); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "la-borriquilla-granada": {
    "nombre": "La Borriquilla",
@@ -32,11 +32,16 @@
   },
   "la-sentencia-maravillas-granada": {
    "nombre": "La Sentencia («Maravillas»)",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "la sede de la ficha («San Pedro y San Pablo (Albaicín)») no es un templo: falta situarla con fuente"
-   ]
+   "templo": {
+    "nombre": "Iglesia Parroquial de San Pedro y San Pablo",
+    "lat": 37.1785586,
+    "lon": -3.591314,
+    "osm": "way/120444476",
+    "nombre_osm": "Iglesia de San Pedro y San Pablo",
+    "fuente": "https://hermandadesdegranada.com/pontificia-e-ilustre-hermandad-sacramental-y-cofradia-de-nazarenos-de-jesus-de-la-sentencia-y-maria-santisima-de-las-maravillas/",
+    "fuente_coordenadas": "OpenStreetMap way 120444476"
+   },
+   "casa_hermandad": null
   },
   "el-despojado-silencio-blanco-granada": {
    "nombre": "El Despojado («Silencio Blanco»)",
@@ -58,35 +63,55 @@
   },
   "el-cautivo-granada": {
    "nombre": "El Cautivo",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Capilla junto al convento de la Encarnación; sale del Sagrario»: varios edificios posibles en OSM: Iglesia del Sagrario | Parroquia de la Encarnación"
-   ]
+   "templo": {
+    "nombre": "Parroquia del Sagrario",
+    "lat": 37.175894,
+    "lon": -3.598998,
+    "osm": "way/124069121",
+    "nombre_osm": "Iglesia del Sagrario",
+    "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Granada 2026 (GRANADA 26.pdf), p. 5: «CAUTIVO · Parroquia del Sagrario (Centro)»; la Federación (https://hermandadesdegranada.com/hermandad-sacramental-de-san-francisco-de-asis-y-santa-clara-y-real-cofradia-de-penitencia-de-nuestro-padre-jesus-cautivo-y-maria-santisima-de-la-encarnacion/): desde 1987 sale de la Iglesia Parroquial del Sagrario-Catedral; el itinerario de 2026 empieza «Salida, Pasiegas». La ficha dice «Capilla junto al convento de la Encarnación; sale del Sagrario»: la capilla no tiene fuente con su sitio, y el plano pone el templo del que sale",
+    "fuente_coordenadas": "OpenStreetMap way 124069121: centro del edificio"
+   },
+   "casa_hermandad": null
   },
   "el-trabajo-granada": {
    "nombre": "El Trabajo",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Parroquia del Corpus Christi»: OSM solo tiene el «Convento del Santísimo Corpus»; sin confirmar que sea el mismo templo"
-   ]
+   "templo": {
+    "nombre": "Parroquia del Corpus Christi (Zaidín)",
+    "lat": 37.15552,
+    "lon": -3.599566,
+    "osm": "way/123581005",
+    "nombre_osm": "Iglesia Corpus Cristi",
+    "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Granada 2026 (GRANADA 26.pdf), p. 10: «TRABAJO · Parroquia del Corpus Christi (Zaidín)»; la Federación (https://hermandadesdegranada.com/venerable-hermandad-de-caridad-del-santisimo-cristo-del-trabajo-y-nuestra-senora-de-la-luz/) la da en la calle Garellano, 3. En OSM es la «Iglesia Corpus Cristi» de la calle Flandes 2, en el Zaidín; en el Catastro esa parcela (6925001VG4162F) tiene construcción de uso religioso y linda con la calle Garellano",
+    "fuente_coordenadas": "OpenStreetMap way 123581005: centro del edificio"
+   },
+   "casa_hermandad": null
   },
   "nuestra-senora-de-los-dolores-granada": {
    "nombre": "Nuestra Señora de los Dolores",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "la sede de la ficha («San Pedro y San Pablo») no es un templo: falta situarla con fuente"
-   ]
+   "templo": {
+    "nombre": "Iglesia Parroquial de San Pedro y San Pablo",
+    "lat": 37.1785586,
+    "lon": -3.591314,
+    "osm": "way/120444476",
+    "nombre_osm": "Iglesia de San Pedro y San Pablo",
+    "fuente": "https://hermandadesdegranada.com/real-cofradia-de-nuestra-senora-de-los-dolores/",
+    "fuente_coordenadas": "OpenStreetMap way 120444476"
+   },
+   "casa_hermandad": null
   },
   "jesus-del-rescate-granada": {
    "nombre": "Jesús del Rescate",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Iglesia del Corpus Christi»: OSM solo tiene el «Convento del Santísimo Corpus»; sin confirmar que sea el mismo templo"
-   ]
+   "templo": {
+    "nombre": "Parroquia de Santa María Magdalena (Iglesia del Corpus Christi)",
+    "lat": 37.174082,
+    "lon": -3.601924,
+    "osm": "way/124062537",
+    "nombre_osm": "Parroquia de Santa María Magdalena",
+    "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Granada 2026 (GRANADA 26.pdf), p. 11: «RESCATE · Parroquia de Santa María Magdalena (Centro)». La ficha dice «Iglesia del Corpus Christi (parroquia de la Magdalena)»: en OSM, el «Convento del Santísimo Corpus» (way 124062514) y la parroquia (calle Puentezuelas 20) están juntos; se toma el edificio de la iglesia",
+    "fuente_coordenadas": "OpenStreetMap way 124062537: centro del edificio"
+   },
+   "casa_hermandad": null
   },
   "el-huerto-granada": {
    "nombre": "El Huerto",
@@ -201,11 +226,16 @@
   },
   "los-estudiantes-granada": {
    "nombre": "Los Estudiantes",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Colegiata de los Santos Justo y Pastor»: ningún edificio de OSM con ese nombre"
-   ]
+   "templo": {
+    "nombre": "Colegiata de los Santos Justo y Pastor",
+    "lat": 37.1785526,
+    "lon": -3.6018108,
+    "osm": "relation/14940720",
+    "nombre_osm": "Iglesia de los Santos Justo y Pastor",
+    "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Granada 2026 (GRANADA 26.pdf), p. 20: «LOS ESTUDIANTES · Parroquia de los Santos Justo y Pastor (centro, plaza de la Universidad)»; ficha de la Federación: «Colegiata de los Santos Justo y Pastor»",
+    "fuente_coordenadas": "OpenStreetMap relation 14940720: centro de su recuadro (la caché no trae la geometría de las relaciones)"
+   },
+   "casa_hermandad": null
   },
   "paciencia-y-penas-granada": {
    "nombre": "Paciencia y Penas",
@@ -222,11 +252,16 @@
   },
   "tres-caidas-y-rosario-granada": {
    "nombre": "Tres Caídas y Rosario",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "la sede de la ficha («Santa Isabel la Real / Santo Domingo») no es un templo: falta situarla con fuente"
-   ]
+   "templo": {
+    "nombre": "Iglesia de Santo Domingo",
+    "lat": 37.172947,
+    "lon": -3.594448,
+    "osm": "way/155265056",
+    "nombre_osm": "Iglesia de Santo Domingo",
+    "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Granada 2026 (GRANADA 26.pdf), p. 21: «ROSARIO · Iglesia de Santo Domingo (Realejo)». La ficha dice «Santa Isabel la Real / Santo Domingo»; la Federación (https://hermandadesdegranada.com/la-muy-antigua-real-e-ilustre-hermandad-de-nuestro-padre-jesus-de-las-tres-caidas-y-nuestra-senora-del-rosario-en-sus-misterios-dolorosos/) venera a la Virgen en Santa Escolástica (Santo Domingo), en el Realejo",
+    "fuente_coordenadas": "OpenStreetMap way 155265056: centro del edificio"
+   },
+   "casa_hermandad": null
   },
   "el-nazareno-granada": {
    "nombre": "El Nazareno",
@@ -295,11 +330,16 @@
   },
   "el-silencio-granada": {
    "nombre": "El Silencio",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "la sede de la ficha («San Pedro y San Pablo (Paseo de los Tristes)») no es un templo: falta situarla con fuente"
-   ]
+   "templo": {
+    "nombre": "Iglesia Parroquial de San Pedro y San Pablo",
+    "lat": 37.1785586,
+    "lon": -3.591314,
+    "osm": "way/120444476",
+    "nombre_osm": "Iglesia de San Pedro y San Pablo",
+    "fuente": "https://hermandadesdegranada.com/pontificia-y-real-sacramental-del-senor-san-jose-y-animas-y-cofradia-del-santisimo-cristo-de-la-misericordia-silencio/",
+    "fuente_coordenadas": "OpenStreetMap way 120444476"
+   },
+   "casa_hermandad": null
   },
   "soledad-de-nuestra-senora-humildad-granada": {
    "nombre": "Soledad de Nuestra Señora (Humildad)",
@@ -394,11 +434,16 @@
   },
   "la-resurreccion-granada": {
    "nombre": "La Resurrección",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Parroquia de San Miguel»: el único edificio de OSM con ese nombre está a 4 km del centro; sin confirmar que sea el suyo"
-   ]
+   "templo": {
+    "nombre": "Parroquia de San Miguel Arcángel (Zaidín)",
+    "lat": 37.162494,
+    "lon": -3.593636,
+    "osm": "way/130532614",
+    "nombre_osm": "Iglesia de San Miguel Arcángel",
+    "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Granada 2026 (GRANADA 26.pdf), p. 38: «RESURRECCIÓN · Parroquia de San Miguel Arcángel (Vergeles)»; la Federación (https://hermandadesdegranada.com/venerable-hermandad-sacramental-del-glorioso-arcangel-san-miguel-y-nazarenos-de-nuestro-senor-de-la-resurreccion-y-santa-maria-del-triunfo/): el nuevo templo parroquial de San Miguel Arcángel. En OSM, en la calle Primavera 27; en el Catastro esa parcela (7531042VG4173B) es de uso religioso (1.418 m²). La otra «Iglesia Parroquial de San Miguel» de OSM, a 4 km, no es",
+    "fuente_coordenadas": "OpenStreetMap way 130532614: centro del edificio"
+   },
+   "casa_hermandad": null
   },
   "el-resucitado-granada": {
    "nombre": "El Resucitado",
