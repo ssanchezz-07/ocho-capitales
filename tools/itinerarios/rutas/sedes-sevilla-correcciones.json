@@ -409,8 +409,14 @@
   }
  },
  "pasion-y-muerte-sevilla": {
-  "templo": null,
-  "motivo_templo": "sede canónica: Parroquia de Nuestra Señora del Buen Aire (ficha del Consejo; su web la da en la calle Virgen de Fátima 8), que no está en OSM como templo, así que no tiene punto en el plano de fuera de temporada. Desde 2022 sale de San Juan Bosco (su web), y así lo da la Nómina de vísperas de 2026: ver «salida» (30-nov)",
+  "templo": {
+   "nombre": "Parroquia de Nuestra Señora del Buen Aire",
+   "lat": 37.3778144,
+   "lon": -6.0040405,
+   "nombre_osm": "(no está en OpenStreetMap como templo; revisado el 7-dic-2026)",
+   "fuente": "Ficha del Consejo General de Hermandades y Cofradías de Sevilla (sede canónica: Parroquia de Nuestra Señora del Buen Aire); Guía Diocesana de la Archidiócesis de Sevilla (https://www.archisevilla.org/guia-diocesana/, arciprestazgo de Triana-Los Remedios); dirección, calle Virgen de Fátima 8, de la web de la hermandad",
+   "fuente_coordenadas": "Catastro, parcela 4112316TG3441S (calle Virgen de Fátima 8): tiene un local de uso religioso de 566 m² en planta baja (4112316TG3441S0003FY). Punto aproximado: centro de la parcela, que es una manzana de viviendas con la parroquia en los bajos"
+  },
   "salida": {
    "anio": 2026,
    "nombre": "Parroquia de San Juan Bosco (Triana)",

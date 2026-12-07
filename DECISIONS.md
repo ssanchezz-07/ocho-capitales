@@ -1,5 +1,17 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Sevilla: Pasión y Muerte, en su parroquia del Buen Aire (Catastro); Sevilla, con las 72 sedes en el plano (encargo: «situar los templos que faltan, con fuente oficial y OSM o Catastro»; rama `claude/project-thread-o1xk5z`)
+- **Sede:** la ficha del Consejo da la Parroquia de Nuestra Señora del Buen Aire. La Guía Diocesana de la Archidiócesis la pone en el arciprestazgo de Triana-Los Remedios.
+- **Dirección:** calle Virgen de Fátima, 8, en Los Remedios, junto a la calle Virgen del Buen Aire. La da la web de la hermandad; ninguna fuente oficial trae la dirección.
+- **Coordenadas:** la parroquia no está en OSM como templo. Se usa Catastro:
+  - La parcela 4112316TG3441S (Virgen de Fátima, 8) es una manzana de viviendas.
+  - Tiene un local de **uso religioso** de 566 m² en planta baja (4112316TG3441S0003FY), que confirma la dirección.
+  - El punto es el centro de la parcela (37.3778144, -6.0040405): aproximado, a pocos metros del templo.
+- **Se conserva la salida de 2026** desde San Juan Bosco (Nómina de vísperas). El plano de Sevilla no se regenera.
+- En `site/data/sedes/sevilla.json` solo entra ella.
+- **Para Pablo:** la dirección sale de la web de la hermandad, confirmada por el uso religioso de Catastro. Si no vale, se quita la entrada y vuelve a quedar sin punto.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Córdoba: La Sangre, en Capuchinos (su sede canónica actual); El Higuerón y el Traslado al Sepulcro, sin situar (encargo: «situar los templos que faltan, con fuente oficial y OSM o Catastro»; rama `claude/project-thread-o1xk5z`)
 - **La Sangre:** la ficha decía «Monasterio Cisterciense de la Inmaculada Concepción».
   - Según la ficha oficial de la Agrupación (hermandadesdecordoba.es/martes-santo/hermandad-de-la-sangre/), su sede canónica es la Iglesia Conventual del Santo Ángel (Capuchinos), desde 1996. El Císter fue su sede en los primeros años.

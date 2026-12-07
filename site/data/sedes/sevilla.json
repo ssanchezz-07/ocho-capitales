@@ -1,7 +1,7 @@
 {
  "capital": "sevilla",
  "nombre": "Sevilla",
- "actualizado": "2026-12-06",
+ "actualizado": "2026-12-07",
  "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas, punto?, punto_entrada?, salida_por?, entrada_por?} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «salida» {anio, nombre, lat, lon, osm, punto?, punto_entrada?, salida_por?, entrada_por?, fuente, motivo} (punto y lo demás, como en «templo»: los usa geocodificar.mjs para el dibujo, no el plano): el templo del que salió la cofradía ese año, si no fue su sede (el plano de ese año sale y entra ahí; el de fuera de temporada sigue en la sede); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "la-borriquita-sevilla": {
@@ -907,11 +907,15 @@
   },
   "pasion-y-muerte-sevilla": {
    "nombre": "Pasión y Muerte",
-   "templo": null,
+   "templo": {
+    "nombre": "Parroquia de Nuestra Señora del Buen Aire",
+    "lat": 37.3778144,
+    "lon": -6.0040405,
+    "nombre_osm": "(no está en OpenStreetMap como templo; revisado el 7-dic-2026)",
+    "fuente": "Ficha del Consejo General de Hermandades y Cofradías de Sevilla (sede canónica: Parroquia de Nuestra Señora del Buen Aire); Guía Diocesana de la Archidiócesis de Sevilla (https://www.archisevilla.org/guia-diocesana/, arciprestazgo de Triana-Los Remedios); dirección, calle Virgen de Fátima 8, de la web de la hermandad",
+    "fuente_coordenadas": "Catastro, parcela 4112316TG3441S (calle Virgen de Fátima 8): tiene un local de uso religioso de 566 m² en planta baja (4112316TG3441S0003FY). Punto aproximado: centro de la parcela, que es una manzana de viviendas con la parroquia en los bajos"
+   },
    "casa_hermandad": null,
-   "falta": [
-    "sede canónica: Parroquia de Nuestra Señora del Buen Aire (ficha del Consejo; su web la da en la calle Virgen de Fátima 8), que no está en OSM como templo, así que no tiene punto en el plano de fuera de temporada. Desde 2022 sale de San Juan Bosco (su web), y así lo da la Nómina de vísperas de 2026: ver «salida» (30-nov)"
-   ],
    "salida": {
     "anio": 2026,
     "nombre": "Parroquia de San Juan Bosco (Triana)",
