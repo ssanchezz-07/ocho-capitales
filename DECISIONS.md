@@ -1,5 +1,20 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Málaga: las ocho fichas de vísperas siguen sin itinerario (no hay fuente oficial de 2026) (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
+- **Cuáles son:**
+  - Sábado de Pasión: Mutilado (Clemencia), Desamparados, Verdad y Sagrario, Luz y Mar y Buen Camino (Gamarra).
+  - Viernes de Dolores: Medinaceli (Martiricos), Dolores del Puerto de la Torre y Dolores de Churriana.
+- **Dónde se buscó**, en las tres fuentes oficiales que hay en local (`Itinerarios Semana Santa/2026/Málaga`), buscando sus nombres página a página. Ninguna trae a estas ocho:
+  - **Horarios_ACC_SS_2026.pdf:** «Gamarra» solo sale como el Carril de Gamarra de Nueva Esperanza.
+  - **Itinerario SS Málaga 2026 2.pdf** (Agrupación): «Churriana» solo sale en el nombre de una banda.
+  - **MALAGA 26.pdf** (programa de Canal Sur): lo mismo.
+  - La Agrupación y Canal Sur empiezan en el Domingo de Ramos.
+- **En la web:**
+  - Solo hay prensa y agendas (planomato, donporque) con horas sueltas: Luz y Mar a las 16:30, Gamarra a las 09:45.
+  - También están los comunicados de cortes de tráfico del Ayuntamiento.
+  - Ninguna es Consejo, Agrupación ni Canal Sur, y no se usan.
+- **Para Pablo:** si se acepta otra fuente para las vísperas (la web de cada hermandad o los comunicados del Ayuntamiento), se pueden copiar.
+
 ## 2026-12-07 · Huelva: La Bendición con su itinerario del Consejo · Córdoba: El Higuerón y el Traslado al Sepulcro, sin itinerario oficial de 2026 (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
 - **Huelva, La Bendición** (Sábado de Pasión):
   - **Fuente:** el «Horario e Itinerario Oficial 2026» del Consejo (Horario-e-itinerario-2026.pdf, p. 6; ya estaba en `huelva-2026-consejo.json`). «El Llamador» no la trae.
