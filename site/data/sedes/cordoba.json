@@ -1,7 +1,7 @@
 {
  "capital": "cordoba",
  "nombre": "Córdoba",
- "actualizado": "2026-10-26",
+ "actualizado": "2026-12-07",
  "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "entrada-triunfal-cordoba": {
@@ -193,11 +193,16 @@
   },
   "la-sangre-cordoba": {
    "nombre": "La Sangre",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Monasterio Cisterciense de la Inmaculada Concepción»: ningún edificio de OSM con ese nombre"
-   ]
+   "templo": {
+    "nombre": "Iglesia conventual del Santo Ángel",
+    "lat": 37.8880625,
+    "lon": -4.7768984,
+    "osm": "way/96268496",
+    "nombre_osm": "Iglesia Conventual del Santo Ángel",
+    "fuente": "https://www.hermandadesdecordoba.es/martes-santo/hermandad-de-la-sangre/",
+    "fuente_coordenadas": "OpenStreetMap way 96268496"
+   },
+   "casa_hermandad": null
   },
   "el-buen-suceso-cordoba": {
    "nombre": "El Buen Suceso",

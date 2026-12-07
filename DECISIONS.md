@@ -1,5 +1,16 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Córdoba: La Sangre, en Capuchinos (su sede canónica actual); El Higuerón y el Traslado al Sepulcro, sin situar (encargo: «situar los templos que faltan, con fuente oficial y OSM o Catastro»; rama `claude/project-thread-o1xk5z`)
+- **La Sangre:** la ficha decía «Monasterio Cisterciense de la Inmaculada Concepción».
+  - Según la ficha oficial de la Agrupación (hermandadesdecordoba.es/martes-santo/hermandad-de-la-sangre/), su sede canónica es la Iglesia Conventual del Santo Ángel (Capuchinos), desde 1996. El Císter fue su sede en los primeros años.
+  - Se cambia en `tools/enrich-cordoba.js` a «Iglesia conventual del Santo Ángel (Capuchinos)», escrito igual que en La Paz.
+  - `sedes.mjs` ya la casa sola con OSM: way 96268496, «Iglesia Conventual del Santo Ángel». En `site/data/sedes/cordoba.json` solo entra ella.
+  - Su recorrido de 2026 ya salía de Capuchinos, así que no se regenera.
+- **Sin situar:** La Sangre de El Higuerón («El Higuerón») y el Traslado al Sepulcro («Colonia de la Paz»).
+  - Ninguna de las dos sale en la web de la Agrupación, y no hay otra fuente oficial que diga su templo.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+- Córdoba queda con 42 de 44 sedes situadas.
+
 ## 2026-12-07 · Málaga: tres templos más en el plano (El Rescate, El Descendimiento y Los Viñeros); Salesianos y las vísperas, sin situar (encargo: «situar los templos que faltan, con fuente oficial y OSM o Catastro»; rama `claude/project-thread-o1xk5z`)
 - **Fuente de la sede:** la ficha de cada hermandad en la web de la Agrupación y la guía «Málaga Nazarena» de la Agrupación (Guía-Malaga-Nazarena-Itinerarios-Urbanos-Cofrades.pdf).
 - **Coordenadas** (`rutas/sedes-malaga-correcciones.json`):
