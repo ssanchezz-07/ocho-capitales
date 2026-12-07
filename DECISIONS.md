@@ -1,5 +1,17 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Jaén: El Cautivo y La Buena Muerte, con sus dos columnas separadas, copiadas celda a celda de la p. 28 del programa «Nazareno» (encargo: «revisa las rejillas de La Buena Muerte y El Cautivo de Jaén, que parecían juntar dos columnas»; rama `claude/project-thread-o1xk5z`)
+
+- **Fuente:** JAEN 26.pdf (Canal Sur Radio), p. 28, Miércoles Santo, la misma de antes. Página renderizada a 400 ppp y copiada a `A_MANO` de `unir.mjs`, como El Huerto, Los Estudiantes, Divino Maestro, La Estrella y La Clemencia.
+- **El fallo:** el lector de rejillas leía cada fila juntando dos columnas. Salían celdas como «Núñez de Sagrado Balboa Corazón» y «Eduardo Arroyo SALIDA (inicio)», y en el caso de La Buena Muerte un «ENTRADA Bernabé TEMPLO» a media lista.
+- **El Cautivo** (Parroquia de Santa Isabel):
+  - Ahora lleva dos columnas: cruz de guía (Salida 16:55, venia 19:20, entrada a las 00:30) y palio (Salida 17:15, entrada a la 01:00).
+  - Antes era un solo «palio» mezclado.
+  - Su templo sigue sin situar, igual que antes: la salida y la entrada van estimadas.
+- **La Buena Muerte** (Santa Iglesia Catedral):
+  - Ahora lleva dos columnas: cruz de guía (Salida 18:45, venia 20:50, entrada 22:40) y paso de las Angustias (Salida 19:45, entrada 23:40).
+  - El recorrido dibujado pasa de 185 m a 2.051 m: antes se quedaba en el entorno de la Catedral.
+- **Sin cambiar:** las horas de la ficha, que salen de `horas-salida-jaen-2026.json`. Tampoco se toca ninguna otra cofradía: en `itinerarios-2026.json` y en `recorridos/jaen.json` solo entran estas dos.
 ## 2026-12-07 · Granada: «Alhóndiga» es la Calle Alhóndiga; cinco recorridos sin los tramos en línea recta de la plaza (encargo: «revisa las rectas de Granada: Alhóndiga, Pasiegas, Romanilla»; rama `claude/project-thread-o1xk5z`)
 
 - **Causa:** el geocodificador casaba «Alhóndiga» con la Plaza de la Alhóndiga (way 30602004). En OSM esa plaza es un área peatonal cerrada que no comparte nodos con el callejero, así que el enrutador no encontraba camino y unía los puntos en línea recta, por encima de las manzanas.

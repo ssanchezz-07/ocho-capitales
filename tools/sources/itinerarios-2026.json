@@ -6590,7 +6590,7 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "palio": [
+    "cruz de guía": [
      {
       "fila": "17:00",
       "lugar": "SALIDA",
@@ -6598,104 +6598,140 @@
      },
      {
       "fila": "17:30",
-      "lugar": "Sagrado Corazón"
+      "lugar": "Sagrado Corazón (C/ Alberca)"
      },
+     {
+      "fila": "18:00",
+      "lugar": "Núñez de Balboa"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Millán de Priego (Rey Alhamar)"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Plaza Jardinillos (Eduardo Arroyo)"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Roldán y Marín (Venia)",
+      "hora": "19:20"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Bernabé Soriano",
+      "hora": "19:50"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Campanas"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Audiencia"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Martínez Molina (Pza. Rosales)"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Santo Domingo"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Iglesia Magdalena",
+      "hora": "22:20"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "C/ Puerta Martos (Sede AAVV)"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Tallista Vicente Castillo"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Santo Rostro"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "ENTRADA TEMPLO"
+     }
+    ],
+    "palio": [
      {
       "fila": "17:30",
       "lugar": "SALIDA",
       "hora": "17:15"
      },
      {
-      "fila": "17:30",
-      "lugar": "(C/ Alberca)"
-     },
-     {
       "fila": "18:00",
-      "lugar": "Núñez de Sagrado Balboa Corazón"
+      "lugar": "Sagrado Corazón"
      },
      {
       "fila": "18:30",
-      "lugar": "Millán de Priego Núñez de (Rey Alhamar) Balboa"
+      "lugar": "Núñez de Balboa"
      },
      {
       "fila": "19:00",
-      "lugar": "Plaza Jardinillos Millán de Priego (Eduardo Arroyo) (Rey Alhamar)"
+      "lugar": "Millán de Priego (Rey Alhamar)"
      },
      {
       "fila": "19:30",
-      "lugar": "Plaza Jardinillos Roldán y Marín (Eduardo"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "(Venia Arroyo)",
-      "hora": "19:20"
+      "lugar": "Plaza Jardinillos (Eduardo Arroyo)"
      },
      {
       "fila": "20:00",
-      "lugar": "Bernabé Roldán y Marín"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Soriano",
+      "lugar": "Roldán y Marín",
       "hora": "19:50"
      },
      {
       "fila": "20:30",
-      "lugar": "Bernabé Campanas"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Soriano",
+      "lugar": "Bernabé Soriano",
       "hora": "20:15"
      },
      {
       "fila": "21:00",
-      "lugar": "Plaza Audiencia Campanas"
+      "lugar": "Campanas"
      },
      {
       "fila": "21:30",
-      "lugar": "Martínez Molina Plaza Audiencia (Pza. Rosales)"
+      "lugar": "Plaza Audiencia"
      },
      {
       "fila": "22:00",
-      "lugar": "Martínez Molina Pza. S. Ildefonso / Campanas (Pza. Santo Domingo (Pza. Rosales)"
+      "lugar": "Martínez Molina (Pza. Rosales)"
      },
      {
       "fila": "22:30",
-      "lugar": "Iglesia Magdalena Santo Domingo",
-      "hora": "22:20"
+      "lugar": "Santo Domingo"
      },
      {
       "fila": "23:00",
-      "lugar": "C/ Puerta Iglesia Martos (Sede Magdalena"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "AAVV",
+      "lugar": "Iglesia Magdalena",
       "hora": "22:50"
      },
      {
       "fila": "23:30",
-      "lugar": "C/ Puerta Tallista Vicente Martos (Sede"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Castillo AAVV"
+      "lugar": "C/ Puerta Martos (Sede AAVV)"
      },
      {
       "fila": "00:00",
-      "lugar": "Santo Rostro Castillo"
+      "lugar": "Tallista Vicente Castillo"
      },
      {
       "fila": "00:30",
-      "lugar": "ENTRADA Santo Rostro TEMPLO"
+      "lugar": "Santo Rostro"
      },
      {
       "fila": "01:00",
       "lugar": "ENTRADA TEMPLO"
      }
     ]
-   }
+   },
+   "a_mano": "JAEN 26.pdf, p. 28"
   },
   "el-perdon-jaen": {
    "ciudad": "jaen",
@@ -6813,7 +6849,7 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "paso": [
+    "cruz de guía": [
      {
       "fila": "18:30",
       "lugar": "SALIDA",
@@ -6825,38 +6861,65 @@
      },
      {
       "fila": "19:30",
-      "lugar": "Eduardo Arroyo SALIDA (inicio)"
+      "lugar": "Eduardo Arroyo (inicio)"
      },
      {
       "fila": "20:00",
-      "lugar": "Eduardo Arroyo Campanas (final)"
+      "lugar": "Eduardo Arroyo (final)"
      },
      {
       "fila": "20:30",
-      "lugar": "Madre Soledad Eduardo Torres Acosta (inicio)"
+      "lugar": "Madre Soledad Torres Acosta"
      },
      {
       "fila": "21:00",
-      "lugar": "(Venia (final)",
+      "lugar": "Roldán y Marín (Venia)",
       "hora": "20:50"
      },
      {
       "fila": "21:30",
-      "lugar": "Bernabé Madre Soriano Torres"
+      "lugar": "Bernabé Soriano"
      },
      {
       "fila": "22:00",
-      "lugar": "Campanas Roldán y",
+      "lugar": "Campanas",
       "hora": "22:10"
      },
      {
       "fila": "22:30",
-      "lugar": "ENTRADA Bernabé TEMPLO"
+      "lugar": "ENTRADA TEMPLO",
+      "hora": "22:40"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "19:30",
+      "lugar": "SALIDA",
+      "hora": "19:45"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Campanas"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Eduardo Arroyo (inicio)"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Eduardo Arroyo (final)"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Madre Soledad Torres Acosta"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Roldán y Marín"
      },
      {
       "fila": "22:30",
-      "lugar": "Soriano",
-      "hora": "22:40"
+      "lugar": "Bernabé Soriano"
      },
      {
       "fila": "23:00",
@@ -6868,7 +6931,8 @@
       "hora": "23:40"
      }
     ]
-   }
+   },
+   "a_mano": "JAEN 26.pdf, p. 28"
   },
   "la-lanzada-jaen": {
    "ciudad": "jaen",
