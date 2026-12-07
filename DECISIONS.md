@@ -1,5 +1,28 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Huelva: los once templos nuevos, unidos a su calle («punto») y con sus recorridos regenerados desde el templo (encargo: «une cada templo con su calle y regenera esos recorridos sin tramos en línea recta»; rama `claude/project-thread-o1xk5z`)
+- **«punto»** (`rutas/sedes-huelva-correcciones.json`), con su `fuente_punto`: es el nodo de OSM más cercano al templo de la primera calle del itinerario oficial de 2026 del Consejo. Esa calle es también la última en todos, así que no hace falta `punto_entrada`.
+  - **Sagrado Corazón** (La Sagrada Cena, Las Tres Caídas y La Victoria): Presbítero Pablo Rodríguez, way 99696410, a 32 m.
+  - **San Sebastián** (Los Mutilados y Los Estudiantes): Doctor Cantero Cuadrado, way 65372776, a 13 m.
+  - **Los Dolores** (La Lanzada): Presbítero Manuel López Vega, way 99716086, a 53 m.
+  - **La Esperanza:** Esperanza Coronada, way 140828204, a 45 m.
+  - **La Misericordia:** Rábida, way 126399871, a 22 m. El Consejo empieza por el Pasaje Cristo de la Misericordia, que no está en OSM.
+  - **La Fe:** Cristo de la Fe, way 486435099, a 34 m.
+  - **La Redención:** Avenida de Santa Marta, way 29326181, a 23 m. La calle Cristo de la Redención no está en OSM; Santa Marta es la primera de «El Llamador».
+  - **El Cautivo:** Plaza de la Misericordia, way 487031223, a 15 m.
+- **Recorridos:** `geocodificar.mjs` y `enrutar.mjs huelva` con la caché local. En `recorridos/huelva.json` solo entran estas once; ninguna otra hermandad cambiaba.
+  - **Antes:** la salida y la entrada eran puntos «estimados» en la primera calle con hora, a veces a cientos de metros del templo. Por ejemplo, La Victoria salía de la Alameda Sundheim y Los Mutilados de La Fuente.
+  - **Ahora:** salen y entran en su templo, por su calle. Los tramos del templo van por calles, sin rectas.
+  - **Espolones de 20 m o más** (ida y vuelta por el mismo sitio): ninguno nuevo. Desaparece el de la cruz de La Esperanza.
+  - **Rodeos:** ninguno, ni antes ni ahora.
+  - **Metros fuera de las calles, sin cambio** en 18 de los 22 tramos.
+  - **Suben en tres** (Mutilados, Victoria y Estudiantes, en la cruz) **y en el palio de La Victoria.** En todos es por un punto «estimado» de «El Llamador» que no es una calle: «Parque A. Sánchez» (120 m, la cruz de Los Mutilados) y «Barrio Obrero» (71 m, La Victoria; el mismo que ya tenía La Sagrada Cena).
+    - Antes esos puntos caían amontonados en la falsa salida, y ahora van entre el templo y la calle siguiente.
+- **Alias «Rodrigo Triana»** → Calle Rodrigo de Triana (`alias-calles-huelva.json`). Se quitó el 30-nov por un espolón de 105 m. Probado otra vez con Los Mutilados saliendo de San Sebastián, entra:
+  - La cruz pasa de 208 a 135 m fuera de las calles, sin espolón ni rodeo.
+  - No cambia ninguna otra hermandad.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Málaga: seis de las ocho vísperas, con itinerario, hora y sede del comunicado del Ayuntamiento; Medinaceli (Martiricos) y Dolores de Churriana, sin fuente aceptada (encargo: «itinerario 2026, hora de salida y sede situada de cada una»; rama `claude/project-thread-o1xk5z`)
 - **Decisión de Pablo (7-dic-2026):** para las ocho vísperas sin itinerario oficial se acepta como fuente la web o las redes oficiales de cada hermandad, o los comunicados del Ayuntamiento de Málaga, la que aparezca antes. La prensa sola no vale.
 - **Fuente usada:** el comunicado de Movilidad del Ayuntamiento del 27-mar-2026, «Información de movilidad para el fin de semana» (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf).
