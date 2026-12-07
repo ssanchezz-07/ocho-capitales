@@ -1,5 +1,21 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Cádiz: La Sanidad y Humillación y Piedad no tienen nada pendiente; solo faltan en `itinerarios-2026.json`, y no hace falta (encargo: «comprobar si de verdad falta algo o es solo ese archivo»; rama `claude/project-thread-o1xk5z`)
+- **Qué tienen:**
+  - **Recorrido** en `site/data/recorridos/cadiz.json`, del cuadernillo «Cruz de Guía» de Radio Cádiz 2026:
+    - La Sanidad: p. 21, paso de misterio, 23 puntos, sale a las 16:45 del Oratorio de San Felipe Neri.
+    - Humillación y Piedad: p. 6, 22 puntos, sale a las 18:55 de Santiago.
+  - **Ficha y plano:** los dos se ven completos en la ficha («En la calle») y en el plano del día (`data/menu/ss/cadiz-martes-santo.json` y `cadiz-sabado-de-pasion.json`).
+  - **Hora en la ficha:**
+    - La Sanidad: 16:30, salida de la cruz de guía, de la tabla de Canal Sur.
+    - Humillación y Piedad: 18:35, salida de la cruz de guía, Radio Cádiz p. 6.
+- **Qué falta:** solo su entrada en `tools/sources/itinerarios-2026.json`, el «itinerario leído» de cada capital. Los otros 31 recorridos de Cádiz sí la tienen.
+- **Por qué no importa:** en Cádiz ese archivo solo sirve para tres cosas, y ninguna cambia lo que se ve:
+  - Respaldar la hora de la ficha, que estas dos ya tienen de su fuente.
+  - Decir de qué parte del cortejo son las horas, que en Cádiz no se dice nunca.
+  - La base de datos de `tools/db`.
+- No se toca nada.
+
 ## 2026-12-07 · Sevilla: Pasión y Muerte, en su parroquia del Buen Aire (Catastro); Sevilla, con las 72 sedes en el plano (encargo: «situar los templos que faltan, con fuente oficial y OSM o Catastro»; rama `claude/project-thread-o1xk5z`)
 - **Sede:** la ficha del Consejo da la Parroquia de Nuestra Señora del Buen Aire. La Guía Diocesana de la Archidiócesis la pone en el arciprestazgo de Triana-Los Remedios.
 - **Dirección:** calle Virgen de Fátima, 8, en Los Remedios, junto a la calle Virgen del Buen Aire. La da la web de la hermandad; ninguna fuente oficial trae la dirección.
