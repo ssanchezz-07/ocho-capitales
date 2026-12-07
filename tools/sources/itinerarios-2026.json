@@ -43168,6 +43168,654 @@
     ]
    },
    "a_mano": "Horario-e-itinerario-2026.pdf, p. 6"
+  },
+  "dolores-del-puerto-de-la-torre-malaga": {
+   "ciudad": "malaga",
+   "dia": "Viernes de Dolores",
+   "fuente": "Comunicado de Movilidad del Ayuntamiento de Málaga (27 de marzo de 2026), con los recorridos y horarios de las procesiones del fin de semana",
+   "pdf": "COMUNICADO.pdf",
+   "horas_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (p. 1: Ayuntamiento de Málaga, Área de Movilidad: «Información de movilidad para el fin de semana», 27 de marzo de 2026; «Procesión de Nuestra Señora de los Dolores, de 20:30 a 02:30 horas del día 28»)",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "20:30"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza de la Iglesia"
+     },
+     {
+      "fila": "",
+      "lugar": "Lope de Rueda"
+     },
+     {
+      "fila": "",
+      "lugar": "Escritor Enrique Castillo"
+     },
+     {
+      "fila": "",
+      "lugar": "Escritor Busto Previ"
+     },
+     {
+      "fila": "",
+      "lugar": "Batanes"
+     },
+     {
+      "fila": "",
+      "lugar": "Lope de Rueda"
+     },
+     {
+      "fila": "",
+      "lugar": "Escritora Ana María Matute"
+     },
+     {
+      "fila": "",
+      "lugar": "Joyería"
+     },
+     {
+      "fila": "",
+      "lugar": "Orfebrería"
+     },
+     {
+      "fila": "",
+      "lugar": "Lara Castañeda"
+     },
+     {
+      "fila": "",
+      "lugar": "Ciruelos"
+     },
+     {
+      "fila": "",
+      "lugar": "Jesús de la Sentencia"
+     },
+     {
+      "fila": "",
+      "lugar": "Forja"
+     },
+     {
+      "fila": "",
+      "lugar": "Lara Castañeda"
+     },
+     {
+      "fila": "",
+      "lugar": "Lope de Rueda"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "02:30"
+     }
+    ]
+   },
+   "a_mano": "COMUNICADO.pdf, p. 1"
+  },
+  "buen-camino-gamarra-malaga": {
+   "ciudad": "malaga",
+   "dia": "Sábado de Pasión",
+   "fuente": "Comunicado de Movilidad del Ayuntamiento de Málaga (27 de marzo de 2026), con los recorridos y horarios de las procesiones del fin de semana",
+   "pdf": "COMUNICADO.pdf",
+   "horas_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (p. 1: Ayuntamiento de Málaga, Área de Movilidad: «Información de movilidad para el fin de semana», 27 de marzo de 2026; «Procesión Nuestra Señora del Buen Camino, de 9:45 a 14:00»)",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "09:45"
+     },
+     {
+      "fila": "",
+      "lugar": "Sondalezas"
+     },
+     {
+      "fila": "",
+      "lugar": "Palo Mayor"
+     },
+     {
+      "fila": "",
+      "lugar": "Doctor Escassi"
+     },
+     {
+      "fila": "",
+      "lugar": "Doctor Pérez Montaut"
+     },
+     {
+      "fila": "",
+      "lugar": "Pasaje Aralar"
+     },
+     {
+      "fila": "",
+      "lugar": "Pasaje Gorbea"
+     },
+     {
+      "fila": "",
+      "lugar": "Pasaje Urbasa"
+     },
+     {
+      "fila": "",
+      "lugar": "Pasaje Begoña"
+     },
+     {
+      "fila": "",
+      "lugar": "Rivas Fernández"
+     },
+     {
+      "fila": "",
+      "lugar": "Francisco Ferrer"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Prudencio Jiménez"
+     },
+     {
+      "fila": "",
+      "lugar": "José María Coopello"
+     },
+     {
+      "fila": "",
+      "lugar": "Rivas Fernández"
+     },
+     {
+      "fila": "",
+      "lugar": "Domingo Lozano"
+     },
+     {
+      "fila": "",
+      "lugar": "Doctor Morales Villarrubia"
+     },
+     {
+      "fila": "",
+      "lugar": "Los Rosales"
+     },
+     {
+      "fila": "",
+      "lugar": "Brújula"
+     },
+     {
+      "fila": "",
+      "lugar": "Sondalezas"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "14:00"
+     }
+    ]
+   },
+   "a_mano": "COMUNICADO.pdf, p. 1"
+  },
+  "luz-y-mar-malaga": {
+   "ciudad": "malaga",
+   "dia": "Sábado de Pasión",
+   "fuente": "Comunicado de Movilidad del Ayuntamiento de Málaga (27 de marzo de 2026), con los recorridos y horarios de las procesiones del fin de semana",
+   "pdf": "COMUNICADO.pdf",
+   "horas_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (p. 1: Ayuntamiento de Málaga, Área de Movilidad: «Información de movilidad para el fin de semana», 27 de marzo de 2026; «Procesión Santísimo Cristo, Luz del Mundo, María Santísima del Mar, Nuestro Padre Jesús de los Niños y San Andrés Apóstol (Hermandad de San Andrés), de 16:30 a 00:00 horas»)",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "16:30"
+     },
+     {
+      "fila": "",
+      "lugar": "Cortés el Viejo"
+     },
+     {
+      "fila": "",
+      "lugar": "Hoyo Higuerón"
+     },
+     {
+      "fila": "",
+      "lugar": "Canchal"
+     },
+     {
+      "fila": "",
+      "lugar": "Llanonillos"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto Oncala"
+     },
+     {
+      "fila": "",
+      "lugar": "Panerón"
+     },
+     {
+      "fila": "",
+      "lugar": "Cancho Pérez"
+     },
+     {
+      "fila": "",
+      "lugar": "Alcalareño"
+     },
+     {
+      "fila": "",
+      "lugar": "Balazón"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida Europa"
+     },
+     {
+      "fila": "",
+      "lugar": "Calerito"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida Europa"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida Isaac Peral"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida La Luz"
+     },
+     {
+      "fila": "",
+      "lugar": "El Ches"
+     },
+     {
+      "fila": "",
+      "lugar": "Currito de la Cruz"
+     },
+     {
+      "fila": "",
+      "lugar": "Conejito de Málaga"
+     },
+     {
+      "fila": "",
+      "lugar": "Alcalde Joaquín Alonso"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida Europa"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto Oncala"
+     },
+     {
+      "fila": "",
+      "lugar": "Llanonillos"
+     },
+     {
+      "fila": "",
+      "lugar": "Canchal"
+     },
+     {
+      "fila": "",
+      "lugar": "Hoyo Higuerón"
+     },
+     {
+      "fila": "",
+      "lugar": "Cortés el Viejo"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "00:00"
+     }
+    ]
+   },
+   "a_mano": "COMUNICADO.pdf, p. 1"
+  },
+  "verdad-y-sagrario-malaga": {
+   "ciudad": "malaga",
+   "dia": "Sábado de Pasión",
+   "fuente": "Comunicado de Movilidad del Ayuntamiento de Málaga (27 de marzo de 2026), con los recorridos y horarios de las procesiones del fin de semana",
+   "pdf": "COMUNICADO.pdf",
+   "horas_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (p. 1: Ayuntamiento de Málaga, Área de Movilidad: «Información de movilidad para el fin de semana», 27 de marzo de 2026; «Salida procesional Asociación de Fieles de Nuestro Señor Jesús de la Paz y Verdad y Sagrario, de 17:00 a 22:00 horas»)",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida Virgen del Rocío",
+      "hora": "17:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Pío XII"
+     },
+     {
+      "fila": "",
+      "lugar": "Virgen de las Flores"
+     },
+     {
+      "fila": "",
+      "lugar": "Argentea"
+     },
+     {
+      "fila": "",
+      "lugar": "Francisco Paula Pareja"
+     },
+     {
+      "fila": "",
+      "lugar": "Simeón Giménez Reyna"
+     },
+     {
+      "fila": "",
+      "lugar": "Pedro Gómez Chaix"
+     },
+     {
+      "fila": "",
+      "lugar": "Virgen del Rocío"
+     },
+     {
+      "fila": "",
+      "lugar": "Virgen de la Inmaculada"
+     },
+     {
+      "fila": "",
+      "lugar": "Plazuela Jesús de la Verdad"
+     },
+     {
+      "fila": "",
+      "lugar": "Virgen de la Paloma"
+     },
+     {
+      "fila": "",
+      "lugar": "Virgen de la Esperanza"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada Virgen del Rocío",
+      "hora": "22:00"
+     }
+    ]
+   },
+   "a_mano": "COMUNICADO.pdf, p. 1"
+  },
+  "desamparados-malaga": {
+   "ciudad": "malaga",
+   "dia": "Sábado de Pasión",
+   "fuente": "Comunicado de Movilidad del Ayuntamiento de Málaga (27 de marzo de 2026), con los recorridos y horarios de las procesiones del fin de semana",
+   "pdf": "COMUNICADO.pdf",
+   "horas_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (p. 2: Ayuntamiento de Málaga, Área de Movilidad: «Información de movilidad para el fin de semana», 27 de marzo de 2026; «Salida penitencial del Grupo Parroquial Jesucristo en su Pasión y Nuestra Señora de los Desamparados de la Parroquia de Santa María Goretti, de 18:00 a 23:30 horas»)",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "18:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Corregidor Antonio de Bobadilla"
+     },
+     {
+      "fila": "",
+      "lugar": "Corregidor Francisco de Molina"
+     },
+     {
+      "fila": "",
+      "lugar": "Corregidor Pedro Zapata"
+     },
+     {
+      "fila": "",
+      "lugar": "Cristóbal de Villalón"
+     },
+     {
+      "fila": "",
+      "lugar": "Obsidiana"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida José Ortega y Gasset"
+     },
+     {
+      "fila": "",
+      "lugar": "Juan Gris"
+     },
+     {
+      "fila": "",
+      "lugar": "Carratraca"
+     },
+     {
+      "fila": "",
+      "lugar": "Alozaina"
+     },
+     {
+      "fila": "",
+      "lugar": "Alcalde Díaz Zafra"
+     },
+     {
+      "fila": "",
+      "lugar": "Alozaina"
+     },
+     {
+      "fila": "",
+      "lugar": "Valle de Abdalajís"
+     },
+     {
+      "fila": "",
+      "lugar": "Casarabonela"
+     },
+     {
+      "fila": "",
+      "lugar": "Iznate"
+     },
+     {
+      "fila": "",
+      "lugar": "Río Arrago"
+     },
+     {
+      "fila": "",
+      "lugar": "Ciudad de Andújar"
+     },
+     {
+      "fila": "",
+      "lugar": "Río Duratón"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Río Trabanco"
+     },
+     {
+      "fila": "",
+      "lugar": "Río Águeda"
+     },
+     {
+      "fila": "",
+      "lugar": "Alozaina"
+     },
+     {
+      "fila": "",
+      "lugar": "Periana"
+     },
+     {
+      "fila": "",
+      "lugar": "Coronel Osuna"
+     },
+     {
+      "fila": "",
+      "lugar": "Mijas"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida José Ortega y Gasset"
+     },
+     {
+      "fila": "",
+      "lugar": "Corregidor Ruiz de Pereda"
+     },
+     {
+      "fila": "",
+      "lugar": "Río Cabrera"
+     },
+     {
+      "fila": "",
+      "lugar": "Río Mao"
+     },
+     {
+      "fila": "",
+      "lugar": "Río Boeza"
+     },
+     {
+      "fila": "",
+      "lugar": "Corregidor Ruiz de Pereda"
+     },
+     {
+      "fila": "",
+      "lugar": "Corregidor Paz y Guzmán"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "23:30"
+     }
+    ]
+   },
+   "a_mano": "COMUNICADO.pdf, p. 2"
+  },
+  "mutilado-clemencia-malaga": {
+   "ciudad": "malaga",
+   "dia": "Sábado de Pasión",
+   "fuente": "Comunicado de Movilidad del Ayuntamiento de Málaga (27 de marzo de 2026), con los recorridos y horarios de las procesiones del fin de semana",
+   "pdf": "COMUNICADO.pdf",
+   "horas_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (p. 2: Ayuntamiento de Málaga, Área de Movilidad: «Información de movilidad para el fin de semana», 27 de marzo de 2026; «Salida procesional Santo Cristo de la Clemencia (Mutilado), de 18:00 a 23:55 horas»)",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "18:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Compañía"
+     },
+     {
+      "fila": "",
+      "lugar": "Salvago"
+     },
+     {
+      "fila": "",
+      "lugar": "Especería"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza de la Constitución"
+     },
+     {
+      "fila": "",
+      "lugar": "Granada"
+     },
+     {
+      "fila": "",
+      "lugar": "Santa Lucía"
+     },
+     {
+      "fila": "",
+      "lugar": "Mártires"
+     },
+     {
+      "fila": "",
+      "lugar": "Comedias"
+     },
+     {
+      "fila": "",
+      "lugar": "Méndez Núñez"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Uncibay"
+     },
+     {
+      "fila": "",
+      "lugar": "Méndez Núñez"
+     },
+     {
+      "fila": "",
+      "lugar": "Granada"
+     },
+     {
+      "fila": "",
+      "lugar": "Echegaray"
+     },
+     {
+      "fila": "",
+      "lugar": "San Agustín"
+     },
+     {
+      "fila": "",
+      "lugar": "Císter"
+     },
+     {
+      "fila": "",
+      "lugar": "Patio de los Naranjos"
+     },
+     {
+      "fila": "",
+      "lugar": "Postigo de los Abades"
+     },
+     {
+      "fila": "",
+      "lugar": "Strachan"
+     },
+     {
+      "fila": "",
+      "lugar": "Torre de Sandoval"
+     },
+     {
+      "fila": "",
+      "lugar": "Bolsa"
+     },
+     {
+      "fila": "",
+      "lugar": "Marín García"
+     },
+     {
+      "fila": "",
+      "lugar": "Doctor Felipe Sánchez de la Cuesta y Alarcón"
+     },
+     {
+      "fila": "",
+      "lugar": "Alarcón Luján"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Félix Sáenz"
+     },
+     {
+      "fila": "",
+      "lugar": "San Juan"
+     },
+     {
+      "fila": "",
+      "lugar": "Calderón de la Barca"
+     },
+     {
+      "fila": "",
+      "lugar": "Fernán González"
+     },
+     {
+      "fila": "",
+      "lugar": "Cisneros"
+     },
+     {
+      "fila": "",
+      "lugar": "Especería"
+     },
+     {
+      "fila": "",
+      "lugar": "Salvago"
+     },
+     {
+      "fila": "",
+      "lugar": "Compañía"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "23:55"
+     }
+    ]
+   },
+   "a_mano": "COMUNICADO.pdf, p. 2"
   }
  },
  "sin_emparejar": [

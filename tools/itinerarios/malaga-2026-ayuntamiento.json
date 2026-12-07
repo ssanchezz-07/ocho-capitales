@@ -1,0 +1,56 @@
+{
+ "_leeme": "Vísperas de Málaga 2026 sin itinerario de la Agrupación ni de Canal Sur. Por decisión de Pablo (7-dic-2026) se aceptan la web o redes oficiales de cada hermandad o los comunicados del Ayuntamiento de Málaga, la que aparezca antes; la prensa sola no vale. Para estas seis la que aparece es el comunicado de Movilidad del 27-mar-2026, copiado tal cual: «desde» y «hasta» son el horario de la procesión que da el comunicado, y van como salida y entrada. unir.mjs pone la salida y la entrada en la sede y deja en medio las calles en el orden del comunicado. Si la lista empieza o acaba en la sede, esos nombres no entran como calles: su sitio es la salida o la entrada.",
+ "url": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf",
+ "titulo": "Ayuntamiento de Málaga, Área de Movilidad: «Información de movilidad para el fin de semana», 27 de marzo de 2026",
+ "hermandades": {
+  "dolores-del-puerto-de-la-torre-malaga": {
+   "pagina": 1,
+   "texto": "Procesión de Nuestra Señora de los Dolores, de 20:30 a 02:30 horas del día 28",
+   "desde": "20:30",
+   "hasta": "02:30",
+   "calles": ["Plaza de la Iglesia", "Lope de Rueda", "Escritor Enrique Castillo", "Escritor Busto Previ", "Batanes", "Lope de Rueda", "Escritora Ana María Matute", "Joyería", "Orfebrería", "Lara Castañeda", "Ciruelos", "Jesús de la Sentencia", "Forja", "Lara Castañeda", "Lope de Rueda"],
+   "nota": "acaba «y Lope de Rueda hasta su Parroquia»; el primer «Lara Castañeda» viene escrito «Lara Catañeda»"
+  },
+  "buen-camino-gamarra-malaga": {
+   "pagina": 1,
+   "texto": "Procesión Nuestra Señora del Buen Camino, de 9:45 a 14:00",
+   "desde": "09:45",
+   "hasta": "14:00",
+   "calles": ["Sondalezas", "Palo Mayor", "Doctor Escassi", "Doctor Pérez Montaut", "Pasaje Aralar", "Pasaje Gorbea", "Pasaje Urbasa", "Pasaje Begoña", "Rivas Fernández", "Francisco Ferrer", "Plaza Prudencio Jiménez", "José María Coopello", "Rivas Fernández", "Domingo Lozano", "Doctor Morales Villarrubia", "Los Rosales", "Brújula", "Sondalezas"],
+   "nota": "empieza en la «capilla del colegio Gamarra» y acaba en la «entrada al colegio Gamarra»"
+  },
+  "luz-y-mar-malaga": {
+   "pagina": 1,
+   "texto": "Procesión Santísimo Cristo, Luz del Mundo, María Santísima del Mar, Nuestro Padre Jesús de los Niños y San Andrés Apóstol (Hermandad de San Andrés), de 16:30 a 00:00 horas",
+   "desde": "16:30",
+   "hasta": "00:00",
+   "calles": ["Cortés el Viejo", "Hoyo Higuerón", "Canchal", "Llanonillos", "Puerto Oncala", "Panerón", "Cancho Pérez", "Alcalareño", "Balazón", "Avenida Europa", "Calerito", "Avenida Europa", "Avenida Isaac Peral", "Avenida La Luz", "El Ches", "Currito de la Cruz", "Conejito de Málaga", "Alcalde Joaquín Alonso", "Avenida Europa", "Puerto Oncala", "Llanonillos", "Canchal", "Hoyo Higuerón", "Cortés el Viejo"]
+  },
+  "verdad-y-sagrario-malaga": {
+   "pagina": 1,
+   "texto": "Salida procesional Asociación de Fieles de Nuestro Señor Jesús de la Paz y Verdad y Sagrario, de 17:00 a 22:00 horas",
+   "desde": "17:00",
+   "hasta": "22:00",
+   "calles": ["Plaza Pío XII", "Virgen de las Flores", "Argentea", "Francisco Paula Pareja", "Simeón Giménez Reyna", "Pedro Gómez Chaix", "Virgen del Rocío", "Virgen de la Inmaculada", "Plazuela Jesús de la Verdad", "Virgen de la Paloma", "Virgen de la Esperanza"],
+   "salida": "Virgen del Rocío",
+   "entrada": "Virgen del Rocío",
+   "nota": "sin sede situada: la ficha da «Carranque (calle Virgen del Rocío)» y el comunicado empieza y acaba en Virgen del Rocío; salida y entrada van en esa calle"
+  },
+  "desamparados-malaga": {
+   "pagina": 2,
+   "texto": "Salida penitencial del Grupo Parroquial Jesucristo en su Pasión y Nuestra Señora de los Desamparados de la Parroquia de Santa María Goretti, de 18:00 a 23:30 horas",
+   "desde": "18:00",
+   "hasta": "23:30",
+   "calles": ["Corregidor Antonio de Bobadilla", "Corregidor Francisco de Molina", "Corregidor Pedro Zapata", "Cristóbal de Villalón", "Obsidiana", "Avenida José Ortega y Gasset", "Juan Gris", "Carratraca", "Alozaina", "Alcalde Díaz Zafra", "Alozaina", "Valle de Abdalajís", "Casarabonela", "Iznate", "Río Arrago", "Ciudad de Andújar", "Río Duratón", "Plaza Río Trabanco", "Río Águeda", "Alozaina", "Periana", "Coronel Osuna", "Mijas", "Avenida José Ortega y Gasset", "Corregidor Ruiz de Pereda", "Río Cabrera", "Río Mao", "Río Boeza", "Corregidor Ruiz de Pereda", "Corregidor Paz y Guzmán"],
+   "nota": "acaba en la «parroquia Santa María Goretti»"
+  },
+  "mutilado-clemencia-malaga": {
+   "pagina": 2,
+   "texto": "Salida procesional Santo Cristo de la Clemencia (Mutilado), de 18:00 a 23:55 horas",
+   "desde": "18:00",
+   "hasta": "23:55",
+   "calles": ["Compañía", "Salvago", "Especería", "Plaza de la Constitución", "Granada", "Santa Lucía", "Mártires", "Comedias", "Méndez Núñez", "Plaza Uncibay", "Méndez Núñez", "Granada", "Echegaray", "San Agustín", "Císter", "Patio de los Naranjos", "Postigo de los Abades", "Strachan", "Torre de Sandoval", "Bolsa", "Marín García", "Doctor Felipe Sánchez de la Cuesta y Alarcón", "Alarcón Luján", "Plaza Félix Sáenz", "San Juan", "Calderón de la Barca", "Fernán González", "Cisneros", "Especería", "Salvago", "Compañía"],
+   "nota": "empieza y acaba en la «plaza San Ignacio de Loyola», que es su sede en la ficha"
+  }
+ }
+}

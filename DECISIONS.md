@@ -1,5 +1,48 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Málaga: seis de las ocho vísperas, con itinerario, hora y sede del comunicado del Ayuntamiento; Medinaceli (Martiricos) y Dolores de Churriana, sin fuente aceptada (encargo: «itinerario 2026, hora de salida y sede situada de cada una»; rama `claude/project-thread-o1xk5z`)
+- **Decisión de Pablo (7-dic-2026):** para las ocho vísperas sin itinerario oficial se acepta como fuente la web o las redes oficiales de cada hermandad, o los comunicados del Ayuntamiento de Málaga, la que aparezca antes. La prensa sola no vale.
+- **Fuente usada:** el comunicado de Movilidad del Ayuntamiento del 27-mar-2026, «Información de movilidad para el fin de semana» (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf).
+  - Trae seis de las ocho, cada una con su horario («de 18:00 a 23:55 horas») y su recorrido calle a calle.
+  - Se encontró revisando los comunicados de malaga.eu del 18-mar al 7-abr-2026. El de 2025 (177210) no se usa.
+- **Cómo se copia:**
+  - El comunicado se copia tal cual en `tools/itinerarios/malaga-2026-ayuntamiento.json`.
+  - En `unir.mjs` hay un bloque nuevo, con la fuente «ayto-malaga». Cada lista lleva: «Salida» con la primera hora, las calles en orden y «Entrada» con la última hora.
+  - La salida y la entrada van en la sede. Verdad y Sagrario no tiene sede situada, así que las suyas van en la calle Virgen del Rocío.
+  - Las horas son el horario de la procesión que da el comunicado.
+  - En `tools/sources/itinerarios-2026.json` solo entran estas seis. `unir.mjs` también cambiaba dos de Cádiz (Humillación y Piedad y El Perdón): lo publicado estaba desfasado, y esos cambios no se suben.
+- **Hora de la ficha** (`complementos.json`, `visperas.nuevas`), ahora con el comunicado como `hora_fuente`:
+  - Mutilado, 18:00. Desamparados, 18:00. Luz y Mar, 16:30. Dolores del Puerto de la Torre, 20:30.
+  - Buen Camino (Gamarra) pasa de 10:00, que era de prensa, a 09:45.
+  - Verdad y Sagrario, 17:00. No tenía hora.
+- **Sedes** (`rutas/sedes-malaga-correcciones.json`):
+  - **Dolores del Puerto de la Torre:** Parroquia de Nuestra Señora de los Dolores, way 703306764 de OSM.
+    - La web oficial (doloresdelpuerto.com/contacto) da la calle Lope de Rueda 66, que es ese edificio. El comunicado acaba «hasta su Parroquia».
+    - La ficha decía «Casa Hermandad (Puerto de la Torre)» y se corrige.
+  - **Buen Camino (Gamarra):** Capilla del Colegio Gamarra. Es un punto aproximado, el centro de la parcela del colegio en Catastro.
+    - El comunicado dice que sale de la «capilla del colegio Gamarra», y la web oficial da la calle Doctor Lazárraga 14.
+    - Ese número no existe en Catastro. La parcela 1455101UF7615N (Doctor Lazárraga 2) es de uso cultural y tiene construcciones de enseñanza, deportivas y religiosas.
+  - **Mutilado:** la Plaza de San Ignacio de Loyola (way 86575986 de OSM), que es la sede que da la ficha. Ahí empieza y acaba el comunicado.
+    - La Iglesia del Sagrado Corazón está en esa plaza, pero ninguna fuente aceptada la nombra.
+  - **Desamparados y Luz y Mar:** se conservan sus parroquias de OSM, ahora con el comunicado como fuente.
+    - El de Desamparados nombra Santa María Goretti.
+    - El de Luz y Mar empieza y acaba en Cortés el Viejo, a 17 m de la Parroquia Virgen del Camino.
+  - **Verdad y Sagrario:** sin sede situada. La ficha da «Carranque (calle Virgen del Rocío)» y el comunicado solo nombra esa calle.
+- **Recorridos:** regenerados con `geocodificar.mjs` y `enrutar.mjs` sobre la caché local, sin Overpass.
+  - Entran cinco en `recorridos/malaga.json`: Gamarra (1,8 km), Luz y Mar (2,5 km), Verdad y Sagrario (2,2 km), Desamparados (3,6 km) y Mutilado (2,4 km). Los demás se quedan como estaban.
+  - Dos alias nuevos en `alias-calles-malaga.json`: «Francisco Paula Pareja» y «Virgen de la Inmaculada».
+  - Quedan estimados la Plazuela Jesús de la Verdad y el Patio de los Naranjos.
+  - Hay dos rodeos en Desamparados: al salir, por Antonio de Bobadilla (681 m para 144 en recta), y en Alozaina (543 m para 181).
+  - **Dolores del Puerto de la Torre no entra en el plano.** Las calles de Puerto de la Torre no están en la caché de OSM, que solo trae sus portales, y todos los puntos caían encima de la parroquia. Su itinerario queda en `itinerarios-2026.json`. Para dibujarlo hay que ampliar la caché.
+- **Sin fuente aceptada:**
+  - **Medinaceli (Martiricos):** el comunicado de 2026 no la trae (el de 2025 sí). No tiene web oficial conocida.
+  - **Dolores de Churriana:** el comunicado de 2026 tampoco la trae. Solo se encontró prensa (malagaguia, INRI, elitinerario).
+  - Las dos conservan las horas de prensa que ya tenían: 17:30 y 21:00.
+- **Para Pablo:**
+  - ¿Se quitan las horas de prensa de Medinaceli y Churriana, o se dejan hasta tener otra fuente?
+  - ¿Se amplía la caché de OSM para Puerto de la Torre y Churriana?
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Cádiz: La Sanidad y Humillación y Piedad no tienen nada pendiente; solo faltan en `itinerarios-2026.json`, y no hace falta (encargo: «comprobar si de verdad falta algo o es solo ese archivo»; rama `claude/project-thread-o1xk5z`)
 - **Qué tienen:**
   - **Recorrido** en `site/data/recorridos/cadiz.json`, del cuadernillo «Cruz de Guía» de Radio Cádiz 2026:

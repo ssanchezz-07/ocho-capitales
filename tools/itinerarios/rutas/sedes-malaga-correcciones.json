@@ -87,5 +87,63 @@
    "fuente": "https://agrupaciondecofradias.com/hermandades/descendimiento/ · la ficha dice «Capilla del Hospital Noble»; la Guía «Málaga Nazarena. Itinerarios urbanos cofrades» de la Agrupación de Cofradías (https://agrupaciondecofradias.com/wp-content/uploads/2018/02/Gu%C3%ADa-Malaga-Nazarena-Itinerarios-Urbanos-Cofrades.pdf), itinerario 5, extensión 1.1: «Capilla del Sagrado Descendimiento. Edificio del Hospital Noble, Calle Doctor Noble, Plaza del General Torrijos 2»",
    "fuente_coordenadas": "OpenStreetMap way 700125699 (building:part=chapel): centro del edificio"
   }
+ },
+ "mutilado-clemencia-malaga": {
+  "templo": {
+   "nombre": "Plaza de San Ignacio de Loyola",
+   "lat": 36.721493,
+   "lon": -4.423443,
+   "osm": "way/86575986",
+   "nombre_osm": "Plaza San Ignacio",
+   "fuente": "comunicado de Movilidad del Ayuntamiento de Málaga del 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf), p. 2: la salida procesional del Santo Cristo de la Clemencia (Mutilado) empieza y acaba en la «plaza San Ignacio de Loyola», que es la sede que da la ficha (fuente aceptada por Pablo para las vísperas el 7-dic-2026: la web o redes oficiales de la hermandad o los comunicados del Ayuntamiento). No hay fuente aceptada que nombre un templo",
+   "fuente_coordenadas": "OpenStreetMap way 86575986 (plaza peatonal «Plaza San Ignacio»): centro de la plaza"
+  }
+ },
+ "buen-camino-gamarra-malaga": {
+  "templo": {
+   "nombre": "Capilla del Colegio Gamarra",
+   "lat": 36.7250679,
+   "lon": -4.4420226,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente": "comunicado de Movilidad del Ayuntamiento de Málaga del 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf), p. 1: la procesión sale de la «capilla del colegio Gamarra» y acaba en la «entrada al colegio Gamarra»; la web oficial del Grupo Parroquial (https://buencaminogamarra.com/contacto/) da la calle Doctor Lazárraga 14 (fuente aceptada por Pablo para las vísperas el 7-dic-2026: la web o redes oficiales de la hermandad o los comunicados del Ayuntamiento)",
+   "fuente_coordenadas": "Catastro (servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): el 14 de Doctor Lazárraga no existe; la parcela del colegio es la 1455101UF7615N, «CL DOCTOR LAZARRAGA 2», uso «Cultural», 24.682 m², con construcciones de enseñanza, deportivas y religiosas. Punto aproximado: centro de la parcela"
+  }
+ },
+ "dolores-del-puerto-de-la-torre-malaga": {
+  "templo": {
+   "nombre": "Parroquia de Nuestra Señora de los Dolores (Puerto de la Torre)",
+   "lat": 36.735339,
+   "lon": -4.478049,
+   "osm": "way/703306764",
+   "nombre_osm": "Parroquia Nuestra Señora de los Dolores",
+   "fuente": "web oficial de la cofradía (https://doloresdelpuerto.com/contacto/): C/ Lope de Rueda 66, Puerto de la Torre; comunicado de Movilidad del Ayuntamiento de Málaga del 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf), p. 1: la procesión sale de la plaza de la Iglesia y acaba «Lope de Rueda hasta su Parroquia» (fuente aceptada por Pablo para las vísperas el 7-dic-2026: la web o redes oficiales de la hermandad o los comunicados del Ayuntamiento)",
+   "fuente_coordenadas": "OpenStreetMap way 703306764 (Calle Lope de Rueda 66): centro del edificio"
+  }
+ },
+ "desamparados-malaga": {
+  "templo": {
+   "nombre": "Parroquia de Santa María Goretti",
+   "lat": 36.7120843,
+   "lon": -4.4487312,
+   "osm": "way/643268899",
+   "nombre_osm": "Parroquia de Santa María Goretti",
+   "fuente": "comunicado de Movilidad del Ayuntamiento de Málaga del 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf), p. 2: «Grupo Parroquial Jesucristo en su Pasión y Nuestra Señora de los Desamparados de la Parroquia de Santa María Goretti», que acaba en la «parroquia Santa María Goretti» (fuente aceptada por Pablo para las vísperas el 7-dic-2026: la web o redes oficiales de la hermandad o los comunicados del Ayuntamiento)",
+   "fuente_coordenadas": "OpenStreetMap way 643268899: centro del edificio"
+  }
+ },
+ "luz-y-mar-malaga": {
+  "templo": {
+   "nombre": "Parroquia Virgen del Camino",
+   "lat": 36.7020592,
+   "lon": -4.4497204,
+   "osm": "way/581379526",
+   "nombre_osm": "Parroquia Virgen del Camino",
+   "fuente": "comunicado de Movilidad del Ayuntamiento de Málaga del 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf), p. 1: la procesión de la «Hermandad de San Andrés» empieza y acaba en la calle Cortés el Viejo; la parroquia Virgen del Camino que da la ficha está a 17 m de esa calle (fuente aceptada por Pablo para las vísperas el 7-dic-2026: la web o redes oficiales de la hermandad o los comunicados del Ayuntamiento). El comunicado no nombra el templo",
+   "fuente_coordenadas": "OpenStreetMap way 581379526: centro del edificio"
+  }
+ },
+ "verdad-y-sagrario-malaga": {
+  "templo": null,
+  "motivo_templo": "sin templo con fuente aceptada: la ficha da «Carranque (calle Virgen del Rocío)» y el comunicado de Movilidad del Ayuntamiento de Málaga del 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf) solo dice que la procesión empieza y acaba en Virgen del Rocío; no se sitúa a ojo (7-dic-2026)"
  }
 }

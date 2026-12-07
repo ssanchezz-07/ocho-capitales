@@ -492,7 +492,19 @@ const A_MANO = {
     A_MANO[slug] = { pdf: 'Horario-e-itinerario-2026.pdf', pagina: o.pagina, tramos: { 'cruz de guía': lista(o.cruz), paso: lista(o.ultimo) }, fuente: 'consejo-huelva-solo', horas_fuente: `${C.url} (p. ${o.pagina}: ${C.titulo})` };
   }
 }
-const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2], 'consejo-huelva': 'Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio', 'consejo-huelva-solo': 'Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva' };
+// · Málaga, seis de las vísperas (7-dic): ni la Agrupación ni Canal Sur traen el Viernes de Dolores ni el Sábado de Pasión. Pablo
+//   acepta para ellas la web o las redes oficiales de cada hermandad o los comunicados del Ayuntamiento, la que aparezca antes (la
+//   prensa sola no vale); para estas seis es el comunicado de Movilidad del 27-mar-2026 (malaga-2026-ayuntamiento.json). Lista de
+//   calles en orden, sin filas, con la salida y la entrada en la sede (o en la calle de «salida»/«entrada» si no hay sede situada) y
+//   con el horario de la procesión que da el comunicado.
+{
+  const C = JSON.parse(fs.readFileSync(path.join(DIR, 'malaga-2026-ayuntamiento.json'), 'utf8'));
+  for (const [slug, o] of Object.entries(C.hermandades)) {
+    const lista = [['', o.salida ? 'Salida ' + o.salida : 'Salida', o.desde], ...o.calles.map((c) => ['', c]), ['', o.entrada ? 'Entrada ' + o.entrada : 'Entrada', o.hasta]];
+    A_MANO[slug] = { pdf: 'COMUNICADO.pdf', pagina: o.pagina, tramos: { paso: lista }, fuente: 'ayto-malaga', horas_fuente: `${C.url} (p. ${o.pagina}: ${C.titulo}; «${o.texto}»)` };
+  }
+}
+const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2], 'consejo-huelva': 'Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio', 'consejo-huelva-solo': 'Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva', 'ayto-malaga': 'Comunicado de Movilidad del Ayuntamiento de Málaga (27 de marzo de 2026), con los recorridos y horarios de las procesiones del fin de semana' };
 // Nómina de las vísperas de Sevilla (Consejo General de Hermandades y Cofradías, marzo de 2026), con la hora de salida y de entrada
 // de cada cofradía y su itinerario: es la fuente de «hora_fuente» de esas fichas en portal.json
 const NOMINA_VISPERAS = 'Horarios e itinerarios de las hermandades de penitencia que efectúan estación en los días previos a la Semana Santa (Consejo General de Hermandades y Cofradías de Sevilla, marzo de 2026): https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/nomina_previas.pdf';

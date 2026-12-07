@@ -6332,7 +6332,8 @@
     "hora": "18:00",
     "paso": "Hace estación de penitencia en la Catedral.",
     "musica": "Banda de Cornetas y Tambores de la Archicofradía del Paso y la Esperanza.",
-    "fuente": "https://www.elespanol.com/malaga/cultura/cofradias/20260328/horarios-recorridos-traslados-procesiones-sabado-pasion-malaga/1003744187930_0.html"
+    "fuente": "https://www.elespanol.com/malaga/cultura/cofradias/20260328/horarios-recorridos-traslados-procesiones-sabado-pasion-malaga/1003744187930_0.html",
+    "hora_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (comunicado de Movilidad del Ayuntamiento de Málaga, 27-mar-2026, p. 2: «Salida procesional Santo Cristo de la Clemencia (Mutilado), de 18:00 a 23:55 horas»; fuente aceptada por Pablo para las vísperas el 7-dic-2026)"
    },
    {
     "ciudad": "malaga",
@@ -6343,7 +6344,8 @@
     ],
     "sede": "Parroquia de Santa María Goretti (Los Corazones)",
     "hora": "18:00",
-    "fuente": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/"
+    "fuente": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/",
+    "hora_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (comunicado de Movilidad del Ayuntamiento de Málaga, 27-mar-2026, p. 2: «Salida penitencial del Grupo Parroquial Jesucristo en su Pasión y Nuestra Señora de los Desamparados…, de 18:00 a 23:30 horas»; fuente aceptada por Pablo para las vísperas el 7-dic-2026)"
    },
    {
     "ciudad": "malaga",
@@ -6354,7 +6356,9 @@
      "María Santísima del Sagrario"
     ],
     "sede": "Carranque (calle Virgen del Rocío)",
-    "fuente": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/"
+    "hora": "17:00",
+    "fuente": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/",
+    "hora_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (comunicado de Movilidad del Ayuntamiento de Málaga, 27-mar-2026, p. 1: «Salida procesional Asociación de Fieles de Nuestro Señor Jesús de la Paz y Verdad y Sagrario, de 17:00 a 22:00 horas»; fuente aceptada por Pablo para las vísperas el 7-dic-2026)"
    },
    {
     "ciudad": "malaga",
@@ -6366,7 +6370,8 @@
     ],
     "sede": "Parroquia Virgen del Camino (Nuevo San Andrés)",
     "hora": "16:30",
-    "fuente": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/"
+    "fuente": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/",
+    "hora_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (comunicado de Movilidad del Ayuntamiento de Málaga, 27-mar-2026, p. 1: «Procesión Santísimo Cristo, Luz del Mundo, María Santísima del Mar… (Hermandad de San Andrés), de 16:30 a 00:00 horas»; fuente aceptada por Pablo para las vísperas el 7-dic-2026)"
    },
    {
     "ciudad": "malaga",
@@ -6376,8 +6381,9 @@
      "Nuestra Purísima Madre del Buen Camino"
     ],
     "sede": "Colegio Gamarra",
-    "hora": "10:00",
-    "fuente": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/"
+    "hora": "09:45",
+    "fuente": "https://malagaguia.com/agenda/sabado-de-pasion-2026-horarios-de-traslados-y-procesiones/",
+    "hora_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (comunicado de Movilidad del Ayuntamiento de Málaga, 27-mar-2026, p. 1: «Procesión Nuestra Señora del Buen Camino, de 9:45 a 14:00»; fuente aceptada por Pablo para las vísperas el 7-dic-2026)"
    },
    {
     "ciudad": "malaga",
@@ -6399,9 +6405,10 @@
      "Santísimo Cristo de Hermandad y Caridad",
      "Nuestra Señora de los Dolores"
     ],
-    "sede": "Casa Hermandad (Puerto de la Torre)",
+    "sede": "Parroquia de Nuestra Señora de los Dolores (Puerto de la Torre)",
     "hora": "20:30",
-    "fuente": "https://malagaguia.com/agenda/viernes-de-dolores-2026-horarios-traslados-procesiones-no-agrupadas/"
+    "fuente": "https://malagaguia.com/agenda/viernes-de-dolores-2026-horarios-traslados-procesiones-no-agrupadas/",
+    "hora_fuente": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf (comunicado de Movilidad del Ayuntamiento de Málaga, 27-mar-2026, p. 1: «Procesión de Nuestra Señora de los Dolores, de 20:30 a 02:30 horas del día 28»; fuente aceptada por Pablo para las vísperas el 7-dic-2026)"
    },
    {
     "ciudad": "malaga",
