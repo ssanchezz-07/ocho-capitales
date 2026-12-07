@@ -1,5 +1,26 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Huelva: los once templos que faltaban, situados con la dirección de la Guía Diocesana y la parcela del Catastro (encargo: «situar los templos que faltan»; rama `claude/project-thread-o1xk5z`)
+- **Por qué no salían:** ninguno de los once está en OpenStreetMap, ni en la caché (`osm-huelva.json`) ni en Nominatim.
+- **Método:** el mismo que La Salud y El Prado (6-dic).
+  - **Templo:** el de la ficha del Consejo.
+  - **Dirección:** la Guía Diocesana de la Diócesis de Huelva (`Guia-Diocesana-23_10_26.pdf`, diocesisdehuelva.es), en el apartado de parroquias (pp. 109-119) o en el de hermandades.
+  - **Coordenadas:** la parcela de esa dirección en el Catastro (servicios OVCCallejero y OVCCoordenadas), comprobando que su uso es «Religioso». El punto es el centro de la parcela.
+- **Lo situado:**
+  - Sagrado Corazón de Jesús (La Sagrada Cena, Las Tres Caídas, La Victoria): Presbítero Pablo Rodríguez 5, parcela 3256703PB8235N.
+  - San Sebastián (Los Mutilados, Los Estudiantes): Avda. Federico Mayo 11, parcela 2459028PB8225N (la del 11 A es una vivienda).
+  - Nuestra Señora de los Dolores (La Lanzada): Presbítero Manuel López Vega 16, parcela 1970009PB8217S.
+  - Capilla de la Esperanza (La Esperanza): Ntra. Sra. de la Esperanza Coronada 16, parcela 1952232PB8215S, que el Catastro llama «CAPILLA DE LA ESPERANZA».
+  - Capilla del Santo Cristo de la Misericordia (La Misericordia): Rábida 38, parcela 1753422PB8215S.
+  - Santa María Madre de la Iglesia (La Fe): Avda. José Fariñas 14, parcela 3359407PB8235N. Es un bloque de viviendas con la iglesia en la planta baja (local religioso de 1.507 m²).
+  - Cristo Sacerdote (La Redención): la Guía da «Cristo de la Redención, s.n.», calle sin números en el Catastro. La parcela 2767001PB8226N lleva el nombre «PARROQUIA CRISTO SACERDOT» y es de uso religioso. Se encontró con el servicio de coordenadas, a 76 m de donde ya se estimaba su salida.
+  - Capilla del Cautivo (El Cautivo): la Guía da «Plaza de la Misericordia, s.n.», y en el Catastro la plaza no tiene números ni parcela religiosa alrededor (buscado cada 20 m). Va **aproximada**, en el centro de la plaza en OSM (way 487031223), como El Calvario en su calle.
+- **Planos de Semana Santa sin regenerar.** Con las sedes nuevas, el dibujo sale y entra desde el centro de cada parcela, y salen más tramos en recta (La Lanzada, de 3 a 6; La Victoria, de 5 a 8).
+  - Para no empeorarlos, `recorridos/huelva.json` no se toca.
+  - Falta fijar el nodo de calle de salida y entrada («punto») de cada templo, como en La Salud y El Prado, y entonces regenerar.
+  - El plano de fuera de temporada ya los enseña: 28 de 28 templos.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Jaén: dos templos más en el plano (La Buena Muerte y El Abuelo) y la hora de Divino Maestro y La Clemencia; Santa Isabel (El Cautivo), sin situar (encargo: «situar los templos que faltan»; rama `claude/project-thread-o1xk5z`)
 - **Templos** (`rutas/sedes-jaen-correcciones.json`). `sedes.mjs` no los casaba por el nombre, pero están en la caché de OSM:
   - **La Buena Muerte:** «Santa Iglesia Catedral de Jaén» (ficha de cofradiasjaen.org) es la «Catedral de la Asunción» de OSM, way 298693393, la única catedral de Jaén.

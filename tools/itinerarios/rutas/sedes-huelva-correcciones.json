@@ -54,5 +54,115 @@
    ],
    "fuente_punto": "el mismo vértice de la calle Jesús del Calvario: sale y entra por ella, por Periodista Luca de Tena (Carmen y parte de Tendaleras están «en obras» en OSM)"
   }
+ },
+ "la-sagrada-cena-huelva": {
+  "templo": {
+   "nombre": "Parroquia del Sagrado Corazón de Jesús",
+   "lat": 37.2569494,
+   "lon": -6.9359146,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 3256703PB8235N, «CL PRESBITERO PABLO RODRIGUE 5 21007 HUELVA», uso «Religioso», 744 m²; centro de la parcela",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-sacramental-de-la-sagrada-cena/ · sede en la Parroquia del Sagrado Corazón de Jesús; dirección de la parroquia, «Presbítero Pablo Rodríguez, 5 - 21007 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 114"
+  }
+ },
+ "las-tres-caidas-huelva": {
+  "templo": {
+   "nombre": "Parroquia del Sagrado Corazón de Jesús",
+   "lat": 37.2569494,
+   "lon": -6.9359146,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 3256703PB8235N, «CL PRESBITERO PABLO RODRIGUE 5 21007 HUELVA», uso «Religioso», 744 m²; centro de la parcela",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-las-tres-caidas/ · sede en la Parroquia del Sagrado Corazón de Jesús; dirección de la parroquia, «Presbítero Pablo Rodríguez, 5 - 21007 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 114"
+  }
+ },
+ "la-victoria-huelva": {
+  "templo": {
+   "nombre": "Parroquia del Sagrado Corazón de Jesús",
+   "lat": 37.2569494,
+   "lon": -6.9359146,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 3256703PB8235N, «CL PRESBITERO PABLO RODRIGUE 5 21007 HUELVA», uso «Religioso», 744 m²; centro de la parcela",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-victoria/ · sede en la Parroquia del Sagrado Corazón de Jesús; dirección de la parroquia, «Presbítero Pablo Rodríguez, 5 - 21007 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 114"
+  }
+ },
+ "los-mutilados-huelva": {
+  "templo": {
+   "nombre": "Parroquia de San Sebastián",
+   "lat": 37.2581628,
+   "lon": -6.9442655,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 2459028PB8225N, «AV FEDERICO MAYO 11 21004 HUELVA», uso «Religioso», 702 m² (la parcela vecina, el 11 A, es una vivienda); centro de la parcela",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-sacramental-de-los-mutilados/ · sede en la Parroquia de San Sebastián; dirección de la parroquia, «Avda. Federico Mayo, 11 - 21004 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 118"
+  }
+ },
+ "los-estudiantes-huelva": {
+  "templo": {
+   "nombre": "Parroquia de San Sebastián",
+   "lat": 37.2581628,
+   "lon": -6.9442655,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 2459028PB8225N, «AV FEDERICO MAYO 11 21004 HUELVA», uso «Religioso», 702 m² (la parcela vecina, el 11 A, es una vivienda); centro de la parcela",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-los-estudiantes/ · sede en la Parroquia de San Sebastián; dirección de la parroquia, «Avda. Federico Mayo, 11 - 21004 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 118"
+  }
+ },
+ "la-lanzada-huelva": {
+  "templo": {
+   "nombre": "Parroquia de Nuestra Señora de los Dolores",
+   "lat": 37.2702161,
+   "lon": -6.9498487,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-sagrada-lanzada/ · sede en la Parroquia de Nuestra Señora de los Dolores; dirección de la parroquia, «Presbítero Manuel López Vega, 16 - 21002 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 110",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 1970009PB8217S, «CL PRESB. MANUEL LOPEZ VEGA 16 21002 HUELVA», uso «Religioso», 553 m²; centro de la parcela"
+  }
+ },
+ "la-esperanza-huelva": {
+  "templo": {
+   "nombre": "Capilla de Santa María de la Esperanza",
+   "lat": 37.254381,
+   "lon": -6.9495429,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-esperanza/ · sede en la Iglesia de Santa María de la Esperanza (1992); la Guía Diocesana la sitúa en la calle «Ntra. Sra. de la Esperanza Coronada»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 112 y apartado de hermandades",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 1952232PB8215S, «CL NTR.SR.ESPERANZA CORONADA 16 N2-20 CAPILLA DE LA ESPERANZA 21003 HUELVA», uso «Religioso», 1.177 m²; centro de la parcela"
+  }
+ },
+ "la-misericordia-huelva": {
+  "templo": {
+   "nombre": "Capilla del Santo Cristo de la Misericordia",
+   "lat": 37.2541032,
+   "lon": -6.9520418,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-misericordia/ · el Consejo la llama «Capilla del Santo Cristo de la Misericordia» en su relación de templos (https://consejohermandadeshuelva.es/relacion-de-templos-y-hermandades/); la Guía Diocesana la sitúa en la calle Rábida y da a la hermandad la dirección «Rábida, 38 (Pasaje Cristo de la Misericordia). 21001 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 112 y apartado de hermandades",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 1753422PB8215S, «CL RABIDA 38 21001 HUELVA», uso «Religioso», 601 m²; centro de la parcela"
+  }
+ },
+ "la-fe-huelva": {
+  "templo": {
+   "nombre": "Parroquia de Santa María Madre de la Iglesia",
+   "lat": 37.259463,
+   "lon": -6.9342543,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-fe/ · sede en la Parroquia de Santa María Madre de la Iglesia; dirección de la parroquia, «Avda. José Fariñas, 14 - 21006 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), p. 119",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 3359407PB8235N, «AV JOSE FARIÑA 14 HUELVA», un bloque de 29 inmuebles con un local de uso «Religioso» de 1.507 m² en la planta baja (0001); centro de la parcela"
+  }
+ },
+ "la-redencion-huelva": {
+  "templo": {
+   "nombre": "Parroquia de Cristo Sacerdote",
+   "lat": 37.2676312,
+   "lon": -6.9421081,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-rendencion/ · sede en la Parroquia de Cristo Sacerdote (también en el apartado de hermandades de la Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026)); la Guía da a la parroquia la dirección «Cristo de la Redención, s.n. - 21005 Huelva» (p. 109)",
+   "fuente_coordenadas": "Catastro (Sede Electrónica del Catastro, servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 2767001PB8226N, «CL SANTA CRISTINA 2 PARROQUIA CRISTO SACERDOT 21005 HUELVA», uso «Religioso», 580 m². La calle Cristo de la Redención no tiene números en el Catastro: la parcela se encontró por su nombre buscando con el servicio de coordenadas alrededor del punto donde ya se estimaba la salida, a 76 m; centro de la parcela"
+  }
+ },
+ "el-cautivo-huelva": {
+  "templo": {
+   "nombre": "Capilla del Cautivo",
+   "lat": 37.27065,
+   "lon": -6.936951,
+   "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+   "fuente": "https://consejohermandadeshuelva.es/hermandad-del-cautivo/ · la Guía Diocesana da como sede canónica la «Capilla Oratorio del Santo Cristo Cautivo», «Plaza de la Misericordia, s.n. - 21005 Huelva»: Guía Diocesana de la Diócesis de Huelva (https://diocesisdehuelva.es/wp-content/uploads/2026/10/Guia-Diocesana-23_10_26.pdf, 23-oct-2026), apartado de hermandades",
+   "fuente_coordenadas": "Aproximado, en su plaza: el centro de la Plaza de la Misericordia en OpenStreetMap (way 487031223). La fuente da la plaza sin número, y en el Catastro la plaza no tiene números ni hay parcela religiosa a su alrededor (buscado con el servicio de coordenadas cada 20 m)"
+  }
  }
 }
