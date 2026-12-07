@@ -1,5 +1,25 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Granada: «Alhóndiga» es la Calle Alhóndiga; cinco recorridos sin los tramos en línea recta de la plaza (encargo: «revisa las rectas de Granada: Alhóndiga, Pasiegas, Romanilla»; rama `claude/project-thread-o1xk5z`)
+
+- **Causa:** el geocodificador casaba «Alhóndiga» con la Plaza de la Alhóndiga (way 30602004). En OSM esa plaza es un área peatonal cerrada que no comparte nodos con el callejero, así que el enrutador no encontraba camino y unía los puntos en línea recta, por encima de las manzanas.
+- **Cambio:** alias «Alhóndiga» → «Calle Alhóndiga» (ways 24415911 y 29098061) en `alias-calles-granada.json`, con la razón en su `_leeme`. La Calle Alhóndiga es la que llega a la plaza y la que usan los itinerarios para ir de la Catedral a San Antón.
+- **Recorridos regenerados y unidos a lo publicado (solo estos cinco):**
+
+  | Cofradía | Fuera de calles, antes → ahora |
+  |---|---|
+  | El Despojado (Silencio Blanco) | 177 → 106 m |
+  | El Cautivo | 252 → 169 m |
+  | Jesús del Rescate | 214 → 99 m |
+  | Los Salesianos | 307 → 196 m |
+  | El Resucitado | 160 → 106 m |
+
+  El Resucitado, además, ahora sale y entra en el Sagrario, que es su sede en la ficha desde 8a55032f. El recorrido publicado seguía saliendo de la sede anterior, a 1 km. Le quedan cuatro espolones de ida y vuelta (antes, dos): son del propio orden del itinerario (Carrera de la Virgen → Ganivet → Mesones).
+- **No se unen:**
+  - La Lanzada: su templo sigue sin situar, y al regenerarla se juntan todos los puntos del final.
+  - Los Estudiantes, La Resurrección, Los Ferroviarios y Las Chías: no cambian.
+- **Pasiegas, sin tocar:** la Plaza de las Pasiegas no está en la caché de OSM con ningún nombre, así que va estimada. El tramo Pasiegas → Alhóndiga de El Cautivo ya no sale recto.
+- **Romanilla:** casa con la Plaza de la Romanilla (ways 585720759 y 585758279, unidas al callejero), así que no hace falta cambiarla. Su recta venía del tramo siguiente, el que llegaba a la plaza de la Alhóndiga.
 ## 2026-12-07 · Huelva: los once templos nuevos, unidos a su calle («punto») y con sus recorridos regenerados desde el templo (encargo: «une cada templo con su calle y regenera esos recorridos sin tramos en línea recta»; rama `claude/project-thread-o1xk5z`)
 - **«punto»** (`rutas/sedes-huelva-correcciones.json`), con su `fuente_punto`: es el nodo de OSM más cercano al templo de la primera calle del itinerario oficial de 2026 del Consejo. Esa calle es también la última en todos, así que no hace falta `punto_entrada`.
   - **Sagrado Corazón** (La Sagrada Cena, Las Tres Caídas y La Victoria): Presbítero Pablo Rodríguez, way 99696410, a 32 m.

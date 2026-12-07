@@ -1,5 +1,5 @@
 {
- "_leeme": "Alias de nombres del itinerario → nombre en OpenStreetMap (Granada). «@Templo» → «osm:nombre del templo en OSM». Los de calles (7-dic), comprobados en la caché de OSM (osm-granada.json), para los itinerarios de la guía oficial de la Federación: «Ganivet» es la calle Ángel Ganivet (ways 161424710, 870690834, 1360053236 y 1360053361; las «Calle Ganivet» de OSM están a más de 3 km, en otros barrios); «pje. Diego de Siloé» es el Pasaje Diego de Siloé (way 27674103), entre Cárcel Baja y Gran Vía; «Pº de Coches» es el Paseo de los Coches (way 152971841), en el bosque de la Alhambra, entre la Puerta de la Justicia y la Cuesta de Gomérez; y, para los itinerarios ya publicados que se quedaban estimados: «Verónica Virgen» es la Calle Verónica de la Virgen, «Paseo P. Manjón» el Paseo del Padre Manjón y «Ancha Virgen» la Calle Ancha de la Virgen; «Santo Sepulcro» (Los Gitanos, entre el Camino del Sacromonte y el Puente Mariano) es la Calle Santo Sepulcro del Sacromonte, no las del Realejo ni de la Quinta.",
+ "_leeme": "Alias de nombres del itinerario → nombre en OpenStreetMap (Granada). «@Templo» → «osm:nombre del templo en OSM». Los de calles (7-dic), comprobados en la caché de OSM (osm-granada.json), para los itinerarios de la guía oficial de la Federación: «Ganivet» es la calle Ángel Ganivet (ways 161424710, 870690834, 1360053236 y 1360053361; las «Calle Ganivet» de OSM están a más de 3 km, en otros barrios); «pje. Diego de Siloé» es el Pasaje Diego de Siloé (way 27674103), entre Cárcel Baja y Gran Vía; «Pº de Coches» es el Paseo de los Coches (way 152971841), en el bosque de la Alhambra, entre la Puerta de la Justicia y la Cuesta de Gomérez; y, para los itinerarios ya publicados que se quedaban estimados: «Verónica Virgen» es la Calle Verónica de la Virgen, «Paseo P. Manjón» el Paseo del Padre Manjón y «Ancha Virgen» la Calle Ancha de la Virgen; «Santo Sepulcro» (Los Gitanos, entre el Camino del Sacromonte y el Puente Mariano) es la Calle Santo Sepulcro del Sacromonte, no las del Realejo ni de la Quinta. «Alhóndiga» es la Calle Alhóndiga (ways 24415911 y 29098061), no la Plaza de la Alhóndiga (way 30602004), que en OSM es un área peatonal cerrada sin unión al callejero: al casar con ella, los tramos de El Cautivo, Jesús del Rescate y La Resurrección salían en línea recta.",
  "@Iglesia de Santa Cruz la Real": "osm:Iglesia de Santo Domingo",
  "Ganivet": "Calle Ángel Ganivet",
  "pje. Diego de Siloé": "Pasaje Diego de Siloé",
@@ -7,5 +7,6 @@
  "Verónica Virgen": "Calle Verónica de la Virgen",
  "Paseo P. Manjón": "Paseo del Padre Manjón",
  "Santo Sepulcro": "Calle Santo Sepulcro del Sacromonte",
- "Ancha Virgen": "Calle Ancha de la Virgen"
+ "Ancha Virgen": "Calle Ancha de la Virgen",
+ "Alhóndiga": "Calle Alhóndiga"
 }
