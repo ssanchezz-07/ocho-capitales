@@ -1,5 +1,25 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Jaén: dos templos más en el plano (La Buena Muerte y El Abuelo) y la hora de Divino Maestro y La Clemencia; Santa Isabel (El Cautivo), sin situar (encargo: «situar los templos que faltan»; rama `claude/project-thread-o1xk5z`)
+- **Templos** (`rutas/sedes-jaen-correcciones.json`). `sedes.mjs` no los casaba por el nombre, pero están en la caché de OSM:
+  - **La Buena Muerte:** «Santa Iglesia Catedral de Jaén» (ficha de cofradiasjaen.org) es la «Catedral de la Asunción» de OSM, way 298693393, la única catedral de Jaén.
+  - **El Abuelo:** «Iglesia de San José de los Descalzos y Santuario de Nuestro Padre Jesús» es el «Camarín de Jesús» de OSM, way 235662334, que lleva también el nombre «Iglesia de San José».
+- **El Cautivo (Parroquia de Santa Isabel de Portugal), sin situar:**
+  - No está en OSM, ni en la caché ni en Nominatim.
+  - Ni la ficha (cofradiasjaen.org) ni el programa «Nazareno» de Canal Sur (p. 25) dan su dirección.
+  - En el Catastro no aparece ninguna parcela de uso religioso en las calles por las que sale (Sagrado Corazón de Jesús y La Alberca), buscadas con el servicio de coordenadas.
+  - Hace falta una fuente oficial con la dirección (la Diócesis de Jaén, por ejemplo).
+- **Planos regenerados** con la caché local, y solo entran estas dos:
+  - **El Abuelo:** sus tres tramos salían y entraban a 787 m de San José, por un templo casado por palabras. Ahora salen y entran en su sede.
+  - **El Cautivo:** salía y entraba en la Parroquia de San Miguel («sede» en el plano), que no es la suya. Ahora la salida y la entrada son estimadas, en su barrio.
+  - **La Buena Muerte:** ya salía de la Catedral; su plano no se toca.
+- **Horas de la ficha** (`tools/sources/horas-salida-jaen-2026.json`). La rejilla del programa «Nazareno» solo da la fila de media hora de su cruz de guía. La hora está en la ficha de cada cofradía del mismo programa:
+  - Divino Maestro: «Salida: 16:30 h.» (p. 19).
+  - La Clemencia: «Salida: 17:30 h.» (p. 20).
+  - `build-data.js` ahora lee todos los `sources/horas-salida-<capital>-2026.json` (antes, solo el de Cádiz). Su texto de fuente sale del campo «detalle».
+- **Visto de paso, sin tocar:** en la rejilla de La Buena Muerte y en la de El Cautivo, dos columnas se leen mezcladas en un solo tramo. Se ve en filas como «Eduardo Arroyo SALIDA (inicio)» y «ENTRADA Bernabé TEMPLO», o en un segundo «SALIDA» a media lista. Hay que separarlas como se hizo con Almería.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Málaga: las ocho fichas de vísperas siguen sin itinerario (no hay fuente oficial de 2026) (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
 - **Cuáles son:**
   - Sábado de Pasión: Mutilado (Clemencia), Desamparados, Verdad y Sagrario, Luz y Mar y Buen Camino (Gamarra).

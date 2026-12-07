@@ -520,14 +520,13 @@ for (const [slug, x] of Object.entries(COMP.hermandades || {})) {
 }
 // Cádiz: hora de salida de la cruz de guía leída a mano de la tabla de horarios del programa de Canal Sur (itinerarios del Consejo),
 // para las fichas que siguen sin hora (7-dic-2026). Sus recorridos traen la hora del paso, no la de la salida de la cofradía.
-{
-  const f = path.join(__dirname, 'sources', 'horas-salida-cadiz-2026.json');
-  if (fs.existsSync(f)) {
-    const HS = JSON.parse(fs.readFileSync(f, 'utf8'));
-    for (const h of hermandades) {
-      const t = HS.horas[h.slug]; if (!t || h.hora) continue;
-      h.hora = t; h.hora_fuente = `${HS.fuente} (tabla de horarios: salida de la cruz de guía, ${t})`;
-    }
+// Jaén (7-dic-2026): lo mismo con la «Salida: hh:mm h.» de la ficha de cada cofradía en el programa «Nazareno» de Canal Sur, para
+// las dos cuya rejilla no trae la hora de salida de la cruz de guía. Un archivo por capital: sources/horas-salida-<capital>-2026.json.
+for (const nf of fs.readdirSync(path.join(__dirname, 'sources')).filter((x) => /^horas-salida-[a-z]+-2026\.json$/.test(x)).sort()) {
+  const HS = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', nf), 'utf8'));
+  for (const h of hermandades) {
+    const t = HS.horas[h.slug]; if (!t || h.hora) continue;
+    h.hora = t; h.hora_fuente = `${HS.fuente} (${(HS.detalle || 'tabla de horarios: salida de la cruz de guía, {h}').replace('{h}', t)})`;
   }
 }
 // En las vísperas el orden de paso sigue la hora de salida publicada.

@@ -1,5 +1,5 @@
 {
- "_leeme": "Correcciones a mano de site/data/sedes/jaen.json (las aplica tools/itinerarios/rutas/sedes.mjs). Mismo formato que sedes-sevilla-correcciones.json: «templo» manda sobre lo que se deduce de la ficha y de OpenStreetMap; «punto» y «punto_entrada» [lat, lon] son el nodo de la red de calles por el que sale y por el que entra según su itinerario oficial (si faltan, el centro del edificio), con su «fuente_punto». Los usa geocodificar.mjs para el dibujo, no el plano. Hoy, dos: la entrada de El Resucitado en San Ildefonso, por Hurtado (DECISIONS.md, 2026-12-01), y la salida de 2026 de Divino Maestro, del Colegio Divino Maestro (DECISIONS.md, 2026-12-07).",
+ "_leeme": "Correcciones a mano de site/data/sedes/jaen.json (las aplica tools/itinerarios/rutas/sedes.mjs). Mismo formato que sedes-sevilla-correcciones.json: «templo» manda sobre lo que se deduce de la ficha y de OpenStreetMap; «punto» y «punto_entrada» [lat, lon] son el nodo de la red de calles por el que sale y por el que entra según su itinerario oficial (si faltan, el centro del edificio), con su «fuente_punto». Los usa geocodificar.mjs para el dibujo, no el plano. Hoy, dos: la entrada de El Resucitado en San Ildefonso, por Hurtado (DECISIONS.md, 2026-12-01), y la salida de 2026 de Divino Maestro, del Colegio Divino Maestro (DECISIONS.md, 2026-12-07). El 7-dic-2026, dos sedes que sedes.mjs no casaba por el nombre: la Catedral (La Buena Muerte) y San José, el «Camarín de Jesús» de OSM (El Abuelo).",
  "el-resucitado-jaen": {
   "templo": {
    "nombre": "Basílica de San Ildefonso",
@@ -32,6 +32,28 @@
    ],
    "fuente_punto": "OpenStreetMap: el vértice de la calle Senda de los Huertos (way 190608638) más cercano al colegio, que la tiene por su lado norte (a 86 m de su centro). El itinerario sale hacia «Molin Alcantarilla» (calle Molino de Alcantarilla, al otro lado de Senda de los Huertos) y vuelve por «Senda Los Huertos» y «Entrada Colegio». La puerta exacta no la da ninguna fuente.",
    "motivo": "La ficha (cofradiasjaen.org) da como sede la Parroquia de la Merced; en 2026 la cofradía salió del colegio y entró en él."
+  }
+ },
+ "la-buena-muerte-jaen": {
+  "templo": {
+   "nombre": "Santa Iglesia Catedral de Jaén",
+   "lat": 37.765178,
+   "lon": -3.789835,
+   "osm": "way/298693393",
+   "nombre_osm": "Catedral de la Asunción",
+   "fuente": "https://web.archive.org/web/20251216125541/https://cofradiasjaen.org/buena-muerte/ · «Sede canónica: Santa Iglesia Catedral de Jaén»; en OSM, «Catedral de la Asunción» (building=cathedral, Plaza de Santa María), la única catedral de Jaén",
+   "fuente_coordenadas": "OpenStreetMap way 298693393: centro del edificio"
+  }
+ },
+ "nuestro-padre-jesus-el-abuelo-jaen": {
+  "templo": {
+   "nombre": "Iglesia de San José de los Descalzos y Santuario de Nuestro Padre Jesús",
+   "lat": 37.762894,
+   "lon": -3.793106,
+   "osm": "way/235662334",
+   "nombre_osm": "Camarín de Jesús",
+   "fuente": "https://web.archive.org/web/20251216121907/https://cofradiasjaen.org/ntro-padre-jesus/ · «Sede canónica: Iglesia de San José de los Descalzos y Santuario de Nuestro Padre Jesús»; en OSM el edificio se llama «Camarín de Jesús» y lleva también «name_1=Iglesia de San José» (wikidata Q5786084)",
+   "fuente_coordenadas": "OpenStreetMap way 235662334: centro del edificio"
   }
  }
 }

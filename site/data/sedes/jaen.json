@@ -173,11 +173,16 @@
   },
   "la-buena-muerte-jaen": {
    "nombre": "La Buena Muerte",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Santa Iglesia Catedral de Jaén»: ningún edificio de OSM con ese nombre"
-   ]
+   "templo": {
+    "nombre": "Santa Iglesia Catedral de Jaén",
+    "lat": 37.765178,
+    "lon": -3.789835,
+    "osm": "way/298693393",
+    "nombre_osm": "Catedral de la Asunción",
+    "fuente": "https://web.archive.org/web/20251216125541/https://cofradiasjaen.org/buena-muerte/ · «Sede canónica: Santa Iglesia Catedral de Jaén»; en OSM, «Catedral de la Asunción» (building=cathedral, Plaza de Santa María), la única catedral de Jaén",
+    "fuente_coordenadas": "OpenStreetMap way 298693393: centro del edificio"
+   },
+   "casa_hermandad": null
   },
   "la-lanzada-jaen": {
    "nombre": "La Lanzada",
@@ -233,11 +238,16 @@
   },
   "nuestro-padre-jesus-el-abuelo-jaen": {
    "nombre": "Nuestro Padre Jesús «El Abuelo»",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Iglesia de San José de los Descalzos y Santuario de Nuestro Padre Jesús»: ningún edificio de OSM con ese nombre"
-   ]
+   "templo": {
+    "nombre": "Iglesia de San José de los Descalzos y Santuario de Nuestro Padre Jesús",
+    "lat": 37.762894,
+    "lon": -3.793106,
+    "osm": "way/235662334",
+    "nombre_osm": "Camarín de Jesús",
+    "fuente": "https://web.archive.org/web/20251216121907/https://cofradiasjaen.org/ntro-padre-jesus/ · «Sede canónica: Iglesia de San José de los Descalzos y Santuario de Nuestro Padre Jesús»; en OSM el edificio se llama «Camarín de Jesús» y lleva también «name_1=Iglesia de San José» (wikidata Q5786084)",
+    "fuente_coordenadas": "OpenStreetMap way 235662334: centro del edificio"
+   },
+   "casa_hermandad": null
   },
   "la-soledad-jaen": {
    "nombre": "La Soledad",

@@ -1,0 +1,9 @@
+{
+  "nota": "Hora de salida de las cofradías de Jaén de 2026 cuya rejilla no la trae (la cruz de guía solo tiene la fila de media hora), leída de la ficha de cada una en el programa «Nazareno» de Canal Sur Radio: «Salida: hh:mm h.», junto a la venia y la entrada. Solo se aplica si la ficha no trae hora. Comprobado a mano el 7-dic-2026: Divino Maestro, p. 19, «Salida: 16:30 h.»; La Clemencia, p. 20, «Salida: 17:30 h.». Coinciden con la fila de la salida de su cruz de guía en la rejilla (16:30 y 17:30).",
+  "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026 (JAEN 26.pdf)",
+  "detalle": "ficha de la cofradía: «Salida: {h} h.»",
+  "horas": {
+    "divino-maestro-lavatorio-jaen": "16:30",
+    "la-clemencia-jaen": "17:30"
+  }
+}
