@@ -1,7 +1,7 @@
 {
  "capital": "malaga",
  "nombre": "Málaga",
- "actualizado": "2026-10-26",
+ "actualizado": "2026-12-07",
  "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "pollinica-malaga": {
@@ -350,7 +350,14 @@
   },
   "rescate-malaga": {
    "nombre": "Rescate",
-   "templo": null,
+   "templo": {
+    "nombre": "Capilla del Rescate",
+    "lat": 36.7258966,
+    "lon": -4.4144829,
+    "nombre_osm": "(no está en OpenStreetMap; revisado el 7-dic-2026)",
+    "fuente": "https://agrupaciondecofradias.com/hermandades/rescate/ · la ficha la llama «Capilla callejera en calle Agua»; la Guía «Málaga Nazarena. Itinerarios urbanos cofrades» de la Agrupación de Cofradías (https://agrupaciondecofradias.com/wp-content/uploads/2018/02/Gu%C3%ADa-Malaga-Nazarena-Itinerarios-Urbanos-Cofrades.pdf), itinerario 4, hito 7: «Capilla del Rescate. Calle Agua, 1. Barrio de la Victoria»",
+    "fuente_coordenadas": "Catastro (servicios OVCCallejero y OVCCoordenadas, 7-dic-2026): parcela 3856101UF7635N, «CL AGUA 1 29012 MALAGA», uso «Religioso», 26 m²; centro de la parcela"
+   },
    "casa_hermandad": {
     "dir": "Calle Agua 15, Málaga",
     "lat": 36.7256774,
@@ -358,10 +365,7 @@
     "osm": "node/7538326558",
     "fuente": "https://agrupaciondecofradias.com/itinerario-4-victoria-merced-8o-hito-casa-hermandad-del-rescate/",
     "fuente_coordenadas": "OpenStreetMap, puerta 7538326558 con esa dirección"
-   },
-   "falta": [
-    "templo «Capilla callejera en calle Agua»: ningún edificio de OSM con ese nombre"
-   ]
+   }
   },
   "sentencia-malaga": {
    "nombre": "Sentencia",
@@ -526,7 +530,15 @@
   },
   "vineros-malaga": {
    "nombre": "Viñeros",
-   "templo": null,
+   "templo": {
+    "nombre": "Iglesia de Santa Catalina",
+    "lat": 36.723015,
+    "lon": -4.423505,
+    "osm": "way/915846904",
+    "nombre_osm": "Iglesia de la Aurora y Divina Providencia",
+    "fuente": "https://agrupaciondecofradias.com/hermandades/vineros/ · la Guía «Málaga Nazarena. Itinerarios urbanos cofrades» de la Agrupación de Cofradías (https://agrupaciondecofradias.com/wp-content/uploads/2018/02/Gu%C3%ADa-Malaga-Nazarena-Itinerarios-Urbanos-Cofrades.pdf), itinerario 6, hito 12: «Iglesia de Santa Catalina. Calle Andrés Pérez, 15», sede canónica de Viñeros. En OSM es el edificio de la calle Andrés Pérez 17 con «alt_name=Iglesia de Santa Catalina» y nombre «Iglesia de la Aurora y Divina Providencia»: el mismo templo del que salió en 2026 según el PDF de la Agrupación",
+    "fuente_coordenadas": "OpenStreetMap way 915846904: centro del edificio"
+   },
    "casa_hermandad": {
     "dir": "Plaza de los Viñeros 5, Málaga",
     "lat": 36.7233565,
@@ -534,10 +546,7 @@
     "osm": "node/8506985436",
     "fuente": "https://agrupaciondecofradias.com/wp-content/uploads/2018/02/Gu%C3%ADa-Malaga-Nazarena-Itinerarios-Urbanos-Cofrades.pdf",
     "fuente_coordenadas": "OpenStreetMap, puerta 8506985436 con esa dirección"
-   },
-   "falta": [
-    "templo «Iglesia de Santa Catalina» (sede según la ficha): no está en OSM. Ojo: en 2026 salió de la Iglesia de la Aurora y Divina Providencia (PDF de la Agrupación); falta una fuente de su sede actual"
-   ]
+   }
   },
   "santa-cruz-malaga": {
    "nombre": "Santa Cruz",
@@ -659,17 +668,22 @@
   },
   "descendimiento-malaga": {
    "nombre": "Descendimiento",
-   "templo": null,
+   "templo": {
+    "nombre": "Capilla del Sagrado Descendimiento (Hospital Noble)",
+    "lat": 36.720064,
+    "lon": -4.411681,
+    "osm": "way/700125699",
+    "nombre_osm": "Capilla del Sagrado Descendimiento",
+    "fuente": "https://agrupaciondecofradias.com/hermandades/descendimiento/ · la ficha dice «Capilla del Hospital Noble»; la Guía «Málaga Nazarena. Itinerarios urbanos cofrades» de la Agrupación de Cofradías (https://agrupaciondecofradias.com/wp-content/uploads/2018/02/Gu%C3%ADa-Malaga-Nazarena-Itinerarios-Urbanos-Cofrades.pdf), itinerario 5, extensión 1.1: «Capilla del Sagrado Descendimiento. Edificio del Hospital Noble, Calle Doctor Noble, Plaza del General Torrijos 2»",
+    "fuente_coordenadas": "OpenStreetMap way 700125699 (building:part=chapel): centro del edificio"
+   },
    "casa_hermandad": {
     "dir": "Calle Manuel Martín Estévez 6, Málaga",
     "lat": 36.7201585,
     "lon": -4.411439,
     "fuente": "https://agrupaciondecofradias.com/wp-content/uploads/2018/02/Gu%C3%ADa-Malaga-Nazarena-Itinerarios-Urbanos-Cofrades.pdf",
     "fuente_coordenadas": "Nominatim (dirección), aproximado"
-   },
-   "falta": [
-    "templo «Capilla del Hospital Noble»: ningún edificio de OSM con ese nombre"
-   ]
+   }
   },
   "dolores-de-san-juan-malaga": {
    "nombre": "Dolores de San Juan",

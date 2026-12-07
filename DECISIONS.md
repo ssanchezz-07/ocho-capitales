@@ -1,7 +1,23 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Málaga: tres templos más en el plano (El Rescate, El Descendimiento y Los Viñeros); Salesianos y las vísperas, sin situar (encargo: «situar los templos que faltan, con fuente oficial y OSM o Catastro»; rama `claude/project-thread-o1xk5z`)
+- **Fuente de la sede:** la ficha de cada hermandad en la web de la Agrupación y la guía «Málaga Nazarena» de la Agrupación (Guía-Malaga-Nazarena-Itinerarios-Urbanos-Cofrades.pdf).
+- **Coordenadas** (`rutas/sedes-malaga-correcciones.json`):
+  - **El Rescate:** Capilla del Rescate, calle Agua, 1. No está en OSM; se toma la parcela de Catastro 3856101UF7635N (uso religioso), 36.7258966, -4.4144829.
+  - **El Descendimiento:** Capilla del Sagrado Descendimiento (Hospital Noble), en OSM way 700125699 (36.720064, -4.411681).
+  - **Los Viñeros:** Iglesia de Santa Catalina, que en OSM es way 915846904, «Iglesia de la Aurora y Divina Providencia», con alt_name «Iglesia de Santa Catalina» (36.723015, -4.423505). Sustituye a la entrada vacía que tenía.
+- En `site/data/sedes/malaga.json` solo entran estas tres. Al regenerar, `sedes.mjs` también movía El Amor y Medinaceli por una fuente de prensa; esos cambios no se suben.
+- Los recorridos de Málaga salen de la casa hermandad, así que no se regeneran.
+- **Sin situar:**
+  - **Salesianos:** la guía da la calle Eduardo Domínguez Ávila, 26, que no existe en Catastro. El 28 es la casa hermandad (uso cultural, con construcciones religiosas). No se sitúa a ojo.
+  - **Las vísperas** (Sábado de Pasión y Viernes de Dolores): su sede solo sale en prensa, sin fuente oficial.
+  - **Verdad y Sagrario** sigue sin hora: no hay fuente oficial de 2026 para las vísperas.
+- **Corrección:** en la entrada de Granada, las páginas del programa de Canal Sur son la 5, la 10 y la 26 (no la 4).
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+- Málaga queda con 46 de 53 sedes situadas.
+
 ## 2026-12-07 · Granada: nueve templos más en el plano; La Lanzada y La Concha, sin situar (encargo: «situar los templos que faltan»; rama `claude/project-thread-o1xk5z`)
-- **Tres, sin tocar nada:** La Sentencia, Los Dolores y El Silencio. La ficha ya dice «Iglesia Parroquial de San Pedro y San Pablo», y `sedes.mjs` los casa solo con OSM (way 120444476). El programa «Pasión» de Canal Sur 2026 da ese templo a los tres (pp. 4, 10 y 26).
+- **Tres, sin tocar nada:** La Sentencia, Los Dolores y El Silencio. La ficha ya dice «Iglesia Parroquial de San Pedro y San Pablo», y `sedes.mjs` los casa solo con OSM (way 120444476). El programa «Pasión» de Canal Sur 2026 da ese templo a los tres (pp. 5, 10 y 26).
 - **Seis, en `rutas/sedes-granada-correcciones.json`.** Cada uno con el templo que da el programa de Canal Sur (cabecera de cada cofradía) y su edificio de OSM:
   - **El Cautivo:** «Parroquia del Sagrario (Centro)» (p. 5), la Iglesia del Sagrario (way 124069121).
     - La Federación dice que sale del Sagrario-Catedral desde 1987, y el itinerario de 2026 empieza por Pasiegas.
