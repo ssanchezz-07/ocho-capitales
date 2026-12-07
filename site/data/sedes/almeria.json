@@ -1,7 +1,7 @@
 {
  "capital": "almeria",
  "nombre": "Almería",
- "actualizado": "2026-10-26",
+ "actualizado": "2026-12-07",
  "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "la-borriquita-almeria": {
@@ -116,8 +116,8 @@
     "lon": -2.4604042,
     "osm": "way/1185319467",
     "nombre_osm": "Iglesia de San Ildefonso de Toledo",
-    "fuente": "https://cofradiasdealmeria.es/hermandad-del-perdon/",
-    "fuente_coordenadas": "OpenStreetMap way 1185319467"
+    "fuente_coordenadas": "OpenStreetMap way 1185319467",
+    "fuente": "Ficha: «Parroquia de San Ildefonso», la misma de La Macarena (https://cofradiasdealmeria.es/macarena/); en OSM «Iglesia de San Ildefonso de Toledo», la única San Ildefonso de Almería. Su itinerario de 2026 (ALMERIA 26.pdf, p. 22, «PERDÓN») sale por «Silencio, San Leonardo», junto a ella (7-dic)"
    },
    "casa_hermandad": null
   },
@@ -188,11 +188,16 @@
   },
   "el-encuentro-jesus-nazareno-almeria": {
    "nombre": "El Encuentro (Jesús Nazareno)",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Parroquia de San Antonio (Ciudad Jardín)»: OSM tiene dos «Iglesia de San Antonio de Padua» en Almería (way/448384888 y way/509504733); sin fuente que diga cuál"
-   ]
+   "templo": {
+    "nombre": "Parroquia de San Antonio (Ciudad Jardín)",
+    "lat": 36.8324189,
+    "lon": -2.4532264,
+    "osm": "way/509504733",
+    "nombre_osm": "Iglesia de San Antonio de Padua",
+    "fuente_coordenadas": "OpenStreetMap way 509504733 (caché osm-almeria.json): media de sus vértices",
+    "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (ALMERIA 26.pdf, p. 36): la columna «NAZARENO» va «Sale (18:45), Plaza de España, El Salvador…». De las dos «Iglesia de San Antonio de Padua» de OSM, la way 509504733 está a unos 130 m de la Plaza de España, en Ciudad Jardín; la way 448384888, a 1,5 km, en otro barrio (7-dic)"
+   },
+   "casa_hermandad": null
   },
   "las-angustias-almeria": {
    "nombre": "Las Angustias",

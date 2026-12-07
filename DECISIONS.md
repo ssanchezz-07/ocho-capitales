@@ -1,5 +1,58 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Almería: las 21 cofradías con rejilla, copiadas columna a columna (5 fichas nuevas y 16 corregidas); La Unidad y el Cristo de la Escucha, sin itinerario oficial de 2026 (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
+- **Fuente:** programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (ALMERIA 26.pdf, horarios de la Agrupación), la misma de antes.
+  - Rejillas: pp. 11, 15, 22, 28, 36 y 41.
+  - Tabla de El Resucitado: p. 42.
+  - Se leen con PyMuPDF por las líneas de cada tabla y se revisan contra la página renderizada. La p. 28 se copia a mano porque sus líneas no se leen.
+- **Lo publicado estaba mal leído:** el lector de columnas de 2026 tenía tres fallos.
+  - **Mezclaba columnas vecinas en una celda:** «Virgen del Mar Carrera oficial», «El Salvador La Marina».
+  - **Partía calles en dos puntos:** «Gregorio» / «Marañón», «Canga» / «Argüelles».
+  - **Emparejaba columnas con la cofradía equivocada:**
+    - Las Angustias llevaba las columnas de El Encuentro («NAZARENO» y «AMARGURA»).
+    - El Santo Sepulcro llevaba media columna de la Vuelta del Sepulcro (La Soledad).
+    - El Prendimiento llevaba la de su paso del medio («CAUTIVO»).
+    - La Coronación llevaba la de su segundo paso.
+
+  De ahí venían las «calles sin situar» de El Prendimiento, Los Estudiantes, La Coronación, El Amor y El Santo Sepulcro.
+- **Cómo se copian:**
+  - Las columnas van en `unir.mjs`, en el bloque `ALM_REJILLA`.
+  - Cada columna es un paso. La cofradía lleva su primer paso como «paso» y el último como «palio». El Prendimiento lleva «PRENDIMIENTO» y «MERCED»; «CAUTIVO» va entre los dos y no se incluye.
+  - Gran Poder, El Calvario, El Perdón, La Caridad y El Resucitado tienen una sola columna.
+  - La fila es la hora de la rejilla. La hora exacta se toma de la que va entre paréntesis: «Sale (18:45)», «Paseo (21:15 h)».
+  - Llevan «rejilla» (página y columnas), no «a_mano». Así, la hora de la ficha sigue saliendo de la fila de «Sale», como antes.
+- **Columnas de las fichas nuevas:**
+  - El Perdón: «PERDÓN», p. 22.
+  - El Encuentro: «NAZARENO» y «AMARGURA», p. 36.
+  - El Silencio: «DESCENDIMIENTO» y «CONSUELO», p. 36.
+  - La Soledad: «VUELTA DEL SEPULCRO» y «SOLEDAD», p. 41. El texto de la p. 40 confirma que el primer paso es el misterio de la Vuelta del Sepulcro.
+  - El Resucitado: p. 42.
+- **Sin itinerario oficial de 2026:**
+  - **La Unidad** (Sábado de Pasión). El programa solo trae su ficha (p. 4), sin horario. Busqué en la web de la Agrupación y en la prensa. Solo aparecen el horario de salida de Movelia (19:30) y el itinerario de 2025 de Turismo de Almería, y ninguno de los dos es fuente oficial de 2026.
+  - **Cristo de la Escucha** (Madrugada). El programa trae su ficha (p. 37) sin horario, y no hay otra fuente oficial de 2026.
+- **Horas de la ficha** (`build-data.js`, de la fila de «Sale» del primer paso):
+  - Nuevas: El Perdón, 22:00; El Encuentro, 18:45; El Silencio, 21:00; La Soledad, 20:00; El Resucitado, 10:00. También entran La Estrella (15:00), El Amor (18:00) y El Prendimiento (18:30), que no tenían hora.
+  - Corregidas:
+    - Rosario del Mar, de 20:30 a 20:00: sale el paso de Las Penas.
+    - Las Angustias, de 18:45 a 19:00: las 18:45 eran de El Encuentro.
+    - Santo Sepulcro, de 20:00 a 19:00.
+- **Sedes** (`rutas/sedes-almeria-correcciones.json`):
+  - **El Encuentro:** «Iglesia de San Antonio de Padua», way 509504733. De las dos de OSM, es la que está a unos 130 m de la Plaza de España, por donde la columna «NAZARENO» sale.
+  - **El Perdón:** la Parroquia de San Ildefonso, el mismo edificio que La Macarena (way 1185319467).
+- **Lugares** (`geocodificar.mjs`, LUGARES_HERMANDAD; elementos de OSM y Nominatim del 7-dic):
+  - «Espíritu Santo» (La Borriquita): su parroquia.
+  - «La Salle» (La Coronación): el colegio La Salle Virgen del Mar, en la Rambla.
+  - «UNED» (El Prendimiento y La Soledad): la UNED de la Plaza de la Administración Vieja.
+- **Alias:** «Rambla» es la Avenida Federico García Lorca (`alias-calles-almeria.json`).
+- **El plano:** se regenera Almería con `sedes.mjs`, `geocodificar.mjs` y `enrutar.mjs` sobre la caché de OSM local (`osm-almeria.json` del 15-oct), sin Overpass. Entran las 21.
+  - **Calles sin situar:** queda una, «Las Puras», primer punto del palio de Los Estudiantes (20:30). No está en OSM ni en Nominatim.
+  - **Puntos estimados:** quedan 1 a 4 por cofradía. Son calles que la caché no trae (Las Claras, Lucano, La Reina, Santiago…) y la Plaza Circular (Plaza de Emilio Pérez), que está en obras en OSM.
+  - **Rodeos:** 12, la mayoría al llegar a la carrera oficial, como en lo publicado (11).
+- **Dudas para Pablo:**
+  - La Soledad: su columna «SOLEDAD» no trae «Sale», empieza en «Quisco Amalia» y acaba en «UNED, Se recoge», por otras calles que la Vuelta del Sepulcro. Se copia tal cual.
+  - El paso del medio de El Prendimiento («CAUTIVO») no se dibuja.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Granada: ocho fichas con su itinerario y su recorrido (guía de la Federación) y cinco recorridos publicados, sin calles sin situar (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
 - **Fuente:** la Guía oficial de horarios e itinerarios 2026 de la Real Federación de Hermandades y Cofradías de Granada (GUIA-HORARIOS-2026_FEDERACION.pdf, hermandadesdegranada.com), la misma que para las demás de Granada. De cada página se copian dos cosas:
   - la lista de calles del itinerario, en orden;

@@ -232,6 +232,17 @@ const LUGARES_HERMANDAD = {
   // la guía de la Federación (GUIA-HORARIOS-2026_FEDERACION.pdf, p. 40) empieza su itinerario en «Pl. de la Concepción, Portería de la
   // Concepción, Concepción de Zafra» y lo acaba por «Carrera del Darro, Concepción de Zafra…». Salida y entrada, en la Placeta de la
   // Concepción (vía 92528649, su vértice junto a Portería de la Concepción), no en el edificio.
+  // Almería, programa «Pasión» de Canal Sur (ALMERIA 26.pdf), lugares de la rejilla que no son calles de la caché (7-dic):
+  // · «Espíritu Santo» (La Borriquita, p. 11, 15:00, el último punto de la columna «BORRIQUITA»): su sede, la Parroquia del Espíritu
+  //   Santo (OSM way 592746024); el punto, el vértice de Tirso de Molina más cercano a ella (21 m), la calle por la que entra el palio.
+  // · «La Salle» (La Coronación, p. 22, 18:00, la primera de «HUMILDAD Y PACIENCIA»): el colegio La Salle Virgen del Mar (OSM way
+  //   592745553, Avenida Federico García Lorca 60; Nominatim, 7-dic); el punto, el vértice de la avenida más cercano a él (63 m).
+  // · «UNED» (El Prendimiento, p. 28, columna «MERCED», 19:30; La Soledad, p. 41, columna «SOLEDAD», 00:00): la UNED de la Plaza de
+  //   la Administración Vieja (OSM node 7905552937; Nominatim, 7-dic); el punto, el vértice de la red más cercano (Calle Juez, 12 m).
+  'la-borriquita-almeria': { 'espiritu santo': { punto: [36.8399726, -2.4564972], como: 'sede' } },
+  'la-coronacion-almeria': { 'la salle': { punto: [36.8397513, -2.4591514], como: 'calle' } },
+  'el-prendimiento-almeria': { uned: { punto: [36.8396571, -2.4675181], como: 'calle' } },
+  'la-soledad-almeria': { uned: { punto: [36.8396571, -2.4675181], como: 'calle' } },
   'la-concha-granada': { salida: { punto: [37.1788396, -3.5931205], como: 'calle' }, entra: { punto: [37.1788396, -3.5931205], como: 'calle' } },
   'divino-perdon-sevilla': { parroquia: { punto: [37.4130882, -5.9288796], llega_por: [[37.4115328, -5.9297337]] } },
   'los-negritos-sevilla': { 'san esteban': { punto: [37.3896701, -5.9855884], como: 'calle' } },

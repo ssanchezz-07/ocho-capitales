@@ -1853,11 +1853,7 @@
      },
      {
       "fila": "10:30",
-      "lugar": "Gregorio"
-     },
-     {
-      "fila": "10:30",
-      "lugar": "Marañón"
+      "lugar": "Gregorio Marañón"
      },
      {
       "fila": "11:00",
@@ -1869,7 +1865,7 @@
      },
      {
       "fila": "12:00",
-      "lugar": "Virgen del Mar Carrera oficial"
+      "lugar": "Virgen del Mar"
      },
      {
       "fila": "12:30",
@@ -1889,14 +1885,61 @@
      },
      {
       "fila": "14:30",
-      "lugar": "Canga"
+      "lugar": "Canga Argüelles"
+     },
+     {
+      "fila": "15:00",
+      "lugar": "Espíritu Santo"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "10:30",
+      "lugar": "Tirso de Molina"
+     },
+     {
+      "fila": "11:00",
+      "lugar": "Rambla"
+     },
+     {
+      "fila": "11:30",
+      "lugar": "Javier Sanz"
+     },
+     {
+      "fila": "12:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "12:30",
+      "lugar": "Trajano"
+     },
+     {
+      "fila": "13:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "13:30",
+      "lugar": "Tiendas"
+     },
+     {
+      "fila": "14:00",
+      "lugar": "San Sebastián"
      },
      {
       "fila": "14:30",
-      "lugar": "Argüelles"
+      "lugar": "Rambla"
+     },
+     {
+      "fila": "15:00",
+      "lugar": "Tirso de Molina"
+     },
+     {
+      "fila": "15:30",
+      "lugar": "Entra"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 11 (BORRIQUITA / PAZ)"
   },
   "la-estrella-almeria": {
    "ciudad": "almeria",
@@ -1905,6 +1948,80 @@
    "pdf": "ALMERIA 26.pdf",
    "tramos": {
     "paso": [
+     {
+      "fila": "15:00",
+      "lugar": "Sale"
+     },
+     {
+      "fila": "15:30",
+      "lugar": "Ronda"
+     },
+     {
+      "fila": "16:00",
+      "lugar": "Real del Barrio Alto"
+     },
+     {
+      "fila": "16:30",
+      "lugar": "Murcia"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "San Leonardo"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Navarro Rodrigo"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Mariana"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Tiendas"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Puerta de Purchena"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Alcalde Muñoz"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "San Juan Bosco"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Carrera del Peru"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Redonda"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Baja de la Iglesia"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
      {
       "fila": "15:30",
       "lugar": "Alta de la Iglesia"
@@ -1915,19 +2032,11 @@
      },
      {
       "fila": "16:30",
-      "lugar": "Real del Barrio"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "Alto"
+      "lugar": "Real del Barrio Alto"
      },
      {
       "fila": "17:00",
-      "lugar": "Rambla"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Amatisteros"
+      "lugar": "Rambla Amatisteros"
      },
      {
       "fila": "17:30",
@@ -1935,15 +2044,11 @@
      },
      {
       "fila": "18:00",
-      "lugar": "Carrera oficial Obispo Orberá"
+      "lugar": "Obispo Orberá"
      },
      {
       "fila": "18:30",
-      "lugar": "General"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Tamayo"
+      "lugar": "General Tamayo"
      },
      {
       "fila": "19:00",
@@ -1962,16 +2067,16 @@
       "lugar": "Mariana"
      },
      {
+      "fila": "21:00",
+      "lugar": "San Sebastián"
+     },
+     {
       "fila": "21:30",
       "lugar": "Rambla"
      },
      {
       "fila": "22:00",
-      "lugar": "San Francisco"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Javier"
+      "lugar": "San Francisco Javier"
      },
      {
       "fila": "22:30",
@@ -1990,7 +2095,8 @@
       "lugar": "Se recoge"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 11 (PENAS / ESTRELLA)"
   },
   "los-angeles-almeria": {
    "ciudad": "almeria",
@@ -2063,8 +2169,75 @@
       "fila": "23:30",
       "lugar": "Entra"
      }
+    ],
+    "palio": [
+     {
+      "fila": "16:30",
+      "lugar": "Turquesa"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Quinta avenida"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Badén de la Rambla"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Granada"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Paseo de Almería"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "General Tamayo"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Trajano"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Tiendas"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Puerta de Purchena"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Quintana"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Acosta"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Rambla"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Lopán"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Diamante"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Se recoge"
+     }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 11 (MISERICORDIA / ÁNGELES)"
   },
   "la-santa-cena-almeria": {
    "ciudad": "almeria",
@@ -2083,11 +2256,7 @@
      },
      {
       "fila": "20:00",
-      "lugar": "General"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Tamayo"
+      "lugar": "General Tamayo"
      },
      {
       "fila": "20:30",
@@ -2113,8 +2282,47 @@
       "fila": "23:00",
       "lugar": "Entra"
      }
+    ],
+    "palio": [
+     {
+      "fila": "19:30",
+      "lugar": "Ricardos"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Paseo de Almería"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Cervantes"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Las Claras"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Real"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Trajano"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Gómez Ulla"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Entra"
+     }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 11 (CENA / FE Y CARIDAD)"
   },
   "pasion-almeria": {
    "ciudad": "almeria",
@@ -2167,8 +2375,55 @@
       "fila": "23:00",
       "lugar": "Entra"
      }
+    ],
+    "palio": [
+     {
+      "fila": "18:30",
+      "lugar": "Rafael Alberti"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Artés de Arcos"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Eguilior"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Rueda López"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Lucano"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Masnou"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Gerona"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Canónigo Molina Alonso"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Se recoge"
+     }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 15 (PASIÓN / DESAMPARADOS)"
   },
   "gran-poder-almeria": {
    "ciudad": "almeria",
@@ -2183,11 +2438,11 @@
      },
      {
       "fila": "19:00",
-      "lugar": "Avda. Cabo de"
+      "lugar": "Avda. Cabo de Gata"
      },
      {
       "fila": "19:30",
-      "lugar": "Avda. Cabo de"
+      "lugar": "Avda. Cabo de Gata"
      },
      {
       "fila": "20:00",
@@ -2195,7 +2450,7 @@
      },
      {
       "fila": "20:30",
-      "lugar": "Marqués de"
+      "lugar": "Marqués de Comillas"
      },
      {
       "fila": "21:00",
@@ -2227,14 +2482,15 @@
      },
      {
       "fila": "00:30",
-      "lugar": "Avda. Cabo de"
+      "lugar": "Avda. Cabo de Gata"
      },
      {
       "fila": "01:00",
       "lugar": "Entra"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 15 (GRAN PODER)"
   },
   "la-coronacion-almeria": {
    "ciudad": "almeria",
@@ -2243,6 +2499,68 @@
    "pdf": "ALMERIA 26.pdf",
    "tramos": {
     "paso": [
+     {
+      "fila": "18:00",
+      "lugar": "La Salle"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Obispo Orberá"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Celia Viñas"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Cervantes"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Tiendas"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Puerta de Purchena"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Alcalde Muñoz"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "San Juan Bosco"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Carrera del Peru"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Olivo"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Juan Segura Murcia"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
      {
       "fila": "18:30",
       "lugar": "Rambla"
@@ -2304,7 +2622,8 @@
       "lugar": "Se recoge"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 22 (HUMILDAD Y PACIENCIA / GRACIA Y AMPARO)"
   },
   "el-amor-almeria": {
    "ciudad": "almeria",
@@ -2313,6 +2632,52 @@
    "pdf": "ALMERIA 26.pdf",
    "tramos": {
     "paso": [
+     {
+      "fila": "18:00",
+      "lugar": "Sale"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Cristo del Amor"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Santa Rita"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "San Leonardo"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Mariana"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Tiendas"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Puerta de Purchena"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
      {
       "fila": "19:00",
       "lugar": "Murcia"
@@ -2347,18 +2712,15 @@
      },
      {
       "fila": "23:00",
-      "lugar": "San Sebastián San"
+      "lugar": "San Sebastián"
      },
      {
       "fila": "23:30",
       "lugar": "Se recoge"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Puerta de"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 22 (AMOR / PRIMER DOLOR)"
   },
   "el-calvario-cristo-del-mar-almeria": {
    "ciudad": "almeria",
@@ -2425,7 +2787,8 @@
       "lugar": "San Roque"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 28 (CALVARIO)"
   },
   "el-prendimiento-almeria": {
    "ciudad": "almeria",
@@ -2435,43 +2798,86 @@
    "tramos": {
     "paso": [
      {
+      "fila": "18:30",
+      "lugar": "Sale"
+     },
+     {
       "fila": "19:00",
-      "lugar": "Las Puras"
+      "lugar": "Arráez"
      },
      {
       "fila": "19:30",
-      "lugar": "Las Claras"
+      "lugar": "Plaza del Monte"
      },
      {
       "fila": "20:00",
-      "lugar": "Plaza Flores"
+      "lugar": "San Pedro"
      },
      {
       "fila": "20:30",
-      "lugar": "Trajano"
+      "lugar": "Las Esclavas"
      },
      {
       "fila": "21:00",
-      "lugar": "Lachambre"
-     },
-     {
-      "fila": "21:30",
       "lugar": "Carrera oficial"
      },
      {
-      "fila": "22:00",
+      "fila": "21:30",
       "lugar": "Catedral"
      },
      {
+      "fila": "22:00",
+      "lugar": "Velázquez"
+     },
+     {
       "fila": "22:30",
-      "lugar": "Puerta Perdones"
+      "lugar": "Ronda"
      },
      {
       "fila": "23:00",
-      "lugar": "Plaza Jesús Cautivo"
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "19:30",
+      "lugar": "UNED"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Santiago"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Siloy"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Correos"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Lachambre"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Torre catedral"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Se recoge"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 28 (PRENDIMIENTO / MERCED)"
   },
   "la-macarena-almeria": {
    "ciudad": "almeria",
@@ -2544,8 +2950,71 @@
       "fila": "02:30",
       "lugar": "Entra"
      }
+    ],
+    "palio": [
+     {
+      "fila": "20:00",
+      "lugar": "Avda. Vilches"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Granada"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Puerta de Purchena"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Plaza Flores"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Ricardos"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Cervantes"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Tiendas"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Santiago"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Puerta de Purchena"
+     },
+     {
+      "fila": "02:00",
+      "lugar": "Virgen del Consuelo"
+     },
+     {
+      "fila": "02:30",
+      "lugar": "Las Cruces"
+     },
+     {
+      "fila": "03:00",
+      "lugar": "Se recoge"
+     }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 28 (SENTENCIA / ESPERANZA MACARENA)"
   },
   "los-estudiantes-almeria": {
    "ciudad": "almeria",
@@ -2598,8 +3067,55 @@
       "fila": "01:00",
       "lugar": "Entra"
      }
+    ],
+    "palio": [
+     {
+      "fila": "20:30",
+      "lugar": "Las Puras"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Almedina"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "La Reina"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "UNED"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Las Claras"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Plaza Flores"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "San Pedro"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Se recoge"
+     }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 28 (ORACIÓN / ESPERANZA)"
   },
   "rosario-del-mar-almeria": {
    "ciudad": "almeria",
@@ -2608,6 +3124,48 @@
    "pdf": "ALMERIA 26.pdf",
    "tramos": {
     "paso": [
+     {
+      "fila": "20:00",
+      "lugar": "Sale"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Velázquez"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "La Reina"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Juez"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Santiago"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "San Pedro"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Lachambre"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
      {
       "fila": "20:30",
       "lugar": "Sale"
@@ -2649,7 +3207,8 @@
       "lugar": "Se recoge"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 36 (PENAS / ROSARIO)"
   },
   "las-angustias-almeria": {
    "ciudad": "almeria",
@@ -2659,72 +3218,90 @@
    "tramos": {
     "paso": [
      {
-      "fila": "18:30",
-      "lugar": "Sale",
-      "hora": "18:45"
-     },
-     {
       "fila": "19:00",
-      "lugar": "Plaza de España"
+      "lugar": "Sale"
      },
      {
       "fila": "19:30",
-      "lugar": "El Salvador La Marina"
+      "lugar": "Pta. de Purchena"
      },
      {
       "fila": "20:00",
-      "lugar": "Sierra Alhamilla"
+      "lugar": "San Pedro"
      },
      {
       "fila": "20:30",
-      "lugar": "Cable Santa Inglés Teresa"
+      "lugar": "Carrera oficial"
      },
      {
       "fila": "21:00",
-      "lugar": "Plaza Circular"
+      "lugar": "Virgen del Mar"
      },
      {
       "fila": "21:30",
-      "lugar": "Carrera Marqués oficial de Comillas"
+      "lugar": "Catedral"
      },
      {
       "fila": "22:00",
-      "lugar": "Virgen del Carrera Mar oficial"
+      "lugar": "Mariana"
      },
      {
       "fila": "22:30",
-      "lugar": "Virgen del Catedral Mar"
+      "lugar": "Ricardos"
      },
      {
       "fila": "23:00",
-      "lugar": "Bendicho Catedral"
+      "lugar": "Navarro Rodrigo"
      },
      {
       "fila": "23:30",
-      "lugar": "Real Bendicho"
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "19:30",
+      "lugar": "San Sebastián"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Santiago"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Ricardos"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Jovellanos"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "San Pedro"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Navarro Rodrigo"
      },
      {
       "fila": "00:00",
-      "lugar": "Gerona Masnou"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "Santa Plaza Teresa Circular"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Sierra La Marina Alhamilla"
-     },
-     {
-      "fila": "01:30",
-      "lugar": "Entra El Salvador"
-     },
-     {
-      "fila": "02:00",
       "lugar": "Se recoge"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 36 (BUENA MUERTE / ANGUSTIAS)"
   },
   "el-santo-sepulcro-almeria": {
    "ciudad": "almeria",
@@ -2734,47 +3311,70 @@
    "tramos": {
     "paso": [
      {
-      "fila": "20:00",
+      "fila": "19:00",
       "lugar": "Sale"
      },
      {
+      "fila": "19:30",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Virgen del Mar"
+     },
+     {
       "fila": "20:30",
-      "lugar": "Pósito Quisco"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Vieja Arco"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "San Pedro"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Carrera oficial Conde"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Virgen del Mar General"
-     },
-     {
-      "fila": "23:00",
       "lugar": "Catedral"
      },
      {
-      "fila": "23:30",
-      "lugar": "Tiendas"
+      "fila": "21:00",
+      "lugar": "Catedral"
      },
      {
-      "fila": "00:00",
+      "fila": "21:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Mariana"
+     },
+     {
+      "fila": "22:30",
       "lugar": "Entra"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "20:00",
+      "lugar": "Carrera oficial"
      },
      {
-      "fila": "00:30",
-      "lugar": "Se"
+      "fila": "20:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Cervantes"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Real"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Se recoge"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 41 (SANTO SEPULCRO / DOLORES)"
   },
   "la-caridad-almeria": {
    "ciudad": "almeria",
@@ -2820,7 +3420,8 @@
       "lugar": "Entra"
      }
     ]
-   }
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 41 (CARIDAD)"
   },
   "la-sagrada-cena-huelva": {
    "ciudad": "huelva",
@@ -40071,6 +40672,412 @@
     ]
    },
    "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 56"
+  },
+  "el-perdon-silencio-almeria": {
+   "ciudad": "almeria",
+   "dia": "Martes Santo",
+   "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (horarios de la Agrupación)",
+   "pdf": "ALMERIA 26.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "22:00",
+      "lugar": "Sale"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Silencio"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "San Leonardo"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Tiendas"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Puerta de Purchena"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Las Cruces"
+     },
+     {
+      "fila": "02:00",
+      "lugar": "Entra"
+     }
+    ]
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 22 (PERDÓN)"
+  },
+  "el-encuentro-jesus-nazareno-almeria": {
+   "ciudad": "almeria",
+   "dia": "Jueves Santo",
+   "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (horarios de la Agrupación)",
+   "pdf": "ALMERIA 26.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "18:30",
+      "lugar": "Sale",
+      "hora": "18:45"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Plaza de España"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "El Salvador"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Sierra Alhamilla"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Cable Inglés"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Circular"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Bendicho"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Real"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Gerona"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Santa Teresa"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "La Marina"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "19:30",
+      "lugar": "La Marina"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Sierra Alhamilla"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Santa Teresa"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Circular"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Marqués de Comillas"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Bendicho"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Masnou"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Plaza Circular"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Sierra Alhamilla"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "El Salvador"
+     },
+     {
+      "fila": "02:00",
+      "lugar": "Se recoge"
+     }
+    ]
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 36 (NAZARENO / AMARGURA)"
+  },
+  "el-silencio-descendimiento-almeria": {
+   "ciudad": "almeria",
+   "dia": "Jueves Santo",
+   "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (horarios de la Agrupación)",
+   "pdf": "ALMERIA 26.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "21:00",
+      "lugar": "Sale"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Las Cruces"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Santiago"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Las Claras"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Santiago"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "21:30",
+      "lugar": "Sale"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Plaza V. del Consuelo"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "San Pedro"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Plaza del Monte"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Puerta de Purchena"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Se recoge"
+     }
+    ]
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 36 (DESCENDIMIENTO / CONSUELO)"
+  },
+  "la-soledad-almeria": {
+   "ciudad": "almeria",
+   "dia": "Viernes Santo",
+   "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (horarios de la Agrupación)",
+   "pdf": "ALMERIA 26.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "20:00",
+      "lugar": "Sale"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Pósito"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Vieja"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "San Pedro"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Tiendas"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Entra"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "20:30",
+      "lugar": "Quisco Amalia"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Arco del Ayto."
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Real"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Conde Ofalia"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "General Tamayo"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Trajano"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "UNED"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Se recoge"
+     }
+    ]
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 41 (VUELTA DEL SEPULCRO / SOLEDAD)"
+  },
+  "el-resucitado-almeria": {
+   "ciudad": "almeria",
+   "dia": "Domingo de Resurrección",
+   "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (horarios de la Agrupación)",
+   "pdf": "ALMERIA 26.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "10:00",
+      "lugar": "Sale"
+     },
+     {
+      "fila": "10:30",
+      "lugar": "Calzada de Castro"
+     },
+     {
+      "fila": "11:00",
+      "lugar": "Gregorio Marañón"
+     },
+     {
+      "fila": "11:30",
+      "lugar": "Navarro Rodrigo"
+     },
+     {
+      "fila": "12:00",
+      "lugar": "Carrera oficial"
+     },
+     {
+      "fila": "12:30",
+      "lugar": "Virgen del Mar"
+     },
+     {
+      "fila": "13:00",
+      "lugar": "Catedral"
+     },
+     {
+      "fila": "13:30",
+      "lugar": "Mariana"
+     },
+     {
+      "fila": "14:00",
+      "lugar": "Santiago"
+     },
+     {
+      "fila": "14:30",
+      "lugar": "San Sebastián"
+     },
+     {
+      "fila": "15:00",
+      "lugar": "Paco Aquino"
+     },
+     {
+      "fila": "15:30",
+      "lugar": "Entra"
+     }
+    ]
+   },
+   "rejilla": "ALMERIA 26.pdf, p. 42 (RESUCITADO)"
   },
   "el-huerto-vera-cruz-jaen": {
    "ciudad": "jaen",
