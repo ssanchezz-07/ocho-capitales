@@ -1,5 +1,59 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Granada: ocho fichas con su itinerario y su recorrido (guía de la Federación) y cinco recorridos publicados, sin calles sin situar (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
+- **Fuente:** la Guía oficial de horarios e itinerarios 2026 de la Real Federación de Hermandades y Cofradías de Granada (GUIA-HORARIOS-2026_FEDERACION.pdf, hermandadesdegranada.com), la misma que para las demás de Granada. De cada página se copian dos cosas:
+  - la lista de calles del itinerario, en orden;
+  - las horas de su tabla («Salida», «Carrera de la Virgen», «Ángel Ganivet», «Plaza de las Pasiegas», «Salida Puerta Perdón», «Encierro»…), cada una en el punto de esa calle.
+- **Páginas:** Cristo de San Agustín (p. 22), El Nazareno (p. 36), Soledad de Ntra. Sra. (Humildad) (p. 48), Los Escolapios (p. 49), Los Ferroviarios (p. 50), Santo Entierro (p. 52), Las Chías (p. 53) y Santa María de la Alhambra (p. 56).
+- **Cómo se copian:**
+  - En `unir.mjs`, el bloque `GUIA_SOLO` pasa a `GUIA_LISTA`: puntos sin fila, como los itinerarios de Málaga que son una lista, con la hora en los puntos de control.
+  - «Salida Puerta Perdón» va en «Cárcel Baja», la calle por la que sigue al salir de la Catedral.
+  - Dos horas no entran por ir hacia atrás: Santo Entierro, «Gran Vía 23.30» (impresa tras «… 23.35»); Las Chías, «Plaza de la Universidad 00.10» (igual que la anterior).
+- **Sedes** (`rutas/sedes-granada-correcciones.json`; cada una con la página de la guía y el elemento de OSM):
+  - Cristo de San Agustín: Iglesia Conventual del Santo Ángel Custodio (way 1084639071).
+  - Los Escolapios: Iglesia Escolapios (way 166029566).
+  - Los Ferroviarios: Ermita de San Juan de Letrán (way 1467977447).
+  - Santo Entierro: Iglesia de San Gil y Santa Ana (way 182781569).
+  - Los Salesianos: «Iglesia de María Auxiliadora - PP. Salesianos» (p. 41). La iglesia no tiene edificio propio en OSM, así que va el recinto del Colegio Salesiano San Juan Bosco (way 154314914, Calle Almuñécar 9). GCatholic sitúa la iglesia, atendida por los salesianos, dentro de ese recinto. Sale y entra por Calle Félix Rodríguez de la Fuente, la primera y la última calle de su lista.
+  - El Despojado: «Casa de Hermandad - Parr. San Emilio» (p. 12), la Parroquia de San Emilio (node 8098673802). Sale y entra por Calle Músico José Ayala Canto, la primera calle de su lista, a 154 m de la parroquia.
+  - El Vía Crucis: «Casa de Hermandad - Ig. S. Juan de los Reyes» (p. 27), la Iglesia de San Juan de los Reyes (way 197139174). Antes, la ficha decía solo «Albaicín».
+  - Los Gitanos: «I. Sagrado Corazón - Abadía del Sacromonte» (p. 32).
+    - Su templo es la Abadía (way 24375721), donde entra («crtra. acceso a la Abadía, a su Templo»).
+    - Sale de la Iglesia del Sagrado Corazón (relation 21187318, Gran Vía 30). Va como «salida» de 2026, con su «punto_entrada» en la carretera de la Abadía.
+  - La Concha: «Monasterio de la Concepción» (p. 40). No tiene edificio en OSM, así que el templo se queda sin situar. En `geocodificar.mjs` (LUGARES_HERMANDAD), su salida y su entrada van en la Placeta de la Concepción, donde la guía empieza su lista.
+- **Alias nuevos** (`alias-calles-granada.json`, comprobados en la caché):
+  - «Ganivet»: Calle Ángel Ganivet.
+  - «pje. Diego de Siloé»: Pasaje Diego de Siloé.
+  - «Pº de Coches»: Paseo de los Coches.
+  - «Verónica Virgen»: Calle Verónica de la Virgen.
+  - «Paseo P. Manjón»: Paseo del Padre Manjón.
+  - «Ancha Virgen»: Calle Ancha de la Virgen.
+  - «Santo Sepulcro» (Los Gitanos): Calle Santo Sepulcro del Sacromonte.
+- **Uniones** (`uniones-osm-granada.json`, nuevo): la caché solo trae vías con nombre, y en la Avenida de la Constitución faltaban los tramos que la unen a las calles de al lado. Sin ellos, Los Ferroviarios daba vueltas de más de 1 km. Se añaden tres:
+  - el final de su calzada sur con Calle San Juan de Dios, en el Triunfo (6 m);
+  - las dos calzadas en esa misma esquina (25 m);
+  - Calle San Juan de Letrán con la calzada norte, frente a la Ermita (un corte, a 6 m).
+
+  Con ellas, el recorrido pasa de 8.725 a 6.076 m.
+- **Probado y descartado:** activar en Granada `RODEO_EN_SU_CALLE` y `EN_LA_ARISTA` de `enrutar.mjs` (hoy solo en Huelva). Quitaba unos 70 m por hermandad, pero dejaba más tramos en recta. Se queda como estaba.
+- **El plano:** se regenera Granada con `sedes.mjs`, `geocodificar.mjs` y `enrutar.mjs`, sobre la caché de OSM local (`osm-granada.json`, del 15-oct) y sin Overpass. En `recorridos/granada.json`, `sedes/granada.json` e `itinerarios-2026.json` solo entran estas trece hermandades, copiadas sobre lo publicado.
+  - **Calles sin situar:** ninguna en las trece. Antes había en cinco: Salesianos, 10 de 20; El Despojado, 7 de 12; Los Gitanos, 4 de 19; El Vía Crucis, 2 de 15; La Concha, 2 de 14.
+  - **Puntos que quedan estimados:**
+    - Salesianos: 2 («Puente Romano» y «Palacio Congresos»).
+    - Vía Crucis: 1 («ESTACIONES»).
+    - La Concha: 1 («Pta. del Perdón»).
+    - Alhambra: 7 (las puertas del recinto de la Alhambra, sin calle en OSM).
+  - **Rodeos que quedan:** tres, de unos 300 m. Salen de los vértices que elige `geocodificar.mjs`:
+    - El Nazareno: de Reyes Católicos a la plaza del Carmen.
+    - Santo Entierro: en Colcha.
+    - Alhambra: en el Paseo de los Coches.
+- **Horas en la ficha** (`build-data.js`): Cristo de San Agustín y El Nazareno, 20:30; Santo Entierro, 20:00; Las Chías, 18:15; Alhambra, 17:00.
+- **Dudas para Pablo:**
+  - ¿La parroquia de San Juan de Letrán de Los Ferroviarios es la Ermita de OSM?
+  - La Concha: ¿se sitúa el monasterio a mano? Waymarking da la dirección Portería de la Concepción 2.
+  - Salesianos: ¿vale el recinto del colegio como edificio de la iglesia?
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Jaén: El Huerto (Vera-Cruz), Los Estudiantes y Divino Maestro con su itinerario y su recorrido; La Estrella y La Clemencia, sin calles sin situar (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
 - **Fuente:** programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026 (JAEN 26.pdf), la misma de las demás de Jaén. Cada columna, copiada celda a celda de la página renderizada (`A_MANO` de `unir.mjs`): El Huerto, p. 12 (columnas «ORACIÓN», Basílica Menor de San Ildefonso; la p. 11 da «Salida 18:45, Venia 20:30, Entrada 23:45», las de su cruz de guía); Los Estudiantes, p. 18; Divino Maestro, p. 24. El lector de rejillas no las emparejaba: la cabecera «ORACIÓN» no se parece a «El Huerto (Vera-Cruz)», «ESTUDIANTES» no salía y «DIVINO MAESTRO» iba mezclada con «CLEMENCIA».
 - **La Estrella y La Clemencia** (las «calles sin situar» de lo publicado): también a mano, de las pp. 12 y 24. El lector pegaba al palio de La Estrella el «Plaza Sta. María» de la columna vecina y partía «ENTRADA CASA / HDAD. (23:15)»; a La Clemencia le mezclaba sus dos columnas («Millán de Priego Molino Condesa», «Pza. San Bernabé Francisco Soriano») y la partía en «palio» y «paso». Ahora las dos tienen cruz de guía y palio, y ningún punto sin situar (La Estrella tenía 3; La Clemencia, 1).
