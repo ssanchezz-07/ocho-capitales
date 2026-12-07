@@ -1,0 +1,85 @@
+{
+ "_leeme": "Uniones de la red de calles de Granada (las usan enrutar.mjs y geocodificar.mjs como aristas del grafo, nunca como calles; formato y regla de uniones-osm-sevilla.json y uniones-osm-jaen.json). La caché osm-granada.json (Overpass, 2026-10-15) solo trae vías con nombre, y en dos esquinas de la Avenida de la Constitución por las que pasa Los Ferroviarios el Domingo de Ramos (GUIA-HORARIOS-2026_FEDERACION.pdf, p. 50: «Salida, Av. de la Constitución, San Juan de Dios… San Juan de Dios (Estación en Basílica), av. de la Constitución, Encierro») faltan los tramos sin nombre que la unen a las calles de al lado. Sin ellos, de la avenida a San Juan de Dios se iba por el Triunfo y la Gran Vía (1.433 m; en recta, 628 m) y de la Ermita de San Juan de Letrán a la avenida se daba la vuelta por la plaza (461 m; en recta, 28 m). «contiguos»: el final de la calzada sur de la avenida (vía 316341982, 37.1829460, -3.6023370) y el de Calle San Juan de Dios (vía 316341996, 37.1829005, -3.6022916), a 6 m, la misma esquina del Triunfo; y los finales de las dos calzadas de la avenida en esa esquina (calzada norte, vía 45562886, 37.1831400, -3.6021878; calzada sur, 37.1829460, -3.6023370), a 25 m: la caché no trae el cruce sin nombre que las une, y sin él de la calzada norte se daba la vuelta por el otro extremo de la avenida (1.335 m). «cortes»: un nodo sobre la calzada norte de la avenida (vía 628243089, entre sus vértices 37.1857128, -3.6073047 y 37.1861181, -3.6081321) frente al final de Calle San Juan de Letrán (vía 1479126600, 37.1859798, -3.6077383), a 6 m, que se une a él con un contiguo: en OpenStreetMap la calle llega a la acera de la avenida. Ver DECISIONS.md, 2026-12-07. © colaboradores de OpenStreetMap (ODbL).",
+ "contiguos": [
+  {
+   "isla": "los-ferroviarios:Av. de la Constitución / San Juan de Dios",
+   "a": [
+    37.182946,
+    -3.602337
+   ],
+   "b": [
+    37.1829005,
+    -3.6022916
+   ],
+   "d": 6.4,
+   "anclas": [
+    [
+     37.182946,
+     -3.602337
+    ],
+    [
+     37.1829005,
+     -3.6022916
+    ]
+   ]
+  },
+  {
+   "isla": "los-ferroviarios:Av. de la Constitución, calzada norte / calzada sur",
+   "a": [
+    37.18314,
+    -3.6021878
+   ],
+   "b": [
+    37.182946,
+    -3.602337
+   ],
+   "d": 25,
+   "anclas": [
+    [
+     37.18314,
+     -3.6021878
+    ],
+    [
+     37.182946,
+     -3.602337
+    ]
+   ]
+  },
+  {
+   "isla": "los-ferroviarios:Calle San Juan de Letrán / Av. de la Constitución",
+   "a": [
+    37.1859798,
+    -3.6077383
+   ],
+   "b": [
+    37.1859252,
+    -3.6077383
+   ],
+   "d": 6,
+   "anclas": [
+    [
+     37.1859798,
+     -3.6077383
+    ]
+   ]
+  }
+ ],
+ "cortes": [
+  {
+   "via": 628243089,
+   "para": "los-ferroviarios: Calle San Juan de Letrán a la Av. de la Constitución",
+   "a": [
+    37.1857128,
+    -3.6073047
+   ],
+   "b": [
+    37.1861181,
+    -3.6081321
+   ],
+   "punto": [
+    37.1859252,
+    -3.6077383
+   ]
+  }
+ ]
+}

@@ -228,6 +228,11 @@ const FIJOS_PARENTESIS = {
 // que pasa el tramo que llega; como: si no es una deducción, 'calle' en vez de 'estimado'; tramos: si solo vale en esos tramos, por su nombre;
 // celdas: [[tramo, fila], …], si solo vale en esas celdas, cuando el mismo lugar sale dos veces en un tramo, a la ida y a la vuelta).
 const LUGARES_HERMANDAD = {
+  // Granada, La Concha: su sede, el Monasterio de la Concepción, no tiene edificio en OSM (sedes-granada-correcciones.json no la sitúa);
+  // la guía de la Federación (GUIA-HORARIOS-2026_FEDERACION.pdf, p. 40) empieza su itinerario en «Pl. de la Concepción, Portería de la
+  // Concepción, Concepción de Zafra» y lo acaba por «Carrera del Darro, Concepción de Zafra…». Salida y entrada, en la Placeta de la
+  // Concepción (vía 92528649, su vértice junto a Portería de la Concepción), no en el edificio.
+  'la-concha-granada': { salida: { punto: [37.1788396, -3.5931205], como: 'calle' }, entra: { punto: [37.1788396, -3.5931205], como: 'calle' } },
   'divino-perdon-sevilla': { parroquia: { punto: [37.4130882, -5.9288796], llega_por: [[37.4115328, -5.9297337]] } },
   'los-negritos-sevilla': { 'san esteban': { punto: [37.3896701, -5.9855884], como: 'calle' } },
   'la-milagrosa-sevilla': {

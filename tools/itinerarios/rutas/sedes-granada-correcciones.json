@@ -4,16 +4,37 @@
   "motivo_templo": "templo «Parroquia de San Miguel»: el único edificio de OSM con ese nombre está a 4 km del centro; sin confirmar que sea el suyo"
  },
  "cristo-de-san-agustin-granada": {
-  "templo": null,
-  "motivo_templo": "templo «Monasterio del Santo Ángel Custodio»: OSM solo tiene la «Parroquia Santo Ángel Custodio», otro templo, a 2 km; sin confirmar"
+  "templo": {
+   "nombre": "Monasterio del Santo Ángel Custodio",
+   "lat": 37.1698549,
+   "lon": -3.5998265,
+   "osm": "way/1084639071",
+   "nombre_osm": "Iglesia Conventual del Santo Ángel Custodio",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 22: «Ig. Convento del Santo Ángel Custodio»; su itinerario sale por San Antón)",
+   "fuente_coordenadas": "OpenStreetMap way 1084639071 («Iglesia Conventual del Santo Ángel Custodio», Calle San Antón 40, dentro del monasterio de las Clarisas del Santo Ángel Custodio, way 1084639066): media de sus vértices"
+  }
  },
  "los-escolapios-granada": {
-  "templo": null,
-  "motivo_templo": "templo «Iglesia de San José de Calasanz»: en OSM solo casa con la «Iglesia de San José» del Albaicín, que es otra; sin confirmar"
+  "templo": {
+   "nombre": "Iglesia de San José de Calasanz",
+   "lat": 37.1681919,
+   "lon": -3.5948383,
+   "osm": "way/166029566",
+   "nombre_osm": "Iglesia Escolapios",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 49: «Iglesia P. de San José de Calasanz»; su itinerario sale por el Paseo de los Basilios)",
+   "fuente_coordenadas": "OpenStreetMap way 166029566 («Iglesia Escolapios», Paseo de los Basilios, junto al Colegio Escolapios Granada Genil): media de sus vértices"
+  }
  },
  "los-ferroviarios-granada": {
-  "templo": null,
-  "motivo_templo": "templo «Parroquia de San Juan de Letrán»: OSM solo tiene una «Ermita de San Juan de Letrán»; sin confirmar que sea la parroquia"
+  "templo": {
+   "nombre": "Parroquia de San Juan de Letrán",
+   "lat": 37.1862528,
+   "lon": -3.6078701,
+   "osm": "way/1467977447",
+   "nombre_osm": "Ermita de San Juan de Letrán",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 50: «Iglesia P. de San Juan de Letrán»). Dirección de la Iglesia de San Juan de Letrán, Placeta de San Juan de Letrán 1, en la agenda cultural del Ayuntamiento (https://www.granada.org/inet/wagenda.nsf/xcecat!OpenView&Start=5.6); parroquia de la archidiócesis según https://gcatholic.org/churches/europe-south/97841",
+   "fuente_coordenadas": "OpenStreetMap way 1467977447 («Ermita de San Juan de Letrán», Calle San Juan de Letrán 1, junto a la plaza de San Juan de Letrán): media de sus vértices. Es el único templo con ese nombre en OSM, en la dirección de la parroquia"
+  }
  },
  "el-trabajo-granada": {
   "templo": null,
@@ -22,5 +43,95 @@
  "jesus-del-rescate-granada": {
   "templo": null,
   "motivo_templo": "templo «Iglesia del Corpus Christi»: OSM solo tiene el «Convento del Santísimo Corpus»; sin confirmar que sea el mismo templo"
+ },
+ "santo-entierro-granada": {
+  "templo": {
+   "nombre": "Iglesia Parroquial de San Gil y Santa Ana",
+   "lat": 37.1774808,
+   "lon": -3.5945034,
+   "osm": "way/182781569",
+   "nombre_osm": "Iglesia de San Gil y Santa Ana",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 52: «Iglesia P. de San Gil y Santa Ana»; su itinerario sale por la plaza de Santa Ana)",
+   "fuente_coordenadas": "OpenStreetMap way 182781569 («Iglesia de San Gil y Santa Ana»): media de sus vértices"
+  }
+ },
+ "los-salesianos-granada": {
+  "templo": {
+   "nombre": "Iglesia de María Auxiliadora",
+   "lat": 37.1588538,
+   "lon": -3.6037069,
+   "osm": "way/154314914",
+   "nombre_osm": "Colegio Salesiano San Juan Bosco",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 41: «Iglesia de María Auxiliadora - PP. Salesianos»; su itinerario sale por «Rdgz. de la Fuente, Almuñécar» y vuelve por «Almuñécar, Rdgz. de la Fuente, a su Templo»)",
+   "fuente_coordenadas": "OpenStreetMap way 154314914 («Colegio Salesiano San Juan Bosco», Calle Almuñécar 9; API de OSM, 7-dic-2026): media de sus vértices. La iglesia no tiene edificio propio en OSM; GCatholic (gcatholic.org/churches/europe-south/97833, «Iglesia María Auxiliadora», atendida por los salesianos) la sitúa en el código 8C9R595W+GQ (37.15881, -3.60306), dentro de ese recinto, junto a Calle Félix Rodríguez de la Fuente",
+   "punto": [
+    37.1589862,
+    -3.6028043
+   ],
+   "fuente_punto": "Nodo de Calle Félix Rodríguez de la Fuente (vía 105596519) más cercano al punto de GCatholic: la guía pone esa calle la primera y la última"
+  }
+ },
+ "el-despojado-silencio-blanco-granada": {
+  "templo": {
+   "nombre": "Parroquia de San Emilio",
+   "lat": 37.1669027,
+   "lon": -3.6028361,
+   "osm": "node/8098673802",
+   "nombre_osm": "Parroquia de San Emilio",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 12: «Casa de Hermandad - Parr. San Emilio»; su itinerario empieza en «Músico J. Ayala Canto, Agustina de Aragón, Mulhacén»)",
+   "fuente_coordenadas": "OpenStreetMap node 8098673802 («Parroquia de San Emilio», amenity=place_of_worship; caché osm-granada.json del 15-oct)",
+   "punto": [
+    37.1673589,
+    -3.601198
+   ],
+   "fuente_punto": "Nodo de Calle Músico José Ayala Canto (vía 105932120) más cercano a la parroquia: la guía empieza el itinerario en esa calle"
+  }
+ },
+ "el-via-crucis-granada": {
+  "templo": {
+   "nombre": "Iglesia de San Juan de los Reyes",
+   "lat": 37.1799375,
+   "lon": -3.5917282,
+   "osm": "way/197139174",
+   "nombre_osm": "Iglesia de San Juan de los Reyes",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 27: «Casa de Hermandad - Ig. S. Juan de los Reyes»; su itinerario empieza en «S. Juan de los Reyes, arco Jesús de la Amargura, Cuesta del Chapiz»)",
+   "fuente_coordenadas": "OpenStreetMap way 197139174 («Iglesia de San Juan de los Reyes»; caché osm-granada.json del 15-oct): media de sus vértices"
+  }
+ },
+ "los-gitanos-granada": {
+  "templo": {
+   "nombre": "Abadía del Sacromonte",
+   "lat": 37.183034,
+   "lon": -3.5770855,
+   "osm": "way/24375721",
+   "nombre_osm": "Abadía del Sacromonte",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 32: «I. Sagrado Corazón - Abadía del Sacromonte»; su itinerario acaba «cmno. Sacromonte, Santo Sepulcro, Puente Mariano, Carril de los Coches, crtra. acceso a la Abadía, a su Templo»)",
+   "fuente_coordenadas": "OpenStreetMap way 24375721 («Abadía del Sacromonte», historic=monument; API de OSM, 7-dic-2026): media de sus vértices",
+   "punto": [
+    37.182975,
+    -3.5781999
+   ],
+   "fuente_punto": "Nodo de la Carretera del Sacromonte al Fargue (vía 800645244) más cercano a la Abadía: la carretera de acceso por la que entra según la guía"
+  },
+  "salida": {
+   "anio": 2026,
+   "nombre": "Iglesia del Sagrado Corazón",
+   "lat": 37.1789311,
+   "lon": -3.5988253,
+   "osm": "relation/21187318",
+   "nombre_osm": "Iglesia del Sagrado Corazón",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 32: cabecera «I. Sagrado Corazón - Abadía del Sacromonte», tabla «Salida 16.00», itinerario «Gran Vía, pl. Isabel la Católica…»)",
+   "fuente_coordenadas": "OpenStreetMap relation 21187318 («Iglesia del Sagrado Corazón», Calle Gran Vía de Colón 30; API de OSM, 7-dic-2026): media de sus vértices",
+   "punto": [
+    37.1788446,
+    -3.5992174
+   ],
+   "fuente_punto": "Nodo de la Gran Vía de Colón (vía 478163095) más cercano a la iglesia: la guía empieza el itinerario en la Gran Vía",
+   "punto_entrada": [
+    37.182975,
+    -3.5781999
+   ],
+   "motivo": "Sale del Sagrado Corazón y entra en su templo, la Abadía del Sacromonte («a su Templo», guía p. 32)"
+  }
  }
 }

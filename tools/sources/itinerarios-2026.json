@@ -1535,36 +1535,77 @@
    "ciudad": "granada",
    "dia": "Viernes Santo",
    "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 48: Guía oficial de horarios e itinerarios 2026 de la Real Federación de Cofradías de Granada)",
-   "pdf": "GRANADA 26.pdf",
+   "pdf": "GUIA-HORARIOS-2026_FEDERACION.pdf",
    "tramos": {
     "paso": [
      {
-      "fila": "13:30",
-      "lugar": "SALIDA",
+      "fila": "",
+      "lugar": "Salida",
       "hora": "13:45"
      },
      {
-      "fila": "14:00",
-      "lugar": "Plaza del Realejo"
+      "fila": "",
+      "lugar": "Plaza de Santo Domingo"
      },
      {
-      "fila": "14:30",
+      "fila": "",
+      "lugar": "Carnicería"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza del Realejo"
+     },
+     {
+      "fila": "",
+      "lugar": "Santiago",
+      "hora": "14:05"
+     },
+     {
+      "fila": "",
+      "lugar": "Jarrería"
+     },
+     {
+      "fila": "",
       "lugar": "Molinos"
      },
      {
-      "fila": "15:00",
-      "lugar": "CAMPO DEL PRÍNCIPE"
+      "fila": "",
+      "lugar": "Huete"
      },
      {
-      "fila": "15:30",
-      "lugar": "Molinos"
+      "fila": "",
+      "lugar": "Campo del Príncipe (Oración junto al Monumento al Cristo de los Favores)",
+      "hora": "14:50"
      },
      {
-      "fila": "16:00",
-      "lugar": "ENTRA"
+      "fila": "",
+      "lugar": "Misericordia Coronada"
+     },
+     {
+      "fila": "",
+      "lugar": "Molinos",
+      "hora": "15:30"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza del Realejo"
+     },
+     {
+      "fila": "",
+      "lugar": "Carnicería"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de Santo Domingo"
+     },
+     {
+      "fila": "",
+      "lugar": "Encierro",
+      "hora": "16:00"
      }
     ]
-   }
+   },
+   "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 48"
   },
   "los-favores-granada": {
    "ciudad": "granada",
@@ -39080,6 +39121,264 @@
     ]
    }
   },
+  "cristo-de-san-agustin-granada": {
+   "ciudad": "granada",
+   "dia": "Lunes Santo",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 22: Guía oficial de horarios e itinerarios 2026 de la Real Federación de Cofradías de Granada)",
+   "pdf": "GUIA-HORARIOS-2026_FEDERACION.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "20:30"
+     },
+     {
+      "fila": "",
+      "lugar": "San Antón"
+     },
+     {
+      "fila": "",
+      "lugar": "Verónica de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Acera del Darro",
+      "hora": "20:55"
+     },
+     {
+      "fila": "",
+      "lugar": "Puente de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Carrera de la Virgen (paseo central)",
+      "hora": "21:10"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza del Campillo"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "Ángel Ganivet",
+      "hora": "21:50"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Real de España"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Marqués de Gerona"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de las Pasiegas",
+      "hora": "22:35"
+     },
+     {
+      "fila": "",
+      "lugar": "S.I. Catedral"
+     },
+     {
+      "fila": "",
+      "lugar": "Cárcel Baja",
+      "hora": "23:15"
+     },
+     {
+      "fila": "",
+      "lugar": "San Jerónimo"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de la Romanilla"
+     },
+     {
+      "fila": "",
+      "lugar": "Capuchinas"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de la Trinidad"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Real de España"
+     },
+     {
+      "fila": "",
+      "lugar": "Recogidas",
+      "hora": "23:45"
+     },
+     {
+      "fila": "",
+      "lugar": "San Antón"
+     },
+     {
+      "fila": "",
+      "lugar": "Encierro",
+      "hora": "00:15"
+     }
+    ]
+   },
+   "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 22"
+  },
+  "el-nazareno-granada": {
+   "ciudad": "granada",
+   "dia": "Miércoles Santo",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 36: Guía oficial de horarios e itinerarios 2026 de la Real Federación de Cofradías de Granada)",
+   "pdf": "GUIA-HORARIOS-2026_FEDERACION.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "20:30"
+     },
+     {
+      "fila": "",
+      "lugar": "Pl. S. Juan de la Cruz"
+     },
+     {
+      "fila": "",
+      "lugar": "S. Matías"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "Enriqueta Lozano",
+      "hora": "21:15"
+     },
+     {
+      "fila": "",
+      "lugar": "Ancha de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Carrera de la Virgen (paseo central)",
+      "hora": "21:40"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Bibataubín"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "Ángel Ganivet",
+      "hora": "21:55"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Real"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Marqués de Gerona"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. de las Pasiegas",
+      "hora": "22:40"
+     },
+     {
+      "fila": "",
+      "lugar": "S.I. Catedral"
+     },
+     {
+      "fila": "",
+      "lugar": "Cárcel Baja",
+      "hora": "23:30"
+     },
+     {
+      "fila": "",
+      "lugar": "S. Jerónimo"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. de la Romanilla"
+     },
+     {
+      "fila": "",
+      "lugar": "Capuchinas"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. de la Trinidad"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Real"
+     },
+     {
+      "fila": "",
+      "lugar": "Reyes Católicos"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. del Carmen"
+     },
+     {
+      "fila": "",
+      "lugar": "Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "Corral del Carbón",
+      "hora": "00:30"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Tovar"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Poeta Luis Rosales"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Descalzas"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. San Juan de la Cruz"
+     },
+     {
+      "fila": "",
+      "lugar": "Encierro",
+      "hora": "00:55"
+     }
+    ]
+   },
+   "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 36"
+  },
   "los-escolapios-granada": {
    "ciudad": "granada",
    "dia": "Viernes Santo",
@@ -39094,28 +39393,100 @@
      },
      {
       "fila": "",
-      "lugar": "Pl. del Humilladero",
+      "lugar": "Paseo de los Basilios"
+     },
+     {
+      "fila": "",
+      "lugar": "Puente Romano"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. del Humilladero",
       "hora": "18:50"
      },
      {
       "fila": "",
-      "lugar": "Carrera de la Virgen",
+      "lugar": "Carrera de la Virgen (paseo central)",
       "hora": "19:10"
      },
      {
       "fila": "",
-      "lugar": "Ángel Ganivet",
+      "lugar": "pl. Bibataubín"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. del Campillo"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "Ganivet",
       "hora": "19:55"
      },
      {
       "fila": "",
-      "lugar": "Plaza de las Pasiegas",
+      "lugar": "Puerta Real"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Marqués de Gerona"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. de las Pasiegas",
       "hora": "20:40"
      },
      {
       "fila": "",
-      "lugar": "Salida Puerta Perdón",
+      "lugar": "S.I. Catedral"
+     },
+     {
+      "fila": "",
+      "lugar": "Cárcel Baja",
       "hora": "21:25"
+     },
+     {
+      "fila": "",
+      "lugar": "pje. Diego de Siloé"
+     },
+     {
+      "fila": "",
+      "lugar": "Gran Vía de Colón"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Isabel la Católica"
+     },
+     {
+      "fila": "",
+      "lugar": "San Matías"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. del Campillo Bajo"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Bibataubín"
+     },
+     {
+      "fila": "",
+      "lugar": "Carrera de la Virgen (lateral)"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. del Humilladero"
      },
      {
       "fila": "",
@@ -39124,11 +39495,16 @@
      },
      {
       "fila": "",
+      "lugar": "paseo de los Basilios"
+     },
+     {
+      "fila": "",
       "lugar": "Encierro",
       "hora": "00:15"
      }
     ]
-   }
+   },
+   "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 49"
   },
   "los-ferroviarios-granada": {
    "ciudad": "granada",
@@ -39144,13 +39520,73 @@
      },
      {
       "fila": "",
+      "lugar": "Av. de la Constitución"
+     },
+     {
+      "fila": "",
+      "lugar": "San Juan de Dios"
+     },
+     {
+      "fila": "",
+      "lugar": "San Jerónimo"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. de la Universidad"
+     },
+     {
+      "fila": "",
+      "lugar": "Escuelas"
+     },
+     {
+      "fila": "",
       "lugar": "Málaga",
       "hora": "17:50"
      },
      {
       "fila": "",
-      "lugar": "Carrera de la Virgen",
+      "lugar": "Fábrica Vieja"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. de la Trinidad"
+     },
+     {
+      "fila": "",
+      "lugar": "Alhóndiga"
+     },
+     {
+      "fila": "",
+      "lugar": "San Antón"
+     },
+     {
+      "fila": "",
+      "lugar": "Verónica de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Acera del Darro"
+     },
+     {
+      "fila": "",
+      "lugar": "Puente de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Carrera de la Virgen (paseo central)",
       "hora": "19:50"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Bibataubín"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. del Campillo"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Mariana Pineda"
      },
      {
       "fila": "",
@@ -39159,18 +39595,42 @@
      },
      {
       "fila": "",
-      "lugar": "Plaza de las Pasiegas",
+      "lugar": "Puerta Real de España"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Marqués de Gerona"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. de las Pasiegas",
       "hora": "21:20"
      },
      {
       "fila": "",
-      "lugar": "Salida Puerta Perdón",
+      "lugar": "S.I. Catedral"
+     },
+     {
+      "fila": "",
+      "lugar": "Cárcel Baja",
       "hora": "22:00"
      },
      {
       "fila": "",
-      "lugar": "Basílica S. Juan de Dios",
+      "lugar": "San Jerónimo"
+     },
+     {
+      "fila": "",
+      "lugar": "San Juan de Dios (Estación en Basílica)",
       "hora": "22:15"
+     },
+     {
+      "fila": "",
+      "lugar": "av. de la Constitución"
      },
      {
       "fila": "",
@@ -39178,7 +39638,439 @@
       "hora": "00:15"
      }
     ]
-   }
+   },
+   "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 50"
+  },
+  "santo-entierro-granada": {
+   "ciudad": "granada",
+   "dia": "Viernes Santo",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 52: Guía oficial de horarios e itinerarios 2026 de la Real Federación de Cofradías de Granada)",
+   "pdf": "GUIA-HORARIOS-2026_FEDERACION.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "20:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza de Santa Ana"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Nueva"
+     },
+     {
+      "fila": "",
+      "lugar": "Reyes Católicos"
+     },
+     {
+      "fila": "",
+      "lugar": "Colcha"
+     },
+     {
+      "fila": "",
+      "lugar": "San Matías"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Mariana Pineda",
+      "hora": "20:45"
+     },
+     {
+      "fila": "",
+      "lugar": "Enriqueta Lozano"
+     },
+     {
+      "fila": "",
+      "lugar": "Ancha de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Carrera de la Virgen (paseo central)",
+      "hora": "21:30"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Bibataubín"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza del Campillo"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "Ángel Ganivet",
+      "hora": "22:10"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Real de España"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Marqués de Gerona"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de las Pasiegas",
+      "hora": "23:00"
+     },
+     {
+      "fila": "",
+      "lugar": "S.I. Catedral"
+     },
+     {
+      "fila": "",
+      "lugar": "Cárcel Baja",
+      "hora": "23:35"
+     },
+     {
+      "fila": "",
+      "lugar": "Gran Vía de Colón"
+     },
+     {
+      "fila": "",
+      "lugar": "Reyes Católicos"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Nueva"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de Santa Ana"
+     },
+     {
+      "fila": "",
+      "lugar": "Encierro",
+      "hora": "00:15"
+     }
+    ]
+   },
+   "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 52"
+  },
+  "las-chias-granada": {
+   "ciudad": "granada",
+   "dia": "Viernes Santo",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 53: Guía oficial de horarios e itinerarios 2026 de la Real Federación de Cofradías de Granada)",
+   "pdf": "GUIA-HORARIOS-2026_FEDERACION.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "18:15"
+     },
+     {
+      "fila": "",
+      "lugar": "Rector López Argüeta"
+     },
+     {
+      "fila": "",
+      "lugar": "San Juan de Dios"
+     },
+     {
+      "fila": "",
+      "lugar": "San Jerónimo"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de la Universidad"
+     },
+     {
+      "fila": "",
+      "lugar": "Escuelas"
+     },
+     {
+      "fila": "",
+      "lugar": "Málaga"
+     },
+     {
+      "fila": "",
+      "lugar": "Fábrica Vieja"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de la Trinidad",
+      "hora": "20:15"
+     },
+     {
+      "fila": "",
+      "lugar": "Alhóndiga"
+     },
+     {
+      "fila": "",
+      "lugar": "Recogidas"
+     },
+     {
+      "fila": "",
+      "lugar": "San Antón"
+     },
+     {
+      "fila": "",
+      "lugar": "Verónica de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Acera del Darro"
+     },
+     {
+      "fila": "",
+      "lugar": "Puente de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Carrera de la Virgen (paseo central)",
+      "hora": "22:05"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Bibataubín"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza del Campillo"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "Ángel Ganivet",
+      "hora": "22:40"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Real de España"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Marqués de Gerona"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de las Pasiegas",
+      "hora": "23:25"
+     },
+     {
+      "fila": "",
+      "lugar": "S.I. Catedral"
+     },
+     {
+      "fila": "",
+      "lugar": "Cárcel Baja",
+      "hora": "00:10"
+     },
+     {
+      "fila": "",
+      "lugar": "San Jerónimo"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza de la Universidad"
+     },
+     {
+      "fila": "",
+      "lugar": "San Juan de Dios"
+     },
+     {
+      "fila": "",
+      "lugar": "Rector López Argüeta"
+     },
+     {
+      "fila": "",
+      "lugar": "Encierro",
+      "hora": "00:45"
+     }
+    ]
+   },
+   "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 53"
+  },
+  "santa-maria-de-la-alhambra-granada": {
+   "ciudad": "granada",
+   "dia": "Sábado Santo",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 56: Guía oficial de horarios e itinerarios 2026 de la Real Federación de Cofradías de Granada)",
+   "pdf": "GUIA-HORARIOS-2026_FEDERACION.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "17:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Real de la Alhambra"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta del Vino"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta de la Justicia"
+     },
+     {
+      "fila": "",
+      "lugar": "Pº de Coches"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Granadas"
+     },
+     {
+      "fila": "",
+      "lugar": "Cta. Gomérez"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Nueva",
+      "hora": "19:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Reyes Católicos"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Isabel la Católica"
+     },
+     {
+      "fila": "",
+      "lugar": "Reyes Católicos"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Real"
+     },
+     {
+      "fila": "",
+      "lugar": "Recogidas"
+     },
+     {
+      "fila": "",
+      "lugar": "S. Antón"
+     },
+     {
+      "fila": "",
+      "lugar": "Verónica de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Acera del Darro"
+     },
+     {
+      "fila": "",
+      "lugar": "Puente de la Virgen"
+     },
+     {
+      "fila": "",
+      "lugar": "Carrera de la Virgen (paseo central)",
+      "hora": "20:55"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Bibataubín"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Mariana Pineda"
+     },
+     {
+      "fila": "",
+      "lugar": "Ganivet",
+      "hora": "21:35"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Real"
+     },
+     {
+      "fila": "",
+      "lugar": "Mesones"
+     },
+     {
+      "fila": "",
+      "lugar": "Marqués de Gerona"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. de las Pasiegas",
+      "hora": "22:20"
+     },
+     {
+      "fila": "",
+      "lugar": "S.I. Catedral"
+     },
+     {
+      "fila": "",
+      "lugar": "Cárcel Baja",
+      "hora": "23:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Gran Vía"
+     },
+     {
+      "fila": "",
+      "lugar": "pl. Isabel la Católica"
+     },
+     {
+      "fila": "",
+      "lugar": "Reyes Católicos"
+     },
+     {
+      "fila": "",
+      "lugar": "plaza Nueva"
+     },
+     {
+      "fila": "",
+      "lugar": "Cta. Gomérez"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta Granadas"
+     },
+     {
+      "fila": "",
+      "lugar": "Pº de Coches"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta de la Justicia",
+      "hora": "00:30"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta del Vino"
+     },
+     {
+      "fila": "",
+      "lugar": "Real de la Alhambra"
+     },
+     {
+      "fila": "",
+      "lugar": "Encierro",
+      "hora": "01:05"
+     }
+    ]
+   },
+   "a_mano": "GUIA-HORARIOS-2026_FEDERACION.pdf, p. 56"
   },
   "el-huerto-vera-cruz-jaen": {
    "ciudad": "jaen",
