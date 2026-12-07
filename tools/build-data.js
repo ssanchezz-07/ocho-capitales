@@ -518,6 +518,18 @@ for (const [slug, x] of Object.entries(COMP.hermandades || {})) {
     }
   }
 }
+// Cádiz: hora de salida de la cruz de guía leída a mano de la tabla de horarios del programa de Canal Sur (itinerarios del Consejo),
+// para las fichas que siguen sin hora (7-dic-2026). Sus recorridos traen la hora del paso, no la de la salida de la cofradía.
+{
+  const f = path.join(__dirname, 'sources', 'horas-salida-cadiz-2026.json');
+  if (fs.existsSync(f)) {
+    const HS = JSON.parse(fs.readFileSync(f, 'utf8'));
+    for (const h of hermandades) {
+      const t = HS.horas[h.slug]; if (!t || h.hora) continue;
+      h.hora = t; h.hora_fuente = `${HS.fuente} (tabla de horarios: salida de la cruz de guía, ${t})`;
+    }
+  }
+}
 // En las vísperas el orden de paso sigue la hora de salida publicada.
 const mins = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
 for (const dia of ['Viernes de Dolores', 'Sábado de Pasión']) for (const ciudad of new Set(hermandades.map((h) => h.ciudad))) {
