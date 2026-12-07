@@ -409,6 +409,39 @@ const A_MANO = {
     'cruz de guía': [['19:30', 'Salida', '19:50'], ['20:00', 'Santa Bárbara'], ['20:30', 'Campana', '20:44'], ['21:00', 'Plaza', '21:21'], ['21:30', 'S. Miguel', '21:46'], ['22:00', 'P. Palos', '22:04'], ['22:30', 'Almirantazgo'], ['23:00', 'Castelar'], ['23:30', 'Méndez Núñez'], ['0:00', 'O´Donnell'], ['0:30', 'J. del Gran Poder'], ['1:00', 'Entrada']],
     palio: [['20:30', 'Salida'], ['21:00', 'Campana', '21:09'], ['21:30', 'Plaza', '21:46'], ['22:00', 'S. Miguel', '22:11'], ['22:30', 'P. Palos', '22:29'], ['23:00', 'Almirantazgo'], ['23:30', 'Gamazo'], ['0:00', 'Méndez Núñez'], ['0:30', 'O´Donnell'], ['1:00', 'J. del Gran Poder'], ['1:30', 'Entrada']],
   } },
+  // · Jaén, programa «Nazareno» de Canal Sur Radio (JAEN 26.pdf), 7-dic: tres hermandades que el lector no emparejó (la cabecera
+  //   «ORACIÓN» no se parece a «El Huerto (Vera-Cruz)») o mezcló con la columna vecina («DIVINO MAESTRO» con «CLEMENCIA»; «ESTUDIANTES»
+  //   no salía). Copiadas celda a celda de la página renderizada. Las celdas con dos calles («Bernardas / Puerta del Ángel») van como
+  //   dos puntos seguidos con la misma fila, en el orden impreso; la hora entre paréntesis, como hora exacta.
+  //   · El Huerto (Vera-Cruz): p. 12, columnas «ORACIÓN» (Basílica Menor de San Ildefonso). Su página (p. 11) da «Salida: 18:45 h.
+  //     Venia: 20:30 h. Entrada: 23:45 h.», las de la cruz de guía.
+  //   · Los Estudiantes: p. 18, columnas «ESTUDIANTES» (Parroquia Nuestra Señora de la Merced).
+  //   · Divino Maestro (Lavatorio): p. 24, columnas «DIVINO MAESTRO»: sale del Colegio «Divino Maestro» y entra en él («SALIDA
+  //     (COLEGIO)», «Entrada Colegio»). «Molin Alcantarilla» está así impreso (calle Molino de Alcantarilla, alias-calles-jaen.json).
+  //   · La Estrella: p. 12. El lector pegaba al palio el «Plaza Sta. María» de la columna vecina (ORACIÓN) y partía «ENTRADA CASA /
+  //     HDAD. (23:15)»: el plano dejaba sin situar «Pilar Imprenta», «Jesús de la Piedad» y «HDAD.».
+  //   · La Clemencia: p. 24. El lector mezclaba sus dos columnas («Millán de Priego Molino Condesa», «Pza. San Bernabé Francisco
+  //     Soriano») y partía el palio en dos papeles; el plano dejaba sin situar «(Pilar Arrabalejo)». Ahora, la cruz de guía y el palio.
+  'la-estrella-jaen': { pdf: 'JAEN 26.pdf', pagina: 12, tramos: {
+    'cruz de guía': [['16:00', 'SALIDA', '16:15'], ['16:30', 'Pilar de la Imprenta'], ['17:00', 'Ejido Alcantarilla'], ['17:30', 'Muñoz Garnica (inicio)'], ['18:00', 'Pz. San Ildefonso'], ['18:30', 'Las Bernardas'], ['19:00', 'Tablerón'], ['19:30', 'Roldán y Marín (Venia)', '19:40'], ['20:00', 'Bernabé Soriano', '20:15'], ['20:30', 'Campanas'], ['21:00', 'Carrera Jesús'], ['21:30', 'Fco. Coello (Llana)'], ['22:00', 'Pilar Imprenta'], ['22:30', 'ENTRADA CASA HDAD']],
+    palio: [['17:00', 'SALIDA'], ['17:30', 'García Requena'], ['18:00', 'Ejido Alcantarilla'], ['18:30', 'Muñoz Garnica'], ['19:00', 'Reja la Capilla'], ['19:30', 'Puerta del Ángel'], ['20:00', 'Tablerón'], ['20:30', 'Roldán y Marín', '20:25'], ['21:00', 'Bernabé Soriano'], ['21:30', 'Pz. Sta. María'], ['22:00', 'Fco. Coello (Llana)'], ['22:30', 'Pilar Imprenta', '22:50'], ['23:00', 'Jesús de la Piedad'], ['23:30', 'ENTRADA CASA HDAD.', '23:15']],
+  } },
+  'la-clemencia-jaen': { pdf: 'JAEN 26.pdf', pagina: 24, tramos: {
+    'cruz de guía': [['17:30', 'SALIDA'], ['18:00', 'Ctra Córdoba'], ['18:30', 'Millán de Priego'], ['19:00', 'Millán de Priego (Esq. Rey Alhamar)'], ['19:30', 'Pza. Jardinillos'], ['20:00', 'Roldán y Marín (Venia)', '19:40'], ['20:30', 'Bernabé Soriano'], ['21:00', 'Pza. San Francisco'], ['21:30', 'Maestra'], ['22:00', 'Martínez Molina (Inicio)'], ['22:30', 'Martínez Molina (Pz. Rosales)'], ['23:00', 'Pz. Sta. Luisa Marillac'], ['23:30', 'Sto. Domingo (Fuente Lagarto)'], ['00:00', 'ENTRADA TEMPLO', '23:45']],
+    palio: [['18:00', 'SALIDA', '18:15'], ['18:30', 'Molino Condesa'], ['19:00', 'Millán de Priego (Inicio)'], ['19:30', 'Millán de Priego (Pilar Arrabalejo)'], ['20:00', 'Millán de Priego (IES San Juan Bosco)'], ['20:30', 'Roldán y Marín'], ['21:00', 'Bernabé Soriano'], ['21:30', 'Campanas', '21:40'], ['22:00', 'Maestra'], ['22:30', 'Martínez Molina (Inicio)'], ['23:00', 'Martínez Molina (Escuela Arte)'], ['23:30', 'Martínez Molina (Plz. Rosales)'], ['00:00', 'Pz. Sta. Luisa Marillac'], ['00:30', 'ENTRADA TEMPLO', '00:35']],
+  } },
+  'el-huerto-vera-cruz-jaen': { pdf: 'JAEN 26.pdf', pagina: 12, tramos: {
+    'cruz de guía': [['18:30', 'SALIDA', '18:45'], ['19:00', 'Capitán Aranda Baja'], ['19:30', 'Teodoro Calvache'], ['19:30', 'Tablerón'], ['20:00', 'Virgen Capilla'], ['20:30', 'Roldán y Marín (Venia)'], ['21:00', 'Plaza Constitución'], ['21:30', 'Bernabé Soriano'], ['22:00', 'Plaza Sta. María'], ['22:30', 'Carrera Jesús'], ['23:00', 'Almenas'], ['23:30', 'ENTRADA TEMPLO', '23:45']],
+    palio: [['19:30', 'SALIDA'], ['20:00', 'Teodoro Calvache'], ['20:30', 'Tablerón'], ['21:00', 'Roldán y Marín', '21:15'], ['21:30', 'Pz. Constitución'], ['22:00', 'Bernabé Soriano (inicio)', '21:45'], ['22:30', 'Campanas'], ['23:00', 'Carrera Jesús'], ['23:30', 'Carrera Jesús'], ['23:30', 'Almenas'], ['00:00', 'Muñoz Garnica'], ['00:30', 'ENTRADA TEMPLO']],
+  } },
+  'los-estudiantes-jaen': { pdf: 'JAEN 26.pdf', pagina: 18, tramos: {
+    'cruz de guía': [['17:30', 'SALIDA', '17:20'], ['18:00', 'Carrera de Jesús (Convento)'], ['18:30', 'Almenas'], ['19:00', 'Plz. San Ildefonso'], ['19:30', 'Bernardas'], ['19:30', 'Puerta del Ángel'], ['20:00', 'Virgen Capilla'], ['20:30', 'Roldán y Marín (Venia)', '20:25'], ['21:00', 'Bernabé Soriano'], ['21:30', 'Maestra'], ['22:00', 'Arco San Lorenzo', '21:50'], ['22:30', 'ENTRADA TEMPLO', '22:10']],
+    palio: [['18:00', 'SALIDA'], ['18:30', 'Cantón de Jesús (Camarín)'], ['19:00', 'Carrera Jesús (Pz Sta. María)'], ['19:30', 'Muñoz Garnica'], ['20:00', 'Reja de la Capilla'], ['20:30', 'Tablerón'], ['21:00', 'Roldán y Marín', '21:05'], ['21:30', 'Bernabé Soriano'], ['22:00', 'Campanas'], ['22:00', 'Maestra'], ['22:30', 'Arco San Lorenzo'], ['23:00', 'ENTRADA TEMPLO', '22:50']],
+  } },
+  'divino-maestro-lavatorio-jaen': { pdf: 'JAEN 26.pdf', pagina: 24, tramos: {
+    'cruz de guía': [['16:30', 'SALIDA (COLEGIO)'], ['17:00', 'Molin Alcantarilla'], ['17:30', 'Muñoz Garnica (Inicio)'], ['18:00', 'S. Ildefonso'], ['18:00', 'Cuatro Torres'], ['18:30', 'Vgn. Capilla'], ['18:30', 'Rastro'], ['19:00', 'Roldán y Marín (Venia)', '18:45'], ['19:30', 'Bernabé Soriano'], ['20:00', 'Campanas'], ['20:30', 'Carrera Jesús'], ['21:00', 'Manuel Jontoya'], ['21:00', 'Ejido Alcantarilla'], ['21:30', 'García Requena'], ['22:00', 'Senda Los Huertos'], ['22:30', 'Entrada Colegio', '22:15']],
+    palio: [['17:30', 'SALIDA', '17:20'], ['18:00', 'Ejido Alcantarilla'], ['18:30', 'Pza. San Ildefonso'], ['19:00', 'Virgen Capilla'], ['19:30', 'Roldán y Marín (Inicio)'], ['20:00', 'Constitución'], ['20:00', 'B. Soriano'], ['20:30', 'Pza. San Francisco'], ['21:00', 'Pza. Santa María'], ['21:30', 'Almenas'], ['22:00', 'Manuel Jontoya'], ['22:30', 'García Requena'], ['23:00', 'Entrada Colegio', '23:05']],
+  } },
 };
 // fuente de las columnas copiadas a mano que no son del PDF de la primera lectura («cgh»: la rejilla del Consejo de Sevilla)
 // · Huelva: las horas, del Consejo (1-dic). El Consejo de Hermandades y Cofradías de Huelva publica su «Horario e Itinerario

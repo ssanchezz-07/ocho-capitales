@@ -1,5 +1,21 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Jaén: El Huerto (Vera-Cruz), Los Estudiantes y Divino Maestro con su itinerario y su recorrido; La Estrella y La Clemencia, sin calles sin situar (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
+- **Fuente:** programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026 (JAEN 26.pdf), la misma de las demás de Jaén. Cada columna, copiada celda a celda de la página renderizada (`A_MANO` de `unir.mjs`): El Huerto, p. 12 (columnas «ORACIÓN», Basílica Menor de San Ildefonso; la p. 11 da «Salida 18:45, Venia 20:30, Entrada 23:45», las de su cruz de guía); Los Estudiantes, p. 18; Divino Maestro, p. 24. El lector de rejillas no las emparejaba: la cabecera «ORACIÓN» no se parece a «El Huerto (Vera-Cruz)», «ESTUDIANTES» no salía y «DIVINO MAESTRO» iba mezclada con «CLEMENCIA».
+- **La Estrella y La Clemencia** (las «calles sin situar» de lo publicado): también a mano, de las pp. 12 y 24. El lector pegaba al palio de La Estrella el «Plaza Sta. María» de la columna vecina y partía «ENTRADA CASA / HDAD. (23:15)»; a La Clemencia le mezclaba sus dos columnas («Millán de Priego Molino Condesa», «Pza. San Bernabé Francisco Soriano») y la partía en «palio» y «paso». Ahora las dos tienen cruz de guía y palio, y ningún punto sin situar (La Estrella tenía 3; La Clemencia, 1).
+- **Cómo se copian:** las celdas con dos calles («Bernardas / Puerta del Ángel», «S. Ildefonso / Cuatro Torres», «Manuel Jontoya. Ejido Alcantarilla») van como dos puntos seguidos con la misma fila, en el orden impreso; la hora entre paréntesis, como hora exacta.
+- **Alias nuevos** (`alias-calles-jaen.json`, comprobados en la caché de OSM): «Molin Alcantarilla» (así impreso) → Calle Molino de Alcantarilla; «Pilar Imprenta» → Calle Pilar de la Imprenta; «Fco. Coello (Llana)» → Calle Francisco Coello.
+- **Divino Maestro sale del colegio:** el programa pone «SALIDA (COLEGIO)» y «Entrada Colegio», y la ficha (cofradiasjaen.org) da como sede la Parroquia de la Merced. Va como «salida» de 2026 en `rutas/sedes-jaen-correcciones.json`: el Colegio Concertado Divino Maestro (OSM way 240792774, Calle los Peñas 12), con su punto en el vértice de Senda de los Huertos más cercano al colegio (la calle que lo tiene por el norte; la puerta exacta no la da ninguna fuente). La sede de la ficha no se toca. **Duda para Pablo:** si la sede de esta hermandad es de verdad la Merced o el colegio.
+- **Horas en la ficha** (`build-data.js`): El Huerto, 18:45, y Los Estudiantes, 17:20, las de la salida de su cruz de guía. Divino Maestro se queda sin hora: su cruz sale en la fila de las 16:30 sin hora exacta.
+- **El plano:** `rutas/sedes.mjs jaen`, `geocodificar.mjs jaen` y `enrutar.mjs jaen` con la caché de OSM local (`osm-jaen.json` del 1-dic, sin Overpass). En `site/data/recorridos/jaen.json` solo entran estas cinco, copiadas sobre lo publicado (al regenerar Jaén entera cambian otras, ya apuntado el 1-dic). En `itinerarios-2026.json`, igual: solo estas cinco.
+  - El Huerto: cruz 2.466 m (1 punto estimado, 1 tramo en recta de 41 m), palio 2.641 m.
+  - Los Estudiantes: cruz 2.944 m (2 estimados), palio 2.775 m (1 tramo en recta de 115 m, Campanas → Maestra).
+  - Divino Maestro: cruz 3.765 m (4 estimados), palio 2.342 m (4 estimados, 2 rectas de 179 m: «Pza. San Ildefonso» y «Virgen Capilla» no están por su nombre en OSM, como en La Estrella).
+  - La Estrella: cruz de 4.186 a 3.340 m y de 5 a 2 estimados; palio, de 3 sin situar a 0.
+  - La Clemencia: de 5.975 m, 7 estimados y 4 rectas (un solo tramo mezclado) a cruz 4.132 m (1 estimado) y palio 3.922 m (1 estimado, 1 recta de 115 m).
+  - El rodeo de 440 m entre Roldán y Marín y la plaza de la Constitución (la venia) es el mismo de las demás de Jaén.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-06 · Sevilla: la cruz de Pasión y Muerte da la vuelta por Prosperidad, Trabajo y Febo, y San Pablo sale por la peatonal de Virgen del Rosario (Pablo: «Todo investigar y hacer»)
 Dos de los pendientes del plano de Sevilla del 30-nov (entrada del 30-nov «Sevilla: lo que quedaba del plano (paso 2)»: «Probado y descartado» en Pasión y Muerte y «3. San Pablo: no entra»). Rama `claude/project-thread-kum0h8`, sobre 6c113f7 de main.
 - **Fuentes:**

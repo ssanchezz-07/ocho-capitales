@@ -1,7 +1,7 @@
 {
  "capital": "jaen",
  "nombre": "Jaén",
- "actualizado": "2026-12-01",
+ "actualizado": "2026-12-07",
  "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas, punto?, punto_entrada?, salida_por?, entrada_por?} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «salida» {anio, nombre, lat, lon, osm, punto?, punto_entrada?, salida_por?, entrada_por?, fuente, motivo} (punto y lo demás, como en «templo»: los usa geocodificar.mjs para el dibujo, no el plano): el templo del que salió la cofradía ese año, si no fue su sede (el plano de ese año sale y entra ahí; el de fuera de temporada sigue en la sede); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "la-borriquilla-jaen": {
@@ -106,7 +106,23 @@
     "fuente": "https://web.archive.org/web/20251216121941/https://cofradiasjaen.org/divino-maestro/",
     "fuente_coordenadas": "OpenStreetMap way 186948834"
    },
-   "casa_hermandad": null
+   "casa_hermandad": null,
+   "salida": {
+    "anio": 2026,
+    "nombre": "Colegio Divino Maestro",
+    "lat": 37.7613579,
+    "lon": -3.7914006,
+    "osm": "way/240792774",
+    "nombre_osm": "Colegio Concertado Divino Maestro",
+    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026 (JAEN 26.pdf, p. 24): cabecera «DIVINO MAESTRO · Colegio “Divino Maestro”», «SALIDA (COLEGIO)» y «Entrada Colegio» en sus dos columnas; p. 19: «Colegio “Divino Maestro”».",
+    "fuente_coordenadas": "OpenStreetMap way 240792774 («Colegio Concertado Divino Maestro», Calle los Peñas 12; Nominatim, 7-dic-2026): centro de su recinto",
+    "punto": [
+     37.7621373,
+     -3.7914097
+    ],
+    "fuente_punto": "OpenStreetMap: el vértice de la calle Senda de los Huertos (way 190608638) más cercano al colegio, que la tiene por su lado norte (a 86 m de su centro). El itinerario sale hacia «Molin Alcantarilla» (calle Molino de Alcantarilla, al otro lado de Senda de los Huertos) y vuelve por «Senda Los Huertos» y «Entrada Colegio». La puerta exacta no la da ninguna fuente.",
+    "motivo": "La ficha (cofradiasjaen.org) da como sede la Parroquia de la Merced; en 2026 la cofradía salió del colegio y entró en él."
+   }
   },
   "la-clemencia-jaen": {
    "nombre": "La Clemencia",

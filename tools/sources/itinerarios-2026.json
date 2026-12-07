@@ -1531,6 +1531,41 @@
     ]
    }
   },
+  "soledad-de-nuestra-senora-humildad-granada": {
+   "ciudad": "granada",
+   "dia": "Viernes Santo",
+   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 48: Guía oficial de horarios e itinerarios 2026 de la Real Federación de Cofradías de Granada)",
+   "pdf": "GRANADA 26.pdf",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "13:30",
+      "lugar": "SALIDA",
+      "hora": "13:45"
+     },
+     {
+      "fila": "14:00",
+      "lugar": "Plaza del Realejo"
+     },
+     {
+      "fila": "14:30",
+      "lugar": "Molinos"
+     },
+     {
+      "fila": "15:00",
+      "lugar": "CAMPO DEL PRÍNCIPE"
+     },
+     {
+      "fila": "15:30",
+      "lugar": "Molinos"
+     },
+     {
+      "fila": "16:00",
+      "lugar": "ENTRA"
+     }
+    ]
+   }
+  },
   "los-favores-granada": {
    "ciudad": "granada",
    "dia": "Viernes Santo",
@@ -3639,6 +3674,162 @@
    },
    "a_mano": "HUELVA 26.pdf, p. 17"
   },
+  "la-lanzada-huelva": {
+   "ciudad": "huelva",
+   "dia": "Martes Santo",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 11: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "17:30",
+      "lugar": "Salida",
+      "hora": "17:35"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Manuel López Vega"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Paseo Independencia"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "San José"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "C. OFICIAL",
+      "hora": "19:55"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Espronceda"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Pérez Carasa"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Gobernador Alonso"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Bocas"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "San José"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Plaza Merced"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Paseo Independencia"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Manuel López Vega"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Templo",
+      "hora": "01:35"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "18:00",
+      "lugar": "Salida",
+      "hora": "18:15"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Manuel López Vega"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Paseo Independencia"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "San José"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "José Nogales"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "C. OFICIAL",
+      "hora": "20:35"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Pérez Carasa"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Vázquez López"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Hernán Cortés"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Placeta"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Plaza Merced"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Paseo Independencia"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Manuel López Vega"
+     },
+     {
+      "fila": "02:00",
+      "lugar": "Templo",
+      "hora": "02:15"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 17"
+  },
   "los-estudiantes-huelva": {
    "ciudad": "huelva",
    "dia": "Martes Santo",
@@ -4812,1465 +5003,6 @@
     "cruz de guía, Templo: 00:00 (El Llamador: sin hora, fila de las 00:00)"
    ]
   },
-  "la-lanzada-huelva": {
-   "ciudad": "huelva",
-   "dia": "Martes Santo",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 11: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "17:30",
-      "lugar": "Salida",
-      "hora": "17:35"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Manuel López Vega"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Paseo Independencia"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "San José"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "C. OFICIAL",
-      "hora": "19:55"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Espronceda"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Pérez Carasa"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Gobernador Alonso"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Bocas"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "San José"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Plaza Merced"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Paseo Independencia"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Manuel López Vega"
-     },
-     {
-      "fila": "01:30",
-      "lugar": "Templo",
-      "hora": "01:35"
-     }
-    ],
-    "palio": [
-     {
-      "fila": "18:00",
-      "lugar": "Salida",
-      "hora": "18:15"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Manuel López Vega"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Paseo Independencia"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "San José"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "José Nogales"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "C. OFICIAL",
-      "hora": "20:35"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Pérez Carasa"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Vázquez López"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Hernán Cortés"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Placeta"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Plaza Merced"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "Paseo Independencia"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "01:30",
-      "lugar": "Manuel López Vega"
-     },
-     {
-      "fila": "02:00",
-      "lugar": "Templo",
-      "hora": "02:15"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 17"
-  },
-  "nuestra-senora-del-prado-huelva": {
-   "ciudad": "huelva",
-   "dia": "Viernes de Dolores",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 5: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "18:00",
-      "lugar": "Salida",
-      "hora": "18:00"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Costa Rica"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Plaza Fuentepiña"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Sainete"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Antonio Machado"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Sanlúcar de Guadiana"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Cartagenera"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Camarada Juan Cerrejón"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Fernando Alvarado"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Cabeza Rubias"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Templo",
-      "hora": "23:20"
-     }
-    ],
-    "paso": [
-     {
-      "fila": "18:30",
-      "lugar": "Salida",
-      "hora": "18:30"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Plaza Fuentepiña"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Costa Rica"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "El Granado"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Alanís de la Sierra"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Camarada López Luque"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Camarada Jaime Beneyto"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Camarada López Luque"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Av. Federico Molina"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Escacena del Campo"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Templo",
-      "hora": "23:30"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 4",
-   "consejo": [
-    "cruz de guía, Salida: 18:00 (El Llamador: sin hora, fila de las 18:00)"
-   ]
-  },
-  "la-borriquita-huelva": {
-   "ciudad": "huelva",
-   "dia": "Domingo de Ramos",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 7: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "15:30",
-      "lugar": "Salida",
-      "hora": "15:45"
-     },
-     {
-      "fila": "16:00",
-      "lugar": "Plaza San Pedro"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Rascón/Bocas"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "C. OFICIAL",
-      "hora": "18:15"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Concepción"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Gran Vía"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Palos"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "La Fuente"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Templo",
-      "hora": "21:45"
-     }
-    ],
-    "palio": [
-     {
-      "fila": "16:00",
-      "lugar": "Salida",
-      "hora": "16:15"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "Pl. San Pedro"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Hernán Cortés"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Rascón/Bocas"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "C. OFICIAL",
-      "hora": "18:50"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Gran Vía"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Fernando el Católico"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Palos/La Fuente"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Plaza San Pedro"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Templo",
-      "hora": "22:30"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 9",
-   "consejo": [
-    "palio, Templo: 22:30 (El Llamador: 22:15)"
-   ]
-  },
-  "los-mutilados-huelva": {
-   "ciudad": "huelva",
-   "dia": "Domingo de Ramos",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 8: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "17:30",
-      "lugar": "Salida",
-      "hora": "17:45"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Parque A. Sánchez"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "La Fuente"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Puerto/Isabel II"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "C. OFICIAL",
-      "hora": "20:00"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Cuesta Tres Caídas"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Parque A. Sánchez"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Federico Mayo"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Rodrigo Triana"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Templo",
-      "hora": "00:15"
-     }
-    ],
-    "palio": [
-     {
-      "fila": "18:00",
-      "lugar": "Salida",
-      "hora": "18:25"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Cuesta Tres Caídas"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "La Fuente"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Puerto/Isabel II"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "C. OFICIAL",
-      "hora": "20:35"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Palos/Palmera"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Cuesta Tres Caídas"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Parque A. Sánchez"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "José María Patiño"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Federico Mayo"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "Cantero Cuadrado"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Templo",
-      "hora": "01:00"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 9"
-  },
-  "el-cautivo-huelva": {
-   "ciudad": "huelva",
-   "dia": "Lunes Santo",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 9: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "15:30",
-      "lugar": "Salida",
-      "hora": "15:30"
-     },
-     {
-      "fila": "16:00",
-      "lugar": "Pasaje del Cautivo"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "Av. Santa Marta"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Av. Adoratrices"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Fray Junípero Serra"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "San Sebastián"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Plaza San Pedro"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Puerto"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "José Nogales"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "C. OFICIAL",
-      "hora": "19:55"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "San Andrés"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Av. Manuel Siurot"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Huerto Paco"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Virgen Montemayor"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Pl. Misericordia"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "Templo",
-      "hora": "01:05"
-     }
-    ],
-    "palio": [
-     {
-      "fila": "16:00",
-      "lugar": "Salida",
-      "hora": "16:10"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "Díaz del Castillo"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Av. Santa Marta"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Av. Adoratrices"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "San Sebastián"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Jesús Pasión"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Santa Fe"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Puerto"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "José Nogales"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "C. OFICIAL",
-      "hora": "20:35"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Palos/Palmera"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "La Fuente"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Pl. Ivonne Cazenave"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Av. Manuel Siurot"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Huerto Paco"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Avda. Santa Marta"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "Virgen del Reposo"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Pl. Misericordia"
-     },
-     {
-      "fila": "01:30",
-      "lugar": "Templo",
-      "hora": "01:50"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 12",
-   "consejo": [
-    "cruz de guía, Salida: 15:30 (El Llamador: sin hora, fila de las 15:30)",
-    "cruz de guía, Templo: 01:05 (El Llamador: 00:50)",
-    "palio, Templo: 01:50 (El Llamador: 01:35)"
-   ]
-  },
-  "el-calvario-huelva": {
-   "ciudad": "huelva",
-   "dia": "Lunes Santo",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 10: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "21:00",
-      "lugar": "Salida",
-      "hora": "21:00"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "C. OFICIAL",
-      "hora": "21:20"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Rábida"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Gobernador Alonso"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Templo",
-      "hora": "00:05"
-     }
-    ],
-    "palio": [
-     {
-      "fila": "21:30",
-      "lugar": "Salida",
-      "hora": "21:25"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "C. OFICIAL",
-      "hora": "21:50"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Rábida"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Luca de Tena"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "Templo",
-      "hora": "00:35"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 12",
-   "consejo": [
-    "cruz de guía, Salida: 21:00 (El Llamador: sin hora, fila de las 21:00)"
-   ]
-  },
-  "el-prendimiento-huelva": {
-   "ciudad": "huelva",
-   "dia": "Miércoles Santo",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 13: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "16:30",
-      "lugar": "Salida",
-      "hora": "16:30"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Antonio Rengel"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Paseo Independencia"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "San José/Isabel II"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "C. OFICIAL",
-      "hora": "19:25"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Concepción"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Fernando Católico"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Plaza San Pedro"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Vázquez Limón"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Av. De la Raza"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Templo",
-      "hora": "00:15"
-     }
-    ],
-    "paso": [
-     {
-      "fila": "17:00",
-      "lugar": "Salida",
-      "hora": "16:55"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Tres Carabelas"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "San José"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "José Nogales"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "C. OFICIAL",
-      "hora": "19:40"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Gran Vía"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Palos"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "La Fuente"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Paseo Independencia"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Av. Cristóbal Colón"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Av. Del Ancla"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Tres Carabelas"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "Templo",
-      "hora": "00:50"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 22"
-  },
-  "la-santa-cruz-huelva": {
-   "ciudad": "huelva",
-   "dia": "Miércoles Santo",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 13: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "19:00",
-      "lugar": "Salida",
-      "hora": "19:15"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Mora Claros"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "C. OFICIAL",
-      "hora": "19:40"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Rábida"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Concepción"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Templo",
-      "hora": "22:25"
-     }
-    ],
-    "paso": [
-     {
-      "fila": "19:30",
-      "lugar": "Salida",
-      "hora": "19:20"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "C. OFICIAL",
-      "hora": "20:00"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Pérez Carasa"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Murillo"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Rascón"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Concepción"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Templo",
-      "hora": "22:40"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 22",
-   "consejo": [
-    "paso, C. OFICIAL: 20:00 (El Llamador: sin hora, fila de las 20:00)"
-   ]
-  },
-  "el-nazareno-huelva": {
-   "ciudad": "huelva",
-   "dia": "Madrugá",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 17: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "04:00",
-      "lugar": "Salida",
-      "hora": "04:00"
-     },
-     {
-      "fila": "04:30",
-      "lugar": "Rafael López"
-     },
-     {
-      "fila": "05:00",
-      "lugar": "C. OFICIAL",
-      "hora": "04:50"
-     },
-     {
-      "fila": "05:30",
-      "lugar": "Plaza de las Monjas"
-     },
-     {
-      "fila": "06:00",
-      "lugar": "Garcí Fernández"
-     },
-     {
-      "fila": "06:30",
-      "lugar": "Plaza Niña"
-     },
-     {
-      "fila": "07:00",
-      "lugar": "Gobernador Alonso"
-     },
-     {
-      "fila": "07:30",
-      "lugar": "Tendaleras"
-     },
-     {
-      "fila": "08:00",
-      "lugar": "Plaza 12 de Octubre"
-     },
-     {
-      "fila": "08:30",
-      "lugar": "Jesús Nazareno"
-     },
-     {
-      "fila": "09:00",
-      "lugar": "Méndez Núñez"
-     },
-     {
-      "fila": "09:30",
-      "lugar": "Templo",
-      "hora": "09:50"
-     }
-    ],
-    "palio": [
-     {
-      "fila": "04:30",
-      "lugar": "Salida",
-      "hora": "04:35"
-     },
-     {
-      "fila": "05:00",
-      "lugar": "Rafael López"
-     },
-     {
-      "fila": "05:30",
-      "lugar": "C. OFICIAL",
-      "hora": "05:35"
-     },
-     {
-      "fila": "06:00",
-      "lugar": "Plaza de las Monjas"
-     },
-     {
-      "fila": "06:30",
-      "lugar": "Garcí Fernández"
-     },
-     {
-      "fila": "07:00",
-      "lugar": "Plaza Niña"
-     },
-     {
-      "fila": "07:30",
-      "lugar": "La Paz"
-     },
-     {
-      "fila": "08:00",
-      "lugar": "Vázquez López"
-     },
-     {
-      "fila": "08:30",
-      "lugar": "Gobernador Alonso"
-     },
-     {
-      "fila": "09:00",
-      "lugar": "Virgen de la Amargura"
-     },
-     {
-      "fila": "09:30",
-      "lugar": "Tendaleras"
-     },
-     {
-      "fila": "10:00",
-      "lugar": "Plaza 12 de Octubre"
-     },
-     {
-      "fila": "10:30",
-      "lugar": "Jesús Nazareno"
-     },
-     {
-      "fila": "11:00",
-      "lugar": "Templo",
-      "hora": "11:00"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 28",
-   "consejo": [
-    "cruz de guía, Salida: 04:00 (El Llamador: sin hora, fila de las 04:00)",
-    "palio, Templo: 11:00 (El Llamador: sin hora, fila de las 11:00)"
-   ]
-  },
-  "la-fe-huelva": {
-   "ciudad": "huelva",
-   "dia": "Viernes Santo",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 18: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "16:30",
-      "lugar": "Salida",
-      "hora": "16:45"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Alosno"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Av. Federico Molina"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Av. Federico Molina"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Plaza del Punto"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Plaza Niña"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "La Paz/Rábida"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Rascón/Bocas"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "C. OFICIAL",
-      "hora": "20:35"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Pl. Quintero Báez"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Argantonio"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Cristo de la Sangre"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Pio XII"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "José Fariñas"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "San Marcos"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Cristo de la Fe"
-     },
-     {
-      "fila": "01:30",
-      "lugar": "Templo",
-      "hora": "01:30"
-     }
-    ],
-    "palio": [
-     {
-      "fila": "17:30",
-      "lugar": "Salida",
-      "hora": "17:25"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Av. Federico Molina"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Av. Federico Molina"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Alameda Sundheim"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Plaza Niña"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Rábida/Murillo"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Hernán Cortés"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "C. OFICIAL",
-      "hora": "21:15"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Plaza Monjas"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Plaza Constitución"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Palos/Palmera"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Argantonio"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Cantero Cuadrado"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Pio XII"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "José Fariñas"
-     },
-     {
-      "fila": "01:00",
-      "lugar": "Pastillo"
-     },
-     {
-      "fila": "01:30",
-      "lugar": "San Marcos"
-     },
-     {
-      "fila": "02:00",
-      "lugar": "Cristo de la Fe"
-     },
-     {
-      "fila": "02:30",
-      "lugar": "Templo",
-      "hora": "02:40"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 33"
-  },
-  "el-resucitado-huelva": {
-   "ciudad": "huelva",
-   "dia": "Domingo de Resurrección",
-   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
-   "pdf": "HUELVA 26.pdf",
-   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 20: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "08:00",
-      "lugar": "Salida",
-      "hora": "08:00"
-     },
-     {
-      "fila": "08:30",
-      "lugar": "Plaza Descubridores"
-     },
-     {
-      "fila": "09:00",
-      "lugar": "Plaza de Toledo"
-     },
-     {
-      "fila": "09:30",
-      "lugar": "Avenida Adoratrices"
-     },
-     {
-      "fila": "10:00",
-      "lugar": "Fray Junípero Serra"
-     },
-     {
-      "fila": "10:30",
-      "lugar": "Plaza Los Litri"
-     },
-     {
-      "fila": "11:00",
-      "lugar": "La Palma"
-     },
-     {
-      "fila": "11:30",
-      "lugar": "Plaza de la Merced"
-     },
-     {
-      "fila": "12:00",
-      "lugar": "Menéndez Pidal"
-     },
-     {
-      "fila": "12:30",
-      "lugar": "Avenida San Antonio"
-     },
-     {
-      "fila": "13:00",
-      "lugar": "Avenida Santa Marta"
-     },
-     {
-      "fila": "13:30",
-      "lugar": "Pasaje Cautivo"
-     },
-     {
-      "fila": "14:00",
-      "lugar": "Plaza de la Misericordia"
-     },
-     {
-      "fila": "14:30",
-      "lugar": "Plaza Descubridores"
-     },
-     {
-      "fila": "15:00",
-      "lugar": "Templo",
-      "hora": "14:45"
-     }
-    ],
-    "paso": [
-     {
-      "fila": "08:30",
-      "lugar": "Salida",
-      "hora": "08:15"
-     },
-     {
-      "fila": "09:00",
-      "lugar": "Rubén Darío"
-     },
-     {
-      "fila": "09:30",
-      "lugar": "María Auxiliadora"
-     },
-     {
-      "fila": "10:00",
-      "lugar": "Avenida Adoratrices"
-     },
-     {
-      "fila": "10:30",
-      "lugar": "San Sebastián"
-     },
-     {
-      "fila": "11:30",
-      "lugar": "Plaza Merced",
-      "hora": "11:45"
-     },
-     {
-      "fila": "12:00",
-      "lugar": "Menéndez Pidal"
-     },
-     {
-      "fila": "12:30",
-      "lugar": "Avda. Manuel Siurot"
-     },
-     {
-      "fila": "13:00",
-      "lugar": "Cristo Redención"
-     },
-     {
-      "fila": "13:30",
-      "lugar": "Díaz del Castillo"
-     },
-     {
-      "fila": "14:00",
-      "lugar": "Capilla del Cautivo"
-     },
-     {
-      "fila": "14:30",
-      "lugar": "Lateral Parroquia"
-     },
-     {
-      "fila": "15:00",
-      "lugar": "Templo",
-      "hora": "15:00"
-     }
-    ]
-   },
-   "a_mano": "HUELVA 26.pdf, p. 34",
-   "consejo": [
-    "cruz de guía, Salida: 08:00 (El Llamador: sin hora, fila de las 08:00)",
-    "paso: fuera «Plaza Niña» (fila de las 11:00), que no está en el itinerario oficial",
-    "paso, Templo: 15:00 (El Llamador: sin hora, fila de las 15:00)"
-   ]
-  },
   "la-borriquilla-jaen": {
    "ciudad": "jaen",
    "dia": "Domingo de Ramos",
@@ -6625,11 +5357,7 @@
      },
      {
       "fila": "19:30",
-      "lugar": "Roldán y Marín"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "(Venia)",
+      "lugar": "Roldán y Marín (Venia)",
       "hora": "19:40"
      },
      {
@@ -6702,7 +5430,7 @@
      },
      {
       "fila": "22:00",
-      "lugar": "Fco. Coello (Llana) Plaza Sta. María"
+      "lugar": "Fco. Coello (Llana)"
      },
      {
       "fila": "22:30",
@@ -6715,11 +5443,12 @@
      },
      {
       "fila": "23:30",
-      "lugar": "HDAD.",
+      "lugar": "ENTRADA CASA HDAD.",
       "hora": "23:15"
      }
     ]
-   }
+   },
+   "a_mano": "JAEN 26.pdf, p. 12"
   },
   "caridad-y-salud-jaen": {
    "ciudad": "jaen",
@@ -7015,7 +5744,7 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "palio": [
+    "cruz de guía": [
      {
       "fila": "17:30",
       "lugar": "SALIDA"
@@ -7025,34 +5754,21 @@
       "lugar": "Ctra Córdoba"
      },
      {
-      "fila": "18:00",
-      "lugar": "SALIDA",
-      "hora": "18:15"
-     },
-     {
       "fila": "18:30",
-      "lugar": "Millán de Priego Molino Condesa"
+      "lugar": "Millán de Priego"
      },
      {
       "fila": "19:00",
-      "lugar": "Millán de Priego (Esq. Rey Alhamar) (Inicio)"
+      "lugar": "Millán de Priego (Esq. Rey Alhamar)"
      },
      {
       "fila": "19:30",
-      "lugar": "Millán de Priego Pza. Jardinillos"
+      "lugar": "Pza. Jardinillos"
      },
      {
       "fila": "20:00",
-      "lugar": "Millán de Priego Roldán y Marín (IES San Juan"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "(Venia)",
+      "lugar": "Roldán y Marín (Venia)",
       "hora": "19:40"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Bosco"
      },
      {
       "fila": "20:30",
@@ -7060,63 +5776,97 @@
      },
      {
       "fila": "21:00",
-      "lugar": "Pza. San Bernabé Francisco Soriano"
+      "lugar": "Pza. San Francisco"
      },
      {
       "fila": "21:30",
-      "lugar": "Campanas Maestra",
-      "hora": "21:40"
+      "lugar": "Maestra"
      },
      {
       "fila": "22:00",
-      "lugar": "Martínez Molina Maestra (Inicio)"
+      "lugar": "Martínez Molina (Inicio)"
      },
      {
       "fila": "22:30",
-      "lugar": "Martínez Molina (Pz. Rosales) (Inicio)"
+      "lugar": "Martínez Molina (Pz. Rosales)"
      },
      {
       "fila": "23:00",
-      "lugar": "Pz. Sta. Luisa Martínez Molina Marillac (Escuela Arte)"
+      "lugar": "Pz. Sta. Luisa Marillac"
      },
      {
       "fila": "23:30",
-      "lugar": "Sto. Domingo Martínez Molina (Fuente Lagarto) (Plz. Rosales)"
+      "lugar": "Sto. Domingo (Fuente Lagarto)"
      },
      {
       "fila": "00:00",
-      "lugar": "ENTRADA Pz. Sta. Luisa"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "TEMPLO",
+      "lugar": "ENTRADA TEMPLO",
       "hora": "23:45"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "Marillac"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "TEMPLO",
-      "hora": "00:35"
      }
     ],
-    "paso": [
+    "palio": [
+     {
+      "fila": "18:00",
+      "lugar": "SALIDA",
+      "hora": "18:15"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Molino Condesa"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Millán de Priego (Inicio)"
+     },
      {
       "fila": "19:30",
-      "lugar": "(Pilar Arrabalejo)"
+      "lugar": "Millán de Priego (Pilar Arrabalejo)"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Millán de Priego (IES San Juan Bosco)"
      },
      {
       "fila": "20:30",
       "lugar": "Roldán y Marín"
      },
      {
+      "fila": "21:00",
+      "lugar": "Bernabé Soriano"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Campanas",
+      "hora": "21:40"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Maestra"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Martínez Molina (Inicio)"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Martínez Molina (Escuela Arte)"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Martínez Molina (Plz. Rosales)"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Pz. Sta. Luisa Marillac"
+     },
+     {
       "fila": "00:30",
-      "lugar": "ENTRADA"
+      "lugar": "ENTRADA TEMPLO",
+      "hora": "00:35"
      }
     ]
-   }
+   },
+   "a_mano": "JAEN 26.pdf, p. 24"
   },
   "el-silencio-jaen": {
    "ciudad": "jaen",
@@ -12850,195 +11600,6 @@
     ]
    }
   },
-  "la-paz-sevilla": {
-   "ciudad": "sevilla",
-   "dia": "Domingo de Ramos",
-   "fuente": "Programa de Canal Sur Radio, Semana Santa de Sevilla 2026",
-   "pdf": "SEVILLA 26.pdf",
-   "tramos": {
-    "cruz de guía": [
-     {
-      "fila": "13:00",
-      "lugar": "Salida"
-     },
-     {
-      "fila": "13:30",
-      "lugar": "Avda. Borbolla"
-     },
-     {
-      "fila": "14:00",
-      "lugar": "Pl. España"
-     },
-     {
-      "fila": "14:30",
-      "lugar": "Palos de la Frontera"
-     },
-     {
-      "fila": "15:00",
-      "lugar": "Avda. Constitución"
-     },
-     {
-      "fila": "15:30",
-      "lugar": "Postigo del Aceite"
-     },
-     {
-      "fila": "16:00",
-      "lugar": "Harinas"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "Barcelona"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Plaza Nueva"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "CAMPANA",
-      "hora": "17:47"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "PLAZA",
-      "hora": "18:27"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "P. SAN MIGUEL",
-      "hora": "18:53"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "P. PALOS",
-      "hora": "19:12"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Miguel Mañara"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Avda. Roma"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Palos de la Frontera"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Pl. España"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Glorieta Covadonga"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Brasil"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Entrada"
-     }
-    ],
-    "palio": [
-     {
-      "fila": "14:00",
-      "lugar": "Salida",
-      "hora": "14:20"
-     },
-     {
-      "fila": "14:30",
-      "lugar": "Avda. Borbolla"
-     },
-     {
-      "fila": "15:00",
-      "lugar": "Pl. España"
-     },
-     {
-      "fila": "15:30",
-      "lugar": "Palos de la Frontera"
-     },
-     {
-      "fila": "16:00",
-      "lugar": "Avda. Constitución"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "Postigo del Aceite"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Harinas"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Tetuán"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "CAMPANA",
-      "hora": "18:49"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "PLAZA",
-      "hora": "19:29"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "P. SAN MIGUEL",
-      "hora": "19:55"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "P. PALOS",
-      "hora": "20:14"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Pl. Triunfo"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Pl. Contratación"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Avda. Roma"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Glorieta del Cid"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Pl. España (Torre Norte)"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Pl. España (Torre Sur)"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Glorieta Covadonga"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Brasil"
-     },
-     {
-      "fila": "0:00",
-      "lugar": "Río de la Plata"
-     },
-     {
-      "fila": "0:30",
-      "lugar": "Entrada"
-     }
-    ]
-   }
-  },
   "padre-pio-sevilla": {
    "ciudad": "sevilla",
    "dia": "Sábado de Pasión",
@@ -14342,6 +12903,195 @@
       "fila": "0:00",
       "lugar": "Entrada",
       "hora": "23:45"
+     }
+    ]
+   }
+  },
+  "la-paz-sevilla": {
+   "ciudad": "sevilla",
+   "dia": "Domingo de Ramos",
+   "fuente": "Programa de Canal Sur Radio, Semana Santa de Sevilla 2026",
+   "pdf": "SEVILLA 26.pdf",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "13:00",
+      "lugar": "Salida"
+     },
+     {
+      "fila": "13:30",
+      "lugar": "Avda. Borbolla"
+     },
+     {
+      "fila": "14:00",
+      "lugar": "Pl. España"
+     },
+     {
+      "fila": "14:30",
+      "lugar": "Palos de la Frontera"
+     },
+     {
+      "fila": "15:00",
+      "lugar": "Avda. Constitución"
+     },
+     {
+      "fila": "15:30",
+      "lugar": "Postigo del Aceite"
+     },
+     {
+      "fila": "16:00",
+      "lugar": "Harinas"
+     },
+     {
+      "fila": "16:30",
+      "lugar": "Barcelona"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Plaza Nueva"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "CAMPANA",
+      "hora": "17:47"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "PLAZA",
+      "hora": "18:27"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "P. SAN MIGUEL",
+      "hora": "18:53"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "P. PALOS",
+      "hora": "19:12"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Miguel Mañara"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Avda. Roma"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Palos de la Frontera"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Pl. España"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Glorieta Covadonga"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Brasil"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Entrada"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "14:00",
+      "lugar": "Salida",
+      "hora": "14:20"
+     },
+     {
+      "fila": "14:30",
+      "lugar": "Avda. Borbolla"
+     },
+     {
+      "fila": "15:00",
+      "lugar": "Pl. España"
+     },
+     {
+      "fila": "15:30",
+      "lugar": "Palos de la Frontera"
+     },
+     {
+      "fila": "16:00",
+      "lugar": "Avda. Constitución"
+     },
+     {
+      "fila": "16:30",
+      "lugar": "Postigo del Aceite"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Harinas"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Tetuán"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "CAMPANA",
+      "hora": "18:49"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "PLAZA",
+      "hora": "19:29"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "P. SAN MIGUEL",
+      "hora": "19:55"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "P. PALOS",
+      "hora": "20:14"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Pl. Triunfo"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Pl. Contratación"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Avda. Roma"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Glorieta del Cid"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Pl. España (Torre Norte)"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Pl. España (Torre Sur)"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Glorieta Covadonga"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Brasil"
+     },
+     {
+      "fila": "0:00",
+      "lugar": "Río de la Plata"
+     },
+     {
+      "fila": "0:30",
+      "lugar": "Entrada"
      }
     ]
    }
@@ -22166,6 +20916,91 @@
      {
       "fila": "0:30",
       "lugar": "Entrada"
+     }
+    ]
+   }
+  },
+  "cristo-de-la-corona-sevilla": {
+   "ciudad": "sevilla",
+   "dia": "Viernes de Dolores",
+   "fuente": "Horarios e itinerarios de Sevilla 2026 (vísperas y jornadas)",
+   "pdf": "Itinerario SS Sevilla 2026 2.pdf",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "19:00",
+      "lugar": "Salida (Pta del Perdón)"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Francos"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Entrecárceles"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Fernández y González"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Real de la Carretería"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Almirantazgo"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Santo Tomás"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Rodrigo Caro"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Entrada (Pta del Perdón)"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "19:30",
+      "lugar": "Salida"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Chapineros"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Plaza Nueva"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "García de Vinuesa"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Dos de Mayo"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Santander"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Pl. Alianza"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Pl. Virgen de los Reyes"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Entrada",
+      "hora": "23:15"
      }
     ]
    }
@@ -40245,41 +39080,6 @@
     ]
    }
   },
-  "soledad-de-nuestra-senora-humildad-granada": {
-   "ciudad": "granada",
-   "dia": "Viernes Santo",
-   "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf (pág. 48: Guía oficial de horarios e itinerarios 2026 de la Real Federación de Cofradías de Granada)",
-   "pdf": "GRANADA 26.pdf",
-   "tramos": {
-    "paso": [
-     {
-      "fila": "13:30",
-      "lugar": "SALIDA",
-      "hora": "13:45"
-     },
-     {
-      "fila": "14:00",
-      "lugar": "Plaza del Realejo"
-     },
-     {
-      "fila": "14:30",
-      "lugar": "Molinos"
-     },
-     {
-      "fila": "15:00",
-      "lugar": "CAMPO DEL PRÍNCIPE"
-     },
-     {
-      "fila": "15:30",
-      "lugar": "Molinos"
-     },
-     {
-      "fila": "16:00",
-      "lugar": "ENTRA"
-     }
-    ]
-   }
-  },
   "los-escolapios-granada": {
    "ciudad": "granada",
    "dia": "Viernes Santo",
@@ -40379,6 +39179,1234 @@
      }
     ]
    }
+  },
+  "el-huerto-vera-cruz-jaen": {
+   "ciudad": "jaen",
+   "dia": "Domingo de Ramos",
+   "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
+   "pdf": "JAEN 26.pdf",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "18:30",
+      "lugar": "SALIDA",
+      "hora": "18:45"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Capitán Aranda Baja"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Teodoro Calvache"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Tablerón"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Virgen Capilla"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Roldán y Marín (Venia)"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Bernabé Soriano"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Plaza Sta. María"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Carrera Jesús"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Almenas"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "ENTRADA TEMPLO",
+      "hora": "23:45"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "19:30",
+      "lugar": "SALIDA"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Teodoro Calvache"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Tablerón"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Roldán y Marín",
+      "hora": "21:15"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Pz. Constitución"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Bernabé Soriano (inicio)",
+      "hora": "21:45"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Campanas"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Carrera Jesús"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Carrera Jesús"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Almenas"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Muñoz Garnica"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "ENTRADA TEMPLO"
+     }
+    ]
+   },
+   "a_mano": "JAEN 26.pdf, p. 12"
+  },
+  "los-estudiantes-jaen": {
+   "ciudad": "jaen",
+   "dia": "Lunes Santo",
+   "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
+   "pdf": "JAEN 26.pdf",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "17:30",
+      "lugar": "SALIDA",
+      "hora": "17:20"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Carrera de Jesús (Convento)"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Almenas"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Plz. San Ildefonso"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Bernardas"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Puerta del Ángel"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Virgen Capilla"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Roldán y Marín (Venia)",
+      "hora": "20:25"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Bernabé Soriano"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Maestra"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Arco San Lorenzo",
+      "hora": "21:50"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "ENTRADA TEMPLO",
+      "hora": "22:10"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "18:00",
+      "lugar": "SALIDA"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Cantón de Jesús (Camarín)"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Carrera Jesús (Pz Sta. María)"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Muñoz Garnica"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Reja de la Capilla"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Tablerón"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Roldán y Marín",
+      "hora": "21:05"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Bernabé Soriano"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Campanas"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Maestra"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Arco San Lorenzo"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "ENTRADA TEMPLO",
+      "hora": "22:50"
+     }
+    ]
+   },
+   "a_mano": "JAEN 26.pdf, p. 18"
+  },
+  "divino-maestro-lavatorio-jaen": {
+   "ciudad": "jaen",
+   "dia": "Martes Santo",
+   "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
+   "pdf": "JAEN 26.pdf",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "16:30",
+      "lugar": "SALIDA (COLEGIO)"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Molin Alcantarilla"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Muñoz Garnica (Inicio)"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "S. Ildefonso"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Cuatro Torres"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Vgn. Capilla"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Rastro"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Roldán y Marín (Venia)",
+      "hora": "18:45"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Bernabé Soriano"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Campanas"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Carrera Jesús"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Manuel Jontoya"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Ejido Alcantarilla"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "García Requena"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Senda Los Huertos"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Entrada Colegio",
+      "hora": "22:15"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "17:30",
+      "lugar": "SALIDA",
+      "hora": "17:20"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Ejido Alcantarilla"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Pza. San Ildefonso"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Virgen Capilla"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Roldán y Marín (Inicio)"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Constitución"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "B. Soriano"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Pza. San Francisco"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Pza. Santa María"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Almenas"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Manuel Jontoya"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "García Requena"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Entrada Colegio",
+      "hora": "23:05"
+     }
+    ]
+   },
+   "a_mano": "JAEN 26.pdf, p. 24"
+  },
+  "nuestra-senora-del-prado-huelva": {
+   "ciudad": "huelva",
+   "dia": "Viernes de Dolores",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 5: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "18:00",
+      "lugar": "Salida",
+      "hora": "18:00"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Costa Rica"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Plaza Fuentepiña"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Sainete"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Antonio Machado"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Sanlúcar de Guadiana"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Cartagenera"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Camarada Juan Cerrejón"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Fernando Alvarado"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Cabeza Rubias"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Templo",
+      "hora": "23:20"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "18:30",
+      "lugar": "Salida",
+      "hora": "18:30"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Plaza Fuentepiña"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Costa Rica"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "El Granado"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Alanís de la Sierra"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Camarada López Luque"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Camarada Jaime Beneyto"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Camarada López Luque"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Av. Federico Molina"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Escacena del Campo"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Templo",
+      "hora": "23:30"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 4",
+   "consejo": [
+    "cruz de guía, Salida: 18:00 (El Llamador: sin hora, fila de las 18:00)"
+   ]
+  },
+  "la-borriquita-huelva": {
+   "ciudad": "huelva",
+   "dia": "Domingo de Ramos",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 7: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "15:30",
+      "lugar": "Salida",
+      "hora": "15:45"
+     },
+     {
+      "fila": "16:00",
+      "lugar": "Plaza San Pedro"
+     },
+     {
+      "fila": "16:30",
+      "lugar": "Pl. Quintero Báez"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Rascón/Bocas"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "C. OFICIAL",
+      "hora": "18:15"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Concepción"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Gran Vía"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Palos"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Pl. Quintero Báez"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "La Fuente"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Templo",
+      "hora": "21:45"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "16:00",
+      "lugar": "Salida",
+      "hora": "16:15"
+     },
+     {
+      "fila": "16:30",
+      "lugar": "Pl. San Pedro"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Pl. Quintero Báez"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Hernán Cortés"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Rascón/Bocas"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "C. OFICIAL",
+      "hora": "18:50"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Gran Vía"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Fernando el Católico"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Palos/La Fuente"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Plaza San Pedro"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Templo",
+      "hora": "22:30"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 9",
+   "consejo": [
+    "palio, Templo: 22:30 (El Llamador: 22:15)"
+   ]
+  },
+  "los-mutilados-huelva": {
+   "ciudad": "huelva",
+   "dia": "Domingo de Ramos",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 8: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "17:30",
+      "lugar": "Salida",
+      "hora": "17:45"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Parque A. Sánchez"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "La Fuente"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Pl. Quintero Báez"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Puerto/Isabel II"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "C. OFICIAL",
+      "hora": "20:00"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Pl. Quintero Báez"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Cuesta Tres Caídas"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Parque A. Sánchez"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Federico Mayo"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Rodrigo Triana"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Templo",
+      "hora": "00:15"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "18:00",
+      "lugar": "Salida",
+      "hora": "18:25"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Cuesta Tres Caídas"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "La Fuente"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Pl. Quintero Báez"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Puerto/Isabel II"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "C. OFICIAL",
+      "hora": "20:35"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Palos/Palmera"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Cuesta Tres Caídas"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Parque A. Sánchez"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "José María Patiño"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Federico Mayo"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Cantero Cuadrado"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Templo",
+      "hora": "01:00"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 9"
+  },
+  "el-cautivo-huelva": {
+   "ciudad": "huelva",
+   "dia": "Lunes Santo",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 9: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "15:30",
+      "lugar": "Salida",
+      "hora": "15:30"
+     },
+     {
+      "fila": "16:00",
+      "lugar": "Pasaje del Cautivo"
+     },
+     {
+      "fila": "16:30",
+      "lugar": "Av. Santa Marta"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Av. Adoratrices"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Fray Junípero Serra"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "San Sebastián"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Plaza San Pedro"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Puerto"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "José Nogales"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "C. OFICIAL",
+      "hora": "19:55"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Pl. Quintero Báez"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "San Andrés"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Av. Manuel Siurot"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Huerto Paco"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Virgen Montemayor"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Pl. Misericordia"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Templo",
+      "hora": "01:05"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "16:00",
+      "lugar": "Salida",
+      "hora": "16:10"
+     },
+     {
+      "fila": "16:30",
+      "lugar": "Díaz del Castillo"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Av. Santa Marta"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Av. Adoratrices"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "San Sebastián"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Jesús Pasión"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Santa Fe"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Puerto"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "José Nogales"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "C. OFICIAL",
+      "hora": "20:35"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Palos/Palmera"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "La Fuente"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Pl. Ivonne Cazenave"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Av. Manuel Siurot"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Huerto Paco"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Avda. Santa Marta"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Virgen del Reposo"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Pl. Misericordia"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Templo",
+      "hora": "01:50"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 12",
+   "consejo": [
+    "cruz de guía, Salida: 15:30 (El Llamador: sin hora, fila de las 15:30)",
+    "cruz de guía, Templo: 01:05 (El Llamador: 00:50)",
+    "palio, Templo: 01:50 (El Llamador: 01:35)"
+   ]
+  },
+  "el-calvario-huelva": {
+   "ciudad": "huelva",
+   "dia": "Lunes Santo",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 10: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "21:00",
+      "lugar": "Salida",
+      "hora": "21:00"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "C. OFICIAL",
+      "hora": "21:20"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Rábida"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Gobernador Alonso"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Templo",
+      "hora": "00:05"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "21:30",
+      "lugar": "Salida",
+      "hora": "21:25"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "C. OFICIAL",
+      "hora": "21:50"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Rábida"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Luca de Tena"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Templo",
+      "hora": "00:35"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 12",
+   "consejo": [
+    "cruz de guía, Salida: 21:00 (El Llamador: sin hora, fila de las 21:00)"
+   ]
+  },
+  "el-prendimiento-huelva": {
+   "ciudad": "huelva",
+   "dia": "Miércoles Santo",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 13: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "16:30",
+      "lugar": "Salida",
+      "hora": "16:30"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Antonio Rengel"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Paseo Independencia"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "San José/Isabel II"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "C. OFICIAL",
+      "hora": "19:25"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Concepción"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Fernando Católico"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Pl. Quintero Báez"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Plaza San Pedro"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Vázquez Limón"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Av. De la Raza"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Templo",
+      "hora": "00:15"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "17:00",
+      "lugar": "Salida",
+      "hora": "16:55"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Tres Carabelas"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "San José"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "José Nogales"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "C. OFICIAL",
+      "hora": "19:40"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Gran Vía"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Palos"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "La Fuente"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Paseo Independencia"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Av. Cristóbal Colón"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Av. Del Ancla"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Tres Carabelas"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Templo",
+      "hora": "00:50"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 22"
+  },
+  "la-santa-cruz-huelva": {
+   "ciudad": "huelva",
+   "dia": "Miércoles Santo",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 13: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "19:00",
+      "lugar": "Salida",
+      "hora": "19:15"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Mora Claros"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "C. OFICIAL",
+      "hora": "19:40"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Rábida"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Concepción"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Templo",
+      "hora": "22:25"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "19:30",
+      "lugar": "Salida",
+      "hora": "19:20"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "C. OFICIAL",
+      "hora": "20:00"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Pérez Carasa"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Murillo"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Rascón"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Concepción"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Templo",
+      "hora": "22:40"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 22",
+   "consejo": [
+    "paso, C. OFICIAL: 20:00 (El Llamador: sin hora, fila de las 20:00)"
+   ]
   },
   "los-judios-la-merced-huelva": {
    "ciudad": "huelva",
@@ -40508,90 +40536,441 @@
    },
    "a_mano": "HUELVA 26.pdf, p. 26"
   },
-  "cristo-de-la-corona-sevilla": {
-   "ciudad": "sevilla",
-   "dia": "Viernes de Dolores",
-   "fuente": "Horarios e itinerarios de Sevilla 2026 (vísperas y jornadas)",
-   "pdf": "Itinerario SS Sevilla 2026 2.pdf",
+  "el-nazareno-huelva": {
+   "ciudad": "huelva",
+   "dia": "Madrugá",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 17: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
    "tramos": {
     "cruz de guía": [
      {
+      "fila": "04:00",
+      "lugar": "Salida",
+      "hora": "04:00"
+     },
+     {
+      "fila": "04:30",
+      "lugar": "Rafael López"
+     },
+     {
+      "fila": "05:00",
+      "lugar": "C. OFICIAL",
+      "hora": "04:50"
+     },
+     {
+      "fila": "05:30",
+      "lugar": "Plaza de las Monjas"
+     },
+     {
+      "fila": "06:00",
+      "lugar": "Garcí Fernández"
+     },
+     {
+      "fila": "06:30",
+      "lugar": "Plaza Niña"
+     },
+     {
+      "fila": "07:00",
+      "lugar": "Gobernador Alonso"
+     },
+     {
+      "fila": "07:30",
+      "lugar": "Tendaleras"
+     },
+     {
+      "fila": "08:00",
+      "lugar": "Plaza 12 de Octubre"
+     },
+     {
+      "fila": "08:30",
+      "lugar": "Jesús Nazareno"
+     },
+     {
+      "fila": "09:00",
+      "lugar": "Méndez Núñez"
+     },
+     {
+      "fila": "09:30",
+      "lugar": "Templo",
+      "hora": "09:50"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "04:30",
+      "lugar": "Salida",
+      "hora": "04:35"
+     },
+     {
+      "fila": "05:00",
+      "lugar": "Rafael López"
+     },
+     {
+      "fila": "05:30",
+      "lugar": "C. OFICIAL",
+      "hora": "05:35"
+     },
+     {
+      "fila": "06:00",
+      "lugar": "Plaza de las Monjas"
+     },
+     {
+      "fila": "06:30",
+      "lugar": "Garcí Fernández"
+     },
+     {
+      "fila": "07:00",
+      "lugar": "Plaza Niña"
+     },
+     {
+      "fila": "07:30",
+      "lugar": "La Paz"
+     },
+     {
+      "fila": "08:00",
+      "lugar": "Vázquez López"
+     },
+     {
+      "fila": "08:30",
+      "lugar": "Gobernador Alonso"
+     },
+     {
+      "fila": "09:00",
+      "lugar": "Virgen de la Amargura"
+     },
+     {
+      "fila": "09:30",
+      "lugar": "Tendaleras"
+     },
+     {
+      "fila": "10:00",
+      "lugar": "Plaza 12 de Octubre"
+     },
+     {
+      "fila": "10:30",
+      "lugar": "Jesús Nazareno"
+     },
+     {
+      "fila": "11:00",
+      "lugar": "Templo",
+      "hora": "11:00"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 28",
+   "consejo": [
+    "cruz de guía, Salida: 04:00 (El Llamador: sin hora, fila de las 04:00)",
+    "palio, Templo: 11:00 (El Llamador: sin hora, fila de las 11:00)"
+   ]
+  },
+  "la-fe-huelva": {
+   "ciudad": "huelva",
+   "dia": "Viernes Santo",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 18: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "16:30",
+      "lugar": "Salida",
+      "hora": "16:45"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Alosno"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Av. Federico Molina"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Av. Federico Molina"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Plaza del Punto"
+     },
+     {
       "fila": "19:00",
-      "lugar": "Salida (Pta del Perdón)"
+      "lugar": "Plaza Niña"
      },
      {
       "fila": "19:30",
-      "lugar": "Francos"
+      "lugar": "La Paz/Rábida"
      },
      {
       "fila": "20:00",
-      "lugar": "Entrecárceles"
+      "lugar": "Rascón/Bocas"
      },
      {
       "fila": "20:30",
-      "lugar": "Fernández y González"
+      "lugar": "C. OFICIAL",
+      "hora": "20:35"
      },
      {
       "fila": "21:00",
-      "lugar": "Real de la Carretería"
+      "lugar": "Plaza Monjas"
      },
      {
       "fila": "21:30",
-      "lugar": "Almirantazgo"
+      "lugar": "Plaza Constitución"
      },
      {
       "fila": "22:00",
-      "lugar": "Santo Tomás"
+      "lugar": "Pl. Quintero Báez"
      },
      {
       "fila": "22:30",
-      "lugar": "Rodrigo Caro"
+      "lugar": "Argantonio"
      },
      {
       "fila": "23:00",
-      "lugar": "Entrada (Pta del Perdón)"
+      "lugar": "Cristo de la Sangre"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Pio XII"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "José Fariñas"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "San Marcos"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Cristo de la Fe"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Templo",
+      "hora": "01:30"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "17:30",
+      "lugar": "Salida",
+      "hora": "17:25"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Av. Federico Molina"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Av. Federico Molina"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Alameda Sundheim"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Plaza Niña"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Rábida/Murillo"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Hernán Cortés"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "C. OFICIAL",
+      "hora": "21:15"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Plaza Monjas"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Palos/Palmera"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Argantonio"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Cantero Cuadrado"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Pio XII"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "José Fariñas"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Pastillo"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "San Marcos"
+     },
+     {
+      "fila": "02:00",
+      "lugar": "Cristo de la Fe"
+     },
+     {
+      "fila": "02:30",
+      "lugar": "Templo",
+      "hora": "02:40"
+     }
+    ]
+   },
+   "a_mano": "HUELVA 26.pdf, p. 33"
+  },
+  "el-resucitado-huelva": {
+   "ciudad": "huelva",
+   "dia": "Domingo de Resurrección",
+   "fuente": "Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio",
+   "pdf": "HUELVA 26.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 20: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "08:00",
+      "lugar": "Salida",
+      "hora": "08:00"
+     },
+     {
+      "fila": "08:30",
+      "lugar": "Plaza Descubridores"
+     },
+     {
+      "fila": "09:00",
+      "lugar": "Plaza de Toledo"
+     },
+     {
+      "fila": "09:30",
+      "lugar": "Avenida Adoratrices"
+     },
+     {
+      "fila": "10:00",
+      "lugar": "Fray Junípero Serra"
+     },
+     {
+      "fila": "10:30",
+      "lugar": "Plaza Los Litri"
+     },
+     {
+      "fila": "11:00",
+      "lugar": "La Palma"
+     },
+     {
+      "fila": "11:30",
+      "lugar": "Plaza de la Merced"
+     },
+     {
+      "fila": "12:00",
+      "lugar": "Menéndez Pidal"
+     },
+     {
+      "fila": "12:30",
+      "lugar": "Avenida San Antonio"
+     },
+     {
+      "fila": "13:00",
+      "lugar": "Avenida Santa Marta"
+     },
+     {
+      "fila": "13:30",
+      "lugar": "Pasaje Cautivo"
+     },
+     {
+      "fila": "14:00",
+      "lugar": "Plaza de la Misericordia"
+     },
+     {
+      "fila": "14:30",
+      "lugar": "Plaza Descubridores"
+     },
+     {
+      "fila": "15:00",
+      "lugar": "Templo",
+      "hora": "14:45"
      }
     ],
     "paso": [
      {
-      "fila": "19:30",
-      "lugar": "Salida"
+      "fila": "08:30",
+      "lugar": "Salida",
+      "hora": "08:15"
      },
      {
-      "fila": "20:00",
-      "lugar": "Chapineros"
+      "fila": "09:00",
+      "lugar": "Rubén Darío"
      },
      {
-      "fila": "20:30",
-      "lugar": "Plaza Nueva"
+      "fila": "09:30",
+      "lugar": "María Auxiliadora"
      },
      {
-      "fila": "21:00",
-      "lugar": "García de Vinuesa"
+      "fila": "10:00",
+      "lugar": "Avenida Adoratrices"
      },
      {
-      "fila": "21:30",
-      "lugar": "Dos de Mayo"
+      "fila": "10:30",
+      "lugar": "San Sebastián"
      },
      {
-      "fila": "22:00",
-      "lugar": "Santander"
+      "fila": "11:30",
+      "lugar": "Plaza Merced",
+      "hora": "11:45"
      },
      {
-      "fila": "22:30",
-      "lugar": "Pl. Alianza"
+      "fila": "12:00",
+      "lugar": "Menéndez Pidal"
      },
      {
-      "fila": "23:00",
-      "lugar": "Pl. Virgen de los Reyes"
+      "fila": "12:30",
+      "lugar": "Avda. Manuel Siurot"
      },
      {
-      "fila": "23:30",
-      "lugar": "Entrada",
-      "hora": "23:15"
+      "fila": "13:00",
+      "lugar": "Cristo Redención"
+     },
+     {
+      "fila": "13:30",
+      "lugar": "Díaz del Castillo"
+     },
+     {
+      "fila": "14:00",
+      "lugar": "Capilla del Cautivo"
+     },
+     {
+      "fila": "14:30",
+      "lugar": "Lateral Parroquia"
+     },
+     {
+      "fila": "15:00",
+      "lugar": "Templo",
+      "hora": "15:00"
      }
     ]
-   }
+   },
+   "a_mano": "HUELVA 26.pdf, p. 34",
+   "consejo": [
+    "cruz de guía, Salida: 08:00 (El Llamador: sin hora, fila de las 08:00)",
+    "paso: fuera «Plaza Niña» (fila de las 11:00), que no está en el itinerario oficial",
+    "paso, Templo: 15:00 (El Llamador: sin hora, fila de las 15:00)"
+   ]
   }
  },
  "sin_emparejar": [

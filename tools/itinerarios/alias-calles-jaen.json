@@ -1,0 +1,6 @@
+{
+ "_leeme": "Alias de nombres del itinerario → nombre en OpenStreetMap (Jaén). Cada uno, comprobado en la caché de OSM (tools/itinerarios/cache/osm-jaen.json). Programa «Nazareno» de Canal Sur Radio (JAEN 26.pdf): «Molin Alcantarilla» (p. 24, Divino Maestro) está así impreso: es la calle Molino de Alcantarilla (OSM way 99866201), la que sale del Colegio Divino Maestro hacia el Ejido de la Alcantarilla. «Pilar Imprenta» (p. 12, La Estrella, a la vuelta) es la calle Pilar de la Imprenta (way 182749690), la misma de la ida («Pilar de la Imprenta»). «Fco. Coello (Llana)» es la calle Francisco Coello (way 99866226).",
+ "Molin Alcantarilla": "Calle Molino de Alcantarilla",
+ "Pilar Imprenta": "Calle Pilar de la Imprenta",
+ "Fco. Coello (Llana)": "Calle Francisco Coello"
+}
