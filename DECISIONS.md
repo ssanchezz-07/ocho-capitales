@@ -1,5 +1,23 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-07 · Huelva: La Bendición con su itinerario del Consejo · Córdoba: El Higuerón y el Traslado al Sepulcro, sin itinerario oficial de 2026 (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
+- **Huelva, La Bendición** (Sábado de Pasión):
+  - **Fuente:** el «Horario e Itinerario Oficial 2026» del Consejo (Horario-e-itinerario-2026.pdf, p. 6; ya estaba en `huelva-2026-consejo.json`). «El Llamador» no la trae.
+  - **Cómo se copia:** en `unir.mjs`, la lista de calles del Consejo va en orden y sin filas, como las listas de Málaga. La salida y la entrada van en «Templo»:
+    - cruz de guía: 18:00 y 01:00;
+    - paso (el último): 18:10 y 01:30.
+  - **Fuente que se muestra:** una nueva, «consejo-huelva-solo», que solo nombra el horario del Consejo.
+  - **Plano:** regenerado con la caché local; en `recorridos/huelva.json` solo entra ella. Todas sus calles quedan situadas (5,5 km).
+    - 18 tramos quedan en recta: son calles cortas del barrio de San Rafael que se tocan, y la regla de espolones de Huelva los deja así.
+    - Hay dos rodeos: de 300 m a la salida y de 419 m a la entrada, por Del Licenciado.
+  - **Ficha:** ya tenía las 18:00, y no cambia.
+- **Córdoba, La Sangre de El Higuerón y Traslado al Sepulcro (pro-hermandad)**, las dos del Sábado de Pasión: no hay itinerario oficial de 2026.
+  - El itinerario de la Agrupación (Itinerario Córdoba 2026.pdf) trae del Sábado de Pasión solo Lágrimas y La O.
+  - El programa «Paso a paso» de Canal Sur de Córdoba 2026 (canalsur.es, 1774544954810CORDOBA_26.pdf) da «Página no encontrada» desde aquí, y no hay copia local.
+  - Fuera de las fuentes oficiales solo hay la web de la pro-hermandad (trasladoalsepulcro.org) y Turismo de Córdoba, que no se usan.
+  - Siguen sin itinerario.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-07 · Almería: las 21 cofradías con rejilla, copiadas columna a columna (5 fichas nuevas y 16 corregidas); La Unidad y el Cristo de la Escucha, sin itinerario oficial de 2026 (encargo: «toda hermandad con ficha, con su itinerario 2026 completo»; rama `claude/project-thread-o1xk5z`)
 - **Fuente:** programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (ALMERIA 26.pdf, horarios de la Agrupación), la misma de antes.
   - Rejillas: pp. 11, 15, 22, 28, 36 y 41.

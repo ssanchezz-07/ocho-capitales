@@ -480,7 +480,19 @@ const A_MANO = {
     A_MANO[slug] = { pdf: J.pdf, pagina: e.pagina, tramos, fuente: 'consejo-huelva', horas_fuente: `${C.url} (p. ${o.pagina}: ${C.titulo})`, ...(cambios.length ? { consejo: cambios } : {}) };
   }
 }
-const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2], 'consejo-huelva': 'Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio' };
+// · Huelva, La Bendición (Sábado de Pasión, 7-dic): «El Llamador» no la trae; su itinerario y sus horas son los del «Horario e
+//   Itinerario Oficial 2026» del Consejo (huelva-2026-consejo.json, p. 6). Lista de calles en orden, sin filas (como las listas de
+//   Málaga), con la salida y la entrada en «Templo»: la cruz de guía con las suyas y el paso, el último, con las del último paso.
+{
+  const C = JSON.parse(fs.readFileSync(path.join(DIR, 'huelva-2026-consejo.json'), 'utf8'));
+  for (const slug of ['la-bendicion-huelva']) {
+    const o = C.hermandades[slug]; if (!o) { console.warn('Huelva: sin itinerario del Consejo', slug); continue; }
+    const calles = o.itinerario.replace(/\.$/, '').split(/,\s*|\s+y\s+(?=Templo$)/).map((s) => s.trim()).filter(Boolean);
+    const lista = (h) => calles.map((c, i) => ['', c, i === 0 ? h.salida : i === calles.length - 1 ? h.entrada : undefined]);
+    A_MANO[slug] = { pdf: 'Horario-e-itinerario-2026.pdf', pagina: o.pagina, tramos: { 'cruz de guía': lista(o.cruz), paso: lista(o.ultimo) }, fuente: 'consejo-huelva-solo', horas_fuente: `${C.url} (p. ${o.pagina}: ${C.titulo})` };
+  }
+}
+const FUENTE_A_MANO = { cgh: FUENTES.find(([, f]) => f === 'sevilla-cgh-2026.json')[2], 'consejo-huelva': 'Horario oficial 2026 del Consejo de Hermandades y Cofradías de Huelva y, para las calles, el programa «El Llamador» de Canal Sur Radio', 'consejo-huelva-solo': 'Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva' };
 // Nómina de las vísperas de Sevilla (Consejo General de Hermandades y Cofradías, marzo de 2026), con la hora de salida y de entrada
 // de cada cofradía y su itinerario: es la fuente de «hora_fuente» de esas fichas en portal.json
 const NOMINA_VISPERAS = 'Horarios e itinerarios de las hermandades de penitencia que efectúan estación en los días previos a la Semana Santa (Consejo General de Hermandades y Cofradías de Sevilla, marzo de 2026): https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/nomina_previas.pdf';

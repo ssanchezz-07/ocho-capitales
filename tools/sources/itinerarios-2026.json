@@ -42870,6 +42870,304 @@
     "paso: fuera «Plaza Niña» (fila de las 11:00), que no está en el itinerario oficial",
     "paso, Templo: 15:00 (El Llamador: sin hora, fila de las 15:00)"
    ]
+  },
+  "la-bendicion-huelva": {
+   "ciudad": "huelva",
+   "dia": "Sábado de Pasión",
+   "fuente": "Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva",
+   "pdf": "Horario-e-itinerario-2026.pdf",
+   "horas_fuente": "https://consejohermandadeshuelva.es/wp-content/uploads/2026/03/Horario-e-itinerario-2026.pdf (p. 6: Horario e Itinerario Oficial 2026 del Consejo de Hermandades y Cofradías de Huelva)",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "",
+      "lugar": "Templo",
+      "hora": "18:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Del Licenciado"
+     },
+     {
+      "fila": "",
+      "lugar": "Encinasola"
+     },
+     {
+      "fila": "",
+      "lugar": "Betis"
+     },
+     {
+      "fila": "",
+      "lugar": "Chile"
+     },
+     {
+      "fila": "",
+      "lugar": "Ecuador"
+     },
+     {
+      "fila": "",
+      "lugar": "Arizona"
+     },
+     {
+      "fila": "",
+      "lugar": "Cataluña"
+     },
+     {
+      "fila": "",
+      "lugar": "Isla Cristina"
+     },
+     {
+      "fila": "",
+      "lugar": "Cortelazor"
+     },
+     {
+      "fila": "",
+      "lugar": "Villarrasa"
+     },
+     {
+      "fila": "",
+      "lugar": "Puebla de Guzmán"
+     },
+     {
+      "fila": "",
+      "lugar": "Isla Cristina"
+     },
+     {
+      "fila": "",
+      "lugar": "Jose Muñoz de Vargas"
+     },
+     {
+      "fila": "",
+      "lugar": "Tariquejo"
+     },
+     {
+      "fila": "",
+      "lugar": "Manuel Sanchez"
+     },
+     {
+      "fila": "",
+      "lugar": "Liviana"
+     },
+     {
+      "fila": "",
+      "lugar": "Hermano Palomo"
+     },
+     {
+      "fila": "",
+      "lugar": "Cartagenera"
+     },
+     {
+      "fila": "",
+      "lugar": "Antonio Machado"
+     },
+     {
+      "fila": "",
+      "lugar": "Sanlúcar de Guadiana"
+     },
+     {
+      "fila": "",
+      "lugar": "Escacena del Campo"
+     },
+     {
+      "fila": "",
+      "lugar": "Cabezas Rubias"
+     },
+     {
+      "fila": "",
+      "lugar": "El Granado"
+     },
+     {
+      "fila": "",
+      "lugar": "Sanlúcar de Guadiana"
+     },
+     {
+      "fila": "",
+      "lugar": "Alanís de la Sierra"
+     },
+     {
+      "fila": "",
+      "lugar": "Cabezas Rubias"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida de las Fuerzas Armadas"
+     },
+     {
+      "fila": "",
+      "lugar": "Rocinante"
+     },
+     {
+      "fila": "",
+      "lugar": "Amadis de Gaula"
+     },
+     {
+      "fila": "",
+      "lugar": "Del Bachiller"
+     },
+     {
+      "fila": "",
+      "lugar": "Encinasola"
+     },
+     {
+      "fila": "",
+      "lugar": "Betis"
+     },
+     {
+      "fila": "",
+      "lugar": "Del Licenciado"
+     },
+     {
+      "fila": "",
+      "lugar": "Templo",
+      "hora": "01:00"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Templo",
+      "hora": "18:10"
+     },
+     {
+      "fila": "",
+      "lugar": "Del Licenciado"
+     },
+     {
+      "fila": "",
+      "lugar": "Encinasola"
+     },
+     {
+      "fila": "",
+      "lugar": "Betis"
+     },
+     {
+      "fila": "",
+      "lugar": "Chile"
+     },
+     {
+      "fila": "",
+      "lugar": "Ecuador"
+     },
+     {
+      "fila": "",
+      "lugar": "Arizona"
+     },
+     {
+      "fila": "",
+      "lugar": "Cataluña"
+     },
+     {
+      "fila": "",
+      "lugar": "Isla Cristina"
+     },
+     {
+      "fila": "",
+      "lugar": "Cortelazor"
+     },
+     {
+      "fila": "",
+      "lugar": "Villarrasa"
+     },
+     {
+      "fila": "",
+      "lugar": "Puebla de Guzmán"
+     },
+     {
+      "fila": "",
+      "lugar": "Isla Cristina"
+     },
+     {
+      "fila": "",
+      "lugar": "Jose Muñoz de Vargas"
+     },
+     {
+      "fila": "",
+      "lugar": "Tariquejo"
+     },
+     {
+      "fila": "",
+      "lugar": "Manuel Sanchez"
+     },
+     {
+      "fila": "",
+      "lugar": "Liviana"
+     },
+     {
+      "fila": "",
+      "lugar": "Hermano Palomo"
+     },
+     {
+      "fila": "",
+      "lugar": "Cartagenera"
+     },
+     {
+      "fila": "",
+      "lugar": "Antonio Machado"
+     },
+     {
+      "fila": "",
+      "lugar": "Sanlúcar de Guadiana"
+     },
+     {
+      "fila": "",
+      "lugar": "Escacena del Campo"
+     },
+     {
+      "fila": "",
+      "lugar": "Cabezas Rubias"
+     },
+     {
+      "fila": "",
+      "lugar": "El Granado"
+     },
+     {
+      "fila": "",
+      "lugar": "Sanlúcar de Guadiana"
+     },
+     {
+      "fila": "",
+      "lugar": "Alanís de la Sierra"
+     },
+     {
+      "fila": "",
+      "lugar": "Cabezas Rubias"
+     },
+     {
+      "fila": "",
+      "lugar": "Avenida de las Fuerzas Armadas"
+     },
+     {
+      "fila": "",
+      "lugar": "Rocinante"
+     },
+     {
+      "fila": "",
+      "lugar": "Amadis de Gaula"
+     },
+     {
+      "fila": "",
+      "lugar": "Del Bachiller"
+     },
+     {
+      "fila": "",
+      "lugar": "Encinasola"
+     },
+     {
+      "fila": "",
+      "lugar": "Betis"
+     },
+     {
+      "fila": "",
+      "lugar": "Del Licenciado"
+     },
+     {
+      "fila": "",
+      "lugar": "Templo",
+      "hora": "01:30"
+     }
+    ]
+   },
+   "a_mano": "Horario-e-itinerario-2026.pdf, p. 6"
   }
  },
  "sin_emparejar": [
