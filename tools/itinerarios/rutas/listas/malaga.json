@@ -2283,6 +2283,34 @@
    "notas": [
     "La lista oficial no cita la Torre Sur; la ficha da su hora (13:00). Se sitúa en Molina Lario tras la Plaza de la Marina y ahí empieza el regreso."
    ]
+  },
+  "verdad-y-sagrario-malaga": {
+   "fuente": "Comunicado de Movilidad del Ayuntamiento de Málaga, 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf): salida procesional de 17:00 a 22:00",
+   "calles": [
+    "Casa Hermandad",
+    "Virgen del Rocío",
+    "Plaza Pío XII",
+    "Virgen de las Flores",
+    "Argentea",
+    "Francisco Paula Pareja",
+    "Simeón Giménez Reyna",
+    "Pedro Gómez Chaix",
+    "Virgen del Rocío",
+    "Virgen de la Inmaculada",
+    "Plazuela Jesús de la Verdad",
+    "Virgen de la Paloma",
+    "Virgen de la Esperanza",
+    "Virgen del Rocío",
+    "Casa Hermandad"
+   ],
+   "horas": {
+    "0": "17:00",
+    "14": "22:00"
+   },
+   "hitos": [],
+   "notas": [
+    "Recorrido literal del comunicado municipal de 2026. Sale y entra del tinglado de Virgen del Rocío (punto de Pablo, casas-hermandad-malaga.json)."
+   ]
   }
  }
 }

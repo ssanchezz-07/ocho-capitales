@@ -24889,5 +24889,239 @@
   "ms_graphhopper": 700,
   "largo_m": 2537,
   "ms_total": 1561
+ },
+ "verdad-y-sagrario-malaga": {
+  "id": "verdad-y-sagrario-malaga",
+  "metodo": "continuidad + GraphHopper (perfil procesion)",
+  "fuente_lista": "Comunicado de Movilidad del Ayuntamiento de Málaga, 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf): salida procesional de 17:00 a 22:00",
+  "avisos": [
+   "«Plazuela Jesús de la Verdad» sin equivalente en OSM: no se traza (no se inventa)"
+  ],
+  "correcciones": null,
+  "salida": {
+   "punto": [
+    36.7167909,
+    -4.4455606
+   ],
+   "como": "punto fijado con fuente (casas-hermandad-malaga.json)",
+   "fuente": "Dato de Pablo Sánchez (9-dic-2026, chat del proyecto): «de aquí sale», con su punto de Google Maps. La ficha da «Carranque (calle Virgen del Rocío)», y el comunicado municipal empieza y acaba el recorrido en Virgen del Rocío",
+   "dir": "Calle Virgen del Rocío, Carranque, Málaga"
+  },
+  "entrada": {
+   "punto": [
+    36.7167909,
+    -4.4455606
+   ],
+   "como": "punto fijado con fuente (casas-hermandad-malaga.json)",
+   "fuente": "Dato de Pablo Sánchez (9-dic-2026, chat del proyecto): «de aquí sale», con su punto de Google Maps. La ficha da «Carranque (calle Virgen del Rocío)», y el comunicado municipal empieza y acaba el recorrido en Virgen del Rocío",
+   "dir": "Calle Virgen del Rocío, Carranque, Málaga"
+  },
+  "calles": [
+   {
+    "i": 1,
+    "lugar": "Virgen del Rocío",
+    "tipo": "calle",
+    "osm": "Calle Virgen del Rocío",
+    "vias": [
+     98697018,
+     98697078,
+     258496620,
+     258496947,
+     343435979,
+     359365611,
+     359365612
+    ],
+    "candidatas": 4,
+    "hueco_entrada_m": null,
+    "forzado": false
+   },
+   {
+    "i": 2,
+    "lugar": "Plaza Pío XII",
+    "tipo": "calle",
+    "osm": "Plaza Pío XII",
+    "vias": [
+     197457034,
+     343435976,
+     372015009,
+     372015010
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 3,
+    "lugar": "Virgen de las Flores",
+    "tipo": "calle",
+    "osm": "Calle Virgen de las Flores",
+    "vias": [
+     343435975,
+     359507071,
+     359507072
+    ],
+    "candidatas": 3,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 4,
+    "lugar": "Argentea",
+    "tipo": "calle",
+    "osm": "Calle Argentea",
+    "vias": [
+     75653876
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 5,
+    "lugar": "Francisco Paula Pareja",
+    "tipo": "calle",
+    "osm": "Calle Francisco de Paula Pareja",
+    "vias": [
+     35777970,
+     98848983,
+     343432623,
+     1386654565
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 6,
+    "lugar": "Simeón Giménez Reyna",
+    "tipo": "calle",
+    "osm": "Calle Simeón Giménez Reyna",
+    "vias": [
+     98749034,
+     359507070
+    ],
+    "candidatas": 2,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 7,
+    "lugar": "Pedro Gómez Chaix",
+    "tipo": "calle",
+    "osm": "Calle Pedro Gómez Chaix",
+    "vias": [
+     69701585,
+     98703409,
+     98703412,
+     344499614,
+     359365601,
+     359365603,
+     359365605,
+     372018020
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 15,
+    "forzado": false
+   },
+   {
+    "i": 8,
+    "lugar": "Virgen del Rocío",
+    "tipo": "calle",
+    "osm": "Calle Virgen del Rocío",
+    "vias": [
+     98697018,
+     98697078,
+     258496620,
+     258496947,
+     343435979,
+     359365611,
+     359365612
+    ],
+    "candidatas": 4,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 9,
+    "lugar": "Virgen de la Inmaculada",
+    "tipo": "calle",
+    "osm": "Calle Virgen Inmaculada",
+    "vias": [
+     111347717,
+     111347750,
+     359365609,
+     372015007,
+     372015008
+    ],
+    "candidatas": 2,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 11,
+    "lugar": "Virgen de la Paloma",
+    "tipo": "calle",
+    "osm": "Calle Virgen de la Paloma",
+    "vias": [
+     98696994,
+     98697043,
+     372004279,
+     372004280,
+     372004281,
+     372012471,
+     372013365
+    ],
+    "candidatas": 4,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 12,
+    "lugar": "Virgen de la Esperanza",
+    "tipo": "calle",
+    "osm": "Calle Virgen de la Esperanza",
+    "vias": [
+     357759070,
+     357759071,
+     359510246,
+     359510247,
+     359510248,
+     372008362,
+     372008363,
+     372011043,
+     372011044,
+     372011045,
+     372011046,
+     1190767898
+    ],
+    "candidatas": 3,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 13,
+    "lugar": "Virgen del Rocío",
+    "tipo": "calle",
+    "osm": "Calle Virgen del Rocío",
+    "vias": [
+     98697018,
+     98697078,
+     258496620,
+     258496947,
+     343435979,
+     359365611,
+     359365612
+    ],
+    "candidatas": 4,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   }
+  ],
+  "enlaces": [
+   "15 m entre «Simeón Giménez Reyna» y «Pedro Gómez Chaix»"
+  ],
+  "ms_graphhopper": 1088,
+  "largo_m": 2071,
+  "ms_total": 1245
  }
 }

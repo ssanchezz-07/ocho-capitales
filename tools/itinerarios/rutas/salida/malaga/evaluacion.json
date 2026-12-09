@@ -2482,5 +2482,62 @@
     "empate"
    ]
   }
+ },
+ "verdad-y-sagrario-malaga": {
+  "publicado": {
+   "largo_m": 2212,
+   "comprobables": 12,
+   "sin_dato": [
+    "Plazuela Jesús de la Verdad"
+   ],
+   "recorridas": 12,
+   "en_orden": 10,
+   "no_recorridas": [],
+   "salida_m": 195,
+   "entrada_m": 27,
+   "sede_salida": "punto fijado con fuente (casas-hermandad-malaga.json)",
+   "sede_entrada": "punto fijado con fuente (casas-hermandad-malaga.json)",
+   "rectas_150": [],
+   "tramo_max_m": 332,
+   "retrocesos": 1,
+   "donde_retrocesos": [
+    [
+     36.720852,
+     -4.443013
+    ]
+   ],
+   "pct_en_calles_lista": 84
+  },
+  "nuevo": {
+   "largo_m": 2071,
+   "comprobables": 12,
+   "sin_dato": [
+    "Plazuela Jesús de la Verdad"
+   ],
+   "recorridas": 12,
+   "en_orden": 12,
+   "no_recorridas": [],
+   "salida_m": 0,
+   "entrada_m": 0,
+   "sede_salida": "punto fijado con fuente (casas-hermandad-malaga.json)",
+   "sede_entrada": "punto fijado con fuente (casas-hermandad-malaga.json)",
+   "rectas_150": [],
+   "tramo_max_m": 174,
+   "retrocesos": 1,
+   "donde_retrocesos": [
+    [
+     36.720161,
+     -4.438927
+    ]
+   ],
+   "pct_en_calles_lista": 100
+  },
+  "decision": {
+   "queda": "nuevo",
+   "motivo": [
+    "en orden 10→12",
+    "salida 195→0 m"
+   ]
+  }
  }
 }

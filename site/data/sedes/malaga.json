@@ -837,11 +837,14 @@
   },
   "verdad-y-sagrario-malaga": {
    "nombre": "Verdad y Sagrario",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "sin templo con fuente aceptada: la ficha da «Carranque (calle Virgen del Rocío)» y el comunicado de Movilidad del Ayuntamiento de Málaga del 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf) solo dice que la procesión empieza y acaba en Virgen del Rocío; no se sitúa a ojo (7-dic-2026)"
-   ]
+   "templo": {
+    "nombre": "Tinglado de la calle Virgen del Rocío (Carranque)",
+    "lat": 36.7167909,
+    "lon": -4.4455606,
+    "fuente": "Dato de Pablo Sánchez (9-dic-2026, chat del proyecto): «de aquí sale», con su punto de Google Maps; la ficha da «Carranque (calle Virgen del Rocío)» y el Instagram oficial (@verdadysagrario) la presenta como «Grupo Parroquial», sin templo propio para la salida",
+    "fuente_coordenadas": "Punto que marcó Pablo; el Catastro no da parcela ahí (vía pública) y el tinglado no está en OSM"
+   },
+   "casa_hermandad": null
   },
   "luz-y-mar-malaga": {
    "nombre": "Luz y Mar",
