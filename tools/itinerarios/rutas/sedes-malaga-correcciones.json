@@ -44,7 +44,15 @@
   }
  },
  "dolores-de-churriana-malaga": {
-  "templo": null,
+  "templo": {
+   "nombre": "Parroquia de San Antonio Abad (Churriana)",
+   "lat": 36.6687148,
+   "lon": -4.5043064,
+   "osm": "way/267002441",
+   "nombre_osm": "Parroquia de San Antonio Abad",
+   "fuente": "Ayuntamiento de Málaga, distrito Churriana, comunicado del 9-ene-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/178779/COMUNICADO.pdf: «Parroquia de San Antonio Abad» y la «Hermandad del Paso»); comunicado de Movilidad del 11-abr-2025 (https://malaga.eu/visorcontenido/ANUDocumentDisplayer/177210/COMUNICADO.pdf): la procesión del Viernes de Dolores de Nuestro Padre Jesús Nazareno del Paso y Nuestra Señora de los Dolores sale de la Plaza Valladolid y pasa por la Plaza San Antonio Abad; comprobado en Google Maps, 9-dic-2026",
+   "fuente_coordenadas": "OpenStreetMap way 267002441 (Parroquia de San Antonio Abad, Plaza San Antonio Abad, Churriana; API de OSM, 9-dic-2026): media de sus vértices"
+  },
   "motivo_templo": "templo «Parroquia de San Antonio Abad» (Churriana): Churriana queda fuera del callejero de OSM en caché, y la «Parroquia San Antonio» que casaba por nombre está en la ciudad, a unos 7 km"
  },
  "vineros-malaga": {
@@ -153,6 +161,15 @@
    "lon": -4.4223209,
    "fuente": "https://agrupaciondecofradias.com/hermandades/salesianos/ (sede: Santuario de María Auxiliadora); comprobado en Google Maps (Calle Eduardo Domínguez Ávila 13), 9-dic-2026",
    "fuente_coordenadas": "Catastro, parcela 3161101UF7636S (Calle Eduardo Domínguez Ávila 13, 10.828 m², colegio y santuario salesianos): centro de la parcela, aproximado; el santuario está dentro"
+  }
+ },
+ "medinaceli-martiricos-malaga": {
+  "templo": {
+   "nombre": "Carpa de la hermandad (calle Poeta Bernardo de la Torre, Martiricos)",
+   "lat": 36.7313161,
+   "lon": -4.4306304,
+   "fuente": "Dato de Pablo Sánchez (9-dic-2026, chat del proyecto): «sale desde una carpa por aquí», con su punto de Google Maps; la ficha ya daba «Calle Poeta Bernardo de la Torre (Martiricos / La Roca)». No es la ermita de Santo Tomás de Aquino que casaba por el nombre (a unos 340 m)",
+   "fuente_coordenadas": "Punto que marcó Pablo; el Catastro lo da en Calle Poeta Bernardo de la Torre 2 (parcela 2362101UF7626S). La carpa no está en OSM ni en el Catastro"
   }
  }
 }

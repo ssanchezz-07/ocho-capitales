@@ -3320,6 +3320,65 @@
     "Solo en la guía de prensa: Puerta del Rincón, Cardenal Herreros, Plaza Agrupación de Cofradías, Juan Valera, Santa Victoria, Capitulares, Puerta del Rincón",
     "Solo en la rejilla oficial: PASAJE DE LA ESTRELLA"
    ]
+  },
+  "la-sangre-de-el-higueron-cordoba": {
+   "fuente": "El Relicario Cofrade 2026, Fundación Cajasol (https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf), p. 11 (rejilla «Horarios Sábado de Pasión 26»: un punto cada media hora)",
+   "calles": [
+    "Parroquia de San Isidro Labrador",
+    "Avda. Principal",
+    "Glez. de Saavedra",
+    "Páez Valenzuela",
+    "Ferrocarril",
+    "Cantero Juan Ochoa",
+    "Avda. Principal",
+    "Puente",
+    "Parroquia de San Isidro Labrador"
+   ],
+   "horas": {
+    "0": "18:00",
+    "1": "18:30",
+    "2": "19:00",
+    "3": "19:30",
+    "4": "20:00",
+    "5": "20:30",
+    "6": "21:00",
+    "7": "21:30",
+    "8": "22:00"
+   },
+   "hitos": [
+    7
+   ],
+   "rejilla": true,
+   "notas": [
+    "En el programa, «Compasión» (Nuestro Padre Jesús Nazareno de la Compasión), con sede en San Isidro Labrador (El Higuerón). «Puente» no es una calle: se deja como marca, sin situar."
+   ]
+  },
+  "traslado-al-sepulcro-pro-hermandad-cordoba": {
+   "fuente": "El Relicario Cofrade 2026, Fundación Cajasol (https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf), p. 11 (rejilla «Horarios Sábado de Pasión 26»: un punto cada media hora)",
+   "calles": [
+    "Parroquia de Nuestra Señora de Consolación",
+    "Historiador Dozy",
+    "Sta. Mª Trassierra",
+    "Goya",
+    "Parr. San Fernando",
+    "Dña. Berenguela",
+    "Escritor Torquemada",
+    "Parroquia de Nuestra Señora de Consolación"
+   ],
+   "horas": {
+    "0": "20:00",
+    "1": "20:30",
+    "2": "21:00",
+    "3": "21:30",
+    "4": "22:00",
+    "5": "22:30",
+    "6": "23:00",
+    "7": "23:25"
+   },
+   "rejilla": true,
+   "notas": [
+    "Sale a las 20:00 y entra a las 23:25, según el programa."
+   ]
   }
  }
 }

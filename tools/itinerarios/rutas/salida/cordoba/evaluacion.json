@@ -2014,5 +2014,59 @@
     "empate"
    ]
   }
+ },
+ "la-sangre-de-el-higueron-cordoba": {
+  "publicado": null,
+  "nuevo": {
+   "largo_m": 2082,
+   "comprobables": 6,
+   "sin_dato": [],
+   "recorridas": 6,
+   "en_orden": 6,
+   "no_recorridas": [],
+   "salida_m": 76,
+   "entrada_m": 76,
+   "sede_salida": "punto fijado (alias)",
+   "sede_entrada": "punto fijado (alias)",
+   "rectas_150": [],
+   "tramo_max_m": 200,
+   "retrocesos": 0,
+   "donde_retrocesos": [],
+   "pct_en_calles_lista": 98
+  },
+  "decision": {
+   "queda": "nuevo",
+   "motivo": [
+    "no había trazado publicado"
+   ]
+  }
+ },
+ "traslado-al-sepulcro-pro-hermandad-cordoba": {
+  "publicado": null,
+  "nuevo": {
+   "largo_m": 3183,
+   "comprobables": 5,
+   "sin_dato": [
+    "Parr. San Fernando"
+   ],
+   "recorridas": 5,
+   "en_orden": 5,
+   "no_recorridas": [],
+   "salida_m": 0,
+   "entrada_m": 0,
+   "sede_salida": "punto fijado (alias)",
+   "sede_entrada": "punto fijado (alias)",
+   "rectas_150": [],
+   "tramo_max_m": 148,
+   "retrocesos": 0,
+   "donde_retrocesos": [],
+   "pct_en_calles_lista": 82
+  },
+  "decision": {
+   "queda": "nuevo",
+   "motivo": [
+    "no había trazado publicado"
+   ]
+  }
  }
 }

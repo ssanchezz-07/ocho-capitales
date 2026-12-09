@@ -17362,5 +17362,297 @@
   "ms_graphhopper": 61,
   "largo_m": 3825,
   "ms_total": 184
+ },
+ "la-sangre-de-el-higueron-cordoba": {
+  "id": "la-sangre-de-el-higueron-cordoba",
+  "metodo": "continuidad + GraphHopper (perfil procesion)",
+  "fuente_lista": "El Relicario Cofrade 2026, Fundación Cajasol (https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf), p. 11 (rejilla «Horarios Sábado de Pasión 26»: un punto cada media hora)",
+  "avisos": [
+   "hueco de 62 m entre «Glez. de Saavedra» y «Páez Valenzuela»: en OSM no se tocan",
+   "hueco de 105 m entre «Páez Valenzuela» y «Ferrocarril»: en OSM no se tocan",
+   "hueco de 200 m entre «Cantero Juan Ochoa» y «Avda. Principal»: en OSM no se tocan"
+  ],
+  "correcciones": {
+   "calles": {
+    "6": {
+     "vias": [
+      26840441,
+      394288518,
+      394288520,
+      380991257,
+      227761598,
+      227761600,
+      394288517,
+      394288519
+     ],
+     "fuente": "El tramo de las 21:00 es la Avenida Principal del lado de Cantero Juan de Ochoa (norte); de ahí, «Puente» a las 21:30 y la entrada a las 22:00 (El Relicario Cofrade 2026, p. 11). El emparejador cogía el tramo sur, junto a la iglesia, y GraphHopper daba un rodeo de 7 km."
+    }
+   },
+   "fuentes": [
+    {
+     "fecha": "2026-12-09",
+     "fuente": "El tramo de las 21:00 es la Avenida Principal del lado de Cantero Juan de Ochoa (norte); de ahí, «Puente» a las 21:30 y la entrada a las 22:00 (El Relicario Cofrade 2026, p. 11). El emparejador cogía el tramo sur, junto a la iglesia, y GraphHopper daba un rodeo de 7 km.",
+     "cambios": "calles[6]: vías del norte de la Avenida Principal"
+    },
+    {
+     "fecha": "2026-12-09",
+     "fuente": "La iglesia de San Isidro Labrador da a la Avenida Principal (OSM way 1076000518, junto a la vía 1076001182). Sin este punto, GraphHopper pegaba la sede a otra calle y daba un rodeo de kilómetros: salida y entrada, en el punto de la Avenida Principal más cercano al edificio.",
+     "cambios": "salida y entrada en la Avenida Principal"
+    }
+   ],
+   "salida": {
+    "lat": 37.864991,
+    "lon": -4.8520781,
+    "fuente": "La iglesia de San Isidro Labrador da a la Avenida Principal (OSM way 1076000518, junto a la vía 1076001182). Sin este punto, GraphHopper pegaba la sede a otra calle y daba un rodeo de kilómetros: salida y entrada, en el punto de la Avenida Principal más cercano al edificio."
+   },
+   "entrada": {
+    "lat": 37.864991,
+    "lon": -4.8520781,
+    "fuente": "La iglesia de San Isidro Labrador da a la Avenida Principal (OSM way 1076000518, junto a la vía 1076001182). Sin este punto, GraphHopper pegaba la sede a otra calle y daba un rodeo de kilómetros: salida y entrada, en el punto de la Avenida Principal más cercano al edificio."
+   }
+  },
+  "salida": {
+   "punto": [
+    37.864991,
+    -4.8520781
+   ],
+   "como": "corrección de Pablo",
+   "fuente": "La iglesia de San Isidro Labrador da a la Avenida Principal (OSM way 1076000518, junto a la vía 1076001182). Sin este punto, GraphHopper pegaba la sede a otra calle y daba un rodeo de kilómetros: salida y entrada, en el punto de la Avenida Principal más cercano al edificio."
+  },
+  "entrada": {
+   "punto": [
+    37.864991,
+    -4.8520781
+   ],
+   "como": "corrección de Pablo",
+   "fuente": "La iglesia de San Isidro Labrador da a la Avenida Principal (OSM way 1076000518, junto a la vía 1076001182). Sin este punto, GraphHopper pegaba la sede a otra calle y daba un rodeo de kilómetros: salida y entrada, en el punto de la Avenida Principal más cercano al edificio."
+  },
+  "calles": [
+   {
+    "i": 1,
+    "lugar": "Avda. Principal",
+    "tipo": "calle",
+    "osm": "Avenida Principal",
+    "vias": [
+     26840441,
+     26840481,
+     26840513,
+     227761598,
+     227761600,
+     227761601,
+     227761604,
+     380991257,
+     394288517,
+     394288518,
+     394288519,
+     394288520,
+     544410818
+    ],
+    "candidatas": 3,
+    "hueco_entrada_m": null,
+    "forzado": false
+   },
+   {
+    "i": 2,
+    "lugar": "Glez. de Saavedra",
+    "tipo": "calle",
+    "osm": "Calle Escritor Gonzalo de Saavedra",
+    "vias": [
+     227761605
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 3,
+    "lugar": "Páez Valenzuela",
+    "tipo": "calle",
+    "osm": "Calle Escritor Páez Valenzuela",
+    "vias": [
+     227761599,
+     919145146
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 62,
+    "forzado": false
+   },
+   {
+    "i": 4,
+    "lugar": "Ferrocarril",
+    "tipo": "calle",
+    "osm": "Avenida Ferrocarril",
+    "vias": [
+     919145147
+    ],
+    "candidatas": 2,
+    "hueco_entrada_m": 105,
+    "forzado": false
+   },
+   {
+    "i": 5,
+    "lugar": "Cantero Juan Ochoa",
+    "tipo": "calle",
+    "osm": "Calle Cantero Juan de Ochoa",
+    "vias": [
+     229827293
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 0,
+    "forzado": false
+   },
+   {
+    "i": 6,
+    "lugar": "Avda. Principal",
+    "tipo": "calle",
+    "osm": "Avenida Principal",
+    "vias": [
+     26840441,
+     394288518,
+     394288520,
+     380991257,
+     227761598,
+     227761600,
+     394288517,
+     394288519
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 200,
+    "forzado": false
+   }
+  ],
+  "ms_graphhopper": 490,
+  "picos_quitados_m": [
+   108
+  ],
+  "largo_m": 2082,
+  "ms_total": 577
+ },
+ "traslado-al-sepulcro-pro-hermandad-cordoba": {
+  "id": "traslado-al-sepulcro-pro-hermandad-cordoba",
+  "metodo": "continuidad + GraphHopper (perfil procesion)",
+  "fuente_lista": "El Relicario Cofrade 2026, Fundación Cajasol (https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf), p. 11 (rejilla «Horarios Sábado de Pasión 26»: un punto cada media hora)",
+  "avisos": [
+   "«Parr. San Fernando»: la única calle de OSM con ese nombre está lejos de sus vecinas (homónimo): no se traza",
+   "hueco de 152 m entre «Historiador Dozy» y «Sta. Mª Trassierra»: en OSM no se tocan",
+   "hueco de 240 m entre «Sta. Mª Trassierra» y «Goya»: en OSM no se tocan",
+   "hueco de 163 m entre «Goya» y «Dña. Berenguela»: en OSM no se tocan",
+   "hueco de 235 m entre «Dña. Berenguela» y «Escritor Torquemada»: en OSM no se tocan",
+   "puntos de la lista lejos del trazado: «Dña. Berenguela» a 85 m"
+  ],
+  "correcciones": null,
+  "salida": {
+   "punto": [
+    37.8896905,
+    -4.7957469
+   ],
+   "como": "punto fijado (alias)",
+   "fuente": "alias-calles-cordoba.json",
+   "dir": null
+  },
+  "entrada": {
+   "punto": [
+    37.8896905,
+    -4.7957469
+   ],
+   "como": "punto fijado (alias)",
+   "fuente": "alias-calles-cordoba.json",
+   "dir": null
+  },
+  "calles": [
+   {
+    "i": 1,
+    "lugar": "Historiador Dozy",
+    "tipo": "calle",
+    "osm": "Calle Historiador Dozy",
+    "vias": [
+     90819088,
+     410334856
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": null,
+    "forzado": false
+   },
+   {
+    "i": 2,
+    "lugar": "Sta. Mª Trassierra",
+    "tipo": "calle",
+    "osm": "Calle Santa María de Trassierra",
+    "vias": [
+     74344605,
+     139245389,
+     139349292,
+     139349750,
+     139349751,
+     139349753,
+     139349756,
+     206557716,
+     206557721,
+     389412707,
+     520586527,
+     569371011,
+     647774492,
+     647774494,
+     647774497,
+     647774499,
+     1551013752,
+     1551013753,
+     1551013754
+    ],
+    "candidatas": 3,
+    "hueco_entrada_m": 152,
+    "forzado": false
+   },
+   {
+    "i": 3,
+    "lugar": "Goya",
+    "tipo": "calle",
+    "osm": "Calle Goya",
+    "vias": [
+     36896013,
+     537526554,
+     1251086771
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 240,
+    "forzado": false
+   },
+   {
+    "i": 5,
+    "lugar": "Dña. Berenguela",
+    "tipo": "calle",
+    "osm": "Calle Doña Berenguela",
+    "vias": [
+     36896012,
+     1251086755,
+     1251086756,
+     1251086758
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 163,
+    "forzado": false
+   },
+   {
+    "i": 6,
+    "lugar": "Escritor Torquemada",
+    "tipo": "calle",
+    "osm": "Calle Escritor Torquemada",
+    "vias": [
+     95633688,
+     1299031614,
+     1299031615
+    ],
+    "candidatas": 1,
+    "hueco_entrada_m": 235,
+    "forzado": false
+   }
+  ],
+  "ms_graphhopper": 72,
+  "picos_quitados_m": [
+   28,
+   96
+  ],
+  "largo_m": 3183,
+  "ms_total": 103
  }
 }

@@ -373,5 +373,44 @@
     "cambios": "menciones de la iglesia de San Andrés omitidas como calle"
    }
   ]
+ },
+ "la-sangre-de-el-higueron-cordoba": {
+  "calles": {
+   "6": {
+    "vias": [
+     26840441,
+     394288518,
+     394288520,
+     380991257,
+     227761598,
+     227761600,
+     394288517,
+     394288519
+    ],
+    "fuente": "El tramo de las 21:00 es la Avenida Principal del lado de Cantero Juan de Ochoa (norte); de ahí, «Puente» a las 21:30 y la entrada a las 22:00 (El Relicario Cofrade 2026, p. 11). El emparejador cogía el tramo sur, junto a la iglesia, y GraphHopper daba un rodeo de 7 km."
+   }
+  },
+  "fuentes": [
+   {
+    "fecha": "2026-12-09",
+    "fuente": "El tramo de las 21:00 es la Avenida Principal del lado de Cantero Juan de Ochoa (norte); de ahí, «Puente» a las 21:30 y la entrada a las 22:00 (El Relicario Cofrade 2026, p. 11). El emparejador cogía el tramo sur, junto a la iglesia, y GraphHopper daba un rodeo de 7 km.",
+    "cambios": "calles[6]: vías del norte de la Avenida Principal"
+   },
+   {
+    "fecha": "2026-12-09",
+    "fuente": "La iglesia de San Isidro Labrador da a la Avenida Principal (OSM way 1076000518, junto a la vía 1076001182). Sin este punto, GraphHopper pegaba la sede a otra calle y daba un rodeo de kilómetros: salida y entrada, en el punto de la Avenida Principal más cercano al edificio.",
+    "cambios": "salida y entrada en la Avenida Principal"
+   }
+  ],
+  "salida": {
+   "lat": 37.864991,
+   "lon": -4.8520781,
+   "fuente": "La iglesia de San Isidro Labrador da a la Avenida Principal (OSM way 1076000518, junto a la vía 1076001182). Sin este punto, GraphHopper pegaba la sede a otra calle y daba un rodeo de kilómetros: salida y entrada, en el punto de la Avenida Principal más cercano al edificio."
+  },
+  "entrada": {
+   "lat": 37.864991,
+   "lon": -4.8520781,
+   "fuente": "La iglesia de San Isidro Labrador da a la Avenida Principal (OSM way 1076000518, junto a la vía 1076001182). Sin este punto, GraphHopper pegaba la sede a otra calle y daba un rodeo de kilómetros: salida y entrada, en el punto de la Avenida Principal más cercano al edificio."
+  }
  }
 }

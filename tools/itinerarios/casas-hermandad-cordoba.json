@@ -490,5 +490,26 @@
   "osm": "W96804854",
   "dir": "Plaza del Rector, Córdoba",
   "fuente_punto": "OpenStreetMap way/96804854 «Iglesia de Santa Marina de Aguas Santas» (calle por Nominatim)"
+ },
+ "la-sangre-de-el-higueron-cordoba": {
+  "templo": "Parroquia de San Isidro Labrador (El Higuerón)",
+  "fuente": "El Relicario Cofrade 2026, Fundación Cajasol (https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf), p. 12: «Iglesia de San Isidro Labrador (El Higuerón)»",
+  "dir": "Avenida Principal, El Higuerón, Córdoba",
+  "punto": [
+   37.86472,
+   -4.851286
+  ],
+  "fuente_punto": "OpenStreetMap way/1076000518 (lugar de culto católico, Avenida Principal): media de sus vértices; el Catastro da esa parcela (7226901UG3972N) como religiosa",
+  "osm": "W1076000518"
+ },
+ "traslado-al-sepulcro-pro-hermandad-cordoba": {
+  "templo": "Parroquia de Nuestra Señora de Consolación",
+  "fuente": "Web de la pro-hermandad (https://trasladoalsepulcro.org) y El Relicario Cofrade 2026, Fundación Cajasol (https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf), p. 13",
+  "dir": "Calle Historiador Dozy 20, Córdoba",
+  "punto": [
+   37.8896905,
+   -4.7957469
+  ],
+  "fuente_punto": "Catastro, parcela 2153702UG4925S («Parroquia Ntr. Consolación»): centro de la parcela"
  }
 }
