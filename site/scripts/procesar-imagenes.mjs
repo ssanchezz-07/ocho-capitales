@@ -112,7 +112,8 @@ function completarFoco(entry, manual) {
 // Fotos retiradas (tools/sources/fotos-retiradas.json): no se descargan ni se generan, para que no vuelvan a publicarse sus archivos
 const FRET = JSON.parse(fs.readFileSync(path.join(SITE, '..', 'tools', 'sources', 'fotos-retiradas.json'), 'utf8'));
 const archivoDe = (u) => { try { return decodeURIComponent(String(u || '').split('?')[0].split('/').pop()).replace(/^File:/, '').replace(/ /g, '_'); } catch { return ''; } };
-const retirada = (meta, slug, rol) => !!((FRET.retiradas || {})[archivoDe(meta.pagina || meta.titulo)] || (FRET.retiradas_en || {})[slug + '|' + rol]);
+// retiradas_en vale solo para su archivo: otra foto para esa hermandad y ese papel sí se procesa (9-dic-2026)
+const retirada = (meta, slug, rol) => { const arch = archivoDe(meta.pagina || meta.titulo); const e = (FRET.retiradas_en || {})[slug + '|' + rol]; return !!((FRET.retiradas || {})[arch] || (e && (!e.archivo || e.archivo === arch))); };
 
 const jobs = [];
 for (const h of D.hermandades) if (h.imagen) jobs.push(['h', h.slug, h.imagen]);

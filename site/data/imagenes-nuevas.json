@@ -876,20 +876,16 @@
   "la-sagrada-cena-huelva": null,
   "la-redencion-huelva": null,
   "los-mutilados-huelva": {
-   "titulo": "File:Virgenes Huelva.jpg",
-   "w": 5120,
-   "h": 3200,
+   "titulo": "File:CristoVictoriaHuelva.jpg",
+   "w": 422,
+   "h": 287,
    "mime": "image/jpeg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Virgenes_Huelva.jpg/960px-Virgenes_Huelva.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "licencia": "CC BY 3.0",
    "licurl": "https://creativecommons.org/licenses/by/3.0",
-   "autor": "Calapito",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Virgenes_Huelva.jpg",
-   "lum": 162,
-   "motivo": "coinciden «mutilados» y «Huelva»",
-   "cache": "los-mutilados-huelva-RmlsZTpWaXJnZW5lcyBIdWVs.jpg",
-   "aprobada": false,
-   "rechazada": "revisión manual: no corresponde a la hermandad o no es clara"
+   "autor": "leife (Fundación León Ortega)",
+   "pagina": "https://commons.wikimedia.org/wiki/File:CristoVictoriaHuelva.jpg",
+   "motivo": "Cristo de la Victoria, de Antonio León Ortega (categoría de Commons de la Hermandad de los Mutilados); revisada a ojo el 9-dic-2026; la firma del autor queda entera, sin recortar (Pablo, 9-dic: «da igual» que lleve firma)",
+   "aprobada": true
   },
   "el-cautivo-huelva": null,
   "el-calvario-huelva": null,
@@ -1247,20 +1243,16 @@
    "rechazada": "revisión manual: no corresponde a la hermandad o no es clara"
   },
   "la-borriquilla-jaen": {
-   "titulo": "File:Jaén - Iglesia de Nuestra Señora de Belen y San Roque 08.JPG",
-   "w": 1200,
-   "h": 1600,
+   "titulo": "File:Nuestro Padre Jesús de la Salud Jaén.JPG",
+   "w": 336,
+   "h": 448,
    "mime": "image/jpeg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Ja%C3%A9n_-_Iglesia_de_Nuestra_Se%C3%B1ora_de_Belen_y_San_Roque_08.JPG/960px-Ja%C3%A9n_-_Iglesia_de_Nuestra_Se%C3%B1ora_de_Belen_y_San_Roque_08.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "licencia": "Public domain",
-   "licurl": "",
-   "autor": "Espantaleón",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ja%C3%A9n_-_Iglesia_de_Nuestra_Se%C3%B1ora_de_Belen_y_San_Roque_08.JPG",
-   "lum": 85,
-   "motivo": "coinciden «borriquilla» y «Jaén»",
-   "cache": "la-borriquilla-jaen-RmlsZTpKYcOpbiAtIElnbGVz.jpg",
-   "aprobada": false,
-   "rechazada": "revisión manual: no corresponde a la hermandad o no es clara"
+   "licencia": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "autor": "Cofrade jaen",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nuestro_Padre_Jes%C3%BAs_de_la_Salud_Ja%C3%A9n.JPG",
+   "motivo": "misterio de Jesús de la Salud entrando en Jerusalén (categoría de Commons de la Borriquilla de Jaén); revisada a ojo el 9-dic-2026; la firma del autor queda entera, sin recortar (Pablo, 9-dic: «da igual» que lleve firma)",
+   "aprobada": true
   },
   "el-huerto-vera-cruz-jaen": null,
   "caridad-y-salud-jaen": null,
@@ -1311,6 +1303,30 @@
     0.8,
     0.5
    ],
+   "aprobada": true
+  },
+  "la-sagrada-mortaja-sevilla": {
+   "titulo": "File:Nuestro Padre Jesús Descendido de la Cruz.jpg",
+   "w": 1936,
+   "h": 1296,
+   "mime": "image/jpeg",
+   "licencia": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "autor": "Mflito",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nuestro_Padre_Jes%C3%BAs_Descendido_de_la_Cruz.jpg",
+   "motivo": "Jesús Descendido de la Cruz, titular de la Sagrada Mortaja (categoría de Commons de la hermandad); revisada a ojo el 9-dic-2026; la firma del autor queda entera, sin recortar (Pablo, 9-dic: «da igual» que lleve firma)",
+   "aprobada": true
+  },
+  "la-soledad-de-san-lorenzo-sevilla": {
+   "titulo": "File:Virgen de la Soledad de San Lorenzo.jpg",
+   "w": 1936,
+   "h": 1296,
+   "mime": "image/jpeg",
+   "licencia": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "autor": "Mflito",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Virgen_de_la_Soledad_de_San_Lorenzo.jpg",
+   "motivo": "la Virgen de la Soledad de San Lorenzo, de cerca; revisada a ojo el 9-dic-2026; la firma del autor queda entera, sin recortar (Pablo, 9-dic: «da igual» que lleve firma)",
    "aprobada": true
   }
  },

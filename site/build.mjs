@@ -97,7 +97,9 @@ const FRET = FRET_ALL.retiradas || {};
 // encabeza la ficha si hay foto de un titular; titular_corregido: «slug|rol» → nombre correcto del titular que sale en la foto.
 const FRET_EN = FRET_ALL.retiradas_en || {}, NO_PORTADA = FRET_ALL.no_portada || {}, TIT_OK = FRET_ALL.titular_corregido || {};
 const archivoCommons = (u) => { try { return decodeURIComponent(String(u || '').split('?')[0].split('/').pop()).replace(/^File:/, '').replace(/^\d+px-/, ''); } catch { return ''; } };
-const fotoRetirada = (x, slug, rol) => !!x && !!(FRET[archivoCommons(x.pagina)] || FRET[archivoCommons(x.src)] || (slug && FRET_EN[slug + '|' + rol]));
+// retiradas_en vale solo para su archivo: otra foto para esa hermandad y ese papel sí se publica (9-dic-2026)
+const retEn = (x, slug, rol) => { const e = slug && FRET_EN[slug + '|' + rol]; return !!e && (!e.archivo || e.archivo === archivoCommons(x.pagina) || e.archivo === archivoCommons(x.src)); };
+const fotoRetirada = (x, slug, rol) => !!x && !!(FRET[archivoCommons(x.pagina)] || FRET[archivoCommons(x.src)] || retEn(x, slug, rol));
 for (const h of D.hermandades) if (fotoRetirada(h.imagen, h.slug, 'ficha')) h.imagen = null;
 for (const h of D.hermandades) if (IMGX.hermandades[h.slug] && !fotoRetirada(IMGX.hermandades[h.slug], h.slug, 'ficha')) h.imagen = localImg('h', h.slug, IMGX.hermandades[h.slug]);
 for (const c of D.capitales) if (fotoRetirada(c.imagen, null, 'capital')) c.imagen = null; // una foto retirada tampoco entra desde portal.json
