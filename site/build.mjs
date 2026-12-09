@@ -1445,6 +1445,9 @@ function pageHerm(h) {
     pasosWiki: (h.pasos || []).length ? wikiDe(h.paso_fuentes) : h.paso ? wikiDe(Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'paso').map(([, v]) => v)) : '',
     marchas: destacadas.map((m) => { const g = MARCHA_POR.get(m.slug); return { s: m.slug, t: m.titulo, a: m.autor || '', y: m.anio || '', f: m.tipo || '', e: m.est || '', ...(g && g.video ? { g: 1 } : {}) }; }),
     nMarchas: ordenM.length,
+    // Por qué estas marchas y en este orden, cuando la ficha enseña solo unas de todas: la frase que la web dejó de enseñar y que la
+    // app sigue usando (9-dic-2026). Campo nuevo y opcional: /app/v1/ no cambia de forma
+    marchasPorQue: cortaM ? `Aquí, ${MAX_M} de ${ordenM.length}${porQue}.` : undefined,
   });
   const habito = (() => { const hb = HABITOS[h.slug]; if (!hb || !hb.texto) return ''; const col = coloresHabito(h.slug); return sec('Hábito de nazareno', `<div class="oc-prose">${para(hb.texto)}</div>${col ? `<div class="oc-habito-cols">${col}</div>` : ''}`); })();
   const nM = ordenM.length; const nTipo = (e) => ordenM.filter((m) => m.est === e).length; const nc = nTipo('contrastada'), nd = nTipo('dedicada'), ns = nTipo('sin-verificar');
@@ -3210,7 +3213,7 @@ async function paqueteApp() {
       // y La Esperanza de Huelva, y la de Arahal en El Nazareno de Huelva (auditoría de la ronda 1, 30-nov)
       bandas: h.acompanamiento ? undefined : (h.bandas_slugs || []).filter((s) => BANDA[s]),
       habito: hb && hb.texto ? { texto: hb.texto, colores: (HABCOL[h.slug] || []).filter(([, p]) => Object.keys(p).length) } : undefined,
-      marchas: F.marchas, nMarchas: F.nMarchas, salidas: h.salidas, fuentes: F.fuentes, fuentesTexto: F.fuentesTexto });
+      marchas: F.marchas, nMarchas: F.nMarchas, marchasPorQue: F.marchasPorQue, salidas: h.salidas, fuentes: F.fuentes, fuentesTexto: F.fuentesTexto });
   }) });
   // agenda.json: los mismos actos que /calendario/ (los que ha pintado pageCalendario) desde ayer, porque las salidas cruzan la
   // medianoche, y sin tope: la app sin red enseña lo mismo que la web (coordinación, 1-dic; antes eran 120 días y faltaban los de
