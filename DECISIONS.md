@@ -1,5 +1,11 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-09 · Plano de sedes: la hoja se arrastra con el ratón, la leyenda ya no pisa los créditos y «Sus hermandades en el plano» lleva al plano (pendientes de la revisión del 7-dic, puntos 5 y 9)
+- **Arrastrar la hoja con el ratón** (`assets/sedes.js`, `arrastrable`): los movimientos y el soltar se escuchan en la ventana, no en la cabecera. Con el dedo hay captura implícita y funcionaba. Con el ratón, en cuanto el puntero salía de la cabecera (antes de los 6 px que activan la captura), los movimientos ya no le llegaban y la hoja no se movía. Comprobado a 375×667: la hoja sube de 446 a 173 px al arrastrarla 250 px.
+- **Leyenda** (`assets/sedes.css`, `.oc-sd-ley`): pasa de `bottom: 40px` a `54px`, y su alto máximo baja 14 px. A 375×667, abierta, llegaba hasta el renglón de «© colaboradores de OpenStreetMap». Ahora acaba 13 px por encima.
+- **«Sus hermandades en el plano»** (Próxima Semana Santa) llevaba a la portada con un ancla. Ahora va a `/en-la-calle/<capital>/`, en las 8 capitales.
+- **Comprobado:** compilación (12.143 páginas) y `tools/red-seguridad.sh`, todo en orden.
+
 ## 2026-12-09 · Málaga: Dolores del Puerto de la Torre ya se dibuja, y Desamparados, sin sus dos rodeos (encargo del coordinador: «descarga las calles del Puerto de la Torre de OpenStreetMap y dibuja esa víspera», rama `claude/project-thread-11kk4k`, sobre `claude/project-thread-o1xk5z`)
 - **Nuevo `tools/itinerarios/callejero-extra-malaga.mjs`**, como el de Sevilla y el de Huelva. Añade a `cache/osm-malaga.json`:
   - El recuadro del Puerto de la Torre (36.733,-4.522 a 36.768,-4.465), con la misma consulta de Overpass que `geocodificar.mjs`. Se solapa unos 600 m con la caja de la ciudad. Sus vías sin nombre entran solo si quedan enteras fuera de esa caja.

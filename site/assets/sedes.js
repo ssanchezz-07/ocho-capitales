@@ -168,7 +168,9 @@
       if (ancho.matches || (e.pointerType === 'mouse' && e.button) || e.target.closest('a, input, .oc-iconbtn')) return;
       d = { id: e.pointerId, y: e.clientY, mov: false, ly: e.clientY, lt: performance.now(), v: 0, base: abierta() ? 0 : panel.offsetHeight - plegada() };
     });
-    asa.addEventListener('pointermove', function (e) {
+    // (con el ratón no hay captura implícita, como con el dedo: al salir de la cabecera los movimientos ya no le llegaban y la hoja no
+    // se podía arrastrar; por eso se escucha en la ventana)
+    window.addEventListener('pointermove', function (e) {
       if (!d || e.pointerId !== d.id) return;
       var dy = e.clientY - d.y;
       if (!d.mov) { if (Math.abs(dy) < 6) return; d.mov = true; try { asa.setPointerCapture(e.pointerId); } catch (er) { } sec.classList.add('is-arrastrando'); }
@@ -182,7 +184,7 @@
       var max = panel === hoja ? panel.offsetHeight - plegada() : panel.offsetHeight;
       alSoltar(e.clientY - x.y, max, x.v);
     };
-    asa.addEventListener('pointerup', fin); asa.addEventListener('pointercancel', fin);
+    window.addEventListener('pointerup', fin); window.addEventListener('pointercancel', fin);
   }
   arrastrable(tirador, hoja, function () { return estado === 'desplegada'; }, function (dy, max, v) {
     if (estado === 'plegada' && (dy < -max / 3 || v < -0.45)) ponerEstado('desplegada');

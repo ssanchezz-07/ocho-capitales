@@ -101,7 +101,8 @@ html:has(.oc-sd) .oc-cunao-btn, html:has(.oc-sd) .oc-citychip { display: none !i
 
 /* «Cómo leer el plano», detrás de la «i»: filas de letra 16. Va por encima de la atribución (40 px), que se ve siempre; si no
    cabe entre la barra y la hoja (letra grande, pantallas bajas), se desliza por dentro */
-.oc-sd-ley { position: absolute; z-index: 10; right: calc(max(12px, env(safe-area-inset-right)) + 58px); bottom: 40px; width: min(300px, calc(100% - 96px)); max-height: calc(100% - var(--sd-visible) - var(--sd-barra-b) - 52px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); translate: 0 calc(-1 * var(--sd-visible)); }
+/* (bottom 54px: a 375×667 la leyenda abierta llegaba al renglón de «© colaboradores de OpenStreetMap», que va justo encima de la hoja) */
+.oc-sd-ley { position: absolute; z-index: 10; right: calc(max(12px, env(safe-area-inset-right)) + 58px); bottom: 54px; width: min(300px, calc(100% - 96px)); max-height: calc(100% - var(--sd-visible) - var(--sd-barra-b) - 66px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); translate: 0 calc(-1 * var(--sd-visible)); }
 .oc-sd-ley[hidden] { display: none; }
 /* si junto a la columna no cabe entera (columna en dos por dos o en fila, o poco plano a la vista), es una tarjeta bajo la barra que
    puede tapar un momento la hoja y la columna: se cierra tocando fuera o con Escape */
