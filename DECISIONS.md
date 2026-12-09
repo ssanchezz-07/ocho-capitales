@@ -1,5 +1,12 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-09 · Las fuentes, solo en su apartado (regla de Pablo: «en la app ni página deben aparecer de dónde vienen las fuentes, solo en su apartado específico»)
+- **Fuera de las fichas:** el enlace de la fuente de cada banda del acompañamiento y el «fuente» de «Otras salidas». Estas fuentes pasan a «Fuentes de esta ficha» (porUrl, con las etiquetas «bandas» y «otras salidas»), así que no se pierde ninguna.
+- **Fuera de la agenda:** la línea «Fuente: medio», en la portada y en /calendario/. En el .ics, «Fuente: medio url» pasa a «Más información: url».
+- **Fuera del plano:** «Fuente: …» bajo el itinerario (se queda solo la nota de las horas estimadas) y el «(fuente)» del color del hábito, en «En la calle» y en el plano de sedes.
+- **Cuñao:** dice «según el programa publicado», «según el horario oficial», «según la web oficial de la hermandad» o «según lo publicado», sin nombrar el medio. Ya no tiene los botones «Fuente de la salida», «Fuente oficial» (hábito) ni «Fuente: …» (cortejos por jornada). Las pruebas B7-4, B7-5, B7-19 y B9-4 se adaptan a la regla.
+- **Se queda, porque lo exige la licencia:** la línea «Texto basado en Wikipedia (CC BY-SA 4.0)», que también exige la red de seguridad, y la atribución de OpenStreetMap en los planos. También se quedan los créditos de las fotos y el medio de cada noticia en Noticias, porque la noticia es suya.
+
 ## 2026-12-09 · Córdoba: las dos vísperas dibujadas; Málaga: Medinaceli en su carpa y Churriana en San Antonio Abad (respuestas de Pablo del 9-dic)
 - **Fuente de los recorridos:** El Relicario Cofrade 2026 (Fundación Cajasol), p. 11, una rejilla de media en media hora. Van por el método nuevo (`listas/cordoba.json`, con `rejilla: true`) y salen con 6/6 y 5/5 calles en orden, sin rectas ni retrocesos.
 - **Compasión, antes Sangre de El Higuerón:** 2,1 km por Avenida Principal, Gonzalo de Saavedra, Páez Valenzuela, Ferrocarril, Cantero Juan de Ochoa y Avenida Principal. «Puente» queda como marca sin situar, porque no es una calle. Hacía falta añadir las calles de El Higuerón a la caché: `callejero-extra-cordoba.mjs` tiene ahora esa caja y réplicas de Overpass. Hay dos correcciones con su fuente: la Avenida Principal de las 21:00 es la del norte, y la salida y la entrada van en el punto de la Avenida Principal frente a la iglesia. Sin ellas, GraphHopper daba rodeos de 7 a 14 km.

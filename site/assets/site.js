@@ -1089,7 +1089,7 @@
       if (hh) { L.push('DTSTART;TZID=Europe/Madrid:' + dia + 'T' + hh[0].padStart(2, '0') + hh[1] + '00', 'DTEND;TZID=Europe/Madrid:' + dia + 'T' + String(Math.min(23, +hh[0] + 1)).padStart(2, '0') + hh[1] + '00'); }
       else { var sig = new Date(Date.parse(e.f + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10).replace(/-/g, ''); L.push('DTSTART;VALUE=DATE:' + dia, 'DTEND;VALUE=DATE:' + sig); }
       L.push('SUMMARY:' + icsEsc(e.n), 'LOCATION:' + icsEsc(CITY_NAMES[e.c] || ''));
-      if (e.u) L.push('DESCRIPTION:' + icsEsc('Fuente: ' + e.m + ' ' + e.u));
+      if (e.u) L.push('DESCRIPTION:' + icsEsc('Más información: ' + e.u));
       L.push('END:VEVENT');
     });
     L.push('END:VCALENDAR');
@@ -1392,7 +1392,7 @@
       var title = e.u ? '<a href="' + esc(e.u) + '" target="_blank" rel="nofollow noopener noreferrer">' + esc(e.n) + '<span class="oc-sr"> (abre ' + esc(e.m) + ')</span></a>' : esc(e.n);
       var hora = e.hr ? '<span class="oc-ev-hora">' + esc(e.hr) + ' h</span>' : '';
       var herm = e.hn ? '<p class="oc-ev-note">Hermandad: <a href="' + esc(e.hu) + '">' + esc(e.hn) + '</a></p>' : '';
-      return '<li class="oc-ev"' + (e.c && COLS[e.c] ? ' style="--c:' + COLS[e.c] + '"' : '') + '><time class="oc-ev-date" datetime="' + e.f + '"><span>' + d.getUTCDate() + '</span>' + MESES_L[d.getUTCMonth()].slice(0, 3) + '</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-' + e.g + '">' + esc(TIPOS_AG[e.t] || e.t) + '</span>' + city + (e.v ? '<span class="oc-ev-ok">Confirmado</span>' : '') + hora + '</p><p class="oc-ev-title">' + title + '</p>' + herm + (e.o ? '<p class="oc-ev-note">' + esc(e.o) + '</p>' : '') + (e.m ? '<p class="oc-ev-note">Fuente: ' + esc(e.m) + '</p>' : '') + '<p class="oc-ev-note"><button class="oc-textbtn" type="button" data-ics="' + EVS.indexOf(e) + '">Añadir al calendario</button></p></div></li>';
+      return '<li class="oc-ev"' + (e.c && COLS[e.c] ? ' style="--c:' + COLS[e.c] + '"' : '') + '><time class="oc-ev-date" datetime="' + e.f + '"><span>' + d.getUTCDate() + '</span>' + MESES_L[d.getUTCMonth()].slice(0, 3) + '</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-' + e.g + '">' + esc(TIPOS_AG[e.t] || e.t) + '</span>' + city + (e.v ? '<span class="oc-ev-ok">Confirmado</span>' : '') + hora + '</p><p class="oc-ev-title">' + title + '</p>' + herm + (e.o ? '<p class="oc-ev-note">' + esc(e.o) + '</p>' : '') + '<p class="oc-ev-note"><button class="oc-textbtn" type="button" data-ics="' + EVS.indexOf(e) + '">Añadir al calendario</button></p></div></li>';
     };
     var renderList = function () {
       var r;

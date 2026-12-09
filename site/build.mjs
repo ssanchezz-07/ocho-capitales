@@ -643,7 +643,7 @@ function agendaItem(e) {
   const d = new Date(e.fecha + 'T12:00:00Z').getTime();
   const c = CAP[e.ciudad];
   const link = e.fuentes ? `<a href="${esc(e.fuentes[0].url)}" target="_blank" rel="nofollow noopener noreferrer">${esc(e.titulo)}<span class="oc-sr"> (abre ${esc(e.fuentes[0].medio)})</span></a>` : esc(e.titulo);
-  return `<li class="oc-ev" data-grupo="${GRUPO_DE[e.tipo]}" data-ciudad="${e.ciudad}" data-fecha="${e.fecha}"${c ? ` style="--c:${c.color}"` : ''}><time class="oc-ev-date" datetime="${e.fecha}"><span>${fmtDay(d, { day: 'numeric' })}</span>${fmtDay(d, { month: 'short' }).replace('.', '')}</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-${GRUPO_DE[e.tipo]}">${TIPOS[e.tipo]}</span>${c ? cityTag(e.ciudad) : '<span>Todas las capitales</span>'}${e.verificado ? '<span class="oc-ev-ok">Confirmado</span>' : ''}</p><p class="oc-ev-title">${link}</p>${e.nota ? `<p class="oc-ev-note">${esc(e.nota)}</p>` : ''}${e.fuentes ? `<p class="oc-ev-note">Fuente: ${e.fuentes.map((f) => esc(String(f.medio).charAt(0).toUpperCase() + String(f.medio).slice(1))).join(', ')}</p>` : ''}</div></li>`;
+  return `<li class="oc-ev" data-grupo="${GRUPO_DE[e.tipo]}" data-ciudad="${e.ciudad}" data-fecha="${e.fecha}"${c ? ` style="--c:${c.color}"` : ''}><time class="oc-ev-date" datetime="${e.fecha}"><span>${fmtDay(d, { day: 'numeric' })}</span>${fmtDay(d, { month: 'short' }).replace('.', '')}</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-${GRUPO_DE[e.tipo]}">${TIPOS[e.tipo]}</span>${c ? cityTag(e.ciudad) : '<span>Todas las capitales</span>'}${e.verificado ? '<span class="oc-ev-ok">Confirmado</span>' : ''}</p><p class="oc-ev-title">${link}</p>${e.nota ? `<p class="oc-ev-note">${esc(e.nota)}</p>` : ''}</div></li>`;
 }
 
 // ---------- maqueta común ----------
@@ -1151,6 +1151,8 @@ const letraMarcha = (slug) => (/[a-z]/.test(slug[0]) ? slug[0] : '0-9');
 const fuentesCapDe = (s) => FUENTES_FICHAS.capitales.get(s) || FUENTES_FICHAS.capitales.set(s, { capital: '', hermandades: [] }).get(s);
 const enlaceFuentes = (ruta, ancla) => `<p class="oc-fuentes-ficha"><a href="${u(ruta)}#${ancla}">Fuentes de esta ficha${icon('arrow')}</a></p>`;
 // Textos tomados de Wikipedia: su licencia pide citar la autoría a la vista, así que bajo la historia queda esta línea (Pablo, 4-nov)
+// Regla de Pablo (9-dic-2026): las fuentes no se nombran en las páginas, solo en su apartado. Esta línea se queda porque es
+// la atribución que exige la licencia CC BY-SA 4.0 del texto (como la de OpenStreetMap en los planos), y la red de seguridad la exige.
 const lineaWiki = (urls) => { const w = (urls || []).find((f) => /wikipedia\.org/.test(f)); return w ? `<p class="oc-wiki">Texto basado en <a href="${esc(w)}" target="_blank" rel="noopener">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>` : ''; };
 
 // Fuentes de la historia y de la cifra oficial de hermandades de la capital, con el formato de las fichas
@@ -1247,7 +1249,7 @@ function acompHtml(a, max = Infinity, h = null) {
     const nom = x.slug ? '<a href="' + u('banda/' + x.slug + '/') + '">' + esc(x.nombre) + '</a>' : esc(x.nombre);
     const loc = x.banda && x.localidad && x.localidad !== 'Málaga' ? ' <span class="oc-muted">(' + esc(x.localidad) + ')</span>' : '';
     const nota = [x.novedad ? 'novedad' : '', x.nota].filter(Boolean).join(', ');
-    const src = x.fuente ? ' <a class="oc-srclink" href="' + esc(x.fuente) + '" target="_blank" rel="noopener">' + esc(x.medio || 'fuente') + '</a>' : '';
+    const src = ''; // la fuente del acompañamiento va en «Fuentes de esta ficha», no aquí (regla de Pablo, 9-dic-2026)
     return nom + loc + (nota ? ' <span class="oc-muted">(' + esc(nota) + ')</span>' : '') + src;
   };
   const tabla = (pasos) => '<dl class="oc-acomp">' + pasos.map((p) => '<div><dt>' + esc(p.paso) + '</dt><dd>' + p.bandas.map(bandaLi).join('<br>') + '</dd></div>').join('') + '</dl>';
@@ -1318,6 +1320,9 @@ function pageHerm(h) {
   // «Pasos y cortejo» (tools/sources/pasos-cortejo.json): cada fuente con su etiqueta; si es la misma ficha oficial, se dice en su línea
   const pasosDeFicha = (h.paso_fuentes || []).includes(h.fuente_url);
   for (const f of h.paso_fuentes || []) if (f !== h.fuente_url) (porUrl.get(f) || porUrl.set(f, []).get(f)).push('pasos y cortejo');
+  // las otras salidas y las bandas ya no enlazan su fuente en la ficha: van aquí (regla de Pablo, 9-dic-2026)
+  for (const x of h.salidas || []) if (x.fuente && x.fuente !== h.fuente_url) { const l = porUrl.get(x.fuente) || porUrl.set(x.fuente, []).get(x.fuente); if (!l.includes('otras salidas')) l.push('otras salidas'); }
+  for (const p of [...((h.acompanamiento || {}).pasos || []), ...(((h.acompanamiento || {}).novedades2027 || {}).pasos || [])]) for (const b of p.bandas || []) if (b.fuente && b.fuente !== h.fuente_url && b.fuente !== (h.acompanamiento || {}).fuente) { const l = porUrl.get(b.fuente) || porUrl.set(b.fuente, []).get(b.fuente); if (!l.includes('bandas')) l.push('bandas'); }
   // Un mismo rótulo en las tres listas; un PDF (programa oficial, reglas…) se distingue de la web de su entidad (auditoría de Fichas, 10-nov)
   const rotuloFuente = (url) => (/wikipedia\.org/.test(url) ? 'Wikipedia (CC BY-SA 4.0)' : nombreWeb(url) + (/\.pdf($|[?#])/i.test(url) ? ' (documento PDF)' : ''));
   // si la fuente del hábito ya sale en otra línea (p. ej. el programa oficial de Córdoba, que da los pasos), se dice en esa línea
@@ -1370,7 +1375,7 @@ function pageHerm(h) {
     dato('is-sede', 'Sede', h.sede ? `<b class="fx-medio">${esc(h.sede)}</b><a class="oc-maplink" href="${mapLink(h.sede + ', ' + c.nombre)}" target="_blank" rel="noopener">${icon('pin')}Cómo llegar</a>` : ''),
     dato('is-fundacion', 'Fundación', h.fundacion ? (String(h.fundacion).length <= 12 ? `<b class="fx-grande">${esc(h.fundacion)}</b>` : `<b class="fx-medio">${esc(h.fundacion)}</b>`) : ''),
     dato('is-web', 'Web oficial', h.web ? `<a class="oc-break fx-web" href="${esc(h.web)}" target="_blank" rel="noopener">${esc(webTxt)}${icon('out')}</a>` : ''),
-    dato('is-otras', 'Otras salidas', (h.salidas || []).map((x) => `${esc(x.dia)}${x.hora ? ', ' + esc(x.hora) + ' h' : ''}: ${esc(x.titulares)}${x.nota ? ` <span class="oc-muted">${esc(x.nota)}</span>` : ''} <a href="${esc(x.fuente)}" target="_blank" rel="noopener">fuente</a>`).join('<br>')),
+    dato('is-otras', 'Otras salidas', (h.salidas || []).map((x) => `${esc(x.dia)}${x.hora ? ', ' + esc(x.hora) + ' h' : ''}: ${esc(x.titulares)}${x.nota ? ` <span class="oc-muted">${esc(x.nota)}</span>` : ''}`).join('<br>')),
   ].join('');
   const iniTit = (t) => inicialesM(String(t).split(',')[0].replace(/^((Nuestr[oa]|Santísim[oa]|Sagrad[oa]|Mar[ií]a|Padre|Señora?|Madre|Divin[oa])\s+)+/i, '').replace(/^(de|del|la|las|los|el)\s+/i, ''));
   const titCards = h.titulares.length ? `<ul class="fx-titulares">${h.titulares.map((t) => {
@@ -1913,7 +1918,7 @@ function pageCalendario() {
   const itemCal = (e) => {
     const d = new Date(e.f + 'T12:00:00Z'), city = e.c ? `<span class="oc-city" style="--c:${CAP[e.c] ? CAP[e.c].color : 'var(--primary)'}">${esc(CAP[e.c] ? CAP[e.c].nombre : e.c)}</span>` : '<span>Todas las capitales</span>';
     const title = e.u ? `<a href="${esc(e.u)}" target="_blank" rel="nofollow noopener noreferrer">${esc(e.n)}<span class="oc-sr"> (abre ${esc(e.m)})</span></a>` : esc(e.n);
-    return `<li class="oc-ev"${e.c && CAP[e.c] ? ` style="--c:${CAP[e.c].color}"` : ''}><time class="oc-ev-date" datetime="${e.f}"><span>${d.getUTCDate()}</span>${MES3[d.getUTCMonth()]}</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-${e.g}">${esc(TIPOS[e.t] || e.t)}</span>${city}${e.v ? '<span class="oc-ev-ok">Confirmado</span>' : ''}${e.hr ? `<span class="oc-ev-hora">${esc(e.hr)} h</span>` : ''}</p><p class="oc-ev-title">${title}</p>${e.hn ? `<p class="oc-ev-note">Hermandad: <a href="${esc(e.hu)}">${esc(e.hn)}</a></p>` : ''}${e.o ? `<p class="oc-ev-note">${esc(e.o)}</p>` : ''}${e.m ? `<p class="oc-ev-note">Fuente: ${esc(e.m)}</p>` : ''}<p class="oc-ev-note"><button class="oc-textbtn" type="button" data-ics="${EVD.indexOf(e)}">Añadir al calendario</button></p></div></li>`;
+    return `<li class="oc-ev"${e.c && CAP[e.c] ? ` style="--c:${CAP[e.c].color}"` : ''}><time class="oc-ev-date" datetime="${e.f}"><span>${d.getUTCDate()}</span>${MES3[d.getUTCMonth()]}</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-${e.g}">${esc(TIPOS[e.t] || e.t)}</span>${city}${e.v ? '<span class="oc-ev-ok">Confirmado</span>' : ''}${e.hr ? `<span class="oc-ev-hora">${esc(e.hr)} h</span>` : ''}</p><p class="oc-ev-title">${title}</p>${e.hn ? `<p class="oc-ev-note">Hermandad: <a href="${esc(e.hu)}">${esc(e.hn)}</a></p>` : ''}${e.o ? `<p class="oc-ev-note">${esc(e.o)}</p>` : ''}<p class="oc-ev-note"><button class="oc-textbtn" type="button" data-ics="${EVD.indexOf(e)}">Añadir al calendario</button></p></div></li>`;
   };
   const proximosH = EVD.filter((e) => e.f >= today).slice(0, 14).map(itemCal).join('');
   // el mes de hoy, también con el marcado de site.js (renderMonth): la rejilla vacía crecía al pintarla y empujaba la lista (CLS)

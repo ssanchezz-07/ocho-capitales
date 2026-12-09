@@ -401,9 +401,10 @@
     }
     // «según el programa de Canal Sur»; si la fuente no es un programa, entre comillas: «según "Horarios e itinerarios…"» (auditoría del 10-nov)
     // (Huelva, desde el 1-dic: «Horario oficial 2026 del Consejo…» → «según el horario oficial 2026 del Consejo…»)
-    const segun = (fu) => (!fu ? '' : /^Programa /.test(fu) ? 'según el ' + fu.replace(/^Programa/, 'programa') : /^Horario oficial /.test(fu) ? 'según el h' + fu.slice(1) : 'según «' + fu + '»');
+    // sin nombrar la fuente (regla de Pablo, 9-dic-2026): se dice de qué tipo es, no de quién
+    const segun = (fu) => (!fu ? '' : /^Horario oficial /.test(fu) ? 'según el horario oficial' : 'según el programa publicado');
     // lo mismo para las extraordinarias: «según la web oficial de la Archicofradía…»; un medio, tal cual: «según «Diario Sur»»
-    const segunEx = (fu) => (!fu ? '' : /^web oficial /i.test(fu) ? 'según la ' + fu.charAt(0).toLowerCase() + fu.slice(1) : 'según «' + fu + '»');
+    const segunEx = (fu) => (!fu ? '' : /^web oficial /i.test(fu) ? 'según la web oficial de la hermandad' : 'según lo publicado');
     const deItin = (h) => (h.rk === 'cruz de guía' ? 'cruz de guía' : coherente(h) ? h.rk : null);
     function lineaTiempo(h) {
       const r_ = h.r || [], l = [];
@@ -465,7 +466,7 @@
       const mismoDia = () => H.filter((x) => x.c === h.c && x.d === h.d).sort((a, b) => (a.o || 99) - (b.o || 99));
       switch (intent) {
         case 'habito': {
-          const ha = (CD.ha || {})[h.s] || ['', ''], fu = ha[1] ? ['Fuente oficial', ha[1]] : null;
+          const ha = (CD.ha || {})[h.s] || ['', ''], fu = null; // sin enlace a la fuente: va en la ficha (regla de Pablo, 9-dic-2026)
           if (ha[0]) { P(r, 'Hábito de los nazarenos ' + cabecera(h, 'de') + ':'); P(r, ha[0]); }
           else { P(r, 'Del hábito ' + cabecera(h, 'de') + ' no tengo la descripción oficial, y no me la voy a inventar.' + (fu ? ' Viene en la fuente oficial de la hermandad, que te dejo aquí.' : '') + ' Si la conoces, mándamela con su fuente.'); r.flojo = true; A(r, [fu, ['Ver la ficha', L.herm(h)], ['Sugerir', L.sugerir(e.raw || '', h)]]); break; }
           A(r, [['Ver la ficha', L.herm(h)], fu]); break;
@@ -527,7 +528,7 @@
           const exH = (D.ex || []).filter((x) => x[4] === h.s && x[0] >= hoyISO(0));
           exH.forEach((x) => P(r, 'Y no hace falta esperar: ' + cuandoEx(x[0]) + ' tiene ' + (/^salida extraordinaria\b/i.test(x[3]) ? 'salida extraordinaria' : '«' + x[3] + '»') + (x[1] ? ', a las ' + x[1] : '') + (x[5] ? ' desde ' + conArt(x[5]) : '') + (x[8] ? ', con la entrada a las ' + x[8] : '') + (x[10] ? ', ' + segunEx(x[10]) : '') + '.'));
           // la fuente, que se pueda abrir (va después de los enlaces de la ficha: no quita sitio a «Verla en la calle»)
-          A(r, exH.map((x) => ['Verla en la calle', L.extra(x[2], x[9])]).concat(enlacesHerm(h, true), exH.filter((x) => x[6]).slice(0, 1).map((x) => ['Fuente de la salida', x[6]]))); break;
+          A(r, exH.map((x) => ['Verla en la calle', L.extra(x[2], x[9])]).concat(enlacesHerm(h, true))); break;
         }
         case 'sede': {
           P(r, h.se ? 'La sede ' + cabecera(h, 'de') + ' es ' + conArt(h.se) + '. De allí ' + V(h, 'sale ', 'salen ') + art(h.d) + (sal ? ' ' + sal : '') + '.' : 'No tengo apuntada la sede ' + cabecera(h, 'de') + '.');
@@ -935,7 +936,7 @@
       const por = ORDEN.map((d) => [d, hs.filter((h) => h.d === d).length]).filter((x) => x[1]);
       P(r, 'Cortejos por jornada, según las fichas del portal:');
       LI(r, por.map((x) => ({ x: x[0], sub: String(x[1]) })));
-      A(r, [['Semana Santa de ' + nombreCiudad(c), L.capital(c)], ci && ci[5] ? ['Fuente: ' + ci[4], ci[5]] : null]);
+      A(r, [['Semana Santa de ' + nombreCiudad(c), L.capital(c)]]);
       C(r, ['¿Qué sale el Domingo de Ramos en ' + nombreCiudad(c) + '?', 'Noticias de ' + nombreCiudad(c)]);
       return cerrar(r);
     }
