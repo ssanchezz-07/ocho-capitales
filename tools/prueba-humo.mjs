@@ -83,7 +83,12 @@ try {
     const pregunta = async (q) => {
       const n0 = await p.evaluate(() => document.querySelectorAll('.oc-cunao-msg.is-cunao').length);
       await p.fill('[data-cunao-q]', q); await p.press('[data-cunao-q]', 'Enter');
-      await p.waitForFunction((n) => { const l = document.querySelectorAll('.oc-cunao-msg.is-cunao:not(.is-pensando)'); return l.length > n && !document.querySelector('.oc-cunao-msg.is-pensando'); }, n0, { timeout: 15000 });
+      // se mira cada 200 ms, como en Marchas: con algunas versiones de Playwright, waitForFunction choca con la CSP de la web
+      const t0 = Date.now(); let listo = false;
+      while (!listo) {
+        listo = await p.evaluate((n) => { const l = document.querySelectorAll('.oc-cunao-msg.is-cunao:not(.is-pensando)'); return l.length > n && !document.querySelector('.oc-cunao-msg.is-pensando'); }, n0);
+        if (!listo) { if (Date.now() - t0 > 15000) throw new Error('erCuñao no contesta en 15 s'); await p.waitForTimeout(200); }
+      }
       return p.evaluate(() => [...document.querySelectorAll('.oc-cunao-msg.is-cunao')].pop().querySelector('p').textContent);
     };
     try {

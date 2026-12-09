@@ -429,7 +429,7 @@ const FUERA = {};
 // Testigos de los barrios añadidos a la caché (un elemento de cada recuadro de callejero-extra-<ciudad>.mjs): la parroquia de
 // Bellavista, al sur, y la calle Alberchigo de Torreblanca, al este. Huelva (1-dic): de las vías sin nombre de callejero-extra-huelva.mjs,
 // la rotonda de la Avenida de la Cinta con la Carretera de La Cinta y un paseo de la explanada del templo de El Perdón.
-const TESTIGOS = { sevilla: ['way/339700035', 'way/43796957'], huelva: ['way/336130419', 'way/895188833'] };
+const TESTIGOS = { sevilla: ['way/339700035', 'way/43796957'], huelva: ['way/336130419', 'way/895188833'], malaga: ['way/703306764'] };
 // La Sed (Sevilla): su primera calle, «Hospital San Juan de Dios», salía partida en dos renglones y casaba con una calle de San Juan
 // del centro. Desde el 25-nov, unir.mjs une los dos renglones y casa con la calle San Juan de Dios de Nervión, junto al hospital. Desde
 // el 26-nov tiene sede con fuente (rutas/sedes-sevilla-correcciones.json: Parroquia de la Concepción, way 72800137), como Los

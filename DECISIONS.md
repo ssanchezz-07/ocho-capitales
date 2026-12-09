@@ -1,5 +1,19 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-09 · Málaga: Dolores del Puerto de la Torre ya se dibuja, y Desamparados, sin sus dos rodeos (encargo del coordinador: «descarga las calles del Puerto de la Torre de OpenStreetMap y dibuja esa víspera», rama `claude/project-thread-11kk4k`, sobre `claude/project-thread-o1xk5z`)
+- **Nuevo `tools/itinerarios/callejero-extra-malaga.mjs`**, como el de Sevilla y el de Huelva. Añade a `cache/osm-malaga.json`:
+  - El recuadro del Puerto de la Torre (36.733,-4.522 a 36.768,-4.465), con la misma consulta de Overpass que `geocodificar.mjs`. Se solapa unos 600 m con la caja de la ciudad. Sus vías sin nombre entran solo si quedan enteras fuera de esa caja.
+  - Quince vías sueltas sin nombre de la barriada de Santa María Goretti: tres rotondas, once calzadas y un paso de peatones en Alozaina.
+  - Overpass del 9-dic. El script reintenta con dos espejos (kumi.systems y mail.ru) si overpass-api.de está saturado, como pasó hoy.
+  - `geocodificar.mjs` tiene un testigo nuevo, `TESTIGOS.malaga` (la parroquia, way 703306764): sin él, avisa y no escribe Málaga.
+- **Dolores del Puerto de la Torre:** con el itinerario del comunicado del Ayuntamiento (27-mar-2026), sale y entra en su parroquia de Lope de Rueda 66. Son 1,8 km y no hay ningún tramo en recta ni ningún rodeo.
+  - Quedan estimados la «Plaza de la Iglesia» y «Escritor Enrique Castillo», que no están en OSM con ese nombre.
+- **Desamparados:** se van los dos rodeos (681 m para 144 al salir, por Antonio de Bobadilla, y 543 m para 181 en Alozaina).
+  - En la caché faltaba la rotonda sin nombre que une Bobadilla con Corregidor Francisco de Molina. Los dos trozos de Alozaina solo los une un paso de peatones.
+  - Probado antes de quedarme con estas quince: con todas las aceras y pasos de la barriada salía un rodeo nuevo de 548 m entre Ortega y Gasset y Juan Gris, y con solo las rotondas, otro de 1.007 m en Molina.
+- **Comprobado:** se regeneró Málaga entera con la caché antigua y con la nueva. Solo cambian estas dos hermandades, y en `recorridos/malaga.json` solo entran ellas. En toda Málaga hay un tramo en recta menos (de 51 a 50) y nueve puntos sin situar menos (de 29 a 20, los del Puerto de la Torre).
+- **Churriana no se añade:** Dolores de Churriana no tiene itinerario con fuente aceptada, y Pablo decidió el 7-dic dejar sus horas de prensa hasta que aparezca una.
+
 ## 2026-12-07 · Jaén: El Cautivo y La Buena Muerte, con sus dos columnas separadas, copiadas celda a celda de la p. 28 del programa «Nazareno» (encargo: «revisa las rejillas de La Buena Muerte y El Cautivo de Jaén, que parecían juntar dos columnas»; rama `claude/project-thread-o1xk5z`)
 
 - **Fuente:** JAEN 26.pdf (Canal Sur Radio), p. 28, Miércoles Santo, la misma de antes. Página renderizada a 400 ppp y copiada a `A_MANO` de `unir.mjs`, como El Huerto, Los Estudiantes, Divino Maestro, La Estrella y La Clemencia.
