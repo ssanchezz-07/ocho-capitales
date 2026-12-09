@@ -1294,6 +1294,24 @@
    "motivo": "coinciden «nuestro padre jesus abuelo» y «Jaén»",
    "cache": "nuestro-padre-jesus-el-abuelo-jaen-RmlsZTpOdWVzdHJvIFBhZHJl.jpg",
    "aprobada": true
+  },
+  "traslado-al-sepulcro-pro-hermandad-cordoba": {
+   "titulo": "File:Traslado al Sepulcro Córdoba.jpg",
+   "w": 3024,
+   "h": 4032,
+   "mime": "image/jpeg",
+   "licencia": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "autor": "FedeAlvrz01",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Traslado_al_Sepulcro_C%C3%B3rdoba.jpg",
+   "motivo": "procesión del Traslado al Sepulcro de Córdoba, 1-abr-2023 (Sábado de Pasión); revisada a ojo el 9-dic-2026",
+   "recorte": [
+    0.1,
+    0.38,
+    0.8,
+    0.5
+   ],
+   "aprobada": true
   }
  },
  "capitales": {

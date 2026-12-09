@@ -2841,6 +2841,26 @@
    "licencia": "CC BY 2.0",
    "licurl": "https://creativecommons.org/licenses/by/2.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:Hermandad_Calvario.jpg"
+  },
+  "traslado-al-sepulcro-pro-hermandad-cordoba": {
+   "w": 960,
+   "h": 800,
+   "widths": [
+    160,
+    480,
+    960
+   ],
+   "escudo": false,
+   "autor": "FedeAlvrz01",
+   "licencia": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Traslado_al_Sepulcro_C%C3%B3rdoba.jpg",
+   "recorte": [
+    0.1,
+    0.38,
+    0.8,
+    0.5
+   ]
   }
  },
  "capitales": {
