@@ -187,5 +187,23 @@
    "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Granada 2026 (GRANADA 26.pdf), p. 21: «ROSARIO · Iglesia de Santo Domingo (Realejo)». La ficha dice «Santa Isabel la Real / Santo Domingo»; la Federación (https://hermandadesdegranada.com/la-muy-antigua-real-e-ilustre-hermandad-de-nuestro-padre-jesus-de-las-tres-caidas-y-nuestra-senora-del-rosario-en-sus-misterios-dolorosos/) venera a la Virgen en Santa Escolástica (Santo Domingo), en el Realejo",
    "fuente_coordenadas": "OpenStreetMap way 155265056: centro del edificio"
   }
+ },
+ "la-concha-granada": {
+  "templo": {
+   "nombre": "Monasterio de la Concepción (Albaicín)",
+   "lat": 37.1790527,
+   "lon": -3.5927746,
+   "fuente": "Ficha de la Federación: https://hermandadesdegranada.com/hermandad-de-penitencia-de-nuestro-padre-jesus-del-amor-y-la-entrega-y-maria-santisima-de-la-concepcion/ (sede: Monasterio de la Concepción); comprobado en Google Maps (Placeta de la Concepción, Albaicín), 9-dic-2026",
+   "fuente_coordenadas": "Catastro, parcela 7551207VG4175B (Placeta de la Concepción 2, uso religioso, 5.606 m²): centro de la parcela. En OSM el monasterio no tiene nombre"
+  }
+ },
+ "la-lanzada-granada": {
+  "templo": {
+   "nombre": "Parroquia de Nuestra Señora de los Dolores (Zaidín)",
+   "lat": 37.1619474,
+   "lon": -3.6028182,
+   "fuente": "Ficha de la Federación: https://hermandadesdegranada.com/venerable-y-fervorosa-hermandad-del-santisimo-sacramento-y-cofradia-de-nazarenos-de-nuestro-senor-jesucristo-en-su-sagrada-lanzada-y-maria-santisima-de-la-caridad/ (sede: Parroquia de Nuestra Señora de los Dolores); comprobado en Google Maps (Avenida Fernando de los Ríos s/n, Zaidín), 9-dic-2026",
+   "fuente_coordenadas": "Catastro: el templo es el local 0131KM (uso religioso, 691 m², Avenida Fernando de los Ríos 11) del edificio 6632001VG4163B; centro de esa parcela, que comparte con las viviendas del bloque. En OSM no tiene nombre"
+  }
  }
 }

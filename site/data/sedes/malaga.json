@@ -1,8 +1,8 @@
 {
  "capital": "malaga",
  "nombre": "Málaga",
- "actualizado": "2026-12-07",
- "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
+ "actualizado": "2026-12-09",
+ "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas, punto?, punto_entrada?, salida_por?, entrada_por?} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «salida» {anio, nombre, lat, lon, osm, punto?, punto_entrada?, salida_por?, entrada_por?, fuente, motivo} (punto y lo demás, como en «templo»: los usa geocodificar.mjs para el dibujo, no el plano): el templo del que salió la cofradía ese año, si no fue su sede (el plano de ese año sale y entra ahí; el de fuera de temporada sigue en la sede); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "pollinica-malaga": {
    "nombre": "Pollinica",
@@ -408,17 +408,20 @@
   },
   "salesianos-malaga": {
    "nombre": "Salesianos",
-   "templo": null,
+   "templo": {
+    "nombre": "Santuario de María Auxiliadora (Segalerva)",
+    "lat": 36.7312047,
+    "lon": -4.4223209,
+    "fuente": "https://agrupaciondecofradias.com/hermandades/salesianos/ (sede: Santuario de María Auxiliadora); comprobado en Google Maps (Calle Eduardo Domínguez Ávila 13), 9-dic-2026",
+    "fuente_coordenadas": "Catastro, parcela 3161101UF7636S (Calle Eduardo Domínguez Ávila 13, 10.828 m², colegio y santuario salesianos): centro de la parcela, aproximado; el santuario está dentro"
+   },
    "casa_hermandad": {
     "dir": "Calle Eduardo Domínguez Ávila 28, Málaga",
     "lat": 36.7299685,
     "lon": -4.4213861,
     "fuente": "https://agrupaciondecofradias.com/itinerario-3-capuchinos-molinillo-4o-hito-casa-hermandad-de-salesianos/",
     "fuente_coordenadas": "Nominatim (dirección), aproximado"
-   },
-   "falta": [
-    "templo «Santuario de María Auxiliadora»: ningún edificio de OSM con ese nombre"
-   ]
+   }
   },
   "fusionadas-malaga": {
    "nombre": "Fusionadas",
@@ -704,7 +707,7 @@
   "amor-malaga": {
    "nombre": "Amor",
    "templo": {
-    "nombre": "Basílica de Santa María de la Victoria",
+    "nombre": "Basílica y Real Santuario de Santa María de la Victoria",
     "lat": 36.7291463,
     "lon": -4.4130506,
     "osm": "way/243047263",
@@ -867,11 +870,16 @@
   },
   "medinaceli-martiricos-malaga": {
    "nombre": "Medinaceli (Martiricos)",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "la sede de la ficha («Calle Poeta Bernardo de la Torre (Martiricos / La Roca)») no es un templo: falta situarla con fuente"
-   ]
+   "templo": {
+    "nombre": "Parroquia de Santo Tomás de Aquino",
+    "lat": 36.7284566,
+    "lon": -4.4292188,
+    "osm": "way/468749028",
+    "nombre_osm": "Ermita de Santo Tomás de Aquino",
+    "fuente": "https://malagaguia.com/agenda/viernes-de-dolores-2026-horarios-traslados-procesiones-no-agrupadas/",
+    "fuente_coordenadas": "OpenStreetMap way 468749028"
+   },
+   "casa_hermandad": null
   },
   "dolores-del-puerto-de-la-torre-malaga": {
    "nombre": "Dolores del Puerto de la Torre",

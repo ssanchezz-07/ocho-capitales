@@ -145,5 +145,14 @@
  "verdad-y-sagrario-malaga": {
   "templo": null,
   "motivo_templo": "sin templo con fuente aceptada: la ficha da «Carranque (calle Virgen del Rocío)» y el comunicado de Movilidad del Ayuntamiento de Málaga del 27-mar-2026 (https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179173/COMUNICADO.pdf) solo dice que la procesión empieza y acaba en Virgen del Rocío; no se sitúa a ojo (7-dic-2026)"
+ },
+ "salesianos-malaga": {
+  "templo": {
+   "nombre": "Santuario de María Auxiliadora (Segalerva)",
+   "lat": 36.7312047,
+   "lon": -4.4223209,
+   "fuente": "https://agrupaciondecofradias.com/hermandades/salesianos/ (sede: Santuario de María Auxiliadora); comprobado en Google Maps (Calle Eduardo Domínguez Ávila 13), 9-dic-2026",
+   "fuente_coordenadas": "Catastro, parcela 3161101UF7636S (Calle Eduardo Domínguez Ávila 13, 10.828 m², colegio y santuario salesianos): centro de la parcela, aproximado; el santuario está dentro"
+  }
  }
 }

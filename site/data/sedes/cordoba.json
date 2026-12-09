@@ -1,8 +1,8 @@
 {
  "capital": "cordoba",
  "nombre": "Córdoba",
- "actualizado": "2026-12-07",
- "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
+ "actualizado": "2026-12-09",
+ "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas, punto?, punto_entrada?, salida_por?, entrada_por?} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «salida» {anio, nombre, lat, lon, osm, punto?, punto_entrada?, salida_por?, entrada_por?, fuente, motivo} (punto y lo demás, como en «templo»: los usa geocodificar.mjs para el dibujo, no el plano): el templo del que salió la cofradía ese año, si no fue su sede (el plano de ese año sale y entra ahí; el de fuera de temporada sigue en la sede); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "entrada-triunfal-cordoba": {
    "nombre": "Entrada Triunfal",
@@ -46,7 +46,7 @@
   "el-rescatado-cordoba": {
    "nombre": "El Rescatado",
    "templo": {
-    "nombre": "Iglesia de Nuestra Señora de Gracia y San Eulogio",
+    "nombre": "Parroquia de Nuestra Señora de Gracia y San Eulogio",
     "lat": 37.8911003,
     "lon": -4.7657455,
     "osm": "way/97672976",
@@ -98,7 +98,7 @@
   "la-merced-cordoba": {
    "nombre": "La Merced",
    "templo": {
-    "nombre": "Iglesia de San Antonio de Padua",
+    "nombre": "Parroquia de San Antonio de Padua",
     "lat": 37.8966654,
     "lon": -4.7672113,
     "osm": "way/96794207",
@@ -382,7 +382,7 @@
   "cristo-de-gracia-el-esparraguero-cordoba": {
    "nombre": "Cristo de Gracia («El Esparraguero»)",
    "templo": {
-    "nombre": "Parroquia de Gracia",
+    "nombre": "Parroquia de Nuestra Señora de Gracia y San Eulogio",
     "lat": 37.8911003,
     "lon": -4.7657455,
     "osm": "way/97672976",
@@ -527,7 +527,7 @@
     "osm": "way/565860372",
     "nombre_osm": "Parroquia de Nuestra Señora de Los Ángeles",
     "fuente": "https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-los-dolores-de-alcolea/",
-    "fuente_coordenadas": "OpenStreetMap way 565860372"
+    "fuente_coordenadas": "OpenStreetMap way 565860372 (Alcolea). Fijado a mano el 9-dic-2026: Alcolea queda fuera del callejero de OSM en caché de este equipo y sedes.mjs ya no lo casaba por el nombre"
    },
    "casa_hermandad": {
     "dir": "Calle Cabo Carmona Chamizo 57, Alcolea",
@@ -551,19 +551,26 @@
   },
   "la-sangre-de-el-higueron-cordoba": {
    "nombre": "La Sangre de El Higuerón",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "la sede de la ficha («El Higuerón») no es un templo: falta situarla con fuente"
-   ]
+   "templo": {
+    "nombre": "Parroquia de San Isidro Labrador (El Higuerón)",
+    "lat": 37.86472,
+    "lon": -4.851286,
+    "osm": "way/1076000518",
+    "fuente": "El Relicario Cofrade 2026, Fundación Cajasol (https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf), p. 12: «Iglesia de San Isidro Labrador (El Higuerón)», fundación 2000, «Corona original de Cristo de la Sangre»; comprobado en Google Maps, 9-dic-2026",
+    "fuente_coordenadas": "OpenStreetMap way 1076000518 (lugar de culto católico sin nombre, Avenida Principal, El Higuerón): media de sus vértices. El Catastro da esa parcela (7226901UG3972N, Avenida Principal 4) como de uso religioso"
+   },
+   "casa_hermandad": null
   },
   "traslado-al-sepulcro-pro-hermandad-cordoba": {
    "nombre": "Traslado al Sepulcro (pro-hermandad)",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "la sede de la ficha («Colonia de la Paz») no es un templo: falta situarla con fuente"
-   ]
+   "templo": {
+    "nombre": "Parroquia de Nuestra Señora de Consolación",
+    "lat": 37.8896905,
+    "lon": -4.7957469,
+    "fuente": "Web de la pro-hermandad (https://trasladoalsepulcro.org: «Parroquia de Nuestra Señora de Consolación. Córdoba») y El Relicario Cofrade 2026, Fundación Cajasol (https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf), p. 13; comprobado en Google Maps (Calle Historiador Dozy 20), 9-dic-2026",
+    "fuente_coordenadas": "Catastro, parcela 2153702UG4925S («Parroquia Ntr. Consolación», Calle Historiador Dozy): centro de la parcela"
+   },
+   "casa_hermandad": null
   }
  }
 }

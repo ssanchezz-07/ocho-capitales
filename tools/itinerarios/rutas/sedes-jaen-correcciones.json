@@ -55,5 +55,14 @@
    "fuente": "https://web.archive.org/web/20251216121907/https://cofradiasjaen.org/ntro-padre-jesus/ · «Sede canónica: Iglesia de San José de los Descalzos y Santuario de Nuestro Padre Jesús»; en OSM el edificio se llama «Camarín de Jesús» y lleva también «name_1=Iglesia de San José» (wikidata Q5786084)",
    "fuente_coordenadas": "OpenStreetMap way 235662334: centro del edificio"
   }
+ },
+ "el-cautivo-jaen": {
+  "templo": {
+   "nombre": "Parroquia de Santa Isabel de Portugal",
+   "lat": 37.7763448,
+   "lon": -3.8017508,
+   "fuente": "https://web.archive.org/web/20260124045858/https://cofradiasjaen.org/cautivo/ (sede: Parroquia de Santa Isabel de Portugal); comprobado en Google Maps (Plaza Santa Isabel), 9-dic-2026",
+   "fuente_coordenadas": "Catastro, parcela 9515102VG2891N (Plaza Santa Isabel 15, uso religioso, 629 m²): centro de la parcela"
+  }
  }
 }

@@ -1,7 +1,7 @@
 {
  "capital": "jaen",
  "nombre": "Jaén",
- "actualizado": "2026-12-07",
+ "actualizado": "2026-12-09",
  "_leeme": "Sedes de cada hermandad para el plano. Por hermandad (clave = slug del portal): «templo» {nombre, lat, lon, osm, fuente, fuente_coordenadas, punto?, punto_entrada?, salida_por?, entrada_por?} y «casa_hermandad» {dir, lat, lon, osm?, fuente, fuente_coordenadas} si es otro edificio (null si no hay o no tiene fuente); «salida» {anio, nombre, lat, lon, osm, punto?, punto_entrada?, salida_por?, entrada_por?, fuente, motivo} (punto y lo demás, como en «templo»: los usa geocodificar.mjs para el dibujo, no el plano): el templo del que salió la cofradía ese año, si no fue su sede (el plano de ese año sale y entra ahí; el de fuera de temporada sigue en la sede); «falta»: lo que no se ha podido situar con fuente. lat/lon: el templo, en el centro de su edificio en OpenStreetMap; la casa hermandad, en su puerta (nodo entrance de OSM con esa dirección) o en el punto que dé la fuente. Generado con tools/itinerarios/rutas/sedes.mjs. Mapas: © colaboradores de OpenStreetMap (ODbL).",
  "hermandades": {
   "la-borriquilla-jaen": {
@@ -152,11 +152,14 @@
   },
   "el-cautivo-jaen": {
    "nombre": "El Cautivo",
-   "templo": null,
-   "casa_hermandad": null,
-   "falta": [
-    "templo «Parroquia de Santa Isabel de Portugal»: ningún edificio de OSM con ese nombre"
-   ]
+   "templo": {
+    "nombre": "Parroquia de Santa Isabel de Portugal",
+    "lat": 37.7763448,
+    "lon": -3.8017508,
+    "fuente": "https://web.archive.org/web/20260124045858/https://cofradiasjaen.org/cautivo/ (sede: Parroquia de Santa Isabel de Portugal); comprobado en Google Maps (Plaza Santa Isabel), 9-dic-2026",
+    "fuente_coordenadas": "Catastro, parcela 9515102VG2891N (Plaza Santa Isabel 15, uso religioso, 629 m²): centro de la parcela"
+   },
+   "casa_hermandad": null
   },
   "el-perdon-jaen": {
    "nombre": "El Perdón",
