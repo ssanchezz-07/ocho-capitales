@@ -1315,7 +1315,7 @@
   },
   "dolores-del-puente-malaga": {
    "web_oficial": {
-    "url": "http://www.doloresdelpuente.com",
+    "url": "https://doloresdelpuente.es/",
     "fuente": "https://agrupaciondecofradias.com/hermandades/dolores-del-puente/"
    }
   },
@@ -1357,7 +1357,7 @@
   },
   "humillacion-y-estrella-malaga": {
    "web_oficial": {
-    "url": "http://www.humillacionyestrella.org",
+    "url": "https://humillacionyestrella.es/",
     "fuente": "https://agrupaciondecofradias.com/hermandades/estrella/"
    }
   },
@@ -1442,7 +1442,7 @@
   },
   "mena-malaga": {
    "web_oficial": {
-    "url": "http://www.cofradiamena.com",
+    "url": "https://www.cofradiamena.es/",
     "fuente": "https://agrupaciondecofradias.com/hermandades/mena/"
    }
   },
@@ -1460,7 +1460,7 @@
   },
   "esperanza-malaga": {
    "web_oficial": {
-    "url": "http://www.pasoyesperanza.es",
+    "url": "https://pasoyesperanza.es/",
     "fuente": "https://agrupaciondecofradias.com/hermandades/esperanza/"
    }
   },
@@ -1490,7 +1490,7 @@
   },
   "traslado-malaga": {
    "web_oficial": {
-    "url": "http://www.trasladoysoledad.com",
+    "url": "https://trasladoysoledad.es/",
     "fuente": "https://agrupaciondecofradias.com/hermandades/santo-traslado/"
    }
   },
@@ -2358,7 +2358,7 @@
   },
   "santo-entierro-cadiz": {
    "web_oficial": {
-    "url": "http://cofradiasoledaddecadiz.es",
+    "url": "https://cofradiasoledadcadiz.es/",
     "fuente": "https://consejocofradiascadiz.es/soledad/"
    },
    "relleno": {

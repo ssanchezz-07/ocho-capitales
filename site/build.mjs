@@ -1148,6 +1148,8 @@ function byDay(list) {
 // tools/comprobar-fuentes-fichas.mjs para la publicación si un enlace falta, no lleva a un apartado o el apartado está vacío.
 const FUENTES_FICHAS = { capitales: new Map(), marchas: new Map(), imagineros: [], bandas: [] };
 const letraMarcha = (slug) => (/[a-z]/.test(slug[0]) ? slug[0] : '0-9');
+// Fuente de los recorridos de «En la calle» de cada capital: va en su página de fuentes, no en el plano (Pablo, 9-dic-2026)
+const FUENTE_CALLE = new Map();
 const fuentesCapDe = (s) => FUENTES_FICHAS.capitales.get(s) || FUENTES_FICHAS.capitales.set(s, { capital: '', hermandades: [] }).get(s);
 const enlaceFuentes = (ruta, ancla) => `<p class="oc-fuentes-ficha"><a href="${u(ruta)}#${ancla}">Fuentes de esta ficha${icon('arrow')}</a></p>`;
 // Textos tomados de Wikipedia: su licencia pide citar la autoría a la vista, así que bajo la historia queda esta línea (Pablo, 4-nov)
@@ -2176,7 +2178,8 @@ ${buscaFuentes()}
 <div class="oc-fuentes-pag">${cuerpo}</div>
 <p class="oc-note"><a href="${u('acerca/#fichas')}">Cómo se eligen las fuentes</a></p>`, path: ruta, crumbs: [['Portada', u()], ['Fuentes y metodología', u('acerca/')], [miga, '']] }));
   for (const c of D.capitales) {
-    const F = FUENTES_FICHAS.capitales.get(c.slug); if (!F) continue;
+    const F0 = FUENTES_FICHAS.capitales.get(c.slug); if (!F0) continue;
+    const F = { ...F0, capital: (F0.capital || '') + (FUENTE_CALLE.get(c.slug) || '') };
     const dias = byDay(F.hermandades);
     pagF({ ruta: `acerca/fuentes/${c.slug}/`, titulo: 'Fuentes de la Semana Santa de ' + c.nombre, miga: c.nombre,
       desc: `De dónde sale cada dato de la Semana Santa de ${c.nombre} y de sus hermandades en ${BRAND}, con el enlace a cada fuente.`,
@@ -2737,6 +2740,12 @@ ${ex.extras.length ? `<template data-sd-plantilla="ex">${ex.body}</template>` : 
 }
 function pageCalle(c) {
   const datos = datosCalle(c); if (!datos) return;
+  {
+    const f = String(datos.fuente || ''); const re = /https?:\/\/[^\s·]+/g; const urls = f.match(re) || [];
+    const resto = f.replace(re, '').replace(/^[\s·]+|[\s·]+$/g, '').replace(/^\((.*)\)$/, '$1').trim();
+    const que = 'recorridos y horas de «En la calle»' + (resto && urls.length ? ' (' + esc(resto) + ')' : '');
+    FUENTE_CALLE.set(c.slug, urls.length ? `<ul class="oc-fuentes">${urls.map((x) => `<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(nombreWeb(x))}</a><span>${que}</span></li>`).join('')}</ul>` : f ? `<ul class="oc-fuentes"><li>${esc(f)}<span>${que}</span></li></ul>` : '');
+  }
   CALLE_APP.set(c.slug, datos);
   fs.mkdirSync(path.join(DIST, 'data', 'calle'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'data', 'calle', c.slug + '.json'), JSON.stringify(datos));
@@ -2784,7 +2793,7 @@ function pageCalle(c) {
   </section>
   <div class="oc-sheet oc-calle-ficha" hidden data-ficha><div class="oc-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="calle-ficha-t"><div class="oc-sheet-head"><p class="oc-sheet-title" id="calle-ficha-t" data-ficha-titulo></p><button class="oc-iconbtn" type="button" data-ficha-cerrar aria-label="Cerrar">${icon('x')}</button></div><div data-ficha-cuerpo></div></div></div>
 </section>
-<p class="oc-note"${FUERA ? ' hidden' : ''}>Recorridos del último itinerario publicado (${datos.anio}: ${/^https?:\/\//.test(datos.fuente || '') ? `<a href="${esc(datos.fuente)}" target="_blank" rel="noopener nofollow">documento de la fuente</a>` : esc(datos.fuente)}). La posición es una <strong>estimación</strong> a partir de las horas de paso: el cortejo puede ir adelantado o retrasado. Cuando se publiquen los itinerarios de ${anio}, se actualizarán.</p>
+<p class="oc-note"${FUERA ? ' hidden' : ''}>Recorridos del último itinerario publicado (${datos.anio}). La posición es una <strong>estimación</strong> a partir de las horas de paso: el cortejo puede ir adelantado o retrasado. Cuando se publiquen los itinerarios de ${anio}, se actualizarán.</p>
 <noscript><p class="oc-note">El mapa necesita JavaScript. Consulta los horarios en la página de <a href="${capHref(c)}">la Semana Santa de ${esc(c.nombre)}</a>.</p></noscript>`;
     return { extras, body };
   };
