@@ -1371,7 +1371,7 @@ function pageHerm(h) {
   const diaHref = u('semana-santa/' + c.slug + '/#' + slugify(h.dia));
   const dato = (cls, etq, inner) => (inner ? `<div class="fx-dato ${cls}"><dt>${etq}</dt><dd>${inner}</dd></div>` : '');
   const datos = [
-    dato('is-salida', 'Salida', h.hora ? `<b class="fx-grande">${esc(fmtHora(h.hora))}</b><span><a href="${diaHref}">${esc(h.dia)}</a>${orden ? ' · ' + orden + ' del día' : ''} · 2026</span>` : `<b class="fx-medio"><a href="${diaHref}">${esc(h.dia)}</a></b>${orden ? `<span>${orden} del día</span>` : ''}`),
+    dato('is-salida', 'Salida', h.hora ? `<b class="fx-grande">${esc(fmtHora(h.hora))}</b><span><a href="${diaHref}">${esc(h.dia)}</a>${orden ? ' · ' + orden + ' del día' : ''} · horario de 2026</span>` : `<b class="fx-medio"><a href="${diaHref}">${esc(h.dia)}</a></b>${orden ? `<span>${orden} del día</span>` : ''}`),
     dato('is-sede', 'Sede', h.sede ? `<b class="fx-medio">${esc(h.sede)}</b><a class="oc-maplink" href="${mapLink(h.sede + ', ' + c.nombre)}" target="_blank" rel="noopener">${icon('pin')}Cómo llegar</a>` : ''),
     dato('is-fundacion', 'Fundación', h.fundacion ? (String(h.fundacion).length <= 12 ? `<b class="fx-grande">${esc(h.fundacion)}</b>` : `<b class="fx-medio">${esc(h.fundacion)}</b>`) : ''),
     dato('is-web', 'Web oficial', h.web ? `<a class="oc-break fx-web" href="${esc(h.web)}" target="_blank" rel="noopener">${esc(webTxt)}${icon('out')}</a>` : ''),

@@ -591,7 +591,8 @@ for (const f of ['marchas-hermandades-wikipedia.json', 'marchas-malaga.json']) {
   const HI = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).historias : {};
   for (const [slug, x] of Object.entries(HI)) {
     const h = hermandades.find((y) => y.slug === slug); if (!h) { console.warn('historias.json: no está la ficha', slug); continue; }
-    if (x.texto) { h.historia = x.texto; h.historia_fuentes = x.fuentes; } else if (x.estado === 'pendiente') h.historia_pendiente = true;
+    // la historia revisada sustituye al relleno: su fuente ya no es la de la historia (9-dic-2026, fuera Wikipedia)
+    if (x.texto) { h.historia = x.texto; h.historia_fuentes = x.fuentes; if (h.relleno_fuentes) delete h.relleno_fuentes.historia; } else if (x.estado === 'pendiente') h.historia_pendiente = true;
   }
   // Sin revisar: la reseña salió de la ficha enlazada (o del relleno con su fuente)
   for (const h of hermandades) if (h.historia && !h.historia_fuentes) { const u = (h.relleno_fuentes || {}).historia || h.fuente_url; h.historia_fuentes = u ? [u] : []; }
