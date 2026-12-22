@@ -8,7 +8,7 @@ import math, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
-CACHE, SALIDA = sys.argv[1], sys.argv[2]  # también los usa generar-mapa-relieve.py, que importa este fichero
+CACHE, SALIDA = sys.argv[1], sys.argv[2]  # también los usa generar-mapa-noche.py, que importa este fichero
 os.makedirs(CACHE, exist_ok=True)
 ALT = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
 LUZ = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_CityLights_2012/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpg'
