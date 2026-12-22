@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ocho Capitales · de la avenida de la Constitución a Andalucía de noche vista desde la órbita (final de «Enciende la vela»).
-Escribe orbita-m/-pc.webp (la vista final) y ciudad-m-1..3 / ciudad-pc-1..3.webp: la misma vista, con la misma cámara, ampliada 36, 11 y
-3,3 veces sobre Sevilla, para que el alejamiento nunca enseñe una imagen agrandada. Móvil (m) y ordenador (pc) tienen cámaras distintas.
+Escribe orbita-m/-pc.webp (la vista final) y ciudad-m-1..5 / ciudad-pc-1..5.webp: la misma vista, con la misma cámara, ampliada de 36 a
+2,8 veces sobre Sevilla, para que el alejamiento nunca enseñe una imagen agrandada. Móvil (m) y ordenador (pc) tienen cámaras distintas.
 Las luces son farolas puestas a lo largo de las calles reales (OpenStreetMap, teselas de OpenFreeMap) y cada una brilla lo que ahí brilla la
 imagen de la NASA («Black Marble» 2016, Suomi NPP VIIRS, por GIBS). Fuera del recuadro CAJA, la luz es la de la NASA tal cual.
 Uso: python3 tools/generar-orbita.py <carpeta de trabajo> <carpeta de salida> [m pc]
@@ -159,5 +159,5 @@ if __name__=='__main__':
     if not os.path.exists(f'{TR}/lamparas.npy'): baja(14,(-6.13,37.28,-5.82,37.50)); baja13(); reparte()
     for v in sys.argv[3:] or VI:
         cam=Cam(v); print(v,json.dumps({k:[round(float(a/b),4) for a,b in zip(cam.pon(*p),(cam.W,cam.H))] for k,p in {**CAP,'centro':SV}.items()}))
-        for n,(Z,x) in enumerate(((36,1.25),(11,.34),(3.3,.085)),1): ciudad(v,Z,x,f'{SAL}/ciudad-{v}-{n}',edif=Z>9,s2=1 if n==1 else 1.45 if v=='m' else 1.3,q=78 if n==1 else 72)
+        for n,Z in enumerate((36,19,10,5.3,2.8),1): ciudad(v,Z,1.25*(Z/36)**1.1,f'{SAL}/ciudad-{v}-{n}',edif=Z>9,q=78 if Z>20 else 74)  # VISTAS en assets/vela.js
         orbita(v,1.5 if v=='m' else 1.2)

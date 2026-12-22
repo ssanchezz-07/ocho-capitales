@@ -16,7 +16,7 @@ export const FRASES_VELA = [
   'vuelve a oler a azahar y a cera…',
   'y otra vez, camino de la Semana Santa.',
 ];
-export const IMG_VELA = { paso: 'vela-almeria.webp', calleM: 'vela-sevilla-m.webp', calle: 'vela-sevilla.webp', orbitaM: 'orbita-m.webp', orbita: 'orbita-pc.webp', cera: 'vela-cera.webp', cirio: 'vela-cirio.webp', ciudadM: ['ciudad-m-1.webp', 'ciudad-m-2.webp', 'ciudad-m-3.webp'], ciudad: ['ciudad-pc-1.webp', 'ciudad-pc-2.webp', 'ciudad-pc-3.webp'], luz: 'vela-cera-luz.webp', llama: 'vela-llama.webp' };
+export const IMG_VELA = { paso: 'vela-almeria.webp', calleM: 'vela-sevilla-m.webp', calle: 'vela-sevilla.webp', orbitaM: 'orbita-m.webp', orbita: 'orbita-pc.webp', cera: 'vela-cera.webp', cirio: 'vela-cirio.webp', ciudadM: [1, 2, 3, 4, 5].map((n) => `ciudad-m-${n}.webp`), ciudad: [1, 2, 3, 4, 5].map((n) => `ciudad-pc-${n}.webp`), luz: 'vela-cera-luz.webp', llama: 'vela-llama.webp' };
 // Dónde cae cada capital en la vista desde la órbita, en tanto por uno (lo escribe tools/generar-orbita.py): [móvil, ordenador]
 const CAPITALES = [[[0.3043, 0.7493], [0.5643, 0.7869]], [[0.5589, 0.8011], [0.699, 0.8524]], [[0.6883, 0.7643], [0.7373, 0.797]], [[0.4956, 0.7172], [0.6343, 0.7356]], [[0.2158, 0.8188], [0.5566, 0.8895]], [[0.1461, 0.7592], [0.4963, 0.806]], [[0.8972, 0.7919], [0.8334, 0.8288]], [[0.6422, 0.7246], [0.7006, 0.7425]]];
 

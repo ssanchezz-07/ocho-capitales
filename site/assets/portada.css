@@ -216,7 +216,9 @@
 .oc-vela-boton:focus-visible { outline: 2px solid #e8c877; outline-offset: 0; }
 .oc-vela.is-encendida .oc-vela-boton { opacity: 0; pointer-events: none; }
 .oc-vela.is-encendida .oc-vela-lienzo { visibility: visible; }
-.oc-vela.is-encendida .oc-vela-cera, .oc-vela.is-final .oc-vela-lienzo { display: none; }
+.oc-vela.is-encendida .oc-vela-cera { display: none; }
+/* la vista final ya está debajo: el lienzo se retira sobre ella, para que no haya ni un instante a oscuras */
+.oc-vela.is-final .oc-vela-lienzo { opacity: 0; transition: opacity .5s ease .12s; }
 /* hasta el final del alejamiento, la foto y los textos esperan */
 .oc-vela-js [data-vela="portada"]:not(.is-final) .oc-vela-foto { visibility: hidden; }
 .oc-vela-js [data-vela="portada"]:not(.is-encendida) .oc-vela-velo { opacity: 0; }
