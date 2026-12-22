@@ -1,5 +1,12 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 (tarde) · Webs y perfiles oficiales de 51 fichas, y enlaces caducados (Pablo: «¿Qué más falta?»)
+- **Enlaces que ya no eran de la hermandad:** los dominios antiguos del Ecce Homo (Cádiz) y de las Penas (Málaga) los han comprado webs de casinos. Ahora van a su Instagram y a cofradiadelaspenas.org. El de los Estudiantes (Jaén) había dejado de funcionar: ahora, estudiantesjaen.es.
+- **Direcciones nuevas:** Prendimiento, Gitanos, Rocío y Monte Calvario (Málaga) y la Sanidad (Cádiz) cambiaron de dominio; el viejo aún redirigía.
+- **51 fichas ganan enlace.** Orden: web propia, Instagram, X o Facebook. Salen de la página de la hermandad en su Agrupación o Consejo, o del perfil oficial ya anotado en el crédito de sus fotos. Si es una red social, la ficha dice «Perfil oficial».
+- **Quedan 18 sin enlace.** La Agonía y el Perdón de Córdoba figuran en la Agrupación con dominios que ya no existen, y el de Cristo de Gracia no responde; el Perdón va a su Instagram.
+- **Repaso:** los dominios caducan y se revenden. Conviene revisar cada pocos meses a dónde llevan los enlaces externos.
+
 ## 2026-12-22 (tarde) · Datos de cortejo en 171 fichas (Pablo: «¿Qué falta del contenido?»)
 - **Qué entra:** la línea «Cortejo» de 171 fichas dice cuánta gente lleva la cofradía, con su año y su fuente en «Fuentes». Sevilla (61), recuento del Consejo de 2026; Málaga (44), Agrupación, 2026; Granada (32), Federación, 2026; Cádiz (14), recuento de 2025; Jaén (20), recuento de 2023 de Pasión en Jaén. Los textos que ya había se conservan.
 - **No se comparan entre capitales:** cada una cuenta a su manera. Málaga cuenta filas y no personas; Granada junta a todos los que llevan cirio; Jaén incluye la música. Por eso cada frase dice qué cuenta, y no hay clasificación conjunta.
