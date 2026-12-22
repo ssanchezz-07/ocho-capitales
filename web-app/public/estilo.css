@@ -2,7 +2,7 @@
 @font-face{font-family:Heebo;src:url(fuentes/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--noche:#14081d;--terciopelo:#2b1140;--oro:#d9b560;--cera:#f0d79c;--marfil:#f4eff9;--lila:#c9bcd9;--titulo:Karantina,"Arial Narrow",sans-serif;--sale:cubic-bezier(.23,1,.32,1);--borde:clamp(18px,4vw,56px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html{background:var(--noche);scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--noche);color:var(--marfil);font:400 1.0625rem/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
 h1,h2,h3{margin:0;font:400 clamp(3.5rem,8.4vw,7.5rem)/.86 var(--titulo);text-transform:uppercase;text-wrap:balance}
@@ -56,7 +56,7 @@ main,footer{position:relative;z-index:1}
 .viaje .lema::before{content:"";position:absolute;z-index:-1;inset:-30% -30% -30% -20%;background:radial-gradient(closest-side,#10061ad9 30%,#10061a00)}
 .lema{position:absolute;z-index:2;left:var(--borde);top:50%;translate:0 -50%;width:min(47vw,46rem);display:grid;gap:26px;padding-top:40px}
 .lema h1{font-size:clamp(4.4rem,min(10.4vw,21svh),12.5rem);line-height:.8}
-.lema p:not(.pronto){max-width:29em;font-size:1.15rem;text-shadow:0 0 14px #14081d,0 0 3px #14081d}
+.lema p:not(.pronto){text-wrap:balance;max-width:29em;font-size:1.15rem;text-shadow:0 0 14px #14081d,0 0 3px #14081d}
 .lema .tiendas{justify-content:flex-start}
 #rotulos{position:absolute;inset:0;overflow:clip;pointer-events:none;opacity:0;visibility:hidden}#rotulos.activo{visibility:visible}
 .rotulo{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.rotulo.ve{opacity:1;visibility:visible;pointer-events:auto}
@@ -71,7 +71,7 @@ main,footer{position:relative;z-index:1}
 .reloj-lema{max-width:34rem;display:grid;gap:12px;text-shadow:0 0 18px #14081d,0 0 4px #14081d}
 .reloj-lema h2{font-size:clamp(3rem,5.6vw,5.6rem)}
 .hora{font:400 clamp(8rem,21vw,20rem)/.72 var(--titulo);color:var(--cera);font-variant-numeric:tabular-nums}
-.cuantas{margin-top:20px;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:1.25rem}.cuantas span{color:var(--cera)}
+.cuantas{margin-top:20px;display:grid;gap:2px;font-size:1.25rem}.cuantas span{color:var(--cera);min-height:1.55em}
 .mandos{display:flex;align-items:center;gap:16px;margin-top:18px;max-width:640px;visibility:hidden}.activo .mandos{visibility:visible;pointer-events:auto}
 #horas{flex:1;height:46px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;touch-action:pan-y}
 #horas::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--cera) calc(var(--v,0)*100%),#f4eff94d 0)}#horas::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--cera) calc(var(--v,0)*100%),#f4eff94d 0)}
@@ -105,7 +105,7 @@ main,footer{position:relative;z-index:1}
 .pase[data-s=sevilla]>img:first-child{object-position:0 50%}
 .pase .pase-colg{position:absolute;z-index:2;left:36vw;top:72px;height:min(43svh,400px);width:auto;transform:translateY(calc((1 - var(--e,0))*-60%));filter:drop-shadow(0 16px 24px #000a)}
 .ir-capital{position:absolute;z-index:20;inset:auto 0 clamp(16px,3svh,30px);display:flex;gap:8px;padding:4px var(--borde);overflow-x:auto;scrollbar-width:none}.ir-capital::-webkit-scrollbar{display:none}.ir-capital .ficha{flex:none;background:#14081dd9}.ir-capital .ficha[aria-pressed=true]{background:var(--cera)}
-.pase-texto{position:absolute;z-index:2;left:var(--borde);bottom:clamp(92px,13svh,130px);transform:translateY(calc((1 - var(--e,0))*22svh))}
+.pase-texto{opacity:min((var(--e,0) - .6)*3.4,1 - var(--s,0)*2.8);position:absolute;z-index:2;left:var(--borde);bottom:clamp(92px,13svh,130px);transform:translateY(calc((1 - var(--e,0))*10svh))}
 .pase h3{font-size:clamp(7rem,min(25vw,50svh),30rem);line-height:.74;margin-left:-.02em}
 .pase h3.largo{font-size:clamp(6rem,min(20.5vw,50svh),25rem)}
 .pase p{margin-top:28px;font-size:1.35rem}.pase p b{font:400 3.4rem/.7 var(--titulo);color:var(--cera);margin-right:6px}

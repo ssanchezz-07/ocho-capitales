@@ -216,6 +216,7 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
     let [t, mx, mz, d0, inc, gir] = clave(u); const sc = sigue.s && P.cofradias.find((c) => c.s === sigue.s);
     if (sc) { const a = valor(sc.cab, t), [X, Y] = enRuta(sc, Math.max(0, a - 45)), k = sigue.q < .02 ? 1 : .12; sigue.x = mix(sigue.x, X, k); sigue.z = mix(sigue.z, Y, k); }
     sigue.q = quieto ? +!!sc : mix(sigue.q, +!!sc, .05); if (sigue.q > .001) { const q = sigue.q; mx = mix(mx, sigue.x, q); mz = mix(mz, sigue.z, q); d0 = mix(d0, 300, q); inc = mix(inc, 34, q); }
+    if (alto && sigue.q > .001) C2.setViewOffset(W, H, 0, H * .17 * sigue.q, W, H); else if (C2.view?.enabled) C2.clearViewOffset(); // la que se sigue queda por encima de la hora
     const g = Math.PI / 180, d = d0 * (alto ? 1.22 : 1), pit = (inc + (alto ? 4 : 0)) * g, y = (gir + raton.sx * 5) * g;
     C2.position.set(mx / 10 + Math.sin(y) * Math.cos(pit) * d / 10, Math.sin(pit) * d / 10, mz / 10 + Math.cos(y) * Math.cos(pit) * d / 10); C2.lookAt(mx / 10, 1, mz / 10); C2.updateMatrixWorld();
     cielo.ojo.value.copy(C2.position); cielo.inv.value.multiplyMatrices(C2.matrixWorld, C2.projectionMatrixInverse);
@@ -259,7 +260,7 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
   const traerCartas = () => { if (hayCartas) return; hayCartas = true; mazo.forEach((g) => g.children.forEach((m) => { m.material.uniforms.a.value = textura(m.userData.u); })); };
   function ponerCartas(s) {
     const n = mazo.length, abre = quieto ? 1 : suave(s, -.35, .12), f = lim(foco, 0, n - 1);
-    C3.position.z = alto ? 13.6 : 12.3; abanico.position.y = alto ? -.42 : -.42;
+    C3.position.z = alto ? 13.6 : 12.3; abanico.position.y = alto ? -.56 : -.42;
     mazo.forEach((g, i) => {
       const d = (i - f) * abre, a = Math.abs(d), u = g.userData; u.giro += (u.meta - u.giro) * (quieto ? 1 : .11); const sube = Math.sin(Math.min(1, Math.abs(u.giro % 1)) * Math.PI);
       g.position.set(d * (alto ? 1.75 : 2.05) - Math.sign(d) * Math.min(a, 1) * -.25, -a * a * .13 + (1 - abre) * -3 + Math.sin(reloj.value * .8 + i) * .035, -a * 1.05 + (n - i) * .002 + sube * .9);
@@ -275,16 +276,18 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
 
   // ───────────────────────── Marcha ─────────────────────────
   let y = 0, pedido = 0, antes = 0, lento = 0, cuenta = 0, activa = '';
+  let bajoBoton = 2.22; const lema = document.querySelector('.lema');
   function medir() {
     W = lienzo.clientWidth; H = lienzo.clientHeight; alto = W < H * .95 || W < 760; r3.setPixelRatio(dpr); r3.setSize(W, H, false); pixel.value = H * dpr;
     [C1, C2, C3, C4].forEach((c) => { c.aspect = W / H; c.updateProjectionMatrix(); }); r3.getDrawingBufferSize(pantalla.res.value); as3.value = W / H;
     rtCiudad?.dispose(); rtCiudad = new THREE.WebGLRenderTarget(pantalla.res.value.x, pantalla.res.value.y, { samples: 4 }); pantalla.b.value = rtCiudad.texture;
     const baja = W < 760 ? Math.max(0, W / H - .47) * 7 : 0, n = telas.children.length, w = alto ? .46 : 1.12, sep = alto ? .545 : 1.5, top = alto ? 9.06 + baja * 1.05 : 5.55; telas.children.forEach((m, i) => { const q = i - (n - 1) / 2; m.scale.setScalar(w); m.position.set(q * sep, top - (alto ? .05 : .09) * (6 - Math.abs(q) * 1.6), -4.6 + Math.abs(q) * (alto ? .1 : .22)); m.rotation.y = -q * .05; });
+    const pie = (lema.offsetTop + lema.offsetHeight + 22) / H, centro = 4.95 + baja; bajoBoton = Math.min(2.22, centro + (.5 - pie) * 2 * 13.6 * Math.tan(15 * Math.PI / 180) - MH / 2); // en el móvil, el aparato asoma justo debajo del botón
     pide();
   }
   const base = { p: new THREE.Vector3(), m: new THREE.Vector3() };
   function ponerMovil(s) {
-    const gx = alto ? 0 : Math.min(2.5, 1.36 * W / H), d0 = alto ? 13.6 : 11.6, my = alto ? 2.22 : 2.3, e = suave(s, .06, 1), ql = Math.min((MH - .16) / 2, (MW - .16) / 2 * H / W) / Math.tan(15 * Math.PI / 180) * .93;
+    const gx = alto ? 0 : Math.min(2.5, 1.36 * W / H), d0 = alto ? 13.6 : 11.6, my = alto ? mix(bajoBoton, 2.22, suave(s, .05, .6)) : 2.3, e = suave(s, .06, 1), ql = Math.min((MH - .16) / 2, (MW - .16) / 2 * H / W) / Math.tan(15 * Math.PI / 180) * .93;
     const dd = d0 * Math.pow(ql / d0, Math.pow(e, 1.15)), sig = 1 - suave(s, .05, .8), va = Math.sin(reloj.value * .7) * .035 * sig;
     altar.position.x = espejo.position.x = gx; altar.userData.suelo.value = gx; cx.value = alto ? .5 : .5 + gx / (d0 * .536 * W / H);
     const ry = (alto ? -.3 : -.46) * sig + raton.sx * .22 * sig + Math.sin(reloj.value * .45) * .05 * sig, rx = (alto ? -.05 : .02) * sig - raton.sy * .1 * sig;
@@ -299,6 +302,7 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
     let z = null, mejor = 0; for (const o of zonas) { const r = o.el.getBoundingClientRect(), v = Math.min(H, r.bottom) - Math.max(0, r.top); if (v > mejor) { mejor = v; z = o; o.r = r; } }
     if (!z || document.hidden) { if (activa) lienzo.style.visibility = 'hidden'; activa = ''; return; }
     if (activa !== z.n) { lienzo.style.visibility = 'visible'; if (!activa || z.n !== activa) y = -z.r.top / H; activa = z.n; }
+    lienzo.style.transform = `translateY(${Math.round((z.r.top > 0 ? z.r.top : Math.min(0, z.r.bottom - innerHeight)) * dpr) / dpr}px)`; // al entrar y al salir, la escena se mueve con su apartado
     const meta = -z.r.top / H; y = quieto ? meta : Math.abs(meta - y) > 3 ? meta : mix(y, meta, 1 - Math.exp(-dt * 9));
     raton.sx = mix(raton.sx, raton.x, .06); raton.sy = mix(raton.sy, raton.y, .06);
     if (z.n === 'viaje') {
@@ -317,5 +321,5 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !quieto) { raton.x = e.clientX / innerWidth * 2 - 1; raton.y = 1 - e.clientY / innerHeight * 2; } }, { passive: true });
   medir();
   const horaEn = (u) => clave(u)[0], sitioDe = (t) => { let i = 0; while (i < VUELO.length - 2 && t > VUELO[i + 1][1]) i++; return mix(VUELO[i][0], VUELO[i + 1][0], lim((t - VUELO[i][1]) / (VUELO[i + 1][1] - VUELO[i][1]))); };
-  return { horas: [VUELO[0][1], VUELO.at(-1)[1]], horaEn, sitioDe, seguir(s) { sigue.s = s; pide(); }, colgar(n) { colgar(n); medir(); }, levantar, precarga() { r3.compile(E2, C2); }, voltear(i) { const u = mazo[i].userData; u.meta = u.meta ? 0 : 1; mazo.forEach((g, j) => { if (j !== i) g.userData.meta = 0; }); pide(); return !!u.meta; }, info: () => ({ dpr, lento, ...r3.info.render }) };
+  return { horas: [VUELO[0][1], VUELO.at(-1)[1]], horaEn, sitioDe, seguir(s) { sigue.s = s; pide(); }, colgar(n) { colgar(n); medir(); }, levantar, precarga() { traerCartas(); r3.compile(E3, C3); r3.compile(E4, C4); }, voltear(i) { const u = mazo[i].userData; u.meta = u.meta ? 0 : 1; mazo.forEach((g, j) => { if (j !== i) g.userData.meta = 0; }); pide(); return !!u.meta; }, info: () => ({ dpr, lento, ...r3.info.render }) };
 }

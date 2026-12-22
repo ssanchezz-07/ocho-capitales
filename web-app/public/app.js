@@ -84,7 +84,7 @@ toque.addEventListener('pointercancel', () => { dedo = null; });
 
 // ── El vuelo sobre Sevilla: la hora, cuántas van y el nombre de cada una sobre su cruz de guía ──
 let P = null, ultimaHora = '', elegida = null, suena = 0;
-const reloj12 = (m) => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`, laHora = (m) => (Math.floor(m / 60) % 24 === 1 ? 'a la ' : 'a las ') + reloj12(m);
+const reloj12 = (m) => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`;
 const horas = $('#horas'), marcha = $('#marcha');
 function seguir(s) { elegida = s === elegida ? null : s; escena?.seguir(elegida); ultimaHora = ''; rotulos.forEach((r, k) => r.setAttribute('aria-pressed', k === elegida)); $('#pista').textContent = elegida ? 'Tócala otra vez para soltarla. ' : 'Toca una cofradía para seguirla. '; }
  const rotulos = new Map();
@@ -93,11 +93,11 @@ function alVolar(t, vivas, sitios) {
   const h = Math.floor(t / 5) * 5, txt = `${Math.floor(h / 60) % 24}:${String(h % 60).padStart(2, '0')}`;
   if (txt !== ultimaHora) {
     ultimaHora = txt; $('#hora').textContent = txt; $('#cuantas').textContent = vivas.length === 1 ? '1 cofradía en la calle' : `${vivas.length} cofradías en la calle`;
-    const s = P.cofradias.flatMap((c) => [[c.sale, 'Acaba de salir ' + c.n], [c.entra, 'Ha entrado ' + c.n]]).filter(([m]) => m <= t && t - m < 35).sort((a, b) => b[0] - a[0])[0]; const e = P.cofradias.find((c) => c.s === elegida); $('#suceso').textContent = e ? `${e.n}: salió ${laHora(e.sale)} y entra ${laHora(e.entra)}` : s ? s[1] : '';
+    const s = P.cofradias.flatMap((c) => [[c.sale, 'Acaba de salir ' + c.n], [c.entra, 'Ha entrado ' + c.n]]).filter(([m]) => m <= t && t - m < 35).sort((a, b) => b[0] - a[0])[0]; const e = P.cofradias.find((c) => c.s === elegida); $('#suceso').textContent = e ? `${e.n}: de ${reloj12(e.sale)} a ${reloj12(e.entra)}` : s ? s[1] : '';
     if (document.activeElement !== horas || suena) horas.value = t; horas.setAttribute('aria-valuetext', txt); horas.style.setProperty('--v', (t - horas.min) / (horas.max - horas.min));
   }
-  const puestos = [], movil = innerWidth < 760, visto = new Set();
-  sitios.filter((s) => s.ve && s.x > 24 && s.x < innerWidth - 24 && s.y > 134 && s.y < innerHeight * (movil ? .66 : .74)).sort((a, b) => (b.c.s === elegida) - (a.c.s === elegida) || a.d - b.d).forEach((s) => {
+  const puestos = [], movil = innerWidth < 760, visto = new Set(), reloj = $('#hora').getBoundingClientRect(), suelo = reloj.top - 6, techo = +hudLema.style.opacity > .12 ? hudLema.getBoundingClientRect().bottom + 72 : 134; // ni sobre la hora ni sobre el titular
+  sitios.filter((s) => s.ve && s.x > 24 && s.x < innerWidth - 24 && s.y > techo && s.y < (movil || s.x < reloj.left + reloj.height * 2.3 ? suelo : innerHeight * .74)).sort((a, b) => (b.c.s === elegida) - (a.c.s === elegida) || a.d - b.d).forEach((s) => {
     const largo = 46 + s.c.n.length * (movil ? 7.4 : 8.4), izq = s.x > innerWidth - largo - 6; s.de = izq ? s.x - largo : s.x - 22; s.a = izq ? s.x + 22 : s.x + largo; // lo que ocupa el rótulo entero
     if (puestos.length >= (movil ? 4 : 9) || puestos.some((o) => s.de < o.a + 8 && s.a > o.de - 8 && Math.abs(o.y - s.y) < 56)) return;
     puestos.push(s); visto.add(s.c.s); let r = rotulos.get(s.c.s);
@@ -144,7 +144,7 @@ datos.catch(() => $('.cunao').remove());
   try {
     const [{ crear }, , ciudad] = await Promise.all([import('./escena.js'), datos, json('datos/ciudad.json'), document.fonts?.load('150px Karantina', 'SEVILLA')]);
     escena = crear({ lienzo: $('#lienzo'), quieto, P, ciudad, cartas: CARTAS, alVolar, zonas: [{ n: 'viaje', el: viaje, alMover }, { n: 'cartas', el: secCartas, alMover: ponPie }, { n: 'final', el: $('#descargar') }] });
-    escena.colgar(CAPITALES); html.classList.add('con3d'); window.OC_ESCENA = escena; await escena.levantar(); html.classList.add('con-ciudad');
+    escena.colgar(CAPITALES); html.classList.add('con3d'); window.OC_ESCENA = escena; await escena.levantar(); html.classList.add('con-ciudad'); setTimeout(() => escena?.precarga(), 600);
   } catch (e) { // sin WebGL la página se lee igual, con imágenes
     console.warn('Sin escenas en 3D:', e); html.classList.add('sin3d'); ponPie(0); escena = null;
     $('.cartas-toque').replaceChildren(...CARTAS.map(([s, n]) => el('img', { src: `img/carta-${s}.webp`, alt: n, loading: 'lazy' })));

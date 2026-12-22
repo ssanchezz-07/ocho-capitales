@@ -9,6 +9,7 @@
 - **Sin WebGL**, la página se lee igual con imágenes; con «reducir movimiento», nada se mueve solo.
 - **Tiendas:** las direcciones van solo en `web-app/wrangler.toml`. Vacías, la página dice «Muy pronto». `/descargar` lleva a la tienda del móvil que lo abre (QR, TikTok, carteles).
 - **Funciones de comodidad** (Pablo: «métele más funciones para que sea cómodo y revisa el diseño de los botones»): menú de apartados y barra de avance; en Sevilla, reproducir la tarde sola, mover la hora, tocar una cofradía para seguirla y saltar; elegir capital; cartas con flechas o con el dedo, que se dan la vuelta; y «tu hermandad», que se recuerda en el propio aparato, se apunta en el calendario (aviso la víspera) y se comparte con `?h=clave`. Una sola familia de botones: oro para lo principal, terciopelo con filo de oro para lo demás, siempre de 44 px o más.
+- **Repaso con la grabación del iPhone de Pablo:** el lienzo se mueve con su apartado al entrar y al salir (antes las cartas se quedaban quietas bajo los textos), las cartas se cargan antes de llegar, el nombre de una capital se apaga antes de que entre el siguiente, la hora no cambia de altura y ningún rótulo cae sobre ella, y el móvil de la portada se coloca midiendo dónde acaba el botón.
 - **Desde la web:** `?desde=cunao|calle|bandas|imagineros|cartas` cambia el titular según lo que buscaba quien llega.
 - **No se enseña ni se dice:** Glorias (en la web aún no), precio, anuncios ni registro (sin decidir). Los botones son propios: los distintivos oficiales de las tiendas se ponen al tener las fichas.
 
