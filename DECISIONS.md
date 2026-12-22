@@ -1,5 +1,32 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · «Enciende la vela», igual para todas las capitales (Pablo: «vamos a dejarlo como el principio»)
+
+- Se probó una escena por capital y, con «Todas», las ocho seguidas. **Descartado.** Vuelve la de una sola foto (Granada) y un vuelo hasta la órbita, elijas la capital que elijas.
+- Por qué costaba: no hay foto libre, nítida y de noche de las ocho. Las buenas de Almería y Huelva llevan fotógrafo y piden permiso. El intento completo está en el commit a911f80.
+
+## 2026-12-22 · «Enciende la vela»: una sola foto y un vuelo (Pablo: «puedes coger dos imágenes mejores», «que no se note que venga de otro lado»)
+
+- **Qué fallaba:** había que pasar de una foto de Almería a otra de Sevilla y de ahí a un mapa. Por bien que se fundieran, eran tres sitios, tres luces y tres puntos de vista.
+- **Una sola foto en lugar de dos:** Nuestra Señora de la Victoria por una calle de Granada, de noche (Commons, CC BY-SA 4.0; se miraron 1.243 fotos libres). Vale desde la candelería hasta la calle entera. De cerca, los cirios se siguen pintando encima, en su sitio, con el color de los de la foto.
+- **De la calle a la ciudad:** la cámara sube. La foto lleva el cielo recortado y por ese hueco se ve el vuelo, que empieza siendo solo cielo del mismo color. El corte cae en el borde de los tejados, donde de verdad lo habría.
+- **De la ciudad a la órbita:** ya no son vistas encadenadas, es una cámara que se aleja sobre 15 mapas de noche centrados en la misma calle (`tools/generar-vuelo.py`), con las casas y farolas de alrededor en relieve. Mismas fuentes que antes: OpenStreetMap y NASA.
+- **Descartado:** encadenar fotos con el paso recortado (se notaba que venían de otro sitio), y un vídeo ya hecho (pesa más y se ve peor en pantallas de 3x).
+
+## 2026-12-22 · «Enciende la vela»: un solo plano, sin transiciones a la vista (Pablo: «debe ser que transicione de una imagen a otra sin notarse»)
+
+- **Descartado:** los fundidos (se veían dos fotos a la vez) y pasar por la oscuridad (se notaba el apagón).
+- **De Almería a Sevilla:** el paso va recortado (`vela-paso-molde.webp`) y no deja de verse. Cuando llena la pantalla, lo de detrás pasa a ser la avenida, en penumbra y desenfocada; al alejarse se enfoca y se ilumina, y el paso acaba siendo el de la foto de Sevilla.
+- **De la avenida a la ciudad:** la foto se pierde entre las calles de Sevilla vistas desde arriba, con tres vistas nuevas en las que las farolas alumbran el suelo entre los tejados.
+- **El movimiento:** una sola curva de principio a fin, sin frenazos. Unos 14 s con el encendido.
+
+## 2026-12-22 · «Enciende la vela», con más resolución (Pablo: «me sigue faltando más resolución», «en Almería, Sevilla y Andalucía»)
+- **Qué fallaba (grabación de su iPhone):** en los tres saltos se veía la imagen siguiente ampliada entre 10 y 20 veces, y por eso borrosa. Además, el lienzo iba a 2x en pantallas de 3x y las fotos eran las comprimidas de las tarjetas.
+- **De la vela al paso:** los otros cirios se pintan nítidos en el sitio exacto que ocupan en la foto de Almería, sobre la foto desenfocada, hasta que la foto da de sí.
+- **De la ciudad a Andalucía:** vistas nuevas con la misma cámara que la final, cada vez más abiertas (ocho, desde 700 aumentos). Las luces son farolas a lo largo de las calles reales (OpenStreetMap) y brillan lo que ahí brilla la imagen de la NASA. La vista final usa las mismas luces. Crédito en Fuentes y créditos.
+- **Fotos:** desde el original de Commons (Sevilla, 2835 px; la de Almería no existe a más de 1024 px), sin ruido de color y afiladas solo donde hay dibujo.
+- **Coste:** la escena pasa de unos 0,5 MB a 1,2 MB en el móvil, que se piden al llegar a ella, no al abrir la portada. Dura 2,4 s más.
+
 ## 2026-12-22 (tarde) · Fotos de seis fichas que no tenían ninguna (Pablo: «¿Qué más falta?»)
 - **Con licencia libre (Commons):** Los Desamparados del Santo Ángel, Paz y Misericordia (Sevilla) y La Sentencia (Jaén).
 - **De la web o el blog oficial de la hermandad, sin fotógrafo citado ni firma:** La Humildad (La Espiga), Las Maravillas (Sevilla) y Vera Cruz y Oración (Huelva). La regla del 5-nov habla de cuentas oficiales; se aplica igual a su web, como ya se hizo con la Alhambra.
