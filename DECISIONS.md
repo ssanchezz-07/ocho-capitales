@@ -1,5 +1,11 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 (tarde) · Música de 12 fichas y 42 biografías de imagineros (Pablo: «¿Qué falta del contenido?»)
+- **Música:** 12 de las 13 fichas que no la tenían ya dicen quién las acompaña. Siete de Córdoba y El Higuerón salen de «El Relicario Cofrade 2026» de la Fundación Cajasol; los Dolores de Alcolea y El Silencio de Huelva (sin música), de sus webs. En Granada y Málaga el dato ya estaba en la guía, sin enlazar a su ficha. Sigue sin fuente el Cristo de la Escucha (Almería).
+- **Biografías:** 42 imagineros que solo tenían la lista de obras, cada uno con la página leída como fuente (`IMAG_INFO` en `tools/build-data.js`). Quedan 15 sin biografía porque no se encontró fuente fiable; Antonio del Castillo se deja fuera porque sus fechas no casan con una de las dos obras atribuidas.
+- **Nombres:** Darío Fernández y Darío Fernández Parra eran la misma persona; «Infantes Reina» es Antonio Infante Reina; «Rodríguez-Casso» es Rodríguez-Caso. «Círculo de Martínez Montañés» sale del listado porque no es una persona. Las direcciones viejas redirigen.
+- **Prueba J25 del cuñao:** usaba la Misericordia de Córdoba como ficha sin bandas. Ahora usa la Escucha, y la Misericordia se comprueba con su banda.
+
 ## 2026-12-22 · «Enciende la vela»: de una llama a toda Andalucía (Pablo: «continúa con esto» y «hazme otro mejor»)
 - **Qué cambia:** la vela de trazo y la calle dibujada con el nazareno (aprobadas el 13-nov) dejan paso a un solo alejamiento con imágenes reales: vela de cera → paso de la Soledad (Almería) → avenida de la Constitución (Sevilla) → Andalucía de noche desde la órbita. Se quedan los textos, las frases, la cuenta atrás y el botón.
 - **Primera versión, descartada:** terminaba en el paso de Almería. Pablo pidió otra mejor; además, dejaba fuera a las demás capitales.

@@ -1130,6 +1130,231 @@
      ]
     }
    ]
+  },
+  {
+   "blog": "Misericordia",
+   "slug": "la-misericordia-cordoba",
+   "dia": "Miércoles Santo",
+   "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf",
+   "medio": "El Relicario Cofrade 2026 (Fundación Cajasol)",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestro Padre Jesús Caído y Nuestra Señora de la Fuensanta",
+       "localidad": "Córdoba",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores"
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música María Santísima de la Esperanza",
+       "localidad": "Córdoba",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "Cristo de Gracia",
+   "slug": "cristo-de-gracia-el-esparraguero-cordoba",
+   "dia": "Jueves Santo",
+   "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf",
+   "medio": "El Relicario Cofrade 2026 (Fundación Cajasol)",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Cristo de Gracia",
+       "localidad": "Córdoba",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "Resucitado",
+   "slug": "el-resucitado-cordoba",
+   "dia": "Domingo de Resurrección",
+   "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf",
+   "medio": "El Relicario Cofrade 2026 (Fundación Cajasol)",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Cristo de Gracia",
+       "localidad": "Córdoba",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical"
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora de la Estrella",
+       "localidad": "Córdoba",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "Lágrimas",
+   "slug": "lagrimas-cordoba",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf",
+   "medio": "El Relicario Cofrade 2026 (Fundación Cajasol)",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Nuestro Padre Jesús de Fe en su Sagrada Cena",
+       "localidad": "Córdoba",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "La O",
+   "slug": "la-o-cordoba",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf",
+   "medio": "El Relicario Cofrade 2026 (Fundación Cajasol)",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Cristo de Gracia",
+       "localidad": "Córdoba",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical"
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música de Lora del Río",
+       "localidad": "Lora del Río",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "Compasión",
+   "slug": "la-sangre-de-el-higueron-cordoba",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf",
+   "medio": "El Relicario Cofrade 2026 (Fundación Cajasol)",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora de la Salud",
+       "localidad": "Córdoba",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "Traslado al Sepulcro",
+   "slug": "traslado-al-sepulcro-pro-hermandad-cordoba",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf",
+   "medio": "El Relicario Cofrade 2026 (Fundación Cajasol)",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Trío de Capilla Ad Finem Tecum",
+       "localidad": "",
+       "es_banda": false,
+       "nota": "",
+       "novedad": false,
+       "redes": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "Dolores de Alcolea",
+   "slug": "dolores-de-alcolea-cordoba",
+   "dia": "Viernes Santo",
+   "fuente": "https://doloresalcolea.es/viernes-santo/",
+   "medio": "Hermandad de los Dolores de Alcolea",
+   "pasos": [
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora de la Amargura de la Sociedad Filarmónica de Jaén",
+       "localidad": "Jaén",
+       "es_banda": true,
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música"
+      }
+     ]
+    }
+   ]
   }
  ],
  "novedades2027": []
