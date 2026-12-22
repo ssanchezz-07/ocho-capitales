@@ -2998,17 +2998,23 @@ function datosCunao() {
   fs.writeFileSync(path.join(DIST, 'data', 'cunao', 'agenda.json'), JSON.stringify({ h: hasta21, l: AG21 }));
   // Por capital (se carga solo cuando hace falta): recorridos completos, historia, pasos, hábito, marchas dedicadas, agenda y las seis noticias más recientes
   for (const c of D.capitales) {
-    const hi = {}, pa = {}, m = {}, ha = {}, on = {};
+    const hi = {}, pa = {}, m = {}, ha = {}, on = {}, cu = {};
     for (const h of hermsOf(c.slug)) {
       if (h.historia) hi[h.slug] = h.historia; if (h.paso) pa[h.slug] = h.paso;
       // hábito: [texto oficial, su fuente]; sin texto, al menos la fuente oficial donde mirarlo
       if (HABITOS[h.slug] && (HABITOS[h.slug].texto || /^https?:\/\//.test(HABITOS[h.slug].fuente_url || ''))) ha[h.slug] = [HABITOS[h.slug].texto || '', /^https?:\/\//.test(HABITOS[h.slug].fuente_url || '') ? HABITOS[h.slug].fuente_url : ''];
       if (h.nombre_oficial) on[h.slug] = h.nombre_oficial;
+      // cuántos nazarenos y cuántos costaleros: solo las frases de «Pasos y cortejo» que traen la cifra
+      const frases = (t, re) => String(t || '').split(/(?<=\.)\s+(?=\p{Lu})/u).filter((x) => re.test(x));
+      const cuantosN = frases(h.cortejo, /\d (?:nazarenos|personas con cirio|filas)\b/).join(' ');
+      const RE_COST = /\d (?:costaleros|portadores|hombres de trono|cargadores)\b/;
+      const cuantosC = [...(h.pasos || []).flatMap((p) => frases(p.texto, RE_COST).map((x) => p.nombre + ': ' + x)), ...frases(h.cortejo, RE_COST)];
+      if (cuantosN || cuantosC.length) cu[h.slug] = [cuantosN, cuantosC];
       if ((h.marchas || []).length) m[h.slug] = h.marchas.map((x) => [x.titulo, x.autor || '', x.anio || '', MARCHA_SLUG.get(h.slug + '|' + x.titulo + '|' + (x.autor || '')) || '', FORM[x.tipo] || '']);
     }
     const no = NEWS.items.filter((n) => (n.ciudades || []).includes(c.slug)).sort((a, b) => b.ts - a.ts).slice(0, 6).map((n) => [n.titulo, n.url, n.fuente || '', n.ts]);
     const ag = AG.filter((e) => e.ciudad === c.slug).slice(0, 40).map((e) => [e.fecha, e.hora || '', e.tipo, e.titulo, hermDeEvento(e) || '']);
-    fs.writeFileSync(path.join(DIST, 'data', 'cunao', c.slug + '.json'), JSON.stringify({ anio: R[c.slug] ? R[c.slug].anio : null, r: R[c.slug] ? R[c.slug].r : {}, hi, pa, ha, on, m, no, ag }));
+    fs.writeFileSync(path.join(DIST, 'data', 'cunao', c.slug + '.json'), JSON.stringify({ anio: R[c.slug] ? R[c.slug].anio : null, r: R[c.slug] ? R[c.slug].r : {}, hi, pa, ha, on, cu, m, no, ag }));
   }
   // Ficha en texto de cada hermandad para la IA (opción 2, /api/cunao): solo datos del portal, con su enlace
   for (const h of D.hermandades) {
@@ -3024,6 +3030,7 @@ function datosCunao() {
     if (r) l.push(`Recorrido${r.n > 1 ? (/cruz/.test(r.k) ? ' de la ' : ' del ') + r.k : ''} (itinerario ${R[h.ciudad].anio}, hora aproximada si lleva ≈): ${r.p.map((p) => `${p[1] || '?'} ${p[2] ? '' : '≈'}${p[0]}`).join('; ')}.`);
     if ((h.titulares || []).length) l.push('Titulares: ' + h.titulares.map((t) => t.nombre + (t.autor ? ` (autor: ${t.autor})` : ' (autor sin documentar)')).join('; ') + '.');
     if (h.paso) l.push('Pasos: ' + h.paso);
+    if (h.cortejo && !String(h.paso || '').includes(h.cortejo)) l.push('Cortejo: ' + h.cortejo);
     const ac = h.acompanamiento && h.acompanamiento.pasos || [];
     if (ac.length) l.push(`Música (${h.acompanamiento.anio || ''}): ` + ac.map((p) => `${p.paso}: ${p.bandas.map((b) => b.nombre).join(', ')}`).join('; ') + '.');
     else if ((h.bandas || []).length) l.push('Bandas: ' + h.bandas.join(', ') + '.');

@@ -10,10 +10,23 @@
 ## 2026-12-22 · «Enciende la vela», con más resolución (Pablo: «me sigue faltando más resolución», «en Almería, Sevilla y Andalucía»)
 - **Qué fallaba (grabación de su iPhone):** en los tres saltos se veía la imagen siguiente ampliada entre 10 y 20 veces, y por eso borrosa. Además, el lienzo iba a 2x en pantallas de 3x y las fotos eran las comprimidas de las tarjetas.
 - **De la vela al paso:** los otros cirios se pintan nítidos en el sitio exacto que ocupan en la foto de Almería, sobre la foto desenfocada, hasta que la foto da de sí.
-- **De Almería a Sevilla y de Sevilla a la ciudad:** fundido corto con un aumento de solo 3 veces.
-- **De la ciudad a Andalucía:** tres vistas nuevas con la misma cámara que la final, ampliadas 36, 11 y 3,3 veces. Las luces son farolas a lo largo de las calles reales (OpenStreetMap) y brillan lo que ahí brilla la imagen de la NASA. La vista final usa las mismas luces. Crédito en Fuentes y créditos.
+- **De la ciudad a Andalucía:** vistas nuevas con la misma cámara que la final, cada vez más abiertas (ocho, desde 700 aumentos). Las luces son farolas a lo largo de las calles reales (OpenStreetMap) y brillan lo que ahí brilla la imagen de la NASA. La vista final usa las mismas luces. Crédito en Fuentes y créditos.
 - **Fotos:** desde el original de Commons (Sevilla, 2835 px; la de Almería no existe a más de 1024 px), sin ruido de color y afiladas solo donde hay dibujo.
-- **Coste:** la escena pasa de unos 0,5 MB a 1 MB en el móvil, que se piden al llegar a ella, no al abrir la portada. Dura 2,4 s más.
+- **Coste:** la escena pasa de unos 0,5 MB a 1,2 MB en el móvil, que se piden al llegar a ella, no al abrir la portada. Dura 2,4 s más.
+
+## 2026-12-22 (tarde) · Datos de cortejo en 171 fichas (Pablo: «¿Qué falta del contenido?»)
+- **Qué entra:** la línea «Cortejo» de 171 fichas dice cuánta gente lleva la cofradía, con su año y su fuente en «Fuentes». Sevilla (61), recuento del Consejo de 2026; Málaga (44), Agrupación, 2026; Granada (32), Federación, 2026; Cádiz (14), recuento de 2025; Jaén (20), recuento de 2023 de Pasión en Jaén. Los textos que ya había se conservan.
+- **No se comparan entre capitales:** cada una cuenta a su manera. Málaga cuenta filas y no personas; Granada junta a todos los que llevan cirio; Jaén incluye la música. Por eso cada frase dice qué cuenta, y no hay clasificación conjunta.
+- **San Pablo y La Resurrección (Sevilla):** daban una cifra de la hermandad (900 y 519) distinta de la del recuento (772 y 408). Queda la del recuento.
+- **Descuadres de las propias fuentes:** en Málaga las filas del Martes Santo suman 1.770 y el total publicado es 1.775; en Granada los cirios suman 10.315 y el total dice 10.313. Se usan los datos de cada cofradía.
+- **Sin dato:** Huelva y Almería no publican recuento general; tampoco hay para las vísperas, ni para las cofradías de Cádiz que la fuente no cita.
+- **El cuñao** contesta cuántos nazarenos o costaleros lleva una cofradía si la ficha trae la cifra (`cu` en `data/cunao/<capital>.json`), y si no, sigue diciendo que no lo tiene (pruebas J26 a J26f).
+
+## 2026-12-22 (tarde) · Música de 12 fichas y 42 biografías de imagineros (Pablo: «¿Qué falta del contenido?»)
+- **Música:** 12 de las 13 fichas que no la tenían ya dicen quién las acompaña. Siete de Córdoba y El Higuerón salen de «El Relicario Cofrade 2026» de la Fundación Cajasol; los Dolores de Alcolea y El Silencio de Huelva (sin música), de sus webs. En Granada y Málaga el dato ya estaba en la guía, sin enlazar a su ficha. Sigue sin fuente el Cristo de la Escucha (Almería).
+- **Biografías:** 42 imagineros que solo tenían la lista de obras, cada uno con la página leída como fuente (`IMAG_INFO` en `tools/build-data.js`). Quedan 15 sin biografía porque no se encontró fuente fiable; Antonio del Castillo se deja fuera porque sus fechas no casan con una de las dos obras atribuidas.
+- **Nombres:** Darío Fernández y Darío Fernández Parra eran la misma persona; «Infantes Reina» es Antonio Infante Reina; «Rodríguez-Casso» es Rodríguez-Caso. «Círculo de Martínez Montañés» sale del listado porque no es una persona. Las direcciones viejas redirigen.
+- **Prueba J25 del cuñao:** usaba la Misericordia de Córdoba como ficha sin bandas. Ahora usa la Escucha, y la Misericordia se comprueba con su banda.
 
 ## 2026-12-22 · «Enciende la vela»: de una llama a toda Andalucía (Pablo: «continúa con esto» y «hazme otro mejor»)
 - **Qué cambia:** la vela de trazo y la calle dibujada con el nazareno (aprobadas el 13-nov) dejan paso a un solo alejamiento con imágenes reales: vela de cera → paso de la Soledad (Almería) → avenida de la Constitución (Sevilla) → Andalucía de noche desde la órbita. Se quedan los textos, las frases, la cuenta atrás y el botón.

@@ -848,6 +848,28 @@
      ]
     }
    ]
+  },
+  {
+   "blog": "El Silencio (La Soledad)",
+   "slug": "el-silencio-la-soledad-huelva",
+   "dia": "Viernes Santo",
+   "fuente": "https://www.soledaddehuelva.es/estacion-de-penitencia/",
+   "medio": "Hermandad del Silencio de Huelva",
+   "pasos": [
+    {
+     "paso": "Virgen",
+     "bandas": [
+      {
+       "nombre": "Sin música",
+       "localidad": "",
+       "es_banda": false,
+       "nota": "",
+       "novedad": false,
+       "redes": []
+      }
+     ]
+    }
+   ]
   }
  ],
  "novedades2027": []
