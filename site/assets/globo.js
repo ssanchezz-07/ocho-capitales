@@ -56,8 +56,10 @@
     'if(humo>.003){vec2 q=(f-ver)/min(res.x,res.y)*dpr;for(int j=0;j<2;j++){float fa=fract(t*.62+float(j)*.5),z=mix(4.6,.55,fa);float v=nube(q*z+vec2(float(j)*7.3,t*.12));v=smoothstep(.42,.86,v)*sin(fa*3.14159)*humo;' +
     'vec3 cv=mix(vec3(.50,.36,.68),vec3(1.0,.82,.58),clamp(1.0-length(q)*1.5,0.0,1.0));o.rgb=mix(o.rgb,cv,v*.62);o.a=max(o.a,v*.62);}}' +
     'o.a=clamp(max(o.a,max(o.r,max(o.g,o.b))),0.0,1.0);gl_FragColor=o;}';
+  // sin tarjeta gráfica (WebGL por programa) se quedaría todo a tirones: ahí, lo de siempre
+  function sinGrafica(gl) { var x = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER))); }
   function cuerpo(cv, d3, M) {
-    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) return null; gl.getExtension('EXT_shader_texture_lod');
+    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, failIfMajorPerformanceCaveat: true }); if (!gl || sinGrafica(gl)) return null; gl.getExtension('EXT_shader_texture_lod');
     function sh(tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
     var a = sh(gl.VERTEX_SHADER, VERT), b = sh(gl.FRAGMENT_SHADER, FRAG), pr = gl.createProgram(); if (!a || !b) return null;
     gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
@@ -155,7 +157,7 @@
         dest = { lon: P.lon0 + (P.ancho / 2 - P.pad) / P.sx, lat: P.lat1 - (P.alto / 2 - P.pad) / P.sy, x: rc.left + rc.width / 2, y: rc.top + rc.height / 2, k: P.sy * rc.height / P.alto / R0 };
       }
       medir(); addEventListener('resize', function () { if (!hecho) medir(); });
-      var DUR = 6300, vela = datos.caps && caps.length ? [-4.9, 37.4] : null;
+      var calidad = 1, DUR = 6300, vela = datos.caps && caps.length ? [-4.9, 37.4] : null;
       function cuadro(t) {
         var m = Math.min(W, H), k0 = m * 0.36, a = sine(cl(t / 3400)), kb = cl((t - 900) / 3900), b = pinta ? (kb < 0.6 ? 0.62 * Math.pow(kb / 0.6, 2.5) : 0.62 + 0.38 * (1 - Math.pow(1 - (kb - 0.6) / 0.4, 4.0761))) : pow2(kb);
         var l0 = pinta ? 24 : 35, f0 = pinta ? 17 : 22, lon = l0 + (dest.lon - l0) * a, lat = f0 + (dest.lat - f0) * a, k = k0 * Math.pow(dest.k / k0, b) * (pinta ? 0.92 + 0.08 * suave(0, 1200, t) : 1);
@@ -177,7 +179,7 @@
           vuelo.style.transformOrigin = ((dest.x / W + MA) / (1 + 2 * MA) * 100).toFixed(2) + '% ' + ((dest.y / H + MA) / (1 + 2 * MA) * 100).toFixed(2) + '%';
           vuelo.style.transform = tl > 0.001 ? 'perspective(' + Math.round(m * 1.7) + 'px) rotateX(' + (46 * tl).toFixed(2) + 'deg) scale(' + (1 + 0.12 * tl).toFixed(3) + ')' : 'none';
           vuelo.classList.toggle('es-inclinado', tl > 0.001);
-          pinta({ w: W * (1 + 2 * MA), h: H * (1 + 2 * MA), dpr: Math.min(devicePixelRatio || 1, W > 900 ? 1 : 1.5), cx: proy.translate()[0] + W * MA, cy: proy.translate()[1] + H * MA, vx: (qv ? qv[0] : -999) + W * MA, vy: (qv ? qv[1] : -999) + H * MA,
+          pinta({ w: W * (1 + 2 * MA), h: H * (1 + 2 * MA), dpr: calidad * Math.min(devicePixelRatio || 1, W > 900 ? 1 : 1.5), cx: proy.translate()[0] + W * MA, cy: proy.translate()[1] + H * MA, vx: (qv ? qv[0] : -999) + W * MA, vy: (qv ? qv[1] : -999) + H * MA,
             k: k, t: t / 1000, sale: sale, humo: suave(2500, 3300, t) * (1 - suave(3700, 4600, t)), vela: suave(250, 900, t) * (1 - suave(4300, 4800, t)) * (1 + 0.8 * suave(1500, 3600, t)), cerca: cerca, lon: lon, lat: lat, alba: sine(cl((t - 700) / 3600)) });
           if (!o.quieto) hilar(t);
         }
@@ -194,8 +196,9 @@
       }
       // con «reducir movimiento»: España ya de frente, quieta, y un fundido
       if (o.quieto) { cuadro(3600); S.style.transform = 'none'; S.style.opacity = '1'; capa.style.opacity = '1'; setTimeout(acabar, 1600); return; }
-      var t0 = 0;
-      raf = requestAnimationFrame(function anim(ts) { if (!t0) t0 = ts; var t = T = ts - t0; cuadro(t); if (t < DUR) raf = requestAnimationFrame(anim); else { acabar(); if (pinta) rafH = requestAnimationFrame(function sigue(ts) { var t = ts - t0; hilar(t); if (t < 7900) rafH = requestAnimationFrame(sigue); else hilos.remove(); }); } });
+      // si el teléfono no llega, el planeta baja de resolución (nunca de velocidad)
+      var t0 = 0, antes = 0, tarde = 0;
+      raf = requestAnimationFrame(function anim(ts) { if (!t0) t0 = ts; var t = T = ts - t0; tarde = antes && ts - antes > 30 ? tarde + 1 : Math.max(0, tarde - 1); antes = ts; if (tarde > 5 && calidad > 0.45) { calidad *= 0.7; tarde = 0; } cuadro(t); if (t < DUR) raf = requestAnimationFrame(anim); else { acabar(); if (pinta) rafH = requestAnimationFrame(function sigue(ts) { var t = ts - t0; hilar(t); if (t < 7900) rafH = requestAnimationFrame(sigue); else hilos.remove(); }); } });
     }).catch(acabar);
   };
 })();

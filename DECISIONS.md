@@ -1,5 +1,10 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · Entrada del globo renovada y la tela sin frenar la carga (Pablo: «¿cómo la mejorarías para que fuese más impresionante?»)
+- **Globo** (`site/assets/globo.js`): el cuerpo se pinta con WebGL propio (terciopelo con relieve, luz de amanecer, la vela de Andalucía desde el primer instante, incienso y el suelo inclinado en la bajada). Las líneas de oro siguen en SVG. Dura lo mismo, unos 6 s, y sale una vez por visita.
+- **Un solo movimiento:** de cada capital sube un hilo de oro a su palo y suelta su colgadura (`tela.js` escucha el evento `oc-globo`).
+- **Velocidad:** la tela arranca con la página ya cargada. Sin tarjeta gráfica se quedan las imágenes y el globo de siempre; si la gráfica no llega, la tela se retira y el planeta baja de resolución.
+
 ## 2026-12-22 · Escenas inmersivas: colgaduras de tela, capitales a sangre y fichas a la luz de la vela (encargo de Pablo: «usa repos y plugins de generación de webs impresionantes»)
 - **Repos y plugins:** Impeccable (guías y detector) y frontend-design, solo como herramientas de trabajo: no entra código suyo en la web. GSAP, Lenis, Motion y three.js se miraron y no se usan, por peso y por la regla de no llevar librerías.
 - **Qué cambia:** portada (las ocho colgaduras ondean al tocarlas y, en la primera visita, caen tras el globo; en el ordenador cuelgan de lo alto), cabecera de las ocho capitales y cabecera de las fichas. El resto de la web sigue igual.

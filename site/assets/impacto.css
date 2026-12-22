@@ -3,7 +3,7 @@
 
 /* ---------- la tela ---------- */
 .oc-tela { position: absolute; z-index: 5; pointer-events: none; }
-.oc-portada.tela-espera .oc-colg img, .oc-portada.tela-espera .oc-colg-name, .oc-portada.con-tela .oc-colg img, .oc-portada.con-tela .oc-colg-name, .oc-caphero.con-tela .oc-caphero-colg { opacity: 0; }
+.oc-portada.tela-espera .oc-colg img, .oc-portada.tela-espera .oc-colg-name, .oc-portada.con-tela .oc-colg img, .oc-portada.con-tela .oc-colg-name, .oc-caphero.tela-espera .oc-caphero-colg, .oc-caphero.con-tela .oc-caphero-colg { opacity: 0; }
 .oc-portada > .oc-tela { transition: opacity 260ms ease, transform 460ms var(--ease-out); }
 .oc-portada.is-ciudad > .oc-tela { opacity: 0; transform: translateY(-60%); }
 /* PC: cuelgan de lo alto de la portada, no flotan en medio */
