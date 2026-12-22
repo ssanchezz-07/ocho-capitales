@@ -79,10 +79,10 @@
 
   // ---------- medidas ----------
   // V: la vela en la pantalla. E: el recorrido de la foto: aumento y esquina al empezar y con la calle entera a la vista. F: la vista final
-  var W = 0, H = 0, dpr = 1, dprA = 1, V = null, E = null, F = null, fondo = '#080512';
+  var W = 0, H = 0, dpr = 1, dprA = 1, V = null, E = null, F = null, fondo = '#080512', brio = 1, lentos = 0;
   function mide() {
     var r = esc.getBoundingClientRect(), f = foto.getBoundingClientRect(), v = cera.getBoundingClientRect(), kv = v.width / CERA.w;
-    W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 3, Math.max(1, Math.sqrt(3.2e6 / (W * H)))); dprA = Math.min(dpr, 2.5, Math.max(1, Math.sqrt(2.4e6 / (W * H)))); // a la resolución de la pantalla
+    W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 3, Math.max(1, Math.sqrt(3.2e6 / (W * H)))); dprA = Math.max(.6, Math.min(dpr, 2.5, Math.max(1, Math.sqrt(2.4e6 / (W * H)))) * brio); // a la resolución de la pantalla
     if (v.width) V = { x: v.left - r.left + CERA.x * kv, y: v.top - r.top + CERA.y * kv, ancho: CERA.ancho * kv };
     F = { x: f.left - r.left, y: f.top - r.top, w: f.width, h: f.height };
     var e = Math.max(W / PALIO.w, H / PALIO.h) * 1.002; // la calle entera, o todo lo que cabe: siempre con el palio de arriba abajo
@@ -167,7 +167,9 @@
   var encendida = !portada, reloj = 0, ultimo = 0, raf = 0;
   function bucle(ahora) {
     raf = 0; if (acabada) return; if (!visible || document.hidden) { ultimo = 0; return; }
-    reloj += ultimo ? Math.min(ahora - ultimo, 64) : 16; ultimo = ahora;
+    var dt = ultimo ? ahora - ultimo : 16; reloj += Math.min(dt, 64); ultimo = ahora;
+    // un móvil modesto que no llega a 25 imágenes por segundo en el vuelo: antes menos nítido que a tirones
+    if (reloj > T.sube) { lentos = dt > 40 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 7 && brio > .3) { lentos = 0; brio *= .7; mide(); } }
     // con red lenta, la vela espera encendida a que llegue todo; si algo falla, se va directo al final
     if (reloj > T.sale && reloj < T.sale + 200) { if (![palio, tejados, cirio, llama].every(function (i) { return i.complete; }) || !vuelo || !(vuelo.listo || vuelo.falla)) reloj = T.sale; else if (![palio, tejados, cirio, llama].every(lista)) { termina(); return; } }
     if (vuelo && vuelo.falla && reloj > T.sube - 300) { termina(); return; } // sin WebGL: de la calle, a la vista final
