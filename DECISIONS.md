@@ -1,5 +1,12 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · Escenas inmersivas: colgaduras de tela, capitales a sangre y fichas a la luz de la vela (encargo de Pablo: «usa repos y plugins de generación de webs impresionantes»)
+- **Repos y plugins:** Impeccable (guías y detector) y frontend-design, solo como herramientas de trabajo: no entra código suyo en la web. GSAP, Lenis, Motion y three.js se miraron y no se usan, por peso y por la regla de no llevar librerías.
+- **Qué cambia:** portada (las ocho colgaduras ondean al tocarlas y, en la primera visita, caen tras el globo; en el ordenador cuelgan de lo alto), cabecera de las ocho capitales y cabecera de las fichas. El resto de la web sigue igual.
+- **Fotos verticales** (Granada, Córdoba, Huelva y Almería): en pantalla ancha van enteras a la derecha y se funden con el color de su capital; estiradas saldrían borrosas.
+- **Cádiz:** el nombre caía sobre la cara del Cristo. La foto se aparta (`es-rostro`).
+- **Aviso de Impeccable que no se sigue:** marca los degradados morados y la luz cálida como típicos de webs hechas con IA. El morado es la marca y la luz es la vela.
+
 ## 2026-12-22 · Contenido: bandas de 2026, horas y recorridos de Jaén, seis fichas nuevas, cambios de banda y lo aprobado para 2027, titulares y autores, y el Cristo de la Escucha en el plano (encargo de Pablo del 21-dic: «continuar con la mejora del contenido y ampliación»)
 - **Bandas de 2026** (`jaen-musica.json`, `cadiz-musica.json`, nuevo, y `almeria-musica.json`): de los PDF del programa «Nazareno» de Canal Sur 2026, que dan 404 desde la nube y se leyeron en el portátil. Las fichas dicen el año (`anio_lista`). Los PDF no se suben al repo: tienen derechos.
 - **Cambios de banda para 2027:** unos 25, en Sevilla, Jaén, Granada, Cádiz, Almería, Córdoba y Málaga (`acompanamientos-noticias.json`, `malaga-musical.json`), cada uno con su noticia.
