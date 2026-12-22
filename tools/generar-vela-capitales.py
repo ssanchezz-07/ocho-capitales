@@ -9,10 +9,10 @@ import numpy as np
 from PIL import Image, ImageCms, ImageDraw
 from scipy.ndimage import binary_opening, gaussian_filter as G, label
 # Todo en píxeles de la foto a W de ancho. alto: hasta qué fila se usa. mas: filas de cielo añadidas arriba. cielo: contorno del cielo, y umbral de
-# claridad por encima del cual ya es fachada o palio. casa: lo que sigue subiendo por encima del borde de la foto. luna: va con el cielo.
+# claridad por encima del cual ya es fachada o palio. borra: esquina de un edificio que se quedaría en el aire al subir la cámara; se cambia por el cielo de al lado. luna: va con el cielo.
 K={
  'almeria':dict(W=1920,mas=500,um=.075,cielo=[(0,0),(0,330),(250,200),(420,220),(560,400),(660,480),(660,520),(1320,560),(1335,680),(1370,830),(1660,830),(1700,700),(1920,605),(1920,0)]),
- 'cadiz':dict(W=1920,mas=300,um=.062,casa=[(-5,-300),(385,-300),(385,2),(-5,2)],cielo=[(385,0),(338,325),(135,368),(0,1030),(0,1640),(170,1900),(480,1900),(520,1300),(585,660),(1000,580),(1490,480),(1600,1000),(1700,1500),(1790,1790),(1920,1780),(1920,0)],
+ 'cadiz':dict(W=1920,mas=300,um=.062,borra=[(-20,-20),(400,-20),(398,30),(352,340),(150,384),(16,1036),(-20,1036)],cielo=[(0,0),(0,1640),(170,1900),(480,1900),(520,1300),(585,660),(1000,580),(1490,480),(1600,1000),(1700,1500),(1790,1790),(1920,1780),(1920,0)],
   velas=[(1020,1385,26),(1370,1155,20),(1525,1200,21),(907,1221,19),(1475,1224,22),(1379,1233,22),(1248,1241,19),(1298,1244,21),(1415,1250,21),(1504,1252,22),(1212,1257,21),(1561,1262,21),(1337,1263,23),(1257,1272,22),(990,1281,25),(1464,1285,20),(1375,1287,24),(835,1291,19),(1286,1291,24),(1513,1295,26),(737,1298,19),(908,1298,20),(756,1308,17),(1177,1309,23),(1206,1311,21),(917,1321,21),(993,1327,24),(1430,1332,26),(702,1337,22),(847,1337,20),(772,1344,21),(1332,1344,26),(932,1349,21),(1248,1349,28),(1123,1355,24),(708,1369,24),(853,1371,22),(781,1372,22),(1157,1373,24),(619,1388,21),(960,1396,23),(637,1397,24),(715,1410,23),(877,1412,19),(791,1430,24)]),
  'cordoba':dict(W=1920,mas=0,um=.30,cielo=[(0,0),(0,128),(640,140),(840,232),(850,300),(1140,300),(1145,236),(1118,128),(1185,0)]),
  'huelva':dict(W=1920,mas=0,um=0,cielo=[]),
@@ -49,6 +49,9 @@ def hace(c,ent,sal):
     a=np.asarray(im,np.float32)[:k.get('alto')]/255; H=a.shape[0]; rg=np.random.default_rng(3)
     if c=='huelva': a=1-(1-np.clip(noche(a),0,1))**1.3
     if 'velas' in k: a=enciende(a,k['velas'])
+    if 'borra' in k:
+        q=Image.new('L',(W,H),0); ImageDraw.Draw(q).polygon(k['borra'],fill=255); q=G(np.asarray(q,np.float32)/255,2.5)[...,None]
+        a=a*(1-q)+q*(G(a[:,420:620].mean(1).clip(0,.03),(40,0))[:,None]+G(rg.normal(size=(H,W,1)),(1,1,0))*.006)
     m=np.zeros((H,W),np.float32)
     if k['cielo']:
         q=Image.new('L',(W,H),0); ImageDraw.Draw(q).polygon(k['cielo'],fill=255); q=np.asarray(q)>0; l=G(a.mean(2),2.); s=q&(l<k['um'])
@@ -59,8 +62,6 @@ def hace(c,ent,sal):
     if n:   # más cielo: el de la última fila, cada vez más liso y más oscuro
         t=G(a[:40].mean(0),(60,0)); y=np.arange(-n,0,dtype=np.float32)[:,None,None]; w=np.exp(y/160.); md=t[m[0]>.5].mean(0) if 'velas' in k else t.mean(0); f=t[None]*w+md*.82*(1-w); f+=G(rg.normal(size=(n,W,1)),(1,1,0))*.006
         f[-60:]+=(a[:60][::-1]-f[-60:])*(np.linspace(0,1,60)**2)[:,None,None]; mf=np.ones((n,W),np.float32)
-        if 'casa' in k:
-            q=Image.new('L',(W*2,n*2),0); ImageDraw.Draw(q).polygon([(x*2,(v+n)*2) for x,v in k['casa']],fill=255); q=G(np.asarray(q.resize((W,n),Image.BOX),np.float32)/255,1.2); e=G(a[:n][::-1],(2,2,0)); w=np.exp(y/240.); f=f*(1-q[...,None])+q[...,None]*(e*w*.9+np.array([.035,.033,.045])*(1-w)); mf=1-q
         a=np.concatenate([f,a]); m=np.concatenate([mf,m]); H+=n
     # sin el ruido de los fondos lisos, pesa menos
     sm=G(a,(1.2,1.2,0)); dt=G(np.abs(a-sm).mean(2),2.5)[...,None]; u=np.clip((dt-.008)/.012,0,1); a=np.clip(sm*(1-u)+a*u,0,1)
