@@ -1,5 +1,14 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · «Enciende la vela»: de la vela de cera al paso, de noche (Pablo: «continúa con esto»)
+- **Qué cambia:** la vela de trazo y la calle dibujada con el nazareno (aprobadas el 13-nov) dejan paso a una vela de cera realista y a una foto real. Al encenderla, la cámara se aleja y la vela es una de las del paso de la Soledad de Almería. Se quedan los textos, las frases, la cuenta atrás y el botón.
+- **Por qué:** debajo del mapa nocturno real, el dibujo desentonaba. Pablo prefiere imagen real y sobria, sin aspecto de dibujo ni de maqueta.
+- **La foto** es la de la capital Almería (`c-almeria-1024.webp`, CC BY-SA 4.0), que ya tenía su crédito en Créditos. Si algún día se retira, hay que cambiarla también en `site/vela.mjs` y ajustar en `assets/vela.js` qué vela se elige (`FOTO`).
+- **Cómo está hecho:** tres imágenes nuevas, 56 KB en total (`tools/generar-vela.cjs` y `tools/generar-vela.py`). La llama se mueve por franjas. Lejos del foco se usa una copia desenfocada de la foto.
+- **Descartado:** una calle con nazarenos en 3D (parecía de videojuego) y repetir la foto de Sevilla.
+- **Volver con Atrás** desde «Próxima Semana Santa»: la vela sigue encendida.
+- **Velocidad:** portada en local, 95, 96, 86 y 96 (antes, 83, 95, 86 y 87).
+
 ## 2026-12-22 · El mapa de la portada, Andalucía de noche desde el espacio (Pablo: «esto también me gustaría mejorarlo»; al verlo, «eso sí me gusta más»)
 - **Qué cambia:** el mapa «Bordado» (provincias de colores, cordón y catedrales) deja paso a la vista nocturna real de la NASA (Black Marble 2016), en el morado de la casa. Quedan las luces de los pueblos y los nombres de las ocho capitales.
 - **Descartado por Pablo antes:** relieve en los colores de las capitales («no me convence»), maqueta 3D, orfebrería y noche de velas («raros, muy saturados»), y dos versiones sobrias con bordes de oro («son feos»).

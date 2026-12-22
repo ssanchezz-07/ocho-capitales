@@ -1075,19 +1075,16 @@ function pageHome() {
 ${TEMPORADA.fuera ? seccionVela(true) : ''}
 <section class="oc-agenda-home" aria-labelledby="agenda-home"><h2 class="oc-h2" id="agenda-home">Agenda</h2>${evs.length ? `<ol class="oc-evs">${evs.slice(0, 6).map(agendaItem).join('')}</ol>` : '<p class="oc-empty">Aún no hay actos próximos.</p>'}<a class="oc-link" href="${u('calendario/')}">Calendario cofrade completo${icon('arrow')}</a></section>
 </div>`;
-  write('index.html', layout({ title: '', body, path: '', head: `${COLG_PRELOAD}${EXT.length ? `<script>window.OCX=${JSON.stringify(EXT).replace(/</g, '\\u003c')};${EXT_CALC}</script>` : ''}${HEAD_ENTRADA}<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}">${INMERSIVA()}${TEMPORADA.fuera ? VELA_HEAD(false) : ''}`, jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, url: abs(''), inLanguage: 'es', description: TAGLINE, potentialAction: { '@type': 'SearchAction', target: abs('buscar/') + '?q={q}', 'query-input': 'required name=q' } } }));
+  write('index.html', layout({ title: '', body, path: '', head: `${COLG_PRELOAD}${EXT.length ? `<script>window.OCX=${JSON.stringify(EXT).replace(/</g, '\\u003c')};${EXT_CALC}</script>` : ''}${HEAD_ENTRADA}<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}">${INMERSIVA()}${TEMPORADA.fuera ? VELA_HEAD() : ''}`, jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, url: abs(''), inLanguage: 'es', description: TAGLINE, potentialAction: { '@type': 'SearchAction', target: abs('buscar/') + '?q={q}', 'query-input': 'required name=q' } } }));
 }
-// «Enciende la vela» y la calle camino de la próxima Semana Santa (site/vela.mjs y assets/vela.js; diseño de Pablo del 13-nov).
-// En la portada, fuera de temporada, empieza con la vela apagada; en «Próxima Semana Santa», ya en la calle con el nazareno andando.
-// Los textos de siempre (año, cuenta atrás y botón) están en el HTML desde el principio; en la portada aparecen al echar a andar.
+// «Enciende la vela» y el paso de noche, camino de la próxima Semana Santa (site/vela.mjs y assets/vela.js).
+// En la portada, fuera de temporada, empieza con la vela apagada; en «Próxima Semana Santa», ya en la escena final.
+// Los textos de siempre (año, cuenta atrás y botón) están en el HTML desde el principio; en la portada aparecen al final.
 function seccionVela(enPortada) {
   const boton = enPortada ? `<a class="oc-btn oc-vela-btn" href="${u('proxima-semana-santa/')}">Fechas y qué traerá cada capital${icon('arrow')}</a>` : `<a class="oc-btn oc-vela-btn is-abajo" href="#prox-jornadas">Las jornadas y cada capital${icon('arrow')}</a>`;
-  return escenaVela({ modo: enPortada ? 'portada' : 'proxima', anio: TEMPORADA.anio, lead: leadHoy(), boton, colores: D.capitales.map((c) => c.color) });
+  return escenaVela({ modo: enPortada ? 'portada' : 'proxima', anio: TEMPORADA.anio, lead: leadHoy(), boton, img: (f) => `${u('assets/img/' + f)}?v=${huellaImg(f)}` });
 }
-// en «Próxima Semana Santa» la escena está arriba: la página no se pinta hasta que el lienzo tiene su primer fotograma (Chrome).
-// Allí va antes de las hojas de estilo: su script escribe la etiqueta de vela.js, y un script detrás de una hoja de estilo espera
-// a que llegue; delante, vela.js se pide en cuanto se lee el <head>, como cuando la etiqueta estaba escrita en el HTML
-const VELA_HEAD = (bloquea) => cabezaVela(`${u('assets/vela.js')}?v=${HUELLA.vela}`, bloquea);
+const VELA_HEAD = () => cabezaVela(`${u('assets/vela.js')}?v=${HUELLA.vela}`);
 // Próxima Semana Santa (botón de la portada fuera de temporada): cuenta atrás, fechas de cada jornada y qué tendrá cada capital.
 // Los recorridos del año se publican aquí y en el plano en cuanto cada agrupación o consejo dé a conocer sus itinerarios oficiales.
 // Lo ya aprobado por consejos y agrupaciones (orden, horarios comunes) mientras no hay itinerarios: site/data/semana-santa-2027.json.
@@ -1109,7 +1106,7 @@ ${aprobado ? `<section aria-labelledby="prox-apr"><h2 class="oc-h2" id="prox-apr
 <section aria-labelledby="prox-caps"><h2 class="oc-h2" id="prox-caps">Qué tendrá cada capital</h2><ul class="oc-prox-caps">${caps}</ul></section>
 <p class="oc-note">Mientras tanto, las salidas extraordinarias anunciadas están en el plano de cada ciudad (portada) y en el <a href="${u('calendario/')}">calendario cofrade</a>.</p>
 </div>`;
-  write('proxima-semana-santa/index.html', layout({ title: `Semana Santa ${A}: fechas y cuenta atrás`, desc: `Fechas de cada jornada de la Semana Santa ${A} en las ocho capitales andaluzas y cuenta atrás para el Domingo de Ramos.`, body, path: 'proxima-semana-santa/', head: `${VELA_HEAD(true)}<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}">`, crumbs: [['Portada', u()], [`Semana Santa ${A}`, '']] }));
+  write('proxima-semana-santa/index.html', layout({ title: `Semana Santa ${A}: fechas y cuenta atrás`, desc: `Fechas de cada jornada de la Semana Santa ${A} en las ocho capitales andaluzas y cuenta atrás para el Domingo de Ramos.`, body, path: 'proxima-semana-santa/', head: `${VELA_HEAD()}<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}">`, crumbs: [['Portada', u()], [`Semana Santa ${A}`, '']] }));
 }
 // Hoy: qué sale en cada jornada en las ocho capitales (antes en la portada), con la cuenta atrás y la curiosidad del día.
 function pageHoy() {
