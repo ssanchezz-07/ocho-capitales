@@ -129,6 +129,16 @@
 /* ---- entrada de la primera visita: del globo a Andalucía (assets/globo.js) ---- */
 .oc-globo { position: fixed; inset: 0; z-index: 200; background: var(--oc-cielo, #0b0511); background-size: var(--oc-cielo-t, auto); cursor: pointer; }
 .oc-globo-svg { display: block; width: 100%; height: 100%; }
+.oc-globo { overflow: hidden; }
+.oc-globo-vuelo { position: absolute; inset: -22%; }
+.oc-globo-vuelo.es-inclinado { -webkit-mask: linear-gradient(transparent 4%, #000 34%); mask: linear-gradient(transparent 4%, #000 34%); }
+.oc-globo-cuerpo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oc-globo-vuelo .oc-globo-svg { position: absolute; left: 15.2778%; top: 15.2778%; width: 69.4444%; height: 69.4444%; overflow: visible; }
+.con-cuerpo :is(.oc-gl-mar, .oc-gl-sombra, .oc-gl-aura, .oc-gl-aura2) { display: none; }
+.con-cuerpo :is(.oc-gl-tierra, .oc-gl-tierra5, .oc-gl-espana) { fill: none; }
+.oc-hilos { position: fixed; inset: 0; z-index: 201; width: 100%; height: 100%; pointer-events: none; }
+.oc-hilo-oro { fill: none; stroke: #f0cf7e; stroke-width: 1.4; stroke-linecap: round; }
+.oc-chispa { fill: #fff3cf; }
 .oc-globo-saltar { position: fixed; z-index: 201; top: max(16px, env(safe-area-inset-top)); right: 16px; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(201, 161, 74, .55); background: rgba(255, 255, 255, .08); color: #f4eff9; font: 500 15px/1 Heebo, system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .oc-globo-saltar:focus-visible { outline: 2px solid #e7c877; outline-offset: 2px; }
 
@@ -487,3 +497,23 @@
 /* con la salida a la vista, el saludo de erCuñao baja 4 px para no rozar el botón; en pantallas muy pequeñas (320×568), donde no cabe sin taparlo, no sale */
 html:has(.oc-home.hay-ext) .oc-cunao-btn .oc-cunao-bocadillo { bottom: 6px; }
 @media (max-width: 340px), (max-height: 600px) { html:has(.oc-home.hay-ext) .oc-cunao-btn .oc-cunao-bocadillo { display: none; } }
+
+/* ---------- Mapa «Noche» (22-dic): Andalucía de noche desde el espacio. Las imágenes sobresalen del mapa 200 unidades a los lados y 170 arriba y abajo ---------- */
+.oc-mapa-tierra, .oc-mapa-luces { position: absolute; left: -20%; top: -27.642%; width: 140%; height: 155.285%; max-width: none; pointer-events: none; opacity: 0; transition: opacity .7s ease; }
+.con-noche .oc-mapa-tierra, .con-noche .oc-mapa-luces { opacity: 1; }
+.oc-mapa-luces { -webkit-mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 240% 100% no-repeat; mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 240% 100% no-repeat; }
+.is-encendido .oc-mapa-luces { -webkit-mask-position: 0 0; mask-position: 0 0; transition: opacity .7s ease, -webkit-mask-position 2.2s cubic-bezier(.35, 0, .3, 1), mask-position 2.2s cubic-bezier(.35, 0, .3, 1); }
+.oc-home .oc-portada .oc-prov2 { fill: #22123a; stroke: transparent; stroke-width: 1.4px; cursor: pointer; transition: fill .25s ease, fill-opacity .25s ease, stroke .25s ease, opacity .45s ease; }
+.oc-home .oc-portada .con-noche .oc-prov2 { fill-opacity: 0; }
+.oc-home .oc-portada .oc-prov2.is-luz { fill: color-mix(in srgb, var(--c) 70%, #f0d79c); fill-opacity: .3; stroke: #f0d79c; }
+.oc-home .oc-portada [data-sel] .oc-prov2 { fill: #1b0f2e; fill-opacity: 1; }
+.oc-home .oc-portada [data-sel] .oc-prov2.is-on { fill: color-mix(in srgb, var(--c) 45%, #1b0f2e); }
+.oc-home .oc-portada [data-sel] .oc-mapa-tierra, .oc-home .oc-portada [data-sel] .oc-mapa-luces { opacity: 0; transition: opacity .25s ease; }
+.oc-home .oc-portada .oc-mares { pointer-events: none; }
+.oc-home .oc-portada .oc-capnom { color: #fff; font-size: clamp(.95rem, 1.7vw, 1.3rem); text-shadow: 0 0 3px #0a0412, 0 0 7px #0a0412, 0 1px 12px #0a0412; transition: color .2s ease; }
+.oc-home .oc-portada .oc-capnom.is-luz { color: #f0d79c; }
+.oc-capnom.is-l { transform: translate(calc(-100% - 10px), -50%); }
+.oc-home .oc-portada .oc-punto { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff4d6; box-shadow: 0 0 6px 2px rgb(255 226 160 / .9), 0 0 18px 6px rgb(255 180 80 / .45); }
+.oc-home .oc-portada .oc-punto::after { inset: -19px; }
+.oc-mares text { fill: rgb(214 200 236 / .6); }
+@media (prefers-reduced-motion: reduce) { .oc-mapa-tierra, .oc-mapa-luces, .is-encendido .oc-mapa-luces, .oc-home .oc-portada .oc-prov2, .oc-home .oc-portada .oc-capnom { transition: none; } }

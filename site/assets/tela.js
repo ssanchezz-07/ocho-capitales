@@ -36,6 +36,9 @@
 
   function compila(gl, tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
 
+  // sin tarjeta gráfica (WebGL por programa) se quedaría todo a tirones: ahí, lo de siempre
+  function sinGrafica(gl) { var x = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER))); }
+
   // ---------- una tela ----------
   function Tela(retardo) {
     this.x = new Float32Array(NP * 3); this.v = new Float32Array(NP * 3); this.n = new Float32Array(NP * 3);
@@ -130,8 +133,8 @@
   // o.caja: donde se pone el lienzo · o.zona: lo que escucha el puntero · o.piezas: [{img, nombre}] · o.caer: caen al empezar
   function montar(o) {
     var cv = document.createElement('canvas'); cv.className = 'oc-tela'; cv.setAttribute('aria-hidden', 'true');
-    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, depth: false, powerPreference: 'low-power' });
-    if (!gl || !gl.getExtension('OES_standard_derivatives')) return null;
+    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, depth: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+    if (!gl || sinGrafica(gl) || !gl.getExtension('OES_standard_derivatives')) return null;
     var vs = compila(gl, gl.VERTEX_SHADER, VERT), fs = compila(gl, gl.FRAGMENT_SHADER, FRAG); if (!vs || !fs) return null;
     var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr);
@@ -147,7 +150,7 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
     gl.uniform2f(U.px, 1.6 / 512, 1.6 / 1024);
 
-    var campos = [], telas = o.piezas.map(function (p, n) { return new Tela(o.caer ? n * 0.075 : 0); }), tex = [];
+    var campos = [], telas = o.piezas.map(function (p, n) { return new Tela(o.caer ? o.turno ? o.turno(n) : n * 0.075 : 0); }), tex = [];
     function ponTexturas() {
       o.piezas.forEach(function (p, n) {
         tex[n] = tex[n] || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex[n]); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -189,10 +192,10 @@
       gl.bindTexture(gl.TEXTURE_2D, tex[n]); gl.uniform3fv(U.campo, campos[n]);
     }
 
-    var raf = 0, ult = 0, resto = 0, visible = true, quietos = 0, lento = 0, muerto = false;
+    var tarde = 0, raf = 0, ult = 0, resto = 0, visible = true, quietos = 0, lento = 0, muerto = false;
     function cuadro(ahora) {
       raf = 0; if (muerto || !visible || document.hidden) return;
-      var dt = Math.min(0.05, (ahora - ult) / 1000 || PASO); ult = ahora; resto += dt; var e = 0, n, vueltas = 0;
+      var hueco = ahora - ult, dt = Math.min(0.05, hueco / 1000 || PASO); ult = ahora; resto += dt; var e = 0, n, vueltas = 0;
       var t0 = performance.now();
       while (resto >= PASO && vueltas < 5) { resto -= PASO; vueltas++; for (n = 0; n < telas.length; n++) { if (telas[n].espera > 0) { telas[n].espera -= PASO; e = 1; continue; } telas[n].paso(); } }
       if (vueltas === 5) resto = 0;
@@ -201,6 +204,8 @@
       pintar();
       // un móvil que no llega: se vuelve a las imágenes de siempre
       lento = performance.now() - t0 > 22 ? lento + 1 : Math.max(0, lento - 1); if (lento > 24) return quitar();
+      // y si lo que no llega es la gráfica (menos de 20 cuadros por segundo sostenidos), también
+      tarde = hueco > 50 && hueco < 1000 ? tarde + 1 : Math.max(0, tarde - 1); if (tarde > 20) return quitar();
       quietos = e < 2e-7 * 225 && Math.abs(dx) + Math.abs(dy) < 0.4 ? quietos + 1 : 0;
       if (quietos < 12) raf = requestAnimationFrame(cuadro);
     }
@@ -235,26 +240,37 @@
     ponTexturas(); pintar(); o.marca.classList.add('con-tela');
     if (!o.caer) telas.forEach(function (t, n) { t.viento(t.w * 0.008, -t.w * (0.022 + 0.006 * (n % 3))); });
     despierta();
-    return { quitar: quitar };
+    // otra vuelta del globo: se recogen en el palo y se sueltan al llegar
+    return { quitar: quitar,
+      recoge: function () { if (muerto) return; telas.forEach(function (t) { t.w = 0; t.espera = 1e9; }); medir.firma = ''; medir(true); ponTexturas(); pintar(); },
+      suelta: function () { if (muerto) return; telas.forEach(function (t, n) { t.espera = o.turno ? o.turno(n) : n * 0.075; }); despierta(); } };
   }
 
-  function listas(imgs) { return Promise.all(imgs.map(function (i) { return i.complete && i.naturalWidth ? 0 : i.decode(); }).concat(document.fonts ? document.fonts.load('400 24px Karantina', 'SEVILLA') : 0)); }
+  // primero, la página: la tela empieza con todo cargado y un respiro, para no retrasar la foto principal
+  var cargada = new Promise(function (ok) { var ya = function () { (window.requestIdleCallback || setTimeout)(ok, window.requestIdleCallback ? { timeout: 600 } : 120); }; if (document.readyState === 'complete') ya(); else addEventListener('load', ya, { once: true }); });
+  function listas(imgs) { return cargada.then(function () { return Promise.all(imgs.map(function (i) { return i.complete && i.naturalWidth ? 0 : i.decode(); }).concat(document.fonts ? document.fonts.load('400 24px Karantina', 'SEVILLA') : 0)); }); }
 
   // Portada: las ocho. La primera vez, cuando el globo ha llegado a Andalucía, caen de su barra una tras otra
   var fila = document.querySelector('.oc-portada .oc-colg-row');
   if (fila) {
     var portada = fila.closest('.oc-portada'), caer = html.classList.contains('oc-entrando') || !!document.querySelector('.oc-globo'), piezas = [].map.call(fila.querySelectorAll('.oc-colg'), function (a) { return { img: a.querySelector('img'), nombre: a.querySelector('.oc-colg-name') }; });
+    // caen en el orden en que se encienden las capitales en el globo, de oeste a este
+    var ORDEN = ['huelva', 'sevilla', 'cadiz', 'cordoba', 'malaga', 'jaen', 'granada', 'almeria'], colgs = fila.querySelectorAll('.oc-colg'), turno = function (n) { var s = colgs[n].getAttribute('data-colg'); return 0.09 * Math.max(0, ORDEN.indexOf(s)); };
     // si van a caer, no se ven colgadas antes (con tope: pase lo que pase, a los 12 s están)
-    var fuera = function () { portada.classList.remove('tela-espera'); }; if (caer) { portada.classList.add('tela-espera'); setTimeout(fuera, 12000); }
+    var fuera = function () { portada.classList.remove('tela-espera'); }; if (caer) { portada.classList.add('tela-espera'); setTimeout(function tope() { if (document.querySelector('.oc-globo')) setTimeout(tope, 1500); else fuera(); }, 12000); }
     listas(piezas.map(function (p) { return p.img; })).then(function espera() {
       if (html.classList.contains('oc-entrando') || document.querySelector('.oc-globo')) return void setTimeout(espera, 60);
       if (portada.classList.contains('is-ciudad')) return void setTimeout(espera, 600);
-      montar({ caja: portada, zona: fila, marca: portada, piezas: piezas, caer: caer }); fuera();
+      var g = montar({ caja: portada, zona: fila, marca: portada, piezas: piezas, caer: caer, turno: turno }); fuera(); if (g) document.addEventListener('oc-globo', function (e) { if (e.detail === 'empieza') g.recoge(); else g.suelta(); });
     }).catch(fuera);
   }
   // Capital: la suya, que cuelga de lo alto de la foto
   var cab = document.querySelector('.oc-caphero.es-inmersiva'), una = cab && cab.querySelector('.oc-caphero-colg');
-  if (una) listas([una]).then(function () { montar({ caja: cab, zona: cab, marca: cab, piezas: [{ img: una }], caer: scrollY < 80, margen: 90 }); }).catch(function () { });
+  if (una) {
+    // si va a caer, no se ve colgada antes; si la página tarda, se queda colgada y solo la mueve la brisa
+    var puesta = function () { cab.classList.remove('tela-espera'); }, cae = scrollY < 80; if (cae) { cab.classList.add('tela-espera'); setTimeout(function () { cae = false; puesta(); }, 2200); }
+    listas([una]).then(function () { montar({ caja: cab, zona: cab, marca: cab, piezas: [{ img: una }], caer: cae, margen: 90 }); puesta(); }).catch(puesta);
+  }
 
   // ---------- fichas: la luz de la vela sigue al puntero sobre las imágenes ----------
   var alt = document.querySelector('.fx-hero.has-media');

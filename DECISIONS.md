@@ -1,5 +1,22 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · El mapa de la portada, Andalucía de noche desde el espacio (Pablo: «esto también me gustaría mejorarlo»; al verlo, «eso sí me gusta más»)
+- **Qué cambia:** el mapa «Bordado» (provincias de colores, cordón y catedrales) deja paso a la vista nocturna real de la NASA (Black Marble 2016), en el morado de la casa. Quedan las luces de los pueblos y los nombres de las ocho capitales.
+- **Descartado por Pablo antes:** relieve en los colores de las capitales («no me convence»), maqueta 3D, orfebrería y noche de velas («raros, muy saturados»), y dos versiones sobrias con bordes de oro («son feos»).
+- **Tocar:** la provincia entera elige su capital y se enciende en oro al pulsarla o al pasar el ratón.
+- **Globo:** al llegar anochece y se funde con este mismo mapa. Las provincias ya no se tiñen de colores.
+- **Cómo está hecho:** dos imágenes, tierra y luces (`tools/generar-mapa-noche.py`): 119 KB en el móvil y 192 KB en el ordenador. Se piden con la página ya pintada; si faltan, queda la silueta en terciopelo oscuro. Van en lienzo, así que Lighthouse no las cuenta como imagen principal.
+- **Velocidad:** portada en local, sin tarjeta gráfica, entre 83 y 95 en ocho medidas (85–87 antes). El 96 que se apuntó para el PR 16 fue una medida suelta.
+- `site/data/mapa-detalle.json` y su generador ya no se usan en la portada.
+
+## 2026-12-22 · Entrada del globo renovada y la tela sin frenar la carga (Pablo: «¿cómo la mejorarías para que fuese más impresionante?»)
+- **Globo definitivo (Pablo: «buena definición y luces con sentido»)** (`site/assets/globo.js`): la Tierra real de noche, con la misma imagen de la NASA que el mapa de la portada. Empieza de día y anochece de este a oeste mientras baja la cámara. Cada ciudad se enciende cuando le llega la noche.
+- **Fuera:** las costas dibujadas en oro, la vela, la onda, el incienso, las pavesas y las nubes. Parecían un dibujo, y sus luces se confundían con ciudades. Las ocho luces de las capitales y los hilos de oro se quedan.
+- **Cómo está hecho:** tres imágenes cada vez más finas (`globo-mundo`, `globo-europa` y `globo-zona`, 310 KB en total; antes, 155), hechas con `tools/generar-globo-noche.py`. La entrada las espera 1,5 s, y 1,2 s más si aún falta la del mundo. Si esa no llega, sale el globo de siempre, en SVG. La procedencia se cita solo en Créditos.
+- **Dura lo mismo,** unos 6 s, y sale una vez por visita.
+- **Un solo movimiento:** de cada capital sube un hilo de oro a su palo y suelta su colgadura (`tela.js` escucha el evento `oc-globo`).
+- **Velocidad:** la tela arranca con la página ya cargada. Sin tarjeta gráfica se quedan las imágenes y el globo de siempre; si la gráfica no llega, la tela se retira y el planeta baja de resolución.
+
 ## 2026-12-22 · Escenas inmersivas: colgaduras de tela, capitales a sangre y fichas a la luz de la vela (encargo de Pablo: «usa repos y plugins de generación de webs impresionantes»)
 - **Repos y plugins:** Impeccable (guías y detector) y frontend-design, solo como herramientas de trabajo: no entra código suyo en la web. GSAP, Lenis, Motion y three.js se miraron y no se usan, por peso y por la regla de no llevar librerías.
 - **Qué cambia:** portada (las ocho colgaduras ondean al tocarlas y, en la primera visita, caen tras el globo; en el ordenador cuelgan de lo alto), cabecera de las ocho capitales y cabecera de las fichas. El resto de la web sigue igual.
