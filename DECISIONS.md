@@ -6,12 +6,14 @@
 - **Tocar:** la provincia entera elige su capital y se enciende en oro al pulsarla o al pasar el ratón.
 - **Globo:** al llegar anochece y se funde con este mismo mapa. Las provincias ya no se tiñen de colores.
 - **Cómo está hecho:** dos imágenes, tierra y luces (`tools/generar-mapa-noche.py`): 119 KB en el móvil y 192 KB en el ordenador. Se piden con la página ya pintada; si faltan, queda la silueta en terciopelo oscuro. Van en lienzo, así que Lighthouse no las cuenta como imagen principal.
-- **Velocidad:** portada en local, sin tarjeta gráfica, 87–94 en cuatro medidas (85–87 antes). El 96 que se apuntó para el PR 16 fue una medida suelta.
+- **Velocidad:** portada en local, sin tarjeta gráfica, entre 83 y 95 en ocho medidas (85–87 antes). El 96 que se apuntó para el PR 16 fue una medida suelta.
 - `site/data/mapa-detalle.json` y su generador ya no se usan en la portada.
 
 ## 2026-12-22 · Entrada del globo renovada y la tela sin frenar la carga (Pablo: «¿cómo la mejorarías para que fuese más impresionante?»)
-- **Globo** (`site/assets/globo.js`): el cuerpo se pinta con WebGL propio (terciopelo con relieve, luz de amanecer, la vela de Andalucía desde el primer instante, incienso y el suelo inclinado en la bajada). Las líneas de oro siguen en SVG. Dura lo mismo, unos 6 s, y sale una vez por visita.
-- **Segundo borrador (Pablo: «mejora el globo aún más»):** montañas y luces nocturnas de las ciudades con datos reales (`globo-mundo.webp` y `globo-zona.webp`, 155 KB en total, hechas con `tools/generar-globo-relieve.py`), destello de amanecer, pavesas y una onda de luz desde la vela. Las luces van en oro, el único acento. Si las imágenes tardan más de 1,5 s, el globo sale sin esperar. La procedencia se cita solo en Créditos.
+- **Globo definitivo (Pablo: «buena definición y luces con sentido»)** (`site/assets/globo.js`): la Tierra real de noche, con la misma imagen de la NASA que el mapa de la portada. Empieza de día y anochece de este a oeste mientras baja la cámara. Cada ciudad se enciende cuando le llega la noche.
+- **Fuera:** las costas dibujadas en oro, la vela, la onda, el incienso, las pavesas y las nubes. Parecían un dibujo, y sus luces se confundían con ciudades. Las ocho luces de las capitales y los hilos de oro se quedan.
+- **Cómo está hecho:** tres imágenes cada vez más finas (`globo-mundo`, `globo-europa` y `globo-zona`, 310 KB en total; antes, 155), hechas con `tools/generar-globo-noche.py`. La entrada las espera 1,5 s, y 1,2 s más si aún falta la del mundo. Si esa no llega, sale el globo de siempre, en SVG. La procedencia se cita solo en Créditos.
+- **Dura lo mismo,** unos 6 s, y sale una vez por visita.
 - **Un solo movimiento:** de cada capital sube un hilo de oro a su palo y suelta su colgadura (`tela.js` escucha el evento `oc-globo`).
 - **Velocidad:** la tela arranca con la página ya cargada. Sin tarjeta gráfica se quedan las imágenes y el globo de siempre; si la gráfica no llega, la tela se retira y el planeta baja de resolución.
 
