@@ -18,7 +18,10 @@ export const FRASES_VELA = [
 ];
 export const IMG_VELA = { orbitaM: 'orbita-m.webp', orbita: 'orbita-pc.webp', cera: 'vela-cera.webp', cirio: 'vela-cirio.webp', luz: 'vela-cera-luz.webp', llama: 'vela-llama.webp' };
 // Lo de cada capital: foto, tejados, foto pequeña, casas y los 15 mapas del suelo. vela.js compone las direcciones; aquí va una huella por capital.
-const CAPS_VELA = ['huelva', 'cadiz', 'sevilla', 'cordoba', 'malaga', 'jaen', 'almeria', 'granada'];
+// Faltan Almería y Huelva: las fotos elegidas (la Soledad con la Alcazaba, de José Alfredo Felices Figueredo, y un palio del Jueves Santo de 2026,
+// de Manuel García) esperan su permiso. Con él, se añaden aquí y se suben sus tres imágenes. Hasta entonces, con esas capitales la escena va como
+// con «Todas».
+const CAPS_VELA = ['cadiz', 'sevilla', 'cordoba', 'malaga', 'jaen', 'granada'];
 const archivos = (c) => [`vela-${c}.webp`, `vela-${c}-tejados.webp`, `vela-${c}-m.webp`, `vuelo-${c}.bin`, ...Array.from({ length: 15 }, (_, n) => `vuelo-${c}-${String(n).padStart(2, '0')}.webp`)];
 const huella = (t) => { let h = 0x811c9dc5; for (const x of t) h = Math.imul(h ^ x.charCodeAt(0), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); };
 // Dónde cae cada capital en la vista desde la órbita, en tanto por uno (lo escribe tools/generar-orbita.py): [móvil, ordenador]

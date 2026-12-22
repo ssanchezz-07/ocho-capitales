@@ -44,4 +44,4 @@ al=np.asarray(r.resize((W,EX),Image.BOX),np.float32)/255; al=G(al,.9); mz=np.cli
 o=np.concatenate([np.dstack([arr,al]),np.dstack([a[:B],1-cielo])]); Image.fromarray((np.dstack([1-cielo]*3)*255).astype(np.uint8)).save(sys.argv[1]+'/molde.png')
 sm=G(a,(1.1,1.1,0)); dt=G(np.abs(a-sm).mean(2),2.5)[...,None]; k=np.clip((dt-.008)/.012,0,1); guarda(sm*(1-k)+a*k,'vela-granada.webp',50)   # sin el ruido de los fondos lisos, pesa menos
 guarda(o,'vela-granada-tejados.webp',66,alpha_quality=80)
-m=Image.open(D+'vela-granada.webp').convert('RGB'); m.resize((960,round(m.height*960/m.width)),Image.LANCZOS).save(D+'vela-granada-m.webp',quality=46,method=6)   # la pequeña, para cuando pasan las ocho
+m=Image.open(D+'vela-granada.webp').convert('RGB'); m.resize((1600,round(m.height*1600/m.width)),Image.LANCZOS).save(D+'vela-granada-m.webp',quality=46,method=6)   # a 1600 px, para cuando pasan las ocho
