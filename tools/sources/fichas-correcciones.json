@@ -1,6 +1,10 @@
 {
  "nota": "Correcciones de fichas de hermandad con su fuente (27-oct, inventario H1, H6, fechas en conflicto, La Cena y La Borriquita de Sevilla). Mandan sobre la ficha original: build-data.js las aplica al final y guarda la fuente de cada campo (relleno_fuentes). Formato: slug → campo → {valor, fuente, nota}. «titulares_renombrar»: nombre antiguo → {nombre, fuente}. «titulares_autor»: titular → {autor, imaginero, atrib, fuente}, solo si no traía autor. «titulares»: lista de nombres, solo si la ficha no trae ninguno.",
  "fichas": {
+  "resucitado-malaga": { "web": { "valor": "https://agrupaciondecofradias.com/", "fuente": "https://agrupaciondecofradias.com/" } },
+  "vera-cruz-malaga": { "web": { "valor": "https://cofradiasfusionadas.org/", "fuente": "https://cofradiasfusionadas.org/" } },
+  "lagrimas-y-favores-malaga": { "web": { "valor": "https://cofradiasfusionadas.org/", "fuente": "https://cofradiasfusionadas.org/" } },
+  "fusionadas-malaga": { "web": { "valor": "https://cofradiasfusionadas.org/", "fuente": "https://cofradiasfusionadas.org/" } },
   "el-nazareno-huelva": { "fundacion": { "valor": "1583", "fuente": "https://hermandadnazarenohuelva.com/cronologia/", "nota": "cronología de la web oficial" } },
   "el-descendimiento-cadiz": { "fundacion": { "valor": "hacia 1664", "fuente": "http://descendimientocadiz.com/hermandad/historia/", "nota": "web oficial; el Consejo de Cádiz da «hacia 1668». Pablo, 27-oct: se queda la de la web oficial" } },
   "la-resurreccion-sevilla": { "fundacion": { "valor": "1969", "fuente": "https://www.hermandaddelaresurreccion.com/historia/", "nota": "web oficial (reglas de 1972)" } },
@@ -72,7 +76,8 @@
    "fundacion": { "valor": "1958", "fuente": "https://www.parroquiamontserrat.com/archivo/archivo-2022/", "nota": "erigida por el obispo Ródenas en 1958" },
    "nombre_oficial": { "valor": "Hermandad del Santo Cristo de la Escucha", "fuente": "https://semanasantadeandalucia.es/hermandades/hermandad-del-santo-cristo-de-la-escucha/" }
   },
-  "soledad-de-nuestra-senora-humildad-granada": {
+  "soledad-de-nuestra-senora-humildad-granada": { "web": { "valor": "https://www.cofradiadelahumildad.com/", "fuente": "https://www.cofradiadelahumildad.com/" },
+  
    "sede": { "valor": "Iglesia de Santo Domingo", "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf", "nota": "guía oficial de horarios 2026 de la Federación, p. 48: «Iglesia de Santo Domingo (1 paso)»; igual en el libro de horarios 2026 de Perdón y Aurora, p. 39" },
    "paso": { "valor": "Un paso: la Soledad de Nuestra Señora.", "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf", "nota": "guía oficial de horarios 2026 de la Federación, p. 48: «Iglesia de Santo Domingo (1 paso)», con «Música Virgen»; el horario oficial de 2025 (p. 27) decía «Sólo el Paso de la Soledad de Nuestra Señora»" }
   },
