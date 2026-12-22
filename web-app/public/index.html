@@ -18,11 +18,21 @@
 </head>
 <body>
 <a class="salta" href="#descargar">Ir a la descarga</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-baja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-cierra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-ver" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></symbol><symbol id="i-izq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></symbol><symbol id="i-der" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></symbol><symbol id="i-gira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.6M20 4v4.6h-4.6M20 12a8 8 0 0 1-13.7 5.6L4 15.4M4 20v-4.6h4.6"/></symbol><symbol id="i-comparte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m-4 3.6L12 3.6l4 4M5 12v8h14v-8"/></symbol><symbol id="i-agenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10.5h14M9 3.5V7m6-3.5V7M12 13v4m-2-2h4"/></symbol><symbol id="i-salta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5 6 6 6-6M6 13l6 6 6-6"/></symbol><symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5.5-6 6 6-6 6"/></symbol></svg>
 <canvas id="lienzo" aria-hidden="true"></canvas>
 <header class="cab">
   <a href="https://ochocapitales.com/" class="marca"><img src="img/icono.png" alt="" width="36" height="36">Ocho Capitales</a>
+  <nav class="cab-nav" aria-label="Apartados" data-apartados></nav>
   <a href="#descargar" class="boton chico" data-boton-cab>Descargar</a>
+  <button type="button" class="redondo" id="abre-menu" aria-label="Abrir el menú" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <i class="avance" id="avance" aria-hidden="true"></i>
 </header>
+<dialog class="menu" id="menu" aria-label="Menú">
+  <button type="button" class="redondo" id="cierra-menu" aria-label="Cerrar el menú"><svg class="i" aria-hidden="true"><use href="#i-cierra"/></svg></button>
+  <nav aria-label="Apartados" data-apartados></nav>
+  <p><a href="https://ochocapitales.com/">Ir a la web, ochocapitales.com</a></p>
+</dialog>
+<div class="velo" id="velo" aria-hidden="true"></div>
 
 <main>
 <section class="viaje" id="viaje">
@@ -32,7 +42,7 @@
       <p id="entrada">Todas las hermandades, sus recorridos y su hora, en una app para vivir la Semana Santa andaluza en la calle.</p>
       <div class="tiendas" data-tiendas></div>
     </div>
-    <div id="rotulos" aria-hidden="true"></div>
+    <div id="rotulos"></div>
     <div class="reloj" id="reloj">
       <div class="reloj-lema">
         <h2>Así es un Domingo de Ramos en Sevilla</h2>
@@ -41,13 +51,18 @@
       <div class="reloj-pie">
         <div class="hora" id="hora">14:15</div>
         <p class="cuantas"><b id="cuantas"></b><span id="suceso"></span></p>
-        <p class="nota">Posición estimada con los horarios de 2026. Plano © colaboradores de OpenStreetMap</p>
+        <div class="mandos">
+          <button type="button" class="redondo lleno" id="marcha" aria-label="Reproducir la tarde"><svg class="i" aria-hidden="true"><use href="#i-ver"/></svg></button>
+          <input type="range" id="horas" min="855" max="1405" step="5" value="855" aria-label="Hora del Domingo de Ramos">
+          <button type="button" class="ficha" id="saltar">Saltar<svg class="i" aria-hidden="true"><use href="#i-salta"/></svg></button>
+        </div>
+        <p class="nota"><span id="pista">Toca una cofradía para seguirla. </span>Posición estimada con los horarios de 2026. Plano © colaboradores de OpenStreetMap</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="tuya">
+<section class="tuya" id="tuya">
   <div class="ancho">
     <h2 data-entra>¿De qué hermandad eres?</h2>
     <div class="tuya-rejilla">
@@ -55,6 +70,8 @@
         <p class="mia-cuenta"><b id="w-numero"></b><span id="w-dias"></span></p>
         <p class="mia-nombre" id="w-nombre"></p>
         <p class="mia-dato"><strong id="w-ciudad"></strong><span id="w-jornada"></span><span id="w-hora"></span></p>
+        <div class="fichas"><button type="button" class="ficha" id="apuntar"><svg class="i" aria-hidden="true"><use href="#i-agenda"/></svg>Apuntar en el calendario</button><button type="button" class="ficha" id="compartir"><svg class="i" aria-hidden="true"><use href="#i-comparte"/></svg>Compartir</button></div>
+        <p class="aviso" id="aviso" role="status"></p>
       </div>
       <div class="busca">
         <p>Elígela y la app la pone la primera: cuánto falta para que salga, por dónde va, con qué bandas y con qué marchas. Si quieres, te avisa la tarde de antes.</p>
@@ -67,7 +84,7 @@
 </section>
 
 <section class="capitales" id="capitales" aria-label="Las capitales">
-  <div class="fija" id="pases"></div>
+  <div class="fija" id="pases"><div class="ir-capital" id="ir-capital" role="group" aria-label="Ir a una capital"></div></div>
 </section>
 
 <section class="cartas" id="cartas">
@@ -77,11 +94,15 @@
       <p>Un álbum de 200 cartas con momentos que pasaron de verdad. Se ganan leyendo, acertando preguntas o yendo a verlos.</p>
     </div>
     <div class="cartas-toque"></div>
-    <div class="cartas-pie"><p id="carta-nombre" aria-live="polite"></p><button type="button" class="boton otro" id="carta-vuelta">Darle la vuelta</button></div>
+    <div class="cartas-pie">
+      <button type="button" class="redondo" id="carta-antes" aria-label="Carta anterior"><svg class="i" aria-hidden="true"><use href="#i-izq"/></svg></button>
+      <div><p id="carta-nombre" aria-live="polite"></p><button type="button" class="ficha" id="carta-vuelta"><svg class="i" aria-hidden="true"><use href="#i-gira"/></svg><span>Darle la vuelta</span></button></div>
+      <button type="button" class="redondo" id="carta-luego" aria-label="Carta siguiente"><svg class="i" aria-hidden="true"><use href="#i-der"/></svg></button>
+    </div>
   </div>
 </section>
 
-<section class="cunao">
+<section class="cunao" id="ercunao">
   <div class="ancho">
     <img src="img/cunao.svg" alt="" width="220" height="220" class="cara">
     <div>
@@ -92,8 +113,8 @@
   </div>
 </section>
 
-<section class="dentro">
-  <div class="ancho dentro-cab"><h2 data-entra>Todo esto va dentro</h2><div class="flechas"><button type="button" data-paso="-1" aria-label="Pantalla anterior">‹</button><button type="button" data-paso="1" aria-label="Pantalla siguiente">›</button></div></div>
+<section class="dentro" id="dentro">
+  <div class="ancho dentro-cab"><h2 data-entra>Todo esto va dentro</h2><div class="flechas"><button type="button" class="redondo" data-paso="-1" aria-label="Pantalla anterior"><svg class="i" aria-hidden="true"><use href="#i-izq"/></svg></button><button type="button" class="redondo" data-paso="1" aria-label="Pantalla siguiente"><svg class="i" aria-hidden="true"><use href="#i-der"/></svg></button></div></div>
   <div class="tira" id="tira" tabindex="0" role="group" aria-label="Pantallas de la app">
     <figure><img src="img/pantalla-calle.webp" alt="Plano de Sevilla en la app con los cortejos del Domingo de Ramos" width="720" height="1600" loading="lazy"><figcaption><b>En la calle</b>Dónde va cada cofradía, hora a hora.</figcaption></figure>
     <figure><img src="img/pantalla-capital.webp" alt="Pantalla de Sevilla en la app, con sus jornadas y hermandades" width="720" height="1600" loading="lazy"><figcaption><b>Tu capital</b>Sus jornadas y todas sus hermandades.</figcaption></figure>

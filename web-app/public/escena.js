@@ -210,8 +210,13 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
   const catmull = (a, b, c, d, q) => .5 * (2 * b + (c - a) * q + (2 * a - 5 * b + 4 * c - d) * q * q + (3 * b - a - 3 * c + d) * q * q * q);
   function clave(u) { let i = 0; while (i < VUELO.length - 2 && u > VUELO[i + 1][0]) i++; const q = lim((u - VUELO[i][0]) / (VUELO[i + 1][0] - VUELO[i][0])), s = q * q * (3 - 2 * q), A = VUELO[Math.max(0, i - 1)], B = VUELO[i], C = VUELO[i + 1], D = VUELO[Math.min(VUELO.length - 1, i + 2)]; return [mix(B[1], C[1], q), ...[2, 3, 4, 5, 6].map((k) => (k > 3 ? mix(B[k], C[k], s) : catmull(A[k], B[k], C[k], D[k], s)))]; }
   const v3 = new THREE.Vector3();
+  // seguir a una cofradía: la cámara se le acerca y va con su cruz de guía
+  const sigue = { s: null, q: 0, x: 0, z: 0 };
   function ponerCiudad(u, avisa) {
-    const [t, mx, mz, d0, inc, gir] = clave(quieto ? Math.max(u, .0) : u), g = Math.PI / 180, d = d0 * (alto ? 1.22 : 1), pit = (inc + (alto ? 4 : 0)) * g, y = (gir + raton.sx * 5) * g;
+    let [t, mx, mz, d0, inc, gir] = clave(u); const sc = sigue.s && P.cofradias.find((c) => c.s === sigue.s);
+    if (sc) { const a = valor(sc.cab, t), [X, Y] = enRuta(sc, Math.max(0, a - 45)), k = sigue.q < .02 ? 1 : .12; sigue.x = mix(sigue.x, X, k); sigue.z = mix(sigue.z, Y, k); }
+    sigue.q = quieto ? +!!sc : mix(sigue.q, +!!sc, .05); if (sigue.q > .001) { const q = sigue.q; mx = mix(mx, sigue.x, q); mz = mix(mz, sigue.z, q); d0 = mix(d0, 300, q); inc = mix(inc, 34, q); }
+    const g = Math.PI / 180, d = d0 * (alto ? 1.22 : 1), pit = (inc + (alto ? 4 : 0)) * g, y = (gir + raton.sx * 5) * g;
     C2.position.set(mx / 10 + Math.sin(y) * Math.cos(pit) * d / 10, Math.sin(pit) * d / 10, mz / 10 + Math.cos(y) * Math.cos(pit) * d / 10); C2.lookAt(mx / 10, 1, mz / 10); C2.updateMatrixWorld();
     cielo.ojo.value.copy(C2.position); cielo.inv.value.multiplyMatrices(C2.matrixWorld, C2.projectionMatrixInverse);
     cielo.noche.value = suave(t, 1215, 1290); cielo.ocaso.value = suave(t, 1080, 1215);
@@ -254,7 +259,7 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
   const traerCartas = () => { if (hayCartas) return; hayCartas = true; mazo.forEach((g) => g.children.forEach((m) => { m.material.uniforms.a.value = textura(m.userData.u); })); };
   function ponerCartas(s) {
     const n = mazo.length, abre = quieto ? 1 : suave(s, -.35, .12), f = lim(foco, 0, n - 1);
-    C3.position.z = alto ? 13.2 : 11.6; abanico.position.y = alto ? -.5 : -.62;
+    C3.position.z = alto ? 13.6 : 12.3; abanico.position.y = alto ? -.42 : -.42;
     mazo.forEach((g, i) => {
       const d = (i - f) * abre, a = Math.abs(d), u = g.userData; u.giro += (u.meta - u.giro) * (quieto ? 1 : .11); const sube = Math.sin(Math.min(1, Math.abs(u.giro % 1)) * Math.PI);
       g.position.set(d * (alto ? 1.75 : 2.05) - Math.sign(d) * Math.min(a, 1) * -.25, -a * a * .13 + (1 - abre) * -3 + Math.sin(reloj.value * .8 + i) * .035, -a * 1.05 + (n - i) * .002 + sube * .9);
@@ -308,7 +313,7 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
       if (s < 1 || !listo) { ponerMovil(Math.min(s, 1)); if (pantalla.k.value > 0) { ponerCiudad(0, true); r3.setRenderTarget(rtCiudad); r3.render(E2, C2); r3.setRenderTarget(null); } r3.render(E1, C1); } else { ponerCiudad(u, true); r3.render(E2, C2); }
       z.alMover(y, u);
     } else if (z.n === 'cartas') { traerCartas(); const largo = z.r.height / H - 1; const m = lim((y - .1) / Math.max(.1, largo - .3)) * (mazo.length - 1), q = Math.round(m), so = q + Math.sign(m - q) * Math.pow(Math.abs(m - q) * 2, 3) / 2; foco = quieto ? q : mix(foco, so, .14); ponerCartas(y); z.alMover(Math.round(foco)); r3.render(E3, C3); }
-    else { estrella.position.y = alto ? 1.3 : 1.2; estrella.scale.setScalar(alto ? .7 : .78); estrella.rotation.set(-raton.sy * .3, Math.sin(reloj.value * .5) * .5 + raton.sx * .6, reloj.value * .06); r3.render(E4, C4); }
+    else { estrella.position.y = alto ? 1.16 : 1.06; estrella.scale.setScalar(alto ? .68 : .68); estrella.rotation.set(-raton.sy * .3, Math.sin(reloj.value * .5) * .5 + raton.sx * .6, reloj.value * .06); r3.render(E4, C4); }
     if (!quieto) { // si el móvil no llega, menos resolución
       if (dt < .05) { lento = mix(lento, dt, .05); if (++cuenta > 70 && lento > .024 && dpr > .9) { dpr = Math.max(.9, dpr * .82); cuenta = 0; medir(); } }
       pide();
@@ -318,5 +323,6 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
   addEventListener('scroll', pide, { passive: true }); addEventListener('resize', medir); document.addEventListener('visibilitychange', pide);
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !quieto) { raton.x = e.clientX / innerWidth * 2 - 1; raton.y = 1 - e.clientY / innerHeight * 2; } }, { passive: true });
   medir();
-  return { colgar(n) { colgar(n); medir(); }, levantar, precarga() { r3.compile(E2, C2); }, voltear(i) { const u = mazo[i].userData; u.meta = u.meta ? 0 : 1; mazo.forEach((g, j) => { if (j !== i) g.userData.meta = 0; }); pide(); return !!u.meta; }, info: () => ({ dpr, lento, ...r3.info.render }) };
+  const horaEn = (u) => clave(u)[0], sitioDe = (t) => { let i = 0; while (i < VUELO.length - 2 && t > VUELO[i + 1][1]) i++; return mix(VUELO[i][0], VUELO[i + 1][0], lim((t - VUELO[i][1]) / (VUELO[i + 1][1] - VUELO[i][1]))); };
+  return { horas: [VUELO[0][1], VUELO.at(-1)[1]], horaEn, sitioDe, seguir(s) { sigue.s = s; pide(); }, colgar(n) { colgar(n); medir(); }, levantar, precarga() { r3.compile(E2, C2); }, voltear(i) { const u = mazo[i].userData; u.meta = u.meta ? 0 : 1; mazo.forEach((g, j) => { if (j !== i) g.userData.meta = 0; }); pide(); return !!u.meta; }, info: () => ({ dpr, lento, ...r3.info.render }) };
 }
