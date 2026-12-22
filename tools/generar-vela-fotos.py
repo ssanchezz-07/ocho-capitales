@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Ocho Capitales · las otras velas y la foto de «Enciende la vela».
 vela-cirio.webp: un cirio encendido y entero, para las velas del paso vistas de cerca (assets/vela.js, OTRAS); sale de vela-cera-luz.webp.
-vela-palio.webp: Nuestra Señora de la Victoria por una calle de Granada, de noche (Wikimedia Commons; autor y licencia, en Créditos).
-vela-palio-tejados.webp: la parte de arriba de la misma foto con el cielo recortado, y las fachadas continuadas hasta su alero. Por ese hueco se
+vela-granada.webp: Nuestra Señora de la Victoria por una calle de Granada, de noche (Wikimedia Commons; autor y licencia, en Créditos).
+vela-granada-tejados.webp: la parte de arriba de la misma foto con el cielo recortado, y las fachadas continuadas hasta su alero. Por ese hueco se
 ve la ciudad (assets/vela-vuelo.js) cuando la cámara sube. Bajar la foto a 1920 px de ancho y guardarla en CARPETA como palio.jpg.
-Uso: python3 tools/generar-vela-fotos.py CARPETA   (pide numpy, scipy y Pillow)"""
+Las de las otras siete capitales, tools/generar-vela-capitales.py. Uso: python3 tools/generar-vela-fotos.py CARPETA   (pide numpy, scipy y Pillow)"""
 import io, os, sys
 import numpy as np
 from PIL import Image, ImageCms, ImageDraw
@@ -42,5 +42,6 @@ r=Image.new('L',(W*2,EX*2),0); dr=ImageDraw.Draw(r); q=lambda L:[(x*2,(v+EX)*2) 
 dr.polygon(q([(-9,9),(428,9),(428,-22),(404,-60),(300,-322),(296,-322),(-9,-940)]),fill=255); dr.polygon(q([(1062,9),(1060,-30),(1090,-96),(1386,-430),(1386,-520),(1929,-1000),(1929,9)]),fill=255)
 al=np.asarray(r.resize((W,EX),Image.BOX),np.float32)/255; al=G(al,.9); mz=np.clip((y+26)/26,0,1); al=al*(1-mz)+(1-cielo[:1])*mz
 o=np.concatenate([np.dstack([arr,al]),np.dstack([a[:B],1-cielo])]); Image.fromarray((np.dstack([1-cielo]*3)*255).astype(np.uint8)).save(sys.argv[1]+'/molde.png')
-sm=G(a,(1.1,1.1,0)); dt=G(np.abs(a-sm).mean(2),2.5)[...,None]; k=np.clip((dt-.008)/.012,0,1); guarda(sm*(1-k)+a*k,'vela-palio.webp',50)   # sin el ruido de los fondos lisos, pesa menos
-guarda(o,'vela-palio-tejados.webp',66,alpha_quality=80)
+sm=G(a,(1.1,1.1,0)); dt=G(np.abs(a-sm).mean(2),2.5)[...,None]; k=np.clip((dt-.008)/.012,0,1); guarda(sm*(1-k)+a*k,'vela-granada.webp',50)   # sin el ruido de los fondos lisos, pesa menos
+guarda(o,'vela-granada-tejados.webp',66,alpha_quality=80)
+m=Image.open(D+'vela-granada.webp').convert('RGB'); m.resize((960,round(m.height*960/m.width)),Image.LANCZOS).save(D+'vela-granada-m.webp',quality=46,method=6)   # la pequeña, para cuando pasan las ocho

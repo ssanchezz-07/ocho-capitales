@@ -1,15 +1,13 @@
-// Ocho Capitales · el vuelo de «Enciende la vela»: de los tejados de Granada a Andalucía vista desde la órbita, sin cortes. WebGL2 a pelo.
+// Ocho Capitales · el vuelo de «Enciende la vela»: de los tejados de una capital a Andalucía vista desde la órbita, sin cortes. WebGL2 a pelo.
 // El suelo son 15 mapas de noche centrados en la misma calle, cada uno el doble de grande que el anterior (tools/generar-vuelo.py); cada
 // píxel mira a qué punto de la Tierra (redonda) apunta y coge el mapa que le toca. Encima, las casas y farolas de alrededor. La cámara se
 // aleja siempre en línea recta y termina justo donde se hizo la vista final (tools/generar-orbita.py), así que encajan una sobre otra.
 (function () {
   'use strict';
   var R = 6371, N = 15, L = 1024;
-  // dónde acaba la cámara, en km al este, norte y arriba de la calle, y hacia dónde mira. T: media altura de lo que abarca. alto: de la imagen final
-  var CAM = {
-    m: { O: [-115.8292, -554.9588, 426.3999], F: [.0161, .962, -.2726], U: [-.0121, .2728, .962], D: [.9998, -.0122, .016], T: .75355 },
-    pc: { O: [-370.7818, -524.6859, 419.675], F: [.1177, .9277, -.3543], U: [-.0041, .3573, .934], D: [.993, -.1084, .0458], T: .50953 }
-  };
+  // dónde acaba la cámara, en km al este, norte y arriba de la calle (O), hacia dónde mira (F), su arriba (U), su derecha (D) y media altura
+  // de lo que abarca (T): 13 números para la vista vertical y otros 13 para la apaisada, al principio de vuelo-CAPITAL.bin
+  function camaras(b) { var f = new Float32Array(b, 0, 26), g = function (n) { return { O: [f[n], f[n + 1], f[n + 2]], F: [f[n + 3], f[n + 4], f[n + 5]], U: [f[n + 6], f[n + 7], f[n + 8]], D: [f[n + 9], f[n + 10], f[n + 11]], T: f[n + 12] }; }; return { m: g(0), pc: g(13) }; }
   var CIELO = 'vec3 cielo(float e,float h){' + // e: seno de la altura sobre el horizonte
     'float s=smoothstep(.3,3.7,log(1.+h)/2.303*1.5);vec3 b=mix(vec3(.140,.138,.180),vec3(.092,.134,.196),smoothstep(-.02,.30,e));b=mix(b,vec3(.072,.108,.168),smoothstep(.3,.8,e));return mix(b,vec3(.012,.008,.028),s);}';
   var SUELO_V = '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -60,10 +58,10 @@
     var an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameteri(gl.TEXTURE_2D_ARRAY, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     lienzo.addEventListener('webglcontextlost', function () { S.falla = true; });
     // los mapas se suben de uno en uno, para no dar tirones mientras se mira la vela
-    var cola = [], ims = dirs.map(function (d, i) { var m = new Image(); m.decoding = 'async'; m.onload = function () { cola.push([m, i]); }; m.onerror = function () { S.falla = true; }; m.src = d; return m; }), subidos = 0, datos = null;
+    var cola = [], ims = dirs.map(function (d, i) { var m = new Image(); m.decoding = 'async'; m.onload = function () { cola.push([m, i]); }; m.onerror = function () { S.falla = true; }; m.src = d; return m; }), subidos = 0, datos = null, CAM = null;
     fetch(bin).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { datos = b; }).catch(function () { S.falla = true; });
     function levanta(b) {
-      var c = new Uint16Array(b, 0, 2), n = c[0], f = c[1], o = 4, ta = new Uint16Array(b, o, n * 3), pu = 0, i; o += n * 6; for (i = 0; i < n; i++) pu += ta[i * 3];
+      CAM = camaras(b); var c = new Uint16Array(b, 104, 2), n = c[0], f = c[1], o = 108, ta = new Uint16Array(b, o, n * 3), pu = 0, i; o += n * 6; for (i = 0; i < n; i++) pu += ta[i * 3];
       var P = new Int16Array(b, o, pu * 2); o += pu * 4; var X = new Int16Array(b, o, f * 2); o += f * 4; var B = new Uint8Array(b, o, f * 2); o += f * 2; var T = new Uint8Array(b, o), a = [], e = [], j = 0, t = 0;
       for (i = 0; i < n; i++) {
         var m = ta[i * 3], h = ta[i * 3 + 1], q = ta[i * 3 + 2], az = Math.floor((i * .618034 % 1) * 255), k, l = 0;

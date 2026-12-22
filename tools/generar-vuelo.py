@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Ocho Capitales · el suelo de Granada y de Andalucía de noche, para el vuelo de «Enciende la vela» (assets/vela-vuelo.js).
-Escribe vuelo-00..14.webp: 15 mapas cuadrados vistos desde arriba y centrados en la misma calle; cada uno abarca el doble que el anterior
-(de 250 m a 4.096 km a cada lado), y vuelo.bin: las casas de alrededor (contorno y altura) y las farolas más cercanas.
+"""Ocho Capitales · el suelo de una capital y de Andalucía de noche, para el vuelo de «Enciende la vela» (assets/vela-vuelo.js).
+Escribe vuelo-CAPITAL-00..14.webp: 15 mapas cuadrados vistos desde arriba y centrados en la misma calle; cada uno abarca el doble que el
+anterior (de 250 m a 4.096 km a cada lado), y vuelo-CAPITAL.bin: dónde acaba la cámara, las casas de alrededor y las farolas más cercanas.
 Mismas fuentes y mismas luces que tools/generar-orbita.py: farolas a lo largo de las calles reales (OpenStreetMap, teselas de OpenFreeMap),
 que brillan lo que ahí ve la NASA («Black Marble» 2016). Los datos de Andalucía los deja hechos ese programa en la carpeta de trabajo.
-Uso: python3 tools/generar-vuelo.py <carpeta de trabajo> <carpeta de salida>    Pide además mapbox_earcut y shapely."""
+Uso: python3 tools/generar-vuelo.py <carpeta de trabajo> <carpeta de salida> CAPITAL    Pide además mapbox_earcut y shapely."""
 import glob, importlib.util, math, os, re, struct, sys
 import mapbox_earcut as earcut, mapbox_vector_tile, numpy as np
 from PIL import Image, ImageDraw
@@ -13,7 +13,9 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 esp=importlib.util.spec_from_file_location('orbita',os.path.join(os.path.dirname(os.path.abspath(__file__)),'generar-orbita.py')); o=importlib.util.module_from_spec(esp); esp.loader.exec_module(o)
 TR,SAL=o.TR,o.SAL
-C0=(-3.5963,37.1727)   # el centro: el Realejo, en Granada
+# el centro de cada una: una calle por la que pasan sus cofradías
+CENTRO={'almeria':(-2.4640,36.8405),'cadiz':(-6.2955,36.5330),'cordoba':(-4.7775,37.8838),'granada':(-3.5963,37.1727),'huelva':(-6.9490,37.2575),'jaen':(-3.7890,37.7665),'malaga':(-4.4217,36.7190),'sevilla':(-5.9945,37.3905)}
+CAP=sys.argv[3]; C0=CENTRO[CAP]
 R=6371.; n0=o.ecef(*C0,1.); este=np.array([-math.sin(math.radians(C0[0])),math.cos(math.radians(C0[0])),0]); norte=np.cross(n0,este)
 def plano(lo,la): v=o.ecef(lo,la,1.); z=v@n0; return R*(v@este)/z,R*(v@norte)/z,z      # km al este y al norte, proyección gnomónica
 def vuelta(x,y): v=n0*R+x[...,None]*este+y[...,None]*norte; v/=np.linalg.norm(v,axis=-1,keepdims=True); return np.degrees(np.arctan2(v[...,1],v[...,0])),np.degrees(np.arcsin(v[...,2]))
@@ -32,6 +34,7 @@ def nasa(lo,la):
     LI,AZ=o.fondo(); h,w=LI.shape; PL=o.PLA; px=(lo-PL[0])/(PL[2]-PL[0])*w-.5; py=(PL[3]-la)/(PL[3]-PL[1])*h-.5; c1=np.load(f'{TR}/orbita-1.npy'); li1=np.clip((c1[...,0]-.17)/.83,0,1); az1=np.clip(c1[...,2]-.8*li1,0,1); h1,w1=li1.shape
     qx=(lo+32)/60*w1-.5; qy=(62-la)/36*h1-.5; d=o.ss(0,60,px)*o.ss(0,60,w-px)*o.ss(0,60,py)*o.ss(0,60,h-py)
     return [map_coordinates(a,[py,px],order=1,mode='nearest')*d+map_coordinates(b,[qy,qx],order=1,mode='constant')*(1-d) for a,b in ((LI,li1),(AZ,az1))]
+def ec(v): return [float(q) for q in (v@este,v@norte,v@n0)]
 def main():
     os.makedirs(SAL,exist_ok=True); B,POLI,CASAS=cerca(); LI,_=o.fondo(); PL=o.PLA; h,w=LI.shape
     b=map_coordinates(G(LI,1.2),[(PL[3]-B[:,1])/(PL[3]-PL[1])*h-.5,(B[:,0]-PL[0])/(PL[2]-PL[0])*w-.5],order=1); B[:,2]*=.10+1.15*np.clip(b,0,1)**1.15
@@ -57,9 +60,9 @@ def main():
         if ce:
             q=(Z/36)**.62; calle=1-ed; sl=G(L,(2.6*q,2.6*q,0))*1.5+G(L,(7*q,7*q,0))*2.0; sl=1-np.exp(-sl*.8); rg=np.random.default_rng(5); te=G(rg.random((N,N)).astype(np.float32),1.2); te=(te-te.mean())/te.std()
             im+=ce*sl*(.46*calle+.05*(1+.25*te)*ed)[...,None]*np.array([1.05,.97,.86])*(1-.9*ag)[...,None]
-        L=L*(1-.9*ag)[...,None]*(1-.45*ed)[...,None]; q=max(1,Z/36)**.62; cer=1-.8*float(o.ss(100,500,Z))   # las farolas de al lado van aparte (vuelo.bin): son luces de verdad, no manchas en el suelo
+        L=L*(1-.9*ag)[...,None]*(1-.45*ed)[...,None]; q=max(1,Z/36)**.62; cer=1-.8*float(o.ss(100,500,Z))   # las farolas de al lado van aparte (vuelo-CAPITAL.bin): son luces de verdad, no manchas en el suelo
         for s,p in ((.55,.9),(1.6,.55),(5,.30),(18,.26),(60,.22)): im+=G(L,(s*q,s*q,0))*p*cer
-        im=(1-np.exp(-im*1.3))**(1/1.12); p=f'{SAL}/vuelo-{k:02d}.webp'; Image.fromarray((np.clip(im,0,1)*255).astype(np.uint8)).save(p,quality=66,method=6); print(k,S,round(Z,2),os.path.getsize(p)//1024,'KB')
+        im=(1-np.exp(-im*1.3))**(1/1.12); p=f'{SAL}/vuelo-{CAP}-{k:02d}.webp'; Image.fromarray((np.clip(im,0,1)*255).astype(np.uint8)).save(p,quality=66,method=6); print(k,S,round(Z,2),os.path.getsize(p)//1024,'KB')
     # casas a menos de 1 km, en decímetros: puntos, altura y triángulos del tejado. Las de al lado, una a una; las demás, por manzanas de igual altura
     ca=[]; lejos={}
     def mete(q,al):
@@ -80,11 +83,11 @@ def main():
         for q in getattr(u,'geoms',[u]): mete(q,al)
     ca.sort(key=lambda c:float(np.hypot(*c[0].mean(0))))
     d=np.hypot(X,Y); i=np.where(d<4.5)[0]; i=i[np.argsort(d[i])][:26000]
-    with open(f'{SAL}/vuelo.bin','wb') as s:
+    with open(f'{SAL}/vuelo-{CAP}.bin','wb') as s:
+        for v in ('m','pc'):   # la cámara de la vista final: sitio (km al este, norte y arriba), hacia dónde mira, su arriba, su derecha y media altura
+            c=o.Cam(v); s.write(np.array([*ec(c.O-n0*R),*ec(c.F),*ec(c.U),*ec(c.de),float(c.T)],'<f4').tobytes())
         s.write(struct.pack('<HH',len(ca),len(i)))
         s.write(np.array([[len(r),a,len(t)//3] for r,a,t in ca],'<u2').tobytes()); s.write(np.concatenate([r for r,_,_ in ca]).astype('<i2').tobytes())
         s.write(np.c_[np.round(X[i]*6000),np.round(Y[i]*6000)].astype('<i2').tobytes()); s.write(np.c_[np.clip(F[i]*90,8,255),np.clip(T[i]*255,0,255)].astype(np.uint8).tobytes()); s.write(np.concatenate([t for _,_,t in ca]).astype(np.uint8).tobytes())
-    print(len(ca),'casas',len(i),'farolas',os.path.getsize(f'{SAL}/vuelo.bin')//1024,'KB')
-    ec=lambda v:[round(float(q),4) for q in (v@este,v@norte,v@n0)]
-    for v in o.VI: c=o.Cam(v); print(v,'O',ec(c.O-n0*R),'F',ec(c.F),'U',ec(c.U),'D',ec(c.de),'T',round(float(c.T),5),c.W,c.H)
+    print(len(ca),'casas',len(i),'farolas',os.path.getsize(f'{SAL}/vuelo-{CAP}.bin')//1024,'KB')
 main()
