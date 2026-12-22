@@ -1,0 +1,21 @@
+# app.ochocapitales.com: la página de descarga de la app. Va aparte de la web (Pages): publicar una no toca la otra.
+# Se publica a mano, con el sí de Pablo:  cd web-app && npx wrangler deploy   (crea también el subdominio)
+name = "ocho-capitales-app-web"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "app.ochocapitales.com"
+custom_domain = true
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = true
+
+# El día del lanzamiento, las direcciones de las fichas. Vacías = la página dice «Muy pronto».
+[vars]
+IOS_URL = ""        # https://apps.apple.com/es/app/…/id0000000000
+ANDROID_URL = ""    # https://play.google.com/store/apps/details?id=com.ochocapitales.app

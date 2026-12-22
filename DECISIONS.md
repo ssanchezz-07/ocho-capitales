@@ -1,5 +1,17 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · Página de descarga de la app en app.ochocapitales.com (encargo de Pablo: «haz en un subdominio la web que aparecerá tras sacar la aplicación», «debe ser impresionante»)
+- **Dónde vive:** `web-app/`, como Worker de Cloudflare aparte de la web. Publicar una no toca la otra. El nombre `app.` lo propone Claude. **Sin publicar:** el subdominio no existe hasta `npx wrangler deploy`, con el sí de Pablo.
+- **Segunda versión, en 3D** (Pablo: «hazla con diseños más profesionales e impresionantes, saca todo tu poder»): el móvil entre cirios con las ocho colgaduras; su pantalla se abre a Sevilla en 3D y el desplazamiento es el reloj del Domingo de Ramos de 2026, de la tarde a la noche; después, tu hermandad, las ocho capitales a sangre, las cartas de oro y la estrella del icono.
+- **three.js:** solo en esta página, copiado en `web-app/public/vendor/` (MIT, sin CDN). La web sigue sin librerías.
+- **Los edificios** son los de OpenStreetMap, con su huella y su altura (`web-app/edificios.py`). Donde OSM no da la altura, se pone la de una casa del centro, y se dice en los créditos. Las cofradías y las fotos salen de `web-app/preparar.py`.
+- **Granada** lleva otra foto que en la web: la suya es un cartel con letras y a toda pantalla se cortaban.
+- **Sin WebGL**, la página se lee igual con imágenes; con «reducir movimiento», nada se mueve solo.
+- **Tiendas:** las direcciones van solo en `web-app/wrangler.toml`. Vacías, la página dice «Muy pronto». `/descargar` lleva a la tienda del móvil que lo abre (QR, TikTok, carteles).
+- **Funciones de comodidad** (Pablo: «métele más funciones para que sea cómodo y revisa el diseño de los botones»): menú de apartados y barra de avance; en Sevilla, reproducir la tarde sola, mover la hora, tocar una cofradía para seguirla y saltar; elegir capital; cartas con flechas o con el dedo, que se dan la vuelta; y «tu hermandad», que se recuerda en el propio aparato, se apunta en el calendario (aviso la víspera) y se comparte con `?h=clave`. Una sola familia de botones: oro para lo principal, terciopelo con filo de oro para lo demás, siempre de 44 px o más.
+- **Desde la web:** `?desde=cunao|calle|bandas|imagineros|cartas` cambia el titular según lo que buscaba quien llega.
+- **No se enseña ni se dice:** Glorias (en la web aún no), precio, anuncios ni registro (sin decidir). Los botones son propios: los distintivos oficiales de las tiendas se ponen al tener las fichas.
+
 ## 2026-12-22 · Escenas inmersivas: colgaduras de tela, capitales a sangre y fichas a la luz de la vela (encargo de Pablo: «usa repos y plugins de generación de webs impresionantes»)
 - **Repos y plugins:** Impeccable (guías y detector) y frontend-design, solo como herramientas de trabajo: no entra código suyo en la web. GSAP, Lenis, Motion y three.js se miraron y no se usan, por peso y por la regla de no llevar librerías.
 - **Qué cambia:** portada (las ocho colgaduras ondean al tocarlas y, en la primera visita, caen tras el globo; en el ordenador cuelgan de lo alto), cabecera de las ocho capitales y cabecera de las fichas. El resto de la web sigue igual.
