@@ -1,4 +1,4 @@
-// Las tres escenas en 3D de la página de descarga, en un solo lienzo: el móvil entre cirios, Sevilla con sus cofradías y las cartas (y la estrella del final).
+// Las tres escenas en 3D de la página de descarga, en un solo lienzo: el móvil entre cirios, Sevilla con sus cofradías las cartas y la luz del final.
 // Los sombreadores propios trabajan en color de pantalla (sin conversión) para que la ciudad se vea igual dentro del móvil que a pantalla completa.
 import * as THREE from './vendor/three.module.min.js';
 
@@ -14,7 +14,7 @@ const luzSuma = { transparent: true, depthWrite: false, blending: THREE.Additive
 export function crear({ lienzo, quieto, P, ciudad, zonas, alVolar, cartas: listaCartas }) {
   const r3 = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
   const aniso = Math.min(8, r3.capabilities.getMaxAnisotropy()), reloj = { value: 0 };
-  let W = 1, H = 1, dpr = Math.min(devicePixelRatio || 1, 2), tope = dpr, alto = false;
+  let W = 1, H = 1, dpr = Math.min(devicePixelRatio || 1, 2), tope = dpr, suelo = Math.min(dpr, dpr > 1.5 ? 1.35 : .9), alto = false;
   const cargador = new THREE.TextureLoader();
   const textura = (u) => { const t = cargador.load(u); t.anisotropy = aniso; return t; };   // sin espacio de color: valores tal cual
   const mat = ({ side = THREE.FrontSide, ...o }) => new THREE.ShaderMaterial({ side, ...o, uniforms: { t: reloj, ...o.uniforms } });
@@ -268,17 +268,10 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
     });
   }
 
-  // ───────────────────────── 4 · La estrella ─────────────────────────
-  const E4 = new THREE.Scene(), C4 = new THREE.PerspectiveCamera(30, 1, .1, 60), estrella = new THREE.Group(); C4.position.z = 10;
+  // ───────────────────────── 4 · La luz del final (el icono va en la página, nítido) ─────────────────────────
+  const E4 = new THREE.Scene(), C4 = new THREE.PerspectiveCamera(30, 1, .1, 60); C4.position.z = 10;
   fondo(E4, 'uniform float as;void main(){vec2 p=(vUv-vec2(.5,.66))*vec2(as,1.);float d=length(p),a=atan(p.y,p.x);float r=pow(.5+.5*sin(a*8.+t*.1),2.)*.7+pow(.5+.5*sin(a*24.-t*.07),3.)*.4;vec3 c=mix(vec3(.36,.16,.52),vec3(.075,.025,.115),smoothstep(0.,.9,d));c+=vec3(.75,.45,.16)*exp(-d*4.2)*.55+vec3(.5,.3,.2)*r*exp(-d*3.2)*.4;c+=(h21(vUv*900.)-.5)*.012;gl_FragColor=vec4(c,1.);}', { as: as3 });
-  {
-    const punta = (n, R, r, g = 0) => { const s = new THREE.Shape(); for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + g, q = i % 2 ? r : R; s[i ? 'lineTo' : 'moveTo'](Math.sin(a) * q, Math.cos(a) * q); } s.closePath(); return s; };
-    const saca = (s, p, b) => { const g = new THREE.ExtrudeGeometry(s, { depth: p, bevelThickness: b, bevelSize: b, bevelSegments: 5, curveSegments: 40 }); g.translate(0, 0, -p / 2); return g; };
-    const k = Math.cos(Math.PI / 4) / Math.cos(Math.PI / 8), fuera = punta(8, 1.25, 1.25 * k); fuera.holes.push(punta(8, 1.0, 1.0 * k));
-    const aro = new THREE.Shape().absarc(0, 0, .5, 0, Math.PI * 2); aro.holes.push(new THREE.Path().absarc(0, 0, .4, 0, Math.PI * 2));
-    estrella.add(new THREE.Mesh(saca(fuera, .22, .05), metal('#eab75e', .2)), new THREE.Mesh(saca(punta(8, .86, .86 * k), .1, .06), metal('#7a45b8', .3)), new THREE.Mesh(saca(aro, .34, .035), metal('#f0c878', .16)), new THREE.Mesh(saca(punta(8, .3, .12), .34, .04), metal('#f0c878', .16)));
-    E4.add(estrella); const p = polvo(E4, 110, [9, 8, 6], '#f3cf83', .07); p.position.y = -4;
-  }
+  polvo(E4, 110, [9, 8, 6], '#f3cf83', .07).position.y = -4;
 
   // ───────────────────────── Marcha ─────────────────────────
   let y = 0, pedido = 0, antes = 0, lento = 0, cuenta = 0, activa = '';
@@ -313,9 +306,9 @@ vec3 niebla(vec3 c,vec3 p){float d=distance(p,ojo);return mix(c,horizonte(normal
       if (s < 1 || !listo) { ponerMovil(Math.min(s, 1)); if (pantalla.k.value > 0) { ponerCiudad(0, true); r3.setRenderTarget(rtCiudad); r3.render(E2, C2); r3.setRenderTarget(null); } r3.render(E1, C1); } else { ponerCiudad(u, true); r3.render(E2, C2); }
       z.alMover(y, u);
     } else if (z.n === 'cartas') { traerCartas(); const largo = z.r.height / H - 1; const m = lim((y - .1) / Math.max(.1, largo - .3)) * (mazo.length - 1), q = Math.round(m), so = q + Math.sign(m - q) * Math.pow(Math.abs(m - q) * 2, 3) / 2; foco = quieto ? q : mix(foco, so, .14); ponerCartas(y); z.alMover(Math.round(foco)); r3.render(E3, C3); }
-    else { estrella.position.y = alto ? 1.16 : 1.06; estrella.scale.setScalar(alto ? .68 : .68); estrella.rotation.set(-raton.sy * .3, Math.sin(reloj.value * .5) * .5 + raton.sx * .6, reloj.value * .06); r3.render(E4, C4); }
+    else r3.render(E4, C4);
     if (!quieto) { // si el móvil no llega, menos resolución
-      if (dt < .05) { lento = mix(lento, dt, .05); if (++cuenta > 70 && lento > .024 && dpr > .9) { dpr = Math.max(.9, dpr * .82); cuenta = 0; medir(); } }
+      if (dt < .05) { lento = mix(lento, dt, .05); if (++cuenta > 70 && lento > .024 && dpr > suelo) { dpr = Math.max(suelo, dpr * .82); cuenta = 0; medir(); } }
       pide();
     }
   }

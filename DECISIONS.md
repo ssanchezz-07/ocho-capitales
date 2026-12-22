@@ -2,7 +2,7 @@
 
 ## 2026-12-22 · Página de descarga de la app en app.ochocapitales.com (encargo de Pablo: «haz en un subdominio la web que aparecerá tras sacar la aplicación», «debe ser impresionante»)
 - **Dónde vive:** `web-app/`, como Worker de Cloudflare aparte de la web. Publicar una no toca la otra. El nombre `app.` lo propone Claude. **Sin publicar:** el subdominio no existe hasta `npx wrangler deploy`, con el sí de Pablo.
-- **Segunda versión, en 3D** (Pablo: «hazla con diseños más profesionales e impresionantes, saca todo tu poder»): el móvil entre cirios con las ocho colgaduras; su pantalla se abre a Sevilla en 3D y el desplazamiento es el reloj del Domingo de Ramos de 2026, de la tarde a la noche; después, tu hermandad, las ocho capitales a sangre, las cartas de oro y la estrella del icono.
+- **Segunda versión, en 3D** (Pablo: «hazla con diseños más profesionales e impresionantes, saca todo tu poder»): el móvil entre cirios con las ocho colgaduras; su pantalla se abre a Sevilla en 3D y el desplazamiento es el reloj del Domingo de Ramos de 2026, de la tarde a la noche; después, tu hermandad, las ocho capitales a sangre, las cartas de oro y el icono de la app (la estrella en 3D del final se quitó: Pablo preguntó qué era).
 - **three.js:** solo en esta página, copiado en `web-app/public/vendor/` (MIT, sin CDN). La web sigue sin librerías.
 - **Los edificios** son los de OpenStreetMap, con su huella y su altura (`web-app/edificios.py`). Donde OSM no da la altura, se pone la de una casa del centro, y se dice en los créditos. Las cofradías y las fotos salen de `web-app/preparar.py`.
 - **Granada** lleva otra foto que en la web: la suya es un cartel con letras y a toda pantalla se cortaban.

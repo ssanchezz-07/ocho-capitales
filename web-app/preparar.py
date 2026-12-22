@@ -132,6 +132,7 @@ open(IMG + '/cunao.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" vie
 for n, f in [('calle', 'repaso-noche-plano-ss'), ('capital', 'g-dia-capital'), ('explorar', 'b-noche-explorar'), ('ficha', 'h-dia-ficha-cartas'), ('noche', 'h-noche-es-tuya'), ('album', 'h-noche-mi-album')]:
     Image.open(f'{CAPT}/app-rediseno-15dic/app/{f}.jpg').convert('RGB').resize((720, 1600), Image.LANCZOS).save(f'{IMG}/pantalla-{n}.webp', quality=82)
 Image.open(APP + '/assets/images/icono-app.png').convert('RGB').resize((256, 256), Image.LANCZOS).save(f'{IMG}/icono.png')
+Image.open(APP + '/assets/images/icono-app.png').convert('RGB').resize((720, 720), Image.LANCZOS).save(f'{IMG}/icono-grande.webp', quality=92, method=6)
 
 # ── 5. Colgaduras y letra, las de la web; y el QR ──
 for c in 'sevilla malaga granada cordoba cadiz huelva almeria jaen'.split(): shutil.copy(f'{RAIZ}/site/assets/plates/colgadura-{c}.webp', IMG)

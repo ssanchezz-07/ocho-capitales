@@ -19,7 +19,7 @@ $$('[data-tiendas]').forEach((c) => {
   // en la portada del móvil solo cabe la suya; al final están las dos
   (c.closest('.lema') && suya.length ? suya : lista).forEach(([, texto, url], i) => c.append(el('a', { className: 'boton' + (i ? ' otro' : ''), href: url }, texto, icono('baja'))));
 });
-if (!lista.length) { $('[data-qr]').remove(); $('[data-boton-cab]').textContent = 'Muy pronto'; $('#final-texto').textContent = 'Estamos rematando los últimos bordados.'; }
+if (!lista.length) { $('[data-qr]').remove(); $('[data-boton-cab]').textContent = 'Muy pronto'; $('#final-titulo').textContent = 'La app, muy pronto'; $('#final-texto').textContent = 'Estamos rematando los últimos bordados.'; }
 
 // ── Ir a cada parte: el menú, la barra de avance y los saltos (con un velo si queda lejos, para no pasar volando por todo) ──
 const APARTADOS = [['#viaje', 'En la calle', 1.45], ['#tuya', 'Tu hermandad', 0], ['#capitales', 'Las capitales', 0], ['#cartas', 'Las cartas', .1], ['#ercunao', 'erCuñao', 0], ['#dentro', 'Por dentro', 0]];

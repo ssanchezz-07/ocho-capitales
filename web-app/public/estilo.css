@@ -143,9 +143,10 @@ main,footer{position:relative;z-index:1}
 .cobertura{margin-top:44px;font-size:1.2rem}
 
 /* ── Final ── */
-.final{min-height:100vh;min-height:100svh;display:grid;align-items:end;text-align:center;padding:46svh 0 clamp(26px,4svh,60px);overflow:hidden}
+.final{min-height:100vh;min-height:100svh;display:grid;align-content:center;text-align:center;padding:96px 0 clamp(26px,4svh,60px);overflow:hidden}
 .final .ancho{display:grid;justify-items:center;gap:20px}
-.final h2{font-size:clamp(5rem,min(15vw,23svh),15rem);line-height:.78;text-shadow:0 0 40px #2b1140}
+.final-icono{width:min(48vw,27svh,270px);height:auto;border-radius:22.5%;margin-bottom:clamp(6px,2svh,20px);box-shadow:0 0 0 1px #e9c27a59,0 26px 60px #0a0410b3,0 0 90px #f0c06a4d}
+.final h2{font-size:clamp(4rem,min(14vw,19svh),12rem);line-height:.78;text-shadow:0 0 40px #2b1140}
 .qr{display:flex;align-items:center;gap:20px;text-align:left;max-width:25rem}
 .qr img{background:var(--marfil);padding:11px;border-radius:16px;flex:none}
 footer{background:var(--noche);color:var(--lila);padding-block:34px;font-size:.95rem}
