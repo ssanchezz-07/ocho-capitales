@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es" class="oc-entrando">
+<head>
+<meta charset="utf-8">
+<title>Ocho Capitales, la app de la Semana Santa andaluza</title>
+<meta name="description" content="Mira por dónde va cada cofradía, ten tu hermandad a mano y colecciona sus cartas. La app de la Semana Santa de las capitales andaluzas, para iPhone y Android.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14081d">
+<link rel="canonical" href="https://app.ochocapitales.com/">
+<meta property="og:title" content="Que no se te escape ni una cofradía">
+<meta property="og:description" content="La app de la Semana Santa de las capitales andaluzas, para iPhone y Android.">
+<meta property="og:image" content="https://app.ochocapitales.com/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fuentes/karantina-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#descargar">Ir a la descarga</a>
+<header class="cab">
+  <a href="https://ochocapitales.com/" class="marca"><img src="img/icono.png" alt="" width="36" height="36">Ocho Capitales</a>
+  <a href="#descargar" class="boton chico" data-boton-cab>Descargar</a>
+</header>
+
+<main>
+<section class="escena" id="escena">
+  <div class="fija">
+    <div class="cielo" aria-hidden="true"></div>
+    <canvas id="plano" aria-hidden="true"></canvas>
+    <div class="oc-portada portada">
+      <div class="oc-colg-row" id="colgaduras" aria-hidden="true"></div>
+      <div class="lema">
+        <h1 id="titular">Que no se te escape ni una cofradía</h1>
+        <p id="entrada">Todas las hermandades, sus recorridos y su hora, en una app para vivir la Semana Santa andaluza en la calle.</p>
+        <div class="tiendas" data-tiendas></div>
+      </div>
+    </div>
+    <div class="movil" id="movil" aria-hidden="true"><img src="img/pantalla-calle.webp" alt="" width="720" height="1600"></div>
+    <div class="reloj" id="reloj">
+      <div class="reloj-lema">
+        <h2>Así es un Domingo de Ramos en Sevilla</h2>
+        <p>Cada hilo de luz es una cofradía, de la cruz de guía al último paso. Sigue bajando y pasan las horas.</p>
+      </div>
+      <div class="reloj-pie">
+        <div class="hora" id="hora">13:00</div>
+        <p class="cuantas"><b id="cuantas">1 cofradía en la calle</b><span id="suceso"></span></p>
+        <p class="nota">Posición estimada con los horarios de 2026. Plano © colaboradores de OpenStreetMap</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tuya">
+  <div class="ancho dos">
+    <div>
+      <h2>¿De qué hermandad eres?</h2>
+      <p>Elígela y la app la pone la primera: cuánto falta para que salga, por dónde va, con qué bandas y con qué marchas. Si quieres, te avisa la tarde de antes.</p>
+      <div class="busca">
+        <label for="hermandad">Busca la tuya</label>
+        <input id="hermandad" type="search" autocomplete="off" placeholder="El Cautivo, la Macarena, el Silencio…">
+        <ul id="encontradas"></ul>
+      </div>
+    </div>
+    <figure class="mando">
+      <div class="widget" id="widget" aria-live="polite">
+        <div class="w-dias"><b id="w-ramos"></b><span>Domingo de Ramos</span><small id="w-fecha"></small></div>
+        <div class="w-mia"><b id="w-nombre"></b><strong id="w-jornada"></strong><small id="w-hora"></small></div>
+      </div>
+      <figcaption>En Android, también en tu pantalla de inicio.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cartas">
+  <div class="ancho">
+    <h2>Guarda el día en que estuviste allí</h2>
+    <p>Un álbum de 200 cartas con momentos que pasaron de verdad. Se ganan leyendo, acertando preguntas o yendo a verlos. Toca una carta para darle la vuelta.</p>
+  </div>
+  <div class="abanico" id="abanico"></div>
+</section>
+
+<section class="cunao">
+  <div class="ancho">
+    <img src="img/cunao.svg" alt="" width="220" height="220" class="cara">
+    <div>
+      <h2>Y si dudas, erCuñao lo sabe</h2>
+      <p class="bocadillo" id="respuesta" aria-live="polite">Pregúntame, cuñao.</p>
+      <div class="preguntas" id="preguntas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="dentro">
+  <div class="ancho">
+    <div class="pantallas">
+      <img src="img/pantalla-capital.webp" alt="Pantalla de Sevilla en la app, con sus jornadas y hermandades" width="720" height="1600" loading="lazy">
+      <img src="img/pantalla-explorar.webp" alt="Pantalla Explorar de la app, con el plano, las ocho capitales y los juegos" width="720" height="1600" loading="lazy">
+    </div>
+    <div>
+      <h2>Todo esto va dentro</h2>
+      <dl>
+        <div><dt>308</dt><dd>hermandades con su ficha: historia, titulares, bandas y recorrido</dd></div>
+        <div><dt>10.043</dt><dd>marchas, con su autor y a quién están dedicadas</dd></div>
+        <div><dt>365</dt><dd>días de noticias y calendario cofrade, no solo una semana</dd></div>
+        <div><dt>0</dt><dd>rayas de cobertura hacen falta para abrir una ficha o un recorrido</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="descargar">
+  <div class="ancho">
+    <img src="img/icono.png" alt="" width="132" height="132" class="icono">
+    <h2>Llévatela puesta</h2>
+    <p id="final-texto">Ocho Capitales, para iPhone y Android.</p>
+    <div class="tiendas" data-tiendas></div>
+    <div class="qr" data-qr><img src="img/qr.svg" alt="Código QR para descargar la app" width="148" height="148"><p>Apunta con la cámara del móvil y se abre tu tienda.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <nav aria-label="Enlaces legales">
+      <a href="https://ochocapitales.com/">La web</a>
+      <a href="https://ochocapitales.com/privacidad-app/">Privacidad de la app</a>
+      <a href="https://ochocapitales.com/aviso-legal/">Aviso legal</a>
+      <a href="https://ochocapitales.com/contacto/">Contacto</a>
+    </nav>
+    <details><summary>Créditos de las fotos y del plano</summary><ul id="creditos"></ul></details>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

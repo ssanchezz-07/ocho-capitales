@@ -1,5 +1,12 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · Página de descarga de la app en app.ochocapitales.com (encargo de Pablo: «haz en un subdominio la web que aparecerá tras sacar la aplicación», «debe ser impresionante»)
+- **Dónde vive:** `web-app/`, como Worker de Cloudflare aparte de la web. Publicar una no toca la otra. El nombre `app.` lo propone Claude. **Sin publicar:** el subdominio no existe hasta `npx wrangler deploy`, con el sí de Pablo.
+- **La escena:** las ocho colgaduras (la misma `tela.js`), el móvil con la captura real y, al bajar, su pantalla se abre hasta ser el plano. El desplazamiento es el reloj: las nueve cofradías del Domingo de Ramos de Sevilla van por su recorrido de 2026, como hilos de cirios. Todo sale de `site/data` con `web-app/preparar.py`.
+- **Tiendas:** las direcciones van solo en `web-app/wrangler.toml`. Vacías, la página dice «Muy pronto». `/descargar` lleva a la tienda del móvil que lo abre (QR, TikTok, carteles).
+- **Desde la web:** `?desde=cunao|calle|bandas|imagineros|cartas` cambia el titular según lo que buscaba quien llega.
+- **No se enseña ni se dice:** Glorias (en la web aún no), precio, anuncios ni registro (sin decidir). Los botones son propios: los distintivos oficiales de las tiendas se ponen al tener las fichas.
+
 ## 2026-12-22 · Escenas inmersivas: colgaduras de tela, capitales a sangre y fichas a la luz de la vela (encargo de Pablo: «usa repos y plugins de generación de webs impresionantes»)
 - **Repos y plugins:** Impeccable (guías y detector) y frontend-design, solo como herramientas de trabajo: no entra código suyo en la web. GSAP, Lenis, Motion y three.js se miraron y no se usan, por peso y por la regla de no llevar librerías.
 - **Qué cambia:** portada (las ocho colgaduras ondean al tocarlas y, en la primera visita, caen tras el globo; en el ordenador cuelgan de lo alto), cabecera de las ocho capitales y cabecera de las fichas. El resto de la web sigue igual.
