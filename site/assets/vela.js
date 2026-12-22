@@ -191,7 +191,7 @@
   // ---------- encendido ----------
   var encendida = !portada, reloj = 0, ultimo = 0, raf = 0;
   function bucle(ahora) {
-    raf = 0; if (!visible || document.hidden) { ultimo = 0; return; }
+    raf = 0; if (acabada) return; if (!visible || document.hidden) { ultimo = 0; return; }
     reloj += ultimo ? Math.min(ahora - ultimo, 64) : 16; ultimo = ahora;
     // con red lenta, la vela espera encendida a que lleguen las imágenes; si alguna falla, se va directo al final
     if (reloj > T.paradas[0] && reloj < T.paradas[0] + 200) { if (!PLANOS.every(function (p, i) { return p.im && p.im.complete && (i >= N || p.suelta || !p.im.naturalWidth); })) reloj = T.paradas[0]; else if (!PLANOS.every(function (p) { return lista(p.im); }) || !lista(cirio)) { termina(); return; } }
