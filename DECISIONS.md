@@ -1,5 +1,13 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 (tarde) · Datos de cortejo en 171 fichas (Pablo: «¿Qué falta del contenido?»)
+- **Qué entra:** la línea «Cortejo» de 171 fichas dice cuánta gente lleva la cofradía, con su año y su fuente en «Fuentes». Sevilla (61), recuento del Consejo de 2026; Málaga (44), Agrupación, 2026; Granada (32), Federación, 2026; Cádiz (14), recuento de 2025; Jaén (20), recuento de 2023 de Pasión en Jaén. Los textos que ya había se conservan.
+- **No se comparan entre capitales:** cada una cuenta a su manera. Málaga cuenta filas y no personas; Granada junta a todos los que llevan cirio; Jaén incluye la música. Por eso cada frase dice qué cuenta, y no hay clasificación conjunta.
+- **San Pablo y La Resurrección (Sevilla):** daban una cifra de la hermandad (900 y 519) distinta de la del recuento (772 y 408). Queda la del recuento.
+- **Descuadres de las propias fuentes:** en Málaga las filas del Martes Santo suman 1.770 y el total publicado es 1.775; en Granada los cirios suman 10.315 y el total dice 10.313. Se usan los datos de cada cofradía.
+- **Sin dato:** Huelva y Almería no publican recuento general; tampoco hay para las vísperas, ni para las cofradías de Cádiz que la fuente no cita.
+- **El cuñao** contesta cuántos nazarenos o costaleros lleva una cofradía si la ficha trae la cifra (`cu` en `data/cunao/<capital>.json`), y si no, sigue diciendo que no lo tiene (pruebas J26 a J26f).
+
 ## 2026-12-22 (tarde) · Música de 12 fichas y 42 biografías de imagineros (Pablo: «¿Qué falta del contenido?»)
 - **Música:** 12 de las 13 fichas que no la tenían ya dicen quién las acompaña. Siete de Córdoba y El Higuerón salen de «El Relicario Cofrade 2026» de la Fundación Cajasol; los Dolores de Alcolea y El Silencio de Huelva (sin música), de sus webs. En Granada y Málaga el dato ya estaba en la guía, sin enlazar a su ficha. Sigue sin fuente el Cristo de la Escucha (Almería).
 - **Biografías:** 42 imagineros que solo tenían la lista de obras, cada uno con la página leída como fuente (`IMAG_INFO` en `tools/build-data.js`). Quedan 15 sin biografía porque no se encontró fuente fiable; Antonio del Castillo se deja fuera porque sus fechas no casan con una de las dos obras atribuidas.
