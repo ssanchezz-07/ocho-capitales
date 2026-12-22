@@ -166,19 +166,24 @@
 }
 @media (max-width: 759px) { .oc-vela[data-vela="proxima"] .oc-vela-escena { --migas: 40px; } }
 
-/* La foto, siempre entera de ancho en su caja (1024 × 1544) y apoyada abajo, donde va el paso. --fi y --fd: cuánto de su ancho
-   se pierde en la noche por la izquierda y por la derecha (vela.js los lee para pintar lo mismo en el lienzo) */
-.oc-vela-foto { --fi: .46; --fd: .16; --fw: max(min(60vw, calc(var(--vh) * .86)), calc(var(--vh) * .72)); position: absolute; right: max(0px, 6vw - 40px); bottom: calc(var(--fw) * -.06); width: var(--fw); aspect-ratio: 1024 / 1544; }
-.oc-vela-foto img { display: block; width: 100%; height: 100%; }
-.oc-vela-foto::after { content: ""; position: absolute; inset: 0 -1px; background: linear-gradient(90deg, var(--v-bg), rgb(8 5 18 / 0) 46%, rgb(8 5 18 / 0) 84%, var(--v-bg)); }
-/* la candelería respira: solo cambia la opacidad de este resplandor, y solo con la escena a la vista */
-.oc-vela-ascua { position: absolute; left: 12%; top: 56%; width: 80%; height: 30%; background: radial-gradient(closest-side, rgb(255 168 84 / .34), rgb(240 130 60 / .12) 55%, rgb(240 130 60 / 0)); opacity: .5; }
+/* La vista desde la órbita cubre la escena, apoyada abajo. --r: su proporción; --cx: el punto de la imagen (de 0 a 1) que se centra
+   en --sx (Andalucía: a la derecha en el ordenador, en el centro en la tableta de pie). Nunca deja hueco a los lados */
+.oc-vela-foto { --r: 1.7742; --cx: .665; --sx: 66vw; --fw: max(100vw, calc(var(--vh) * var(--r))); position: absolute; bottom: 0; left: clamp(100vw - var(--fw), var(--sx) - var(--fw) * var(--cx), 0px); width: var(--fw); }
+.oc-vela-foto img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
+/* las ocho capitales: al llegar se encienden una tras otra, y luego respiran. Solo cambia la opacidad, y solo a la vista */
+.oc-vela-luz { --x: var(--px); --y: var(--py); position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: 64px; height: 64px; margin: -32px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 240 200 / .95), rgb(255 200 110 / .5) 16%, rgb(255 160 70 / .16) 46%, rgb(255 150 60 / 0)); opacity: .6; }
+@media (max-aspect-ratio: 3/4) { .oc-vela-foto { --r: .55; --cx: .52; --sx: 50vw; } .oc-vela-luz { --x: var(--mx); --y: var(--my); width: 44px; height: 44px; margin: -22px; } }
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 1/1) { .oc-vela-foto { --sx: 52vw; } }
 @media (prefers-reduced-motion: no-preference) {
-  .oc-vela.is-viva .oc-vela-ascua { animation: oc-ascua 5.3s ease-in-out infinite; will-change: opacity; }
+  .oc-vela-js .oc-vela .oc-vela-luz { opacity: 0; }
+  .oc-vela-js .oc-vela:is(.is-final, [data-vela="proxima"]) .oc-vela-luz { animation: oc-luz-sale .9s cubic-bezier(.2, .8, .3, 1) calc(var(--n) * .16s) both, oc-luz-vive 5.6s ease-in-out calc(2.2s + var(--n) * .37s) infinite; animation-play-state: paused; }
+  .oc-vela-js .oc-vela.is-viva .oc-vela-luz { animation-play-state: running; }
 }
-@keyframes oc-ascua { 0%, 100% { opacity: .5; } 13% { opacity: .78; } 24% { opacity: .56; } 39% { opacity: .9; } 52% { opacity: .62; } 61% { opacity: .74; } 78% { opacity: .4; } 90% { opacity: .68; } }
-/* oscurece el cielo tras los textos y el pie de la foto */
-.oc-vela-velo { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(0deg, var(--v-bg) 1%, rgb(8 5 18 / 0) 17%); }
+@keyframes oc-luz-sale { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: .6; } }
+@keyframes oc-luz-vive { 0%, 100% { opacity: .6; } 30% { opacity: .85; } 55% { opacity: .5; } 75% { opacity: .75; } }
+.oc-vela-sitio { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(34px, 9%, 84px); margin: 0; text-align: center; font: 700 clamp(30px, 3.4vw, 46px)/1 var(--display, Karantina), serif; color: #f8f3ea; text-shadow: 0 0 18px var(--v-som), 0 1px 3px var(--v-som); opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+/* un poco de penumbra tras los textos */
+.oc-vela-velo { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(8 5 18 / .72), rgb(8 5 18 / .5) 30%, rgb(8 5 18 / 0) 56%); }
 
 /* textos */
 .oc-vela-txt { position: absolute; z-index: 3; left: max(16px, 6vw); top: 50%; transform: translateY(-50%); width: min(38rem, 46%); display: grid; justify-items: start; pointer-events: none; }
@@ -225,11 +230,9 @@
 .oc-vela-js [data-vela="portada"].is-ya .oc-vela-cab > * { transition: none; }
 .oc-vela-js [data-vela="portada"]:not(.is-texto) .oc-vela-txt a { pointer-events: none; }
 
-/* móvil y tableta de pie: textos arriba, sobre la torre en penumbra, y el paso abajo, entero */
+/* móvil y tableta de pie: textos arriba, en el cielo, y Andalucía abajo */
 @media (max-width: 759px), (max-width: 1100px) and (orientation: portrait) {
-  .oc-vela-foto { --fi: 0; --fd: 0; --fw: max(100vw, calc(var(--vh) * .655)); right: auto; left: min(0px, 50vw - var(--fw) * .474); bottom: calc(var(--fw) * -.045); }
-  .oc-vela-foto::after { display: none; }
-  .oc-vela-velo { background: linear-gradient(0deg, var(--v-bg) 1%, rgb(8 5 18 / 0) 13%), linear-gradient(180deg, rgb(8 5 18 / .9), rgb(8 5 18 / .8) 34%, rgb(8 5 18 / .5) 52%, rgb(8 5 18 / 0) 66%); }
+  .oc-vela-velo { background: linear-gradient(180deg, rgb(8 5 18 / .55), rgb(8 5 18 / .45) 45%, rgb(8 5 18 / 0) 62%); }
   .oc-vela-txt { left: max(16px, 4vw); right: 16px; top: clamp(20px, 5%, 44px); transform: none; width: auto; }
   .oc-vela-frase { min-height: 1.35em; margin-bottom: 14px; }
 }
