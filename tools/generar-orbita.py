@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Ocho Capitales · de la avenida de la Constitución a Andalucía de noche vista desde la órbita (final de «Enciende la vela»).
-Escribe orbita-m/-pc.webp (la vista final) y ciudad-m-1..8 / ciudad-pc-1..8.webp: la misma vista, con la misma cámara, ampliada de 700 a
-2,8 veces sobre Sevilla, para que el alejamiento nunca enseñe una imagen agrandada. Móvil (m) y ordenador (pc) tienen cámaras distintas.
+"""Ocho Capitales · Andalucía de noche vista desde la órbita (final de «Enciende la vela»). Escribe orbita-m/-pc.webp. Móvil (m) y ordenador
+(pc) tienen cámaras distintas; el vuelo que llega hasta aquí (tools/generar-vuelo.py, assets/vela-vuelo.js) termina en esas mismas cámaras.
 Las luces son farolas puestas a lo largo de las calles reales (OpenStreetMap, teselas de OpenFreeMap) y cada una brilla lo que ahí brilla la
 imagen de la NASA («Black Marble» 2016, Suomi NPP VIIRS, por GIBS). Fuera del recuadro CAJA, la luz es la de la NASA tal cual.
 Uso: python3 tools/generar-orbita.py <carpeta de trabajo> <carpeta de salida> [m pc]
 Pide numpy, scipy, Pillow y mapbox-vector-tile; baja unos 130 MB de teselas la primera vez y las guarda. Escribe dónde cae cada capital."""
 import concurrent.futures as cf, glob, importlib.util, json, math, multiprocessing as mp, os, pickle, re, sys, urllib.request
 import mapbox_vector_tile, numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 from scipy.ndimage import gaussian_filter as G, map_coordinates
 AQUI = os.path.dirname(os.path.abspath(__file__))
 TR, SAL = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -30,7 +29,6 @@ def baja(z,caja,vale=lambda x,y:True):
 R=6371.
 VI={'m':(1100,2000,-4.75,32.5,450,74,-20.5,0),'pc':(2200,1240,-7.3,32.7,450,54,-25.5,4)}
 TAM={'m':(1100,1760),'pc':(2100,1240)}
-SV=(-5.9930,37.3862)  # centro: la avenida de la Constitución
 PLA=(-13,32,5,46)
 def ecef(lo,la,r=R): lo,la=np.radians(lo),np.radians(la); return np.stack([r*np.cos(la)*np.cos(lo),r*np.cos(la)*np.sin(lo),r*np.sin(la)],-1)
 def ss(a,b,x): q=np.clip((x-a)/(b-a),0,1); return q*q*(3-2*q)
@@ -65,40 +63,6 @@ def riega(X,Y,f,W,H):
     im=np.zeros((H+2)*(W+2),np.float32); o=(X>0)&(Y>0)&(X<W)&(Y<H); X,Y,f=X[o]-.5,Y[o]-.5,f[o]; x0=np.floor(X).astype(int); y0=np.floor(Y).astype(int); fx,fy=X-x0,Y-y0
     for dx,dy,w in ((0,0,(1-fx)*(1-fy)),(1,0,fx*(1-fy)),(0,1,(1-fx)*fy),(1,1,fx*fy)): im+=np.bincount((y0+dy+1)*(W+2)+x0+dx+1,weights=w*f,minlength=len(im)).astype(np.float32)
     return im.reshape(H+2,W+2)[1:-1,1:-1]
-def pinta(v,Z,expo,sal,q=80,suelo=1.0,s2=1):
-    cam=Cam(v); W,H=TAM[v]; W=round(W*s2);H=round(H*s2); e=Z*W/cam.W; cx,cy=cam.pon(*SV)
-    A=lamparas(); X,Y=cam.pon(A[:,0],A[:,1]); X=(X-cx)*e+W/2; Y=(Y-cy)*e+H/2
-    amb=np.array([1.,.52,.16]); cla=np.array([1.,.80,.52]); col=np.zeros((H,W,3),np.float32); f=A[:,2]*expo
-    a=riega(X,Y,f*(1-A[:,3]),W,H); b=riega(X,Y,f*A[:,3],W,H); L=a[...,None]*amb+b[...,None]*cla
-    yy,xx=np.mgrid[0:H,0:W].astype(np.float32); lo,la=cam.suelo((xx+.5-W/2)/e+cx,(yy+.5-H/2)/e+cy)
-    LI,AZ=fondo(); h,w=LI.shape; px=(lo-PLA[0])/(PLA[2]-PLA[0])*w-.5; py=(PLA[3]-la)/(PLA[3]-PLA[1])*h-.5
-    li,az=[map_coordinates(k,[py,px],order=1) for k in (LI,AZ)]
-    return cam,W,H,e,cx,cy,L,li,az
-def acaba(L,W,H,base,sal,q,halos=((.55,.9),(1.6,.55),(5,.30),(18,.26),(60,.22)),expo=1.3):
-    im=base.copy()
-    for s,k in halos: im+=G(L,(s,s,0))*k
-    im=1-np.exp(-im*expo); im=im**(1/1.12); rg=np.random.default_rng(1); im+=(rg.random((H,W,1))-.5)*.012
-    I=Image.fromarray((np.clip(im,0,1)*255).astype(np.uint8)); I.save(sal+'.webp',quality=q,method=6); print(sal,os.path.getsize(sal+'.webp')//1024,'KB'); return I
-def ciudad(v,Z,expo,sal,q=78,edif=True,s2=1):
-    cam,W,H,e,cx,cy,L,li,az=pinta(v,Z,expo*s2*s2,sal,s2=s2)
-    cerca=float(ss(36,300,Z)); agua=np.zeros((H,W),np.float32); ed=np.zeros((H,W),np.float32)
-    if edif:
-        s=2; ia=Image.new('L',(W*s,H*s),0); ie=Image.new('L',(W*s,H*s),0); da,de=ImageDraw.Draw(ia),ImageDraw.Draw(ie)
-        for k,(ag,anillos) in enumerate(pickle.load(open(f'{TR}/poli.pkl','rb'))):
-            for n,r in enumerate(anillos):
-                X,Y=cam.pon(*ll(r[:,0],r[:,1])); X=((X-cx)*e+W/2)*s; Y=((Y-cy)*e+H/2)*s
-                if X.max()<0 or Y.max()<0 or X.min()>W*s or Y.min()>H*s: continue
-                (da if ag else de).polygon(list(zip(X,Y)),fill=0 if n else 255)
-        agua=np.asarray(ia.resize((W,H),Image.BOX),np.float32)/255; ed=np.asarray(ie.resize((W,H),Image.BOX),np.float32)/255
-    luzsuelo=G(L,(7,7,0))*2.2
-    base=(az*.55)[...,None]*np.array([.62,.50,1.05])*(1-.75*agua)[...,None]+np.array([.012,.008,.028])
-    base+=luzsuelo*(.10+.30*ed)[...,None]*(1-.85*agua)[...,None]*(1-cerca)
-    if cerca: # de cerca se ve el suelo de las calles, encendido por sus farolas, entre tejados casi a oscuras
-        q=(Z/36)**.62; calle=G(1-ed,(.8*q,.8*q)); sl=G(L,(4.5*q,4.5*q,0))*1.5+G(L,(12*q,12*q,0))*2.2; sl=1-np.exp(-sl*.9); rg=np.random.default_rng(5); te=G(rg.random((H,W)).astype(np.float32),1.2); te=(te-te.mean())/te.std()
-        base+=cerca*sl*(.52*calle+.075*(1+.25*te)*ed)[...,None]*(1-.9*agua)[...,None]
-    L=L*(1-.9*agua)[...,None]*(1-.45*ed)[...,None]
-    return acaba(L,W,H,base,sal,q,tuple((s*s2*max(1,Z/36)**.62,k) for s,k in ((.55 if s2==1 else .42,.9),(1.6,.55),(5,.30),(18,.26),(60,.22))))  # muy de cerca, cada farola es una luz redonda
-
 def baja13():  # el resto, solo donde la NASA ve luz
     c=np.load(f'{TR}/orbita-0.npy',mmap_mode='r'); h,w=c.shape[:2]
     def lonlat(x,y): n=2**13; return x/n*360-180,math.degrees(math.atan(math.sinh(math.pi*(1-2*y/n))))
@@ -161,6 +125,5 @@ if __name__=='__main__':
             np.save(f'{TR}/orbita-{i}.npy',np.dstack([gl.plano('bm',BM,z,caj,w,h,lambda t,k=k:t[...,k])/255 for k in range(3)]).astype(np.float32))
     if not os.path.exists(f'{TR}/lamparas.npy'): baja(14,(-6.13,37.28,-5.82,37.50)); baja13(); reparte()
     for v in sys.argv[3:] or VI:
-        cam=Cam(v); print(v,json.dumps({k:[round(float(a/b),4) for a,b in zip(cam.pon(*p),(cam.W,cam.H))] for k,p in {**CAP,'centro':SV}.items()}))
-        for n,Z in enumerate((700,300,120,36,19,10,5.3,2.8),1): ciudad(v,Z,1.25*(Z/36)**(1.42 if Z>36 else 1.1),f'{SAL}/ciudad-{v}-{n}',edif=Z>9,q=52 if Z>100 else 78 if Z>20 else 74)  # VISTAS en assets/vela.js
+        cam=Cam(v); print(v,json.dumps({k:[round(float(a/b),4) for a,b in zip(cam.pon(*p),(cam.W,cam.H))] for k,p in {**CAP}.items()}))
         orbita(v,1.5 if v=='m' else 1.2)

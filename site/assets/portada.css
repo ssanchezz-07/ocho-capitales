@@ -204,9 +204,9 @@
 .oc-vela :is(a, h1, h2):focus-visible { outline: 2px solid #e7c877; outline-offset: 3px; }
 
 /* la vela apagada y su botón: solo con JavaScript */
-.oc-vela-lienzo, .oc-vela-cera, .oc-vela-boton { display: none; }
-.oc-vela-js .oc-vela-lienzo, .oc-vela-js .oc-vela-cera { display: block; }
-.oc-vela-lienzo { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.oc-vela-lienzo, .oc-vela-vuelo, .oc-vela-cera, .oc-vela-boton { display: none; }
+.oc-vela-js .oc-vela-lienzo, .oc-vela-js .oc-vela-vuelo, .oc-vela-js .oc-vela-cera { display: block; }
+.oc-vela-lienzo, .oc-vela-vuelo { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; visibility: hidden; }
 .oc-vela-cera { position: absolute; z-index: 1; top: 25%; left: 50%; width: calc(var(--vh) * .21); height: auto; aspect-ratio: 470 / 1260; transform: translateX(-50.2%); pointer-events: none; }
 .oc-vela-js .oc-vela-boton { position: absolute; z-index: 4; top: 20%; left: calc(50% - 150px); width: 300px; height: 72%; display: grid; align-content: end; justify-items: center; margin: 0; padding: 0 0 8px; border: 0; border-radius: 22px; background: transparent; color: inherit; font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; transition: opacity .5s ease; }
 .oc-vela-js .oc-vela-boton[hidden] { display: none; }
@@ -215,12 +215,12 @@
 .oc-vela-pista small { max-width: 32ch; font: 400 15px/1.35 Heebo, system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #c9bdd6; }
 .oc-vela-boton:focus-visible { outline: 2px solid #e8c877; outline-offset: 0; }
 .oc-vela.is-encendida .oc-vela-boton { opacity: 0; pointer-events: none; }
-.oc-vela.is-encendida .oc-vela-lienzo { visibility: visible; }
+.oc-vela.is-encendida :is(.oc-vela-lienzo, .oc-vela-vuelo) { visibility: visible; }
 .oc-vela.is-encendida .oc-vela-cera { display: none; }
 /* la vista final ya está debajo: el lienzo se retira sobre ella, para que no haya ni un instante a oscuras */
-.oc-vela.is-final .oc-vela-lienzo { opacity: 0; transition: opacity .5s ease .12s; }
+.oc-vela.is-final :is(.oc-vela-lienzo, .oc-vela-vuelo) { opacity: 0; transition: opacity .5s ease .12s; }
 /* hasta el final del alejamiento, la foto y los textos esperan */
-.oc-vela-js [data-vela="portada"]:not(.is-final) .oc-vela-foto { visibility: hidden; }
+.oc-vela-js [data-vela="portada"]:not(.is-final, .is-vuelo) .oc-vela-foto { visibility: hidden; }
 .oc-vela-js [data-vela="portada"]:not(.is-encendida) .oc-vela-velo { opacity: 0; }
 .oc-vela-js [data-vela="portada"]:not(.is-texto) .oc-vela-frase { opacity: 0; }
 .oc-vela-js [data-vela="portada"] .oc-vela-cab > * { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out, ease-out), transform .9s var(--ease-out, ease-out); }

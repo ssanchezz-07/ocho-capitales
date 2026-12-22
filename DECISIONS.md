@@ -1,5 +1,13 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · «Enciende la vela»: una sola foto y un vuelo (Pablo: «puedes coger dos imágenes mejores», «que no se note que venga de otro lado»)
+
+- **Qué fallaba:** había que pasar de una foto de Almería a otra de Sevilla y de ahí a un mapa. Por bien que se fundieran, eran tres sitios, tres luces y tres puntos de vista.
+- **Una sola foto en lugar de dos:** Nuestra Señora de la Victoria por una calle de Granada, de noche (Commons, CC BY-SA 4.0; se miraron 1.243 fotos libres). Vale desde la candelería hasta la calle entera. De cerca, los cirios se siguen pintando encima, en su sitio, con el color de los de la foto.
+- **De la calle a la ciudad:** la cámara sube. La foto lleva el cielo recortado y por ese hueco se ve el vuelo, que empieza siendo solo cielo del mismo color. El corte cae en el borde de los tejados, donde de verdad lo habría.
+- **De la ciudad a la órbita:** ya no son vistas encadenadas, es una cámara que se aleja sobre 15 mapas de noche centrados en la misma calle (`tools/generar-vuelo.py`), con las casas y farolas de alrededor en relieve. Mismas fuentes que antes: OpenStreetMap y NASA.
+- **Descartado:** encadenar fotos con el paso recortado (se notaba que venían de otro sitio), y un vídeo ya hecho (pesa más y se ve peor en pantallas de 3x).
+
 ## 2026-12-22 · «Enciende la vela»: un solo plano, sin transiciones a la vista (Pablo: «debe ser que transicione de una imagen a otra sin notarse»)
 
 - **Descartado:** los fundidos (se veían dos fotos a la vez) y pasar por la oscuridad (se notaba el apagón).
