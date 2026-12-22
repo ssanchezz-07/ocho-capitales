@@ -201,7 +201,8 @@ caso('J22 sede del Cautivo de Jaén', motor(), '¿Dónde tiene su sede el Cautiv
 caso('J23 web de la Expiración de Jaén', motor(), 'web de la expiracion de jaen', enlace(/expiracionjaen/));
 caso('J24 pasos de la Estrella de Jaén', motor(), '¿cómo son los pasos de la Estrella de Jaén?', contiene(estrellaJ.paso || 'no tengo descripción'));
 // La Borriquilla ya tiene bandas (guía oficial de Jaén de 2026, 22-dic): el «no la tengo» se prueba con una ficha que sigue sin ellas
-caso('J25 banda de la Misericordia de Córdoba (no la tengo)', motor(), '¿Qué banda lleva la Misericordia de Córdoba?', contiene('No tengo el acompañamiento musical'));
+caso('J25 banda del Cristo de la Escucha de Almería (no la tengo)', motor(), '¿Qué banda lleva el Cristo de la Escucha de Almería?', contiene('No tengo el acompañamiento musical'));
+caso('J25c banda de la Misericordia de Córdoba, con su año', motor(), '¿Qué banda lleva la Misericordia de Córdoba?', y(contiene('acompañamientos de 2026'), contiene('Fuensanta')));
 caso('J25b banda de la Borriquilla de Jaén, con su año', motor(), '¿Qué banda lleva la Borriquilla de Jaén?', y(contiene('acompañamientos de 2026'), contiene('Cristo de Gracia')));
 caso('J26 cuántos nazarenos (dato que no hay)', motor(), '¿Cuántos nazarenos saca el Abuelo de Jaén?', y(contiene('no lo tengo'), sugiere));
 caso('J27 la Clemencia de Jaén', motor(), 'la clemencia de jaen', contiene('La Clemencia (Jaén) sale el Martes Santo'));
