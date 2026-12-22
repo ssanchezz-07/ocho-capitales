@@ -1,5 +1,11 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · El mapa de la portada, en relieve (Pablo, con el mapa rodeado: «esto también me gustaría mejorarlo»)
+- **Qué cambia:** bajo el bordado van las montañas y las luces reales de las ocho provincias, cada una en el color de su capital. El cordón pasa de puntadas a hilo continuo, porque a puntadas se perdía sobre el relieve. En el móvil, «Cádiz» se escribe sobre el mar.
+- **Tocar:** la provincia entera elige su capital (antes solo la bandera, el punto o el nombre) y se levanta al pulsarla o al pasar el ratón.
+- **Cómo está hecho:** dos imágenes generadas (`tools/generar-mapa-relieve.py`), 105 KB en el móvil y 145 KB en el ordenador. Se piden con la página ya pintada; si faltan, queda el mapa liso. Las luces se encienden una vez, de oeste a este, al llegar el globo.
+- **Velocidad:** el relieve va en lienzo, así que Lighthouse no lo cuenta como imagen principal; puesto como imagen, la portada bajaba de 86 a 80. En esta máquina la portada da 85–87 con y sin el mapa nuevo. El 96 que se apuntó para el PR 16 fue una medida suelta: repetida, no se sostiene.
+
 ## 2026-12-22 · Entrada del globo renovada y la tela sin frenar la carga (Pablo: «¿cómo la mejorarías para que fuese más impresionante?»)
 - **Globo** (`site/assets/globo.js`): el cuerpo se pinta con WebGL propio (terciopelo con relieve, luz de amanecer, la vela de Andalucía desde el primer instante, incienso y el suelo inclinado en la bajada). Las líneas de oro siguen en SVG. Dura lo mismo, unos 6 s, y sale una vez por visita.
 - **Segundo borrador (Pablo: «mejora el globo aún más»):** montañas y luces nocturnas de las ciudades con datos reales (`globo-mundo.webp` y `globo-zona.webp`, 155 KB en total, hechas con `tools/generar-globo-relieve.py`), destello de amanecer, pavesas y una onda de luz desde la vela. Las luces van en oro, el único acento. Si las imágenes tardan más de 1,5 s, el globo sale sin esperar. La procedencia se cita solo en Créditos.

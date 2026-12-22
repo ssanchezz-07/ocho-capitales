@@ -8,7 +8,7 @@ import math, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
-CACHE, SALIDA = sys.argv[1], sys.argv[2]
+CACHE, SALIDA = sys.argv[1], sys.argv[2]  # también los usa generar-mapa-relieve.py, que importa este fichero
 os.makedirs(CACHE, exist_ok=True)
 ALT = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
 LUZ = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_CityLights_2012/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpg'
@@ -35,6 +35,7 @@ def plano(n, plantilla, z, caja, w, h, valor):
 metros = lambda t: np.maximum(0, t[..., 0] * 256 + t[..., 1] + t[..., 2] / 256 - 32768)
 luz = lambda t: np.clip(t.max(-1) - np.minimum(t[..., 2], 60), 0, 255)  # sin el azul de la luna sobre el mar y la nieve
 altura = lambda m, tope: np.clip((m / tope) ** .7 * 255, 0, 255)
-for nombre, caja, w, h, zh, zl, tope, q in [('globo-mundo', (-180, -90, 180, 90), 2048, 1024, 4, 4, 6000, 52), ('globo-zona', (-12, 33, 6, 46), 1024, 1024, 7, 7, 3400, 58)]:
-    a, l = altura(plano('alt', ALT, zh, caja, w, h, metros), tope), np.clip((plano('luz', LUZ, zl, caja, w, h, luz) - 30) * 1.25, 0, 255)  # 30: el suelo claro de los desiertos
-    Image.fromarray(np.vstack([a, l]).astype(np.uint8)).save(f'{SALIDA}/{nombre}.webp', quality=q, method=6); print(nombre, os.path.getsize(f'{SALIDA}/{nombre}.webp'))
+if __name__ == '__main__':
+    for nombre, caja, w, h, zh, zl, tope, q in [('globo-mundo', (-180, -90, 180, 90), 2048, 1024, 4, 4, 6000, 52), ('globo-zona', (-12, 33, 6, 46), 1024, 1024, 7, 7, 3400, 58)]:
+        a, l = altura(plano('alt', ALT, zh, caja, w, h, metros), tope), np.clip((plano('luz', LUZ, zl, caja, w, h, luz) - 30) * 1.25, 0, 255)  # 30: el suelo claro de los desiertos
+        Image.fromarray(np.vstack([a, l]).astype(np.uint8)).save(f'{SALIDA}/{nombre}.webp', quality=q, method=6); print(nombre, os.path.getsize(f'{SALIDA}/{nombre}.webp'))

@@ -33,9 +33,9 @@ Código: `site/assets/site.css` (el bloque «Colgaduras», al final, manda sobre
 ## 4. Piezas
 - **Colgadura** (`assets/plates/colgadura-<capital>.webp`, 265×971): la seña de identidad. Solo está en dos sitios: en la portada (las ocho, como banderas) y en la cabecera de cada capital (viaja con la transición de página). **No se repite en listas, tarjetas ni hojas.** Allí cada capital es un punto de su color con su nombre.
 - **Mapa de Andalucía «Bordado»** (portada):
-  - cada provincia es terciopelo de su capital, con pelo fino y un cordón de oro fino a puntadas;
+  - cada provincia es el relieve real de su tierra en el color de su capital, con las luces de sus pueblos en oro y un cordón de oro fino; sin las imágenes, terciopelo liso;
+  - al pulsarla (o con el ratón encima) la provincia se levanta, y elige su capital;
   - junto a cada capital va su catedral bordada (dibujo propio);
-  - ríos de hilo de oro y sierras en sombra (Natural Earth);
   - mares en Newsreader cursiva;
   - los puntos de las capitales son pequeños nudos de oro.
 - **Portada «Del mapa a la calle»:** un lienzo de terciopelo de borde a borde con las banderas, el mapa de Andalucía (hilos de oro de cada bandera a su capital) y la invitación «Toca una bandera y baja a su calle». Debajo, la agenda.

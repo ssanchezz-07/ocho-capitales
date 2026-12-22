@@ -593,6 +593,7 @@
   if (colg) (function () {
     var NS = 'http://www.w3.org/2000/svg', mapa = $('[data-colg-map]', colg), datos = {};
     try { datos = JSON.parse($('#oc-mapa').textContent); } catch (err) { }
+    function pintado(f) { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(f, 80); }); }); }
     function el(tag, attrs) { var n = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); return n; }
     var svg = null;
     if (mapa && datos.prov) {
@@ -625,7 +626,8 @@
         var ya = false, arrancar = function () { if (ya) return; ya = true; if (location.hash || actual || !document.documentElement.classList.contains('oc-entrando')) { soltar(); return; } // si la capa ya se retiró (9 s), no salta el globo sobre la web
           try { sessionStorage.setItem('oc-entrada', '1'); } catch (e) { } globo(); };
         // con la capa puesta no se ve la web: se espera a «load», pero en una red lenta no más de 1,8 s
-        if (document.readyState === 'complete') arrancar(); else { addEventListener('load', arrancar, { once: true }); setTimeout(arrancar, 1800); }
+        // y, tras «load», a que el navegador haya pintado ya las imágenes de la página: así el globo no se les cuela delante
+        if (document.readyState === 'complete') pintado(arrancar); else { addEventListener('load', function () { pintado(arrancar); }, { once: true }); setTimeout(arrancar, 1800); }
       })();
       // ---- Mapa «Bordado» (elegido por Pablo, 26-oct): cada provincia, un repostero de terciopelo con cordón de oro, y junto a
       // cada capital su catedral bordada a puntadas. Ríos y sierras: Natural Earth (dominio público, tools/generar-mapa-detalle.mjs).
@@ -662,6 +664,41 @@
         datos.detalle.sierras.forEach(function (s) { det.appendChild(el('path', { 'class': 'oc-sierra', d: s.d })); });
         svg.appendChild(det);
       }
+      // Relieve y luces reales (22-dic, Pablo: «esto también me gustaría mejorarlo»): dos imágenes hechas con tools/generar-mapa-relieve.py,
+      // debajo del bordado, más pequeñas en el móvil. Se piden con la página ya pintada; mientras llegan, o si fallan, queda el terciopelo liso de siempre.
+      if (datos.mapa && !(navigator.connection && navigator.connection.saveData)) (function () {
+        var FOTOS = mapa.clientWidth < 520 && datos.mapaMovil || datos.mapa, XL = 'http://www.w3.org/1999/xlink', MG = 60, puestas = false, encender = function () { if (puestas) mapa.classList.add('is-encendido'); };
+        // la provincia se levanta de la pieza al pasar el ratón o al tocarla, y baja sola
+        var pieza = null, cual = '', baja = 0;
+        function soltarPieza() { if (!pieza) return; var p = pieza; pieza = null; cual = ''; p.classList.remove('is-arriba'); setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 320); }
+        function levantar(p) {
+          clearTimeout(baja); if (!puestas || actual || cual === p.s) return; soltarPieza(); cual = p.s;
+          var g = pieza = el('g', { 'class': 'oc-pieza' }), id = 'oc-cl-' + p.s, q = el('clipPath', { id: id }), alza = el('g', { 'class': 'oc-pieza-alza' }), c = el('g', { 'clip-path': 'url(#' + id + ')' }); q.appendChild(el('path', { d: p.d }));
+          g.style.setProperty('--c', p.c); g.appendChild(q); g.appendChild(el('path', { d: p.d, 'class': 'oc-pieza-hueco' })); alza.appendChild(el('path', { d: p.d, 'class': 'oc-pieza-canto' }));
+          FOTOS.forEach(function (src) { var im = el('image', { x: vbM[0] - MG, y: vbM[1] - MG, width: vbM[2] + 2 * MG, height: vbM[3] + 2 * MG, preserveAspectRatio: 'none' }); im.setAttribute('href', src); im.setAttributeNS(XL, 'href', src); c.appendChild(im); });
+          alza.appendChild(c); alza.appendChild(el('path', { d: p.d, 'class': 'oc-pieza-filo' })); g.appendChild(alza); svg.insertBefore(g, $('.oc-bd-catedrales', svg)); void g.getBoundingClientRect(); g.classList.add('is-arriba');
+        }
+        // vale la provincia, su punto o su nombre
+        function deQuien(t) { var n = t.closest && t.closest('[data-prov],[data-punto],[data-capnom]'), c = n && (n.getAttribute('data-prov') || n.getAttribute('data-punto') || n.getAttribute('data-capnom')); return c ? datos.prov.filter(function (p) { return p.s === c; })[0] : null; }
+        mapa.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var p = deQuien(e.target); if (p) levantar(p); else soltarPieza(); });
+        mapa.addEventListener('pointerdown', function (e) { var p = deQuien(e.target); if (p) levantar(p); });
+        mapa.addEventListener('click', function (e) { var n = e.target.closest && e.target.closest('.oc-prov2'); if (n && puestas) { soltarPieza(); elegir(n.getAttribute('data-prov')); } });
+        mapa.addEventListener('pointerleave', soltarPieza); mapa.addEventListener('pointercancel', soltarPieza);
+        mapa.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { clearTimeout(baja); baja = setTimeout(soltarPieza, 250); } });
+        function traerlas() {
+          Promise.all(FOTOS.map(function (src, i) {
+            return new Promise(function (ok, ko) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low'); im.className = 'oc-mapa-' + (i ? 'luces' : 'relieve'); im.onload = function () { ok(im); }; im.onerror = ko; im.src = src; });
+          })).then(function (I) {
+            // en lienzo, como la tela y el globo: es un adorno que llega después, no la imagen principal de la página, y no se vuelve a descodificar al moverse
+            I.forEach(function (im) { var cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.className = im.className; cv.setAttribute('aria-hidden', 'true'); cv.getContext('2d').drawImage(im, 0, 0); mapa.insertBefore(cv, svg); }); void mapa.offsetWidth; puestas = true; mapa.classList.add('con-relieve');
+            // las luces se encienden de oeste a este, una vez: al llegar el globo o, sin globo, al verse el mapa
+            if (reduced) return encender(); if (document.querySelector('.oc-globo') || document.documentElement.classList.contains('oc-entrando')) return;
+            if (!window.IntersectionObserver) return encender(); var ob = new IntersectionObserver(function (v) { if (v.some(function (x) { return x.isIntersecting; })) { ob.disconnect(); setTimeout(encender, 250); } }, { threshold: 0.35 }); ob.observe(mapa);
+          }).catch(function () { });
+        }
+        document.addEventListener('oc-globo', function (e) { if (e.detail === 'llega') encender(); else mapa.classList.remove('is-encendido'); });
+        if (document.readyState === 'complete') pintado(traerlas); else addEventListener('load', function () { pintado(traerlas); }, { once: true });
+      })();
       // Cada capital con la misma gramática, para que se lea de un vistazo: su catedral de pie justo encima del punto y el
       // nombre a la derecha, a su altura (antes la catedral cambiaba de lado según la ciudad y se confundía con la vecina)
       var ge = el('g', { 'class': 'oc-bd-catedrales', 'aria-hidden': 'true' }); svg.appendChild(ge);
@@ -678,7 +715,7 @@
       datos.caps.forEach(function (c) {
         var d = document.createElement('span'); d.className = 'oc-punto'; d.setAttribute('data-punto', c.s); d.style.cssText = '--c:' + c.c + ';left:' + c.x + '%;top:' + c.y + '%'; d.addEventListener('click', function () { elegir(c.s); }); mapa.appendChild(d);
         var n = document.createElement('span'); // en el móvil, el nombre debajo del punto (a la derecha chocaba con la vecina), salvo Jaén, que tiene encima la catedral de Granada
-        n.className = 'oc-capnom ' + (estrecho && c.s !== 'jaen' ? 'is-b' : 'is-r'); n.setAttribute('aria-hidden', 'true'); n.textContent = c.n || ''; n.style.cssText = 'left:' + c.x + '%;top:' + c.y + '%'; n.addEventListener('click', function () { elegir(c.s); }); mapa.appendChild(n);
+        n.className = 'oc-capnom ' + (estrecho && c.s === 'cadiz' ? 'is-l' : estrecho && c.s !== 'jaen' ? 'is-b' : 'is-r'); n.setAttribute('data-capnom', c.s); n.setAttribute('aria-hidden', 'true'); n.textContent = c.n || ''; n.style.cssText = 'left:' + c.x + '%;top:' + c.y + '%'; n.addEventListener('click', function () { elegir(c.s); }); mapa.appendChild(n);
       });
     }
     // Las banderas son enlaces a su capital (sin JavaScript funcionan así); con JavaScript, botones que bajan a su calle

@@ -497,3 +497,29 @@
 /* con la salida a la vista, el saludo de erCuñao baja 4 px para no rozar el botón; en pantallas muy pequeñas (320×568), donde no cabe sin taparlo, no sale */
 html:has(.oc-home.hay-ext) .oc-cunao-btn .oc-cunao-bocadillo { bottom: 6px; }
 @media (max-width: 340px), (max-height: 600px) { html:has(.oc-home.hay-ext) .oc-cunao-btn .oc-cunao-bocadillo { display: none; } }
+
+/* ---------- Mapa en relieve (22-dic): montañas y luces reales bajo el bordado. Las imágenes sobresalen 60 unidades del mapa por cada lado ---------- */
+.oc-mapa-relieve, .oc-mapa-luces { position: absolute; left: -6%; top: -9.756%; width: 112%; height: 119.512%; max-width: none; pointer-events: none; opacity: 0; transition: opacity .7s ease; }
+.con-relieve .oc-mapa-relieve, .con-relieve .oc-mapa-luces { opacity: 1; }
+.oc-mapa-luces { -webkit-mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 240% 100% no-repeat; mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 240% 100% no-repeat; }
+.is-encendido .oc-mapa-luces { -webkit-mask-position: 0 0; mask-position: 0 0; transition: opacity .7s ease, -webkit-mask-position 2.2s cubic-bezier(.35, 0, .3, 1), mask-position 2.2s cubic-bezier(.35, 0, .3, 1); }
+.oc-portada .con-relieve .oc-prov2 { fill-opacity: 0; cursor: pointer; transition: fill-opacity .25s ease, opacity .45s ease; }
+.oc-portada .con-relieve .oc-bd-pelo, .oc-portada .con-relieve .oc-detalle { display: none; }
+.oc-portada [data-sel] .con-relieve .oc-prov2 { fill-opacity: 1; }
+.oc-portada [data-sel] .oc-mapa-relieve, .oc-portada [data-sel] .oc-mapa-luces { opacity: 0; transition: opacity .25s ease; }
+.oc-bordado, .oc-colg-hilos { pointer-events: none; }
+.con-relieve .oc-bd-cordon-base { stroke: rgb(20 8 2 / .7); stroke-width: 2.6px; }
+.con-relieve .oc-bd-cordon { stroke: #e9c878; stroke-width: 1.1px; stroke-dasharray: none; }
+.con-relieve .oc-bd-emb-base { stroke: rgb(14 5 18 / .82); stroke-width: 3.4; }
+.con-relieve .oc-bd-emb { stroke: #ffe6a6; stroke-width: 1.15; stroke-dasharray: none; }
+.oc-portada .oc-bd-catedrales, .oc-portada .oc-mares { pointer-events: none; }
+.oc-portada .oc-capnom { color: #fff3cf; text-shadow: 0 0 2px #12061c, 0 1px 2px #12061c, 0 0 8px rgb(10 4 16 / .95); }
+.oc-capnom.is-l { transform: translate(calc(-100% - 10px), -50%); }
+.oc-mares text { fill: rgb(214 200 236 / .68); }
+.oc-pieza { pointer-events: none; }
+.oc-pieza-hueco { fill: #0a0410; }
+.oc-pieza-canto { fill: color-mix(in srgb, var(--c) 30%, #1a0c04); transform: translateY(9px); }
+.oc-pieza-filo { fill: rgb(255 226 160 / .1); stroke: #ffe6a6; stroke-width: 1.8px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.oc-pieza-alza { transition: transform .3s cubic-bezier(.2, .9, .25, 1); }
+.oc-pieza.is-arriba .oc-pieza-alza { transform: translateY(-11px); }
+@media (prefers-reduced-motion: reduce) { .oc-mapa-relieve, .oc-mapa-luces, .is-encendido .oc-mapa-luces, .oc-pieza-alza, .oc-portada .con-relieve .oc-prov2 { transition: none; } }
