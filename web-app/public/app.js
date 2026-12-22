@@ -1,6 +1,4 @@
-// Página de descarga de la app. Sin librerías. Tres piezas: las tiendas, la escena del plano (el desplazamiento es el reloj) y lo que se toca.
-(() => {
-'use strict';
+// Página de descarga de la app: las tiendas, lo que se lee y se toca, y los mandos de las escenas en 3D (escena.js).
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const html = document.documentElement, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (t, p = {}, ...h) => { const e = Object.assign(document.createElement(t), p); e.append(...h); return e; };
@@ -31,112 +29,81 @@ const DESDE = {
 const d0 = DESDE[new URLSearchParams(location.search).get('desde')];
 if (d0) { $('#titular').textContent = d0[0]; $('#entrada').textContent = d0[1]; }
 
-// ── Las colgaduras (la tela la pone tela.js, la misma de la web) ──
-$('#colgaduras').append(...[['sevilla', 'Sevilla'], ['malaga', 'Málaga'], ['granada', 'Granada'], ['cordoba', 'Córdoba'], ['cadiz', 'Cádiz'], ['huelva', 'Huelva'], ['almeria', 'Almería'], ['jaen', 'Jaén']].map(([s, n]) =>
-  el('span', { className: 'oc-colg' }, el('img', { src: `img/colgadura-${s}.webp`, alt: '', width: 265, height: 971 }), el('span', { className: 'oc-colg-name' }, ...[...n.toUpperCase()].map((l) => el('i', { textContent: l }))))));
-setTimeout(() => html.classList.remove('oc-entrando'), 250);
 
-// ── La escena ──
-const escena = $('#escena'), movil = $('#movil'), captura = $('#movil img'), portada = $('.portada'), reloj = $('#reloj'), lienzo = $('#plano'), cielo = $('.cielo'), x = lienzo.getContext('2d');
-let P = null, W = 0, H = 0, dpr = 1, fondo = null, escF = 1, fotos = [], brillo = null, pedido = 0, ultimaHora = '';
+// ── Las ocho capitales: al salir a la calle, dejar aquí solo las confirmadas (la portada y esta sección salen de la lista) ──
+const CAPITALES = [['sevilla', 'Sevilla'], ['malaga', 'Málaga'], ['granada', 'Granada'], ['cordoba', 'Córdoba'], ['cadiz', 'Cádiz'], ['huelva', 'Huelva'], ['almeria', 'Almería'], ['jaen', 'Jaén']];
+const CARTAS = [['cachorro', 'El Cachorro camino de la Magna, 2024'], ['macarena', 'Esperanza Macarena, 2024'], ['esperanza', 'Esperanza Coronada de Málaga, en Roma, 2025'], ['rocio', 'Rocío Coronada de Málaga, 1988'], ['pasion', 'Jesús de la Pasión de Málaga, 2026']];
+const viaje = $('#viaje'), capitales = $('#capitales'), secCartas = $('#cartas');
 
-function trazar(c, L) { c.moveTo(L[0], L[1]); for (let i = 2; i < L.length; i += 2) c.lineTo(L[i], L[i + 1]); }
-function pintarFondo() { // las calles, una sola vez, a la escala más grande que se va a ver
-  const [x0, y0, x1, y1] = P.caja, w = x1 - x0, h = y1 - y0;
-  escF = Math.min(escala(W, H) * 1.6 * dpr, Math.sqrt((W < 800 ? 9e6 : 16e6) / (w * h)));
-  fondo = fondo || document.createElement('canvas'); fondo.width = w * escF; fondo.height = h * escF;
-  const c = fondo.getContext('2d'); c.scale(escF, escF); c.translate(-x0, -y0); c.lineCap = c.lineJoin = 'round';
-  const capa = (L, color, ancho, relleno) => { c.beginPath(); L.forEach((l) => trazar(c, l)); if (relleno) { c.fillStyle = color; c.fill(); } else { c.strokeStyle = color; c.lineWidth = ancho; c.stroke(); } };
-  capa(P.parques, 'rgba(120,150,110,.16)', 0, true);
-  capa(P.rios, 'rgba(92,120,190,.34)', 105); capa(P.agua, 'rgba(92,120,190,.3)', 0, true);
-  capa(P.calles, 'rgba(190,165,225,.2)', 4.5); capa(P.principales, 'rgba(205,180,235,.34)', 10);
-}
-const escala = (w, h) => Math.max(h / 3150, w / 3300);
-const valor = (L, t) => { const i = lim((t - P.t0) / P.paso, 0, L.length - 1), k = Math.floor(i); return mix(L[k], L[Math.min(k + 1, L.length - 1)], i - k); };
-function enRuta(c, d) { // punto de la ruta a d metros de la salida
-  const A = c.acum, R = c.ruta; let a = 0, b = A.length - 1;
-  while (b - a > 1) { const m = (a + b) >> 1; if (A[m] <= d) a = m; else b = m; }
-  const q = lim((d - A[a]) / (A[b] - A[a] || 1)), X = R[a * 2], Y = R[a * 2 + 1], ex = R[b * 2] - X, ey = R[b * 2 + 1] - Y, l = Math.hypot(ex, ey) || 1;
-  return [X + ex * q, Y + ey * q, -ey / l, ex / l];
-}
-function halo() { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,248,222,1)'); r.addColorStop(.16, 'rgba(255,218,140,.9)'); r.addColorStop(.42, 'rgba(240,170,80,.26)'); r.addColorStop(1, 'rgba(240,150,60,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c; }
+const pases = fetch('datos/capitales.json').then((r) => r.json()).then((L) => {
+  L = L.filter(([s]) => CAPITALES.some((c) => c[0] === s)); capitales.style.setProperty('--n', L.length);
+  $('#pases').append(...L.map(([s, n, h, nombre], i) => { const a = el('article', { className: 'pase' }, el('img', { src: `img/ciudad-${s}.webp`, alt: '', loading: i ? 'lazy' : 'eager', decoding: 'async' }), el('img', { className: 'pase-colg', src: `img/colgadura-${s}.webp`, alt: '', loading: 'lazy' }), el('div', { className: 'pase-texto' }, el('h3', { textContent: n, className: n.length > 6 ? 'largo' : '' }), el('p', {}, el('b', { textContent: h }), ` ${nombre}`))); a.style.zIndex = i; a.dataset.s = s; return a; }));
+  const A = $$('.pase'), mueve = () => {
+    const r = capitales.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = lim(-r.top / (r.height - innerHeight)) * (A.length - 1);
+    A.forEach((a, i) => { const q = lim((p - i + 1 - .3) / .7), e = i ? suave(q, 0, 1) : 1, sale = suave(p - i, .3, 1); a.style.visibility = e > 0 && sale < 1 || i === A.length - 1 && e > 0 ? 'visible' : 'hidden'; a.style.setProperty('--e', e.toFixed(4)); a.style.setProperty('--s', sale.toFixed(4)); });
+  };
+  addEventListener('scroll', mueve, { passive: true }); addEventListener('resize', mueve); mueve(); return L;
+});
 
-function pintarPlano(t, R, q) {
-  const noche = suave(t, 1140, 1275), k = mix(1, 1.5, suave(t, 800, 1200)) * escala(R.w, R.h);
-  const cx = mix(-60, 60, suave(t, 800, 1200)), cy = mix(-170, -380, suave(t, 800, 1200)), ox = R.x + R.w / 2, oy = R.y + R.h / 2;
-  x.setTransform(dpr, 0, 0, dpr, 0, 0);
-  x.fillStyle = `rgb(${mix(66, 20, noche)},${mix(34, 8, noche)},${mix(98, 29, noche)})`; x.fillRect(0, 0, W, H);
-  const m = () => { x.translate(ox, oy); x.scale(k, k); x.translate(-cx, -cy); };
-  x.save(); m(); x.drawImage(fondo, P.caja[0], P.caja[1], fondo.width / escF, fondo.height / escF);
-  x.lineCap = x.lineJoin = 'round';
-  const vivas = P.cofradias.filter((c) => t >= c.sale && t < c.entra);
-  vivas.forEach((c) => { x.beginPath(); trazar(x, c.ruta); x.strokeStyle = 'rgba(217,181,96,.2)'; x.lineWidth = 3 / k; x.stroke(); });
-  x.restore();
-  // cada cofradía, un hilo de cirios: dos filas entre la cruz de guía y el último paso
-  const sx = (X) => ox + (X - cx) * k, sy = (Y) => oy + (Y - cy) * k, tam = W < 800 ? 8 : 10;
-  x.globalCompositeOperation = 'lighter';
-  vivas.forEach((c) => {
-    const a = valor(c.cab, t), b = valor(c.cola, t), paso = Math.max(6, 3 / k), sep = Math.max(3.5, 2.4 / k);
-    for (let d = Math.ceil(b / paso) * paso; d < a; d += paso) {
-      const [X, Y, nx, ny] = enRuta(c, d), f = .72 + .28 * Math.sin(d * 12.9);
-      const l = Math.round(d / paso) % 2 ? sep : -sep; x.globalAlpha = f; x.drawImage(brillo, sx(X + nx * l) - tam / 2, sy(Y + ny * l) - tam / 2, tam, tam);
-    }
-    x.globalAlpha = 1; const [X, Y] = enRuta(c, b), g = tam * 5.5; if (a > b + 30) x.drawImage(brillo, sx(X) - g / 2, sy(Y) - g / 2, g, g);
-  });
-  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
-  const r = W < 800 ? 17 : 25, puestas = []; x.textAlign = 'center'; x.font = `600 ${W < 800 ? 13 : 15}px Heebo, sans-serif`; x.lineJoin = 'round';
-  vivas.forEach((c) => {
-    const [X, Y] = enRuta(c, valor(c.cab, t)); let px = sx(X), py = sy(Y);
-    for (const o of puestas) { const e = Math.hypot(px - o[0], py - o[1]), min = r * 2.5; if (e < min) { const z = e || 1; px = o[0] + (e ? (px - o[0]) / z : 1) * min; py = o[1] + (e ? (py - o[1]) / z : 0) * min; } }
-    puestas.push([px, py]);
-    x.save(); x.beginPath(); x.arc(px, py, r, 0, 7); x.fillStyle = '#2b1140'; x.fill(); x.clip(); if (c.foto.complete && c.foto.naturalWidth) x.drawImage(c.foto, px - r, py - r, r * 2, r * 2); x.restore();
-    x.beginPath(); x.arc(px, py, r, 0, 7); x.strokeStyle = '#f0d79c'; x.lineWidth = 2.5; x.stroke();
-    x.strokeStyle = 'rgba(20,8,29,.85)'; x.lineWidth = 4; x.strokeText(c.n, px, py + r + 16); x.fillStyle = '#fff'; x.fillText(c.n, px, py + r + 16);
-  });
+// ── Las cartas: el pie dice cuál está delante y el botón le da la vuelta ──
+let delante = -1, escena = null; const pie = $('#carta-nombre'), vuelta = $('#carta-vuelta');
+function ponPie(i) { if (i === delante) return; delante = i; pie.textContent = CARTAS[i][1]; vuelta.textContent = 'Darle la vuelta'; }
+const girar = () => { if (escena) vuelta.textContent = escena.voltear(delante) ? 'Ver la carta' : 'Darle la vuelta'; };
+vuelta.addEventListener('click', girar); $('.cartas-toque').addEventListener('click', girar);
+
+// ── El vuelo sobre Sevilla: la hora, cuántas van y el nombre de cada una sobre su cruz de guía ──
+let P = null, ultimaHora = ''; const rotulos = new Map();
+function alVolar(t, vivas, sitios) {
   const h = Math.floor(t / 5) * 5, txt = `${Math.floor(h / 60) % 24}:${String(h % 60).padStart(2, '0')}`;
   if (txt !== ultimaHora) {
     ultimaHora = txt; $('#hora').textContent = txt; $('#cuantas').textContent = vivas.length === 1 ? '1 cofradía en la calle' : `${vivas.length} cofradías en la calle`;
-    const s = P.cofradias.flatMap((c) => [[c.sale, 'Acaba de salir ' + c.n], [c.entra, 'Ha entrado ' + c.n]]).filter(([m0]) => m0 <= t && t - m0 < 35).sort((a, b) => b[0] - a[0])[0];
-    $('#suceso').textContent = s ? s[1] : '';
+    const s = P.cofradias.flatMap((c) => [[c.sale, 'Acaba de salir ' + c.n], [c.entra, 'Ha entrado ' + c.n]]).filter(([m]) => m <= t && t - m < 35).sort((a, b) => b[0] - a[0])[0]; $('#suceso').textContent = s ? s[1] : '';
   }
+  const puestos = [], movil = innerWidth < 760, visto = new Set();
+  sitios.filter((s) => s.ve && s.y > 90 && s.y < innerHeight * (movil ? .66 : .74)).sort((a, b) => a.d - b.d).forEach((s) => {
+    if (puestos.length >= (movil ? 4 : 9) || puestos.some((o) => Math.abs(o.x - s.x) < (movil ? 118 : 170) && Math.abs(o.y - s.y) < 62)) return;
+    puestos.push(s); visto.add(s.c.s); let r = rotulos.get(s.c.s);
+    if (!r) { r = el('div', { className: 'rotulo' }, el('img', { src: `img/c-${s.c.s}.webp`, alt: '', width: 40, height: 40 }), el('span', { textContent: s.c.n })); $('#rotulos').append(r); rotulos.set(s.c.s, r); }
+    r.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`;
+  });
+  rotulos.forEach((r, k) => r.classList.toggle('ve', visto.has(k)));
+}
+const lema = $('.lema'), hud = $('#reloj'), hudLema = $('.reloj-lema');
+function alMover(y, u) {
+  const f = suave(y, .06, .42); lema.style.opacity = 1 - f; lema.style.transform = `translateY(${-f * 70}px)`; lema.style.visibility = f >= 1 ? 'hidden' : '';
+  hud.style.opacity = suave(y, 1.02, 1.3); const l = 1 - suave(u, .12, .2); hudLema.style.opacity = l; hud.style.setProperty('--l', l); $('#rotulos').style.opacity = suave(y, 1.1, 1.3);
 }
 
-function cuadro() {
-  pedido = 0;
-  const y = lim(-escena.getBoundingClientRect().top, 0, escena.offsetHeight) / H, ancho = W >= 800;
-  if (y > escena.offsetHeight / H - .02) return;
-  const sube = suave(y, .02, .8), abre = quieto ? +(y > .9) : suave(y, .95, 1.7);
-  // el móvil: asoma abajo, sube al centro y su pantalla se abre hasta ser la calle entera
-  const h1 = Math.min(H * .84, 820), w1 = h1 * .45, asoma = portada.asoma || H * .8;
-  const R = { w: mix(w1, W + 24, abre), h: mix(h1, H + 24, abre) }; R.x = (W - R.w) / 2; R.y = mix(mix(asoma, (H - h1) / 2 + 18, sube), -12, abre);
-  const rad = mix(ancho ? 46 : 38, 0, abre);
-  movil.style.cssText = `width:${R.w}px;height:${R.h}px;transform:translate(${R.x}px,${R.y}px);--r:${rad}px`;
-  movil.style.opacity = 1 - suave(abre, .75, 1); captura.style.opacity = P ? 1 - suave(y, .8, 1.15) : 1;
-  const fuera = suave(y, .05, .62); portada.style.opacity = 1 - fuera; portada.style.transform = `translateY(${-fuera * H * .22}px)`; portada.style.visibility = fuera >= 1 ? 'hidden' : '';
-  cielo.style.opacity = 1 - abre;
-  const texto = suave(y, 1.5, 1.8); reloj.style.opacity = texto;
-  $('.reloj-lema').style.opacity = 1 - suave(y, 2.5, 2.9);
-  if (P && y > .75) { lienzo.style.visibility = 'visible'; lienzo.style.clipPath = `inset(${Math.max(0, R.y)}px ${Math.max(0, R.x)}px ${Math.max(0, H - R.y - R.h)}px ${Math.max(0, R.x)}px round ${rad}px)`; pintarPlano(mix(P.t0, P.t1 - 45, lim((y - 1.6) / 3.45)), R); } else lienzo.style.visibility = 'hidden';
-}
-const pide = () => { if (!pedido) pedido = requestAnimationFrame(cuadro); };
-function medir() {
-  const f = $('.fija'), w = f.clientWidth, h = f.clientHeight; if (w === W && h === H) return pide();
-  const antes = W; W = w; H = h; dpr = Math.min(devicePixelRatio || 1, 2); lienzo.width = W * dpr; lienzo.height = H * dpr;
-  const l = $('.lema'); portada.asoma = Math.max(l.offsetTop + l.offsetHeight + 28, H * .74);
-  if (P && antes !== W) pintarFondo(); pide();
-}
-addEventListener('scroll', pide, { passive: true }); addEventListener('resize', medir); medir(); document.fonts?.ready.then(() => { W = 0; medir(); });
-fetch('datos/plano.json').then((r) => r.json()).then((d) => {
-  P = d; brillo = halo();
-  P.cofradias.forEach((c) => { c.acum = [0]; for (let i = 2; i < c.ruta.length; i += 2) c.acum.push(c.acum.at(-1) + Math.hypot(c.ruta[i] - c.ruta[i - 2], c.ruta[i + 1] - c.ruta[i - 1])); c.foto = new Image(); c.foto.onload = pide; c.foto.src = `img/c-${c.s}.webp`; });
-  pintarFondo(); pide();
-  $('#creditos').append(...P.creditos.map((c) => el('li', {}, `${c.n}: `, el('a', { href: c.pagina || 'https://ochocapitales.com/', textContent: c.autor || 'Autor en la web' }), c.licencia ? `, ${c.licencia}` : '')), el('li', { textContent: 'Plano: © colaboradores de OpenStreetMap (ODbL).' }), el('li', {}, 'El resto de fotos y textos: ', el('a', { href: 'https://ochocapitales.com/acerca/', textContent: 'fuentes y créditos de Ocho Capitales' }), '.'));
-  // erCuñao contesta con los datos de la app
+const json = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
+const datos = json('datos/plano.json').then((d) => {
+  P = d; pases.catch(() => []).then((L) => $('#creditos').append(
+    ...L.map(([, n, , , c]) => el('li', {}, `${n}: `, el('a', { href: c.pagina, textContent: c.autor }), c.licencia ? `, ${c.licencia}` : '')),
+    ...P.creditos.map((c) => el('li', {}, `${c.n}: `, el('a', { href: c.pagina || 'https://ochocapitales.com/', textContent: c.autor || 'Autor en la web' }), c.licencia ? `, ${c.licencia}` : '')),
+    el('li', { textContent: 'Calles, río y edificios de Sevilla: © colaboradores de OpenStreetMap (ODbL). Donde no consta la altura de un edificio, se le ha puesto la de una casa del centro.' }),
+    el('li', {}, 'El resto de fotos y textos: ', el('a', { href: 'https://ochocapitales.com/acerca/', textContent: 'fuentes y créditos de Ocho Capitales' }), '.'), el('li', {}, 'Escenas en 3D hechas con ', el('a', { href: 'vendor/three-LICENSE.txt', textContent: 'three.js' }), ' (MIT).')));
   const p0 = P.cofradias[0], dd = dias('Domingo de Ramos');
   preguntar([['¿Cuánto falta para el Domingo de Ramos?', dd.n === 0 ? '¡Que es hoy, cuñao! ¿Qué haces mirando el móvil?' : `${dd.n === 1 ? 'Un día' : dd.n + ' días'}, cuñao. Es el ${dd.f}. Vete planchando la túnica.`],
     ['¿Quién sale primero ese día en Sevilla?', `En ${P.anio} abrió ${p0.n}, a las ${Math.floor(p0.sale / 60)}:${String(p0.sale % 60).padStart(2, '0')}. Coge sitio en el parque.`],
     ['¿Cuántas hermandades hay en Málaga?', 'Cincuenta: 41 de la Agrupación, Servitas y 8 de Vísperas. Y yo, hermano de todas.']]);
-}).catch(() => { $('.cunao').remove(); });
+});
+datos.catch(() => $('.cunao').remove());
+
+(async () => {
+  try {
+    const [{ crear }, , ciudad] = await Promise.all([import('./escena.js'), datos, json('datos/ciudad.json'), document.fonts?.load('150px Karantina', 'SEVILLA')]);
+    escena = crear({ lienzo: $('#lienzo'), quieto, P, ciudad, cartas: CARTAS, alVolar, zonas: [{ n: 'viaje', el: viaje, alMover }, { n: 'cartas', el: secCartas, alMover: ponPie }, { n: 'final', el: $('#descargar') }] });
+    escena.colgar(CAPITALES); html.classList.add('con3d'); window.OC_ESCENA = escena; await escena.levantar(); html.classList.add('con-ciudad');
+  } catch (e) { // sin WebGL la página se lee igual, con imágenes
+    console.warn('Sin escenas en 3D:', e); html.classList.add('sin3d'); ponPie(0); escena = null;
+    $('.cartas-toque').replaceChildren(...CARTAS.map(([s, n]) => el('img', { src: `img/carta-${s}.webp`, alt: n, loading: 'lazy' })));
+  }
+})();
+
+// ── Lo que entra al asomar ──
+const mira = new IntersectionObserver((L) => L.forEach((e) => { if (e.isIntersecting) { e.target.querySelector('[data-entra]').classList.add('dentro-ya'); mira.unobserve(e.target); } }), { rootMargin: '0px 0px -18%' });
+$$('[data-entra]').forEach((e) => mira.observe(e.parentElement));
+const tira = $('#tira'); $$('[data-paso]').forEach((b) => b.addEventListener('click', () => tira.scrollBy({ left: +b.dataset.paso * tira.firstElementChild.offsetWidth * 1.1, behavior: quieto ? 'auto' : 'smooth' })));
 
 // ── Tu hermandad: el mismo cálculo que la app (hora por confirmar mientras el horario sea de 2026) ──
 const DE = { 'Viernes de Dolores': -9, 'Sábado de Pasión': -8, 'Vísperas': -9, 'Domingo de Ramos': -7, 'Lunes Santo': -6, 'Martes Santo': -5, 'Miércoles Santo': -4, 'Jueves Santo': -3, 'Jueves Santo y Madrugada': -3, 'Madrugá': -2, 'Viernes Santo': -2, 'Sábado Santo': -1, 'Domingo de Resurrección': 0 };
@@ -148,38 +115,21 @@ function dias(jornada) {
 }
 const CAP = { sevilla: 'Sevilla', malaga: 'Málaga', granada: 'Granada', cordoba: 'Córdoba', cadiz: 'Cádiz', huelva: 'Huelva', almeria: 'Almería', jaen: 'Jaén' };
 const llano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const cuenta = (n) => (n === 0 ? 'hoy' : n === 1 ? '1 día' : n + ' días');
 const SUGERIDAS = [['El Gran Poder', 'sevilla'], ['Cautivo', 'malaga'], ['Los Gitanos', 'granada'], ['Las Angustias', 'cordoba'], ['El Abuelo', 'jaen']];
 let todas = [], mia = null;
 function ponMia(h) {
   mia = h; const r = dias('Domingo de Ramos'), d = dias(h[2]);
-  $('#w-ramos').textContent = cuenta(r.n); $('#w-fecha').textContent = r.f; $('#w-nombre').textContent = h[0];
-  $('#w-jornada').textContent = h[2] + (d ? (d.n ? `. ${d.n === 1 ? 'Falta' : 'Faltan'} ${cuenta(d.n)}` : '. Sale hoy') : '');
+  $('#w-nombre').textContent = h[0]; $('#w-ciudad').textContent = CAP[h[1]];
+  $('#w-numero').textContent = d ? (d.n || 'Hoy') : r.n; $('#w-dias').textContent = d ? (d.n === 0 ? '' : d.n === 1 ? 'día' : 'días') : 'días';
+  $('#w-jornada').textContent = h[2] + (d ? `, ${d.f} de ${d.a}` : `. Los días son hasta el Domingo de Ramos, ${r.f}`);
   $('#w-hora').textContent = !h[3] ? 'Hora por confirmar' : d && d.a === 2026 ? `Sale a las ${h[3]}` : `Hora por confirmar; en 2026 salió a las ${h[3]}`;
 }
 function buscar() {
   const q = llano($('#hermandad').value.trim()), L = q ? todas.filter((h) => llano(h[0] + ' ' + CAP[h[1]]).includes(q)).sort((a, b) => !llano(a[0]).startsWith(q) - !llano(b[0]).startsWith(q)) : SUGERIDAS.map(([n, c]) => todas.find((h) => h[0] === n && h[1] === c)).filter(Boolean);
-  $('#encontradas').replaceChildren(...(L.length ? L.slice(0, 5).map((h) => { const b = el('button', { type: 'button', onclick: () => { ponMia(h); buscar(); } }, h[0], el('span', { textContent: CAP[h[1]] })); b.setAttribute('aria-pressed', h === mia); return el('li', {}, b); }) : [el('li', {}, el('p', { textContent: 'No la encuentro con ese nombre. Prueba con el popular o con su ciudad.' }))]));
+  $('#encontradas').replaceChildren(...(L.length ? L.slice(0, 6).map((h) => { const b = el('button', { type: 'button', onclick: () => { ponMia(h); buscar(); } }, h[0], el('span', { textContent: CAP[h[1]] })); b.setAttribute('aria-pressed', h === mia); return el('li', {}, b); }) : [el('li', {}, el('p', { textContent: 'No la encuentro con ese nombre. Prueba con el popular o con su ciudad.' }))]));
 }
 fetch('datos/hermandades.json').then((r) => r.json()).then((d) => { todas = d; ponMia(d.find((h) => h[0] === 'El Gran Poder') || d[0]); buscar(); $('#hermandad').addEventListener('input', buscar); });
 
-// ── Las cartas: abanico que se pasa con el dedo; la de delante se inclina y se da la vuelta ──
-const CARTAS = [['esperanza', 'Esperanza Coronada de Málaga, en Roma, 2025'], ['macarena', 'Esperanza Macarena, 2024'], ['cachorro', 'El Cachorro camino de la Magna, 2024'], ['rocio', 'Rocío Coronada de Málaga, 1988'], ['pasion', 'Jesús de la Pasión de Málaga, 2026']];
-let delante = 2, arrastre = null;
-const abanico = $('#abanico'), cartas = CARTAS.map(([s, n], i) => {
-  const b = el('button', { type: 'button', className: 'carta' }, el('img', { src: `img/carta-${s}.webp`, alt: '', loading: 'lazy', draggable: false }), el('img', { src: `img/reverso-${s}.webp`, alt: '', loading: 'lazy', draggable: false }));
-  b.setAttribute('aria-label', n); b.addEventListener('click', () => { if (arrastre === 'hecho') return; if (i === delante) { b.vuelta = !b.vuelta; } else delante = i; colocar(); }); return b;
-});
-function colocar() { cartas.forEach((b, i) => { const d = i - delante; if (d) b.vuelta = false; b.classList.remove('sigue'); b.style.cssText = `--d:${d};--a:${Math.abs(d)};--v:${b.vuelta ? 1 : 0};z-index:${9 - Math.abs(d)}`; }); }
-abanico.append(...cartas); colocar();
-abanico.addEventListener('pointerdown', (e) => { arrastre = { x: e.clientX }; });
-abanico.addEventListener('pointermove', (e) => {
-  if (arrastre?.x !== undefined && e.buttons) { const d = e.clientX - arrastre.x; if (Math.abs(d) > 46) { delante = lim(delante - Math.sign(d), 0, cartas.length - 1); arrastre = 'hecho'; colocar(); } return; }
-  if (quieto || e.pointerType !== 'mouse') return;
-  const b = cartas[delante], r = abanico.getBoundingClientRect(), u = (e.clientX - r.left) / r.width - .5, v = (e.clientY - r.top) / r.height - .5; b.classList.add('sigue'); b.style.setProperty('--ry', u * 38 + 'deg'); b.style.setProperty('--rx', -v * 16 + 'deg');
-});
-addEventListener('pointerup', () => setTimeout(() => { arrastre = null; }, 0));
-abanico.addEventListener('pointerleave', () => { const b = cartas[delante]; b.classList.remove('sigue'); b.style.setProperty('--ry', '0deg'); b.style.setProperty('--rx', '0deg'); });
 
 function preguntar(L) { $('#preguntas').append(...L.map(([p, r]) => el('button', { type: 'button', textContent: p, onclick: () => { $('#respuesta').textContent = r; } }))); }
-})();
+

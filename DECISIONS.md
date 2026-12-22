@@ -2,7 +2,11 @@
 
 ## 2026-12-22 · Página de descarga de la app en app.ochocapitales.com (encargo de Pablo: «haz en un subdominio la web que aparecerá tras sacar la aplicación», «debe ser impresionante»)
 - **Dónde vive:** `web-app/`, como Worker de Cloudflare aparte de la web. Publicar una no toca la otra. El nombre `app.` lo propone Claude. **Sin publicar:** el subdominio no existe hasta `npx wrangler deploy`, con el sí de Pablo.
-- **La escena:** las ocho colgaduras (la misma `tela.js`), el móvil con la captura real y, al bajar, su pantalla se abre hasta ser el plano. El desplazamiento es el reloj: las nueve cofradías del Domingo de Ramos de Sevilla van por su recorrido de 2026, como hilos de cirios. Todo sale de `site/data` con `web-app/preparar.py`.
+- **Segunda versión, en 3D** (Pablo: «hazla con diseños más profesionales e impresionantes, saca todo tu poder»): el móvil entre cirios con las ocho colgaduras; su pantalla se abre a Sevilla en 3D y el desplazamiento es el reloj del Domingo de Ramos de 2026, de la tarde a la noche; después, tu hermandad, las ocho capitales a sangre, las cartas de oro y la estrella del icono.
+- **three.js:** solo en esta página, copiado en `web-app/public/vendor/` (MIT, sin CDN). La web sigue sin librerías.
+- **Los edificios** son los de OpenStreetMap, con su huella y su altura (`web-app/edificios.py`). Donde OSM no da la altura, se pone la de una casa del centro, y se dice en los créditos. Las cofradías y las fotos salen de `web-app/preparar.py`.
+- **Granada** lleva otra foto que en la web: la suya es un cartel con letras y a toda pantalla se cortaban.
+- **Sin WebGL**, la página se lee igual con imágenes; con «reducir movimiento», nada se mueve solo.
 - **Tiendas:** las direcciones van solo en `web-app/wrangler.toml`. Vacías, la página dice «Muy pronto». `/descargar` lleva a la tienda del móvil que lo abre (QR, TikTok, carteles).
 - **Desde la web:** `?desde=cunao|calle|bandas|imagineros|cartas` cambia el titular según lo que buscaba quien llega.
 - **No se enseña ni se dice:** Glorias (en la web aún no), precio, anuncios ni registro (sin decidir). Los botones son propios: los distintivos oficiales de las tiendas se ponen al tener las fichas.

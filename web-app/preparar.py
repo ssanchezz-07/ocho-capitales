@@ -129,13 +129,23 @@ cara = lee(APP, 'src', 'lib', 'cunao', 'cara.json')['piezas']
 open(IMG + '/cunao.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + ''.join(map(pieza, [p for p in cara if p.get('g') != 'mano'])) + '</svg>')
 
 # ── 4. Pantallas de la app ──
-for n, f in [('calle', 'repaso-noche-plano-ss'), ('capital', 'g-dia-capital'), ('explorar', 'b-noche-explorar')]:
+for n, f in [('calle', 'repaso-noche-plano-ss'), ('capital', 'g-dia-capital'), ('explorar', 'b-noche-explorar'), ('ficha', 'h-dia-ficha-cartas'), ('noche', 'h-noche-es-tuya'), ('album', 'h-noche-mi-album')]:
     Image.open(f'{CAPT}/app-rediseno-15dic/app/{f}.jpg').convert('RGB').resize((720, 1600), Image.LANCZOS).save(f'{IMG}/pantalla-{n}.webp', quality=82)
 Image.open(APP + '/assets/images/icono-app.png').convert('RGB').resize((256, 256), Image.LANCZOS).save(f'{IMG}/icono.png')
 
-# ── 5. Colgaduras, tela y letra, las de la web; y el QR ──
+# ── 5. Colgaduras y letra, las de la web; y el QR ──
 for c in 'sevilla malaga granada cordoba cadiz huelva almeria jaen'.split(): shutil.copy(f'{RAIZ}/site/assets/plates/colgadura-{c}.webp', IMG)
 for f in ('karantina-latin.woff2', 'heebo-latin.woff2'): shutil.copy(f'{RAIZ}/site/assets/fonts/{f}', PUB + '/fuentes')
-shutil.copy(f'{RAIZ}/site/assets/tela.js', PUB)
+
+
+# ── 6. Las ocho capitales: una foto a toda pantalla de cada una, con su crédito ──
+CAPITALES = [('sevilla', None, .31), ('malaga', None, .62), ('granada', 'el-resucitado-granada', .5), ('cordoba', None, .45), ('cadiz', None, .46), ('huelva', None, .5), ('almeria', None, .5), ('jaen', None, .47)]
+caps = {c['s']: c for c in lee(APP, 'assets', 'datos', 'app-v1', 'capitales.json')['capitales']}; sal = []
+for s, otra, fx in CAPITALES:
+    c = caps[s]; foto, cred = (porSlug[otra]['foto']['imagenes'][0], porSlug[otra]['foto']['creditos'][0]) if otra else (c['foto'], c['credito'])
+    im = Image.open(RAIZ + '/site' + foto['ruta'].replace('{w}', str(max(foto['anchos'])))).convert('RGB'); w, h = im.size
+    cw = min(w, round(h * .78)); x = min(max(0, round(w * fx - cw / 2)), w - cw); im = im.crop((x, 0, x + cw, h)); im.thumbnail((1080, 1500), Image.LANCZOS)
+    im.save(f'{IMG}/ciudad-{s}.webp', quality=78); sal.append([s, c['n'], c['cifra']['n'], c['cifra']['nombre'], {k: cred.get(k) for k in ('autor', 'licencia', 'pagina')}])
+json.dump(sal, open(PUB + '/datos/capitales.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 segno.make('https://app.ochocapitales.com/descargar', error='m').save(PUB + '/img/qr.svg', border=0, dark='#14081d', light=None, xmldecl=False, svgns=True, omitsize=True)
 print(len(cofradias), 'cofradías ·', len(fichas), 'hermandades')
