@@ -5985,6 +5985,133 @@
     "foco": "52% 50%",
     "permiso": "Publicada por la propia hermandad en su cuenta oficial @sangredelhigueron (bio «CUENTA OFICIAL | Hdad. del Santísimo Cristo de la Sangre, Ntro. Padre Jesús Nazareno de la Compasión y San Isidro Labrador»; https://www.instagram.com/p/C3ug86IiQ6H/, imagen 1, bendición, 24-feb-2024), sin fotógrafo citado, coautor ni firma; el pie nombra solo al escultor y al taller de orfebrería, no a ningún fotógrafo. Regla de Pablo del 5-nov-2026 («ESTOS CASOS PUBLICAR DIRECTAMENTE»): crédito a la hermandad con enlace a su perfil. Cuenta localizada con la segunda lista de pistas de Pablo (10-nov) buscando en Google."
    }
+  },
+  "los-desamparados-santo-angel-sevilla": {
+   "cristo": {
+    "autor": "Jl FilpoC",
+    "licencia": "CC BY-SA 4.0",
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cristo_de_los_Desamparados_(Juan_Martínez_Montañés).jpg",
+    "titulo": "File:Cristo de los Desamparados (Juan Martínez Montañés).jpg",
+    "titular": "Santísimo Cristo de los Desamparados",
+    "foco": "50% 20%"
+   }
+  },
+  "paz-y-misericordia-sevilla": {
+   "juntos": {
+    "autor": "UGFerchus",
+    "licencia": "CC BY-SA 4.0",
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Agrupación_Parroquial_Paz_y_Misericordia_2017.jpg",
+    "titulo": "File:Agrupación Parroquial Paz y Misericordia 2017.jpg",
+    "titular": "",
+    "foco": "45% 15%",
+    "recorte": [
+     0.2,
+     0,
+     0.62,
+     0.9
+    ]
+   }
+  },
+  "la-sentencia-jaen": {
+   "cristo": {
+    "autor": "Rlinx",
+    "licencia": "CC BY-SA 4.0",
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cristo_de_la_Sentencia_Jaén.jpg",
+    "titulo": "File:Cristo de la Sentencia Jaén.jpg",
+    "titular": "Nuestro Padre Jesús de la Sentencia",
+    "foco": "50% 15%"
+   },
+   "virgen": {
+    "autor": "Eryxsag",
+    "licencia": "CC BY-SA 4.0",
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:María_Santisima_de_la_Encarnación.jpg",
+    "titulo": "File:María Santisima de la Encarnación.jpg",
+    "titular": "María Santísima de la Encarnación",
+    "foco": "50% 20%"
+   }
+  },
+  "la-humildad-la-espiga-sevilla": {
+   "cristo": {
+    "autor": "Agrupación Parroquial La Humildad (Sevilla)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://humildadsevillaeste.es/?page_id=54",
+    "local": "scripts/cedidas/sevilla/la-humildad-la-espiga-sevilla-cristo.jpg",
+    "titulo": "Cedida: Nuestro Padre Jesús de la Humildad",
+    "titular": "Nuestro Padre Jesús de la Humildad",
+    "recorte": [
+     0.17,
+     0.2,
+     0.66,
+     0.67
+    ],
+    "foco": "50% 20%",
+    "permiso": "Publicada por la propia agrupación en su web oficial humildadsevillaeste.es (página «Besamanos», festividad de Cristo Rey 2025; archivo 1000097636-scaled.jpg), sin fotógrafo citado en la página ni en los metadatos, coautor ni firma. El recorte acerca al Señor y deja fuera el escudo de la agrupación. Regla de Pablo del 5-nov-2026 («ESTOS CASOS PUBLICAR DIRECTAMENTE»): crédito a la hermandad con enlace a su página."
+   },
+   "virgen": {
+    "autor": "Agrupación Parroquial La Humildad (Sevilla)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://humildadsevillaeste.es/?page_id=54",
+    "local": "scripts/cedidas/sevilla/la-humildad-la-espiga-sevilla-virgen.jpg",
+    "titulo": "Cedida: Nuestra Señora de los Ángeles",
+    "titular": "Nuestra Señora de los Ángeles",
+    "recorte": [
+     0.14,
+     0.13,
+     0.7,
+     0.7
+    ],
+    "foco": "50% 20%",
+    "permiso": "Publicada por la propia agrupación en su web oficial humildadsevillaeste.es (página «Besamanos», festividad de Nuestra Señora de los Ángeles 2025; archivo IMG_20250801_170815.jpg), sin fotógrafo citado en la página ni en los metadatos, coautor ni firma. Regla de Pablo del 5-nov-2026 («ESTOS CASOS PUBLICAR DIRECTAMENTE»): crédito a la hermandad con enlace a su página."
+   }
+  },
+  "las-maravillas-sevilla": {
+   "cristo": {
+    "autor": "Agrupación Parroquial Las Maravillas (Sevilla)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://apssafligidosmaravillas.blogspot.com/2021/04/las-maravillas-galerias-i-sabado-de.html",
+    "local": "scripts/cedidas/sevilla/las-maravillas-sevilla-cristo.jpg",
+    "titulo": "Cedida: Nuestro Señor de los Afligidos",
+    "titular": "Nuestro Señor de los Afligidos",
+    "recorte": [
+     0.2,
+     0,
+     0.62,
+     0.62
+    ],
+    "foco": "50% 0%",
+    "permiso": "Publicada por la propia agrupación en su blog oficial, enlazado desde su perfil @aspmaravillas (entrada del 5-abr-2021, imagen 1, «Antes de dar comienzo el Via Crucis»), sin fotógrafo citado, coautor ni firma; el pie de Esteban Herranz corresponde a otra foto de la entrada. Regla de Pablo del 5-nov-2026 («ESTOS CASOS PUBLICAR DIRECTAMENTE»): crédito a la hermandad con enlace a su página."
+   },
+   "virgen": {
+    "autor": "Agrupación Parroquial Las Maravillas (Sevilla)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://apssafligidosmaravillas.blogspot.com/2021/09/galeria-de-la-veneracion-m-stma-de-las.html",
+    "local": "scripts/cedidas/sevilla/las-maravillas-sevilla-virgen.jpg",
+    "titulo": "Cedida: María Santísima de las Maravillas",
+    "titular": "María Santísima de las Maravillas",
+    "foco": "50% 15%",
+    "permiso": "Publicada por la propia agrupación en su blog oficial, enlazado desde su perfil @aspmaravillas (galería de la veneración del 12-sep-2021, imagen 6), sin fotógrafo citado, coautor ni firma. Regla de Pablo del 5-nov-2026 («ESTOS CASOS PUBLICAR DIRECTAMENTE»): crédito a la hermandad con enlace a su página."
+   }
+  },
+  "vera-cruz-y-oracion-huelva": {
+   "cristo": {
+    "autor": "Hermandad de la Vera Cruz y Oración (Huelva)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://veracruzyoracion.com",
+    "local": "scripts/cedidas/huelva/vera-cruz-y-oracion-huelva-cristo.jpg",
+    "titulo": "Cedida: Oración en el Huerto",
+    "titular": "Oración en el Huerto",
+    "foco": "45% 40%",
+    "permiso": "Publicada por la propia hermandad en la portada de su web oficial veracruzyoracion.com (archivo v-16-1.jpg), sin fotógrafo citado en la página ni en los metadatos, coautor ni firma. Regla de Pablo del 5-nov-2026 («ESTOS CASOS PUBLICAR DIRECTAMENTE»): crédito a la hermandad con enlace a su página."
+   }
   }
  }
 }
