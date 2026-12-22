@@ -139,14 +139,14 @@
       c.clearRect(0, 0, W, H); pinta(palio, X, Y, e, 0, PALIO.corte + 1, 1 - ss(T.sube - 240, T.sube + 260, tv)); pinta(tejados, X, Y, e, PALIO.arriba, PALIO.corte, 1, PALIO.arriba); pinta(palio, X, Y, e, PALIO.corte - .5, PALIO.h, 1); return;
     }
     c.fillStyle = fondo; c.fillRect(0, 0, W, H);
-    var u = z, nitido = ss(3.4, 1.3, e), aB = ss(.004, .17, u), cerca = ss(.72, 1.5, e), llamas = ss(.42, .8, e);
+    var u = z, nitido = ss(3.4, 1.3, e), aB = ss(.004, .17, u), cerca = ss(Math.max(.72, E.e1 * 1.3), Math.max(1.5, E.e1 * 2.1), e), llamas = ss(Math.max(.42, E.e1 * 1.12), Math.max(.8, E.e1 * 1.5), e);
     if (aB > 0 && lista(palio)) {
       if (nitido < 1 && lejos) pinta(lejos, X, Y, e, 0, PALIO.h, 1); pinta(palio, X, Y, e, 0, PALIO.h, lejos ? nitido : 1);
       // de cerca mandan las velas y lo de atrás queda en penumbra; al alejarse, la noche se va abriendo
-      c.globalAlpha = .62 * ss(Math.log(.5), Math.log(E.e0 * .8), Math.log(e)); c.fillStyle = '#0c0709'; c.fillRect(0, 0, W, H);
+      c.globalAlpha = .62 * ss(Math.log(Math.max(.5, E.e1 * 1.12)), Math.log(E.e0 * .8), Math.log(e)); c.fillStyle = '#0c0709'; c.fillRect(0, 0, W, H);
     }
     var vida = tv < 0 ? 0 : cl(tv / T.prende), brota = vida < 1 ? 1 - Math.pow(1 - vida, 3) * Math.cos(vida * 7) : 1, L = tv < 0 ? 0 : ss(100, T.luz, tv) * (1 + .03 * Math.sin(tv * .0137) + .02 * Math.sin(tv * .031)), va = ss(22, 40, ancho), q = ancho / CERA.ancho, r = [x - CERA.x * q, y - CERA.y * q, CERA.w * q, CERA.h * q];
-    if (e < .42) return;
+    if (llamas <= 0) return; // ya basta la foto
     pintaLlama(-1e4, 0, ancho, tv, brota, .01); // deja lista la llama de este instante
     var otra = ss(.01, .09, u);
     if (u > 0 && llamas > .003 && lista(cirio) && viva) OTRAS.forEach(function (o, n) {
