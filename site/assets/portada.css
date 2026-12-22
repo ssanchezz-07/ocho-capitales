@@ -137,7 +137,7 @@
 .con-cuerpo :is(.oc-gl-mar, .oc-gl-sombra, .oc-gl-aura, .oc-gl-aura2) { display: none; }
 .con-cuerpo :is(.oc-gl-tierra, .oc-gl-tierra5, .oc-gl-espana) { fill: none; }
 .oc-hilos { position: fixed; inset: 0; z-index: 201; width: 100%; height: 100%; pointer-events: none; }
-.oc-hilo { fill: none; stroke: #f0cf7e; stroke-width: 1.4; stroke-linecap: round; }
+.oc-hilo-oro { fill: none; stroke: #f0cf7e; stroke-width: 1.4; stroke-linecap: round; }
 .oc-chispa { fill: #fff3cf; }
 .oc-globo-saltar { position: fixed; z-index: 201; top: max(16px, env(safe-area-inset-top)); right: 16px; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(201, 161, 74, .55); background: rgba(255, 255, 255, .08); color: #f4eff9; font: 500 15px/1 Heebo, system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .oc-globo-saltar:focus-visible { outline: 2px solid #e7c877; outline-offset: 2px; }

@@ -609,7 +609,7 @@
         function soltar() { document.documentElement.classList.remove('oc-entrando'); }
         function globo(otraVez) {
           // a la llegada, si mientras bajaba globo.js se tocó para saltar (o pasaron los 9 s), el globo ya no sale encima de la web
-          var ir = function () { if (!otraVez && !document.documentElement.classList.contains('oc-entrando')) return; if (window.OCGlobo) window.OCGlobo({ datos: datos, svg: svg, mundo: datos.mundo, vendor: datos.vendor, quieto: reduced }); else soltar(); };
+          var ir = function () { if (!otraVez && !document.documentElement.classList.contains('oc-entrando')) return; if (window.OCGlobo) window.OCGlobo({ datos: datos, svg: svg, mundo: datos.mundo, relieve: datos.relieve, vendor: datos.vendor, quieto: reduced }); else soltar(); };
           if (window.OCGlobo) return ir();
           var s = document.createElement('script'); s.src = datos.globo; s.onload = ir; s.onerror = soltar; document.head.appendChild(s);
         }
