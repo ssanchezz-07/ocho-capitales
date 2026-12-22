@@ -1,532 +1,220 @@
-// Ocho Capitales · «Enciende la vela» (portada fuera de temporada) y la calle camino de la próxima Semana Santa (también en
-// «Próxima Semana Santa»). Diseño aprobado por Pablo el 13-nov-2026: EQUIPO/prototipos/vela-camino-2027.html y su encargo.
+// Ocho Capitales · «Enciende la vela» (portada fuera de temporada) y la escena de «Próxima Semana Santa». Ver site/vela.mjs.
 //
-// La escena la escribe site/vela.mjs en capas SVG, que sin JavaScript o con «reducir movimiento» son la escena final. Aquí se
-// leen esas mismas capas (formas, colores del tema y degradados) y se pintan en un <canvas>: Safari vuelve a pintar un SVG
-// entero cada vez que cambia su escala, y aquí hay un zoom de unos 30 aumentos y una calle que no se para. La calle, ya pintada,
-// se guarda en un mapa de bits y solo se desplaza. Solo se anima con la escena a la vista y la pestaña delante.
-//
-// Portada: vela apagada → al tocarla salta la llama → zoom a la llama → destello y paso a la llama del cirio (misma forma,
-// mismo degradado, mismo parpadeo, mismo sitio y tamaño) → la cámara se aleja → el nazareno echa a andar y entran los textos.
-// «Próxima Semana Santa»: empieza ya en la calle; si viene de la portada, sigue por donde iba.
+// Portada: vela apagada y a oscuras → al tocarla prende la llama y la cera se ilumina por dentro → la cámara se aleja de una vez:
+// la vela es una de la candelería de un paso, el paso va por una avenida llena y la ciudad es una luz de Andalucía desde la órbita →
+// entran los textos. El lienzo solo existe mientras hay movimiento; al acabar queda la vista final, en el mismo sitio exacto.
+// Cada imagen está metida dentro de un punto de la siguiente, así que todas comparten cámara: solo cambia el aumento.
 (function () {
   'use strict';
   var raiz = document.documentElement, sec = document.querySelector('[data-vela]');
   if (!sec || !raiz.classList.contains('oc-vela-js')) return;
-  var lienzo = sec.querySelector('.oc-vela-lienzo'), c = lienzo && lienzo.getContext && lienzo.getContext('2d');
-  if (!c) { raiz.classList.remove('oc-vela-js'); return; }
   window.ocVelaVivo = true;
+  var $ = function (s) { return sec.querySelector(s); };
+  var esc = $('.oc-vela-escena'), foto = $('.oc-vela-foto img'), velo = $('.oc-vela-velo');
+  var lienzo = $('.oc-vela-lienzo'), cera = $('.oc-vela-cera'), boton = $('.oc-vela-boton'), frase = $('.oc-vela-frase');
+  var FR = (frase && frase.getAttribute('data-frases') || '').split('|').filter(Boolean);
+  var portada = sec.getAttribute('data-vela') === 'portada', c = lienzo && lienzo.getContext && lienzo.getContext('2d');
 
-  var esc = sec.querySelector('.oc-vela-escena'), brillo = sec.querySelector('.oc-vela-brillo'), boton = sec.querySelector('.oc-vela-boton');
-  var frase = sec.querySelector('.oc-vela-frase'), FR = (frase && frase.getAttribute('data-frases') || '').split('|').filter(Boolean);
-  var portada = sec.getAttribute('data-vela') === 'portada';
-  var CAPAS = { estrella: '.oc-vela-estrella', calle: '.oc-vela-calle', naz: '.oc-vela-naz', vela: '.oc-vela-vela' };
-  for (var k in CAPAS) CAPAS[k] = sec.querySelector(CAPAS[k]);
+  // Medidas, en píxeles de cada imagen. CERA: la vela grande. LLAMA: su base, y su alto respecto a lo ancha que es la vela.
+  var CERA = { w: 470, h: 1260, x: 236, y: 82, ancho: 395 }, LLAMA = { w: 240, h: 560, x: 120, y: 500, alto: 430, k: .84 };
+  // PLANOS. en: el punto donde va metido lo anterior, y lo ancho que es ahí. sale: lo que de este plano se mete en el siguiente.
+  // foco: qué punto se encuadra y en qué sitio de la pantalla (de 0 a 1)
+  var PLANOS = [
+    { n: 'Almería', w: 1024, h: 1544, en: [510.5, 1119, 11.3], sale: [485, 1210, 640], foco: [485, 1200, .5, .62] },
+    { n: 'Sevilla', w: 1920, h: 1440, en: [1384, 930, 60], sale: [1300, 800, 1920], foco: [1300, 760, .5, .5] },
+    { n: '', en: null, w: 0, h: 0 }
+  ];
+  var ANCHO_CIUDAD = .05; // la ciudad, respecto al ancho de la vista final
+  // Tiempos en ms desde que se enciende: cuándo empieza a alejarse y cuándo llega a cada plano
+  var T = { prende: 900, luz: 1500, paradas: [1500, 4300, 6900, 10300], texto: 9000 }, FIN = 10300;
 
-  // Tiempos en ms desde que se enciende (los del prototipo; el paso de una llama a otra, quieto bajo el destello).
-  // Echa a andar al acabar el zoom, como en el prototipo; los textos entran un poco antes, con el último tramo de la cámara.
-  var T = { zoom1: 1300, dz1: 1500, brillo: 2450, dbr: 1100, cruce: 2800, dcr: 300, zoom2: 3100, dz2: 2600, anda: 5700, texto: 5450, rampa: 900, frase: 3600 };
-  var FIN_ZOOM = T.zoom2 + T.dz2;
-  var LLAMA_PANT = 0.62; // alto de la llama en pantalla, en el momento del cambio, respecto al alto de la escena
+  var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, ss = function (a, b, x) { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  // de parada en parada sin pararse: curva con velocidad en las de en medio (Hermite), y al final frena largo
+  function viaje(tv) {
+    var P = T.paradas, i = 0; if (tv <= P[0]) return [0, 0]; while (i < 2 && tv >= P[i + 1]) i++;
+    var d = P[i + 1] - P[i], u = cl((tv - P[i]) / d), v = .3, a = i ? v : 0, b = i < 2 ? v : 0;
+    return [i, a * (u * u * u - 2 * u * u + u) + (3 * u * u - 2 * u * u * u) + b * (u * u * u - u * u)];
+  }
 
-  // ---------- curvas ----------
-  var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, lerp = function (a, b, t) { return a + (b - a) * t; };
-  function bz(x1, y1, x2, y2) {
-    var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
-    return function (x) {
-      if (x <= 0) return 0; if (x >= 1) return 1;
-      var lo = 0, hi = 1, t = x;
-      for (var i = 0; i < 20; i++) { var v = ((ax * t + bx) * t + cx) * t; if (Math.abs(v - x) < 1e-5) break; if (v < x) lo = t; else hi = t; t = (lo + hi) / 2; }
-      return ((ay * t + by) * t + cy) * t;
-    };
+  // ---------- frases: cada 3,6 s se va una y entra la siguiente ----------
+  var fi = -1, tic = 0, visible = false, acabada = !portada;
+  function pasaFrase() {
+    if (!frase || !FR.length) return;
+    frase.style.opacity = 0;
+    setTimeout(function () { fi = (fi + 1) % FR.length; frase.textContent = FR[fi]; frase.style.opacity = 1; }, fi < 0 ? 0 : 800);
   }
-  var enOut = bz(.42, 0, .58, 1), suave = bz(.25, .1, .25, 1), salta = bz(.2, 1.5, .4, 1);
-  var entra = function (k) { return k * k * (3 - 2 * k) * k; }, sale = function (k) { return 1 - Math.pow(1 - k, 3); };
-  var paso = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
-  // fotogramas clave con ease-in-out en cada tramo, como en CSS: [[desplazamiento, valores…], …]
-  function kf(F, p) {
-    for (var i = 1; i < F.length; i++) if (p <= F[i][0]) {
-      var a = F[i - 1], b = F[i], t = enOut((p - a[0]) / (b[0] - a[0])), r = [];
-      for (var j = 1; j < a.length; j++) r.push(lerp(a[j], b[j], t));
-      return r;
-    }
-    return F[F.length - 1].slice(1);
+  // fuera de la vista o con la pestaña oculta, todo se para
+  function ritmo() {
+    var si = visible && !document.hidden;
+    sec.classList.toggle('is-viva', si && acabada);
+    if (si && acabada && !tic) { if (fi < 0) pasaFrase(); tic = setInterval(pasaFrase, 3600); }
+    else if (!si && tic) { clearInterval(tic); tic = 0; }
+    if (si && encendida && !acabada) arranca();
   }
-  // parpadeo irregular de las dos llamas (2,8 s) y la llama inclinada al andar (1,6 s): [escala x, escala y, sesgo en grados]
-  var TB = [[0, 1, 1, 0], [.2, .93, 1.07, 2.5], [.45, 1.04, .95, -2], [.7, .97, 1.05, 1.5], [1, 1, 1, 0]];
-  var LN = [[0, 1, 1, -10], [.5, 1, 1.08, -4], [1, 1, 1, -10]];
-  // t: reloj del parpadeo; inclina: de 0 (parpadea) a 1 (inclinada); tl: ms andados (el vaivén de la llama inclinada)
-  function llamaV(t, inclina, tl) { var a = kf(TB, (t % 2800) / 2800), b = kf(LN, (tl % 1600) / 1600); return [lerp(a[0], b[0], inclina), lerp(a[1], b[1], inclina), lerp(a[2], b[2], inclina)]; }
-  // alrededor de la base de la llama, (0, 4) en sus unidades
-  function llamaM(t, inclina, tl) { var v = llamaV(t, inclina, tl); return new DOMMatrix().translate(0, 4).scale(v[0], v[1]).skewX(v[2]).translate(0, -4); }
+  function vigila() {
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; if (visible) pide(); ritmo(); }, { rootMargin: '80px 0px' }).observe(esc);
+    else { visible = true; pide(); ritmo(); }
+    document.addEventListener('visibilitychange', ritmo);
+  }
 
-  // ---------- leer las capas SVG ----------
-  function matriz(el, prop) {
-    var l = el[prop || 'transform']; l = l && l.baseVal; if (!l || !l.numberOfItems) return null;
-    var m = new DOMMatrix();
-    for (var i = 0; i < l.numberOfItems; i++) { var x = l.getItem(i).matrix; m = m.multiply(new DOMMatrix([x.a, x.b, x.c, x.d, x.e, x.f])); }
-    return m;
+  // ---------- imágenes: se piden al llegar la escena ----------
+  var luz = null, llama = null, viva = null;
+  var carga = function (d) { var i = new Image(); i.decoding = 'async'; i.src = cera.getAttribute(d); return i; };
+  function pide() {
+    if (!portada || luz) return;
+    luz = carga('data-luz'); llama = carga('data-llama'); PLANOS[0].im = carga('data-paso');
+    PLANOS[1].im = carga(Math.min(innerWidth, innerHeight) < 760 ? 'data-calle-m' : 'data-calle'); PLANOS[2].im = foto; foto.loading = 'eager';
   }
-  function rgba(col, a) {
-    var m = /rgba?\(([^)]+)\)/.exec(col || ''); if (!m) return col;
-    var p = m[1].split(/[\s,\/]+/).filter(Boolean), al = p[3] != null ? parseFloat(p[3]) : 1;
-    return 'rgba(' + p[0] + ',' + p[1] + ',' + p[2] + ',' + al * a + ')';
-  }
-  function pintura(v) { if (!v || v === 'none') return null; var g = /url\([^#]*#([^"')\s]+)/.exec(v); return g ? { id: g[1] } : v; }
-  var grads = {}, usos = {};
-  function degradado(id) {
-    if (grads[id] !== undefined) return grads[id];
-    var e = document.getElementById(id), g = null;
-    if (e) {
-      var n = function (x, d) { var v = e.getAttribute(x); return v == null ? d : parseFloat(v); };
-      var cx = n('cx', 0), cy = n('cy', 0);
-      var cg = e.localName === 'radialGradient' ? c.createRadialGradient(n('fx', cx), n('fy', cy), 0, cx, cy, n('r', 1)) : c.createLinearGradient(n('x1', 0), n('y1', 0), n('x2', 1), n('y2', 0));
-      [].forEach.call(e.querySelectorAll('stop'), function (s) { var cs = getComputedStyle(s); cg.addColorStop(cl(parseFloat(s.getAttribute('offset')) || 0), rgba(cs.stopColor, +cs.stopOpacity)); });
-      g = { g: cg, t: matriz(e, 'gradientTransform') || new DOMMatrix() };
-    }
-    return (grads[id] = g);
-  }
-  function hoja(el) {
-    var t = el.localName, a = function (x) { return parseFloat(el.getAttribute(x)) || 0; }, p0;
-    if (t === 'path') p0 = new Path2D(el.getAttribute('d') || '');
-    else { p0 = new Path2D(); if (t === 'rect') p0.rect(a('x'), a('y'), a('width'), a('height')); else if (t === 'circle') p0.arc(a('cx'), a('cy'), a('r'), 0, 2 * Math.PI); else if (t === 'ellipse') p0.ellipse(a('cx'), a('cy'), a('rx'), a('ry'), 0, 0, 2 * Math.PI); else return null; }
-    var m = matriz(el), s = getComputedStyle(el), f = pintura(s.fill), st = pintura(s.stroke);
-    var h = { o: +s.opacity, fo: +s.fillOpacity, so: +s.strokeOpacity, lw: parseFloat(s.strokeWidth) || 1, lc: s.strokeLinecap, lj: s.strokeLinejoin, f: f, s: st && !st.id ? st : null, p: new Path2D() };
-    if (f && f.id) { // degradado: se pinta en sus propias coordenadas, con la forma pasada a ellas
-      var g = degradado(f.id); if (!g) return null;
-      h.gr = g.g; h.mg = (m || new DOMMatrix()).multiply(g.t); h.p.addPath(p0, g.t.inverse()); h.f = null;
-    } else if (m) h.p.addPath(p0, m); else h.p.addPath(p0);
-    h.clave = h.gr ? '' : [f, h.s, h.lw, h.o, h.fo, h.so, h.lc, h.lj].join('|');
-    return h;
-  }
-  function texto(el) {
-    var s = getComputedStyle(el);
-    return { txt: el.textContent, x: parseFloat(el.getAttribute('x')) || 0, y: parseFloat(el.getAttribute('y')) || 0, f: pintura(s.fill), o: +s.opacity * +s.fillOpacity, font: s.fontStyle + ' ' + s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily, al: s.textAnchor === 'middle' ? 'center' : s.textAnchor === 'end' ? 'right' : 'left' };
-  }
-  function hijos(el, n) {
-    var ult = null;
-    for (var i = 0; i < el.children.length; i++) {
-      var k = el.children[i], t = k.localName;
-      if (t === 'defs' || t === 'title' || t === 'desc') continue;
-      if (t === 'g') { n.hijos.push(grupo(k)); ult = null; }
-      else if (t === 'use') { // los tramos de calle repetidos comparten su dibujo
-        var id = (k.getAttribute('href') || k.getAttribute('xlink:href') || '').slice(1), ref = document.getElementById(id); if (!ref) continue;
-        if (!usos[id]) { usos[id] = { hijos: [], o: 1 }; hijos(ref, usos[id]); }
-        var ux = parseFloat(k.getAttribute('x')) || 0;
-        // bx: de dónde a dónde llega este tramo (360 de ancho y las cornisas que asoman), para no pintarlo si no se ve
-        n.hijos.push({ hijos: usos[id].hijos, o: 1, m: new DOMMatrix().translate(ux, parseFloat(k.getAttribute('y')) || 0), bx: [ux - 4, ux + 364] }); ult = null;
-      } else if (t === 'text') { n.hijos.push(texto(k)); ult = null; }
-      else {
-        var h = hoja(k); if (!h) continue;
-        // las formas seguidas con el mismo estilo van en un solo trazado: menos órdenes de pintura en cada fotograma
-        if (ult && h.clave && h.clave === ult.clave) ult.p.addPath(h.p); else { n.hijos.push(h); ult = h.clave ? h : null; }
-      }
+  var lista = function (i) { return i && i.complete && i.naturalWidth > 0; };
+  function copia(de, w, h) { var q = document.createElement('canvas'); q.width = w; q.height = Math.round(h); var x = q.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(de, 0, 0, q.width, q.height); return q; }
+  // de cada plano, una copia desenfocada (para verlo muy de cerca) y otra con los bordes perdidos (para cuando ya es pequeño)
+  function prepara(p, i) {
+    if (p.lejos || !lista(p.im)) return;
+    var r = p.im.naturalHeight / p.im.naturalWidth, q = p.im;
+    [[512, 256, 96, 192, 384, 768], [768, 384, 220, 440, 880], [1024, 512, 1024]][i].forEach(function (w) { q = copia(q, w, w * r); }); p.lejos = q;
+    if (i < 2) {
+      var s = copia(p.im, 800, 800 * r), x = s.getContext('2d'), g = x.createRadialGradient(0, 0, .3, 0, 0, 1);
+      g.addColorStop(0, '#000'); g.addColorStop(.6, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.globalCompositeOperation = 'destination-in'; x.translate(p.sale[0] / p.w * s.width, p.sale[1] / p.h * s.height); x.scale(s.width * .5, s.height * .5); x.fillStyle = g; x.fillRect(-4, -4, 8, 8);
+      x.setTransform(1, 0, 0, 1, 0, 0); // y además los cuatro lados, que ninguno se vea recto
+      [[s.width, 0], [0, s.height]].forEach(function (l) {
+        var b = x.createLinearGradient(0, 0, l[0], l[1]); b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(.24, '#000'); b.addColorStop(.76, '#000'); b.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = b; x.fillRect(0, 0, s.width, s.height);
+      });
+      p.suelta = s;
     }
   }
-  function grupo(el, raizSvg) {
-    var capa = el.getAttribute('data-capa'), n = { hijos: [], m: raizSvg ? null : matriz(el), capa: capa, o: 1 };
-    // la opacidad de las capas animadas la pone el fotograma (en el SVG quieto puede estar a 0: la vela apagada)
-    if (!raizSvg && !capa) n.o = +getComputedStyle(el).opacity;
-    if (capa) { n.vuelta = +el.getAttribute('data-vuelta') || 0; n.vel = +el.getAttribute('data-vel') || 0; n.retraso = +el.getAttribute('data-retraso') || 0; }
-    hijos(el, n);
-    return n;
-  }
-  var arbol = {}, col = {};
-  function prepara() {
-    grads = {}; usos = {};
-    for (var k in CAPAS) if (CAPAS[k]) arbol[k] = grupo(CAPAS[k], true);
-    var s = getComputedStyle(sec), v = function (x) { return s.getPropertyValue(x).trim(); };
-    col = { bg: v('--v-bg'), c1: v('--v-cielo1'), c2: v('--v-cielo2'), c3: v('--v-cielo3') };
-    calle = busca(arbol.calle, 'calle'); suelo = busca(arbol.calle, 'suelo');
-  }
-  function busca(n, capa) { if (!n) return null; if (n.capa === capa) return n; for (var i = 0; i < n.hijos.length; i++) if (n.hijos[i].hijos) { var r = busca(n.hijos[i], capa); if (r) return r; } return null; }
 
-  // ---------- medidas: dónde cae cada capa en la escena ----------
-  var W = 0, H = 0, dpr = 1, L = {}, calle = null, suelo = null;
+  // ---------- medidas ----------
+  // e: px de pantalla por px de imagen con el plano encuadrado; x, y: dónde cae su esquina
+  var W = 0, H = 0, dpr = 1, V = null, fondo = '#080512';
+  function encuadra(p) {
+    var e = p.e = Math.max(W / p.w, H / p.h), f = p.foco;
+    p.x = Math.min(0, Math.max(W - p.w * e, W * f[2] - f[0] * e)); p.y = Math.min(0, Math.max(H - p.h * e, H * f[3] - f[1] * e));
+  }
   function mide() {
-    var r = esc.getBoundingClientRect();
+    var r = esc.getBoundingClientRect(), f = foto.getBoundingClientRect(), v = cera.getBoundingClientRect(), kv = v.width / CERA.w;
     W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (andar) lienzo.width = lienzo.height = 1; else { lienzo.width = Math.max(1, Math.round(W * dpr)); lienzo.height = Math.max(1, Math.round(H * dpr)); }
-    for (var k in CAPAS) {
-      var e = CAPAS[k]; if (!e) continue;
-      var b = e.getBoundingClientRect(), vb = e.viewBox.baseVal, s = b.width / vb.width, x = b.left - r.left, y = b.top - r.top;
-      L[k] = { s: s, x: x, y: y, m: new DOMMatrix([s, 0, 0, s, x - vb.x * s, y - vb.y * s]), vb: vb };
-    }
-  }
-  // en coordenadas de la escena (px), el centro de la llama del cirio y de la vela, y lo que miden de alto
-  var punto = function (l, x, y) { return { x: l.m.a * x + l.m.e, y: l.m.d * y + l.m.f }; };
-
-  // La calle ya pintada: una vuelta (720 unidades, con las ocho colgaduras) en un mapa de bits de píxeles enteros.
-  var cache = null, cacheS = 0;
-  function haceCache() {
-    cache = null; if (!calle || !L.calle) return;
-    var V = calle.vuelta, ancho = Math.round(V * L.calle.s * dpr); if (ancho < 2 || ancho > 8192) return;
-    var su = ancho / V, vb = L.calle.vb, cv = document.createElement('canvas'); cv.width = ancho; cv.height = Math.ceil(vb.height * su);
-    var x = cv.getContext('2d'); if (!x) return;
-    x.setTransform(su, 0, 0, su, -V * su, -vb.y * su);
-    pintaHijos(x, calle, 1);
-    cache = cv; cacheS = su;
+    if (v.width) V = { x: v.left - r.left + CERA.x * kv, y: v.top - r.top + CERA.y * kv, ancho: CERA.ancho * kv };
+    encuadra(PLANOS[0]); encuadra(PLANOS[1]);
+    var o = PLANOS[2], l = getComputedStyle($('.oc-vela-luz')); o.w = 1000; o.h = 1000 * f.height / f.width; o.e = f.width / 1000; o.x = f.left - r.left; o.y = f.top - r.top;
+    o.en = [parseFloat(l.getPropertyValue('--x')) * 1000, parseFloat(l.getPropertyValue('--y')) * o.h, 1000 * ANCHO_CIUDAD];
+    fondo = getComputedStyle(esc).backgroundColor;
+    var w = Math.round(W * dpr), h = Math.round(H * dpr); if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
   }
 
-  // ---------- andando: piezas ya pintadas que mueve el propio navegador ----------
-  // Andando no se repinta nada ni corre JavaScript en cada fotograma: la calle, el suelo, el cuerpo del nazareno, sus zapatos,
-  // la llama de su cirio y la estrella van cada uno en su lienzo, pintados una vez, y los mueven animaciones del navegador
-  // (Web Animations) solo con transform y opacidad, con los mismos fotogramas clave que el prototipo. Así lo lleva la tarjeta
-  // gráfica y aguanta un bucle sin fin. El lienzo grande solo se usa para la vela y el zoom, y luego se suelta.
-  var AND = null, ANIM = null, ESTA = null, PIEZAS = ['tira', 'suelo', 'estFondo', 'estrella', 'pieD', 'pieI', 'cuerpo', 'llamaW'];
-  // todas en una caja fija (.oc-vela-andando, con contain) para que lo que se mueve dentro no afecte al resto de la página
-  var caja = null;
-  function lienzoAndar(k, dentro) {
-    if (!caja) { caja = document.createElement('div'); caja.className = 'oc-vela-andando'; caja.setAttribute('aria-hidden', 'true'); esc.insertBefore(caja, lienzo); }
-    var e = document.createElement(k === 'llamaW' ? 'div' : 'canvas'); e.className = 'oc-vela-andar is-' + k; (dentro || caja).appendChild(e); return e;
-  }
-  // coloca un lienzo en la escena, en píxeles enteros del dispositivo; dx y dy: lo que queda de desfase (en px del dispositivo)
-  function coloca(e, x, y, w, h) {
-    var X = Math.round(x * dpr), Y = Math.round(y * dpr), Wd = Math.max(1, Math.ceil(w * dpr)), Hd = Math.max(1, Math.ceil(h * dpr)), st = e.style;
-    e.width = Wd; e.height = Hd; st.left = X / dpr + 'px'; st.top = Y / dpr + 'px'; st.width = Wd / dpr + 'px'; st.height = Hd / dpr + 'px';
-    var cx = e.getContext('2d');
-    return { c: cx, dx: x * dpr - X, dy: y * dpr - Y, x: X / dpr, y: Y / dpr };
-  }
-  // pinta en su lienzo un trozo de una capa, quieto: caja en unidades de la capa; fuera: partes que no van; solo: la que va sola
-  var QUIETO = { bote: 0, pieI: [0, 0], pieD: [0, 0], llamaNaz: new DOMMatrix(), estrella: new DOMMatrix(), estrellaA: 1 };
-  function trozo(e, k, caja, fuera, solo) {
-    var l = L[k], d = coloca(e, l.x + (caja.x - l.vb.x) * l.s, l.y + (caja.y - l.vb.y) * l.s, caja.width * l.s, caja.height * l.s);
-    var m = new DOMMatrix([dpr, 0, 0, dpr, d.dx, d.dy]).multiply(new DOMMatrix([l.s, 0, 0, l.s, -caja.x * l.s, -caja.y * l.s]));
-    var antes = {}; for (var q in QUIETO) { antes[q] = F[q]; F[q] = QUIETO[q]; }
-    F.fuera = fuera || null; F.solo = solo || null;
-    d.c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f); pinta(d.c, arbol[k], 1, false);
-    for (q in antes) F[q] = antes[q]; F.fuera = F.solo = null;
-    return d;
-  }
-  function quitaAndar() { if (ANIM) { twJS = tiempoAndar(); ANIM.forEach(function (a) { a.cancel(); }); } if (ESTA) ESTA.cancel(); ANIM = ESTA = null; if (caja) caja.remove(); caja = AND = null; }
-  function preparaAndar() {
-    if (!cache || !suelo || !L.naz || !L.estrella || !Element.prototype.animate) { quitaAndar(); return; }
-    if (!AND) { AND = {}; PIEZAS.forEach(function (k) { AND[k] = lienzoAndar(k); }); AND.llama = lienzoAndar('llama', AND.llamaW); }
-    var u = L.calle.s, vb = L.calle.vb, sn = L.naz.s;
-    // la calle: la vuelta ya pintada, repetida hasta cubrir la escena y una vuelta más (la que se va desplazando)
-    var t = coloca(AND.tira, L.calle.x, L.calle.y, W - L.calle.x + cache.width / dpr + 2, cache.height / dpr);
-    for (var px = 0; px < AND.tira.width; px += cache.width) t.c.drawImage(cache, px, 0);
-    // el suelo, que se repite cada 80 unidades
-    var y0 = L.calle.y + (240 - vb.y) * u, s = coloca(AND.suelo, L.calle.x, y0, W - L.calle.x + suelo.vuelta * u + 2, H - y0);
-    s.c.setTransform(dpr * u, 0, 0, dpr * u, s.dx, s.dy - 240 * dpr * u);
-    F.soloSuelo = true; pinta(s.c, arbol.calle, 1, false); F.soloSuelo = false;
-    // la estrella: el resplandor y el año quietos; la estrella, que late, aparte (alrededor de su centro)
-    trozo(AND.estFondo, 'estrella', L.estrella.vb, { estrella: 1 });
-    var le = L.estrella, es = trozo(AND.estrella, 'estrella', { x: -22, y: -22, width: 44, height: 44 }, null, 'estrella');
-    AND.estrella.style.transformOrigin = (le.x - le.vb.x * le.s - es.x) + 'px ' + (le.y - le.vb.y * le.s - es.y) + 'px';
-    // el nazareno (unidades de su dibujo): zapatos, cuerpo con la luz del cirio, y la llama (en una caja que sube y baja con él)
-    trozo(AND.pieD, 'naz', { x: 80, y: 534, width: 38, height: 18 }, { 'pie-i': 1, cuerpo: 1 });
-    trozo(AND.pieI, 'naz', { x: 122, y: 534, width: 38, height: 18 }, { 'pie-d': 1, cuerpo: 1 });
-    trozo(AND.cuerpo, 'naz', { x: -150, y: -140, width: 440, height: 710 }, { 'pie-i': 1, 'pie-d': 1, 'llama-naz': 1 });
-    var ll = trozo(AND.llama, 'naz', { x: 38, y: 46, width: 48, height: 64 }, { 'pie-i': 1, 'pie-d': 1 }, 'llama-naz');
-    // su caja, justo de su tamaño (la llama dentro, en 0, 0); la llama se mueve alrededor de su base: (62, 100 + 4 × 0,778)
-    var w = AND.llamaW.style, ls = AND.llama.style;
-    w.left = ls.left; w.top = ls.top; w.width = ls.width; w.height = ls.height; ls.left = ls.top = '0px';
-    AND.llama.style.transformOrigin = (L.naz.x + 62 * sn - ll.x) + 'px ' + (L.naz.y + 103.1 * sn - ll.y) + 'px';
-    if (andando) animaAndar(tiempoAndar(), rampa);
-  }
-  // las animaciones del paso, en el punto t (ms andados) y a la velocidad r (0 parado, 1 andando)
-  function animaAndar(t, r) {
-    if (ANIM) ANIM.forEach(function (a) { a.cancel(); });
-    if (ESTA) ESTA.cancel();
-    var sn = L.naz.s, io = 'ease-in-out', inf = Infinity;
-    var px = function (x, y) { return 'translate3d(' + (x * sn).toFixed(3) + 'px,' + (y * sn).toFixed(3) + 'px,0)'; };
-    var desliza = function (d) { return [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + (-d).toFixed(3) + 'px,0,0)' }]; };
-    var bote = [{ transform: px(0, 0), easing: io }, { transform: px(0, -10) }]; // el cuerpo sube con cada pisada (0,42 s)
-    var pie = [{ transform: px(-14, 0), easing: io }, { transform: px(14, -8), offset: .5, easing: io }, { transform: px(-14, 0) }]; // 0,84 s
-    var lean = [{ transform: 'scale(1,1) skewX(-10deg)', easing: io }, { transform: 'scale(1,1.08) skewX(-4deg)', offset: .5, easing: io }, { transform: 'scale(1,1) skewX(-10deg)' }];
-    ANIM = [
-      [AND.tira, desliza(cache.width / dpr), calle.vuelta / .036, 0], // 36 unidades por segundo
-      [AND.suelo, desliza(suelo.vuelta * L.calle.s), suelo.vuelta / .016, 0], // 16 unidades por segundo
-      [AND.cuerpo, bote, 420, 0, 'alternate'], [AND.llamaW, bote, 420, 0, 'alternate'], [AND.llama, lean, 1600, 0],
-      [AND.pieI, pie, 840, 0], [AND.pieD, pie, 840, 420]
-    ].map(function (d) { var a = d[0].animate(d[1], { duration: d[2], iterations: inf, direction: d[4] || 'normal' }); a.currentTime = t + d[3]; a.playbackRate = r; return a; });
-    // la estrella late a su ritmo (4 s), siga o no el nazareno
-    ESTA = AND.estrella.animate([{ transform: 'scale(1)', opacity: .85, easing: io }, { transform: 'scale(1.08)', opacity: 1, offset: .5, easing: io }, { transform: 'scale(1)', opacity: .85 }], { duration: 4000, iterations: inf });
-    ESTA.currentTime = reloj % 4000;
-    if (!corre()) { ANIM.forEach(function (a) { a.pause(); }); ESTA.pause(); }
-  }
-  // lo andado (ms): lo lleva la animación de la calle; sin ella, el reloj de aquí
-  function tiempoAndar() { var t = ANIM && ANIM[0].currentTime; return t != null ? +t : twJS; }
-  var andar = false;
-  function ponAndar(v) {
-    if (v === andar) return;
-    andar = v; sec.classList.toggle('is-andar', v);
-    if (v) { lienzo.width = lienzo.height = 1; } else mide(); // andando, el lienzo grande no se usa: se suelta su memoria
-  }
 
   // ---------- pintar ----------
-  var F = {}; // lo que se mueve en este fotograma
-  var mx = function (x, m) { x.transform(m.a, m.b, m.c, m.d, m.e, m.f); };
-  function capaAhora(n) {
-    switch (n.capa) {
-      case 'calle': return { m: new DOMMatrix().translate(-(F.calle % n.vuelta), 0) };
-      case 'suelo': return F.soloSuelo ? null : { m: new DOMMatrix().translate(-(F.suelo % n.vuelta), 0) };
-      case 'cuerpo': return { m: new DOMMatrix().translate(0, F.bote) };
-      case 'pie-i': return { m: new DOMMatrix().translate(F.pieI[0], F.pieI[1]) };
-      case 'pie-d': return { m: new DOMMatrix().translate(F.pieD[0], F.pieD[1]) };
-      case 'llama-naz': return { m: F.llamaNaz };
-      case 'llama-vela': return F.llamaVela ? { m: F.llamaVela, a: F.llamaVelaA } : false;
-      case 'estrella': return { m: F.estrella, a: F.estrellaA };
-      case 'halo': return { a: F.halo };
-      case 'mota': { var tt = ((F.tv + n.retraso) % 6000) / 6000; return { m: new DOMMatrix().translate(0, -120 * tt), a: F.halo * (tt < .2 ? tt * 4 : 1 - tt) }; }
+  // la llama, por franjas: la base quieta y la punta que cabecea; los senos no son múltiplos y no se nota que se repita
+  function pintaLlama(x, y, ancho, t, vida, a) {
+    if (vida <= 0 || a <= 0 || !lista(llama)) return;
+    var n = Math.sin(t * .0061) * .5 + Math.sin(t * .0137 + 1.3) * .3 + Math.sin(t * .0291 + .4) * .2, m = Math.sin(t * .0089 + 2) * .6 + Math.sin(t * .0213) * .4;
+    var k = ancho * LLAMA.k / LLAMA.alto, ky = k * vida * (1 + .05 * m), kx = k * (.55 + .45 * vida) * (1 - .035 * m);
+    if (!viva) { viva = document.createElement('canvas'); viva.width = LLAMA.w; viva.height = LLAMA.h; }
+    var v = viva.getContext('2d'); v.clearRect(0, 0, LLAMA.w, LLAMA.h);
+    for (var sy = 0; sy < LLAMA.h; sy += 4) { // franjas de píxeles enteros, sin solaparse: no dejan rayas
+      var u = cl((LLAMA.y - sy) / LLAMA.alto);
+      v.drawImage(llama, 0, sy, LLAMA.w, 4, n * 15 * u * u + Math.sin(t * .011 - u * 4.2) * 5 * u, sy, LLAMA.w, 4);
     }
-    return null;
+    c.globalAlpha = a; c.drawImage(viva, x - LLAMA.x * kx, y - LLAMA.y * ky, LLAMA.w * kx, LLAMA.h * ky);
   }
-  // dentro: ya se está dentro de la parte que se pinta sola (F.solo); F.fuera: partes que no se pintan (para las piezas sueltas)
-  function pinta(x, n, a, dentro) {
-    if (n.capa && ((n.capa === 'calle' && F.soloSuelo) || (F.fuera && F.fuera[n.capa]))) return;
-    if (n.bx && F.vista && (n.bx[1] < F.vista[0] || n.bx[0] > F.vista[1])) return; // tramo de calle fuera de cámara
-    var r = n.capa ? capaAhora(n) : null; if (r === false) return;
-    var al = a * n.o * (r && r.a != null ? r.a : 1); if (al < .002) return;
-    x.save();
-    if (n.m) mx(x, n.m);
-    if (n.capa === 'calle' && F.cache && cache) { x.restore(); calleCache(x); return; }
-    if (r && r.m) mx(x, r.m);
-    // la calle en vivo (durante el zoom): qué trozo cae dentro del lienzo, en unidades de la calle
-    if (n.capa === 'calle' && x.getTransform) { var iv = x.getTransform().inverse(), a0 = iv.transformPoint(new DOMPoint(0, 0)), a1 = iv.transformPoint(new DOMPoint(x.canvas.width, x.canvas.height)); F.vista = [Math.min(a0.x, a1.x), Math.max(a0.x, a1.x)]; }
-    pintaHijos(x, n, al, dentro || (!!F.solo && n.capa === F.solo));
-    if (n.capa === 'calle') F.vista = null;
-    x.restore();
+  function resplandor(x, y, r, a) {
+    if (a <= 0) return; var g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(255,178,92,' + .42 * a + ')'); g.addColorStop(.18, 'rgba(236,140,62,' + .20 * a + ')'); g.addColorStop(.5, 'rgba(190,96,48,' + .06 * a + ')'); g.addColorStop(1, 'rgba(160,80,50,0)');
+    c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H);
   }
-  function pintaHijos(x, n, al, dentro) {
-    for (var i = 0; i < n.hijos.length; i++) {
-      var h = n.hijos[i];
-      if (h.hijos) pinta(x, h, al, dentro);
-      else if (F.solo && !dentro) continue;
-      else if (h.txt != null) letra(x, h, al); else forma(x, h, al);
+  function pintaPlano(p, im, e, x, y, a) { // solo el trozo que se ve; x, y: su esquina
+    if (a <= .003) return;
+    var x0 = Math.max(0, -x / e), y0 = Math.max(0, -y / e), x1 = Math.min(p.w, (W - x) / e), y1 = Math.min(p.h, (H - y) / e), q = (im.naturalWidth || im.width) / p.w;
+    if (x1 <= x0 || y1 <= y0) return;
+    c.globalAlpha = a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    c.drawImage(im, x0 * q, y0 * q, (x1 - x0) * q, (y1 - y0) * q, x + x0 * e, y + y0 * e, (x1 - x0) * e, (y1 - y0) * e);
+  }
+  var rotulo = $('.oc-vela-sitio'), rN = '';
+  function dibuja(tv) {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalAlpha = 1; c.fillStyle = fondo; c.fillRect(0, 0, W, H);
+    var j = viaje(tv), i = j[0], u = j[1], B = PLANOS[i], A = i ? PLANOS[i - 1] : null;
+    // lo de dentro (la vela, o el plano anterior) y lo de fuera (B) comparten un punto de la pantalla y su tamaño ahí
+    var ancho0 = A ? A.sale[2] * A.e : V.ancho, ax = A ? A.x + A.sale[0] * A.e : V.x, ay = A ? A.y + A.sale[1] * A.e : V.y;
+    var ancho1 = B.en[2] * B.e, bx = B.x + B.en[0] * B.e, by = B.y + B.en[1] * B.e, K = ancho0 / ancho1, k = Math.pow(K, 1 - u), w = Math.sqrt(Math.max(0, (k - 1) / (K - 1)));
+    var x = bx + (ax - bx) * w, y = by + (ay - by) * w, eB = B.e * k, ancho = ancho1 * k, d = ancho / ancho0; // d: lo de dentro, de 1 a casi nada
+    if (u > 0 && lista(B.im)) {
+      prepara(B, i); var a = i === 2 ? ss(0, .05, u) : i ? .42 * ss(0, .06, u) + .58 * ss(.12, .5, u) : ss(.02, .34, u), px = eB * B.w / (B.im.naturalWidth || 1), n = ss(4.2, 1.5, px), X = x - B.en[0] * eB, Y = y - B.en[1] * eB;
+      if (B.lejos && n < 1) pintaPlano(B, B.lejos, eB, X, Y, a);
+      pintaPlano(B, B.im, eB, X, Y, a * n);
     }
-  }
-  function forma(x, h, a) {
-    if (h.gr) { x.save(); mx(x, h.mg); x.globalAlpha = a * h.o * h.fo; x.fillStyle = h.gr; x.fill(h.p); x.restore(); return; }
-    if (h.f) { x.globalAlpha = a * h.o * h.fo; x.fillStyle = h.f; x.fill(h.p); }
-    if (h.s) { x.globalAlpha = a * h.o * h.so; x.strokeStyle = h.s; x.lineWidth = h.lw; x.lineCap = h.lc; x.lineJoin = h.lj; x.stroke(h.p); }
-  }
-  function letra(x, h, a) { if (!h.f || h.f.id) return; x.globalAlpha = a * h.o; x.fillStyle = h.f; x.font = h.font; x.textAlign = h.al; x.textBaseline = 'alphabetic'; x.fillText(h.txt, h.x, h.y); }
-  function calleCache(x) { // en píxeles del dispositivo: la calle cae siempre en píxeles enteros, nítida y sin costuras
-    x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1;
-    var x0 = Math.round(L.calle.x * dpr) - Math.round((F.calle % calle.vuelta) * cacheS), y0 = Math.round(L.calle.y * dpr);
-    while (x0 > 0) x0 -= cache.width;
-    for (var px = x0; px < lienzo.width; px += cache.width) x.drawImage(cache, px, y0);
-    x.restore();
-  }
-  function enEscena(x, cam) { x.setTransform(dpr, 0, 0, dpr, 0, 0); if (cam) mx(x, cam); }
-  function capa(k, cam, a) { if (!arbol[k]) return; enEscena(c, cam); mx(c, L[k].m); pinta(c, arbol[k], a); }
-  // cámara: mira el punto f de la escena con k aumentos, centrado en la pantalla. q = 0, sin zoom; q = 1, en la llama.
-  // Como en el prototipo, el ancho de lo que se ve cambia en línea (el viewBox), y el centro también.
-  function camara(f, K, q) {
-    var w = lerp(1, 1 / K, q), k = 1 / w, cx = lerp(W / 2, f.x, q), cy = lerp(H / 2, f.y, q);
-    return new DOMMatrix().translate(W / 2, H / 2).scale(k).translate(-cx, -cy);
-  }
-  function cielo(cam) {
-    enEscena(c, cam); var g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, col.c1); g.addColorStop(.55, col.c2); g.addColorStop(1, col.c3);
-    c.globalAlpha = 1; c.fillStyle = g; c.fillRect(-W, -H, 3 * W, 3 * H);
+    if (A && lista(A.im)) {
+      prepara(A, i - 1); var eA = A.e * d, XA = x - A.sale[0] * eA, YA = y - A.sale[1] * eA, va2 = i === 1 ? ss(.34, .92, d) : ss(.30, .88, d), en = ss(.955, 1, d);
+      pintaPlano(A, A.suelta, eA, XA, YA, va2 * (1 - en * .999)); pintaPlano(A, A.im, eA, XA, YA, en);
+      if (i === 2) resplandor(x, y, Math.max(ancho * .5, 70), ss(.01, .2, d) * ss(1, .6, d) * 2.2);
+    }
+    var vida = tv < 0 ? 0 : cl(tv / T.prende), brota = vida < 1 ? 1 - Math.pow(1 - vida, 3) * Math.cos(vida * 7) : 1;
+    if (!i) {
+      var L = tv < 0 ? 0 : ss(100, T.luz, tv) * (1 + .03 * Math.sin(tv * .0137) + .02 * Math.sin(tv * .031)), va = ss(5, 16, k);
+      resplandor(x, y - ancho * .3, ancho * 3.4, cl(L) * va);
+      if (va > 0) {
+        var q = ancho / CERA.ancho, r = [x - CERA.x * q, y - CERA.y * q, CERA.w * q, CERA.h * q];
+        if (lista(cera)) { c.globalAlpha = va; c.drawImage(cera, r[0], r[1], r[2], r[3]); }
+        if (lista(luz) && L > 0) { c.globalAlpha = va * cl(L); c.drawImage(luz, r[0], r[1], r[2], r[3]); }
+      }
+      pintaLlama(x + ancho * .012, y + ancho * .03, ancho, tv, brota, ss(1.05, 3, k));
+    }
+    velo.style.opacity = i < 2 ? 0 : ss(.5, 1, u).toFixed(3);
+    // el nombre de la ciudad, al pasar por ella
+    var nom = i < 2 && u > .72 ? B.n : A && u < .10 ? A.n : '';
+    if (nom !== rN) { if (nom) rotulo.textContent = nom; rotulo.style.opacity = nom ? 1 : 0; rN = nom; }
   }
 
-  // ---------- estado ----------
-  // tv: ms desde que se encendió la vela; tw: ms andados. El nazareno echa a andar al acabar el zoom (como en el prototipo) y
-  // arranca poco a poco: la velocidad sube de 0 a 1 en 0,9 s (rampa). Hasta entonces está quieto en el primer paso.
-  var reloj = 0, tEnc = 0, tAnda = 0, twJS = 0, rampa = 0, arrastre = 0, encendida = !portada, andando = false;
-  var claseCielo = false, claseTexto = !portada, fraseI = -1, fraseO = -1, brilloO = 0;
-  function echaAndar(t0) {
-    andando = true; tAnda = reloj; twJS = t0; rampa = t0 > 0 ? 1 : 0;
-    if (AND) animaAndar(t0, rampa);
+  // ---------- encendido ----------
+  var encendida = !portada, reloj = 0, ultimo = 0, raf = 0;
+  function bucle(ahora) {
+    raf = 0; if (!visible || document.hidden) { ultimo = 0; return; }
+    reloj += ultimo ? Math.min(ahora - ultimo, 64) : 16; ultimo = ahora;
+    // con red lenta, la vela espera encendida a que lleguen las imágenes; si alguna falla, se va directo al final
+    if (reloj > T.paradas[0] && reloj < T.paradas[0] + 200) { if (!PLANOS.every(function (p) { return p.im && p.im.complete; })) reloj = T.paradas[0]; else if (!PLANOS.every(function (p) { return lista(p.im); })) { termina(); return; } }
+    if (reloj >= T.texto) textos();
+    if (reloj >= FIN) { termina(); return; }
+    dibuja(reloj); raf = requestAnimationFrame(bucle);
+  }
+  function arranca() { if (!raf) { ultimo = 0; raf = requestAnimationFrame(bucle); } }
+  function textos() {
+    if (sec.classList.contains('is-texto')) return;
+    sec.classList.add('is-texto');
+    // quien la encendió con el teclado sigue en el título, que ya se ve
+    if (document.activeElement === boton) $('#vela-t').focus({ preventScroll: true });
+    boton.hidden = true;
+  }
+  function termina() {
+    acabada = true; textos(); velo.style.opacity = ''; sec.classList.add('is-final');
+    if (lienzo) lienzo.width = lienzo.height = 1; // se suelta su memoria
+    PLANOS.forEach(function (p) { p.lejos = p.suelta = p.im = null; }); if (rotulo) rotulo.style.opacity = 0;
     ritmo();
   }
-  function avanza(dt) {
-    var tv = portada ? (encendida ? reloj - tEnc : -1) : 1e9;
-    if (portada && !andando && tv >= T.anda) echaAndar(0);
-    if (andando && rampa < 1) {
-      rampa = paso((reloj - tAnda) / T.rampa);
-      if (ANIM) ANIM.forEach(function (a) { if (a.updatePlaybackRate) a.updatePlaybackRate(rampa); else a.playbackRate = rampa; });
-    }
-    if (andando) twJS += (dt || 0) * rampa;
-    var tw = andando ? tiempoAndar() : 0;
-    F.tv = tv; F.tw = tw;
-    // lo que se ve en el lienzo grande (el zoom y, si no hay piezas sueltas, también al andar), con los mismos tiempos
-    F.calle = tw * .036; F.suelo = tw * .016;
-    var pb = (tw % 840) / 420; F.bote = -10 * enOut(pb < 1 ? pb : 2 - pb);
-    var pie = function (fase) { var p = ((tw + fase) % 840) / 840, q = p < .5 ? enOut(p / .5) : 1 - enOut((p - .5) / .5); return [lerp(-14, 14, q), -8 * q]; };
-    F.pieI = pie(0); F.pieD = pie(420);
-    // la llama del cirio parpadea como la de la vela y, justo antes de andar, se inclina hasta el primer paso
-    F.llamaNaz = llamaM(reloj, andando ? 1 : portada ? paso((tv - T.anda + 400) / 400) : 1, tw);
-    var pe = (reloj % 4000) / 4000, es = enOut(pe < .5 ? pe * 2 : 2 - pe * 2);
-    F.estrellaK = 1 + .08 * es; F.estrella = new DOMMatrix().scale(F.estrellaK); F.estrellaA = .85 + .15 * es;
-    if (portada) {
-      F.halo = tv < 0 ? 0 : suave(cl(tv / 1200));
-      F.llamaVela = tv < 0 ? null : new DOMMatrix().translate(0, 4).scale(Math.max(0, salta(cl(tv / 900)))).translate(0, -4).multiply(llamaM(reloj, 0, 0));
-      F.llamaVelaA = cl(tv / 250);
-      // destello (1,1 s, en su punto al 45 %) que tapa el cambio de llama
-      var pbr = (tv - T.brillo) / T.dbr, ob = 0;
-      if (pbr > 0 && pbr < 1) { var ee = enOut(pbr); ob = ee < .45 ? ee / .45 : (1 - ee) / .55; }
-      ob = Math.round(ob * 100) / 100;
-      if (ob !== brilloO) { brillo.style.opacity = ob; brilloO = ob; }
-      if (!claseTexto && tv >= T.texto) {
-        claseTexto = true; sec.classList.add('is-texto');
-        // quien la encendió con el teclado sigue en el título, que ya se ve
-        if (boton && !boton.hidden) { if (document.activeElement === boton) { var tit = sec.querySelector('#vela-t'); if (tit) tit.focus({ preventScroll: true }); } boton.hidden = true; }
-      }
-    }
-    F.cache = !portada || tv >= FIN_ZOOM;
-    if (portada && F.cache && !claseCielo) { claseCielo = true; sec.classList.add('is-cielo'); }
-  }
-  // frases: cada 3,6 s se va una y entra la siguiente (0,8 s de fundido); se miran cinco veces por segundo, no en cada fotograma
-  function frases() {
-    if (!andando || !frase || !FR.length) return;
-    var tw = tiempoAndar(), i = Math.floor(tw / T.frase), dentro = tw - i * T.frase >= 800, idx = i % FR.length;
-    if (dentro && fraseI !== idx) { frase.textContent = FR[idx]; fraseI = idx; }
-    var o = dentro ? 1 : 0; if (o !== fraseO) { frase.style.opacity = o; fraseO = o; }
-  }
-  function dibuja() {
-    if (!W || !H) return;
-    var tv = F.tv;
-    ponAndar(F.cache && !!ANIM);
-    if (andar) return; // andando, las piezas se mueven solas
-    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, lienzo.width, lienzo.height);
-    if (portada && tv < T.cruce + T.dcr) { // aún se ve la vela
-      if (tv >= T.cruce) escena2(0);
-      var q1 = tv < T.zoom1 ? 0 : entra(cl((tv - T.zoom1) / T.dz1));
-      escena1(q1, tv < T.cruce ? 1 : 1 - (tv - T.cruce) / T.dcr);
-      return;
-    }
-    escena2(portada && tv < FIN_ZOOM ? (tv < T.zoom2 ? 0 : sale(cl((tv - T.zoom2) / T.dz2))) : 1);
-  }
-  function escena1(q, a) {
-    var l = L.vela; if (!l) return;
-    enEscena(c, null); c.globalAlpha = a; c.fillStyle = col.bg; c.fillRect(0, 0, W, H);
-    var f = punto(l, 180, 79), K = LLAMA_PANT * H / (54 * l.s), cam = q > 0 ? camara(f, K, q) : null;
-    capa('vela', cam, a);
-  }
-  function escena2(q) { // q: 0, pegada a la llama del cirio; 1, la calle entera
-    var cam = null;
-    if (q < 1) {
-      var l = L.naz, f = punto(l, 62, 82.1), K = LLAMA_PANT * H / (54 * .778 * l.s);
-      cam = camara(f, K, 1 - q); cielo(cam);
-    }
-    capa('estrella', cam, 1); capa('calle', cam, 1); capa('naz', cam, 1);
-  }
-
-  // ---------- bucle: solo mientras hace falta, con la escena a la vista y la pestaña delante ----------
-  // Hace falta para la vela y el zoom, para la rampa de arranque y, si no hay piezas sueltas, para andar en el lienzo grande.
-  var visible = false, raf = 0, ultimo = 0, tic = 0;
-  var corre = function () { return visible && !document.hidden; };
-  var falta = function () { return encendida && (!andando || rampa < 1 || !ANIM); };
-  function bucle(ahora) {
-    raf = 0;
-    var dt = ultimo ? Math.min(ahora - ultimo, 64) : 16; ultimo = ahora; reloj += dt;
-    avanza(dt); dibuja();
-    if (corre() && falta()) raf = requestAnimationFrame(bucle); else ultimo = 0;
-  }
-  function arranca() { if (!raf && corre() && falta()) { ultimo = 0; raf = requestAnimationFrame(bucle); } }
-  function repinta() { avanza(0); dibuja(); }
-  // con la escena fuera de la vista o la pestaña oculta, todo se para (y sigue donde estaba al volver)
-  function ritmo() {
-    var si = corre();
-    if (ANIM) ANIM.forEach(function (a) { if (si) a.play(); else a.pause(); });
-    if (ESTA) { if (si) ESTA.play(); else ESTA.pause(); }
-    if (si && andando && !tic) { frases(); tic = setInterval(function () { frases(); guarda(); }, 200); } else if ((!si || !andando) && tic) { clearInterval(tic); tic = 0; guarda(); }
-    arranca();
-  }
-
   function enciende(ev) {
-    if (encendida) return;
-    encendida = true; tEnc = reloj; sec.classList.add('is-encendida');
-    // con el ratón o el dedo, el botón se va al apagarse el aviso; con el teclado (Intro o espacio: detail 0) se queda con el
-    // foco, sin verse, hasta que aparecen los textos y el foco pasa al título. Con VoiceOver el toque puede llegar con detail 1:
-    // si el botón tenía el foco, pasa ya al título (está en la página, aún sin verse) y el lector no se queda sin sitio.
-    // Safari no da el foco a un <button> al tocarlo (y el cursor de VoiceOver no es el foco del DOM): lo deja en <body> o en
-    // el primer antecesor que admite foco, main#contenido (tabindex="-1"). Si el toque viene del propio botón y el foco está en
-    // uno de esos, un antecesor de la sección, también pasa al título; lo que se haya enfocado a propósito fuera de ella se queda
+    if (encendida) return; encendida = true; pide();
+    try { mide(); dibuja(0); } catch (e) { termina(); return; }
+    sec.classList.add('is-encendida');
+    // con el dedo o el ratón el botón se va; con el teclado (detail 0) guarda el foco hasta que aparecen los textos. Con VoiceOver
+    // el foco puede estar en el botón o suelto en un antecesor: pasa ya al título para que el lector no se quede sin sitio
     if (!ev || ev.detail !== 0) {
-      var ae = document.activeElement, delBoton = ev && ev.target && boton.contains(ev.target);
-      var suelto = !ae || ae === document.body || (ae.contains && ae.contains(sec));
-      var tit = (ae === boton || (delBoton && suelto)) && sec.querySelector('#vela-t');
-      if (tit) tit.focus({ preventScroll: true }); else boton.blur();
+      var ae = document.activeElement;
+      if (ae === boton || (ev && boton.contains(ev.target) && (!ae || ae.contains(sec)))) $('#vela-t').focus({ preventScroll: true });
       setTimeout(function () { boton.hidden = true; }, 550);
     }
     arranca();
   }
-  // al irse a «Próxima Semana Santa», allí la calle sigue por donde iba (u: lo que mide aquí una unidad de la calle, en px).
-  // Desde el 30-nov, en las dos escenas y también mientras se anda (cada 0,2 s, con las frases, y al pararse), para la vuelta con
-  // Atrás (vuelve, abajo): de, de qué escena es; anda, si seguía andando (entonces, a lo guardado se suma lo que ha pasado desde t).
-  // Al volver con Atrás, Chrome enseña la portada antes de que «Próxima» reciba su pagehide: lo que se guarda ahí llega tarde
-  var ESTA_ESCENA = portada ? 'portada' : 'proxima';
-  function guarda() { if (!andando) return; try { sessionStorage.setItem('oc-vela', JSON.stringify({ w: tiempoAndar(), t: Date.now(), u: L.calle ? L.calle.s : 0, de: ESTA_ESCENA, anda: corre() && rampa >= 1 ? 1 : 0 })); } catch (e) {} }
-  // Vuelta con Atrás (o Adelante) desde la otra escena, con la página guardada entera en la caché de ida y vuelta (bfcache: pageshow
-  // con persisted). Sin esto, la calle seguía donde se quedó al irse (en «Próxima» había andado unos segundos más: a 390×844,
-  // 3,0 s) y, durante la transición, se veían a la vez dos calles de distinto tamaño, una encima de otra. Ahora sigue por donde iba
-  // la otra y la transición encaja las dos escenas por abajo a la izquierda, como al ir de la portada a «Próxima» (acerca).
-  // Solo si aquí ya se anda (una vela que no se encendió se queda apagada) y lo guardado es de hace menos de 15 s
-  function deLaOtra() {
-    var v = null; try { v = JSON.parse(sessionStorage.getItem('oc-vela') || 'null'); } catch (x) {}
-    if (!v || v.de === ESTA_ESCENA || !(v.w > 0) || Date.now() - v.t > 15000) return null;
-    v.w += v.anda ? Date.now() - v.t : 0; return v;
-  }
-  function vuelve(e) {
-    if (!e.persisted || !andando) return;
-    var v = deLaOtra(); if (!v) return;
-    twJS = v.w; if (AND) animaAndar(v.w, rampa);
-    fraseI = fraseO = -1; frases();
-    if (v.u > 0) acerca(v.u);
-    repinta();
-  }
-  // Atrás sin esa caché (la portada se vuelve a cargar; así vuelve el WebKit de las pruebas, y puede hacerlo Safari): si se llega de
-  // «Próxima», andando, la vela ya está encendida y la calle sigue por donde iba, en vez de empezar otra vez con la vela apagada.
-  // Los textos salen ya puestos (is-ya les quita la transición durante dos fotogramas)
-  function yaEncendida(v) {
-    encendida = true; tEnc = reloj - FIN_ZOOM - T.rampa; claseTexto = claseCielo = true;
-    sec.classList.add('is-encendida', 'is-texto', 'is-cielo', 'is-ya'); if (boton) boton.hidden = true;
-    echaAndar(v.w);
-    if (v.u > 0) acerca(v.u);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { sec.classList.remove('is-ya'); }); });
-  }
-  // Llegando de la portada a «Próxima», donde la escena es más baja y la calle más pequeña, la transición entre páginas encaja
-  // las dos escenas por abajo a la izquierda y lleva la calle de un tamaño al otro (portada.css, .oc-vela-vt). Solo si la
-  // transición empieza después de este script (pagereveal), para no cambiarla a medias
-  function acerca(uAntes) {
-    var k = L.calle && L.calle.s > 0 ? uAntes / L.calle.s : 1;
-    if (!(k > 0) || Math.abs(k - 1) < .004) return;
-    raiz.style.setProperty('--vela-vt-k', k.toFixed(4)); raiz.style.setProperty('--vela-vt-s', (1 / k).toFixed(4));
-    addEventListener('pagereveal', function (e) {
-      if (!e.viewTransition) return;
-      var fin = function () { raiz.classList.remove('oc-vela-vt'); };
-      raiz.classList.add('oc-vela-vt'); e.viewTransition.finished.then(fin, fin);
-    }, { once: true });
-  }
 
-  // ---------- arranque ----------
-  function empieza() {
-    prepara(); mide(); haceCache(); preparaAndar();
-    if (!portada) {
-      var w = 0;
-      try { var v = JSON.parse(sessionStorage.getItem('oc-vela') || 'null'); if (v && Date.now() - v.t < 15000 && v.w > 0) { w = v.w; if (v.u > 0) acerca(v.u); } } catch (e) {}
-      echaAndar(w);
-    } else {
-      var nv = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0], v2 = nv && nv.type === 'back_forward' && deLaOtra();
-      if (v2) yaEncendida(v2);
-    }
-    repinta(); sec.classList.add('is-lienzo');
-    if (boton) {
-      boton.addEventListener('click', enciende);
-      // como en el prototipo, un toque en cualquier punto de la escena también la enciende (menos en un enlace)
-      esc.addEventListener('click', function (ev) { if (!encendida && ev.target !== boton && !boton.contains(ev.target) && !(ev.target.closest && ev.target.closest('a'))) enciende(ev); });
-    }
-    if (portada) { var b = sec.querySelector('.oc-vela-btn'); if (b) b.addEventListener('click', guarda); }
-    addEventListener('pagehide', guarda); addEventListener('pageshow', vuelve);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; ritmo(); }, { rootMargin: '80px 0px' }).observe(esc);
-    else { visible = true; ritmo(); }
-    document.addEventListener('visibilitychange', ritmo);
-    var pend = 0, rehace = function () { pend = 0; mide(); haceCache(); preparaAndar(); repinta(); };
-    if ('ResizeObserver' in window) new ResizeObserver(function () { if (!pend) pend = requestAnimationFrame(rehace); }).observe(esc);
-    else addEventListener('resize', function () { if (!pend) pend = requestAnimationFrame(rehace); });
-    // de día en el modo claro y de noche en el oscuro, también si se cambia con la escena a la vista
-    var retema = function () { prepara(); haceCache(); preparaAndar(); repinta(); };
-    if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', retema); else if (mq.addListener) mq.addListener(retema); }
-    if ('MutationObserver' in window) new MutationObserver(retema).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
-    // el año de la estrella va con la letra de los titulares: se vuelve a pintar cuando llega
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { preparaAndar(); repinta(); });
-    arranca();
+  if (portada) {
+    if (!c) { raiz.classList.remove('oc-vela-js'); return; }
+    // de vuelta de «Próxima» con la portada recargada: la vela ya estaba encendida
+    var nv = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0], ya = false;
+    try { ya = nv && nv.type === 'back_forward' && sessionStorage.getItem('oc-vela') === '1'; } catch (e) {}
+    if (ya) { encendida = true; sec.classList.add('is-encendida', 'is-ya'); termina(); requestAnimationFrame(function () { requestAnimationFrame(function () { sec.classList.remove('is-ya'); }); }); }
+    addEventListener('pagehide', function () { try { sessionStorage.setItem('oc-vela', encendida ? '1' : '0'); } catch (e) {} });
+    boton.addEventListener('click', enciende);
+    // un toque en cualquier punto de la escena también la enciende (menos en un enlace)
+    esc.addEventListener('click', function (ev) { if (!encendida && !boton.contains(ev.target) && !ev.target.closest('a')) enciende(ev); else if (!acabada && reloj > 1200) termina(); }); // otro toque, y se salta al final
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (encendida && !acabada) mide(); }).observe(esc);
   }
-  try { empieza(); } catch (e) { quitaAndar(); raiz.classList.remove('oc-vela-js'); sec.classList.remove('is-lienzo', 'is-andar'); if (window.console) console.warn('vela', e); }
+  vigila();
 })();

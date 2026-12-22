@@ -1,5 +1,14 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · «Enciende la vela»: de una llama a toda Andalucía (Pablo: «continúa con esto» y «hazme otro mejor»)
+- **Qué cambia:** la vela de trazo y la calle dibujada con el nazareno (aprobadas el 13-nov) dejan paso a un solo alejamiento con imágenes reales: vela de cera → paso de la Soledad (Almería) → avenida de la Constitución (Sevilla) → Andalucía de noche desde la órbita. Se quedan los textos, las frases, la cuenta atrás y el botón.
+- **Primera versión, descartada:** terminaba en el paso de Almería. Pablo pidió otra mejor; además, dejaba fuera a las demás capitales.
+- **También descartado:** una calle con nazarenos en 3D (parecía de videojuego), y pasar por la catedral de Jaén (en el móvil su paso sale igual de grande que el de Almería y no hay alejamiento).
+- **Fotos:** las de las capitales Almería y Sevilla, que ya tenían su crédito. Si alguna se retira, hay que cambiarla también en `site/vela.mjs` y ajustar los puntos de `PLANOS` en `assets/vela.js`.
+- **La vista desde la órbita** (`tools/generar-orbita.py`) proyecta en perspectiva la imagen de la NASA del globo y del mapa: 73 KB en el móvil y 77 en el ordenador. La vela y la llama, 56 KB (`tools/generar-vela.cjs` y `.py`).
+- **Volver con Atrás** desde «Próxima Semana Santa»: la vela sigue encendida.
+- **Velocidad:** portada en local, 95, 84, 94 y 85 (antes, 83, 95, 86 y 87).
+
 ## 2026-12-22 · El mapa de la portada, Andalucía de noche desde el espacio (Pablo: «esto también me gustaría mejorarlo»; al verlo, «eso sí me gusta más»)
 - **Qué cambia:** el mapa «Bordado» (provincias de colores, cordón y catedrales) deja paso a la vista nocturna real de la NASA (Black Marble 2016), en el morado de la casa. Quedan las luces de los pueblos y los nombres de las ocho capitales.
 - **Descartado por Pablo antes:** relieve en los colores de las capitales («no me convence»), maqueta 3D, orfebrería y noche de velas («raros, muy saturados»), y dos versiones sobrias con bordes de oro («son feos»).
