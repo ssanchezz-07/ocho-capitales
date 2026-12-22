@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T19:00:11.471Z",
+ "generado": "2026-12-22T15:33:46.833Z",
  "hermandades": {
   "el-amor-sevilla": {
    "w": 960,
@@ -12903,6 +12903,201 @@
     "tam": 294243,
     "titular": "Nuestro Padre Jesús Nazareno de la Compasión"
    }
+  },
+  "los-desamparados-santo-angel-sevilla": {
+   "cristo": {
+    "w": 960,
+    "h": 1280,
+    "widths": [
+     160,
+     480,
+     960
+    ],
+    "escudo": false,
+    "autor": "Jl FilpoC",
+    "licencia": "CC BY-SA 4.0",
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cristo_de_los_Desamparados_(Juan_Martínez_Montañés).jpg",
+    "foco": "50% 20%",
+    "titular": "Santísimo Cristo de los Desamparados"
+   }
+  },
+  "paz-y-misericordia-sevilla": {
+   "juntos": {
+    "w": 960,
+    "h": 1045,
+    "widths": [
+     160,
+     480,
+     960
+    ],
+    "escudo": false,
+    "autor": "UGFerchus",
+    "licencia": "CC BY-SA 4.0",
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Agrupación_Parroquial_Paz_y_Misericordia_2017.jpg",
+    "foco": "45% 15%",
+    "recorte": [
+     0.2,
+     0,
+     0.62,
+     0.9
+    ],
+    "titular": ""
+   }
+  },
+  "la-sentencia-jaen": {
+   "cristo": {
+    "w": 960,
+    "h": 1352,
+    "widths": [
+     160,
+     480,
+     960
+    ],
+    "escudo": false,
+    "autor": "Rlinx",
+    "licencia": "CC BY-SA 4.0",
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cristo_de_la_Sentencia_Jaén.jpg",
+    "foco": "50% 15%",
+    "titular": "Nuestro Padre Jesús de la Sentencia"
+   },
+   "virgen": {
+    "w": 960,
+    "h": 1280,
+    "widths": [
+     160,
+     480,
+     960
+    ],
+    "escudo": false,
+    "autor": "Eryxsag",
+    "licencia": "CC BY-SA 4.0",
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:María_Santisima_de_la_Encarnación.jpg",
+    "foco": "50% 20%",
+    "titular": "María Santísima de la Encarnación"
+   }
+  },
+  "la-humildad-la-espiga-sevilla": {
+   "cristo": {
+    "w": 960,
+    "h": 1299,
+    "widths": [
+     160,
+     480,
+     960
+    ],
+    "escudo": false,
+    "autor": "Agrupación Parroquial La Humildad (Sevilla)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://humildadsevillaeste.es/?page_id=54",
+    "foco": "50% 20%",
+    "recorte": [
+     0.17,
+     0.2,
+     0.66,
+     0.67
+    ],
+    "cedida": true,
+    "local": "scripts/cedidas/sevilla/la-humildad-la-espiga-sevilla-cristo.jpg",
+    "tam": 759255,
+    "titular": "Nuestro Padre Jesús de la Humildad"
+   },
+   "virgen": {
+    "w": 960,
+    "h": 1280,
+    "widths": [
+     160,
+     480,
+     960
+    ],
+    "escudo": false,
+    "autor": "Agrupación Parroquial La Humildad (Sevilla)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://humildadsevillaeste.es/?page_id=54",
+    "foco": "50% 20%",
+    "recorte": [
+     0.14,
+     0.13,
+     0.7,
+     0.7
+    ],
+    "cedida": true,
+    "local": "scripts/cedidas/sevilla/la-humildad-la-espiga-sevilla-virgen.jpg",
+    "tam": 805248,
+    "titular": "Nuestra Señora de los Ángeles"
+   }
+  },
+  "las-maravillas-sevilla": {
+   "cristo": {
+    "w": 930,
+    "h": 1240,
+    "widths": [
+     160,
+     480,
+     930
+    ],
+    "escudo": false,
+    "autor": "Agrupación Parroquial Las Maravillas (Sevilla)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://apssafligidosmaravillas.blogspot.com/2021/04/las-maravillas-galerias-i-sabado-de.html",
+    "foco": "50% 0%",
+    "recorte": [
+     0.2,
+     0,
+     0.62,
+     0.62
+    ],
+    "cedida": true,
+    "local": "scripts/cedidas/sevilla/las-maravillas-sevilla-cristo.jpg",
+    "tam": 665715,
+    "titular": "Nuestro Señor de los Afligidos"
+   },
+   "virgen": {
+    "w": 960,
+    "h": 1280,
+    "widths": [
+     160,
+     480,
+     960
+    ],
+    "escudo": false,
+    "autor": "Agrupación Parroquial Las Maravillas (Sevilla)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://apssafligidosmaravillas.blogspot.com/2021/09/galeria-de-la-veneracion-m-stma-de-las.html",
+    "foco": "50% 15%",
+    "cedida": true,
+    "local": "scripts/cedidas/sevilla/las-maravillas-sevilla-virgen.jpg",
+    "tam": 827972,
+    "titular": "María Santísima de las Maravillas"
+   }
+  },
+  "vera-cruz-y-oracion-huelva": {
+   "cristo": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+     160,
+     480,
+     960
+    ],
+    "escudo": false,
+    "autor": "Hermandad de la Vera Cruz y Oración (Huelva)",
+    "licencia": "",
+    "licurl": "",
+    "pagina": "https://veracruzyoracion.com",
+    "foco": "45% 40%",
+    "cedida": true,
+    "local": "scripts/cedidas/huelva/vera-cruz-y-oracion-huelva-cristo.jpg",
+    "tam": 485360,
+    "titular": "Oración en el Huerto"
+   }
   }
  },
  "dipticos": {
@@ -14695,6 +14890,36 @@
     960
    ],
    "firma": "\"https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-la-o/\"|\"scripts/cedidas/cordoba/la-o-cordoba-cristo.jpg\"|83910|\"\"|\"15% 30%\"|\"https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-la-o/\"|\"scripts/cedidas/cordoba/la-o-cordoba-virgen.jpg\"|167869|\"\"|\"50% 45%\"|\"\"|\"\""
+  },
+  "la-sentencia-jaen": {
+   "w": 960,
+   "h": 640,
+   "widths": [
+    160,
+    480,
+    960
+   ],
+   "firma": "\"https://commons.wikimedia.org/wiki/File:Cristo_de_la_Sentencia_Jaén.jpg\"|\"\"|\"\"|\"\"|\"50% 15%\"|\"https://commons.wikimedia.org/wiki/File:María_Santisima_de_la_Encarnación.jpg\"|\"\"|\"\"|\"\"|\"50% 20%\"|\"\"|\"\""
+  },
+  "la-humildad-la-espiga-sevilla": {
+   "w": 960,
+   "h": 640,
+   "widths": [
+    160,
+    480,
+    960
+   ],
+   "firma": "\"https://humildadsevillaeste.es/?page_id=54\"|\"scripts/cedidas/sevilla/la-humildad-la-espiga-sevilla-cristo.jpg\"|759255|[0.17,0.2,0.66,0.67]|\"50% 20%\"|\"https://humildadsevillaeste.es/?page_id=54\"|\"scripts/cedidas/sevilla/la-humildad-la-espiga-sevilla-virgen.jpg\"|805248|[0.14,0.13,0.7,0.7]|\"50% 20%\"|\"\"|\"\""
+  },
+  "las-maravillas-sevilla": {
+   "w": 960,
+   "h": 640,
+   "widths": [
+    160,
+    480,
+    960
+   ],
+   "firma": "\"https://apssafligidosmaravillas.blogspot.com/2021/04/las-maravillas-galerias-i-sabado-de.html\"|\"scripts/cedidas/sevilla/las-maravillas-sevilla-cristo.jpg\"|665715|[0.2,0,0.62,0.62]|\"50% 0%\"|\"https://apssafligidosmaravillas.blogspot.com/2021/09/galeria-de-la-veneracion-m-stma-de-las.html\"|\"scripts/cedidas/sevilla/las-maravillas-sevilla-virgen.jpg\"|827972|\"\"|\"50% 15%\"|\"\"|\"\""
   }
  }
 }
