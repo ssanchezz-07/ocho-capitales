@@ -1,13 +1,9 @@
 # Decisiones de diseño y técnicas
 
-## 2026-12-22 · «Enciende la vela», una por capital (Pablo: «es perfecta, pero debería cambiar si has seleccionado una capital u otra y, si tienes puesta todas, en una por capital (debe durar lo mismo)»)
+## 2026-12-22 · «Enciende la vela», igual para todas las capitales (Pablo: «vamos a dejarlo como el principio»)
 
-- **Con una capital elegida:** la vela, el paso, la calle y el vuelo son los de esa capital. Cada una tiene su foto (`tools/generar-vela-capitales.py`) y sus 15 mapas de noche (`tools/generar-vuelo.py`).
-- **Con «Todas»:** un solo alejamiento por todas las que tienen foto, con el paso siempre en el mismo sitio de la pantalla, y el vuelo desde la última. Dura lo mismo (14,4 s). La última cambia en cada visita, para que ninguna capital quede por delante.
-- **Peso:** solo se piden las fotos de lo elegido, entre 0,2 y 0,8 MB (unos 2,5 MB con «Todas»), y al llegar a la escena.
-- **Cádiz (Pablo: «busca más en internet, alguna debe haber de Cádiz»):** en Commons no hay ninguna de Cádiz capital de noche que sirva. Es el palio de María Santísima del Amparo junto a las Puertas de Tierra, de la web de su hermandad, sin firma ni fotógrafo. El viento había apagado la candelería y se ha encendido en el montaje; se dice en Créditos. Las mejores que hay (palio del Perdón ante la Catedral, Amargura) van firmadas y necesitan permiso.
-- **Fotos nítidas (Pablo: «hay fotos con súper poca calidad, no me sirve»):** Córdoba, Málaga y Sevilla pasan de las de Commons, ampliadas o con neblina, a las de las webs de sus hermandades (de 3.500 a 5.700 px de alto), sin firma ni fotógrafo y con crédito: la Amargura del Rescatado, el Monte Calvario con la torre de la Catedral y el palio de la Carretería. Con «Todas», las que pasan van a 1.600 px en vez de a 960.
-- **Almería y Huelva, en espera:** ninguna libre da la talla, y las buenas llevan firma o fotógrafo. Las elegidas son la Soledad con la Alcazaba, de José Alfredo Felices Figueredo, y un palio del Jueves Santo de 2026, de Manuel García: necesitan su permiso. Sus medidas ya están en `vela.js`; al tenerlo, se añaden a `CAPS_VELA` (`site/vela.mjs`), a Créditos, y se suben sus tres imágenes. Hasta entonces, con esas capitales la escena va como con «Todas».
+- Se probó una escena por capital y, con «Todas», las ocho seguidas. **Descartado.** Vuelve la de una sola foto (Granada) y un vuelo hasta la órbita, elijas la capital que elijas.
+- Por qué costaba: no hay foto libre, nítida y de noche de las ocho. Las buenas de Almería y Huelva llevan fotógrafo y piden permiso. El intento completo está en el commit a911f80.
 
 ## 2026-12-22 · «Enciende la vela»: una sola foto y un vuelo (Pablo: «puedes coger dos imágenes mejores», «que no se note que venga de otro lado»)
 
