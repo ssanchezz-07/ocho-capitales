@@ -23,19 +23,18 @@
   var OTRAS = [[352, 95, 68], [540, 10, 70], [1040, 60, 68], [262, 20, 62], [72, 90, 66], [1205, 0, 60], [1510, 0, 60], [1575, 35, 65], [620, 105, 78], [1555, 140, 60], [262, 175, 70], [545, 190, 70], [1005, 170, 62], [15, 185, 60], [1275, 215, 68], [460, 225, 62],
     [995, 230, 64], [225, 240, 65], [915, 312, 62], [1145, 308, 60], [447, 315, 62], [225, 335, 60], [12, 325, 50], [1000, 410, 75], [235, 425, 52], [455, 430, 62], [30, 455, 60]].map(function (v) { return [350 + v[0] / 5, 1040 + v[1] / 5, v[2] / 5]; });
   // PLANOS. en: el punto donde va metido lo anterior, y lo ancho que es ahí. sale: lo que de este plano se mete en el siguiente.
-  // foco: qué punto se encuadra y en qué sitio de la pantalla (de 0 a 1). luz: se pasa de uno a otro por la luz (ver «entreLuces»);
-  // los tres números: cuándo empieza a encenderse este, y cuándo empieza y acaba de apagarse
-  // el anterior. núcleo: lo ancho que es lo que queda encendido. Los de la ciudad son recortes exactos de la vista final, cada vez más abiertos (VISTAS)
+  // foco: qué punto se encuadra y en qué sitio de la pantalla (de 0 a 1). mas: cuánto se pasa del encuadre justo. Los de la ciudad son
+  // recortes exactos de la vista final, cada vez más abiertos (VISTAS)
   var PLANOS = [
-    { n: 'Almería', w: 1024, h: 1544, en: [510.5, 1119, 11.3], sale: [485, 1210, 640], foco: [485, 1200, .5, .62] },
-    { n: 'Sevilla', w: 1920, h: 1440, en: [1384, 930, 66], luz: [.36, .52, .76], nucleo: 400, sale: [1384, 900, 1000], foco: [1300, 760, .5, .5] }
-  ], VISTAS = [36, 19, 10, 5.3, 2.8]; // aumento de cada una sobre la vista final (tools/generar-orbita.py)
-  VISTAS.forEach(function (z, i) { PLANOS.push({ en: [.5, .5, i ? z / VISTAS[i - 1] : 0], luz: i ? 0 : [.4, .24, .46], nucleo: 460, sale: [.5, .5, 1], foco: [.5, .5, .5, .5] }); });
+    { n: 'Almería', w: 1024, h: 1544, en: [510.5, 1119, 11.3], sale: [472, 1300, 640], foco: [485, 1200, .5, .62] },
+    { n: 'Sevilla', w: 1920, h: 1440, en: [1385, 942, 66], sale: [1384, 900, 1000], foco: [1300, 760, .5, .5], mas: 1.2 }
+  ], VISTAS = [700, 300, 120, 36, 19, 10, 5.3, 2.8]; // aumento de cada una sobre la vista final (tools/generar-orbita.py)
+  VISTAS.forEach(function (z, i) { PLANOS.push({ en: [.5, .5, i ? z / VISTAS[i - 1] : 0], sale: [.5, .5, 1], foco: [.5, .5, .5, .5] }); });
   PLANOS.push({ en: null });
   var N = PLANOS.length - 1;
   var vertical = matchMedia('(max-aspect-ratio: 3/4)').matches, SEVILLA = vertical ? [.30372, .74956] : [.56412, .78731]; // en la vista final, en tanto por uno
   // Tiempos en ms desde que se enciende. hitos: cuándo llega a [plano, ms, a qué velocidad pasa por él]
-  var T = { prende: 900, luz: 1500, sale: 1500, hitos: [[0, 1500, 0], [1, 4500, .14], [2, 7600, .12], [3, 10000, .5], [N, 14000, 0]], texto: 12700 }, FIN = 14000;
+  var T = { prende: 900, luz: 1500, sale: 1500, hitos: [[0, 1500, 0], [1, 4300, .5], [2, 6800, .16], [5, 10500, .8], [N, 14000, 0]], texto: 12700 }, FIN = 14000;
 
   var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, ss = function (a, b, x) { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   // el aumento (en logaritmo) es una sola curva de principio a fin, que pasa por los hitos sin pararse (Hermite): devuelve [plano, de 0 a 1]
@@ -71,36 +70,55 @@
   }
 
   // ---------- imágenes: se piden al llegar la escena ----------
-  var luz = null, llama = null, viva = null, cirio = null;
+  var luz = null, llama = null, viva = null, cirio = null, molde = null;
   var carga = function (d) { var i = new Image(); i.decoding = 'async'; i.src = d; return i; }, dato = function (d) { return cera.getAttribute('data-' + d); };
   function pide() {
     if (!portada || luz) return;
-    luz = carga(dato('luz')); llama = carga(dato('llama')); cirio = carga(dato('cirio')); PLANOS[0].im = carga(dato('paso'));
+    luz = carga(dato('luz')); llama = carga(dato('llama')); cirio = carga(dato('cirio')); molde = carga(dato('molde')); PLANOS[0].im = carga(dato('paso'));
     PLANOS[1].im = carga(dato(Math.min(innerWidth, innerHeight) < 760 ? 'calle-m' : 'calle'));
     dato(vertical ? 'ciudad-m' : 'ciudad').split(' ').forEach(function (d, i) { PLANOS[2 + i].im = carga(d); }); PLANOS[N].im = foto; foto.loading = 'eager';
   }
   var lista = function (i) { return i && i.complete && i.naturalWidth > 0; };
-  function copia(de, w, h) { var q = document.createElement('canvas'); q.width = w; q.height = Math.round(h); var x = q.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(de, 0, 0, q.width, q.height); return q; }
-  // de las vistas de la ciudad, una copia con los bordes perdidos (para cuando ya son más pequeñas que la pantalla); de la primera foto, otra desenfocada
-  function prepara(p, i) {
-    if (p.lista || i >= N || !lista(p.im)) return false;
-    p.lista = true;
-    var r = p.im.naturalHeight / p.im.naturalWidth, q = p.im;
-    if (!i) { [512, 256, 96, 192, 384, 768].forEach(function (w) { q = copia(q, w, w * r); }); p.lejos = q; }
-    if (i < 2) return true;
-    var s = copia(p.im, p.im.naturalWidth, p.im.naturalHeight), x = s.getContext('2d'), m = .16; x.globalCompositeOperation = 'destination-in';
-    [[s.width, 0], [0, s.height]].forEach(function (l) { // los cuatro lados, que ninguno se vea recto
-      var b = x.createLinearGradient(0, 0, l[0], l[1]); [[0, 0], [m * .35, .22], [m * .7, .8], [m, 1], [1 - m, 1], [1 - m * .7, .8], [1 - m * .35, .22], [1, 0]].forEach(function (z) { b.addColorStop(z[0], 'rgba(0,0,0,' + z[1] + ')'); });
+  function copia(de, w, h) { var q = document.createElement('canvas'); q.width = Math.round(w); q.height = Math.round(h); var x = q.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(de, 0, 0, q.width, q.height); return q; }
+  function sinBordes(s, m, arriba) { // los cuatro lados se pierden poco a poco: que ninguno se vea recto
+    var x = s.getContext('2d'); x.globalCompositeOperation = 'destination-in';
+    [[s.width, 0], [0, s.height]].forEach(function (l) {
+      var b = x.createLinearGradient(0, 0, l[0], l[1]), a = l[1] && arriba || m; [[0, 0], [a * .35, .22], [a * .7, .8], [a, 1], [1 - m, 1], [1 - m * .7, .8], [1 - m * .35, .22], [1, 0]].forEach(function (z) { b.addColorStop(z[0], 'rgba(0,0,0,' + z[1] + ')'); });
       x.fillStyle = b; x.fillRect(0, 0, s.width, s.height);
     });
-    p.suelta = s; return true;
+    return s;
+  }
+  // Lo que hace falta para que una imagen se convierta en la siguiente sin que se note. lejos: desenfocada, para cuando está tan ampliada que
+  // no da más. suelta: con los bordes perdidos, para cuando ya es más pequeña que la pantalla. paso: el paso de Almería recortado (MOLDE), que
+  // sigue en su sitio mientras cambia lo que tiene detrás. luces: de la avenida, solo las farolas
+  // tapa: un trozo de gente que cubre el paso propio de la foto de Sevilla mientras el de Almería ocupa su sitio
+  var TAPA = [1325, 868, 120, 110];
+  function tapa(im, k) {
+    var q = document.createElement('canvas'), w = q.width = TAPA[2] * k, h = q.height = TAPA[3] * k, x = q.getContext('2d'), g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    [[0, 1], [.62, 1], [.82, .5], [1, 0]].forEach(function (z) { g.addColorStop(z[0], 'rgba(0,0,0,' + z[1] + ')'); });
+    x.drawImage(im, 1196 * k, 905 * k, w, h, 0, 0, w, h); x.globalCompositeOperation = 'destination-in'; x.translate(w / 2, h / 2); x.scale(w / 2, h / 2); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); return q;
+  }
+  var MOLDE = [40, 900, 860, 610]; // el trozo de la foto que recorta: x, y, ancho, alto
+  function prepara(p, i) {
+    if (p.lista || i >= N || !lista(p.im)) return false;
+    var im = p.im, w = im.naturalWidth, h = im.naturalHeight, q = im, x;
+    if (!i && !lista(molde)) return false;
+    p.lista = true;
+    if (i < 3) { (i === 2 ? [w / 2, w / 5, w / 2.5, w / 1.25] : i ? [1280, 480, 960] : [512, 256, 96, 192, 384, 768]).forEach(function (a) { q = copia(q, a, a * h / w); }); p.lejos = q; }
+    if (!i) {
+      var k = w / p.w; q = p.paso = document.createElement('canvas'); q.width = MOLDE[2] * k; q.height = MOLDE[3] * k; x = q.getContext('2d');
+      x.drawImage(im, MOLDE[0] * k, MOLDE[1] * k, q.width, q.height, 0, 0, q.width, q.height); x.globalCompositeOperation = 'destination-in'; x.imageSmoothingQuality = 'high'; x.drawImage(molde, 0, 0, q.width, q.height);
+      return true;
+    }
+    if (i === 1) { q = copia(im, w / 2, h / 2); x = q.getContext('2d'); x.globalCompositeOperation = 'multiply'; x.drawImage(im, 0, 0, q.width, q.height); x.drawImage(im, 0, 0, q.width, q.height); p.luces = sinBordes(q, .22, .4); p.tapa = tapa(im, w / p.w); }
+    p.suelta = sinBordes(copia(im, w, h), i === 1 ? .22 : .16, i === 1 ? .4 : 0); return true;
   }
 
   // ---------- medidas ----------
   // e: px de pantalla por px de imagen con el plano encuadrado; x, y: dónde cae su esquina
   var W = 0, H = 0, dpr = 1, V = null, fondo = '#080512';
   function encuadra(p) {
-    var e = p.e = Math.max(W / p.w, H / p.h), f = p.foco;
+    var e = p.e = Math.max(W / p.w, H / p.h) * (p.mas || 1), f = p.foco;
     p.x = Math.min(0, Math.max(W - p.w * e, W * f[2] - f[0] * e)); p.y = Math.min(0, Math.max(H - p.h * e, H * f[3] - f[1] * e));
   }
   function mide() {
@@ -112,7 +130,7 @@
       var p = PLANOS[i];
       if (i > 1 && !p.w && lista(p.im)) { p.w = p.im.naturalWidth; p.h = p.im.naturalHeight; [p.en, p.sale, p.foco].forEach(function (z) { z[0] *= p.w; z[1] *= p.h; }); p.en[2] *= p.w; p.sale[2] = p.w; }
       if (p.w) encuadra(p);
-      if (i === 2 && p.w) p.en[2] = PLANOS[1].sale[2] * PLANOS[1].e / p.e / 4.5; // de la avenida a la ciudad no hay escala que respetar
+      if (i === 2 && p.w) p.en[2] = PLANOS[1].sale[2] * PLANOS[1].e / p.e / 5.5; // de la avenida a la ciudad no hay escala que respetar
     }
     fondo = getComputedStyle(esc).backgroundColor;
     var w = Math.round(W * dpr), h = Math.round(H * dpr); if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
@@ -144,41 +162,17 @@
     g.addColorStop(0, 'rgba(255,178,92,' + .42 * a + ')'); g.addColorStop(.18, 'rgba(236,140,62,' + .20 * a + ')'); g.addColorStop(.5, 'rgba(190,96,48,' + .06 * a + ')'); g.addColorStop(1, 'rgba(160,80,50,0)');
     c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H);
   }
-  // De un plano a otro por la luz, sin que se vean dos fotos a la vez: la noche se cierra sobre lo que alumbra (sale), de lejos solo queda
-  // esa luz, y desde ella se enciende lo siguiente (entra). Multiplicar la imagen por sí misma apaga las sombras y respeta las luces.
-  var aparte = null;
-  function cerco(g, x, y, r0, r1, op, rgb, a0, a1) { // degradado redondo sin canto: de a0 en el centro a a1 fuera
-    var z = g.createRadialGradient(x, y, r0, x, y, r1); for (var k = 0; k < 9; k++) z.addColorStop(k / 8, 'rgba(' + rgb + ',' + (a0 + (a1 - a0) * ss(0, 1, k / 8)).toFixed(3) + ')');
-    g.globalAlpha = 1; g.globalCompositeOperation = op; g.fillStyle = z; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
-  }
-  function entra(B, eB, X, Y, x, y, u) {
-    var a = ss(B.luz[0], 1, u), R = Math.hypot(W, H); if (a <= 0) return;
-    pintaPlano(B, B.im, eB, X, Y, 1);
-    if (B.n) { var m = 1 - ss(.55, .98, u); c.globalCompositeOperation = 'multiply'; pintaPlano(B, B.im, eB, X, Y, m); pintaPlano(B, B.im, eB, X, Y, m * m); c.globalCompositeOperation = 'source-over'; }
-    if (a < 1) cerco(c, x, y, 0, R * 1.9 * Math.pow(a, 1.25) + 1, 'source-over', fondo.match(/\d+/g).slice(0, 3).join(','), ss(.16, 0, a), ss(1, .72, a));
-  }
-  // Mientras aún no hay nada debajo se pinta directo, y la noche se echa encima. Después va en un lienzo aparte, del tamaño de lo poco
-  // que queda encendido, para sumar su luz a la que entra: a pantalla completa costaría demasiado en un móvil modesto.
-  function sale(A, eA, XA, YA, x, y, u, B) {
-    var a = 1 - ss(B.luz[1], B.luz[2], u); if (a <= 0) return;
-    var m = c, g = c, f = ss(.02, B.luz[1] * .4 + .22, u), r = Math.exp(Math.log(Math.hypot(W, H) * 2.4) * (1 - f) + Math.log(B.nucleo * eA) * f), solo = u < B.luz[0];
-    var rgb = fondo.match(/\d+/g).slice(0, 3).join(','), op = solo ? 'source-over' : 'destination-in', bx = Math.floor(x - r), by = Math.floor(y - r), lado = Math.ceil(r * 2) + 2, px = Math.ceil(lado * dpr);
-    if (!solo) {
-      if (!aparte) aparte = document.createElement('canvas'); if (aparte.width < px) aparte.width = aparte.height = px;
-      g = aparte.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, aparte.width, aparte.height); g.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr); c = g;
-    }
-    pintaPlano(A, A.im, eA, XA, YA, 1); g.globalCompositeOperation = 'multiply'; pintaPlano(A, A.im, eA, XA, YA, f); pintaPlano(A, A.im, eA, XA, YA, f * f * .8); c = m;
-    if (solo) cerco(g, x, y, r * .1, r, op, rgb, 0, 1); else cerco(g, x, y, r * .1, r, op, '0,0,0', 1, 0);
-    // si la foto ya no llega al borde de la pantalla, su canto se pierde en la noche: el fundido crece con el hueco
-    var an = A.w * eA, al = A.h * eA; g.globalCompositeOperation = op;
-    [[XA, 0, 1, 0], [W - XA - an, W, -1, 0], [YA, 0, 0, 1], [H - YA - al, H, 0, -1]].forEach(function (l) {
-      if (l[0] <= -30) return;
-      var q = Math.min((l[0] + 30) * 2.6, (l[2] ? an : al) * .45) * ss(0, .16, u) + 1, k = l[2] + l[3], o = l[1] + k * l[0], z = l[2] ? g.createLinearGradient(o, 0, o + k * q, 0) : g.createLinearGradient(0, o, 0, o + k * q);
-      [[0, 0], [.25, .1], [.5, .42], [.75, .82], [1, 1]].forEach(function (t) { z.addColorStop(t[0], solo ? 'rgba(' + rgb + ',' + (1 - t[1]) + ')' : 'rgba(0,0,0,' + t[1] + ')'); });
-      g.fillStyle = z; g.fillRect(0, 0, W, H);
-    });
-    g.globalCompositeOperation = 'source-over'; if (solo) { c.globalAlpha = 1 - a; c.fillStyle = fondo; c.fillRect(0, 0, W, H); return; }
-    c.globalAlpha = a; c.globalCompositeOperation = 'lighter'; c.drawImage(aparte, 0, 0, px, px, bx, by, px / dpr, px / dpr); c.globalCompositeOperation = 'source-over';
+  // De Almería a Sevilla: el paso no deja de verse ni un momento. Cuando llena la pantalla, lo que tiene detrás pasa a ser la avenida, aún
+  // desenfocada; al alejarse se enfoca, y el paso acaba siendo el de la foto de Sevilla. eA, XA, YA: dónde está la foto de Almería
+  function pasoEnLaCalle(A, S, eA, XA, YA) {
+    var ancho = A.sale[2] * eA, m = ss(.88, -.06, Math.log(ancho / Math.min(W, H * 1.2))); if (m <= 0) return;
+    var e = ancho / S.en[2], x = XA + A.sale[0] * eA - S.en[0] * e, y = YA + A.sale[1] * eA - S.en[1] * e, n = ss(5, 2.4, e);
+    pintaPlano(S, n < 1 ? S.lejos : S.im, e, x, y, m); if (n < 1) pintaPlano(S, S.im, e, x, y, m * n);
+    var a = ss(30, 92, ancho); if (a <= 0) return;
+    c.globalAlpha = m * a; c.drawImage(S.tapa, x + TAPA[0] * e, y + TAPA[1] * e, TAPA[2] * e, TAPA[3] * e);
+    // de cerca mandan las velas y lo de atrás queda en penumbra; al alejarse, la noche se va abriendo
+    c.globalAlpha = m * .8 * ss(Math.log(70), Math.log(Math.min(W, H) * .85), Math.log(ancho)); c.fillStyle = '#0c0709'; c.fillRect(0, 0, W, H);
+    c.globalAlpha = a; c.drawImage(A.paso, XA + MOLDE[0] * eA, YA + MOLDE[1] * eA, MOLDE[2] * eA, MOLDE[3] * eA);
   }
   function pintaPlano(p, im, e, x, y, a) { // solo el trozo que se ve; x, y: su esquina
     if (a <= .003) return;
@@ -194,17 +188,21 @@
     var m = par(i), ax = m[0], ay = m[1], ancho0 = m[2], ancho1 = m[3], bx = B.x + B.en[0] * B.e, by = B.y + B.en[1] * B.e, K = m[4], k = Math.pow(K, 1 - u), w = Math.pow(Math.max(0, (k - 1) / (K - 1)), i < N ? .5 : 1); // en la vista final, recta: así nunca asoma su borde
     var x = bx + (ax - bx) * w, y = by + (ay - by) * w, eB = B.e * k, ancho = ancho1 * k, d = ancho / ancho0; // d: lo de dentro, de 1 a casi nada
     var X = x - B.en[0] * eB, Y = y - B.en[1] * eB, aB = i ? 1 : ss(.02, .3, u), cerca = 0;
-    if (B.luz) {
-      if (u > 0) entra(B, eB, X, Y, x, y, u);
-      if (u > 0) { sale(A, A.e * d, x - A.sale[0] * A.e * d, y - A.sale[1] * A.e * d, x, y, u, B); resplandor(x, y, Math.max(W, H) * .42, ss(.12, .5, u) * ss(.95, .55, u) * .9); }
-      else pintaPlano(A, A.im, A.e, A.x, A.y, 1);
-    } else {
+    if (i === 1) pasoEnLaCalle(A, B, A.e * d, x - A.sale[0] * A.e * d, y - A.sale[1] * A.e * d);
+    else {
       if (u > 0 && lista(B.im)) {
-        if (B.lejos) { var n = ss(4.4, 2.7, eB); pintaPlano(B, B.lejos, eB, X, Y, aB); pintaPlano(B, B.im, eB, X, Y, aB * n); cerca = ss(.02, .14, u) * ss(1.7, 2.7, eB); }
+        if (!i) { var n = ss(4.4, 2.7, eB); pintaPlano(B, B.lejos, eB, X, Y, aB); pintaPlano(B, B.im, eB, X, Y, aB * n); cerca = ss(.02, .14, u) * ss(1.7, 2.7, eB); pasoEnLaCalle(B, PLANOS[1], eB, X, Y); }
+        else if (i === 2) { var v = ss(0, .4, u), z = ss(4.6, 2, k); if (z < 1) pintaPlano(B, B.lejos, eB, X, Y, v); pintaPlano(B, B.im, eB, X, Y, v * z); }
         else pintaPlano(B, B.im, eB, X, Y, 1);
       }
-      // las vistas de la ciudad son la misma imagen a distinto aumento: se funden todo el rato y no se nota el paso
-      if (A && lista(A.im)) { var eA = A.e * d, XA = x - A.sale[0] * eA, YA = y - A.sale[1] * eA, en = ss(.92, 1, d); if (en < 1 && A.suelta) pintaPlano(A, A.suelta, eA, XA, YA, ss(.54, .96, d)); pintaPlano(A, A.im, eA, XA, YA, A.suelta ? en : 1); }
+      if (A && lista(A.im)) {
+        var eA = A.e * d, XA = x - A.sale[0] * eA, YA = y - A.sale[1] * eA, en = i === 2 ? ss(.8, .98, d) : ss(.92, 1, d);
+        // la avenida: sus alrededores asoman por los lados, sus sombras se van y sus farolas se quedan entre las de la ciudad
+        if (en < 1) pintaPlano(A, A.suelta, eA, XA, YA, i === 2 ? 1 - ss(.34, .9, u) : ss(.54, .96, d));
+        if (i === 2) { c.globalCompositeOperation = 'lighter'; pintaPlano(A, A.luces, eA, XA, YA, ss(.25, .6, u)); c.globalCompositeOperation = 'source-over'; }
+        pintaPlano(A, A.im, eA, XA, YA, en);
+        if (i === 3) { var V1 = PLANOS[1], V2 = PLANOS[2], ev = V2.en[2] * eA / V1.sale[2]; c.globalCompositeOperation = 'lighter'; pintaPlano(V1, V1.luces, ev, XA + V2.en[0] * eA - V1.sale[0] * ev, YA + V2.en[1] * eA - V1.sale[1] * ev, ss(.8, .1, u)); c.globalCompositeOperation = 'source-over'; }
+      }
     }
     var vida = tv < 0 ? 0 : cl(tv / T.prende), brota = vida < 1 ? 1 - Math.pow(1 - vida, 3) * Math.cos(vida * 7) : 1;
     if (!i) {
@@ -253,7 +251,7 @@
   function termina() {
     acabada = true; textos(); velo.style.opacity = ''; sec.classList.add('is-final');
     setTimeout(function () { if (lienzo) { lienzo.width = lienzo.height = 1; lienzo.style.display = 'none'; } }, 900); // ya retirado, se suelta su memoria
-    PLANOS.forEach(function (p) { p.lejos = p.suelta = p.im = null; }); aparte = null; if (rotulo) rotulo.style.opacity = 0;
+    PLANOS.forEach(function (p) { p.lejos = p.tapa = p.suelta = p.paso = p.luces = p.im = null; }); if (rotulo) rotulo.style.opacity = 0;
     ritmo();
   }
   function enciende(ev) {

@@ -1,11 +1,11 @@
 # Decisiones de diseño y técnicas
 
-## 2026-12-22 · «Enciende la vela»: las transiciones, por la luz (Pablo: «hay que cuidar las transiciones»)
+## 2026-12-22 · «Enciende la vela»: un solo plano, sin transiciones a la vista (Pablo: «debe ser que transicione de una imagen a otra sin notarse»)
 
-- **El fallo:** al pasar de Almería a Sevilla y de Sevilla a la ciudad se veían dos fotos a la vez, y las fotos dejaban ver su borde al alejarse.
-- **Ahora:** la noche se cierra sobre lo que alumbra, de lejos solo queda esa luz, y desde ella se enciende lo siguiente. El paso de Almería mengua hasta el tamaño del paso de Sevilla y sus velas caen en el mismo sitio.
-- **La ciudad:** cinco vistas encadenadas (antes tres), recortes exactos de la vista final, sin saltos de brillo ni bordes borrosos.
-- **El movimiento:** una sola curva de principio a fin, sin frenazos entre imágenes. Dura unos 14 s con el encendido.
+- **Descartado:** los fundidos (se veían dos fotos a la vez) y pasar por la oscuridad (se notaba el apagón).
+- **De Almería a Sevilla:** el paso va recortado (`vela-paso-molde.webp`) y no deja de verse. Cuando llena la pantalla, lo de detrás pasa a ser la avenida, en penumbra y desenfocada; al alejarse se enfoca y se ilumina, y el paso acaba siendo el de la foto de Sevilla.
+- **De la avenida a la ciudad:** la foto se pierde entre las calles de Sevilla vistas desde arriba, con tres vistas nuevas en las que las farolas alumbran el suelo entre los tejados.
+- **El movimiento:** una sola curva de principio a fin, sin frenazos. Unos 14 s con el encendido.
 
 ## 2026-12-22 · «Enciende la vela», con más resolución (Pablo: «me sigue faltando más resolución», «en Almería, Sevilla y Andalucía»)
 - **Qué fallaba (grabación de su iPhone):** en los tres saltos se veía la imagen siguiente ampliada entre 10 y 20 veces, y por eso borrosa. Además, el lienzo iba a 2x en pantallas de 3x y las fotos eran las comprimidas de las tarjetas.

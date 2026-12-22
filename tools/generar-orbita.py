@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ocho Capitales · de la avenida de la Constitución a Andalucía de noche vista desde la órbita (final de «Enciende la vela»).
-Escribe orbita-m/-pc.webp (la vista final) y ciudad-m-1..5 / ciudad-pc-1..5.webp: la misma vista, con la misma cámara, ampliada de 36 a
+Escribe orbita-m/-pc.webp (la vista final) y ciudad-m-1..8 / ciudad-pc-1..8.webp: la misma vista, con la misma cámara, ampliada de 700 a
 2,8 veces sobre Sevilla, para que el alejamiento nunca enseñe una imagen agrandada. Móvil (m) y ordenador (pc) tienen cámaras distintas.
 Las luces son farolas puestas a lo largo de las calles reales (OpenStreetMap, teselas de OpenFreeMap) y cada una brilla lo que ahí brilla la
 imagen de la NASA («Black Marble» 2016, Suomi NPP VIIRS, por GIBS). Fuera del recuadro CAJA, la luz es la de la NASA tal cual.
@@ -81,7 +81,7 @@ def acaba(L,W,H,base,sal,q,halos=((.55,.9),(1.6,.55),(5,.30),(18,.26),(60,.22)),
     I=Image.fromarray((np.clip(im,0,1)*255).astype(np.uint8)); I.save(sal+'.webp',quality=q,method=6); print(sal,os.path.getsize(sal+'.webp')//1024,'KB'); return I
 def ciudad(v,Z,expo,sal,q=78,edif=True,s2=1):
     cam,W,H,e,cx,cy,L,li,az=pinta(v,Z,expo*s2*s2,sal,s2=s2)
-    agua=np.zeros((H,W),np.float32); ed=np.zeros((H,W),np.float32)
+    cerca=float(ss(36,300,Z)); agua=np.zeros((H,W),np.float32); ed=np.zeros((H,W),np.float32)
     if edif:
         s=2; ia=Image.new('L',(W*s,H*s),0); ie=Image.new('L',(W*s,H*s),0); da,de=ImageDraw.Draw(ia),ImageDraw.Draw(ie)
         for k,(ag,anillos) in enumerate(pickle.load(open(f'{TR}/poli.pkl','rb'))):
@@ -92,9 +92,12 @@ def ciudad(v,Z,expo,sal,q=78,edif=True,s2=1):
         agua=np.asarray(ia.resize((W,H),Image.BOX),np.float32)/255; ed=np.asarray(ie.resize((W,H),Image.BOX),np.float32)/255
     luzsuelo=G(L,(7,7,0))*2.2
     base=(az*.55)[...,None]*np.array([.62,.50,1.05])*(1-.75*agua)[...,None]+np.array([.012,.008,.028])
-    base+=luzsuelo*(.10+.30*ed)[...,None]*(1-.85*agua)[...,None]
+    base+=luzsuelo*(.10+.30*ed)[...,None]*(1-.85*agua)[...,None]*(1-cerca)
+    if cerca: # de cerca se ve el suelo de las calles, encendido por sus farolas, entre tejados casi a oscuras
+        q=(Z/36)**.62; calle=G(1-ed,(.8*q,.8*q)); sl=G(L,(4.5*q,4.5*q,0))*1.5+G(L,(12*q,12*q,0))*2.2; sl=1-np.exp(-sl*.9); rg=np.random.default_rng(5); te=G(rg.random((H,W)).astype(np.float32),1.2); te=(te-te.mean())/te.std()
+        base+=cerca*sl*(.52*calle+.075*(1+.25*te)*ed)[...,None]*(1-.9*agua)[...,None]
     L=L*(1-.9*agua)[...,None]*(1-.45*ed)[...,None]
-    return acaba(L,W,H,base,sal,q,tuple((s*s2,k) for s,k in ((.55 if s2==1 else .42,.9),(1.6,.55),(5,.30),(18,.26),(60,.22))))
+    return acaba(L,W,H,base,sal,q,tuple((s*s2*max(1,Z/36)**.62,k) for s,k in ((.55 if s2==1 else .42,.9),(1.6,.55),(5,.30),(18,.26),(60,.22))))  # muy de cerca, cada farola es una luz redonda
 
 def baja13():  # el resto, solo donde la NASA ve luz
     c=np.load(f'{TR}/orbita-0.npy',mmap_mode='r'); h,w=c.shape[:2]
@@ -159,5 +162,5 @@ if __name__=='__main__':
     if not os.path.exists(f'{TR}/lamparas.npy'): baja(14,(-6.13,37.28,-5.82,37.50)); baja13(); reparte()
     for v in sys.argv[3:] or VI:
         cam=Cam(v); print(v,json.dumps({k:[round(float(a/b),4) for a,b in zip(cam.pon(*p),(cam.W,cam.H))] for k,p in {**CAP,'centro':SV}.items()}))
-        for n,Z in enumerate((36,19,10,5.3,2.8),1): ciudad(v,Z,1.25*(Z/36)**1.1,f'{SAL}/ciudad-{v}-{n}',edif=Z>9,q=78 if Z>20 else 74)  # VISTAS en assets/vela.js
+        for n,Z in enumerate((700,300,120,36,19,10,5.3,2.8),1): ciudad(v,Z,1.25*(Z/36)**(1.42 if Z>36 else 1.1),f'{SAL}/ciudad-{v}-{n}',edif=Z>9,q=52 if Z>100 else 78 if Z>20 else 74)  # VISTAS en assets/vela.js
         orbita(v,1.5 if v=='m' else 1.2)
