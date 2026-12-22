@@ -452,10 +452,12 @@
     function enlacesHerm(h, conMapa) {
       return [['Ver la ficha', L.herm(h)], conMapa && D.mapa.indexOf(h.c) >= 0 && h.r ? ['Verla en el mapa', L.calle(h.c, h.d)] : null];
     }
+    // «¿cuántos nazarenos (o costaleros) lleva?»: se contesta con la cifra de la ficha, si la tiene
+    const RE_CUANTOS = /\b(cuant[oa]s|numero de|cantidad de) (nazarenos|penitentes|cirios|personas|costaleros)\b/;
     function respHerm(h, intent, e) {
       const r = Resp(), c = nombreCiudad(h.c);
       const catedral = intent === 'carrera' && /\b(catedral|sicb|s i c b|estacion de penitencia)\b/.test((e && e.t) || '');
-      const req = ['recorrido', 'pasapor', 'historia', 'pasos', 'marchas', 'habito', 'oficial', 'agenda'].indexOf(intent) >= 0 || catedral;
+      const req = ['recorrido', 'pasapor', 'historia', 'pasos', 'marchas', 'habito', 'oficial', 'agenda'].indexOf(intent) >= 0 || catedral || (intent === 'sinDato' && RE_CUANTOS.test((e && e.t) || ''));
       if (req && !tengoCiudad(h.c)) return necesita(h.c);
       const CD = CIUDADES[h.c];
       ctx.herm = h.s; ctx.ciudad = h.c; ctx.intent = intent; ctx.pend = null;
@@ -502,6 +504,9 @@
         }
         case 'sinDato': {
           if (/\b(telefono|telefonos|movil|whatsapp|correo|email|e mail)\b/.test(e.t || '')) { P(r, 'El teléfono y el correo ' + cabecera(h, 'de') + ' no los tengo, cuñao.' + (h.w ? ' Lo que sí tengo es su web oficial, donde suelen venir:' : '')); A(r, [h.w ? [h.w.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), h.w] : null, ['Ver la ficha', L.herm(h)]]); break; }
+          const cq = (e.t || '').match(RE_CUANTOS), cu = cq && (CD.cu || {})[h.s];
+          if (cu && cq[2] === 'costaleros' && cu[1].length) { P(r, 'Los que llevan los pasos ' + cabecera(h, 'de') + ':'); LI(r, cu[1].map((x) => ({ x }))); A(r, [['Ver la ficha', L.herm(h)]]); break; }
+          if (cu && cq[2] !== 'costaleros' && cu[0]) { P(r, 'Del cortejo ' + cabecera(h, 'de') + ' tengo esto: ' + cu[0]); A(r, [['Ver la ficha', L.herm(h)]]); break; }
           P(r, 'Ese dato ' + cabecera(h, 'de') + ' no lo tengo, cuñao, y no me lo voy a inventar. Si lo sabes con su fuente, mándamelo y lo añadimos.');
           r.flojo = true; A(r, [['Ver la ficha', L.herm(h)], ['Sugerir', L.sugerir(e.raw || '', h)]]); break;
         }
