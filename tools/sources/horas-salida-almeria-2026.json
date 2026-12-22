@@ -1,8 +1,12 @@
 {
-  "nota": "Hora de salida de las cofradías de Almería de 2026 cuya primera celda de la rejilla no dice «Sale». Comprobado a mano el 9-dic-2026: La Coronación, p. 22, columna «Humildad y Paciencia», 18:00 «La Salle» (sale de La Salle desde 2021, según su ficha de la p. 16); el palio, «Gracia y Amparo», empieza a las 18:30 en la Rambla. El Cristo de la Escucha no trae horario en el programa (p. 37) y se queda sin hora.",
+  "nota": "Hora de salida de las cofradías de Almería de 2026 cuya primera celda de la rejilla no dice «Sale». Comprobado a mano el 9-dic-2026: La Coronación, p. 22, columna «Humildad y Paciencia», 18:00 «La Salle» (sale de La Salle desde 2021, según su ficha de la p. 16); el palio, «Gracia y Amparo», empieza a las 18:30 en la Rambla. El Cristo de la Escucha no trae horario en el programa (p. 37): su hora (05:00) es la de Turismo de Almería, del Ayuntamiento (22-dic-2026).",
   "fuente": "Programa «Pasión» de Canal Sur Radio, Semana Santa de Almería 2026 (ALMERIA 26.pdf)",
   "detalle": "rejilla de horarios: el primer paso sale de La Salle a las {h}",
   "horas": {
-    "la-coronacion-almeria": "18:00"
+    "la-coronacion-almeria": "18:00",
+    "cristo-de-la-escucha-almeria": "05:00"
+  },
+  "fuentes": {
+    "cristo-de-la-escucha-almeria": "https://www.turismodealmeria.org/paso/via-crucis-del-santisimo-cristo-del-escucha/"
   }
 }

@@ -1090,6 +1090,10 @@ function seccionVela(enPortada) {
 const VELA_HEAD = (bloquea) => cabezaVela(`${u('assets/vela.js')}?v=${HUELLA.vela}`, bloquea);
 // Próxima Semana Santa (botón de la portada fuera de temporada): cuenta atrás, fechas de cada jornada y qué tendrá cada capital.
 // Los recorridos del año se publican aquí y en el plano en cuanto cada agrupación o consejo dé a conocer sus itinerarios oficiales.
+// Lo ya aprobado por consejos y agrupaciones (orden, horarios comunes) mientras no hay itinerarios: site/data/semana-santa-2027.json.
+// Sus fuentes no salen en la página: van en la de fuentes de cada capital, como el resto (Pablo, 9-dic-2026).
+const APROBADO = (() => { const f = path.join(DIR, 'data', `semana-santa-${TEMPORADA.anio}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).capitales : {}; })();
+const fuenteAprobado = (s) => (APROBADO[s] ? `<ul class="oc-fuentes">${APROBADO[s].fuentes.map((x) => `<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(nombreWeb(x))}</a><span>lo aprobado para ${TEMPORADA.anio}</span></li>`).join('')}</ul>` : '');
 function pageProxima() {
   const A = TEMPORADA.anio, e = easter(A), f = (off, o = { weekday: 'long', day: 'numeric', month: 'long' }) => fmtDay(e + off * 864e5, o);
   const jornadas = SLOTS.map((s) => `<li><span>${esc(s.label)}</span><time datetime="${isoDay(e + s.off * 864e5)}">${esc(slotDate(s, A))}</time></li>`).join('');
@@ -1097,9 +1101,11 @@ function pageProxima() {
     const plano = tieneSedes(c.slug) && fs.existsSync(path.join(DIR, 'data', 'planos', c.slug + '.json'));
     return `<li class="oc-prox-cap" id="${c.slug}" style="--c:${c.color}"><h3><i aria-hidden="true"></i>${esc(c.nombre)}</h3><p>${cifraCap(c)}. Recorridos y horarios de ${A}: en cuanto se publiquen los itinerarios oficiales.</p><p class="oc-prox-links">${plano ? `<a class="oc-link" href="${u('en-la-calle/' + c.slug + '/')}">Sus hermandades en el plano${icon('arrow')}</a>` : ''}<a class="oc-link" href="${capHref(c)}">Su Semana Santa${icon('arrow')}</a></p></li>`;
   }).join('');
+  const aprobado = D.capitales.filter((c) => APROBADO[c.slug]).map((c) => `<section class="oc-prox-apr" style="--c:${c.color}" aria-labelledby="apr-${c.slug}"><h3 id="apr-${c.slug}"><i aria-hidden="true"></i>${esc(c.nombre)}</h3><dl>${APROBADO[c.slug].puntos.map(([d, t]) => `<div><dt>${esc(d)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl><p>${esc(APROBADO[c.slug].pendiente)}</p></section>`).join('');
   const body = `<div class="oc-proxima" data-proxima>
 ${seccionVela(false)}
 <section aria-labelledby="prox-jornadas"><h2 class="oc-h2" id="prox-jornadas">Las jornadas</h2><ol class="oc-prox-jornadas">${jornadas}</ol></section>
+${aprobado ? `<section aria-labelledby="prox-apr"><h2 class="oc-h2" id="prox-apr">Lo que ya se sabe</h2><div class="oc-prox-aprs">${aprobado}</div></section>` : ''}
 <section aria-labelledby="prox-caps"><h2 class="oc-h2" id="prox-caps">Qué tendrá cada capital</h2><ul class="oc-prox-caps">${caps}</ul></section>
 <p class="oc-note">Mientras tanto, las salidas extraordinarias anunciadas están en el plano de cada ciudad (portada) y en el <a href="${u('calendario/')}">calendario cofrade</a>.</p>
 </div>`;
@@ -1233,7 +1239,7 @@ const bandaPropia = (b, h) => !!h && ((b.slug && BANDA[b.slug] && BANDA[b.slug].
   || (norm(b.localidad) === norm(CAP[h.ciudad].nombre) && (' ' + norm(b.nombre) + ' ').includes(' ' + norm(h.nombre.replace(/^(La|El|Los|Las)\s+/i, '')) + ' ')));
 // Devuelve null si el resumen no esconde nada (entonces no hace falta «Ver todas las bandas»).
 function resumenAcomp(a, max, h) {
-  if (!a || nBandasAcomp(a) <= max) return null;
+  if (!a || !a.pasos.length || nBandasAcomp(a) <= max) return null; // sin guía del año no hay nada que resumir: salen las novedades enteras
   const cand = a.pasos.map((p, i) => ({ ...p, i, bandas: p.bandas.filter((b) => b.banda !== false) })).filter((p) => p.bandas.length);
   const cruz = (p) => /cruz de gu[ií]a|cortejo|escuadra/i.test(p.paso);
   const propio = (p) => p.bandas.some((b) => bandaPropia(b, h));
@@ -1258,6 +1264,8 @@ function acompHtml(a, max = Infinity, h = null) {
   };
   const tabla = (pasos) => '<dl class="oc-acomp">' + pasos.map((p) => '<div><dt>' + esc(p.paso) + '</dt><dd>' + p.bandas.map(bandaLi).join('<br>') + '</dd></div>').join('') + '</dl>';
   const nv = a.novedades2027 && a.novedades2027.pasos.length ? '<h3 class="oc-h3">Novedades para 2027</h3>' + tabla(a.novedades2027.pasos) : '';
+  // sin guía del año (Cádiz): el texto de música de la ficha y, debajo, lo anunciado para 2027
+  if (!a.pasos.length) return (h && h.musica ? `<div class="oc-prose">${para(h.musica)}</div>` : '') + nv;
   if (corta) return '<h3 class="oc-h3">Acompañamiento en ' + a.anio + '</h3>' + tabla(a.pasos);
   return '<h3 class="oc-h3">Acompañamiento en ' + a.anio + '</h3>' + tabla(a.pasos) + nv;
 }
@@ -2184,7 +2192,7 @@ ${buscaFuentes()}
 <p class="oc-note"><a href="${u('acerca/#fichas')}">Cómo se eligen las fuentes</a></p>`, path: ruta, crumbs: [['Portada', u()], ['Fuentes y metodología', u('acerca/')], [miga, '']] }));
   for (const c of D.capitales) {
     const F0 = FUENTES_FICHAS.capitales.get(c.slug); if (!F0) continue;
-    const F = { ...F0, capital: (F0.capital || '') + (FUENTE_CALLE.get(c.slug) || '') };
+    const F = { ...F0, capital: (F0.capital || '') + (FUENTE_CALLE.get(c.slug) || '') + fuenteAprobado(c.slug) };
     const dias = byDay(F.hermandades);
     pagF({ ruta: `acerca/fuentes/${c.slug}/`, titulo: 'Fuentes de la Semana Santa de ' + c.nombre, miga: c.nombre,
       desc: `De dónde sale cada dato de la Semana Santa de ${c.nombre} y de sus hermandades en ${BRAND}, con el enlace a cada fuente.`,
@@ -3207,7 +3215,7 @@ async function paqueteApp() {
       historia: h.historia, historiaWiki: F.historiaWiki,
       pasos: conPasos ? h.pasos.map((p) => ({ nombre: p.nombre, texto: p.texto })) : undefined, paso: conPasos ? undefined : h.paso, cortejo: conPasos ? h.cortejo : undefined, pasosWiki: F.pasosWiki,
       // el acompañamiento del año, tal cual; sin él, el texto de música de la ficha (nunca la música oficial de Almería, que no tiene fuente)
-      acompanamiento: h.acompanamiento || undefined, musica: h.acompanamiento ? undefined : h.musica,
+      acompanamiento: h.acompanamiento || undefined, musica: h.acompanamiento && h.acompanamiento.pasos.length ? undefined : h.musica,
       // las fichas de banda enlazadas, con la misma regla que la web (pageHerm, datosMenu, datosCunao): solo sin acompañamiento. Con
       // él, la web no las enseña, y en 3 venían de unir por nombre sin localidad (tools/build-data.js): una banda de Jaén en El Cautivo
       // y La Esperanza de Huelva, y la de Arahal en El Nazareno de Huelva (auditoría de la ronda 1, 30-nov)

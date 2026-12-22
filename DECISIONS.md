@@ -1,5 +1,17 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · Contenido: bandas de Jaén, cambios de banda y lo aprobado para 2027, titulares y autores, y el Cristo de la Escucha en el plano (encargo de Pablo del 21-dic: «continuar con la mejora del contenido y ampliación»)
+- **Jaén, bandas de 21 cofradías** (`tools/sources/jaen-musica.json`): guía oficial del Ayuntamiento de 2025, la última que he podido leer. Las fichas dicen el año (`anio_lista`). Los PDF de 2026 de Canal Sur dan 404 desde la nube.
+- **Cambios de banda para 2027:** unos 25, en Sevilla, Jaén, Granada, Cádiz, Almería, Córdoba y Málaga (`acompanamientos-noticias.json`, `malaga-musical.json`), cada uno con su noticia. En Cádiz, sin guía por año, la ficha enseña el texto de música que ya tenía y el cambio de 2027.
+- **Bandas sin enlazar:** 22 de Córdoba y Almería que la guía nombra sin pueblo llevan ahora a su ficha. Santa María del Alcor (El Viso) se une en una sola, con redirección.
+- **«Lo que ya se sabe» en Próxima Semana Santa** (`site/data/semana-santa-2027.json`): Sevilla, Málaga y Córdoba. Las fuentes salen solo en el apartado de fuentes. El bloque de cada capital se quita cuando salgan sus itinerarios. El Martes Santo de Córdoba no se detalla porque las fuentes no coinciden en el orden. Cádiz no está: el Consejo publicó los horarios el 21-dic y los anuló el mismo día por erratas.
+- **Itinerarios de 2027:** a 22-dic no hay ninguno oficial en ninguna capital. Se sigue enseñando el de 2026.
+- **Titulares y autores:** unas 20 fichas corregidas (`fichas-correcciones.json`), con el campo nuevo `titulares_autor`, que también suma la obra al imaginero. Ya no queda ninguna ficha sin titulares ni sin hora.
+- **Cristo de la Escucha (Almería):** recorrido de 1.575 m y salida a las 5:00, de Turismo de Almería, dibujado sobre calles de OpenStreetMap.
+- **Sigue sin fuente válida:** los recorridos de Medinaceli (Martiricos), Dolores de Churriana (solo prensa) y la Unidad (Almería), y el autor de 17 titulares menores.
+- **Fotos:** no se añade ninguna. Las que faltan en Sevilla ya se miraron en Commons y las descartadas están en `fotos-retiradas.json`.
+- **Comprobado:** compilación (12.174 páginas) y todas las comprobaciones de `tools/red-seguridad.sh`, con la prueba de humo, sin fallos. La prueba J25 de erCuñao se adapta porque Jaén ya tiene bandas.
+
 ## 2026-12-09 · Las fuentes, solo en su apartado (regla de Pablo: «en la app ni página deben aparecer de dónde vienen las fuentes, solo en su apartado específico»)
 - **Fuera de las fichas:** el enlace de la fuente de cada banda del acompañamiento y el «fuente» de «Otras salidas». Estas fuentes pasan a «Fuentes de esta ficha» (porUrl, con las etiquetas «bandas» y «otras salidas»), así que no se pierde ninguna.
 - **Fuera de la agenda:** la línea «Fuente: medio», en la portada y en /calendario/. En el .ics, «Fuente: medio url» pasa a «Más información: url».

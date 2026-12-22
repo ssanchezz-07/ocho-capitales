@@ -39,6 +39,305 @@
       "fuente": "https://www.elpespunte.es/articulo/cofrade/agrupacion-musical-gilena-da-salto-capital-acompanara-jesus-medinaceli-malaga/20261022100632157649.html",
       "medio": "El Pespunte",
       "fecha": "2026-10-22"
+    },
+    {
+      "slug": "la-buena-muerte-jaen",
+      "anio": 2027,
+      "paso": "Cristo de la Buena Muerte",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Rosario",
+        "localidad": "Linares",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://pasionenjaen.com/la-banda-del-rosario-de-linares-acompanara-al-cristo-de-la-buena-muerte-el-proximo-miercoles-santo/",
+      "medio": "Pasión en Jaén",
+      "fecha": "2026-11-26"
+    },
+    {
+      "slug": "la-buena-muerte-jaen",
+      "anio": 2027,
+      "paso": "Cristo Descendido",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Monte Calvario",
+        "localidad": "Martos",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://pasionenjaen.com/la-banda-del-rosario-de-linares-acompanara-al-cristo-de-la-buena-muerte-el-proximo-miercoles-santo/",
+      "medio": "Pasión en Jaén",
+      "fecha": "2026-11-26"
+    },
+    {
+      "slug": "la-clemencia-jaen",
+      "anio": 2027,
+      "paso": "Cristo de la Clemencia",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores María Santísima de la Victoria",
+        "localidad": "Granada",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://pasionenjaen.com/cambio-en-el-acompanamiento-musical-del-cristo-de-la-clemencia/",
+      "medio": "Pasión en Jaén",
+      "fecha": "2026-06-18"
+    },
+    {
+      "slug": "santa-cena-jaen",
+      "anio": 2027,
+      "paso": "Palio",
+      "banda": {
+        "nombre": "Banda de Música de Estepa",
+        "localidad": "Estepa",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://pasionenjaen.com/la-santa-cena-apuesta-por-la-banda-de-musica-de-estepa-para-los-proximos-tres-anos/",
+      "medio": "Pasión en Jaén",
+      "fecha": "2026-06-14"
+    },
+    {
+      "slug": "caridad-y-salud-jaen",
+      "anio": 2027,
+      "paso": "Misterio",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Monte Calvario",
+        "localidad": "Martos",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://pasionenjaen.com/la-banda-monte-calvario-de-martos-acompanara-al-senor-de-la-caridad-en-2027/",
+      "medio": "Pasión en Jaén",
+      "fecha": "2026-04-19"
+    },
+    {
+      "slug": "jesus-despojado-sevilla",
+      "anio": 2027,
+      "paso": "Paso de Palio",
+      "banda": {
+        "nombre": "Banda de Música Julián Cerdán",
+        "localidad": "Sanlúcar de Barrameda",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/estos-son-los-nueve-cambios-musicales-para-la-semana-santa-de-sevilla-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-10-30"
+    },
+    {
+      "slug": "la-esperanza-de-triana-sevilla",
+      "anio": 2027,
+      "paso": "Paso de Palio",
+      "banda": {
+        "nombre": "Banda de Música Santa Ana",
+        "localidad": "Dos Hermanas",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/estos-son-los-nueve-cambios-musicales-para-la-semana-santa-de-sevilla-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-10-30"
+    },
+    {
+      "slug": "la-trinidad-sevilla",
+      "anio": 2027,
+      "paso": "Paso Alegórico",
+      "banda": {
+        "nombre": "Agrupación Musical Virgen de los Reyes",
+        "localidad": "Sevilla",
+        "tipo": "Agrupación musical"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/estos-son-los-nueve-cambios-musicales-para-la-semana-santa-de-sevilla-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-10-30"
+    },
+    {
+      "slug": "san-esteban-sevilla",
+      "anio": 2027,
+      "paso": "Paso de Palio",
+      "banda": {
+        "nombre": "Banda de Música Santa Ana",
+        "localidad": "Dos Hermanas",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/estos-son-los-nueve-cambios-musicales-para-la-semana-santa-de-sevilla-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-10-30"
+    },
+    {
+      "slug": "el-carmen-doloroso-sevilla",
+      "anio": 2027,
+      "paso": "Paso de Misterio",
+      "banda": {
+        "nombre": "Agrupación Musical Virgen de los Reyes",
+        "localidad": "Sevilla",
+        "tipo": "Agrupación musical"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/estos-son-los-nueve-cambios-musicales-para-la-semana-santa-de-sevilla-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-10-30"
+    },
+    {
+      "slug": "el-cerro-sevilla",
+      "anio": 2027,
+      "paso": "Paso del Nazareno",
+      "banda": {
+        "nombre": "Agrupación Musical Santa María Magdalena",
+        "localidad": "Arahal",
+        "tipo": "Agrupación musical"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/estos-son-los-nueve-cambios-musicales-para-la-semana-santa-de-sevilla-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-10-30"
+    },
+    {
+      "slug": "padre-pio-sevilla",
+      "anio": 2027,
+      "paso": "Paso de Palio",
+      "banda": {
+        "nombre": "Banda Municipal de Música de Gerena",
+        "localidad": "Gerena",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/estos-son-los-nueve-cambios-musicales-para-la-semana-santa-de-sevilla-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-10-30"
+    },
+    {
+      "slug": "siete-palabras-sevilla",
+      "anio": 2027,
+      "paso": "Paso de Misterio",
+      "banda": {
+        "nombre": "Banda Municipal de Música Villa de Guillena",
+        "localidad": "Guillena",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/estos-son-los-nueve-cambios-musicales-para-la-semana-santa-de-sevilla-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-10-30"
+    },
+    {
+      "slug": "los-estudiantes-sevilla",
+      "anio": 2027,
+      "paso": "Paso de Palio",
+      "banda": {
+        "nombre": "Banda de Música María Santísima de la Victoria – Las Cigarreras",
+        "localidad": "Sevilla",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.101tv.es/sevilla-semana-santa/la-banda-de-musica-de-las-cigarreras-acompanara-a-la-virgen-de-la-angustia-el-martes-santo-de-2027/",
+      "medio": "101TV Sevilla",
+      "fecha": "2026-12-04"
+    },
+    {
+      "slug": "la-concha-granada",
+      "anio": 2027,
+      "paso": "Señor",
+      "banda": {
+        "nombre": "Agrupación Musical Dulce Nombre de Jesús",
+        "localidad": "Granada",
+        "tipo": "Agrupación musical"
+      },
+      "fuente": "https://www.ahoragranada.com/noticias/dulce-nombre-acompanara-a-el-manuel-de-la-concha-el-jueves-santo-tras-rescindir-con-el-nazareno-de-motril/",
+      "medio": "Ahora Granada",
+      "fecha": "2026-11-16"
+    },
+    {
+      "slug": "el-despojado-cadiz",
+      "anio": 2027,
+      "paso": "Misterio",
+      "banda": {
+        "nombre": "Agrupación Musical Polillas",
+        "localidad": "Cádiz",
+        "tipo": "Agrupación musical"
+      },
+      "fuente": "https://cofradiastv.com/despojado-cadiz-polillas-2027",
+      "medio": "Cofradías TV",
+      "fecha": "2026-09-08"
+    },
+    {
+      "slug": "ecce-homo-cadiz",
+      "anio": 2027,
+      "paso": "Cristo",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Cristo de la Elevación",
+        "localidad": "Campo de Criptana",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://www.mundocofrade.es/articulo/actualidad/nuevos-sones-musicales-corporaciones-penitenciales-mas-anejas-semana-santa-cadiz-martes-santo/20261124102601008759.html",
+      "medio": "Mundo Cofrade",
+      "fecha": "2026-11-24"
+    },
+    {
+      "slug": "santo-entierro-cadiz",
+      "anio": 2027,
+      "paso": "Palio",
+      "banda": {
+        "nombre": "Banda de Música Nuestro Padre Jesús Nazareno",
+        "localidad": "San Fernando",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.mundocofrade.es/articulo/actualidad/hermandad-soledad-cadiz-cierra-tambien-acompanamiento-musical-dolorosa-2027/20261218114107008973.html",
+      "medio": "Mundo Cofrade",
+      "fecha": "2026-12-18"
+    },
+    {
+      "slug": "el-calvario-cristo-del-mar-almeria",
+      "anio": 2027,
+      "paso": "Cristo",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Santa Cruz",
+        "localidad": "Almería",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://www.lavozdealmeria.com/vivir/el-contador-cofrade/603674/santa-cruz-prepara-semana-santa-almeriense-ultimos-anos.html",
+      "medio": "La Voz de Almería",
+      "fecha": "2026-07-17"
+    },
+    {
+      "slug": "la-estrella-almeria",
+      "anio": 2027,
+      "paso": "Nuestro Padre Jesús de las Penas",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Santa Cruz",
+        "localidad": "Almería",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://www.lavozdealmeria.com/vivir/el-contador-cofrade/603674/santa-cruz-prepara-semana-santa-almeriense-ultimos-anos.html",
+      "medio": "La Voz de Almería",
+      "fecha": "2026-07-17"
+    },
+    {
+      "slug": "la-agonia-cordoba",
+      "anio": 2027,
+      "paso": "Misterio (parte del recorrido)",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Sayones",
+        "localidad": "Pozoblanco",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://www.gentedepaz.es/la-agonia-contara-con-cuatro-bandas-el-proximo-martes-santo",
+      "medio": "Gente de Paz",
+      "fecha": "2026-10-07"
+    },
+    {
+      "slug": "la-agonia-cordoba",
+      "anio": 2027,
+      "paso": "Palio (parte del recorrido)",
+      "banda": {
+        "nombre": "Banda Municipal de Música Santa Cecilia",
+        "localidad": "Arjonilla",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.gentedepaz.es/la-agonia-contara-con-cuatro-bandas-el-proximo-martes-santo",
+      "medio": "Gente de Paz",
+      "fecha": "2026-10-07"
+    },
+    {
+      "slug": "penas-de-santiago-cordoba",
+      "anio": 2027,
+      "paso": "Palio",
+      "banda": {
+        "nombre": "Banda de Música de la Soledad",
+        "localidad": "Cantillana",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://eldiariocofrade.org/uncategorized/la-soledad-de-cantillana-pondra-sus-sones-a-maria-santisima-de-la-concepcion-en-la-semana-santa-de-2027/",
+      "medio": "El Diario Cofrade",
+      "fecha": "2026-11-02"
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+ "_leeme": "Lo ya aprobado para la Semana Santa del año indicado, por capital, antes de que haya itinerarios. Sale en /proxima-semana-santa/ y sus fuentes, solo en «Fuentes de la Semana Santa de …». Al publicarse los itinerarios oficiales de una capital, se quita su bloque. Cádiz no está: el Consejo publicó el 21-dic los horarios de 2027 y los anuló el mismo día por erratas.",
+ "anio": 2027,
+ "revisado": "2026-12-22",
+ "capitales": {
+  "sevilla": {
+   "puntos": [
+    ["Domingo de Ramos", "Jesús Despojado pasa a ir delante de la Sagrada Cena. Orden: la Borriquita, Jesús Despojado, la Cena, la Hiniesta, la Paz, San Roque, la Estrella, la Amargura y el Amor."],
+    ["Lunes Santo", "La jornada se adelanta veinte minutos. San Pablo sale a las 10:55 y llega a la Campana a las 16:05."],
+    ["Miércoles Santo", "Orden: el Carmen, la Sed, San Bernardo, el Buen Fin, la Lanzada, las Siete Palabras, el Cristo de Burgos, el Baratillo y los Panaderos."],
+    ["Jueves Santo", "Orden: los Negritos, la Exaltación, las Cigarreras, Montesión, la Quinta Angustia, el Valle y Pasión."],
+    ["Madrugá y Viernes Santo", "Mantienen el orden de 2026."],
+    ["Sábado Santo", "El Santo Entierro estrena recorrido: va a la Campana por Alfonso XII, Santa Vicenta María, Teniente Borges y la plaza del Duque, y vuelve por el Postigo del Aceite, Arfe y la Puerta del Arenal."]
+   ],
+   "pendiente": "Falta por decidir el orden del Martes Santo.",
+   "fuentes": ["https://www.artesacro.org/Noticia/Ver/169756/ultima-hora-aprobado-orden-paso-carrera-oficial-miercoles-santo-jueves", "https://www.101tv.es/sevilla-semana-santa/asi-sera-la-semana-santa-de-sevilla-de-2027-a-cien-dias-del-domingo-de-ramos/"]
+  },
+  "malaga": {
+   "puntos": [
+    ["Domingo de Ramos", "La tarde empieza 45 minutos antes que en 2026. El Huerto pasa al segundo lugar de la tarde, y la Salud y Humildad y Paciencia se cambian el puesto. El Prendimiento entra en la tribuna oficial 55 minutos antes."],
+    ["Demás jornadas", "En la mayoría, solo se ajustan los tiempos de paso."]
+   ],
+   "pendiente": "Los horarios comunes están aprobados por la Agrupación, a falta del visto bueno de las autoridades y del itinerario de cada cofradía.",
+   "fuentes": ["https://agrupaciondecofradias.com/horarios-comunes-semana-santa-malaga-2027/"]
+  },
+  "cordoba": {
+   "puntos": [
+    ["Domingo de Ramos", "Orden: la Entrada Triunfal, las Penas, la Vera-Cruz, el Rescatado, la Esperanza, el Amor y el Huerto."],
+    ["Lunes Santo", "La Estrella y la Presentación al Pueblo se cambian el puesto. La Sentencia cambia su recorrido de ida y de vuelta."],
+    ["Martes Santo", "El Císter (la Sangre) y el Buen Suceso llegan por la calle Doctor Fleming, en lugar de la Cruz del Rastro."],
+    ["Madrugada del Viernes Santo", "El Nazareno hace su estación de penitencia en la Mezquita-Catedral."]
+   ],
+   "pendiente": "Faltan los horarios e itinerarios de cada cofradía.",
+   "fuentes": ["https://procesionesdecordoba.com/la-agrupacion-de-cofradias-define-la-semana-santa-de-cordoba-las-modificaciones-por-jornadas-para-el-2027/"]
+  }
+ }
+}

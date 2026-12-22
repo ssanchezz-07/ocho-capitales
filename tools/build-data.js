@@ -317,7 +317,7 @@ const MNEWS = fs.existsSync(MN_FILE) ? JSON.parse(fs.readFileSync(MN_FILE, 'utf8
     for (const c of MM.lista2026) {
       const h = c.slug && HB.get(c.slug); if (!h) continue;
       h.acompanamiento = { anio: MM.anio_lista, fuente: MM.url_lista, medio, pasos: toPasos(c.pasos) };
-      for (const p of c.pasos) for (const b of p.bandas) addBand(b, h, p.paso, 2026, MM.url_lista);
+      for (const p of c.pasos) for (const b of p.bandas) addBand(b, h, p.paso, MM.anio_lista, MM.url_lista);
     }
     for (const c of MM.novedades2027) {
       const h = c.slug && HB.get(c.slug); if (!h) continue;
@@ -327,13 +327,15 @@ const MNEWS = fs.existsSync(MN_FILE) ? JSON.parse(fs.readFileSync(MN_FILE, 'utf8
     }
   }
   const MM = MMAL || { anio_lista: 2026, url_lista: '', url_novedades: '' };
+  const fechaLarga = (f) => { const [a, m, d] = f.split('-').map(Number); return d + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1] + ' de ' + a; };
   for (const n of MNEWS.items) {
     const h = HB.get(n.slug); if (!h) continue;
-    h.acompanamiento = h.acompanamiento || { anio: MM.anio_lista, fuente: MM.url_lista, pasos: [] };
-    const ent = { paso: n.paso, bandas: [{ nombre: n.banda.nombre, localidad: n.banda.localidad, nota: 'Anunciado ' + n.fecha, novedad: n.anio > 2026, banda: true, fuente: n.fuente, medio: n.medio }] };
+    // sin guía de su capital, la lista del año va vacía y sin fuente (la de Málaga Musical solo vale para Málaga)
+    const deMalaga = h.ciudad === 'malaga';
+    h.acompanamiento = h.acompanamiento || { anio: MM.anio_lista, fuente: deMalaga ? MM.url_lista : '', pasos: [] };
+    const ent = { paso: n.paso, bandas: [{ nombre: n.banda.nombre, localidad: n.banda.localidad, nota: 'anunciado el ' + fechaLarga(n.fecha), novedad: n.anio > 2026, banda: true, fuente: n.fuente, medio: n.medio }] };
     if (n.anio <= 2026) h.acompanamiento.pasos.push(ent);
-    else (h.acompanamiento.novedades2027 = h.acompanamiento.novedades2027 || { fuente: MM.url_novedades, pasos: [] }).pasos.push(ent);
-    if (false) h.acompanamiento.novedades2027.pasos.push({ paso: n.paso, bandas: [{ nombre: n.banda.nombre, localidad: n.banda.localidad, nota: 'Anunciado ' + n.fecha, novedad: true, banda: true, fuente: n.fuente, medio: n.medio }] });
+    else (h.acompanamiento.novedades2027 = h.acompanamiento.novedades2027 || { fuente: deMalaga ? MM.url_novedades : n.fuente, pasos: [] }).pasos.push(ent);
     addBand({ ...n.banda, es_banda: true }, h, n.paso, n.anio, n.fuente);
   }
 }
@@ -443,8 +445,11 @@ for (const h of hermandades) {
 // enlazar el acompañamiento de cada hermandad con la ficha de cada banda
 const bandKey = new Map(bandOut.map((b) => [(b.nombre + '|' + b.localidad).toLowerCase(), b.slug]));
 for (const [k, sl] of ALIAS_CLAVE) if (!bandKey.has(k)) bandKey.set(k, sl);
+// La guía la nombra sin pueblo y su ficha se fundió arriba con la homónima que sí lo tiene (22-dic): se enlaza con la que queda; por el
+// nombre suelto, solo si no hay otra banda que se llame igual en otro sitio.
+const slugSinPueblo = (nombre) => { const n = nombre.toLowerCase(), igual = bandOut.filter((b) => b.nombre.toLowerCase() === n); return slugDeClave(n + '|') || ALIAS_BANDA.get(n) || (igual.length === 1 ? igual[0].slug : ''); };
 for (const h of hermandades) if (h.acompanamiento) {
-  const link = (pasos) => pasos.forEach((p) => p.bandas.forEach((b) => { if (b.banda) b.slug = bandKey.get((b.nombre + '|' + b.localidad).toLowerCase()) || ''; }));
+  const link = (pasos) => pasos.forEach((p) => p.bandas.forEach((b) => { if (b.banda) b.slug = bandKey.get((b.nombre + '|' + b.localidad).toLowerCase()) || (b.localidad ? '' : slugSinPueblo(b.nombre)); }));
   link(h.acompanamiento.pasos); if (h.acompanamiento.novedades2027) link(h.acompanamiento.novedades2027.pasos);
   const sl = new Set(h.bandas_slugs || []), nm = new Set(h.bandas || []);
   for (const p of h.acompanamiento.pasos) for (const b of p.bandas) if (b.slug) { sl.add(b.slug); nm.add(b.nombre); }
@@ -526,7 +531,7 @@ for (const nf of fs.readdirSync(path.join(__dirname, 'sources')).filter((x) => /
   const HS = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', nf), 'utf8'));
   for (const h of hermandades) {
     const t = HS.horas[h.slug]; if (!t || h.hora) continue;
-    h.hora = t; h.hora_fuente = `${HS.fuente} (${(HS.detalle || 'tabla de horarios: salida de la cruz de guía, {h}').replace('{h}', t)})`;
+    h.hora = t; h.hora_fuente = (HS.fuentes || {})[h.slug] || `${HS.fuente} (${(HS.detalle || 'tabla de horarios: salida de la cruz de guía, {h}').replace('{h}', t)})`;
   }
 }
 // En las vísperas el orden de paso sigue la hora de salida publicada.
@@ -559,9 +564,24 @@ for (const f of ['marchas-hermandades-wikipedia.json', 'marchas-malaga.json']) {
   const FC = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).fichas : {};
   for (const [slug, campos] of Object.entries(FC)) {
     const h = hermandades.find((x) => x.slug === slug); if (!h) { console.warn('Corrección de una ficha que no está:', slug); continue; }
-    for (const [campo, c] of Object.entries(campos)) {
+    for (const [campo, c] of Object.entries(campos).sort(([a], [b]) => (a === 'titulares_autor') - (b === 'titulares_autor'))) { // los autores, al final: con los nombres ya puestos
       // el nombre nuevo también en las obras de su imaginero (el índice de imagineros se arma antes, con el nombre original)
       if (campo === 'titulares_renombrar') { for (const [viejo, n] of Object.entries(c)) { const t = h.titulares.find((x) => x.nombre === viejo); if (t) { t.nombre = n.nombre; t.nombre_fuente = n.fuente; } for (const im of imgOut) for (const o of im.obras || []) if (o.hermandad_slug === slug && o.titular === viejo) o.titular = n.nombre; } continue; }
+      // autor de un titular que la ficha no traía (22-dic): también entra en las obras de su imaginero, con ficha nueva si no la tenía
+      if (campo === 'titulares_autor') {
+        for (const [nombre, x] of Object.entries(c)) {
+          const t = h.titulares.find((y) => y.nombre === nombre); if (!t) { console.warn('titulares_autor: no está', slug, nombre); continue; }
+          if (t.autor) continue;
+          t.autor = x.autor; t.imaginero = x.imaginero || ''; t.atrib = !!x.atrib; t.autor_fuente = x.fuente;
+          if (!t.imaginero) continue;
+          let im = imgOut.find((y) => y.nombre === t.imaginero);
+          if (!im) { im = { slug: slugify(t.imaginero), nombre: t.imaginero, vida: '', escuela: '', bio: '', ciudades: [], obras: [] }; imgOut.push(im); }
+          if (!im.ciudades.includes(h.ciudad)) im.ciudades.push(h.ciudad);
+          im.obras.push({ titular: t.nombre, hermandad: h.nombre, hermandad_slug: slug, ciudad: h.ciudad, detalle: t.autor, atrib: t.atrib });
+        }
+        imgOut.sort((x, y) => y.obras.length - x.obras.length || x.nombre.localeCompare(y.nombre, 'es'));
+        continue;
+      }
       if (campo === 'titulares') { if (!h.titulares.length) { h.titulares = c.valor.map((n) => ({ nombre: n, autor: '', imaginero: '', atrib: false, nombre_fuente: c.fuente })); } continue; }
       h[campo] = c.valor;
       if (c.fuente && campo !== 'fuente_url') (h.relleno_fuentes = h.relleno_fuentes || {})[campo] = c.fuente;

@@ -2096,6 +2096,72 @@
      ]
     }
    ]
+  },
+  {
+   "blog": "Dolores de Churriana",
+   "slug": "dolores-de-churriana-malaga",
+   "dia": "",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Virgen del Rocío",
+       "localidad": "Málaga",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true,
+       "localidad_inferida": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "Gitanos",
+   "slug": "gitanos-malaga",
+   "dia": "",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Rosario",
+       "localidad": "Arriate",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true,
+       "localidad_inferida": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "Nueva Esperanza",
+   "slug": "nueva-esperanza-malaga",
+   "dia": "",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Virgen de Gracia",
+       "localidad": "Archidona",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true,
+       "localidad_inferida": false
+      }
+     ]
+    }
+   ]
   }
  ]
 }

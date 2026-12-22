@@ -1,0 +1,783 @@
+{
+ "generado": "2026-12-22",
+ "ciudad": "jaen",
+ "fuente": "Guía oficial de la Semana Santa de Jaén 2025 (Agrupación de Cofradías y Ayuntamiento)",
+ "anio_lista": 2025,
+ "url_lista": "https://www.aytojaen.es/portal/RecursosWeb/DOCUMENTOS/1/0_34088_1.pdf",
+ "url_novedades": "",
+ "lista2026": [
+  {
+   "blog": "la-borriquilla",
+   "slug": "la-borriquilla-jaen",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Cristo de Gracia",
+       "localidad": "Córdoba",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Cultural Musical Lázaro Rueda",
+       "localidad": "Los Villares",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "santa-cena",
+   "slug": "santa-cena-jaen",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Jesús Despojado",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música de Santa María del Alcor",
+       "localidad": "El Viso del Alcor",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-estrella",
+   "slug": "la-estrella-jaen",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Nuestro Padre Jesús de la Piedad «La Estrella»",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical Pedro Morales",
+       "localidad": "Lopera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-huerto-vera-cruz",
+   "slug": "el-huerto-vera-cruz-jaen",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora de la Asunción",
+       "localidad": "Jódar",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora de la Amargura de la Sociedad Filarmónica de Jaén",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "caridad-y-salud",
+   "slug": "caridad-y-salud-jaen",
+   "dia": "Lunes Santo",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores de Nuestro Padre Jesús del Gran Poder",
+       "localidad": "Granada",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-amargura",
+   "slug": "la-amargura-jaen",
+   "dia": "Lunes Santo",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Jesús Despojado",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora de la Amargura de la Sociedad Filarmónica de Jaén",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "los-estudiantes",
+   "slug": "los-estudiantes-jaen",
+   "dia": "Lunes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Cristo de la Expiración",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical Pedro Morales",
+       "localidad": "Lopera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "divino-maestro-lavatorio",
+   "slug": "divino-maestro-lavatorio-jaen",
+   "dia": "Martes Santo",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Santísimo Cristo de la Salud",
+       "localidad": "Alcalá la Real",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical Blanco Nájera",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-clemencia",
+   "slug": "la-clemencia-jaen",
+   "dia": "Martes Santo",
+   "pasos": [
+    {
+     "paso": "Jesús de la Caída",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Nuestro Padre Jesús de la Piedad «La Estrella»",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Cristo de la Clemencia",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Fe y Consuelo de Martos",
+       "localidad": "Martos",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical Pedro Morales",
+       "localidad": "Lopera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-silencio",
+   "slug": "el-silencio-jaen",
+   "dia": "Martes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "En silencio",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-cautivo",
+   "slug": "el-cautivo-jaen",
+   "dia": "Miércoles Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Cristo de la Expiración",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Cultural Musical Lázaro Rueda",
+       "localidad": "Los Villares",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-perdon",
+   "slug": "el-perdon-jaen",
+   "dia": "Miércoles Santo",
+   "pasos": [
+    {
+     "paso": "Cristo del Amor",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Cristo de Gracia",
+       "localidad": "Córdoba",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Jesús del Perdón",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Maestro Valero de Aguilar",
+       "localidad": "Aguilar de la Frontera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora de Los Dolores",
+       "localidad": "Granada",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-buena-muerte",
+   "slug": "la-buena-muerte-jaen",
+   "dia": "Miércoles Santo",
+   "pasos": [
+    {
+     "paso": "Cristo de la Buena Muerte",
+     "bandas": [
+      {
+       "nombre": "Banda de Guerra de la Legión",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    },
+    {
+     "paso": "Cristo Descendido",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Rosario",
+       "localidad": "Linares",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical Pedro Morales",
+       "localidad": "Lopera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-lanzada",
+   "slug": "la-lanzada-jaen",
+   "dia": "Jueves Santo",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores María Santísima del Amor",
+       "localidad": "Úbeda",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-vera-cruz-los-civiles",
+   "slug": "la-vera-cruz-los-civiles-jaen",
+   "dia": "Jueves Santo",
+   "pasos": [
+    {
+     "paso": "Jesús Preso",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical El Carpio",
+       "localidad": "El Carpio",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Cristo de la Vera Cruz",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Santísimo Cristo a la Columna «El Amarrado»",
+       "localidad": "Ávila",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Miguel Ángel Colmenero",
+       "localidad": "Jamilena",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-expiracion",
+   "slug": "la-expiracion-jaen",
+   "dia": "Jueves Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Cristo de la Expiración",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical Pedro Morales",
+       "localidad": "Lopera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-gran-poder",
+   "slug": "el-gran-poder-jaen",
+   "dia": "Jueves Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Nuestro Padre Jesús de la Piedad «La Estrella»",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "nuestro-padre-jesus-el-abuelo",
+   "slug": "nuestro-padre-jesus-el-abuelo-jaen",
+   "dia": "Madrugada",
+   "pasos": [
+    {
+     "paso": "Verónica",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical y Cultural Maestro Miguel",
+       "localidad": "Villargordo",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Nazareno",
+     "bandas": [
+      {
+       "nombre": "Banda Sinfónica Ciudad de Jaén",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      },
+      {
+       "nombre": "Banda Municipal de Música de Jaén",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical de Pitres",
+       "localidad": "Pitres",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-santo-sepulcro",
+   "slug": "el-santo-sepulcro-jaen",
+   "dia": "Viernes Santo",
+   "pasos": [
+    {
+     "paso": "Calvario",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Carmen de Almería",
+       "localidad": "Almería",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Santo Sepulcro",
+     "bandas": [
+      {
+       "nombre": "En silencio",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical Pedro Morales",
+       "localidad": "Lopera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-soledad",
+   "slug": "la-soledad-jaen",
+   "dia": "Viernes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo Yacente",
+     "bandas": [
+      {
+       "nombre": "Coral Villa de Mengíbar",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Coral Ciudad de Granada",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-resucitado",
+   "slug": "el-resucitado-jaen",
+   "dia": "Domingo de Resurrección",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Nuestro Padre Jesús de la Piedad «La Estrella»",
+       "localidad": "Jaén",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda Municipal de Música Santa Cecilia",
+       "localidad": "Arjonilla",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "novedades2027": []
+}

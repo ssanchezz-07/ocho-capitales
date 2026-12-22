@@ -429,6 +429,13 @@
    "nombre_oficial": "Banda de Música de Churriana",
    "fuente": "https://www.youtube.com/channel/UC1fVCu3ZuWJBcCaHX1aiIkg",
    "nota": "«Perfil Oficial de la Banda de Música de Churriana (Málaga). Fundada en 1982»; también se la conoce como Asociación Musical San Isidro Labrador."
+  },
+  {
+   "nombre": "Banda de Música de Santa María del Alcor",
+   "localidad": "Sevilla",
+   "localidad_buena": "El Viso del Alcor",
+   "fuente": "https://www.aytojaen.es/portal/RecursosWeb/DOCUMENTOS/1/0_34088_1.pdf",
+   "nota": "La guía oficial de Jaén la da en El Viso del Alcor (Sevilla), que es su pueblo; «Sevilla» era la provincia."
   }
  ]
 }

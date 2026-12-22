@@ -98,6 +98,14 @@
 .oc-prox-jornadas li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .oc-prox-jornadas span { font-weight: 600; }
 .oc-prox-jornadas time { color: var(--muted); text-align: right; }
+.oc-prox-aprs { display: grid; gap: 28px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.oc-prox-apr h3 { display: flex; align-items: center; gap: 10px; margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--c); font: 700 30px/1 Karantina, serif; }
+.oc-prox-apr h3 i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--gold) inset; }
+.oc-prox-apr dl { margin: 0; }
+.oc-prox-apr dl div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.oc-prox-apr dt { font-weight: 600; }
+.oc-prox-apr dd { margin: 2px 0 0; color: var(--muted); }
+.oc-prox-apr > p { margin: 10px 0 0; color: var(--muted); }
 .oc-prox-caps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .oc-prox-cap { padding: 16px 16px 12px; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 14px; background: var(--surface); scroll-margin-top: 90px; }
 .oc-prox-cap h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 700 30px/1 Karantina, serif; }
