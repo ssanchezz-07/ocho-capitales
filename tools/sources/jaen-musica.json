@@ -1,9 +1,9 @@
 {
  "generado": "2026-12-22",
  "ciudad": "jaen",
- "fuente": "Guía oficial de la Semana Santa de Jaén 2025 (Agrupación de Cofradías y Ayuntamiento)",
- "anio_lista": 2025,
- "url_lista": "https://www.aytojaen.es/portal/RecursosWeb/DOCUMENTOS/1/0_34088_1.pdf",
+ "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
+ "anio_lista": 2026,
+ "url_lista": "",
  "url_novedades": "",
  "lista2026": [
   {
@@ -64,8 +64,8 @@
      "paso": "Palio",
      "bandas": [
       {
-       "nombre": "Banda de Música de Santa María del Alcor",
-       "localidad": "El Viso del Alcor",
+       "nombre": "Banda Municipal de Música de Paterna del Campo",
+       "localidad": "Paterna del Campo",
        "nota": "",
        "novedad": false,
        "redes": [],
@@ -155,8 +155,8 @@
      "paso": "Misterio",
      "bandas": [
       {
-       "nombre": "Banda de Cornetas y Tambores de Nuestro Padre Jesús del Gran Poder",
-       "localidad": "Granada",
+       "nombre": "Banda de Cornetas y Tambores Cristo del Mar",
+       "localidad": "Vélez-Málaga",
        "nota": "",
        "novedad": false,
        "redes": [],
@@ -211,8 +211,8 @@
      "paso": "Cristo",
      "bandas": [
       {
-       "nombre": "Banda de Cornetas y Tambores Cristo de la Expiración",
-       "localidad": "Jaén",
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Rosario",
+       "localidad": "Linares",
        "nota": "",
        "novedad": false,
        "redes": [],
@@ -339,6 +339,20 @@
        "es_banda": false
       }
      ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "En silencio",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
     }
    ]
   },
@@ -351,8 +365,8 @@
      "paso": "Cristo",
      "bandas": [
       {
-       "nombre": "Banda de Cornetas y Tambores Cristo de la Expiración",
-       "localidad": "Jaén",
+       "nombre": "Banda de Cornetas y Tambores María Santísima de las Penas",
+       "localidad": "Úbeda",
        "nota": "",
        "novedad": false,
        "redes": [],
@@ -435,13 +449,13 @@
      "paso": "Cristo de la Buena Muerte",
      "bandas": [
       {
-       "nombre": "Banda de Guerra de la Legión",
-       "localidad": "",
+       "nombre": "Banda del Segundo Tercio de la Legión",
+       "localidad": "Ceuta",
        "nota": "",
        "novedad": false,
        "redes": [],
-       "tipo": "",
-       "es_banda": false
+       "tipo": "Música militar",
+       "es_banda": true
       }
      ]
     },
@@ -533,8 +547,8 @@
      "paso": "Palio",
      "bandas": [
       {
-       "nombre": "Banda de Música Miguel Ángel Colmenero",
-       "localidad": "Jamilena",
+       "nombre": "Agrupación Musical Villa de Mancha Real",
+       "localidad": "Mancha Real",
        "nota": "",
        "novedad": false,
        "redes": [],
@@ -731,7 +745,16 @@
      "paso": "Palio",
      "bandas": [
       {
-       "nombre": "Coral Ciudad de Granada",
+       "nombre": "Coro Ciudad de Granada",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      },
+      {
+       "nombre": "Capilla Musical Santo Ángel Custodio",
        "localidad": "",
        "nota": "",
        "novedad": false,
@@ -772,6 +795,27 @@
        "novedad": false,
        "redes": [],
        "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-sentencia",
+   "slug": "la-sentencia-jaen",
+   "dia": "Lunes Santo",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora de la Salud",
+       "localidad": "Córdoba",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
        "es_banda": true
       }
      ]

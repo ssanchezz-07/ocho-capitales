@@ -1068,6 +1068,71 @@
     "fuente_coordenadas": "OpenStreetMap way 1209785271"
    },
    "casa_hermandad": null
+  },
+  "paz-y-misericordia-sevilla": {
+   "nombre": "Paz y Misericordia",
+   "templo": {
+    "nombre": "Parroquia de San Luis y San Fernando",
+    "lat": 37.374815,
+    "lon": -5.955083,
+    "osm": "way/118310158",
+    "nombre_osm": "Parroquia de San Luis y San Fernando",
+    "fuente": "https://sevillabuenasnoticias.com/viernes-de-dolores-2025-paz-y-misericordia/",
+    "fuente_coordenadas": "OpenStreetMap way 118310158"
+   },
+   "casa_hermandad": null
+  },
+  "san-jeronimo-sevilla": {
+   "nombre": "San Jerónimo",
+   "templo": {
+    "nombre": "Parroquia de Nuestra Señora del Rosario",
+    "lat": 37.4277505,
+    "lon": -5.9831872,
+    "osm": "way/404272591",
+    "nombre_osm": "Parroquia de Nuestra Señora del Rosario",
+    "fuente": "https://www.sevillaactualidad.com/cofradias/590065-horario-y-recorrido-de-la-ap-rosario-de-san-jeronimo-2026/",
+    "fuente_coordenadas": "OpenStreetMap way 404272591"
+   },
+   "casa_hermandad": null
+  },
+  "las-maravillas-sevilla": {
+   "nombre": "Las Maravillas",
+   "templo": {
+    "nombre": "Parroquia de Santa María de la Cabeza",
+    "lat": 37.4129552,
+    "lon": -5.9676286,
+    "osm": "way/67755560",
+    "nombre_osm": "Centro Parroquial Santa María de la cabeza",
+    "fuente": "https://sevillabuenasnoticias.com/sabado-de-pasion-2025-las-maravillas/",
+    "fuente_coordenadas": "OpenStreetMap way 67755560"
+   },
+   "casa_hermandad": null
+  },
+  "la-humildad-la-espiga-sevilla": {
+   "nombre": "La Humildad (La Espiga)",
+   "templo": {
+    "nombre": "Parroquia de Nuestra Señora de los Ángeles y Santa Ángela de la Cruz",
+    "lat": 37.400932,
+    "lon": -5.939954,
+    "osm": "way/41215861",
+    "nombre_osm": "Parroquia de Nuestra Señora de los Ángeles y Santa Ángela de la Cruz",
+    "fuente": "https://www.artesacro.org/Noticia.asp?idreg=166716",
+    "fuente_coordenadas": "OpenStreetMap way 41215861"
+   },
+   "casa_hermandad": null
+  },
+  "los-desamparados-santo-angel-sevilla": {
+   "nombre": "Los Desamparados (Santo Ángel)",
+   "templo": {
+    "nombre": "Iglesia conventual del Santo Ángel",
+    "lat": 37.390725,
+    "lon": -5.996044,
+    "osm": "way/119575880",
+    "nombre_osm": "Iglesia conventual del Santo Ángel",
+    "fuente": "https://www.archisevilla.org/nueva-agrupacion-en-la-iglesia-conventual-del-santo-angel/",
+    "fuente_coordenadas": "OpenStreetMap way 119575880"
+   },
+   "casa_hermandad": null
   }
  }
 }

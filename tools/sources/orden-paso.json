@@ -361,6 +361,10 @@
      "salida": "17:45"
     },
     {
+     "hermandad": "paz-y-misericordia-sevilla",
+     "salida": "18:00"
+    },
+    {
      "hermandad": "la-mision-sevilla",
      "salida": "18:15"
     },
@@ -398,8 +402,24 @@
      "salida": "16:55"
     },
     {
+     "hermandad": "la-humildad-la-espiga-sevilla",
+     "salida": "17:00"
+    },
+    {
      "hermandad": "divino-perdon-sevilla",
      "salida": "17:30"
+    },
+    {
+     "hermandad": "san-jeronimo-sevilla",
+     "salida": "17:30"
+    },
+    {
+     "hermandad": "los-desamparados-santo-angel-sevilla",
+     "salida": "18:00"
+    },
+    {
+     "hermandad": "las-maravillas-sevilla",
+     "salida": "18:30"
     }
    ]
   },

@@ -599,6 +599,158 @@
      ]
     }
    ]
+  },
+  {
+   "blog": "la-unidad",
+   "slug": "la-unidad-almeria",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://www.turismodealmeria.org/wp-content/uploads/2026/03/semana-santa-almeria-2026.pdf",
+   "medio": "Guía de la Semana Santa de Almería 2026 (Ayuntamiento)",
+   "pasos": [
+    {
+     "paso": "Nuestro Padre Jesús de la Paz",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Carmen de Almería",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "María Santísima de la Unidad",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Huécija-Alicún",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-calvario-cristo-del-mar",
+   "slug": "el-calvario-cristo-del-mar-almeria",
+   "dia": "Miércoles Santo",
+   "fuente": "https://www.turismodealmeria.org/wp-content/uploads/2026/03/semana-santa-almeria-2026.pdf",
+   "medio": "Guía de la Semana Santa de Almería 2026 (Ayuntamiento)",
+   "pasos": [
+    {
+     "paso": "Santísimo Cristo del Mar",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores María Santísima de la Victoria",
+       "localidad": "Granada",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-caridad",
+   "slug": "la-caridad-almeria",
+   "dia": "Viernes Santo",
+   "fuente": "https://www.turismodealmeria.org/wp-content/uploads/2026/03/semana-santa-almeria-2026.pdf",
+   "medio": "Guía de la Semana Santa de Almería 2026 (Ayuntamiento)",
+   "pasos": [
+    {
+     "paso": "Santísimo Cristo de la Caridad",
+     "bandas": [
+      {
+       "nombre": "Cuarteto vocal ANACRUSA",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      },
+      {
+       "nombre": "Capilla Musical de Viento BAM",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-soledad",
+   "slug": "la-soledad-almeria",
+   "dia": "Viernes Santo",
+   "fuente": "https://www.turismodealmeria.org/wp-content/uploads/2026/03/semana-santa-almeria-2026.pdf",
+   "medio": "Guía de la Semana Santa de Almería 2026 (Ayuntamiento)",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Capilla Musical Passio Almeriensis",
+       "localidad": "Almería",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Capilla musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Virgen",
+     "bandas": [
+      {
+       "nombre": "Capilla Musical Sacra Redemptio",
+       "localidad": "Almería",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Capilla musical",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-perdon",
+   "slug": "el-perdon-silencio-almeria",
+   "dia": "Martes Santo",
+   "fuente": "https://www.turismodealmeria.org/wp-content/uploads/2026/03/semana-santa-almeria-2026.pdf",
+   "medio": "Guía de la Semana Santa de Almería 2026 (Ayuntamiento)",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Tambores y timbales del Cristo del Perdón",
+       "localidad": "Almería",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "novedades2027": []

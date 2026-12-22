@@ -5681,6 +5681,10 @@
       "lugar": "Bernabé Soriano"
      },
      {
+      "fila": "12:30",
+      "lugar": "Pza. S. Francisco"
+     },
+     {
       "fila": "12:40",
       "lugar": "Pza. Santa María"
      },
@@ -5720,23 +5724,24 @@
     "palio": [
      {
       "fila": "11:30",
-      "lugar": "SALIDA",
-      "hora": "11:30"
+      "lugar": "SALIDA"
      },
      {
       "fila": "11:40",
-      "lugar": "Cuesta Virgen",
-      "hora": "11:40"
+      "lugar": "Cuesta Virgen"
      },
      {
       "fila": "11:50",
-      "lugar": "Av. Madrid",
-      "hora": "11:50"
+      "lugar": "Av. Madrid"
      },
      {
       "fila": "12:10",
       "lugar": "Roldán y Marín",
       "hora": "12:20"
+     },
+     {
+      "fila": "12:30",
+      "lugar": "Pza. Constitución"
      },
      {
       "fila": "12:40",
@@ -5750,48 +5755,39 @@
      },
      {
       "fila": "13:30",
-      "lugar": "Carrera Jesús",
-      "hora": "13:30"
+      "lugar": "Carrera Jesús"
      },
      {
       "fila": "13:50",
-      "lugar": "Almenas",
-      "hora": "13:50"
+      "lugar": "Almenas"
      },
      {
       "fila": "14:00",
-      "lugar": "Muñoz Garnica",
-      "hora": "14:00"
+      "lugar": "Muñoz Garnica"
      },
      {
       "fila": "14:15",
-      "lugar": "Muñoz Garnica",
-      "hora": "14:15"
+      "lugar": "Muñoz Garnica"
      },
      {
       "fila": "14:30",
-      "lugar": "Pza. San Ildefonso",
-      "hora": "14:30"
+      "lugar": "Pza. San Ildefonso"
      },
      {
       "fila": "15:00",
-      "lugar": "Cuesta Belén",
-      "hora": "15:00"
+      "lugar": "Cuesta Belén"
      },
      {
       "fila": "15:10",
-      "lugar": "Pza. Belén",
-      "hora": "15:10"
+      "lugar": "Pza. Belén"
      },
      {
       "fila": "15:30",
-      "lugar": "Eras de Belén",
-      "hora": "15:30"
+      "lugar": "Eras de Belén"
      },
      {
       "fila": "15:50",
-      "lugar": "ENTRADA TEMPLO",
-      "hora": "15:50"
+      "lugar": "ENTRADA TEMPLO"
      }
     ]
    }
@@ -6098,80 +6094,160 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "paso": [
+    "cruz de guía": [
      {
-      "fila": "16:30",
-      "lugar": "SALIDA",
-      "hora": "16:45"
+      "fila": "15:00",
+      "lugar": "SALIDA"
+     },
+     {
+      "fila": "15:30",
+      "lugar": "Fuente Alamillo"
+     },
+     {
+      "fila": "16:00",
+      "lugar": "Europa"
      },
      {
       "fila": "16:30",
-      "lugar": "(Igl. S. Eufrasio)"
+      "lugar": "San Lucas (inicio)"
      },
      {
       "fila": "17:00",
-      "lugar": "SALIDA Colegio Jesús y"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "(Col.",
-      "hora": "17:15"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "María",
-      "hora": "17:05"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Jesús y María"
+      "lugar": "Sagrado Corazón"
      },
      {
       "fila": "17:30",
-      "lugar": "Virgen Capilla Pta. del Ángel"
+      "lugar": "Núñez de Balboa"
      },
      {
       "fila": "18:00",
-      "lugar": "Roldán y Marín (Venia",
-      "hora": "18:15"
+      "lugar": "Millán de Priego"
      },
      {
       "fila": "18:30",
-      "lugar": "Bernabé Pza. Soriano (mitad) Constitución"
+      "lugar": "Roldán y Marín (Venia)"
      },
      {
       "fila": "19:00",
-      "lugar": "Bernabé Cerón / Colón Soriano"
+      "lugar": "Bernabé Soriano"
      },
      {
       "fila": "19:30",
-      "lugar": "Maestra (Final) Maestra (Inicio)"
+      "lugar": "Pza. S. Francisco"
      },
      {
       "fila": "20:00",
-      "lugar": "Ramón y Cajal Carrera Jesús (Salida Almenas) (Almenas)"
+      "lugar": "Eduardo Arroyo"
      },
      {
       "fila": "20:30",
-      "lugar": "Plz. San Muñoz Garnica Ildefonso"
+      "lugar": "Arquitecto Berges"
      },
      {
       "fila": "21:00",
-      "lugar": "Capitán Aranda Reja Capilla Baja / Bernardas",
-      "hora": "21:15"
+      "lugar": "Juan Pedro Gutiérrez (inicio)"
      },
      {
       "fila": "21:30",
-      "lugar": "ENTRADA Capitán Aranda (Colegio) Baja / Bernardas Gutiérrez (Final) Gutiérrez (Inicio)"
+      "lugar": "Juan Pedro Gutiérrez (final)"
      },
      {
       "fila": "22:00",
-      "lugar": "ENTRADA"
+      "lugar": "Doce Apóstoles"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Europa"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Fuente Alamillo"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Juez Juan Ruiz Rico"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "ENTRADA TEMPLO"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "15:30",
+      "lugar": "SALIDA"
+     },
+     {
+      "fila": "16:00",
+      "lugar": "Fuente Alamillo"
+     },
+     {
+      "fila": "16:30",
+      "lugar": "Europa"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "San Lucas"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Sagrado Corazón"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Núñez de Balboa"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Millán de Priego"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Roldán y Marín"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Bernabé Soriano"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Pza. S. Francisco"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Eduardo Arroyo"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Arquitecto Berges"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Juan Pedro Gutiérrez (inicio)"
      },
      {
       "fila": "22:00",
-      "lugar": "Colegio",
-      "hora": "21:55"
+      "lugar": "Juan Pedro Gutiérrez (final)"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Doce Apóstoles"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Europa"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Fuente Alamillo"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Juez Juan Ruiz Rico"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "ENTRADA TEMPLO"
      }
     ]
    }
@@ -6182,89 +6258,7 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "paso": [
-     {
-      "fila": "15:00",
-      "lugar": "SALIDA"
-     },
-     {
-      "fila": "15:30",
-      "lugar": "Fuente Alamillo SALIDA"
-     },
-     {
-      "fila": "16:00",
-      "lugar": "Europa Fuente Alamillo"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "San Lucas Europa (Inicio)"
-     },
-     {
-      "fila": "17:00",
-      "lugar": "Sagrado San Lucas Corazón"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Núñez de Sagrado Balboa Corazón"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Millán de Núñez de Priego Balboa"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Roldán y Marín Millán de Priego (Venia)"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Bernabé Roldán y Marín Soriano"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "Pza. S. Bernabé Francisco Soriano"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "Pza. S. Eduardo Arroyo Francisco"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "Arquitecto Eduardo Arroyo Berges"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Juan Pedro Arquitecto Gutiérrez (Inicio) Berges"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Juan Pedro"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Juan Pedro Doce Apóstoles Gutiérrez (Final)"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Europa Doce Apóstoles"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Fuente Alamillo Europa"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Juez Juan Fuente Ruiz Rico Alamillo"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "ENTRADA Juez Juan TEMPLO Ruiz Rico"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "ENTRADA TEMPLO"
-     }
-    ],
-    "palio": [
+    "cruz de guía": [
      {
       "fila": "16:30",
       "lugar": "SALIDA",
@@ -6276,93 +6270,111 @@
      },
      {
       "fila": "17:30",
-      "lugar": "Eduardo García SALIDA"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "SALIDA",
-      "hora": "17:20"
-     },
-     {
-      "fila": "17:30",
-      "lugar": "Maroto (final)"
+      "lugar": "Eduardo García Maroto (final)"
      },
      {
       "fila": "18:00",
-      "lugar": "Paseo Estación García Maroto Carrera de Jesús (Cristo Rey) (Cruce Gran Eje) (Convento)"
+      "lugar": "Paseo Estación (Cristo Rey)"
      },
      {
       "fila": "18:30",
-      "lugar": "Pza. Las Paseo Estación Almenas Batallas (Museo Íbero)"
+      "lugar": "Pza. Las Batallas"
      },
      {
       "fila": "19:00",
-      "lugar": "Paseo Estación Plz. San (Hermanitas"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "(Museo Provincial) Ildefonso Pobres)"
+      "lugar": "Paseo Estación (Hermanitas Pobres)"
      },
      {
       "fila": "19:30",
-      "lugar": "Roldán y Marín Pza. Las Bernardas / (Venia Batallas Puerta del Ángel",
+      "lugar": "Roldán y Marín (Venia)",
       "hora": "19:20"
      },
      {
       "fila": "20:00",
-      "lugar": "Bernabé Paseo Estación Virgen Capilla Soriano (mitad) (Arq. Berges)"
+      "lugar": "Bernabé Soriano (mitad)"
      },
      {
       "fila": "20:30",
-      "lugar": "Roldán y Marín Álamos",
-      "hora": "20:25"
+      "lugar": "Álamos"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Eduardo Arroyo"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Castilla"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Paseo Estación (Salud Junta)"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Paseo Estación (Museo Provincial)"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Eduardo García Maroto"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "ENTRADA TEMPLO"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "17:30",
+      "lugar": "SALIDA"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "García Maroto (cruce Gran Eje)"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Paseo Estación (Museo Íbero)"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Paseo Estación (Museo Provincial)"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Pza. Las Batallas"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Paseo Estación (Arq. Berges)"
      },
      {
       "fila": "20:30",
-      "lugar": "(Venia)",
+      "lugar": "Roldán y Marín",
       "hora": "20:25"
      },
      {
       "fila": "21:00",
-      "lugar": "Bernabé Eduardo Arroyo Soriano"
+      "lugar": "Bernabé Soriano"
      },
      {
       "fila": "21:30",
-      "lugar": "Castilla Álamos Maestra"
+      "lugar": "Álamos"
      },
      {
       "fila": "22:00",
-      "lugar": "Paseo Estación Arco San Eduardo Arroyo (Salud Junta)"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Lorenzo",
-      "hora": "21:50"
+      "lugar": "Eduardo Arroyo"
      },
      {
       "fila": "22:30",
-      "lugar": "Paseo Estación Arquitecto ENTRADA (Museo"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Berges"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "TEMPLO",
-      "hora": "22:10"
-     },
-     {
-      "fila": "22:30",
-      "lugar": "Provincial"
+      "lugar": "Arquitecto Berges"
      },
      {
       "fila": "23:00",
-      "lugar": "Eduardo García Pso. Estación Maroto (C/ Baeza)"
+      "lugar": "Pso. Estación (C/ Baeza)"
      },
      {
       "fila": "23:30",
-      "lugar": "ENTRADA Paseo Estación TEMPLO (Museo Íbero)"
+      "lugar": "Paseo Estación (Museo Íbero)"
      },
      {
       "fila": "00:00",
@@ -6370,11 +6382,7 @@
      },
      {
       "fila": "00:30",
-      "lugar": "ENTRADA"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "TEMPLO",
+      "lugar": "ENTRADA TEMPLO",
       "hora": "00:15"
      }
     ]
@@ -6516,70 +6524,95 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "palio": [
+    "cruz de guía": [
      {
       "fila": "20:00",
       "lugar": "SALIDA"
      },
      {
       "fila": "20:30",
-      "lugar": "Arquitecto Berges SALIDA (inicio)"
+      "lugar": "Arquitecto Berges (inicio)"
      },
      {
       "fila": "21:00",
-      "lugar": "Arquitecto Berges"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "P. Estación (C/ Cruz"
+      "lugar": "Arquitecto Berges / P. Estación"
      },
      {
       "fila": "21:30",
-      "lugar": "Roldán y Marín Paseo"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "(Venia)",
+      "lugar": "Roldán y Marín (Venia)",
       "hora": "21:25"
      },
      {
-      "fila": "21:30",
-      "lugar": "(Resid."
-     },
-     {
       "fila": "22:00",
-      "lugar": "Bernabé Soriano Roldán y",
+      "lugar": "Bernabé Soriano",
       "hora": "21:45"
      },
      {
       "fila": "22:30",
-      "lugar": "Bernabé Almenas",
-      "hora": "22:10"
+      "lugar": "Almenas"
      },
      {
       "fila": "23:00",
-      "lugar": "Pz. Constitución / Virgen de la Muñoz"
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Capilla"
+      "lugar": "Pz. Constitución / Virgen de la Capilla"
      },
      {
       "fila": "23:30",
-      "lugar": "Rastro / Paseo Estación"
+      "lugar": "Paseo Estación"
      },
      {
       "fila": "00:00",
-      "lugar": "Carmelo Torres Paseo",
+      "lugar": "Carmelo Torres",
       "hora": "23:50"
      },
      {
       "fila": "00:30",
-      "lugar": "ENTRADA Ejército TEMPLO Español"
+      "lugar": "ENTRADA TEMPLO"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "20:30",
+      "lugar": "SALIDA",
+      "hora": "20:25"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Arquitecto Berges (C/ Cruz Roja)"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Paseo Estación (Resid. Monjas)"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Roldán y Marín",
+      "hora": "21:45"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Bernabé Soriano",
+      "hora": "22:10"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Muñoz Garnica"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Rastro / Paseo Estación (inicio)"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Paseo Estación"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Ejército Español"
      },
      {
       "fila": "01:00",
-      "lugar": "ENTRADA TEMPLO"
+      "lugar": "ENTRADA TEMPLO",
+      "hora": "00:50"
      }
     ]
    }
@@ -6739,98 +6772,129 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "palio": [
+    "cruz de guía": [
      {
       "fila": "17:30",
       "lugar": "SALIDA"
      },
      {
       "fila": "18:00",
-      "lugar": "Ejército Español (Cuartel Guardia SALIDA",
-      "hora": "18:15"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Civil"
+      "lugar": "Ejército Español (Cuartel Guardia Civil)"
      },
      {
       "fila": "18:30",
-      "lugar": "Arquitecto Berges (Instituto C/ Cristo Rey"
-     },
-     {
-      "fila": "18:30",
-      "lugar": "Juventud"
+      "lugar": "Arquitecto Berges (Instituto Juventud)"
      },
      {
       "fila": "19:00",
-      "lugar": "Arquitecto Berges (Palacio"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "Berges (Inicio) de Justicia)"
+      "lugar": "Arquitecto Berges (Palacio de Justicia)"
      },
      {
       "fila": "19:30",
-      "lugar": "Paseo de la Arquitecto Estación"
-     },
-     {
-      "fila": "19:30",
-      "lugar": "(Hermanitas Pobres) Berges"
+      "lugar": "Paseo de la Estación (Hermanitas Pobres)"
      },
      {
       "fila": "20:00",
-      "lugar": "Arquitecto",
+      "lugar": "Roldán y Marín",
       "hora": "19:50"
      },
      {
-      "fila": "20:00",
-      "lugar": "Berges (Final)"
-     },
-     {
       "fila": "20:30",
-      "lugar": "Paseo Estación Bernabé (Hermanitas"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "pobres"
+      "lugar": "Bernabé Soriano",
+      "hora": "20:15"
      },
      {
       "fila": "21:00",
-      "lugar": "Plaza Santa Roldán y Marín Eduardo María",
+      "lugar": "Plaza Santa María"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Plaza San Ildefonso"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Pza. S. Ildefonso / Cuatro Torres"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Virgen de la Capilla"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Paseo Estación (inicio)"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Paseo Estación (Arquit. Berges)"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Ejército Español (inicio)"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "ENTRADA TEMPLO"
+     }
+    ],
+    "palio": [
+     {
+      "fila": "18:00",
+      "lugar": "SALIDA",
+      "hora": "18:15"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "C/ Cristo Rey"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Arquitecto Berges (inicio)"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Arquitecto Berges"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Arquitecto Berges (final)"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Paseo Estación (Hermanitas Pobres)"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Roldán y Marín",
       "hora": "20:50"
      },
      {
       "fila": "21:30",
-      "lugar": "Plaza San Bernabé Ildefonso"
-     },
-     {
-      "fila": "21:30",
-      "lugar": "Soriano",
+      "lugar": "Bernabé Soriano",
       "hora": "21:15"
      },
      {
       "fila": "22:00",
-      "lugar": "Cuatro Torres Santa María"
+      "lugar": "Campanas (Pza. Santa María)"
      },
      {
       "fila": "22:30",
-      "lugar": "Virgen de la Almenas Capilla"
+      "lugar": "Almenas"
      },
      {
       "fila": "23:00",
-      "lugar": "Paseo Estación Plaza San (Inicio) Ildefonso"
+      "lugar": "Plaza San Ildefonso"
      },
      {
       "fila": "23:30",
-      "lugar": "Paseo Estación Virgen Capilla (Arquit. Berges)"
+      "lugar": "Virgen Capilla"
      },
      {
       "fila": "00:00",
-      "lugar": "Tallista Vicente Ejército Español Paseo Estación (inicio)"
+      "lugar": "Paseo Estación (inicio)"
      },
      {
       "fila": "00:30",
-      "lugar": "ENTRADA Paseo Estación TEMPLO (Arquit. Berges)"
+      "lugar": "Paseo Estación (Arquit. Berges)"
      },
      {
       "fila": "01:00",
@@ -6951,11 +7015,7 @@
      },
      {
       "fila": "10:00",
-      "lugar": "Juan Montilla"
-     },
-     {
-      "fila": "10:00",
-      "lugar": "(Seminario)"
+      "lugar": "Juan Montilla (Seminario)"
      },
      {
       "fila": "10:15",
@@ -6963,19 +7023,11 @@
      },
      {
       "fila": "10:30",
-      "lugar": "Carrera Jesús"
-     },
-     {
-      "fila": "10:30",
-      "lugar": "(Camarín)"
+      "lugar": "Carrera Jesús (Camarín)"
      },
      {
       "fila": "10:45",
-      "lugar": "Carrera Jesús"
-     },
-     {
-      "fila": "10:45",
-      "lugar": "(Convento)"
+      "lugar": "Carrera Jesús (Convento)"
      },
      {
       "fila": "11:00",
@@ -7028,19 +7080,11 @@
      },
      {
       "fila": "13:45",
-      "lugar": "Carrera de Jesús"
-     },
-     {
-      "fila": "13:45",
-      "lugar": "(Camarín)"
+      "lugar": "Carrera de Jesús (Camarín)"
      },
      {
       "fila": "14:00",
-      "lugar": "Carrera de Jesús"
-     },
-     {
-      "fila": "14:00",
-      "lugar": "(final)"
+      "lugar": "Carrera de Jesús (final)"
      },
      {
       "fila": "14:15",
@@ -7048,11 +7092,7 @@
      },
      {
       "fila": "14:30",
-      "lugar": "Ctra. Jabalcuz"
-     },
-     {
-      "fila": "14:30",
-      "lugar": "(inicio)"
+      "lugar": "Ctra. Jabalcuz (inicio)"
      },
      {
       "fila": "14:45",
@@ -7139,12 +7179,8 @@
      },
      {
       "fila": "13:45",
-      "lugar": "Bernabé Soriano",
+      "lugar": "Bernabé Soriano (mitad)",
       "hora": "13:45"
-     },
-     {
-      "fila": "13:45",
-      "lugar": "(mitad)"
      },
      {
       "fila": "14:00",
@@ -7158,21 +7194,13 @@
      },
      {
       "fila": "14:30",
-      "lugar": "Carrera de Jesús",
+      "lugar": "Carrera de Jesús (Camarín)",
       "hora": "14:30"
      },
      {
-      "fila": "14:30",
-      "lugar": "(Camarín)"
-     },
-     {
       "fila": "14:45",
-      "lugar": "Carrera de Jesús",
+      "lugar": "Carrera de Jesús (final)",
       "hora": "14:45"
-     },
-     {
-      "fila": "14:45",
-      "lugar": "(final)"
      },
      {
       "fila": "15:00",
@@ -7181,12 +7209,8 @@
      },
      {
       "fila": "15:15",
-      "lugar": "Ctra. Jabalcuz",
+      "lugar": "Ctra. Jabalcuz (inicio)",
       "hora": "15:15"
-     },
-     {
-      "fila": "15:15",
-      "lugar": "(inicio)"
      },
      {
       "fila": "15:30",
@@ -7207,86 +7231,109 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "palio": [
+    "cruz de guía": [
      {
       "fila": "17:30",
       "lugar": "SALIDA"
      },
      {
       "fila": "18:00",
-      "lugar": "Capitán Aranda"
-     },
-     {
-      "fila": "18:00",
-      "lugar": "Baja"
+      "lugar": "Capitán Aranda Baja"
      },
      {
       "fila": "18:30",
-      "lugar": "Pta. Ángel"
+      "lugar": "Pta. Ángel (convento)"
      },
+     {
+      "fila": "19:00",
+      "lugar": "Tablerón (Lizaderas)"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Virgen Capilla / Rastro"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Roldán y Marín (Venia)"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Plaza Constitución"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Bernabé Soriano (inicio)",
+      "hora": "20:45"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Campanas"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Pza. Sta. María"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Almenas"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Muñoz Garnica"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "ENTRADA TEMPLO"
+     }
+    ],
+    "palio": [
      {
       "fila": "18:30",
       "lugar": "SALIDA",
       "hora": "18:45"
      },
      {
-      "fila": "18:30",
-      "lugar": "(convento)"
-     },
-     {
       "fila": "19:00",
-      "lugar": "Tablerón Capitán Aranda"
-     },
-     {
-      "fila": "19:00",
-      "lugar": "(Lizaderas) Baja"
+      "lugar": "Capitán Aranda Baja"
      },
      {
       "fila": "19:30",
-      "lugar": "Virgen Capilla/ Pta. Ángel Rastro (convento)"
+      "lugar": "Pta. Ángel (convento)"
      },
      {
       "fila": "20:00",
-      "lugar": "Roldán y Marín Tablerón (Sala (Venia) Azur)"
+      "lugar": "Tablerón (Sala Azur)"
      },
      {
       "fila": "20:30",
-      "lugar": "Plaza Virgen Capilla Constitución (Inicio)"
+      "lugar": "Virgen Capilla (inicio)"
      },
      {
       "fila": "21:00",
-      "lugar": "Bernabé SorianoRoldán y Marín Madre Soledad"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Inicio",
-      "hora": "20:45"
+      "lugar": "Roldán y Marín",
+      "hora": "21:10"
      },
      {
       "fila": "21:30",
-      "lugar": "Plaza Campanas Constitución"
+      "lugar": "Plaza Constitución"
      },
      {
       "fila": "22:00",
-      "lugar": "Bernabé Pza. Sta. María"
-     },
-     {
-      "fila": "22:00",
-      "lugar": "Soriano",
+      "lugar": "Bernabé Soriano",
       "hora": "21:40"
      },
      {
       "fila": "22:30",
-      "lugar": "Tribuna Oficial Almenas",
+      "lugar": "Tribuna Oficial",
       "hora": "22:10"
      },
      {
       "fila": "23:00",
-      "lugar": "Muñoz Garnica Carrera Jesús"
+      "lugar": "Carrera Jesús"
      },
      {
       "fila": "23:30",
-      "lugar": "ENTRADA Almenas (Final) TEMPLO"
+      "lugar": "Almenas (final)"
      },
      {
       "fila": "00:00",
@@ -7294,11 +7341,7 @@
      },
      {
       "fila": "00:30",
-      "lugar": "ENTRADA"
-     },
-     {
-      "fila": "00:30",
-      "lugar": "TEMPLO",
+      "lugar": "ENTRADA TEMPLO",
       "hora": "00:35"
      }
     ]
@@ -7310,73 +7353,92 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "palio": [
+    "cruz de guía": [
      {
       "fila": "19:00",
       "lugar": "SALIDA"
      },
      {
       "fila": "19:30",
-      "lugar": "Colón"
+      "lugar": "Colón (Darymelia)"
      },
+     {
+      "fila": "20:00",
+      "lugar": "Álamos"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "San Clemente"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Madre Soledad Torres Acosta"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Roldán y Marín (Venia)",
+      "hora": "21:15"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Bernabé Soriano",
+      "hora": "21:45"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Maestra"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Virgilio Anguita"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "ENTRADA TEMPLO",
+      "hora": "23:15"
+     }
+    ],
+    "palio": [
      {
       "fila": "19:30",
       "lugar": "SALIDA",
       "hora": "19:45"
      },
      {
-      "fila": "19:30",
-      "lugar": "(Darymelia)"
-     },
-     {
       "fila": "20:00",
-      "lugar": "Virgilio Anguita / Juan Pedro Gtrz. Salvador Álamos Martínez Molina Higueras (Inicio)"
+      "lugar": "Virgilio Anguita / Martínez Molina"
      },
      {
       "fila": "20:30",
-      "lugar": "San Clemente Cerón"
+      "lugar": "Cerón"
      },
      {
       "fila": "21:00",
-      "lugar": "Doctor Civera Torres Acosta"
+      "lugar": "Doctor Civera"
      },
      {
       "fila": "21:30",
-      "lugar": "Roldán y Marín Plaza (Venia) Jardinillos",
-      "hora": "21:15"
+      "lugar": "Plaza Jardinillos"
      },
      {
       "fila": "22:00",
-      "lugar": "Bernabé Roldán y Marín"
+      "lugar": "Roldán y Marín"
      },
      {
       "fila": "22:30",
-      "lugar": "Bernabé Maestra Soriano (inicio) Soriano (mitad)"
+      "lugar": "Bernabé Soriano (inicio)"
      },
      {
       "fila": "23:00",
-      "lugar": "Campanas Virgilio Anguita (inicio)"
+      "lugar": "Campanas (inicio)"
      },
      {
       "fila": "23:30",
-      "lugar": "ENTRADA Plaza"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "TEMPLO",
-      "hora": "23:15"
-     },
-     {
-      "fila": "23:30",
-      "lugar": "Audiencia"
+      "lugar": "Plaza Audiencia"
      },
      {
       "fila": "00:00",
-      "lugar": "ENTRADA"
-     },
-     {
-      "fila": "00:00",
-      "lugar": "TEMPLO",
+      "lugar": "ENTRADA TEMPLO",
       "hora": "00:15"
      }
     ]
@@ -7388,7 +7450,7 @@
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
    "pdf": "JAEN 26.pdf",
    "tramos": {
-    "paso": [
+    "cruz de guía": [
      {
       "fila": "18:00",
       "lugar": "SALIDA",
@@ -7396,7 +7458,7 @@
      },
      {
       "fila": "18:30",
-      "lugar": "Reconciliación SALIDA"
+      "lugar": "Reconciliación"
      },
      {
       "fila": "19:00",
@@ -7404,61 +7466,128 @@
      },
      {
       "fila": "19:30",
-      "lugar": "Salvador Vicente Bilbao de la Torre"
+      "lugar": "Salvador Vicente de la Torre"
      },
      {
       "fila": "20:00",
-      "lugar": "te de la"
+      "lugar": "Juan Pedro Gtrz. Higueras (inicio)"
      },
      {
       "fila": "20:30",
-      "lugar": "Juan Pedro Gtrz. Juan Pedro Higueras (Final) Higueras"
+      "lugar": "Juan Pedro Gtrz. Higueras (final)"
      },
      {
       "fila": "21:00",
-      "lugar": "Arquitecto Juan Pedro Berges (Inicio) Higueras"
+      "lugar": "Arquitecto Berges (inicio)"
      },
      {
       "fila": "21:30",
-      "lugar": "Arquitecto Berges (Final) Berges"
+      "lugar": "Arquitecto Berges (final)"
      },
      {
       "fila": "22:00",
-      "lugar": "Roldán y Marín Arquitecto (Venia) Berges",
+      "lugar": "Roldán y Marín (Venia)",
       "hora": "22:05"
      },
      {
       "fila": "22:30",
-      "lugar": "Bernabé Roldán y (Inicio)"
+      "lugar": "Bernabé Soriano (mitad)"
      },
      {
       "fila": "23:00",
-      "lugar": "Eduardo Arroyo Bernabé (inicio) Soriano"
+      "lugar": "Eduardo Arroyo (inicio)"
      },
      {
       "fila": "23:30",
-      "lugar": "Millán de Priego Eduardo (IES S. Juan Bosco) (inicio)"
+      "lugar": "Millán de Priego (IES S. Juan Bosco)"
      },
      {
       "fila": "00:00",
-      "lugar": "Núñez de Millán de Balboa (IES S. Juan"
+      "lugar": "Núñez de Balboa"
      },
      {
       "fila": "00:30",
-      "lugar": "Sagrado Corazón Núñez de (mitad) Balboa"
+      "lugar": "Sagrado Corazón (mitad)"
      },
      {
       "fila": "01:00",
-      "lugar": "Sagrado Corazón / Sagrado San Lucas (mitad)"
+      "lugar": "Sagrado Corazón / San Lucas"
      },
      {
       "fila": "01:30",
-      "lugar": "Sagrado Av. Arjona San Lucas"
+      "lugar": "Av. Arjona"
      },
      {
       "fila": "02:00",
-      "lugar": "ENTRADA Av. Arjona",
+      "lugar": "ENTRADA",
       "hora": "01:45"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "18:30",
+      "lugar": "SALIDA",
+      "hora": "18:45"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Reconciliación"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Bilbao"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Salvador Vicente de la Torre"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Juan Pedro Gtrz. Higueras (inicio)"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Juan Pedro Gtrz. Higueras (final)"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Arquitecto Berges (inicio)"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "Arquitecto Berges (final)"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "Roldán y Marín (inicio)"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "Bernabé Soriano (mitad)"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "Eduardo Arroyo (inicio)"
+     },
+     {
+      "fila": "00:00",
+      "lugar": "Millán de Priego (IES S. Juan Bosco)"
+     },
+     {
+      "fila": "00:30",
+      "lugar": "Núñez de Balboa"
+     },
+     {
+      "fila": "01:00",
+      "lugar": "Sagrado Corazón (mitad)"
+     },
+     {
+      "fila": "01:30",
+      "lugar": "Sagrado Corazón / San Lucas"
+     },
+     {
+      "fila": "02:00",
+      "lugar": "Av. Arjona"
      },
      {
       "fila": "02:30",
@@ -7592,11 +7721,7 @@
      },
      {
       "fila": "06:00",
-      "lugar": "Pza. Sta. María"
-     },
-     {
-      "fila": "06:00",
-      "lugar": "(ENCUENTRO)",
+      "lugar": "Pza. Sta. María (ENCUENTRO)",
       "hora": "05:45"
      },
      {
@@ -7670,16 +7795,12 @@
      },
      {
       "fila": "06:00",
-      "lugar": "Pza. Sta María"
-     },
-     {
-      "fila": "06:00",
-      "lugar": "(ENCUENTRO)",
+      "lugar": "Pza. Sta María (ENCUENTRO)",
       "hora": "05:45"
      },
      {
       "fila": "06:30",
-      "lugar": "((ESPERA))"
+      "lugar": "Pza. Sta. María (ESPERA)"
      },
      {
       "fila": "07:00",
@@ -7758,27 +7879,15 @@
      },
      {
       "fila": "20:00",
-      "lugar": "Martínez Molina"
-     },
-     {
-      "fila": "20:00",
-      "lugar": "(Escuela Arte)"
+      "lugar": "Martínez Molina (Escuela Arte)"
      },
      {
       "fila": "20:30",
-      "lugar": "Eduardo Arroyo"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "(Espartería)"
+      "lugar": "Eduardo Arroyo (Espartería)"
      },
      {
       "fila": "21:00",
-      "lugar": "Pza. Jardinillos (Conv.San"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "Antonio"
+      "lugar": "Pza. Jardinillos (Conv.San Antonio)"
      },
      {
       "fila": "21:30",
@@ -7796,11 +7905,7 @@
      },
      {
       "fila": "23:00",
-      "lugar": "Almendros Aguilar (Pz."
-     },
-     {
-      "fila": "23:00",
-      "lugar": "Santiago"
+      "lugar": "Almendros Aguilar (Pz. Santiago)"
      },
      {
       "fila": "23:30",
@@ -7824,19 +7929,11 @@
      },
      {
       "fila": "20:30",
-      "lugar": "Martínez Molina"
-     },
-     {
-      "fila": "20:30",
-      "lugar": "(Escuela Arte)"
+      "lugar": "Martínez Molina (Escuela Arte)"
      },
      {
       "fila": "21:00",
-      "lugar": "Eduardo Arroyo"
-     },
-     {
-      "fila": "21:00",
-      "lugar": "(Espartería)"
+      "lugar": "Eduardo Arroyo (Espartería)"
      },
      {
       "fila": "21:30",
@@ -7976,11 +8073,7 @@
      },
      {
       "fila": "11:30",
-      "lugar": "Roldán y Marín"
-     },
-     {
-      "fila": "11:30",
-      "lugar": "(Venia)"
+      "lugar": "Roldán y Marín (Venia)"
      },
      {
       "fila": "12:00",
@@ -43880,6 +43973,595 @@
     ]
    },
    "a_mano": "COMUNICADO.pdf, p. 2"
+  },
+  "la-sentencia-jaen": {
+   "ciudad": "jaen",
+   "dia": "Lunes Santo",
+   "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
+   "pdf": "JAEN 26.pdf",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "16:30",
+      "lugar": "SALIDA",
+      "hora": "16:45"
+     },
+     {
+      "fila": "17:00",
+      "lugar": "Colegio Jesús y María",
+      "hora": "17:05"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Virgen Capilla"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Roldán y Marín (Venia)",
+      "hora": "17:55"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Bernabé Soriano (mitad)"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Cerón / Colón"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Maestra (final)"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Ramón y Cajal (salida Almenas)"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Plz. San Ildefonso"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Capitán Aranda Baja / Bernardas"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "ENTRADA (Colegio)"
+     }
+    ],
+    "paso": [
+     {
+      "fila": "17:00",
+      "lugar": "SALIDA (Col. Jesús y María)",
+      "hora": "17:15"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "Pta. del Ángel"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "Roldán y Marín",
+      "hora": "18:15"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "Pza. Constitución"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "Bernabé Soriano"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "Maestra (inicio)"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "Carrera Jesús (Almenas)"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "Muñoz Garnica"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "Reja Capilla",
+      "hora": "21:15"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "Capitán Aranda Baja / Bernardas"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "ENTRADA (Colegio)",
+      "hora": "21:55"
+     }
+    ]
+   }
+  },
+  "paz-y-misericordia-sevilla": {
+   "ciudad": "sevilla",
+   "dia": "Viernes de Dolores",
+   "fuente": "https://inriinformacion.com/2026/03/27/los-recorridos-y-horarios-del-viernes-de-dolores-de-2026/ (INRI, itinerario de 2026)",
+   "pdf": "",
+   "a_mano": "https://inriinformacion.com/2026/03/27/los-recorridos-y-horarios-del-viernes-de-dolores-de-2026/",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "18:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Juan Carvallo"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto de Envalira"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto de la Mora"
+     },
+     {
+      "fila": "",
+      "lugar": "Tarragona"
+     },
+     {
+      "fila": "",
+      "lugar": "Petrarca"
+     },
+     {
+      "fila": "",
+      "lugar": "Pedro Pecador"
+     },
+     {
+      "fila": "",
+      "lugar": "Paulo Orosio"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto de los Alazores"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto del Oro"
+     },
+     {
+      "fila": "",
+      "lugar": "Av. de los Gavilanes"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto del Suspiro"
+     },
+     {
+      "fila": "",
+      "lugar": "Av. de los Gavilanes"
+     },
+     {
+      "fila": "",
+      "lugar": "Coimbra"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto de Piedrafita"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto de la Mora"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerto de Envalira"
+     },
+     {
+      "fila": "",
+      "lugar": "Juan Carvallo"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "00:00"
+     }
+    ]
+   }
+  },
+  "san-jeronimo-sevilla": {
+   "ciudad": "sevilla",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://www.sevillaactualidad.com/cofradias/590065-horario-y-recorrido-de-la-ap-rosario-de-san-jeronimo-2026/ (Sevilla Actualidad, con el horario que publicó la agrupación en 2026)",
+   "pdf": "",
+   "a_mano": "https://www.sevillaactualidad.com/cofradias/590065-horario-y-recorrido-de-la-ap-rosario-de-san-jeronimo-2026/",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "17:30"
+     },
+     {
+      "fila": "",
+      "lugar": "Mejillón"
+     },
+     {
+      "fila": "",
+      "lugar": "Calamar"
+     },
+     {
+      "fila": "",
+      "lugar": "Esturión"
+     },
+     {
+      "fila": "",
+      "lugar": "Salmón"
+     },
+     {
+      "fila": "",
+      "lugar": "Mejillón"
+     },
+     {
+      "fila": "",
+      "lugar": "Glorieta de Cataluña"
+     },
+     {
+      "fila": "",
+      "lugar": "Navarra"
+     },
+     {
+      "fila": "",
+      "lugar": "Bajada de la Papachina"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza de la Papachina"
+     },
+     {
+      "fila": "",
+      "lugar": "Marruecos"
+     },
+     {
+      "fila": "",
+      "lugar": "Traviesa"
+     },
+     {
+      "fila": "",
+      "lugar": "Cantina"
+     },
+     {
+      "fila": "",
+      "lugar": "Alcalá del Río"
+     },
+     {
+      "fila": "",
+      "lugar": "Río Piedras"
+     },
+     {
+      "fila": "",
+      "lugar": "Extremadura"
+     },
+     {
+      "fila": "",
+      "lugar": "Navarra"
+     },
+     {
+      "fila": "",
+      "lugar": "Glorieta de Cataluña"
+     },
+     {
+      "fila": "",
+      "lugar": "Mejillón"
+     },
+     {
+      "fila": "",
+      "lugar": "Salmón"
+     },
+     {
+      "fila": "",
+      "lugar": "Boquerón"
+     },
+     {
+      "fila": "",
+      "lugar": "Tiburón"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "00:50"
+     }
+    ]
+   }
+  },
+  "las-maravillas-sevilla": {
+   "ciudad": "sevilla",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://www.artesacro.org/Noticia.asp?idreg=167172 (Arte Sacro, itinerario de 2026)",
+   "pdf": "",
+   "a_mano": "https://www.artesacro.org/Noticia.asp?idreg=167172",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "18:30"
+     },
+     {
+      "fila": "",
+      "lugar": "Ajímez"
+     },
+     {
+      "fila": "",
+      "lugar": "Av. Asociaciones de Vecinos"
+     },
+     {
+      "fila": "",
+      "lugar": "Av. de la Mujer Trabajadora"
+     },
+     {
+      "fila": "",
+      "lugar": "Profesor Tierno Galván"
+     },
+     {
+      "fila": "",
+      "lugar": "Parqueflores"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza de la Alcantarilla"
+     },
+     {
+      "fila": "",
+      "lugar": "Las Almenas"
+     },
+     {
+      "fila": "",
+      "lugar": "Profesor Tierno Galván"
+     },
+     {
+      "fila": "",
+      "lugar": "Parroquia de Santa María de la Cabeza",
+      "hora": "21:15"
+     },
+     {
+      "fila": "",
+      "lugar": "Bulevar de San Diego"
+     },
+     {
+      "fila": "",
+      "lugar": "Av. de la Mujer Trabajadora"
+     },
+     {
+      "fila": "",
+      "lugar": "Acueducto"
+     },
+     {
+      "fila": "",
+      "lugar": "Ajímez"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "23:45"
+     }
+    ]
+   }
+  },
+  "la-humildad-la-espiga-sevilla": {
+   "ciudad": "sevilla",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://www.artesacro.org/Noticia.asp?idreg=166716 (Arte Sacro, datos de la salida de 2026)",
+   "pdf": "",
+   "a_mano": "https://www.artesacro.org/Noticia.asp?idreg=166716",
+   "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "17:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Cueva de Menga"
+     },
+     {
+      "fila": "",
+      "lugar": "Plazoleta Ntra. Sra. de los Ángeles"
+     },
+     {
+      "fila": "",
+      "lugar": "Cueva de Menga"
+     },
+     {
+      "fila": "",
+      "lugar": "Paseo Párroco José Moreno Vega"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Ntro. Padre Jesús de la Humildad",
+      "hora": "18:35"
+     },
+     {
+      "fila": "",
+      "lugar": "Gruta de las Maravillas"
+     },
+     {
+      "fila": "",
+      "lugar": "Av. Alcalde Luis Uruñuela (cruce)"
+     },
+     {
+      "fila": "",
+      "lugar": "Luis Fuentes Bejarano"
+     },
+     {
+      "fila": "",
+      "lugar": "La Moraleja"
+     },
+     {
+      "fila": "",
+      "lugar": "Malvasía"
+     },
+     {
+      "fila": "",
+      "lugar": "Palmeras Reales",
+      "hora": "20:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Luis Fuentes Bejarano"
+     },
+     {
+      "fila": "",
+      "lugar": "Milano Plomizo"
+     },
+     {
+      "fila": "",
+      "lugar": "La Acogida"
+     },
+     {
+      "fila": "",
+      "lugar": "Av. Alcalde Luis Uruñuela (cruce)"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Médico Ricardo Ruiz",
+      "hora": "20:55"
+     },
+     {
+      "fila": "",
+      "lugar": "Cueva del Agua"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Farmacéutico José Luis"
+     },
+     {
+      "fila": "",
+      "lugar": "Av. de Altamira"
+     },
+     {
+      "fila": "",
+      "lugar": "Cueva del Agua",
+      "hora": "22:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza Farmacéutico José Luis"
+     },
+     {
+      "fila": "",
+      "lugar": "Cueva de Menga"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "23:20"
+     }
+    ]
+   }
+  },
+  "los-desamparados-santo-angel-sevilla": {
+   "ciudad": "sevilla",
+   "dia": "Sábado de Pasión",
+   "fuente": "https://inriinformacion.com/2026/03/28/los-recorridos-y-horarios-del-sabado-de-pasion-de-2026/ (INRI, itinerario de 2026)",
+   "pdf": "",
+   "a_mano": "https://inriinformacion.com/2026/03/28/los-recorridos-y-horarios-del-sabado-de-pasion-de-2026/",
+   "tramos": {
+    "paso": [
+     {
+      "fila": "",
+      "lugar": "Salida",
+      "hora": "18:00"
+     },
+     {
+      "fila": "",
+      "lugar": "Rioja"
+     },
+     {
+      "fila": "",
+      "lugar": "San Pablo"
+     },
+     {
+      "fila": "",
+      "lugar": "Parroquia de la Magdalena"
+     },
+     {
+      "fila": "",
+      "lugar": "Capilla de Montserrat"
+     },
+     {
+      "fila": "",
+      "lugar": "Puerta de Triana"
+     },
+     {
+      "fila": "",
+      "lugar": "Zaragoza"
+     },
+     {
+      "fila": "",
+      "lugar": "Doña Guiomar"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza de Molviedro"
+     },
+     {
+      "fila": "",
+      "lugar": "Castelar"
+     },
+     {
+      "fila": "",
+      "lugar": "García de Vinuesa"
+     },
+     {
+      "fila": "",
+      "lugar": "Alemanes"
+     },
+     {
+      "fila": "",
+      "lugar": "Argote de Molina"
+     },
+     {
+      "fila": "",
+      "lugar": "Placentines"
+     },
+     {
+      "fila": "",
+      "lugar": "Francos"
+     },
+     {
+      "fila": "",
+      "lugar": "Cuesta del Rosario"
+     },
+     {
+      "fila": "",
+      "lugar": "Plaza del Salvador"
+     },
+     {
+      "fila": "",
+      "lugar": "Sagasta"
+     },
+     {
+      "fila": "",
+      "lugar": "Jovellanos"
+     },
+     {
+      "fila": "",
+      "lugar": "Tetuán"
+     },
+     {
+      "fila": "",
+      "lugar": "Rioja"
+     },
+     {
+      "fila": "",
+      "lugar": "Entrada",
+      "hora": "22:20"
+     }
+    ]
+   }
   }
  },
  "sin_emparejar": [

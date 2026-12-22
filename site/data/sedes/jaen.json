@@ -295,6 +295,30 @@
     "fuente_punto": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026 (JAEN 26.pdf, p. 43): el palio entra por Hurtado («Hurtado (14:50)» y «ENTRADA TEMPLO (15:15)»). El nodo es el extremo de la calle Hurtado (OSM way 99738756) junto a la basílica, donde se cruza con Ignacio Figueroa: a 14 m del edificio y a 45 m de su centro. Sin él, la entrada se pegaba al nodo de la red más cercano al centro del edificio, el final sin salida de Reja de la Capilla, al norte, y el dibujo daba la vuelta a la basílica (552 m desde Hurtado, con 258 en recta). La salida no cambia: sigue en el centro del edificio."
    },
    "casa_hermandad": null
+  },
+  "la-sentencia-jaen": {
+   "nombre": "La Sentencia",
+   "templo": {
+    "nombre": "Iglesia parroquial de San Eufrasio",
+    "lat": 37.763905,
+    "lon": -3.787422,
+    "osm": "way/554688892",
+    "nombre_osm": "Iglesia de San Eufrasio",
+    "fuente": "https://www.diariojaen.es/jaen/la-sentencia-se-estrena-en-las-calles-jiennenses-el-proximo-lunes-santo-BA10673075",
+    "fuente_coordenadas": "OpenStreetMap way 554688892"
+   },
+   "casa_hermandad": null,
+   "salida": {
+    "anio": 2026,
+    "nombre": "Colegio Jesús y María",
+    "lat": 37.7663268,
+    "lon": -3.7839943,
+    "osm": "way/238778111",
+    "nombre_osm": "Colegio público Jesús y María",
+    "fuente": "https://pasionenjaen.com/la-sentencia-saldra-desde-el-colegio-jesus-y-maria/",
+    "fuente_coordenadas": "OpenStreetMap way 238778111 (Nominatim, 22-dic-2026)",
+    "motivo": "San Eufrasio no tiene puerta para el paso: la cruz de guía sale de la parroquia y el paso sale y entra en el colegio."
+   }
   }
  }
 }

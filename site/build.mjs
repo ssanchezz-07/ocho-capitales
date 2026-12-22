@@ -1324,6 +1324,8 @@ function pageHerm(h) {
   const ponDato = ({ f, pag }, etq) => { if (f) (deDato.get(f) || deDato.set(f, []).get(f)).push(etq + (pag ? ` (${pag})` : '')); };
   ponDato(horaF, 'hora de salida');
   ponDato(carreraF, 'carrera oficial');
+  // una guía de bandas sin dirección (los programas de Canal Sur Radio, que ya no están en su web) va por su nombre, como la hora
+  if (h.acompanamiento && h.acompanamiento.pasos.length && !h.acompanamiento.fuente && h.acompanamiento.medio) ponDato({ f: h.acompanamiento.medio, pag: '' }, 'acompañamiento musical ' + h.acompanamiento.anio);
   const datoPuesto = new Set();
   const datoEn = (url) => { if (!url || !deDato.has(url) || datoPuesto.has(url)) return []; datoPuesto.add(url); return deDato.get(url); };
   const datoFicha = h.fuente_url ? datoEn(h.fuente_url) : [];

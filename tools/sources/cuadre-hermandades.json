@@ -12,6 +12,48 @@
       "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      ]
     }
+   ],
+   "sin_hermandad": [
+    {
+     "slug": "paz-y-misericordia-sevilla",
+     "motivo": "Agrupación parroquial que sale en las vísperas: no es todavía hermandad de penitencia y el Consejo no la cuenta entre las 71",
+     "fuentes": [
+      "https://inriinformacion.com/2026/03/27/los-recorridos-y-horarios-del-viernes-de-dolores-de-2026/",
+      "https://www.hermandades-de-sevilla.org/hermandades/penitencia/"
+     ]
+    },
+    {
+     "slug": "san-jeronimo-sevilla",
+     "motivo": "Agrupación parroquial que sale en las vísperas: no es todavía hermandad de penitencia y el Consejo no la cuenta entre las 71",
+     "fuentes": [
+      "https://www.sevillaactualidad.com/cofradias/590065-horario-y-recorrido-de-la-ap-rosario-de-san-jeronimo-2026/",
+      "https://www.hermandades-de-sevilla.org/hermandades/penitencia/"
+     ]
+    },
+    {
+     "slug": "las-maravillas-sevilla",
+     "motivo": "Agrupación parroquial que sale en las vísperas: no es todavía hermandad de penitencia y el Consejo no la cuenta entre las 71",
+     "fuentes": [
+      "https://www.artesacro.org/Noticia.asp?idreg=167172",
+      "https://www.hermandades-de-sevilla.org/hermandades/penitencia/"
+     ]
+    },
+    {
+     "slug": "la-humildad-la-espiga-sevilla",
+     "motivo": "Agrupación parroquial que sale en las vísperas: no es todavía hermandad de penitencia y el Consejo no la cuenta entre las 71",
+     "fuentes": [
+      "https://www.artesacro.org/Noticia.asp?idreg=166716",
+      "https://www.hermandades-de-sevilla.org/hermandades/penitencia/"
+     ]
+    },
+    {
+     "slug": "los-desamparados-santo-angel-sevilla",
+     "motivo": "Agrupación parroquial que sale en las vísperas: no es todavía hermandad de penitencia y el Consejo no la cuenta entre las 71",
+     "fuentes": [
+      "https://inriinformacion.com/2026/03/28/los-recorridos-y-horarios-del-sabado-de-pasion-de-2026/",
+      "https://www.hermandades-de-sevilla.org/hermandades/penitencia/"
+     ]
+    }
    ]
   },
   "malaga": {
@@ -96,7 +138,7 @@
    ]
   },
   "jaen": {
-   "cortejos_oficiales": 21,
+   "cortejos_oficiales": 22,
    "cortejos_fuente": "https://cofradiasjaen.org/",
    "cortejos": [
     {
@@ -108,7 +150,7 @@
      ]
     }
    ],
-   "cortejos_como": "el recuento de las 21 entradas del menú «Cofradías de Pasión» de la Agrupación (la Vera Cruz, dos veces)"
+   "cortejos_como": "las 21 entradas del menú «Cofradías de Pasión» de la Agrupación (la Vera Cruz, dos veces) y la Sentencia, admitida por su Vocalía de Pasión para el Lunes Santo de 2026 (https://www.diariojaen.es/jaen/la-sentencia-se-estrena-en-las-calles-jiennenses-el-proximo-lunes-santo-BA10673075), que aún no tiene ficha allí"
   },
   "cordoba": {
    "cortejos": []

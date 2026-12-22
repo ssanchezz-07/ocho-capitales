@@ -1892,10 +1892,16 @@
    "fuentes": ["https://cofradiasdealmeria.es/hermandad-del-gran-poder/", "https://www.lavozdealmeria.com/vivir/el-contador-cofrade/499899/itinerario-horario-lunes-santo-semana-santa-almeria-2026.html", "https://es.wikipedia.org/wiki/Semana_Santa_en_Almer%C3%ADa"
    ]
   },
-  "caridad-y-salud-jaen": {
-   "pasos": [ ["Paso de Cristo", "Jesús de la Caridad ante Caifás."], ["Paso de la Virgen", "María Santísima de la Salud, del cordobés Antonio Bernal Redondo (2011)."]
+  "la-sentencia-jaen": {
+   "pasos": [ ["Paso de misterio", "Nuestro Padre Jesús de la Sentencia, de Darío Fernández, con el sayón lector."]
    ],
-   "fuentes": ["https://www.diariojaen.es/jaen/estos-son-los-horarios-de-las-cofradias-del-lunes-santo-en-jaen-KK11280569", "https://web.archive.org/web/20251216114753/https://cofradiasjaen.org/caridad-y-salud/"
+   "fuentes": ["https://www.diariojaen.es/jaen/la-sentencia-se-estrena-en-las-calles-jiennenses-el-proximo-lunes-santo-BA10673075"
+   ]
+  },
+  "caridad-y-salud-jaen": {
+   "pasos": [ ["Paso de misterio", "Jesús de la Caridad ante Caifás."]
+   ],
+   "fuentes": ["https://web.archive.org/web/20251216114753/https://cofradiasjaen.org/caridad-y-salud/"
    ]
   },
   "divino-maestro-lavatorio-jaen": {
@@ -1952,6 +1958,26 @@
    ],
    "fuentes": ["https://cordopolis.eldiario.es/cordoba-hoy/cristo-almas-realidad-traslado-sepulcro_1_7029686.html", "https://www.gentedepaz.es/todos-los-recorridos-horarios-estrenos-capataces-y-bandas-de-las-procesiones-de-visperas-de-cordoba/", "https://www.gentedepaz.es/todos-los-capataces-de-las-visperas-y-la-semana-santa-de-cordoba-de-2026/"
    ]
+  },
+  "paz-y-misericordia-sevilla": {
+   "pasos": [["Paso de misterio", "El Santísimo Cristo de la Paz, crucificado, con Nuestra Señora de la Misericordia, San Juan y la Magdalena, estas dos últimas de Ángel Luis Tejera."]],
+   "fuentes": ["https://sevillabuenasnoticias.com/viernes-de-dolores-2025-paz-y-misericordia/", "https://es.wikipedia.org/wiki/Semana_Santa_en_Sevilla"]
+  },
+  "san-jeronimo-sevilla": {
+   "pasos": [["Paso de misterio", "Nuestro Padre Jesús del Amor en su Divina Misericordia, tras la tercera caída, ayudado por Simón de Cirene. Todo el misterio es de Mariano Sánchez del Pino."], ["Paso de palio", "María Santísima de la Salud."]],
+   "fuentes": ["https://www.artesacro.org/Noticia/Ver/149899/sabado-pasion-barrio-san-jeronimo-acompano-nuestro-padre-jesus-amor-y", "https://sevillabuenasnoticias.com/sabado-de-pasion-2025-san-jeronimo/"]
+  },
+  "las-maravillas-sevilla": {
+   "pasos": [["Paso de Cristo", "Nuestro Señor de los Afligidos, de Antonio Dubé de Luque (2009)."]],
+   "fuentes": ["https://sevillabuenasnoticias.com/sabado-de-pasion-2025-las-maravillas/", "https://www.artesacro.org/Noticia.asp?idreg=167172"]
+  },
+  "la-humildad-la-espiga-sevilla": {
+   "pasos": [["Paso de misterio", "Nuestro Padre Jesús de la Humildad consuela a las mujeres de Jerusalén, la octava estación del vía crucis. En 2024 estrenó las tallas del romano y de la mujer hebrea."]],
+   "fuentes": ["https://humildadsevillaeste.es/?page_id=8", "https://www.artesacro.org/Noticia.asp?idreg=166716"]
+  },
+  "los-desamparados-santo-angel-sevilla": {
+   "pasos": [["Paso de Cristo", "El Santísimo Cristo de los Desamparados, crucificado de Juan Martínez Montañés (1617)."]],
+   "fuentes": ["https://www.artesacro.org/Noticia/Ver/155539/estreno-sabor-cofradia-cristo-desamparados-santo-angel-se-estreno-este", "https://www.archisevilla.org/nueva-agrupacion-en-la-iglesia-conventual-del-santo-angel/"]
   }
  }
 }

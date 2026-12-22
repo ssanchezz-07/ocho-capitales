@@ -1,65 +1,25 @@
 {
  "jaen": {
-  "puntos": 506,
-  "situados": 482,
-  "pct": 95,
-  "calles_osm": 1945,
+  "puntos": 640,
+  "situados": 640,
+  "pct": 100,
+  "calles_osm": 1948,
   "templos": 35,
   "no_situados": [
    [
-    "Venia",
-    7
-   ],
-   [
-    "Roldán y Marín Venia",
+    "Pza. San Ildefonso",
     3
-   ],
-   [
-    "Cuatro Torres / Constitución",
-    3
-   ],
-   [
-    "inicio",
-    3
-   ],
-   [
-    "Camarín",
-    3
-   ],
-   [
-    "Roldán",
-    2
-   ],
-   [
-    "Bernabé",
-    2
-   ],
-   [
-    "Muñoz",
-    2
-   ],
-   [
-    "Bernabé Soriano mitad",
-    2
-   ],
-   [
-    "Ejido Alcantarilla",
-    2
    ],
    [
     "Pz. San Ildefonso",
     2
    ],
    [
-    "Pilar Imprenta",
+    "Pz. Sta. Luisa Marillac",
     2
    ],
    [
-    "Núñez de Sagrado Balboa Corazón",
-    2
-   ],
-   [
-    "Bernabé Roldán y Marín Soriano",
+    "Plaza San Ildefonso",
     2
    ],
    [
@@ -67,43 +27,31 @@
     2
    ],
    [
-    "final",
+    "Plz. San Ildefonso",
     2
    ],
    [
-    "Sagrado",
-    2
-   ],
-   [
-    "Maestra (Inicio",
-    2
-   ],
-   [
-    "ENCUENTRO",
-    2
-   ],
-   [
-    "Almenas (Inicio",
-    2
-   ],
-   [
-    "Virgen Capilla",
-    2
-   ],
-   [
-    "Escuela Arte",
-    2
-   ],
-   [
-    "Espartería",
-    2
-   ],
-   [
-    "Pza. San Ildefonso",
+    "Jesús de la Piedad",
     1
    ],
    [
-    "Pza. Corazón María",
+    "Venia",
+    1
+   ],
+   [
+    "Cantones (inicio)",
+    1
+   ],
+   [
+    "Pza. S. Ildefonso",
+    1
+   ],
+   [
+    "Pz. S. Ildefonso",
+    1
+   ],
+   [
+    "S. Ildefonso",
     1
    ]
   ]

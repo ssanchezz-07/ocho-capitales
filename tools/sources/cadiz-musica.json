@@ -1,0 +1,1044 @@
+{
+ "generado": "2026-12-22",
+ "ciudad": "cadiz",
+ "fuente": "Programa de Canal Sur Radio, Semana Santa de Cádiz 2026",
+ "anio_lista": 2026,
+ "url_lista": "",
+ "url_novedades": "",
+ "lista2026": [
+  {
+   "blog": "servitas",
+   "slug": "servitas-cadiz",
+   "dia": "Viernes de Dolores",
+   "pasos": [
+    {
+     "paso": "Virgen",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Maestro Tejera",
+       "localidad": "Sevilla",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "merced-obediencia",
+   "slug": "merced-obediencia-cadiz",
+   "dia": "Sábado de Pasión",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Ecce Mater",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "humillacion-piedad",
+   "slug": "humillacion-piedad-cadiz",
+   "dia": "Sábado de Pasión",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Esencia",
+       "localidad": "Sevilla",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-borriquita",
+   "slug": "la-borriquita-cadiz",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical La Salud",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora del Carmen",
+       "localidad": "Villalba del Alcor",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      },
+      {
+       "nombre": "Banda de Música de Albaida del Aljarafe",
+       "localidad": "Albaida del Aljarafe",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "las-penas",
+   "slug": "las-penas-cadiz",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores La Unión",
+       "localidad": "Baena",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Filarmónica de Conil",
+       "localidad": "Conil de la Frontera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "sagrada-cena",
+   "slug": "sagrada-cena-cadiz",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Jesús Nazareno",
+       "localidad": "Campo de Criptana",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música de Santa María del Alcor",
+       "localidad": "El Viso del Alcor",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-despojado",
+   "slug": "el-despojado-cadiz",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Santa Cruz",
+       "localidad": "Almería",
+       "nota": "a la ida",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      },
+      {
+       "nombre": "Banda de Cornetas y Tambores Los Coloraos",
+       "localidad": "Daimiel",
+       "nota": "a la vuelta",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "humildad-y-paciencia",
+   "slug": "humildad-y-paciencia-cadiz",
+   "dia": "Domingo de Ramos",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Rosario",
+       "localidad": "Arriate",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestro Padre Jesús Nazareno",
+       "localidad": "Rota",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "nazareno-del-amor",
+   "slug": "nazareno-del-amor-cadiz",
+   "dia": "Lunes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Sección Musical de los Gitanos",
+       "localidad": "Sevilla",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Formación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Filarmónica de Conil",
+       "localidad": "Conil de la Frontera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-palma",
+   "slug": "la-palma-cadiz",
+   "dia": "Lunes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Veracruz de Utrera",
+       "localidad": "Utrera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Julián Cerdán",
+       "localidad": "Sanlúcar de Barrameda",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-prendimiento",
+   "slug": "el-prendimiento-cadiz",
+   "dia": "Lunes Santo",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical La Salud",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda Municipal de Música Nuestra Señora del Rosario",
+       "localidad": "El Cuervo",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "vera-cruz",
+   "slug": "vera-cruz-cadiz",
+   "dia": "Lunes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Capilla Lignum Crucis",
+       "localidad": "San Fernando",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Capilla musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Maestro Enrique Montero",
+       "localidad": "Chiclana",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-sanidad",
+   "slug": "la-sanidad-cadiz",
+   "dia": "Martes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Capilla Lignum Crucis",
+       "localidad": "San Fernando",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Capilla musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Gailín",
+       "localidad": "Puerto Serrano",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-piedad",
+   "slug": "la-piedad-cadiz",
+   "dia": "Martes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Santísima Trinidad",
+       "localidad": "Palencia",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda Municipal de Música Nuestra Señora del Rosario",
+       "localidad": "El Cuervo",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "jesus-caido-el-senor-del-parque",
+   "slug": "jesus-caido-el-senor-del-parque-cadiz",
+   "dia": "Martes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Virgen de la Oliva",
+       "localidad": "Vejer",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora de Palomares",
+       "localidad": "Trebujena",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-columna",
+   "slug": "la-columna-cadiz",
+   "dia": "Martes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Rosario Coronada",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Filarmónica de Conil",
+       "localidad": "Conil de la Frontera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "ecce-homo",
+   "slug": "ecce-homo-cadiz",
+   "dia": "Martes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Los Gitanos",
+       "localidad": "Málaga",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora del Carmen",
+       "localidad": "Prado del Rey",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-sentencia",
+   "slug": "la-sentencia-cadiz",
+   "dia": "Miércoles Santo",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Cristo de la Elevación",
+       "localidad": "Campo de Criptana",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música de Lora del Río",
+       "localidad": "Lora del Río",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "las-cigarreras",
+   "slug": "las-cigarreras-cadiz",
+   "dia": "Miércoles Santo",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical La Salud",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda Municipal de Bollullos Par del Condado",
+       "localidad": "Bollullos Par del Condado",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "las-aguas",
+   "slug": "las-aguas-cadiz",
+   "dia": "Miércoles Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Cornetas y Tambores Santísimo Cristo de la Victoria",
+       "localidad": "León",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de cornetas y tambores",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Filarmónica de Conil",
+       "localidad": "Conil de la Frontera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-caminito",
+   "slug": "el-caminito-cadiz",
+   "dia": "Miércoles Santo",
+   "pasos": [
+    {
+     "paso": "Virgen",
+     "bandas": [
+      {
+       "nombre": "Capilla San Pablo",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Capilla musical",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "los-afligidos",
+   "slug": "los-afligidos-cadiz",
+   "dia": "Jueves Santo y Madrugada",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Maestro Enrique Montero",
+       "localidad": "Chiclana",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "oracion-en-el-huerto",
+   "slug": "oracion-en-el-huerto-cadiz",
+   "dia": "Jueves Santo y Madrugada",
+   "pasos": [
+    {
+     "paso": "Misterio",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical La Salud",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestra Señora del Carmen",
+       "localidad": "Prado del Rey",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "nazareno-de-santa-maria",
+   "slug": "nazareno-de-santa-maria-cadiz",
+   "dia": "Jueves Santo y Madrugada",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Nuestro Padre Jesús Cautivo",
+       "localidad": "Estepona",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda Municipal de Rota",
+       "localidad": "Rota",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "medinaceli",
+   "slug": "medinaceli-cadiz",
+   "dia": "Jueves Santo y Madrugada",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Sin acompañamiento musical",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Asociación Musical Ciudad de Cádiz",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-perdon",
+   "slug": "el-perdon-cadiz",
+   "dia": "Jueves Santo y Madrugada",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Polillas",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música de Lora del Río",
+       "localidad": "Lora del Río",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "siete-palabras",
+   "slug": "siete-palabras-cadiz",
+   "dia": "Viernes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical La Salud",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-expiracion",
+   "slug": "la-expiracion-cadiz",
+   "dia": "Viernes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Polillas",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Banda de Música de Barbate",
+       "localidad": "Barbate",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "el-descendimiento",
+   "slug": "el-descendimiento-cadiz",
+   "dia": "Viernes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Capilla Lignum Crucis",
+       "localidad": "San Fernando",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Capilla musical",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-buena-muerte",
+   "slug": "la-buena-muerte-cadiz",
+   "dia": "Viernes Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Capilla Musical Calvarium",
+       "localidad": "Sevilla",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Capilla musical",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Capilla San Pablo",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Capilla musical",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "ecce-mater-tua",
+   "slug": "ecce-mater-tua-cadiz",
+   "dia": "Sábado Santo",
+   "pasos": [
+    {
+     "paso": "Virgen",
+     "bandas": [
+      {
+       "nombre": "Sin acompañamiento musical",
+       "localidad": "",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "",
+       "es_banda": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "santo-entierro",
+   "slug": "santo-entierro-cadiz",
+   "dia": "Sábado Santo",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Banda de Música Nuestro Padre Jesús Nazareno",
+       "localidad": "San Fernando",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    },
+    {
+     "paso": "Palio",
+     "bandas": [
+      {
+       "nombre": "Filarmónica de Conil",
+       "localidad": "Conil de la Frontera",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Banda de música",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blog": "la-resurreccion",
+   "slug": "la-resurreccion-cadiz",
+   "dia": "Domingo de Resurrección",
+   "pasos": [
+    {
+     "paso": "Cristo",
+     "bandas": [
+      {
+       "nombre": "Agrupación Musical Ecce Mater",
+       "localidad": "Cádiz",
+       "nota": "",
+       "novedad": false,
+       "redes": [],
+       "tipo": "Agrupación musical",
+       "es_banda": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "novedades2027": []
+}

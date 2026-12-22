@@ -6480,6 +6480,76 @@
     "hora": "18:35",
     "fuente": "https://consejocofradiascadiz.es/la-palabra-del-periodista-pablo-manuel-durio-anuncia-ya-una-nueva-semana-santa",
     "hora_fuente": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%20varios/cruz%20de%20gu%C3%ADa%20radio%20c%C3%A1diz%202026.pdf (pág. 6: salida de la cruz de guía, 18:35)"
+   },
+   {
+    "ciudad": "sevilla",
+    "dia": "Viernes de Dolores",
+    "nombre": "Paz y Misericordia",
+    "nombre_oficial": "Agrupación Parroquial del Santísimo Cristo de la Paz, Nuestra Señora de la Misericordia, Inmaculada Concepción de María y San Luis y San Fernando",
+    "titulares": [
+     "Santísimo Cristo de la Paz",
+     "Nuestra Señora de la Misericordia"
+    ],
+    "sede": "Parroquia de San Luis y San Fernando (Rochelambert)",
+    "hora": "18:00",
+    "paso": "Paso de Cristo: el Santísimo Cristo de la Paz, crucificado, con Nuestra Señora de la Misericordia, San Juan y la Magdalena.",
+    "fuente": "https://inriinformacion.com/2026/03/27/los-recorridos-y-horarios-del-viernes-de-dolores-de-2026/"
+   },
+   {
+    "ciudad": "sevilla",
+    "dia": "Sábado de Pasión",
+    "nombre": "San Jerónimo",
+    "nombre_oficial": "Agrupación Parroquial de Nuestra Señora del Rosario, Nuestro Padre Jesús del Amor en su Divina Misericordia, María Santísima de la Salud y Santa Ángela de la Cruz",
+    "titulares": [
+     "Nuestro Padre Jesús del Amor en su Divina Misericordia",
+     "María Santísima de la Salud"
+    ],
+    "sede": "Parroquia de Nuestra Señora del Rosario (San Jerónimo)",
+    "hora": "17:30",
+    "paso": "Paso de misterio: Nuestro Padre Jesús del Amor en su Divina Misericordia, tras la tercera caída, ayudado por Simón de Cirene. Paso de palio: María Santísima de la Salud.",
+    "fuente": "https://www.sevillaactualidad.com/cofradias/590065-horario-y-recorrido-de-la-ap-rosario-de-san-jeronimo-2026/"
+   },
+   {
+    "ciudad": "sevilla",
+    "dia": "Sábado de Pasión",
+    "nombre": "Las Maravillas",
+    "nombre_oficial": "Agrupación Parroquial del Santísimo Sacramento, Nuestro Señor de los Afligidos, María Santísima de las Maravillas y Santa María de la Cabeza",
+    "titulares": [
+     "Nuestro Señor de los Afligidos",
+     "María Santísima de las Maravillas"
+    ],
+    "sede": "Parroquia de Santa María de la Cabeza (San Diego)",
+    "hora": "18:30",
+    "paso": "Paso de Cristo: Nuestro Señor de los Afligidos. María Santísima de las Maravillas todavía no procesiona.",
+    "fuente": "https://www.artesacro.org/Noticia.asp?idreg=167172"
+   },
+   {
+    "ciudad": "sevilla",
+    "dia": "Sábado de Pasión",
+    "nombre": "La Humildad (La Espiga)",
+    "nombre_oficial": "Agrupación Parroquial de Nuestro Padre Jesús de la Humildad, Nuestra Señora de los Ángeles y Santa Ángela de la Cruz",
+    "titulares": [
+     "Nuestro Padre Jesús de la Humildad",
+     "Nuestra Señora de los Ángeles"
+    ],
+    "sede": "Parroquia de Nuestra Señora de los Ángeles y Santa Ángela de la Cruz (Sevilla Este)",
+    "hora": "17:00",
+    "paso": "Paso de misterio: Nuestro Padre Jesús de la Humildad consuela a las mujeres de Jerusalén. Nuestra Señora de los Ángeles todavía no procesiona.",
+    "fuente": "https://www.artesacro.org/Noticia.asp?idreg=166716"
+   },
+   {
+    "ciudad": "sevilla",
+    "dia": "Sábado de Pasión",
+    "nombre": "Los Desamparados (Santo Ángel)",
+    "nombre_oficial": "Agrupación del Santísimo Cristo de los Desamparados, María Santísima de la Salud, Santo Lignum Crucis, San Juan de la Cruz y Santo Ángel Custodio",
+    "titulares": [
+     "Santísimo Cristo de los Desamparados",
+     "María Santísima de la Salud"
+    ],
+    "sede": "Iglesia conventual del Santo Ángel (calle Rioja)",
+    "hora": "18:00",
+    "paso": "Paso de Cristo: el Santísimo Cristo de los Desamparados. María Santísima de la Salud saldrá por primera vez bajo palio en 2027.",
+    "fuente": "https://inriinformacion.com/2026/03/28/los-recorridos-y-horarios-del-sabado-de-pasion-de-2026/"
    }
   ]
  }

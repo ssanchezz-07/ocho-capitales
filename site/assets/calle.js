@@ -360,7 +360,14 @@
     return c && c.length && c[0][2] < p[0][2] ? c[0][2] : p[0][2];
   }
   // «Por Salida» o «Por Entrada» no se dice: la lista y la ficha dicen «Saliendo de su templo» o «Entrando en su templo»
-  function porDonde(lugar) { return /^salida$/i.test(lugar) ? 'Saliendo de su templo' : /^(entrada|recogida)$/i.test(lugar) ? 'Entrando en su templo' : null; }
+  // «SALIDA (COLEGIO)» y parecidos (Jaén): se lee «Salida (colegio)»
+  function salidaDesde(lugar) { var m = /^salida\s*\((.+)\)$/i.exec(lugar); return m ? '(' + (m[1] === m[1].toUpperCase() ? m[1].toLowerCase() : m[1]) + ')' : ''; }
+  function porDonde(lugar) { return /^salida$/i.test(lugar) ? 'Saliendo de su templo' : salidaDesde(lugar) ? 'Saliendo ' + salidaDesde(lugar) : /^(entrada|recogida)$/i.test(lugar) ? 'Entrando en su templo' : null; }
+  // de dónde sale: el lugar de quien sale primero (la cruz de guía puede salir del templo y el paso de otro sitio: la Sentencia de Jaén)
+  function sitioSalida(h) {
+    var p = h.t.paso || h.t.cruz, l = (salidaDe(h) < p[0][2] ? h.t.cruz : p)[0][3];
+    return salidaDesde(l) || 'de ' + l.toLowerCase().replace(/^salida$/, 'su templo');
+  }
   // la cruz de guía ya está en la calle y el paso aún no ha salido
   function soloCruz(h, t) { return !!(h.t.cruz && h.t.paso && t >= h.t.cruz[0][2] && t < h.t.paso[0][2]); }
   // Minutos que la cruz de guía le lleva al paso a la hora t, contados por hora: en la salida, en la entrada y en cada sitio por el
@@ -590,7 +597,7 @@
     var c = $('[data-ficha-cuerpo]'), itiAbierto = fichaDe === h.s && !!c.querySelector('details.oc-calle-iti[open]'); fichaDe = h.s; c.textContent = '';
     var pts = h.t.paso || h.t.cruz, p = enTramo(pts, T);
     var est = document.createElement('p'); est.className = 'oc-calle-estado';
-    est.textContent = !p ? '' : p.estado === 'antes' && soloCruz(h, T) ? 'La cruz de guía salió a las ' + hhmm(h.t.cruz[0][2]) + '; ' + (h.pa ? 'el palio' : 'el paso') + ' sale a las ' + hhmm(pts[0][2]) : p.estado === 'antes' ? 'Sale a las ' + hhmm(salidaDe(h)) + ' de ' + pts[0][3].toLowerCase().replace(/^salida$/, 'su templo') : p.estado === 'despues' ? 'Ya se ha recogido (' + hhmm(pts[pts.length - 1][2]) + ')' : porDonde(pts[p.i][3]) || 'Ahora, aproximadamente, por ' + pts[p.i][3];
+    est.textContent = !p ? '' : p.estado === 'antes' && soloCruz(h, T) ? 'La cruz de guía salió a las ' + hhmm(h.t.cruz[0][2]) + '; ' + (h.pa ? 'el palio' : 'el paso') + ' sale a las ' + hhmm(pts[0][2]) : p.estado === 'antes' ? 'Sale a las ' + hhmm(salidaDe(h)) + ' ' + sitioSalida(h) : p.estado === 'despues' ? 'Ya se ha recogido (' + hhmm(pts[pts.length - 1][2]) + ')' : porDonde(pts[p.i][3]) || 'Ahora, aproximadamente, por ' + pts[p.i][3];
     c.appendChild(est);
     if (h.coln) {
       var hb = document.createElement('p'); hb.className = 'oc-calle-habito';
@@ -616,7 +623,7 @@
     // con cruz de guía, la salida de esta lista es la del paso, no la de la cofradía («Sale a las», arriba): «Salida del palio» (o
     // «del paso»). Vera Cruz y Oración de Huelva, a las 18:40: «Sale a las 19:10» y, debajo, «19:55 Salida» (revisión del 1-dic)
     var delPaso = !!(h.t.cruz && h.t.paso && pts === h.t.paso);
-    oficiales.slice(0, 5).forEach(function (q) { var li = document.createElement('li'); var hh = document.createElement('b'); hh.textContent = (h.x && !q[4] ? '≈' : '') + hhmm(q[2]); var l = document.createElement('span'); l.textContent = (delPaso && /^salida$/i.test(q[3]) ? 'Salida del ' + (h.pa ? 'palio' : 'paso') : q[3]) + (q[5] ? ' (aprox.)' : ''); li.appendChild(hh); li.appendChild(l); ol.appendChild(li); });
+    oficiales.slice(0, 5).forEach(function (q) { var li = document.createElement('li'); var hh = document.createElement('b'); hh.textContent = (h.x && !q[4] ? '≈' : '') + hhmm(q[2]); var l = document.createElement('span'); l.textContent = (delPaso && /^salida$/i.test(q[3]) ? 'Salida del ' + (h.pa ? 'palio' : 'paso') : salidaDesde(q[3]) ? 'Salida ' + (delPaso ? 'del ' + (h.pa ? 'palio' : 'paso') + ' ' : '') + salidaDesde(q[3]) : q[3]) + (q[5] ? ' (aprox.)' : ''); li.appendChild(hh); li.appendChild(l); ol.appendChild(li); });
     c.appendChild(ol);
     var dest = oficiales[Math.min(1, oficiales.length - 1)] || pts[pts.length - 1];
     var acc = document.createElement('div'); acc.className = 'oc-calle-acc';

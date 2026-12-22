@@ -338,6 +338,110 @@
       "fuente": "https://eldiariocofrade.org/uncategorized/la-soledad-de-cantillana-pondra-sus-sones-a-maria-santisima-de-la-concepcion-en-la-semana-santa-de-2027/",
       "medio": "El Diario Cofrade",
       "fecha": "2026-11-02"
+    },
+    {
+      "slug": "paz-y-misericordia-sevilla",
+      "anio": 2026,
+      "paso": "Cristo",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Nuestra Señora de los Ángeles",
+        "localidad": "Sevilla",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://inriinformacion.com/2026/03/27/los-principales-datos-de-interes-del-viernes-de-dolores-de-2026/",
+      "medio": "INRI",
+      "fecha": "2026-03-27"
+    },
+    {
+      "slug": "san-jeronimo-sevilla",
+      "anio": 2026,
+      "paso": "Cristo",
+      "banda": {
+        "nombre": "Agrupación Musical Jesús Nazareno",
+        "localidad": "La Algaba",
+        "tipo": "Agrupación musical"
+      },
+      "fuente": "https://inriinformacion.com/2026/03/28/los-principales-datos-de-interes-del-sabado-de-pasion-de-2026/",
+      "medio": "INRI",
+      "fecha": "2026-03-28"
+    },
+    {
+      "slug": "san-jeronimo-sevilla",
+      "anio": 2026,
+      "paso": "Palio",
+      "banda": {
+        "nombre": "Banda Municipal de Bollullos Par del Condado",
+        "localidad": "Bollullos Par del Condado",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://inriinformacion.com/2026/03/28/los-principales-datos-de-interes-del-sabado-de-pasion-de-2026/",
+      "medio": "INRI",
+      "fecha": "2026-03-28"
+    },
+    {
+      "slug": "las-maravillas-sevilla",
+      "anio": 2026,
+      "paso": "Cristo",
+      "banda": {
+        "nombre": "Banda de Cornetas y Tambores Nuestra Señora del Sol",
+        "localidad": "Sevilla",
+        "tipo": "Banda de cornetas y tambores"
+      },
+      "fuente": "https://inriinformacion.com/2026/03/28/los-principales-datos-de-interes-del-sabado-de-pasion-de-2026/",
+      "medio": "INRI",
+      "fecha": "2026-03-28"
+    },
+    {
+      "slug": "la-humildad-la-espiga-sevilla",
+      "anio": 2026,
+      "paso": "Cruz de guía",
+      "banda": {
+        "nombre": "Agrupación Musical Juvenil María Santísima del Rocío",
+        "localidad": "Sevilla",
+        "tipo": "Agrupación musical"
+      },
+      "fuente": "https://www.artesacro.org/Noticia.asp?idreg=166716",
+      "medio": "Arte Sacro",
+      "fecha": "2026-03-07"
+    },
+    {
+      "slug": "la-humildad-la-espiga-sevilla",
+      "anio": 2026,
+      "paso": "Misterio",
+      "banda": {
+        "nombre": "Agrupación Musical Nuestro Padre Jesús de la Redención",
+        "localidad": "Sevilla",
+        "tipo": "Agrupación musical"
+      },
+      "fuente": "https://www.artesacro.org/Noticia.asp?idreg=166716",
+      "medio": "Arte Sacro",
+      "fecha": "2026-03-07"
+    },
+    {
+      "slug": "los-desamparados-santo-angel-sevilla",
+      "anio": 2026,
+      "paso": "Cristo",
+      "banda": {
+        "nombre": "Banda Municipal de Música de La Puebla del Río",
+        "localidad": "La Puebla del Río",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://inriinformacion.com/2026/03/28/los-principales-datos-de-interes-del-sabado-de-pasion-de-2026/",
+      "medio": "INRI",
+      "fecha": "2026-03-28"
+    },
+    {
+      "slug": "los-desamparados-santo-angel-sevilla",
+      "anio": 2027,
+      "paso": "Palio",
+      "banda": {
+        "nombre": "Banda de Música de la Sociedad Filarmónica Nuestra Señora del Carmen",
+        "localidad": "Salteras",
+        "tipo": "Banda de música"
+      },
+      "fuente": "https://www.elpespunte.es/articulo/cofrade/virgen-salud-santo-angel-estrenara-palio-sabado-pasion-2027-musica-carmen-salteras/20260204133115122776.html",
+      "medio": "El Pespunte",
+      "fecha": "2026-02-04"
     }
   ]
 }
