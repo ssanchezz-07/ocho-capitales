@@ -498,28 +498,22 @@
 html:has(.oc-home.hay-ext) .oc-cunao-btn .oc-cunao-bocadillo { bottom: 6px; }
 @media (max-width: 340px), (max-height: 600px) { html:has(.oc-home.hay-ext) .oc-cunao-btn .oc-cunao-bocadillo { display: none; } }
 
-/* ---------- Mapa en relieve (22-dic): montañas y luces reales bajo el bordado. Las imágenes sobresalen 60 unidades del mapa por cada lado ---------- */
-.oc-mapa-relieve, .oc-mapa-luces { position: absolute; left: -6%; top: -9.756%; width: 112%; height: 119.512%; max-width: none; pointer-events: none; opacity: 0; transition: opacity .7s ease; }
-.con-relieve .oc-mapa-relieve, .con-relieve .oc-mapa-luces { opacity: 1; }
+/* ---------- Mapa «Noche» (22-dic): Andalucía de noche desde el espacio. Las imágenes sobresalen del mapa 200 unidades a los lados y 170 arriba y abajo ---------- */
+.oc-mapa-tierra, .oc-mapa-luces { position: absolute; left: -20%; top: -27.642%; width: 140%; height: 155.285%; max-width: none; pointer-events: none; opacity: 0; transition: opacity .7s ease; }
+.con-noche .oc-mapa-tierra, .con-noche .oc-mapa-luces { opacity: 1; }
 .oc-mapa-luces { -webkit-mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 240% 100% no-repeat; mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 240% 100% no-repeat; }
 .is-encendido .oc-mapa-luces { -webkit-mask-position: 0 0; mask-position: 0 0; transition: opacity .7s ease, -webkit-mask-position 2.2s cubic-bezier(.35, 0, .3, 1), mask-position 2.2s cubic-bezier(.35, 0, .3, 1); }
-.oc-portada .con-relieve .oc-prov2 { fill-opacity: 0; cursor: pointer; transition: fill-opacity .25s ease, opacity .45s ease; }
-.oc-portada .con-relieve .oc-bd-pelo, .oc-portada .con-relieve .oc-detalle { display: none; }
-.oc-portada [data-sel] .con-relieve .oc-prov2 { fill-opacity: 1; }
-.oc-portada [data-sel] .oc-mapa-relieve, .oc-portada [data-sel] .oc-mapa-luces { opacity: 0; transition: opacity .25s ease; }
-.oc-bordado, .oc-colg-hilos { pointer-events: none; }
-.con-relieve .oc-bd-cordon-base { stroke: rgb(20 8 2 / .7); stroke-width: 2.6px; }
-.con-relieve .oc-bd-cordon { stroke: #e9c878; stroke-width: 1.1px; stroke-dasharray: none; }
-.con-relieve .oc-bd-emb-base { stroke: rgb(14 5 18 / .82); stroke-width: 3.4; }
-.con-relieve .oc-bd-emb { stroke: #ffe6a6; stroke-width: 1.15; stroke-dasharray: none; }
-.oc-portada .oc-bd-catedrales, .oc-portada .oc-mares { pointer-events: none; }
-.oc-portada .oc-capnom { color: #fff3cf; text-shadow: 0 0 2px #12061c, 0 1px 2px #12061c, 0 0 8px rgb(10 4 16 / .95); }
+.oc-home .oc-portada .oc-prov2 { fill: #22123a; stroke: transparent; stroke-width: 1.4px; cursor: pointer; transition: fill .25s ease, fill-opacity .25s ease, stroke .25s ease, opacity .45s ease; }
+.oc-home .oc-portada .con-noche .oc-prov2 { fill-opacity: 0; }
+.oc-home .oc-portada .oc-prov2.is-luz { fill: color-mix(in srgb, var(--c) 70%, #f0d79c); fill-opacity: .3; stroke: #f0d79c; }
+.oc-home .oc-portada [data-sel] .oc-prov2 { fill: #1b0f2e; fill-opacity: 1; }
+.oc-home .oc-portada [data-sel] .oc-prov2.is-on { fill: color-mix(in srgb, var(--c) 45%, #1b0f2e); }
+.oc-home .oc-portada [data-sel] .oc-mapa-tierra, .oc-home .oc-portada [data-sel] .oc-mapa-luces { opacity: 0; transition: opacity .25s ease; }
+.oc-home .oc-portada .oc-mares { pointer-events: none; }
+.oc-home .oc-portada .oc-capnom { color: #fff; font-size: clamp(.95rem, 1.7vw, 1.3rem); text-shadow: 0 0 3px #0a0412, 0 0 7px #0a0412, 0 1px 12px #0a0412; transition: color .2s ease; }
+.oc-home .oc-portada .oc-capnom.is-luz { color: #f0d79c; }
 .oc-capnom.is-l { transform: translate(calc(-100% - 10px), -50%); }
-.oc-mares text { fill: rgb(214 200 236 / .68); }
-.oc-pieza { pointer-events: none; }
-.oc-pieza-hueco { fill: #0a0410; }
-.oc-pieza-canto { fill: color-mix(in srgb, var(--c) 30%, #1a0c04); transform: translateY(9px); }
-.oc-pieza-filo { fill: rgb(255 226 160 / .1); stroke: #ffe6a6; stroke-width: 1.8px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.oc-pieza-alza { transition: transform .3s cubic-bezier(.2, .9, .25, 1); }
-.oc-pieza.is-arriba .oc-pieza-alza { transform: translateY(-11px); }
-@media (prefers-reduced-motion: reduce) { .oc-mapa-relieve, .oc-mapa-luces, .is-encendido .oc-mapa-luces, .oc-pieza-alza, .oc-portada .con-relieve .oc-prov2 { transition: none; } }
+.oc-home .oc-portada .oc-punto { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff4d6; box-shadow: 0 0 6px 2px rgb(255 226 160 / .9), 0 0 18px 6px rgb(255 180 80 / .45); }
+.oc-home .oc-portada .oc-punto::after { inset: -19px; }
+.oc-mares text { fill: rgb(214 200 236 / .6); }
+@media (prefers-reduced-motion: reduce) { .oc-mapa-tierra, .oc-mapa-luces, .is-encendido .oc-mapa-luces, .oc-home .oc-portada .oc-prov2, .oc-home .oc-portada .oc-capnom { transition: none; } }

@@ -1,10 +1,13 @@
 # Decisiones de diseño y técnicas
 
-## 2026-12-22 · El mapa de la portada, en relieve (Pablo, con el mapa rodeado: «esto también me gustaría mejorarlo»)
-- **Qué cambia:** bajo el bordado van las montañas y las luces reales de las ocho provincias, cada una en el color de su capital. El cordón pasa de puntadas a hilo continuo, porque a puntadas se perdía sobre el relieve. En el móvil, «Cádiz» se escribe sobre el mar.
-- **Tocar:** la provincia entera elige su capital (antes solo la bandera, el punto o el nombre) y se levanta al pulsarla o al pasar el ratón.
-- **Cómo está hecho:** dos imágenes generadas (`tools/generar-mapa-relieve.py`), 105 KB en el móvil y 145 KB en el ordenador. Se piden con la página ya pintada; si faltan, queda el mapa liso. Las luces se encienden una vez, de oeste a este, al llegar el globo.
-- **Velocidad:** el relieve va en lienzo, así que Lighthouse no lo cuenta como imagen principal; puesto como imagen, la portada bajaba de 86 a 80. En esta máquina la portada da 85–87 con y sin el mapa nuevo. El 96 que se apuntó para el PR 16 fue una medida suelta: repetida, no se sostiene.
+## 2026-12-22 · El mapa de la portada, Andalucía de noche desde el espacio (Pablo: «esto también me gustaría mejorarlo»; al verlo, «eso sí me gusta más»)
+- **Qué cambia:** el mapa «Bordado» (provincias de colores, cordón y catedrales) deja paso a la vista nocturna real de la NASA (Black Marble 2016), en el morado de la casa. Quedan las luces de los pueblos y los nombres de las ocho capitales.
+- **Descartado por Pablo antes:** relieve en los colores de las capitales («no me convence»), maqueta 3D, orfebrería y noche de velas («raros, muy saturados»), y dos versiones sobrias con bordes de oro («son feos»).
+- **Tocar:** la provincia entera elige su capital y se enciende en oro al pulsarla o al pasar el ratón.
+- **Globo:** al llegar anochece y se funde con este mismo mapa. Las provincias ya no se tiñen de colores.
+- **Cómo está hecho:** dos imágenes, tierra y luces (`tools/generar-mapa-noche.py`): 119 KB en el móvil y 192 KB en el ordenador. Se piden con la página ya pintada; si faltan, queda la silueta en terciopelo oscuro. Van en lienzo, así que Lighthouse no las cuenta como imagen principal.
+- **Velocidad:** portada en local, sin tarjeta gráfica, 87–94 en cuatro medidas (85–87 antes). El 96 que se apuntó para el PR 16 fue una medida suelta.
+- `site/data/mapa-detalle.json` y su generador ya no se usan en la portada.
 
 ## 2026-12-22 · Entrada del globo renovada y la tela sin frenar la carga (Pablo: «¿cómo la mejorarías para que fuese más impresionante?»)
 - **Globo** (`site/assets/globo.js`): el cuerpo se pinta con WebGL propio (terciopelo con relieve, luz de amanecer, la vela de Andalucía desde el primer instante, incienso y el suelo inclinado en la bajada). Las líneas de oro siguen en SVG. Dura lo mismo, unos 6 s, y sale una vez por visita.

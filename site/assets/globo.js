@@ -149,13 +149,13 @@
       var n = {}; ['aura', 'aura2', 'mar', 'tierra', 'tierra5', 'espana', 'sombra', 'galon'].forEach(function (k) { n[k] = el('path', { 'class': 'oc-gl-' + k }, S); });
       n.mar.setAttribute('fill', 'url(#oc-gl-mar)'); n.sombra.setAttribute('fill', 'url(#oc-gl-sombra)');
       var gP = el('g', {}, S), gC = el('g', {}, S);
-      var provs = datos.prov.map(function (p) { var f = provinciaGeo(p, P), e = el('path', { 'class': 'oc-gl-prov' }, gP); e.style.fill = p.c; e.style.fillOpacity = 0; return { f: f, e: e, s: p.s }; });
+      var provs = datos.prov.map(function (p) { var f = provinciaGeo(p, P), e = el('path', { 'class': 'oc-gl-prov' }, gP); e.style.fill = '#22123a'; e.style.fillOpacity = 0; return { f: f, e: e, s: p.s }; });
       var caps = (datos.caps || []).map(function (c) {
         var ll = [P.lon0 + (c.x / 100 * P.ancho - P.pad) / P.sx, P.lat1 - (c.y / 100 * P.alto - P.pad) / P.sy];
-        var g = el('g', { 'class': 'oc-gl-cap', opacity: '0' }, gC); el('circle', { r: '6', fill: c.c }, g); return { ll: ll, g: g, s: c.s };
+        var g = el('g', { 'class': 'oc-gl-cap', opacity: '0' }, gC); el('circle', { r: '4', fill: '#fff4d6' }, g); return { ll: ll, g: g, s: c.s };
       });
       var proy = d3.geoOrthographic().clipAngle(90).precision(0.3), ruta = d3.geoPath(proy), esfera = { type: 'Sphere' };
-      var pinta = null; try { pinta = cuerpo(cv, d3, M, o.relieve); } catch (e) { } if (pinta) capa.classList.add('con-cuerpo'); else cv.remove();
+      var pinta = null; try { pinta = cuerpo(cv, d3, M, o.relieve); } catch (e) { } if (pinta) { capa.classList.add('con-cuerpo'); provs.forEach(function (p) { p.e.style.fill = '#f0d79c'; }); } else cv.remove();
       // un hilo por capital: de su luz al palo de su colgadura
       var cuerdas = [];
       function tender() {
@@ -190,12 +190,12 @@
         n.aura.setAttribute('d', esf); n.aura2.setAttribute('d', esf); n.mar.setAttribute('d', esf);
         // sin saltos: la costa de 1:110m se funde poco a poco con la de 1:50m, y al llegar la tierra deja paso a las provincias,
         // que son las mismas del mapa de la portada (el fundido final no cambia ninguna forma)
-        var a5 = cl((cerca - 2) / 2.2), sale = 1 - cl((t - 4700) / 900);
+        var a5 = cl((cerca - 2) / 2.2), sale = pinta ? 1 - cl((t - 5700) / 600) : 1 - cl((t - 4700) / 900);
         n.tierra.setAttribute('d', a5 < 1 ? ruta(M.tierra110) : ''); n.tierra5.setAttribute('d', a5 > 0 ? ruta(M.tierra50) : ''); n.espana.setAttribute('d', ruta(M.espana));
         n.tierra.style.opacity = ((1 - a5) * sale).toFixed(3); n.tierra5.style.opacity = (a5 * sale).toFixed(3); n.espana.style.opacity = sale.toFixed(3);
         n.sombra.setAttribute('d', cerca < 4.5 ? esf : ''); n.sombra.style.opacity = 1 - cl((cerca - 2.5) / 2);
         n.galon.setAttribute('d', cerca > 5 ? ruta(M.espana) : ''); n.galon.style.opacity = (cl((cerca - 5) / 3) * sale).toFixed(3);
-        var vp = cerca > 6; provs.forEach(function (p) { p.e.setAttribute('d', vp ? ruta(p.f) : ''); p.e.style.strokeOpacity = cl((cerca - 6) / 2).toFixed(3); });
+        var vp = cerca > 6; provs.forEach(function (p) { p.e.setAttribute('d', vp ? ruta(p.f) : ''); p.e.style.strokeOpacity = (cl((cerca - 6) / 2) * (pinta ? 1 - cl((t - 5300) / 700) : 1)).toFixed(3); });
         caps.forEach(function (c) { var q = proy(c.ll); c.g.setAttribute('transform', 'translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')'); });
         if (pinta) {
           // el suelo se inclina en plena bajada, como desde el aire, y se endereza al llegar (el último cuadro es el mapa, plano)
@@ -204,19 +204,19 @@
           vuelo.style.transform = tl > 0.001 ? 'perspective(' + Math.round(m * 1.7) + 'px) rotateX(' + (46 * tl).toFixed(2) + 'deg) scale(' + (1 + 0.12 * tl).toFixed(3) + ')' : 'none';
           vuelo.classList.toggle('es-inclinado', tl > 0.001);
           pinta({ w: W * (1 + 2 * MA), h: H * (1 + 2 * MA), dpr: calidad * Math.min(devicePixelRatio || 1, W > 900 ? 1 : 1.5), cx: proy.translate()[0] + W * MA, cy: proy.translate()[1] + H * MA, vx: (qv ? qv[0] : -999) + W * MA, vy: (qv ? qv[1] : -999) + H * MA,
-            k: k, t: t / 1000, sale: sale, humo: suave(2500, 3300, t) * (1 - suave(3700, 4600, t)), vela: suave(250, 900, t) * (1 - suave(4300, 4800, t)) * (1 + 0.8 * suave(1500, 3600, t)), cerca: cerca, lon: lon, lat: lat, alba: sine(cl((t - 700) / 3900)) * 0.9, sol: suave(500, 1300, t) * (1 - suave(1500, 2700, t)), pav: suave(1700, 2500, t) * (1 - suave(4000, 4900, t)), onda: cl((t - 3950) / 1150), recorte: tl > 0.001 ? null : [W * MA, H * MA, W, H] });
+            k: k, t: t / 1000, sale: sale, humo: suave(2500, 3300, t) * (1 - suave(3700, 4600, t)), vela: suave(250, 900, t) * (1 - suave(4300, 4800, t)) * (1 + 0.8 * suave(1500, 3600, t)), cerca: cerca, lon: lon, lat: lat, alba: sine(cl((t - 700) / 3900)) * 0.9 * (1 - 0.75 * suave(4200, 5400, t)), sol: suave(500, 1300, t) * (1 - suave(1500, 2700, t)), pav: suave(1700, 2500, t) * (1 - suave(4000, 4900, t)), onda: cl((t - 3950) / 1150), recorte: tl > 0.001 ? null : [W * MA, H * MA, W, H] });
           if (!o.quieto) hilar(t);
         }
-        // al llegar: las provincias se tiñen una a una de oeste a este y se enciende su capital
+        // al llegar: las provincias destellan una a una de oeste a este (sin WebGL, se tiñen) y se enciende su capital
         ORDEN.forEach(function (s, i) {
           var k1 = cl((t - 4350 - i * 130) / 450);
-          provs.forEach(function (p) { if (p.s === s) p.e.style.fillOpacity = (0.82 * k1).toFixed(3); });
+          provs.forEach(function (p) { if (p.s === s) p.e.style.fillOpacity = (pinta ? 0.2 * k1 * (1 - cl((t - 4750 - i * 130) / 700)) : 0.82 * k1).toFixed(3); });
           caps.forEach(function (c) { if (c.s === s) c.g.setAttribute('opacity', cl((t - 4450 - i * 130) / 300).toFixed(3)); });
         });
         if (pinta) vuelo.style.opacity = cl(t / 700); else { S.style.transform = 'scale(' + (0.92 + 0.08 * cl(t / 1000)) + ')'; S.style.opacity = cl(t / 700); }
         // al llegar, el mar del globo se va y queda el mismo cielo estrellado de la portada
         n.mar.style.opacity = n.aura.style.opacity = n.aura2.style.opacity = sale.toFixed(3);
-        capa.style.opacity = 1 - cl((t - 5600) / 700);
+        capa.style.opacity = pinta ? 1 - sine(cl((t - 5150) / 1150)) : 1 - cl((t - 5600) / 700);
       }
       // el relieve pesa 170 KB: se le espera un momento; si no llega, el planeta sale liso
       var listo = pinta ? Promise.race([pinta.llega, new Promise(function (ok) { setTimeout(ok, 1500); })]) : Promise.resolve();

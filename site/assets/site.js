@@ -629,86 +629,34 @@
         // y, tras «load», a que el navegador haya pintado ya las imágenes de la página: así el globo no se les cuela delante
         if (document.readyState === 'complete') pintado(arrancar); else { addEventListener('load', function () { pintado(arrancar); }, { once: true }); setTimeout(arrancar, 1800); }
       })();
-      // ---- Mapa «Bordado» (elegido por Pablo, 26-oct): cada provincia, un repostero de terciopelo con cordón de oro, y junto a
-      // cada capital su catedral bordada a puntadas. Ríos y sierras: Natural Earth (dominio público, tools/generar-mapa-detalle.mjs).
-      // Las catedrales son dibujos propios y esquemáticos (sin derechos de terceros), en una cuadrícula de 32 con el suelo en y=30.
-      var vbM = datos.vb.split(' ').map(Number), todo = datos.prov.map(function (p) { return p.d; }).join('');
-      var CATEDRAL = {
-        // la Giralda y la nave gótica
-        sevilla: 'M3 30h28M9 30V10h6v20M10 10V6h4v4M11 6V3.5h2V6M12 3.5V1M12 14v3M12 20v3M15 30V18h14v12M18 30v-4a2 2 0 0 1 4 0v4M24 30v-4a2 2 0 0 1 4 0v4M17 18v-2.5M21 18v-2.5M25 18v-2.5M29 18v-2.5',
-        // «la Manquita»: una sola torre acabada
-        malaga: 'M2 30h29M4 30V9h6v21M5 9V6.5h4V9M5 6.5q2-3.5 4 0M7 3v1M10 30V14h16v16M10 14l8-4 8 4M15.5 30v-5a2.5 2.5 0 0 1 5 0v5M13 18v2M23 18v2M26 30V18h5v12',
-        // la fachada de los tres grandes arcos
-        granada: 'M2 30h29M6 30V10h20v20M5 10h22M10 10V7h12v3M16 7V4.5M8 30V18a2 2 0 0 1 4 0v12M14 30V15a2 2 0 0 1 4 0v15M20 30V18a2 2 0 0 1 4 0v12M26 30V13h5v17',
-        // la Mezquita-Catedral: arcos de herradura y la torre del alminar
-        cordoba: 'M1 30h30M2 30V20h20v10M2 18.5h20M4 30v-4a2.2 2.2 0 1 1 4 0v4M10 30v-4a2.2 2.2 0 1 1 4 0v4M16 30v-4a2.2 2.2 0 1 1 4 0v4M23 30V8h6v22M24 8V5h4v3M25 5V3h2v2M26 3V1M26 12v3',
-        // la cúpula dorada entre dos torres
-        cadiz: 'M1 30h30M8 30V17h16v13M9 17a7 7 0 0 1 14 0M14.5 10V7.5h3V10M16 7.5V5M3 30V12h5v18M24 30V12h5v18M3.5 12l2-3 2 3M24.5 12l2-3 2 3M14 30v-4a2 2 0 0 1 4 0v4',
-        // la Merced: fachada barroca con dos torres
-        huelva: 'M1 30h30M8 30V14h16v16M8 14l8-5 8 5M3 30V9h5v21M24 30V9h5v21M3 9q2.5-4 5 0M24 9q2.5-4 5 0M14 30v-5a2 2 0 0 1 4 0v5M16 18a1.3 1.3 0 1 0 .1 0',
-        // la catedral-fortaleza, con almenas
-        almeria: 'M1 30h30M3 30V14h20v16M3 14v-2h2.5v2M8 14v-2h2.5v2M13 14v-2h2.5v2M18 14v-2h2.5v2M23 30V8h6v22M23 8V6h2v2M27 8V6h2v2M11 30v-4a2 2 0 0 1 4 0v4M7 19v3M19 19v3',
-        // la fachada renacentista entre dos torres con cupulín
-        jaen: 'M1 30h30M9 30V13h14v17M9 13h14M11 13v-1.5M14 13v-1.5M18 13v-1.5M21 13v-1.5M3 30V10h6v20M23 30V10h6v20M3.5 10a2.5 2.5 0 0 1 5 0M23.5 10a2.5 2.5 0 0 1 5 0M6 7.5V5.5M26 7.5V5.5M12 30v-5a1.5 1.5 0 0 1 3 0v5M17 30v-5a1.5 1.5 0 0 1 3 0v5'
-      };
-      var defs = el('defs', {}), clip = el('clipPath', { id: 'oc-and-clip' }); clip.appendChild(el('path', { d: todo })); defs.appendChild(clip);
-      var tp = el('pattern', { id: 'oc-terciopelo', width: '4', height: '4', patternUnits: 'userSpaceOnUse' }); tp.appendChild(el('path', { d: 'M0 4L4 0', 'class': 'oc-pelo' })); defs.appendChild(tp);
-      svg.insertBefore(defs, svg.firstChild);
-      var gb = el('g', { 'class': 'oc-bordado', 'aria-hidden': 'true' }); svg.appendChild(gb);
-      gb.appendChild(el('path', { d: todo, 'class': 'oc-bd-pelo' }));
-      gb.appendChild(el('path', { d: todo, 'class': 'oc-bd-cordon-base' }));
-      gb.appendChild(el('path', { d: todo, 'class': 'oc-bd-cordon' }));
-      // Sin ríos (Pablo, 26-oct: «quita los ríos»); las sierras quedan como un relieve suave
-      if (datos.detalle) {
-        var det = el('g', { 'class': 'oc-detalle', 'clip-path': 'url(#oc-and-clip)', 'aria-hidden': 'true' });
-        datos.detalle.sierras.forEach(function (s) { det.appendChild(el('path', { 'class': 'oc-sierra', d: s.d })); });
-        svg.appendChild(det);
-      }
-      // Relieve y luces reales (22-dic, Pablo: «esto también me gustaría mejorarlo»): dos imágenes hechas con tools/generar-mapa-relieve.py,
-      // debajo del bordado, más pequeñas en el móvil. Se piden con la página ya pintada; mientras llegan, o si fallan, queda el terciopelo liso de siempre.
+      // ---- Mapa «Noche» (elegido por Pablo, 22-dic): Andalucía vista de noche desde el espacio, con la imagen real de la NASA, sin fronteras
+      // ni dibujos: la tierra apenas se adivina y mandan las luces de los pueblos. Sustituye al «Bordado» del 26-oct. Dos imágenes, tierra y
+      // luces (tools/generar-mapa-noche.py), que se piden con la página ya pintada; sin ellas queda la silueta en terciopelo oscuro.
+      var vbM = datos.vb.split(' ').map(Number), estrecho = mapa.clientWidth < 520, encender = function () { mapa.classList.add('is-encendido'); };
+      // la provincia se enciende al pasar el ratón o al tocarla (ella, su punto o su nombre)
+      var luzP = '', apaga = 0, provM = $$('.oc-prov2', svg);
+      function iluminar(c) { clearTimeout(apaga); if (actual) c = ''; if (luzP === c) return; luzP = c; provM.forEach(function (n) { n.classList.toggle('is-luz', n.getAttribute('data-prov') === c); }); $$('.oc-capnom', mapa).forEach(function (n) { n.classList.toggle('is-luz', n.getAttribute('data-capnom') === c); }); }
+      function deQuien(t) { var n = t.closest && t.closest('[data-prov],[data-punto],[data-capnom]'); return n ? n.getAttribute('data-prov') || n.getAttribute('data-punto') || n.getAttribute('data-capnom') : ''; }
+      mapa.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') iluminar(deQuien(e.target)); });
+      mapa.addEventListener('pointerdown', function (e) { iluminar(deQuien(e.target)); });
+      mapa.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { clearTimeout(apaga); apaga = setTimeout(function () { iluminar(''); }, 250); } });
+      ['pointerleave', 'pointercancel'].forEach(function (n) { mapa.addEventListener(n, function () { iluminar(''); }); });
+      mapa.addEventListener('click', function (e) { var n = e.target.closest && e.target.closest('.oc-prov2'); if (n) { iluminar(''); elegir(n.getAttribute('data-prov')); } });
       if (datos.mapa && !(navigator.connection && navigator.connection.saveData)) (function () {
-        var FOTOS = mapa.clientWidth < 520 && datos.mapaMovil || datos.mapa, XL = 'http://www.w3.org/1999/xlink', MG = 60, puestas = false, encender = function () { if (puestas) mapa.classList.add('is-encendido'); };
-        // la provincia se levanta de la pieza al pasar el ratón o al tocarla, y baja sola
-        var pieza = null, cual = '', baja = 0;
-        function soltarPieza() { if (!pieza) return; var p = pieza; pieza = null; cual = ''; p.classList.remove('is-arriba'); setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 320); }
-        function levantar(p) {
-          clearTimeout(baja); if (!puestas || actual || cual === p.s) return; soltarPieza(); cual = p.s;
-          var g = pieza = el('g', { 'class': 'oc-pieza' }), id = 'oc-cl-' + p.s, q = el('clipPath', { id: id }), alza = el('g', { 'class': 'oc-pieza-alza' }), c = el('g', { 'clip-path': 'url(#' + id + ')' }); q.appendChild(el('path', { d: p.d }));
-          g.style.setProperty('--c', p.c); g.appendChild(q); g.appendChild(el('path', { d: p.d, 'class': 'oc-pieza-hueco' })); alza.appendChild(el('path', { d: p.d, 'class': 'oc-pieza-canto' }));
-          FOTOS.forEach(function (src) { var im = el('image', { x: vbM[0] - MG, y: vbM[1] - MG, width: vbM[2] + 2 * MG, height: vbM[3] + 2 * MG, preserveAspectRatio: 'none' }); im.setAttribute('href', src); im.setAttributeNS(XL, 'href', src); c.appendChild(im); });
-          alza.appendChild(c); alza.appendChild(el('path', { d: p.d, 'class': 'oc-pieza-filo' })); g.appendChild(alza); svg.insertBefore(g, $('.oc-bd-catedrales', svg)); void g.getBoundingClientRect(); g.classList.add('is-arriba');
-        }
-        // vale la provincia, su punto o su nombre
-        function deQuien(t) { var n = t.closest && t.closest('[data-prov],[data-punto],[data-capnom]'), c = n && (n.getAttribute('data-prov') || n.getAttribute('data-punto') || n.getAttribute('data-capnom')); return c ? datos.prov.filter(function (p) { return p.s === c; })[0] : null; }
-        mapa.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var p = deQuien(e.target); if (p) levantar(p); else soltarPieza(); });
-        mapa.addEventListener('pointerdown', function (e) { var p = deQuien(e.target); if (p) levantar(p); });
-        mapa.addEventListener('click', function (e) { var n = e.target.closest && e.target.closest('.oc-prov2'); if (n && puestas) { soltarPieza(); elegir(n.getAttribute('data-prov')); } });
-        mapa.addEventListener('pointerleave', soltarPieza); mapa.addEventListener('pointercancel', soltarPieza);
-        mapa.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { clearTimeout(baja); baja = setTimeout(soltarPieza, 250); } });
         function traerlas() {
-          Promise.all(FOTOS.map(function (src, i) {
-            return new Promise(function (ok, ko) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low'); im.className = 'oc-mapa-' + (i ? 'luces' : 'relieve'); im.onload = function () { ok(im); }; im.onerror = ko; im.src = src; });
+          Promise.all((estrecho && datos.mapaMovil || datos.mapa).map(function (src, i) {
+            return new Promise(function (ok, ko) { var im = new Image(); im.decoding = 'async'; im.className = 'oc-mapa-' + (i ? 'luces' : 'tierra'); im.onload = function () { ok(im); }; im.onerror = ko; im.src = src; });
           })).then(function (I) {
-            // en lienzo, como la tela y el globo: es un adorno que llega después, no la imagen principal de la página, y no se vuelve a descodificar al moverse
-            I.forEach(function (im) { var cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.className = im.className; cv.setAttribute('aria-hidden', 'true'); cv.getContext('2d').drawImage(im, 0, 0); mapa.insertBefore(cv, svg); }); void mapa.offsetWidth; puestas = true; mapa.classList.add('con-relieve');
-            // las luces se encienden de oeste a este, una vez: al llegar el globo o, sin globo, al verse el mapa
-            if (reduced) return encender(); if (document.querySelector('.oc-globo') || document.documentElement.classList.contains('oc-entrando')) return;
-            if (!window.IntersectionObserver) return encender(); var ob = new IntersectionObserver(function (v) { if (v.some(function (x) { return x.isIntersecting; })) { ob.disconnect(); setTimeout(encender, 250); } }, { threshold: 0.35 }); ob.observe(mapa);
+            // en lienzo, como la tela y el globo: es un fondo que llega después y así no se vuelve a descodificar al moverse
+            I.forEach(function (im) { var cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.className = im.className; cv.setAttribute('aria-hidden', 'true'); cv.getContext('2d').drawImage(im, 0, 0); mapa.insertBefore(cv, svg); });
+            void mapa.offsetWidth; mapa.classList.add('con-noche');
+            // las luces se encienden de oeste a este al verse el mapa; bajo el globo ya están encendidas, porque el globo trae las suyas
+            if (reduced || !window.IntersectionObserver || document.querySelector('.oc-globo') || document.documentElement.classList.contains('oc-entrando')) return encender();
+            var ob = new IntersectionObserver(function (v) { if (v.some(function (x) { return x.isIntersecting; })) { ob.disconnect(); setTimeout(encender, 250); } }, { threshold: 0.35 }); ob.observe(mapa);
           }).catch(function () { });
         }
-        document.addEventListener('oc-globo', function (e) { if (e.detail === 'llega') encender(); else mapa.classList.remove('is-encendido'); });
         if (document.readyState === 'complete') pintado(traerlas); else addEventListener('load', function () { pintado(traerlas); }, { once: true });
       })();
-      // Cada capital con la misma gramática, para que se lea de un vistazo: su catedral de pie justo encima del punto y el
-      // nombre a la derecha, a su altura (antes la catedral cambiaba de lado según la ciudad y se confundía con la vecina)
-      var ge = el('g', { 'class': 'oc-bd-catedrales', 'aria-hidden': 'true' }); svg.appendChild(ge);
-      var pxu = vbM[2] / Math.max(1, mapa.clientWidth), estrecho = mapa.clientWidth < 520, TAM = (estrecho ? 26 : 46) / 32 * pxu, L = 32 * TAM;
-      (datos.caps || []).forEach(function (c) {
-        var px = c.x / 100 * vbM[2], py = c.y / 100 * vbM[3], x = px - L / 2, y = py - L - (estrecho ? 5 : 7) * pxu;
-        var g = el('g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + TAM + ')' });
-        g.appendChild(el('path', { d: CATEDRAL[c.s] || '', 'class': 'oc-bd-emb-base' })); g.appendChild(el('path', { d: CATEDRAL[c.s] || '', 'class': 'oc-bd-emb' }));
-        ge.appendChild(g);
-      });
       var mares = el('g', { 'class': 'oc-mares', 'aria-hidden': 'true' }); svg.appendChild(mares);
       [['Océano Atlántico', 120, 575], ['Mar Mediterráneo', 650, 585]].forEach(function (m) { var tx = el('text', { x: m[1], y: m[2] }); tx.textContent = m[0]; mares.appendChild(tx); });
       // los puntos de las capitales también eligen (antes el mapa parecía tocable y no respondía), con su nombre al lado
