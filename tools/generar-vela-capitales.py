@@ -2,7 +2,7 @@
 """Ocho Capitales · las fotos de «Enciende la vela», una por capital (la de Granada la hace tools/generar-vela-fotos.py).
 De cada una salen vela-CAPITAL.webp (la foto, con más cielo por arriba si le falta alto para el móvil), vela-CAPITAL-tejados.webp (la parte de
 arriba con el cielo recortado, para que por el hueco se vea la ciudad) y vela-CAPITAL-m.webp (pequeña, para cuando pasan las ocho seguidas).
-Las fotos son de Wikimedia Commons (autor y licencia, en Créditos), guardadas en CARPETA como CAPITAL.jpg, al ancho que pide W o más.
+Las fotos son de Wikimedia Commons, menos la de Cádiz, de la web de su hermandad (todas, en Créditos), y van guardadas en CARPETA como CAPITAL.jpg, al ancho que pide W o más.
 Uso: python3 tools/generar-vela-capitales.py CARPETA SALIDA [CAPITAL…]   (pide numpy, scipy y Pillow)"""
 import io, os, sys
 import numpy as np

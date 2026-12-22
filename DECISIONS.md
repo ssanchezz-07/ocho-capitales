@@ -1,5 +1,13 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · «Enciende la vela», una por capital (Pablo: «es perfecta, pero debería cambiar si has seleccionado una capital u otra y, si tienes puesta todas, en una por capital (debe durar lo mismo)»)
+
+- **Con una capital elegida:** la vela, el paso, la calle y el vuelo son los de esa capital. Cada una tiene su foto (`tools/generar-vela-capitales.py`) y sus 15 mapas de noche (`tools/generar-vuelo.py`).
+- **Con «Todas»:** un solo alejamiento por las ocho, con el paso siempre en el mismo sitio de la pantalla, y el vuelo desde la última. Dura lo mismo (14,4 s). La última cambia en cada visita, para que ninguna capital quede por delante.
+- **Peso:** solo se piden las fotos de lo elegido, entre 130 y 1.200 KB, y al llegar a la escena.
+- **Cádiz (Pablo: «busca más en internet, alguna debe haber de Cádiz»):** en Commons no hay ninguna de Cádiz capital de noche que sirva. Es el palio de María Santísima del Amparo junto a las Puertas de Tierra, de la web de su hermandad, sin firma ni fotógrafo. El viento había apagado la candelería y se ha encendido en el montaje; se dice en Créditos. Las mejores que hay (palio del Perdón ante la Catedral, Amargura) van firmadas y necesitan permiso.
+- **Huelva:** la foto libre es de última hora de la tarde y se ha llevado a la noche.
+
 ## 2026-12-22 · «Enciende la vela»: una sola foto y un vuelo (Pablo: «puedes coger dos imágenes mejores», «que no se note que venga de otro lado»)
 
 - **Qué fallaba:** había que pasar de una foto de Almería a otra de Sevilla y de ahí a un mapa. Por bien que se fundieran, eran tres sitios, tres luces y tres puntos de vista.
