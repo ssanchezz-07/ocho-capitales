@@ -147,7 +147,7 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
     gl.uniform2f(U.px, 1.6 / 512, 1.6 / 1024);
 
-    var campos = [], telas = o.piezas.map(function (p, n) { return new Tela(o.caer ? n * 0.075 : 0); }), tex = [];
+    var campos = [], telas = o.piezas.map(function (p, n) { return new Tela(o.caer ? o.turno ? o.turno(n) : n * 0.075 : 0); }), tex = [];
     function ponTexturas() {
       o.piezas.forEach(function (p, n) {
         tex[n] = tex[n] || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex[n]); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -235,7 +235,10 @@
     ponTexturas(); pintar(); o.marca.classList.add('con-tela');
     if (!o.caer) telas.forEach(function (t, n) { t.viento(t.w * 0.008, -t.w * (0.022 + 0.006 * (n % 3))); });
     despierta();
-    return { quitar: quitar };
+    // otra vuelta del globo: se recogen en el palo y se sueltan al llegar
+    return { quitar: quitar,
+      recoge: function () { if (muerto) return; telas.forEach(function (t) { t.w = 0; t.espera = 1e9; }); medir.firma = ''; medir(true); ponTexturas(); pintar(); },
+      suelta: function () { if (muerto) return; telas.forEach(function (t, n) { t.espera = o.turno ? o.turno(n) : n * 0.075; }); despierta(); } };
   }
 
   function listas(imgs) { return Promise.all(imgs.map(function (i) { return i.complete && i.naturalWidth ? 0 : i.decode(); }).concat(document.fonts ? document.fonts.load('400 24px Karantina', 'SEVILLA') : 0)); }
@@ -244,12 +247,14 @@
   var fila = document.querySelector('.oc-portada .oc-colg-row');
   if (fila) {
     var portada = fila.closest('.oc-portada'), caer = html.classList.contains('oc-entrando') || !!document.querySelector('.oc-globo'), piezas = [].map.call(fila.querySelectorAll('.oc-colg'), function (a) { return { img: a.querySelector('img'), nombre: a.querySelector('.oc-colg-name') }; });
+    // caen en el orden en que se encienden las capitales en el globo, de oeste a este
+    var ORDEN = ['huelva', 'sevilla', 'cadiz', 'cordoba', 'malaga', 'jaen', 'granada', 'almeria'], colgs = fila.querySelectorAll('.oc-colg'), turno = function (n) { var s = colgs[n].getAttribute('data-colg'); return 0.09 * Math.max(0, ORDEN.indexOf(s)); };
     // si van a caer, no se ven colgadas antes (con tope: pase lo que pase, a los 12 s están)
-    var fuera = function () { portada.classList.remove('tela-espera'); }; if (caer) { portada.classList.add('tela-espera'); setTimeout(fuera, 12000); }
+    var fuera = function () { portada.classList.remove('tela-espera'); }; if (caer) { portada.classList.add('tela-espera'); setTimeout(function tope() { if (document.querySelector('.oc-globo')) setTimeout(tope, 1500); else fuera(); }, 12000); }
     listas(piezas.map(function (p) { return p.img; })).then(function espera() {
       if (html.classList.contains('oc-entrando') || document.querySelector('.oc-globo')) return void setTimeout(espera, 60);
       if (portada.classList.contains('is-ciudad')) return void setTimeout(espera, 600);
-      montar({ caja: portada, zona: fila, marca: portada, piezas: piezas, caer: caer }); fuera();
+      var g = montar({ caja: portada, zona: fila, marca: portada, piezas: piezas, caer: caer, turno: turno }); fuera(); if (g) document.addEventListener('oc-globo', function (e) { if (e.detail === 'empieza') g.recoge(); else g.suelta(); });
     }).catch(fuera);
   }
   // Capital: la suya, que cuelga de lo alto de la foto
