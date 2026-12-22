@@ -1,5 +1,11 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 (tarde) · Fotos de seis fichas que no tenían ninguna (Pablo: «¿Qué más falta?»)
+- **Con licencia libre (Commons):** Los Desamparados del Santo Ángel, Paz y Misericordia (Sevilla) y La Sentencia (Jaén).
+- **De la web o el blog oficial de la hermandad, sin fotógrafo citado ni firma:** La Humildad (La Espiga), Las Maravillas (Sevilla) y Vera Cruz y Oración (Huelva). La regla del 5-nov habla de cuentas oficiales; se aplica igual a su web, como ya se hizo con la Alhambra.
+- **San Jerónimo (Sevilla) sigue sin foto:** las dos de Commons las subió la misma cuenta y una lleva el logotipo de Arte Sacro, así que su autoría no está clara.
+- **Enlace oficial** para las cinco de estas fichas que no lo tenían: quedan 13 sin él.
+
 ## 2026-12-22 (tarde) · Webs y perfiles oficiales de 51 fichas, y enlaces caducados (Pablo: «¿Qué más falta?»)
 - **Enlaces que ya no eran de la hermandad:** los dominios antiguos del Ecce Homo (Cádiz) y de las Penas (Málaga) los han comprado webs de casinos. Ahora van a su Instagram y a cofradiadelaspenas.org. El de los Estudiantes (Jaén) había dejado de funcionar: ahora, estudiantesjaen.es.
 - **Direcciones nuevas:** Prendimiento, Gitanos, Rocío y Monte Calvario (Málaga) y la Sanidad (Cádiz) cambiaron de dominio; el viejo aún redirigía.
