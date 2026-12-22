@@ -1,5 +1,13 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-22 · «Enciende la vela», con más resolución (Pablo: «me sigue faltando más resolución», «en Almería, Sevilla y Andalucía»)
+- **Qué fallaba (grabación de su iPhone):** en los tres saltos se veía la imagen siguiente ampliada entre 10 y 20 veces, y por eso borrosa. Además, el lienzo iba a 2x en pantallas de 3x y las fotos eran las comprimidas de las tarjetas.
+- **De la vela al paso:** los otros cirios se pintan nítidos en el sitio exacto que ocupan en la foto de Almería, sobre la foto desenfocada, hasta que la foto da de sí.
+- **De Almería a Sevilla y de Sevilla a la ciudad:** fundido corto con un aumento de solo 3 veces.
+- **De la ciudad a Andalucía:** tres vistas nuevas con la misma cámara que la final, ampliadas 36, 11 y 3,3 veces. Las luces son farolas a lo largo de las calles reales (OpenStreetMap) y brillan lo que ahí brilla la imagen de la NASA. La vista final usa las mismas luces. Crédito en Fuentes y créditos.
+- **Fotos:** desde el original de Commons (Sevilla, 2835 px; la de Almería no existe a más de 1024 px), sin ruido de color y afiladas solo donde hay dibujo.
+- **Coste:** la escena pasa de unos 0,5 MB a 1 MB en el móvil, que se piden al llegar a ella, no al abrir la portada. Dura 2,4 s más.
+
 ## 2026-12-22 · «Enciende la vela»: de una llama a toda Andalucía (Pablo: «continúa con esto» y «hazme otro mejor»)
 - **Qué cambia:** la vela de trazo y la calle dibujada con el nazareno (aprobadas el 13-nov) dejan paso a un solo alejamiento con imágenes reales: vela de cera → paso de la Soledad (Almería) → avenida de la Constitución (Sevilla) → Andalucía de noche desde la órbita. Se quedan los textos, las frases, la cuenta atrás y el botón.
 - **Primera versión, descartada:** terminaba en el paso de Almería. Pablo pidió otra mejor; además, dejaba fuera a las demás capitales.
