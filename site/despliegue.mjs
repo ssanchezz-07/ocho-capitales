@@ -39,7 +39,7 @@ function redPrimero(e, nombre, reserva) {
   const r = e.request;
   const red = Promise.resolve(e.preloadResponse).then((p) => p || fetch(r)).then((res) => { guarda(nombre, r, res); return res; });
   e.waitUntil(red.then(() => {}, () => {}));
-  const copia = caches.open(nombre).then((c) => c.match(r)).then((m) => m || (nombre === PAGINAS ? caches.match(r) : undefined));
+  const copia = caches.open(nombre).then((c) => c.match(r)).then((m) => m || (nombre === PAGINAS ? caches.match(r).then((x) => x || caches.match(r, { ignoreSearch: true })) : undefined)); // «marchas/?ciudad=cadiz» sin red: vale la copia de «marchas/», que filtra ella sola
   return new Promise((ok) => {
     let hecho = false; const da = (x) => { if (!hecho && x) { hecho = true; ok(x); } };
     const t = setTimeout(() => copia.then(da), ESPERA);

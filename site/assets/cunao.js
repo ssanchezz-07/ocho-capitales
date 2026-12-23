@@ -1390,6 +1390,9 @@
     // ================= decisión =================
     // en la ficha de una hermandad, la conversación empieza hablando de ella («¿qué banda lleva?»)
     let paginaVista = false;
+    // Quien habla de suicidio o de hacerse daño, en primera persona. Mejor pecar de prudente; solo se libra «morirme de risa».
+    const PELIGRO = /\b(suicidarme|matarme|autolesionarme|me (quiero|voy a|quisiera|gustaria) (suicidar|matar|morir)|(quiero|kiero|quisiera|deseo|me gustaria|ganas de) (morir|morirme|suicidar\w*|matarme|desaparecer para siempre)|(pienso|pensando|pensado|pienso mucho) en (el suicidio|suicid\w*|matar\w*|morir\w*|quitarme)|no (quiero|kiero|puedo) (seguir )?(vivir|viviendo)|no (tengo|encuentro|veo) (ganas|motivos|razones|sentido) (de|para|a) (seguir )?(vivir|viviendo|la vida|mi vida)|quitar(me)? la vida|(acabar|terminar) con mi vida|hacerme dano|cortarme las venas|(preferiria|ojala|quisiera) (estar muert[oa]|me muriera|no despertar\w*)|no (vale|merece) la pena (seguir )?(vivir|viviendo))\b/;
+    const enPeligro = (raw) => { const t = norm(raw); return PELIGRO.test(t) && !/\b(morir(me)?|matarme) de (la )?(risa|gusto)\b/.test(t); };
     function responder(raw) {
       if (!paginaVista) { paginaVista = true; const hp = op.paginaHerm && POR_SLUG.get(op.paginaHerm()); if (hp && !ctx.herm) { ctx.herm = hp.s; ctx.ciudad = hp.c; } }
       raw = Array.from(String(raw || '')).filter((ch) => !(ch.length === 1 && ch.charCodeAt(0) >= 0xd800 && ch.charCodeAt(0) <= 0xdfff)).join('').trim();
@@ -1409,6 +1412,12 @@
         return respDia(ctx.dia || 'Domingo de Ramos', c);
       }
       const r0 = Resp();
+      if (enPeligro(raw)) { // antes que nada, y sin personaje: ni bromas, ni chips, ni «eso no lo sé»
+        ctx.modo = null; ctx.pend = null;
+        P(r0, 'Esto es más importante que cualquier cofradía. Si estás pensando en hacerte daño o en quitarte la vida, llama ahora al 024: es gratis, confidencial y atienden a cualquier hora, todos los días.');
+        P(r0, 'Si estás en peligro ahora mismo, llama al 112. Y si puedes, cuéntaselo a alguien de confianza y no te quedes a solas.');
+        A(r0, [['Llamar al 024', 'tel:024'], ['Llamar al 112', 'tel:112']]); r0.flojo = true; r0.serio = true; return cerrar(r0);
+      }
       if (ctx.modo === 'sugerencia') {
         const n0 = norm(raw);
         if (/^(un dato esta mal|falta informacion|tengo una idea|enviar una sugerencia)$/.test(n0)) { P(r0, 'Venga, cuéntamelo: qué está mal o qué falta, y de qué hermandad o página.'); return cerrar(r0); }

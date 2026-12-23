@@ -432,7 +432,7 @@
         rend.remove(); tabla.querySelectorAll('button').forEach((b) => { b.disabled = true; });
         S.palabras.forEach((p) => { if (!hechas.has(p.w)) marca(p, 'is-falta'); });
         const fb = el('div', 'oc-jg-fb ' + (rendido ? 'is-mal' : 'is-ok'));
-        fb.appendChild(el('p', 'oc-jg-fb-t', rendido ? 'Te has rendido con ' + hechas.size + ' de ' + S.palabras.length + '. Para la próxima, más bulla.' : '¡Todas, en ' + Math.round((Date.now() - t0) / 1000) + ' segundos! Eso es tener ojo de capataz.'));
+        fb.appendChild(el('p', 'oc-jg-fb-t', rendido ? 'Te has rendido con ' + hechas.size + ' de ' + S.palabras.length + '. Para la próxima, más bulla.' : '¡Todas, en ' + ((n) => n + (n === 1 ? ' segundo' : ' segundos'))(Math.max(1, Math.round((Date.now() - t0) / 1000))) + '! Eso es tener ojo de capataz.'));
         const ul = el('ul', 'oc-jg-sopa-fichas'); S.palabras.forEach((p) => { const li = el('li'); const a = el('a', null, p.nombre); a.href = BASE + 'hermandad/' + p.s + '/'; li.appendChild(a); ul.appendChild(li); }); fb.appendChild(ul);
         const otra = el('button', 'oc-btn', 'Otra sopa'); otra.type = 'button'; otra.addEventListener('click', () => jugarSopa(Object.assign({}, f, { seed: (Math.random() * 4294967296) >>> 0 }))); fb.appendChild(otra);
         w.appendChild(fb); setTimeout(() => otra.focus({ preventScroll: true }), 30);

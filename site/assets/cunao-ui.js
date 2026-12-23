@@ -144,7 +144,7 @@
       if (r.necesita && n < 4) return Promise.all(r.necesita.map(datosCiudad)).then(() => vuelta(n + 1));
       if (r.necesita) return fin('No he podido traer esos datos. ¿Tienes conexión?');
       if (r.accion && r.accion.tipo === 'sugerencia') { fin(null); return enviarSugerencia(r.accion); }
-      setTimeout(() => { fin(pintar(r, (etiqueta || valor).trim())); gesto(r.flojo || r.nose ? 'duda' : r.foto || r.partes.some((x) => x.t === 'lista' || x.t === 'tl') ? 'sabe' : ''); }, calm ? 0 : 240);
+      setTimeout(() => { fin(pintar(r, (etiqueta || valor).trim())); gesto(r.serio ? '' : r.flojo || r.nose ? 'duda' : r.foto || r.partes.some((x) => x.t === 'lista' || x.t === 'tl') ? 'sabe' : ''); }, calm ? 0 : 240);
     };
     cargar().then(() => vuelta(0)).catch(() => fin('Ahora mismo no me llegan los datos, cuñao. Prueba en un momento.'));
   }

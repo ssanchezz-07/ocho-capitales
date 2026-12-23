@@ -576,8 +576,9 @@ function eventosExternos(previos) {
   const lecturas = new Map(); for (const c of Object.values(cuerpos)) if (c && c.url) lecturas.set(c.url, [...(lecturas.get(c.url) || []), c]);
   const raw = [];
   for (const e of JSON.parse(fs.readFileSync(AGENDA_EXT_FILE, 'utf8')).eventos) {
-    const titulo = e.origen === 'noticia' ? tituloGuardado(e, lecturas.get(e.url)) : e.titulo;
+    let titulo = e.origen === 'noticia' ? tituloGuardado(e, lecturas.get(e.url)) : e.titulo;
     if (!titulo) continue;
+    titulo = titulo.replace(/\b(V[ií]a|Vera)\+(Crucis|Cruz)\b/gi, '$1 $2'); // «Vía+Crucis»: así lo escribe alguna agenda
     const tipo = /^cabildo\b/.test(norm(titulo)) ? 'acto' : e.tipo;
     const sede = e.fuente === 'InfoCofrade' ? (titulo.match(/\(([^()]+)\)/g) || []).map((p) => norm(p).replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/)[0]).find((w) => CAP[w]) : '';
     const x = { ...e, titulo, tipo, ciudad: sede || e.ciudad };
@@ -988,7 +989,7 @@ function curiosidades() {
   for (const b of D.bandas) { const n = new Set(b.acompana.map((x) => x.hermandad_slug)).size; const k = new Set(b.acompana.map((x) => x.ciudad)).size; if (n >= 4) out.push({ t: `${b.nombre} figura en el portal con ${n} cofradías de ${plural(k, 'capital', 'capitales')}.`, u: u('banda/' + b.slug + '/'), l: 'Ver banda' }); }
   for (const h of D.hermandades) { const y = String(h.fundacion).match(/^(\d{4})$/); if (y && +y[1] <= 1650) out.push({ t: `${h.nombre} (${CAP[h.ciudad].nombre}) se fundó en ${y[1]}: hace ${new Date().getFullYear() - +y[1]} años.`, u: u('hermandad/' + h.slug + '/'), l: 'Ver hermandad' }); }
   for (const cp of D.capitales) for (const d of DAY_ORDER) { const n = D.hermandades.filter((h) => h.ciudad === cp.slug && h.dia === d).length; if (n >= 6) out.push({ t: `El ${d} salen ${n} hermandades en ${cp.nombre}.`, u: u('semana-santa/' + cp.slug + '/#' + slugify(d)), l: 'Ver la jornada' }); }
-  for (const m of MARCHAS) if (m.h && m.anio && m.autor && +m.anio <= 1960 && m.est !== 'sin-verificar') out.push({ t: `«${m.titulo}», de ${m.autor}, se compuso en ${m.anio} y está dedicada a ${m.h.nombre} (${CAP[m.h.ciudad].nombre}).`, u: u('marcha/' + m.slug + '/'), l: 'Ver marcha' });
+  for (const m of MARCHAS) if (m.h && m.anio && m.autor && +m.anio <= 1960 && m.est !== 'sin-verificar') out.push({ t: `«${m.titulo}», de ${m.autor}, se compuso en ${m.anio} y está dedicada ${aQuien(m.h.nombre)} (${CAP[m.h.ciudad].nombre}).`, u: u('marcha/' + m.slug + '/'), l: 'Ver marcha' });
   return out;
 }
 // Menú «Secciones» (diseño C de Pablo, 13-nov): «En la calle» con un trozo de plano real, las ocho colgaduras, erCuñao con
@@ -1775,12 +1776,21 @@ function notaDedicatoriaPartes(m) {
 function notaDedicatoria(m) { const n = notaDedicatoriaPartes(m); return !n ? '' : (n[0] ? `<strong>${esc(n[0])}</strong>` : '') + esc(n[1]); }
 // de qué canal sale cada grabación queda en su apartado de fuentes, no en la ficha (regla de Pablo, 9-dic-2026)
 const textoGrabacion = () => 'Grabación en YouTube';
+// «a El Museo» → «al Museo»
+function aQuien(nombre) { return ('a ' + nombre).replace(/^a El /, 'al '); }
+// dos obras distintas del mismo compositor con el mismo título: el año las distingue en la pestaña y en el buscador
+const claveTitulo = (m) => norm(m.titulo + '|' + (m.autor || ''));
+let TITULOS_REP = null;
+function anioSiRepite(m) {
+  if (!TITULOS_REP) { TITULOS_REP = new Map(); for (const x of MARCHAS) TITULOS_REP.set(claveTitulo(x), (TITULOS_REP.get(claveTitulo(x)) || 0) + 1); }
+  return m.anio && TITULOS_REP.get(claveTitulo(m)) > 1 ? ' (' + m.anio + ')' : '';
+}
 function pageMarcha(m) {
   const h = m.h; const c = h ? CAP[h.ciudad] : null; const sinVer = h && m.est === 'sin-verificar';
   const fuentesM = fuentesMarcha(m);
   const q = encodeURIComponent(m.titulo + ' ' + (m.autor || '') + ' marcha procesional');
   const otras = MARCHAS.filter((x) => x.slug !== m.slug && ((m.autor && x.autor === m.autor) || (h && x.h && x.h.slug === h.slug))).slice(0, 14);
-  const resumen = `«${m.titulo}»${m.autor ? ', marcha procesional de ' + m.autor : ', marcha procesional'}${m.anio ? ' (' + m.anio + ')' : ''}${h ? (sinVer ? ', asociada a ' : ', dedicada a ') + h.nombre + ' (' + c.nombre + ')' + (sinVer ? ', sin verificar.' : '.') : (m.dedicatoria ? ', ' + fraseDedicatoria(m.dedicatoria).replace(/\.$/, '') + '.' : '.')}${m.tipo ? ' Formación: ' + m.tipo.toLowerCase() + '.' : ''}`;
+  const resumen = `«${m.titulo}»${m.autor ? ', marcha procesional de ' + m.autor : ', marcha procesional'}${m.anio ? ' (' + m.anio + ')' : ''}${h ? (sinVer ? ', asociada ' : ', dedicada ') + aQuien(h.nombre) + ' (' + c.nombre + ')' + (sinVer ? ', sin verificar.' : '.') : (m.dedicatoria ? ', ' + fraseDedicatoria(m.dedicatoria).replace(/\.$/, '') + '.' : '.')}${m.tipo ? ' Formación: ' + m.tipo.toLowerCase() + '.' : ''}`;
   const yt = m.video ? 'https://www.youtube.com/watch?v=' + m.video : `https://www.youtube.com/results?search_query=${q}`;
   const escucha = `<div class="oc-escucha"><a class="oc-escucha-play" href="${esc(yt)}" target="_blank" rel="noopener nofollow" aria-label="${m.video ? 'Escuchar' : 'Buscar'} «${esc(m.titulo)}» en YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></a><div class="oc-escucha-txt"><strong>${m.video ? 'Escúchala en YouTube' : 'Búscala en YouTube'}</strong><span>${m.video ? textoGrabacion(m) : 'La grabación depende de la banda que la interprete'}</span><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener nofollow">Buscar en Spotify${icon('out')}</a></div></div>`;
   const ded = h ? `<a href="${u('hermandad/' + h.slug + '/')}">${esc(h.nombre)}</a>${m.titularDed ? ' · ' + esc(m.titularDed) : ''}${sinVer ? ' <span class="oc-muted">(sin verificar)</span>' : ''}` : esc(m.dedicatoria);
@@ -1789,7 +1799,7 @@ ${otras.length ? section('Más marchas', `<ul class="oc-entries">${otras.map((x)
 ${fuentesM ? enlaceFuentes(`acerca/fuentes/marchas/${letraMarcha(m.slug)}/`, m.slug) : ''}`;
   // sus fuentes, en «Fuentes y metodología» (una página por inicial)
   if (fuentesM) { const L = letraMarcha(m.slug); (FUENTES_FICHAS.marchas.get(L) || FUENTES_FICHAS.marchas.set(L, []).get(L)).push({ slug: m.slug, nombre: m.titulo + (m.autor ? ' · ' + m.autor : ''), html: fuentesM + (h ? `<p class="oc-note">${notaDedicatoria(m)}</p>` : '') }); }
-  write(`marcha/${m.slug}/index.html`, layout({ title: m.titulo + (m.autor ? ' · ' + m.autor : ''), desc: resumen, body, path: `marcha/${m.slug}/`, active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', u('marchas/')], [m.titulo, '']], jsonld: { '@context': 'https://schema.org', '@type': 'MusicComposition', name: m.titulo, composer: m.autor ? { '@type': 'Person', name: m.autor } : undefined, dateCreated: m.anio || undefined } }));
+  write(`marcha/${m.slug}/index.html`, layout({ title: m.titulo + anioSiRepite(m) + (m.autor ? ' · ' + m.autor : ''), desc: resumen, body, path: `marcha/${m.slug}/`, active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', u('marchas/')], [m.titulo, '']], jsonld: { '@context': 'https://schema.org', '@type': 'MusicComposition', name: m.titulo, composer: m.autor ? { '@type': 'Person', name: m.autor } : undefined, dateCreated: m.anio || undefined } }));
   // Direcciones antiguas de la misma marcha (duplicados del catálogo que se han unido): redirigen a esta
   for (const a of m.alias || []) if (a && a !== m.slug && !MARCHA_SLUGS.has(a)) { write(`marcha/${a}/index.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${u('marcha/' + m.slug + '/')}"><link rel="canonical" href="${u('marcha/' + m.slug + '/')}"><title>${BRAND}</title></head><body><p><a href="${u('marcha/' + m.slug + '/')}">Ir a la marcha</a></p></body></html>`); pages.pop(); }
 }
@@ -2043,7 +2053,7 @@ function datosSemanaSanta() {
   return { anio: y, dias, herms: Object.fromEntries(D.hermandades.map((h) => [h.slug, { d: h.dia, o: h.orden, c: h.ciudad }])), ciudades: Object.fromEntries(D.capitales.map((c) => [c.slug, c.nombre])) };
 }
 function pageFavoritos() {
-  const body = `<header class="nx-head vx-head fv-head" data-head-capital><div class="nx-head-in"><h1 class="oc-title nx-title">Mis favoritos</h1><p class="nx-lead">Tus hermandades, bandas, imagineros y capitales, a mano. Se guardan solo en este dispositivo, sin registro.</p><p class="nx-pulso" data-fav-pulso role="status" hidden><span><b data-fav-n>0</b> <em data-fav-n-txt>guardados</em></span></p></div></header>
+  const body = `<header class="nx-head vx-head fv-head" data-head-capital><div class="nx-head-in"><h1 class="oc-title nx-title">Mis favoritos</h1><p class="nx-lead">Tus hermandades, bandas, imagineros y capitales, a mano. Se guardan solo en este dispositivo, sin registro.</p><p class="nx-pulso" data-fav-pulso role="status" hidden><span><b data-fav-n>0</b> <em data-fav-n-txt>guardados</em></span></p></div></header><noscript><p class="oc-note">Los favoritos necesitan JavaScript.</p></noscript>
 <ul class="oc-entries fv-lista" data-fav-list></ul>
 <section class="oc-miss" data-mi-ss hidden><h2 class="nx-h">Mi Semana Santa</h2><p class="hy-nota">Tus hermandades guardadas, ordenadas por jornada. Descarga el calendario para tener cada salida en tu móvil (el horario exacto se añade cuando se publica).</p><ol class="oc-evs" data-mi-ss-list></ol><p><button class="oc-btn" type="button" data-mi-ss-ics>Descargar mi Semana Santa</button></p><script type="application/json" id="oc-ss">${JSON.stringify(datosSemanaSanta()).replace(/</g, '\\u003c')}</script></section>
 <div class="fv-vacio" data-fav-empty><span class="fv-sello">${icon('star')}</span><h2>Aún no has guardado nada</h2>
@@ -2451,7 +2461,7 @@ function datosCalle(c) {
   const hs = [];
   for (const [slug, e] of Object.entries(R.hermandades)) {
     const h = HERM[slug]; if (!h) continue;
-    const tramos = {}; let nomPaso = '';
+    const tramos = {}; let nomPaso = '', primero = null;
     for (const [nom, pts] of Object.entries(e.tramos)) {
       // tiempo de cada punto: la hora exacta si la hay; si no, la franja de la rejilla. Pasada la medianoche, +24 h
       // Recorridos reconstruidos desde el itinerario oficial (tools/itinerarios/reconstruir-malaga.mjs): solo unos pocos puntos llevan hora
@@ -2508,11 +2518,15 @@ function datosCalle(c) {
       // con varios pasos (misterio y palio), el del plano es el último del cortejo, el que sale más tarde: el cortejo va de la cruz
       // de guía a él (antes mandaba el orden de las columnas en el PDF)
       const k = /cruz/.test(nom) ? 'cruz' : 'paso';
-      if (conCalles.length >= 2 && (k === 'cruz' || !tramos.paso || conCalles[0][2] >= tramos.paso[0][2])) { tramos[k] = conCalles; if (k === 'paso') nomPaso = nom; }
+      if (conCalles.length >= 2 && (k === 'cruz' || !tramos.paso || conCalles[0][2] >= tramos.paso[0][2])) { if (k === 'paso' && tramos.paso) primero = tramos.paso; tramos[k] = conCalles; if (k === 'paso') nomPaso = nom; }
+      else if (conCalles.length >= 2) primero = conCalles;
     }
     if (!Object.keys(tramos).length) continue;
+    // El primer paso (el misterio) no se pierde: sin cruz de guía en la fuente, es él quien abre el cortejo (mi: 1). Antes 17 cofradías
+    // (16 de Almería y El Amor de Sevilla) salían en el plano a la hora del palio, 30 a 60 minutos tarde. Con cruz, va en «mist».
+    let mi = 0; if (primero && primero[0][2] < tramos.paso[0][2]) { if (tramos.cruz) tramos.mist = primero; else { tramos.cruz = primero; mi = 1; } }
     const im = imCirculo(h);
-    hs.push({ s: slug, n: h.nombre, d: h.dia, o: h.orden, img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), ...(im && im.local && im.foco ? { f: im.foco, ar: +(im.w / im.h).toFixed(3) } : {}), ini: h.nombre.replace(/^(La|El|Los|Las)\s+/i, '').charAt(0), t: tramos, ...(tramos.cruz && nomPaso === 'palio' ? { pa: 1 } : {}), ...habito(slug) });
+    hs.push({ s: slug, n: h.nombre, d: h.dia, o: h.orden, img: im && im.local && !im.escudo ? u(localUrl(im, im.sizes[0])) : medUrl(h, c), ...(im && im.local && im.foco ? { f: im.foco, ar: +(im.w / im.h).toFixed(3) } : {}), ini: h.nombre.replace(/^(La|El|Los|Las)\s+/i, '').charAt(0), t: tramos, ...(tramos.cruz && nomPaso === 'palio' ? { pa: 1 } : {}), ...(mi ? { mi: 1 } : {}), ...habito(slug) });
   }
   // Salidas extraordinarias y magnas (tools/sources/itinerarios-extraordinarios.json): una «jornada» propia con su fecha.
   // Solo hay horas en algunos puntos del cartel: el resto se reparte por la distancia andada (posición 4 = 0, hora no oficial).

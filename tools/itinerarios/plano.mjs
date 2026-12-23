@@ -22,6 +22,12 @@ const VALE = /^(primary|secondary|tertiary|trunk|residential|pedestrian|living_s
 function dp(pts, tol) {
   if (pts.length < 3) return pts;
   const [a, b] = [pts[0], pts[pts.length - 1]];
+  // Contorno cerrado (el primer punto es el último): no hay recta con la que comparar y se quedaba en dos puntos iguales. Se parte
+  // por el punto más lejano y se simplifica cada mitad (23-dic-2026: ninguna plaza, parque ni templo se dibujaba).
+  if (pts.length > 3 && a[0] === b[0] && a[1] === b[1]) {
+    let lejos = 0, dm = -1; for (let i = 1; i < pts.length - 1; i++) { const d = Math.hypot(pts[i][0] - a[0], pts[i][1] - a[1]); if (d > dm) { dm = d; lejos = i; } }
+    return [...dp(pts.slice(0, lejos + 1), tol).slice(0, -1), ...dp(pts.slice(lejos), tol)];
+  }
   let idx = 0, md = 0;
   for (let i = 1; i < pts.length - 1; i++) {
     const p = pts[i], dx = b[0] - a[0], dy = b[1] - a[1];

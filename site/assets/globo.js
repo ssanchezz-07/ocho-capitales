@@ -105,6 +105,9 @@
     var hilos = el('svg', { 'class': 'oc-hilos', 'aria-hidden': 'true' });
     var saltar = document.createElement('button'); saltar.type = 'button'; saltar.className = 'oc-globo-saltar'; saltar.textContent = 'Saltar'; saltar.setAttribute('aria-label', 'Saltar la entrada');
     document.body.appendChild(capa); document.body.appendChild(hilos); document.body.appendChild(saltar);
+    // con teclado: mientras el globo tapa la portada, el tabulador se queda en «Saltar»
+    function atrapa(e) { if (e.key === 'Tab') { e.preventDefault(); saltar.focus(); } }
+    document.addEventListener('keydown', atrapa);
     document.documentElement.classList.remove('oc-entrando'); // la capa del HTML deja paso al globo, con el mismo cielo
     var hecho = false, raf = 0, rafH = 0, T = 0, avisa = function (n) { document.dispatchEvent(new CustomEvent('oc-globo', { detail: n })); };
     if (!o.quieto) avisa('empieza');
@@ -112,7 +115,7 @@
       if (hecho) return; hecho = true; cancelAnimationFrame(raf);
       capa.style.pointerEvents = 'none'; // mientras se funde ya no se come ningún toque
       capa.style.transition = 'opacity .3s ease'; capa.style.opacity = '0'; saltar.remove();
-      document.removeEventListener('keydown', tecla);
+      document.removeEventListener('keydown', tecla); document.removeEventListener('keydown', atrapa);
       setTimeout(function () { capa.remove(); fin(); avisa('llega'); }, 320);
       if (T < 5600) { cancelAnimationFrame(rafH); hilos.remove(); }
     }
