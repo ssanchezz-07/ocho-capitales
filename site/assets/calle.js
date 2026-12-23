@@ -447,7 +447,7 @@
     var xs = [], ys = [], hs = delDia(), suma = function (p) { xs.push(p[0]); ys.push(p[1]); };
     if (!(hs.length === 1 && hs[0].x)) hs.forEach(function (h) {
       var pts = h.t.paso || h.t.cruz, a = enTramo(pts, T), c = h.t.cruz && enTramo(h.t.cruz, T); if (!a || (a.estado !== 'calle' && !(c && c.estado === 'calle'))) return;
-      var t1 = Math.min(Math.max(T + ventaja(h, T), pts[0][2]) + OCRutas.MEDIA, pts[pts.length - 1][2]), z = enTramo(pts, t1); suma([a.x, a.y]); if (z) { for (var k = a.i + 1; k <= z.i; k++) suma(pts[k]); suma([z.x, z.y]); }
+      var t1 = OCRutas.hasta(h, T), z = enTramo(pts, t1); suma([a.x, a.y]); if (z) { for (var k = a.i + 1; k <= z.i; k++) suma(pts[k]); suma([z.x, z.y]); }
     });
     if (!xs.length) hs.forEach(function (h) { (h.t.paso || h.t.cruz).forEach(suma); });
     tEnc = performance.now(); if (xs.length) encuadrar(xs, ys, animar);
@@ -471,7 +471,7 @@
     var ah = performance.now(); if ((playing || tres && tres.sigue) && ah - tRot < 500) return; tRot = ah; claveRot = k; // al reproducir, dos veces por segundo
     if (claveCam !== ct) {
       claveCam = ct; camino = [];
-      ms.forEach(function (m) { if (m.viva) for (var p = m.h.t.paso || m.h.t.cruz, a = 0, f = ventaja(m.h, T) + OCRutas.MEDIA; a <= f; a += 3) { var q = enTramo(p, T + a); camino.push([q.x, q.y]); if (a + 3 > f) { var de = enTramo(p, T + f - OCRutas.MEDIA), fin = enTramo(p, T + f), pu = de && fin && fin.i >= de.i && OCRutas.proximo(p, de, fin); if (pu) camino.push([pu.x, pu.y, 1]); } } });
+      ms.forEach(function (m) { if (m.viva) for (var p = m.h.t.paso || m.h.t.cruz, a = 0, v = ventaja(m.h, T), f = OCRutas.hasta(m.h, T) - T; a <= f; a += 3) { var q = enTramo(p, T + a); camino.push([q.x, q.y]); if (a + 3 > f) { var de = enTramo(p, T + v), fin = enTramo(p, T + f), pu = de && fin && fin.i >= de.i && OCRutas.proximo(p, de, fin); if (pu) camino.push([pu.x, pu.y, 1]); } } });
     }
     var px = function (x, y) { return [(x - vb.x) / Z, (y - vb.y) / Z]; };
     var l = ms.filter(function (m) { return !sel || m.sel; }).map(function (m) { var p = px(m.px, m.py); return { t: m.h.nom, x: p[0], y: p[1], ver: m.viva || m.sel, palo: !!tres, m: m }; });
@@ -511,13 +511,22 @@
     });
     if (tres) sueltos3d(); else capas.mundo && capas.mundo.querySelectorAll('.oc-c-parada').forEach(function (m) { m.setAttribute('transform', m.getAttribute('transform').replace(/scale\([^)]*\)/, 'scale(' + Z.toFixed(3) + ')')); });
   }
+  // Lo que dice la leyenda de la línea fina: la hora, si todas las puntas son de la misma. Si alguna se queda antes (se recoge, o sigue por
+  // calles que no se conocen), solo que es la próxima media hora
+  function hastaCuando() {
+    var l = {}; delDia().forEach(function (h) {
+      var p = h.t.paso || h.t.cruz, de = enTramo(p, OCRutas.cabeza(h, T)), a = enTramo(p, OCRutas.hasta(h, T)), c = enTramo(h.t.cruz || p, T), q = c && c.estado === 'calle' && de && a && a.i >= de.i && OCRutas.proximo(p, de, a);
+      if (q) l[hhmm(OCRutas.llega(h, T, q))] = 1;
+    });
+    l = Object.keys(l); return l.length > 1 ? 'En la próxima media hora' : 'Hasta aquí a las ' + (l[0] || hhmm(T + OCRutas.MEDIA));
+  }
   function actualizar() {
     // hora del día, no minutos de un vídeo: «18:30 h», con el sol, la tarde o la luna según la hora
     // en la reproducción esto corre en cada fotograma: solo se toca el DOM cuando algo cambia de verdad
     // (en el iPhone, cambiar la página sin parar hacía que Safari se tragara el toque de «Pausar»)
     var mm = Math.round(T);
     if (mm !== ultMin) { ultMin = mm; var hd = ((mm % 1440) + 1440) % 1440 / 60, mo = hd >= 21 || hd < 7 ? 'noche' : hd >= 18 ? 'tarde' : 'dia'; hora.textContent = hhmm(T) + ' h'; if (hora.getAttribute('data-momento') !== mo) hora.setAttribute('data-momento', mo); rango.setAttribute('aria-valuetext', hhmm(T) + ' horas' + (dia ? ', ' + dia : '')); }
-    var ah = performance.now(); if (!playing || ah - tLey > 500) { tLey = ah; var lu = $('[data-leyenda] .is-luego'), tl = 'Hasta aquí a las ' + hhmm(T + OCRutas.MEDIA); if (lu && lu.textContent !== tl) lu.textContent = tl; } // al reproducir, dos veces por segundo
+    var ah = performance.now(); if (!playing || ah - tLey > 500) { tLey = ah; var lu = $('[data-leyenda] .is-luego'), tl = hastaCuando(); if (lu && lu.textContent !== tl) lu.textContent = tl; } // al reproducir, dos veces por segundo
     var filas = [], vivos = {}, trz = tres ? [] : null;
     colocarMarcas();
     delDia().forEach(function (h) {
@@ -551,7 +560,7 @@
         if (trz) trazo3d(trz, h, pts, paso, cabeza, tc, ult);
         else {
         // y por dónde irá la cabeza en la próxima media hora: es lo que hace falta para decidir dónde esperarla
-        var meta = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult));
+        var meta = enTramo(pts, OCRutas.hasta(h, T));
         // el mismo trazo se alarga o se acorta: no se crea uno nuevo en cada fotograma
         var cp = cortejoDe[h.s]; if (!cp) { cp = cortejoDe[h.s] = OCRutas.grupo(h.hc); cp.g.setAttribute('data-s', h.s); capas.cortejos.appendChild(cp.g); }
         cp.g.classList.toggle('is-sel', !!sel && sel.s === h.s);
@@ -839,7 +848,7 @@
   }
   function trazo3d(sale, h, pts, paso, cabeza, tc, ult) {
     var otra = sel && sel.s !== h.s, a = otra ? 0.25 : 1;
-    if (!sel) { var m = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult)); if (m && m.i >= cabeza.i && ult > tc) trozos(pts, cabeza, m, OCRutas.sinCalle).forEach(function (l, i, t) { sale.push({ p: l, c: h.hc, w: 3.4, f: 3.6, punta: i === t.length - 1 }); }); }
+    if (!sel) { var m = enTramo(pts, OCRutas.hasta(h, T)); if (m && m.i >= cabeza.i && ult > tc) trozos(pts, cabeza, m, OCRutas.sinCalle).forEach(function (l, i, t) { sale.push({ p: l, c: h.hc, w: 3.4, f: 3.6, punta: i === t.length - 1 }); }); }
     var hu = []; if (cabeza !== paso && cabeza.i >= paso.i) trozos(pts, paso, cabeza, recta, hu).forEach(function (l) { sale.push({ p: l, c: h.hc, w: 6, f: 3.4, a: a, lejos: 1 }); });
     hu.forEach(function (l) { sale.push({ p: l, c: h.hc, w: 2.6, f: 2.6, d: [1, 8], a: a * 0.8 }); });
   }

@@ -1,5 +1,10 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · «Hasta aquí a las…» dice la hora de ese sitio
+- **Qué fallaba:** la línea fina enseña la próxima media hora de cada cofradía. La hora de su punta era siempre «media hora más», aunque la cofradía se recogiera antes o siguiera por calles que no se conocen: hasta medio kilómetro de error.
+- **Ahora** (`OCRutas.hasta` y `OCRutas.llega`, en `site.js`; la misma cuenta que la app): la punta es donde estará la cruz de guía a esa hora, y la leyenda dice la suya. Si en el plano hay puntas de horas distintas, pone «En la próxima media hora». Comprobado en las ocho capitales, cada siete minutos: la punta coincide con la cruz, salvo en unos ratos de Almería, Huelva y Jaén en que la cruz va por otra calle que el paso.
+- **«Quedamos aquí»** avisa con «A esa hora ya habrá pasado» si la cita es después de que pase el paso. En los tramos estimados sigue sin dar hora.
+
 ## 2026-12-23 · De la portada a «Próxima Semana Santa», hasta un nazareno en la calle
 - **Por qué:** las dos páginas empezaban con la misma foto y los mismos textos, y al tocar «Fechas y qué traerá cada capital» parecía que no pasaba nada. Pablo: «debe tener una transición de zoom impresionante a la dicha página».
 - **Qué hace:** la cámara de «Enciende la vela» hace el camino contrario, a pantalla completa: cae desde la órbita, se ladea, pasa a ras de miles de velas encendidas y frena ante una. Esa vela es el cirio de un nazareno, y su luz lo descubre a él y a la calle. «Próxima Semana Santa» empieza en esa foto, en el mismo sitio de la pantalla. Antes hubo dos versiones que acababan entre las velas (Pablo: «Se que puedes hacerlo mejor» y «No puedes hacerlo que aparezca un nazareno en una calle etc»).

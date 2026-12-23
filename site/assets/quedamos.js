@@ -122,7 +122,8 @@
     ver.textContent = '';
     if (h) { var a = document.createElement('a'); a.href = BASE + 'hermandad/' + h.s + '/'; a.textContent = h.n; ver.append((cita.n ? cita.n + ' te espera para ver ' : 'Para ver '), a, '.'); f.href = a.href; } else if (cita.n) ver.textContent = cita.n + ' te espera.';
     var pa = $('[data-qd-pasa]'); pa.hidden = !P;
-    if (P) pa.textContent = (Z ? 'La cruz de guía pasa hacia las ' + hhmm(Z.t) + ' y su ' + paso + ', hacia las ' + hhmm(P.t) : 'Pasa hacia las ' + hhmm(P.t)) + (D.anio && +D.anio !== new Date(cita.t * 6e4).getUTCFullYear() ? ', con el itinerario de ' + D.anio : '') + '.';
+    var tarde = P && P.t < m - 1; // la cita es después de que pase: se avisa
+    if (P) pa.textContent = (tarde ? 'A esa hora ya habrá pasado. ' : '') + (Z ? 'La cruz de guía pasa hacia las ' + hhmm(Z.t) + ' y su ' + paso + ', hacia las ' + hhmm(P.t) : 'Pasa hacia las ' + hhmm(P.t)) + (D.anio && +D.anio !== new Date(cita.t * 6e4).getUTCFullYear() ? ', con el itinerario de ' + D.anio : '') + '.';
     var si = s.querySelector('img'); si.hidden = !h || !h.img; s.lastChild.textContent = h ? h.n : '';
     if (h && h.img) {
       // en las fotos dobles (Cristo a la izquierda, Virgen a la derecha) el centro es la raya: se enseña a quien se espera

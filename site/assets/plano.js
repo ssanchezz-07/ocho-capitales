@@ -433,7 +433,7 @@
             if (!OCRutas.detras(h, T) && Math.hypot(cab.x - cruz.x, cab.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
           }
           // y la próxima media hora de su cabeza, como en «En la calle»
-          var meta = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult)), gc = OCRutas.grupo(h.hc); gC.appendChild(gc.g); cortejos.push(gc);
+          var meta = enTramo(pts, OCRutas.hasta(h, T)), gc = OCRutas.grupo(h.hc); gC.appendChild(gc.g); cortejos.push(gc);
           gc.poner(d, meta && meta.i >= cab.i && ult > tc ? OCRutas.proximo(pts, cab, meta) : null, Z);
         }
       });

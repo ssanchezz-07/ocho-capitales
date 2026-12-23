@@ -191,6 +191,11 @@
     cabeza: function (h, t) { return Math.max(t, enPaso(h, t)); },
     // Los horarios ponen a la cruz por detrás de su paso: no puede ser, así que no se pinta y el cortejo empieza en el paso (como en la app)
     detras: function (h, t) { return enPaso(h, t) < t - 0.1; },
+    // La próxima media hora de la cabeza: hasta dónde llega, en la hora del paso. No es «media hora más»: cada una lleva su ritmo
+    hasta: function (h, t) { var p = h.t.paso || h.t.cruz; return Math.min(OCRutas.cabeza(h, dentroDe(h, t)), p[p.length - 1][2]); },
+    // Y la hora de verdad a la que llega a la punta que se dibuja. Si el final va por calle estimada o sin conocer, la punta se queda en lo
+    // último que se sabe, y la hora es la de ese sitio (decía la de media hora después, hasta un kilómetro de error; como en la app)
+    llega: function (h, t, luego) { var f = dentroDe(h, t); return luego.fin ? f : Math.max(t, Math.min(f, enCruz(h, luego.t))); },
     // Tramo sin calle conocida: recta de más de 150 m entre dos puntos oficiales, o estimado
     sinCalle: function (a, b) { return !!a[5] || (!a[6] && !b[6] && Math.hypot(b[0] - a[0], b[1] - a[1]) > 150); },
     // Por dónde va a pasar: del punto «de» al punto «a» del recorrido (lo que da enTramo). Devuelve el trazo y su punta (sitio y rumbo)
@@ -199,10 +204,10 @@
       for (var k = de.i + 1; k <= a.i + 1; k++) {
         var fin = k === a.i + 1, p = fin ? [a.x, a.y] : pts[k]; if (fin && !(a.i in pts)) break;
         if (p[0] === q[0] && p[1] === q[1]) continue;
-        if (OCRutas.sinCalle(pts[k - 1], pts[Math.min(k, pts.length - 1)])) d += 'M' + p[0] + ' ' + p[1]; else { d += 'L' + p[0] + ' ' + p[1]; punta = [p[0], p[1], Math.round(Math.atan2(p[1] - q[1], p[0] - q[0]) * 180 / Math.PI)]; }
+        if (OCRutas.sinCalle(pts[k - 1], pts[Math.min(k, pts.length - 1)])) d += 'M' + p[0] + ' ' + p[1]; else { d += 'L' + p[0] + ' ' + p[1]; punta = [p[0], p[1], Math.round(Math.atan2(p[1] - q[1], p[0] - q[0]) * 180 / Math.PI), fin ? null : pts[k][2]]; }
         q = p;
       }
-      return punta ? { d: d, x: punta[0], y: punta[1], rumbo: punta[2] } : null;
+      return punta ? { d: d, x: punta[0], y: punta[1], rumbo: punta[2], t: punta[3], fin: punta[0] === a.x && punta[1] === a.y } : null; // t: la hora del paso en la punta, si se queda corta
     },
     // Lo que se dibuja de cada una que está en la calle: la próxima media hora (fina, con su punta) y, encima, el cortejo
     MEDIA: 30,
@@ -217,6 +222,10 @@
   };
   var OCRutas = window.OCRutas;
   function interpola(xs, ys, x) { if (x <= xs[0]) return ys[0]; for (var i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1] || 1); return ys[ys.length - 1]; }
+  // Dentro de media hora, o cuando la cabeza se recoja si es antes
+  function dentroDe(h, t) { var z = h.t.cruz || h.t.paso; return Math.max(t, Math.min(t + OCRutas.MEDIA, z[z.length - 1][2])); }
+  // Al revés que enPaso: a qué hora está la cruz donde el paso llega a las «t»
+  function enCruz(h, t) { enPaso(h, t); var c = h.enLinea; return !c ? t : Math.min(t, interpola(c.zS, c.zT, interpola(c.T, c.S, t))); }
   // La hora del paso en el sitio por donde va la cruz a las «t», aunque ya haya pasado
   function enPaso(h, t) {
     var p = h.t.paso, z = h.t.cruz; if (!p || !z || p.length < 2 || !z.length) return t;
