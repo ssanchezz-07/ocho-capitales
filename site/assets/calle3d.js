@@ -27,7 +27,7 @@
       else if (d.m === 'cuadro') { vista = d.v; k = camara(vista, W, H); api.sigue = d.sigue; if (api.va) o.alMover(d.sigue); }
       else if (d.m === 'lista') { clearInterval(reloj); api.va = true; o.alLlegar(); }
     };
-    di({ m: 'abre', motor: o.motor, datos: o.datos, lienzo: a, lienzo2: b, W: W, H: H, dpr: window.devicePixelRatio || 1, quieto: o.quieto, nivel: window.OC_CIUDAD3D || '', origen: o.D.origen, punto: [meta.x, meta.y], v: meta, hs: o.hs, sol: o.sol, t: o.t, marcas: [], calles: o.D.calles }, [a, b]);
+    di({ m: 'abre', motor: o.motor, datos: o.datos, lienzo: a, lienzo2: b, W: W, H: H, dpr: window.devicePixelRatio || 1, quieto: o.quieto, nivel: window.OC_CIUDAD3D || '', origen: o.D.origen, punto: [meta.x, meta.y], v: meta, hs: o.hs, sol: o.sol, t: o.t, marcas: [], calles: (o.D.calles || []).concat(o.D.callesFuera || []) }, [a, b]);
     reloj = setInterval(function () { if (!document.hidden && (van += 1) >= 25) fuera('tarda demasiado'); }, 1000);
     function duerme() { di({ m: document.hidden || !visible ? 'para' : 'sigue' }); }
     document.addEventListener('visibilitychange', duerme);

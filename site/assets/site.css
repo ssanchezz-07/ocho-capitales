@@ -1653,6 +1653,7 @@ button, .oc-btn, .oc-chips a, .oc-chips button, .oc-daynav a, .oc-tabbar a, .oc-
 .oc-ruta-parada > .oc-btn { margin: 0; border-radius: 999px; }
 .oc-ruta-vacia { padding: 16px 0; color: var(--muted); }
 .oc-c-camino { fill: none; stroke: #f0d79c; stroke-width: 2.5px; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; opacity: .9; }
+.oc-c-ruta-mia { pointer-events: none; }
 .oc-c-parada circle { fill: #f0d79c; stroke: #2a1238; stroke-width: 2px; }
 .oc-c-parada text { font: 700 15px/1 system-ui, sans-serif; fill: #2a1238; text-anchor: middle; }
 /* acceso desde la capital */

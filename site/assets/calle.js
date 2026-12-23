@@ -174,6 +174,8 @@
     if (nombresPend) return; nombresPend = requestAnimationFrame(function () { nombresPend = 0; zNombres = Z; pintarNombres(); });
   }
   var tapas = [];
+  // los números de «Tu ruta de penitencia», para que ningún nombre los tape
+  function cajasParada() { return (mia ? mia.paradas : []).map(function (p) { var q = tres ? tres.pos(p.c.x, p.c.y) : [(p.c.x - vb.x) / Z, (p.c.y - vb.y) / Z]; return [q[0], q[1], 15, 15]; }); }
   function medirTapas() {
     var rm = mapa.getBoundingClientRect(); tapas = [];
     mapa.querySelectorAll('.oc-calle-leyenda, .oc-calle-osm, .oc-calle-ctl').forEach(function (n) {
@@ -194,7 +196,7 @@
     posMarcas.forEach(function (p) { var x = (p[0] - vb.x) / Z, y = (p[1] - vb.y) / Z, c = p[2].caja; cajas.push([x, y, 26, 26]); if (c) cajas.push([x + c[0], y + c[1], c[2], c[3]]); });
     // ni debajo de los controles (derecha), de la leyenda ni del crédito del plano; se miden al cambiar de jornada o de tamaño
     if (!tapas.length) cajas.push([W - 34, 126, 36, 136]);
-    tapas.forEach(function (c) { cajas.push(c); });
+    tapas.concat(cajasParada()).forEach(function (c) { cajas.push(c); });
     var cabe = function (cx, cy, w, h, ang) {
       var r = ang * Math.PI / 180, hw = (Math.abs(Math.cos(r)) * w + Math.abs(Math.sin(r)) * h) / 2, hh = (Math.abs(Math.sin(r)) * w + Math.abs(Math.cos(r)) * h) / 2;
       if (cx - hw < 2 || cx + hw > W - 2 || cy - hh < 2 || cy + hh > H - 2) return false; // nada de letras cortadas en el borde del plano
@@ -489,7 +491,7 @@
     var px = function (x, y) { return [(x - vb.x) / Z, (y - vb.y) / Z]; };
     var l = ms.filter(function (m) { return !sel || m.sel; }).map(function (m) { var p = px(m.px, m.py); return { t: m.h.nom, x: p[0], y: p[1], ver: m.viva || m.sel, palo: !!tres, m: m }; });
     ms.forEach(function (m) { m.h.caja = null; if (sel && !m.sel && m.h.nom.oc.pos !== -1) { m.h.nom.oc.pos = -1; m.h.nom.style.display = 'none'; } });
-    OCRutas.rotular(l, esc, tm[0], tm[1], camino.map(function (c) { return tres ? tres.pos(c[0], c[1]) : px(c[0], c[1]); }), tapas);
+    OCRutas.rotular(l, esc, tm[0], tm[1], camino.map(function (c) { return tres ? tres.pos(c[0], c[1]) : px(c[0], c[1]); }), tapas.concat(cajasParada()));
     l.forEach(function (q) { q.m.h.caja = q.caja; });
   }
   function escMarca() { if (tres) return tamMapa()[0] < 600 ? 0.84 : 0.95; return Math.max(0.74, Math.min(tamMapa()[0] < 600 ? 0.84 : 1, 1 - (Z - 2.5) * 0.05)); }
@@ -864,7 +866,7 @@
   }
   // los nombres de las calles, rectos y pocos: primero los de las avenidas y los más largos, sin pisar nada
   function nombres3d(g) {
-    g.textContent = ''; if (tres.sigue) return; var W = vb.w, H = vb.h, e = tres.escala(), cajas = tapas.slice(), puestos = {}, n = 0, tope = Math.round(W * H / 42000) + 2, fr = document.createDocumentFragment();
+    g.textContent = ''; if (tres.sigue) return; var W = vb.w, H = vb.h, e = tres.escala(), cajas = tapas.concat(cajasParada()), puestos = {}, n = 0, tope = Math.round(W * H / 42000) + 2, fr = document.createDocumentFragment();
     posMarcas.forEach(function (p) { var c = p[2].caja; cajas.push([p[0], p[1] + 14, 26, 42]); if (c) cajas.push([p[0] + c[0], p[1] + c[1], c[2], c[3]]); });
     var pon = function (x, y, t, clase, f) {
       var q = tres.pos(x, y), w = t.length * f + 6; if (!q[2] || q[0] < w + 4 || q[0] > W - w - 4 || q[1] < 34 || q[1] > H - 14 || cajas.some(function (c) { return Math.abs(c[0] - q[0]) < c[2] + w && Math.abs(c[1] - q[1]) < c[3] + 9; })) return false;
@@ -988,9 +990,9 @@
   }
   function pintarRuta(paradas) {
     rParadas.textContent = '';
-    var vieja = capas.mundo.querySelector('.oc-c-ruta-mia'); if (vieja) vieja.remove(); mia = null; if (tres) fijos3d(sel);
+    var vieja = capas.mundo.querySelector('.oc-c-ruta-mia'); if (vieja) vieja.remove(); mia = null; claveRot = ''; if (tres) fijos3d(sel);
     if (!paradas.length) { var li0 = document.createElement('li'); li0.className = 'oc-ruta-vacia'; li0.textContent = 'A esas horas no queda ninguna cofradía por ver. Prueba a empezar antes.'; rParadas.appendChild(li0); return; }
-    var g = el('g', { 'class': 'oc-c-ruta-mia' }); capas.mundo.insertBefore(g, capas.marcas);
+    var g = el('g', { 'class': 'oc-c-ruta-mia' }); capas.mundo.insertBefore(g, capas.marcas.nextSibling); // encima de los medallones: el número manda
     var mm = [];
     g.appendChild(el('path', { 'class': 'oc-c-camino', d: paradas.map(function (p, i) {
       if (!i) mm.push(p.c.x, p.c.y);
@@ -1000,7 +1002,7 @@
       if (!ruta) return 'L' + p.c.x.toFixed(0) + ' ' + p.c.y.toFixed(0);
       return ruta.slice(1).map(function (q) { return 'L' + q[0].toFixed(0) + ' ' + q[1].toFixed(0); }).join('');
     }).join('') }));
-    mia = { p: mm, paradas: paradas }; if (tres) { fijos3d(sel); setTimeout(colocarMarcas, 0); }
+    mia = { p: mm, paradas: paradas }; claveRot = ''; if (tres) { fijos3d(sel); setTimeout(colocarMarcas, 0); }
     var xs = [], ys = [];
     paradas.forEach(function (p, i) {
       xs.push(p.c.x); ys.push(p.c.y);

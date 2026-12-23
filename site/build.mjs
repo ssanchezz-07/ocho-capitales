@@ -2477,7 +2477,7 @@ function conAfueras(slug, P) {
   if (!fs.existsSync(f)) return P;
   const A = JSON.parse(fs.readFileSync(f, 'utf8'));
   // limCentro: el recuadro del fondo con todas las calles; el plano desvanece ahí las calles menores para que no se vea su borde recto
-  return { ...P, callesFuera: A.calles || [], principales: [...P.principales, ...(A.principales || [])], costa: [...(P.costa || []), ...(A.costa || [])], limAfueras: A.lim, limCentro: limitesPlano(P) };
+  return { ...P, callesFuera: [...(A.calles || []), ...(A.barrios || [])], principales: [...P.principales, ...(A.principales || [])], costa: [...(P.costa || []), ...(A.costa || [])], limAfueras: A.lim, limCentro: limitesPlano(P) };
 }
 function datosCalle(c) {
   const fP = path.join(DIR, 'data', 'planos', c.slug + '.json'), fR = path.join(DIR, 'data', 'recorridos', c.slug + '.json');
