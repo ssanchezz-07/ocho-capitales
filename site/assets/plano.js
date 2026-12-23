@@ -427,11 +427,10 @@
         if (est === 'calle' && paso) {
           var d = '', cab = paso, tc = T, ult = pts[pts.length - 1][2];
           if (h.t.paso && cruz) {
-            var best = paso.i, bd = Infinity; d = 'M' + paso.x + ' ' + paso.y;
-            for (var j = paso.i; j < Math.min(pts.length, paso.i + 600); j++) { var dd = Math.hypot(pts[j][0] - cruz.x, pts[j][1] - cruz.y); if (dd < bd) { bd = dd; best = j; } }
-            for (var k = paso.i + 1; k <= best; k++) d += 'L' + pts[k][0] + ' ' + pts[k][1];
-            if (bd < 80) d += 'L' + cruz.x + ' ' + cruz.y;
-            if (best > paso.i) { cab = { x: pts[best][0], y: pts[best][1], i: best }; tc = pts[best][2]; }
+            tc = Math.min(OCRutas.cabeza(h, T), ult); cab = enTramo(pts, tc) || paso; d = 'M' + paso.x + ' ' + paso.y;
+            for (var k = paso.i + 1; k <= cab.i; k++) d += 'L' + pts[k][0] + ' ' + pts[k][1];
+            if (cab.i >= paso.i) d += 'L' + cab.x + ' ' + cab.y;
+            if (Math.hypot(cab.x - cruz.x, cab.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
           }
           // y la próxima media hora de su cabeza, como en «En la calle»
           var meta = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult)), gc = OCRutas.grupo(h.hc); gC.appendChild(gc.g); cortejos.push(gc);

@@ -186,6 +186,12 @@
         Array.prototype.forEach.call(m.t.childNodes, function (s, i) { s.setAttribute('x', x0.toFixed(1)); s.setAttribute('y', ((c[1] - h + F * (0.9 + i * 1.1)) / esc).toFixed(1)); });
       });
     },
+    // La cabeza de una cofradía (su cruz de guía), contada en la hora del paso: cuándo llegará él a donde la cruz está a las «t». Cada una
+    // tiene sus horas en el itinerario y la ventaja cambia por el camino. Es la misma cuenta que la app (calle3d/cortejo.ts)
+    cabeza: function (h, t) {
+      var p = h.t.paso, z = h.t.cruz; if (!p || !z || p.length < 2 || !z.length) return t;
+      var c = h.enLinea || (h.enLinea = enLinea(p, z)); return Math.max(t, interpola(c.S, c.T, interpola(c.zT, c.zS, t)));
+    },
     // Tramo sin calle conocida: recta de más de 150 m entre dos puntos oficiales, o estimado
     sinCalle: function (a, b) { return !!a[5] || (!a[6] && !b[6] && Math.hypot(b[0] - a[0], b[1] - a[1]) > 150); },
     // Por dónde va a pasar: del punto «de» al punto «a» del recorrido (lo que da enTramo). Devuelve el trazo y su punta (sitio y rumbo)
@@ -211,6 +217,30 @@
     }
   };
   var OCRutas = window.OCRutas;
+  function interpola(xs, ys, x) { if (x <= xs[0]) return ys[0]; for (var i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1] || 1); return ys[ys.length - 1]; }
+  // Dónde cae cada punto de la cruz sobre la línea del paso (metros desde la salida), siempre hacia delante: el reparto que menos se aparta de
+  // la calle en conjunto y, a igualdad (ida y vuelta por la misma), el que cuadra con la hora. Punto a punto se colaba en la calle de vuelta
+  function enLinea(p, z) {
+    var S = [0], T = p.map(function (q) { return q[2]; }), zT = z.map(function (q) { return q[2]; }), n = p.length - 1, i, j;
+    for (i = 1; i <= n; i++) S.push(S[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+    if (z.length === p.length && z.every(function (q, k) { return q[0] === p[k][0] && q[1] === p[k][1]; })) return { S: S, T: T, zS: S, zT: zT };
+    var antes = T[0] - zT[0], sk = [], de = [], G = new Float64Array(n), ini = 0; // solo a 900 m de donde tocaría por la hora
+    for (j = 0; j < z.length; j++) {
+      var q = z[j], N = new Float64Array(n).fill(1e15), D = new Int32Array(n), s = [], esp = interpola(T, S, q[2] + antes), m = 1e18, mi = 0;
+      for (i = ini; i < n && S[i] <= esp + 900; i++) {
+        if (j && G[i] < m) { m = G[i]; mi = i; }
+        if (S[i + 1] < esp - 900) continue;
+        var a = p[i], c = p[i + 1], dx = c[0] - a[0], dy = c[1] - a[1], k = Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+        s[i] = S[i] + k * (S[i + 1] - S[i]); N[i] = (j ? m : 0) + Math.hypot(a[0] + k * dx - q[0], a[1] + k * dy - q[1]) + Math.abs(s[i] - esp) * 0.03; D[i] = mi;
+      }
+      while (ini < n - 1 && S[ini + 1] < esp - 1800) ini++;
+      sk.push(s); de.push(D); G = N;
+    }
+    var l = []; i = G.indexOf(Math.min.apply(null, G));
+    for (j = z.length - 1; j >= 0; j--) { l[j] = sk[j][i]; i = de[j][i]; }
+    for (j = 1; j < l.length; j++) l[j] = Math.max(l[j], l[j - 1]);
+    return { S: S, T: T, zS: l, zT: zT };
+  }
   window.OCPlanoLuz = {
     Fondo: Fondo,
     // la orilla del mar: su contorno sin los lados rectos del recuadro donde acaba el dibujo
