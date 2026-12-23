@@ -84,3 +84,5 @@
   .oc-qd-zoom { right: auto; left: 26px; top: 122px; }
 }
 @media (prefers-reduced-motion: reduce) { .oc-qd-escena > canvas, .oc-qd-signo, .oc-qd-grupo, .oc-qd-rotulos { transition: none !important; } }
+/* con la cita delante no hay esquina libre para erCuñao: tapaba la foto de la cofradía */
+html:has(.oc-qd-cita:not([hidden])) .oc-cunao-btn { display: none; }
