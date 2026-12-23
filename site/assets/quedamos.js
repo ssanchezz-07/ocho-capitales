@@ -77,7 +77,7 @@
   }
   var hhmm = function (m) { m = (Math.round(m) % 1440 + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
   // «Plaza del Salvador» → «En la plaza del Salvador»; «Cuna» → «En Cuna»
-  function enCalle(n) { return n ? 'En ' + n.replace(/^(Plaza|Avenida|Cuesta|Calle|Plazuela|Alameda|Glorieta|Ronda|Puerta|Carrera|Travesía|Pasaje|Paseo|Puente)(?= )/, function (q) { return (/^Pas|^Puente/.test(q) ? 'el ' : 'la ') + q.toLowerCase(); }) : ''; }
+  function enCalle(n) { return n ? 'En ' + n.replace(/^(Plaza|Avenida|Cuesta|Calle|Plazuela|Alameda|Glorieta|Ronda|Puerta|Carrera|Travesía|Pasaje|Paseo|Puente)(?= )/, function (q) { return (/^Pas|^Puente/.test(q) ? 'el ' : 'la ') + (q === 'Puerta' ? q : q.toLowerCase()); }) : ''; }
   // la calle con más muestras cerca del punto, y las más cercanas pesan más: en un cruce gana la que de verdad pasa por él
   function calleDe(K, x, y) {
     var X = 0, Y = 0, N = 0, peso = {}, b = -1; if (!K) return '';
@@ -158,7 +158,7 @@
     caja.classList.toggle('en-reposo', !d.sigue); if (d.sigue) return;
     var ocupa = [[p[0], p[1] - 55, 48, 70]], puestos = {}, n = 0;
     nombres.forEach(function (q, i) {
-      var z = d.p[i + 1], w = q.w || (q.w = q.el.offsetWidth / 2 + 5), bien = n < 5 && !puestos[q.n] && z[2] > d.cerca * 2 && z[0] > w + 6 && z[0] < D - w - 6 && z[1] > 110 && z[1] < H - (horas.length ? 150 : ancho ? 50 : 110) && !ocupa.some(function (o) { return Math.abs(o[0] - z[0]) < o[2] + w && Math.abs(o[1] - z[1]) < o[3] + 11; });
+      var z = d.p[i + 1], w = q.w || (q.w = q.el.offsetWidth / 2 + 5), bien = n < 5 && !puestos[q.n] && z[2] > d.cerca * 2 && z[0] > w + 6 && z[0] < D - w - 6 && z[1] > 110 && z[1] < H - (horas.length ? 168 : ancho ? 50 : 110) && !ocupa.some(function (o) { return Math.abs(o[0] - z[0]) < o[2] + w && Math.abs(o[1] - z[1]) < o[3] + 11; });
       q.el.hidden = !bien; if (!bien) return; n++; puestos[q.n] = 1; ocupa.push([z[0], z[1], w, 11]); q.el.style.transform = 'translate(-50%,-50%) translate(' + z[0].toFixed(1) + 'px,' + z[1].toFixed(1) + 'px)';
     });
   }

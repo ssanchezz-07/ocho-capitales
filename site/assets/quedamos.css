@@ -56,7 +56,7 @@
 .oc-qd-papel > .oc-qd-dia { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin: 18px 0 16px; padding: 12px 0; border-block: 2px dashed #b49b72; font-weight: 600; }
 .oc-qd-dia span:first-child::first-letter { text-transform: uppercase; }
 .oc-qd-dia span + span { color: #5d4668; font-weight: 500; }
-.oc-qd-acc { display: grid; gap: 10px; }
+.oc-qd-acc { display: grid; gap: 10px; margin-top: 18px; }
 .oc-qd-acc .oc-btn { white-space: normal; text-align: center; min-height: 52px; border-color: #2b1140; background: #2b1140; color: #fff; }
 .oc-qd-acc .oc-btn.is-quiet { border-color: #8a7350; background: transparent; color: #2a1038; }
 .oc-qd-papel a:focus-visible, .oc-qd-papel button:focus-visible { outline: 3px solid #4a1b63; outline-offset: 2px; }
