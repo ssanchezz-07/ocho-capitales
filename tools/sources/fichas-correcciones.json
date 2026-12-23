@@ -824,6 +824,40 @@
      "fuente": "https://consejohermandadeshuelva.es/hermandad-sacramental-de-la-sagrada-cena/"
     }
    }
+  },
+  "la-exaltacion-los-caballos-sevilla": {
+   "fundacion": {
+    "valor": "Segunda mitad del s. XVI (fusionada con la Sacramental de Santa Catalina en 1964)",
+    "fuente": "https://web.archive.org/web/20210413154644/https://www.laexaltacion.org/cronologia/"
+   },
+   "titulares_detalle": {
+    "Exaltación de Cristo en la Cruz": {
+     "autor": "Círculo de Pedro Roldán, segunda mitad del s. XVII",
+     "atrib": true,
+     "fuente": "https://web.archive.org/web/20210413153839/https://www.laexaltacion.org/santisimo-cristo-de-la-exaltacion/"
+    },
+    "María Santísima de las Lágrimas": {
+     "autor": "Anónimo, s. XVII",
+     "fuente": "https://web.archive.org/web/20210413163428/https://www.laexaltacion.org/nuestra-senora-de-las-lagrimas/"
+    }
+   }
+  },
+  "pino-montano-sevilla": {
+   "titulares_detalle": {
+    "Nuestro Padre Jesús de Nazaret": {
+     "autor": "Fernando Castejón López",
+     "fuente": "https://hermandadpinomontano.es/historia-de-nuestra-hermandad/",
+     "nota": "Sin año: la web oficial da 1986 (bendición) y 1989."
+    }
+   }
+  },
+  "nazareno-de-santa-maria-cadiz": {
+   "titulares_detalle": {
+    "Nuestro Padre Jesús Nazareno": {
+     "autor": "Andrés de Castillejo, entre 1590 y 1602",
+     "fuente": "http://www.nazarenodesantamaria.com/titulares/imagenes-titulares/nuestro-padre-jesus-nazareno"
+    }
+   }
   }
  }
 }

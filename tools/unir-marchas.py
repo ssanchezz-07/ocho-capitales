@@ -29,6 +29,9 @@ for x in U['unidas']:
         if not a.get(k) and v:
             a[k] = v
             if (b.get('fuentes') or {}).get(k): a['fuentes'][k] = b['fuentes'][k]
+    da, db = a.get('dedicatoria') or {}, b.get('dedicatoria') or {}
+    if db and (db.get('hermandad'), len(db.get('texto', ''))) > (da.get('hermandad') or '', len(da.get('texto', ''))) and (not da.get('hermandad') or da.get('hermandad') == db.get('hermandad')):
+        a['dedicatoria'] = db; a['fuentes']['dedicatoria'] = (b.get('fuentes') or {}).get('dedicatoria', [])
     for k, v in (b.get('urls') or {}).items(): a.setdefault('urls', {}).setdefault(k, v)
     for k, v in (b.get('fuentes') or {}).items():
         if k in a['fuentes'] and a.get(k) == b.get(k): a['fuentes'][k] += [f for f in v if f not in a['fuentes'][k]]

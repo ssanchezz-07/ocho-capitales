@@ -632,8 +632,8 @@ for (const f of ['marchas-hermandades-wikipedia.json', 'marchas-malaga.json']) {
       if (campo === 'titulares_detalle') {
         for (const [nombre, x] of Object.entries(c)) {
           const t = h.titulares.find((y) => y.nombre === nombre); if (!t) { console.warn('titulares_detalle: no está', slug, nombre); continue; }
-          t.autor = x.autor; t.autor_fuente = x.fuente;
-          for (const im of imgOut) for (const o of im.obras || []) if (o.hermandad_slug === slug && o.titular === nombre) o.detalle = x.autor;
+          t.autor = x.autor; t.autor_fuente = x.fuente; if ('atrib' in x) t.atrib = x.atrib;
+          for (const im of imgOut) for (const o of im.obras || []) if (o.hermandad_slug === slug && o.titular === nombre) { o.detalle = x.autor; if ('atrib' in x) o.atrib = x.atrib; }
         }
         continue;
       }

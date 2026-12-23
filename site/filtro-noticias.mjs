@@ -16,6 +16,7 @@ const re = (lista) => new RegExp('(^|[^a-z0-9ñ])(' + lista.join('|') + ')(?=$|[
 
 // Fuentes cuyo oficio es lo cofrade (nombre del medio, normalizado; basta con que lo contenga)
 const COFRADES = ['mundo cofrade', 'gente de paz', 'el pespunte', 'artesacro', 'arte sacro', 'isla pasion', 'pasion en sevilla', 'la hornacina', 'el llamador', 'cruz de guia', 'el diario cofrade', 'diario cofrade', 'cofrade', 'cofradia', 'hermandad', 'agrupacion de cofradias', 'agrupacion de hermandades', 'federacion de hermandades', 'consejo de hermandades', 'consejo general de hermandades', 'consejo de cofradias', 'kerygma', 'la saeta', 'nazarenos', 'sevilla cofrade', 'malaga cofrade', 'granada cofrade', 'cordoba cofrade', 'cadiz cofrade', 'huelva cofrade', 'jaen cofrade', 'almeria cofrade', 'el costal', 'la trabajadera', 'patrimonio musical'];
+const HERMANDAD = /hermandad|cofrad|semana santa|procesion|costaler|nazaren/;
 const DIOCESIS = ['archidiocesis', 'diocesis', 'obispado', 'odisur'];
 // Vocabulario cofrade claro (palabra completa o raíz inequívoca)
 const CLARO = re(['semana santa', 'archicofrad[a-zñ]*', 'cofrad\[a-zñ]*', 'hermandad(es)?', 'costaler\[a-zñ]*', 'capataz\[a-zñ]*', 'nazaren[oa]s?', 'procesion(es)?', 'procesional(es)?', 'procesiona\[a-zñ]*', 'saetas?', 'saeter\[a-zñ]*', 'besamanos', 'besapies', 'quinario', 'triduo', 'septenario', 'funcion principal', 'estacion de penitencia', 'salida extraordinaria', 'salida procesional', 'coronacion canonica', 'coronacion pontificia', 'banda de cornetas', 'cornetas y tambores', 'agrupacion musical', 'marchas? procesional(es)?', 'imaginer\[a-zñ]*', 'hermanos? mayor(es)?', 'hermana mayor', 'cabildo de (oficiales|elecciones|salida)', 'cabildo general', 'pregon de (la )?semana santa', 'pregonero', 'pregonera', 'cartel de (la )?semana santa', 'via crucis', 'rosario de la aurora', 'paso de (misterio|palio|cristo)', 'palio', 'misterio de', 'tronos?', 'portadores', 'capataces', 'lunes santo', 'martes santo', 'miercoles santo', 'sabado santo', 'domingo de resurreccion', 'viernes de dolores', 'sabado de pasion', 'paso del (cristo|senor|misterio)', 'pasos de', 'centuria macarena', 'via sacra', 'mayordom\[a-zñ]*', 'priost\[a-zñ]*', 'carrera oficial', 'madruga', 'domingo de ramos', 'jueves santo', 'viernes santo', 'magna', 'nuestro padre jesus', 'maria santisima', 'nuestra senora de los dolores', 'dolorosa', 'titular(es)? de', 'cuaresma', 'rocio', 'romeria', 'traslado (de la imagen|del cristo|de la virgen|procesional|del titular|a su templo|al altar)']);
@@ -31,15 +32,20 @@ const AJENO = re([
   // sucesos
   'detenid[oa]s?', 'arrestad[oa]s?', 'asesin\[a-zñ]*', 'apuñal\[a-zñ]*', 'agresion', 'agredid[oa]', 'robo', 'robad[oa]', 'hurto', 'roban', 'robar', 'robaron', 'estafa\[a-zñ]*', 'incendio', 'accidente', 'atropell\[a-zñ]*', 'heridos', 'fallecid[oa]s? en','tiroteo', 'violencia de genero', 'guardia civil investiga', 'policia investiga', 'juzgado', 'condenad[oa]',
   // deporte
-  'futbol', 'baloncesto', 'balonmano', 'rugby', 'liga', 'laliga', 'champions', 'partido de (futbol|liga|baloncesto)', 'gol', 'goles', 'estadio', 'entrenador', 'fichaje', 'tenis', 'padel', 'atletismo', 'maraton', 'ciclismo', 'betis', 'sevilla fc', 'malaga cf', 'cadiz cf', 'granada cf', 'cordoba cf', 'recreativo de huelva', 'real jaen', 'ud almeria', 'unicaja', 'kenpo',
+  'futbol', 'baloncesto', 'balonmano', 'rugby', 'liga', 'laliga', 'champions', 'partido de (futbol|liga|baloncesto)', 'gol', 'goles', 'estadio', 'entrenador', 'fichaje', 'tenis', 'padel', 'atletismo', 'maraton', 'ciclismo', 'betis', 'sevilla fc', 'malaga cf', 'cadiz cf', 'granada cf', 'cordoba cf', 'recreativo de huelva', 'real jaen', 'ud almeria', 'unicaja', 'kenpo', 'coto cordoba', 'baloncestistas?', 'ascenso', 'playoff', 'lesion',
   // toros y ferias
-  'toros (de|en)', 'torer[oa]s?', 'torea\[a-zñ]*', 'corrida', 'novillad\[a-zñ]*', 'taurin[oa]s?', 'maestranza', 'feria de (abril|agosto|mayo|san lucas|la tapa|los pueblos|malaga|cordoba)', 'caseta de feria', 'oktoberfest', 'halloween',
+  'morante', 'roca rey', 'toros (de|en)', 'torer[oa]s?', 'torea\[a-zñ]*', 'corrida', 'novillad\[a-zñ]*', 'taurin[oa]s?', 'maestranza', 'feria de (abril|agosto|mayo|san lucas|la tapa|los pueblos|malaga|cordoba)', 'caseta de feria', 'oktoberfest', 'halloween',
   // comercio y consumo
-  'mercadona', 'carrefour', 'lidl', 'aldi', 'centro comercial', 'rebajas', 'black friday', 'franquicia', 'restaurante', 'bar', 'tapas?', 'hosteler\[a-zñ]*', 'gastronom\[a-zñ]*', 'receta', 'inmobiliari\[a-zñ]*', 'alquiler', 'hipoteca', 'precio de la vivienda',
+  'ryanair', 'vueling', 'aerolineas?', 'vuelos?', 'mercadona', 'carrefour', 'lidl', 'aldi', 'centro comercial', 'rebajas', 'black friday', 'franquicia', 'restaurante', 'bar', 'tapas?', 'hosteler\[a-zñ]*', 'gastronom\[a-zñ]*', 'receta', 'inmobiliari\[a-zñ]*', 'alquiler', 'hipoteca', 'precio de la vivienda',
   // otros temas que no son del portal
   'vacuna\[a-zñ]*', 'boquer(on|ones)', 'pesca', 'pesquer[oa]s?', 'ciencia y fe', 'covid', 'gripe', 'metro de', 'licitacion\[a-zñ]*','festival de (cine|rock|jazz)', 'concierto de rock', 'carnaval', 'chirigota', 'comparsa', 'trump', 'putin', 'ucrania', 'gaza', 'pregon de (la )?feria', 'feria del libro', 'flamenc[oa]s?', 'cantaor[a-zñ]*', 'jazz', 'tenorio', 'danza', 'conservatorio', 'candlelight','festival de malaga', 'salud mental', 'navidad']);
 const CAPITALES = ['sevilla', 'malaga', 'granada', 'cordoba', 'cadiz', 'huelva', 'almeria', 'jaen'];
 const CAP_RE = re(CAPITALES);
+
+// Secciones de un periódico que nunca son de este portal, por su dirección (el titular puede llevar «procesión» en sentido figurado)
+const SECCION_AJENA = /^https?:\/\/[^/]+\/(?:[^/]+\/)?(deportes?|futbol|baloncesto|toros|turismo|economia|empresas|politica|sucesos|tribunales|motor|television|gastronomia)\//;
+// Nombres que comparten dos cofradías y solo una está en el portal: por lo que cuenta la noticia se sabe cuál es
+const HOMONIMAS = [[/quinta angustia/, /higueron|primera (salida|estacion)|(ingresa|incorporacion).*agrupacion|diputacion|visperas|financiacion de la salida/, 'cordoba']];
 
 // Hermandades por su nombre distintivo (≥ 9 letras y de una sola capital): reconocen la capital aunque no se nombre
 let PORNOMBRE = [];
@@ -60,7 +66,7 @@ const OTROS = re(['jerez', 'algeciras', 'san fernando', 'el puerto de santa mari
   'linares', 'ubeda', 'baeza', 'andujar', 'alcala la real', 'martos', 'bailen', 'la carolina', 'torredonjimeno', 'mancha real', 'valdepenas de jaen', 'jodar', 'alcaudete',
   'roquetas', 'el ejido', 'vera \(almeria\)', 'berja', 'dalias', 'adra', 'albox', 'huercal', 'vicar', 'nijar', 'abrucena', 'huercal-overa',
   'almonte', 'moguer', 'lepe', 'ayamonte', 'isla cristina', 'punta umbria', 'bollullos', 'la palma del condado', 'valverde', 'aracena', 'el rocio de almonte',
-  'murcia', 'cartagena', 'lorca', 'zamora', 'semana santa de leon', 'valladolid', 'salamanca', 'cuenca', 'toledo', 'merida', 'badajoz', 'caceres', 'ciudad real', 'albacete', 'orihuela', 'valencia', 'torrent', 'riba-roja', 'manises', 'ceuta', 'melilla', 'oviedo', 'tarancon', 'astorga', 'palencia', 'medina del campo', 'toro', 'ferrol', 'hellin', 'crevillent', 'elche', 'calzada de calatrava', 'miguelturra', 'daimiel', 'puertollano', 'alcala de henares', 'cabanyal', 'bercianos', 'la laguna', 'madrid', 'barcelona', 'cataluna', 'zaragoza', 'avila', 'burgos', 'segovia', 'la solana', 'cieza', 'mula', 'santa cruz de la palma', 'canarias', 'tenerife', 'galicia', 'asturias', 'extremadura']);
+  'guadalajara', 'alcarria', 'teruel', 'huesca', 'soria', 'logrono', 'pamplona', 'santander', 'murcia', 'cartagena', 'lorca', 'zamora', 'semana santa de leon', 'valladolid', 'salamanca', 'cuenca', 'toledo', 'merida', 'badajoz', 'caceres', 'ciudad real', 'albacete', 'orihuela', 'valencia', 'torrent', 'riba-roja', 'manises', 'ceuta', 'melilla', 'oviedo', 'tarancon', 'astorga', 'palencia', 'medina del campo', 'toro', 'ferrol', 'hellin', 'crevillent', 'elche', 'calzada de calatrava', 'miguelturra', 'daimiel', 'puertollano', 'alcala de henares', 'cabanyal', 'bercianos', 'la laguna', 'madrid', 'barcelona', 'cataluna', 'zaragoza', 'avila', 'burgos', 'segovia', 'la solana', 'cieza', 'mula', 'santa cruz de la palma', 'canarias', 'tenerife', 'galicia', 'asturias', 'extremadura']);
 // «Vélez-Málaga», «provincia de Córdoba» o «Diputación de Jaén» no son la capital
 const limpia = (texto) => norm(texto).replace(/velez[- ]malaga|alhaurin( de la torre| el grande)?|provincia de (sevilla|malaga|granada|cordoba|cadiz|huelva|almeria|jaen)|diputacion de (sevilla|malaga|granada|cordoba|cadiz|huelva|almeria|jaen)|campo de gibraltar|(un|los|varios|dos|tres) pueblos? de (sevilla|malaga|granada|cordoba|cadiz|huelva|almeria|jaen)|pueblos de la provincia/g, ' ');
 const GENTILICIOS = [['sevillan[oa]s?', 'sevilla'], ['malaguen[oa]s?', 'malaga'], ['granadin[oa]s?', 'granada'], ['cordobes(as?|es)?', 'cordoba'], ['gaditan[oa]s?', 'cadiz'], ['onubenses?', 'huelva'], ['almerienses?', 'almeria'], ['jiennenses?', 'jaen']].map(([g, c]) => [new RegExp('(?:^|[^a-z0-9ñ])(?:cofrades?|cofradias?|hermandad(?:es)?|semana santa|capital) (?:de penitencia )?' + g + '(?=$|[^a-z0-9ñ])'), c]);
@@ -99,7 +105,8 @@ export function clasificar(n) {
   // la ciudad que ya traía es la que nombra el texto o, si no nombra ninguna, la de su medio. En ese caso manda el gentilicio: la prensa
   // de Málaga también cuenta cosas del «mundo cofrade sevillano»
   const gent = n.tipo === 'oficial' ? [] : gentilicio(texto);
-  const ciudades = [...new Set([...(gent.length ? gent : n.ciudades || []), ...ciudadesDe(texto)])];
+  let ciudades = [...new Set([...(gent.length ? gent : n.ciudades || []), ...ciudadesDe(texto)])];
+  for (const [nombre, pista, cap] of HOMONIMAS) if (nombre.test(t) && pista.test(t) && !(' ' + t + ' ').match(/[^a-z]sevilla[^a-z]/)) ciudades = [cap];
   const temas = temasDe(texto);
   const sal = (motivo) => ({ entra: false, motivo, temas, ciudades });
   const dentro = (motivo) => ({ entra: true, motivo, temas, ciudades });
@@ -110,11 +117,14 @@ export function clasificar(n) {
   if (n.tipo === 'oficial' && !DIOCESIS.some((d) => f.includes(d))) return dentro('fuente oficial cofrade');
   // medios cofrades: siempre son cofrades, pero también tienen que ser de una de las ocho capitales
   const capNom = CAPITALES.some((c) => new RegExp('(^|[^a-z0-9ñ])' + c + '(?=$|[^a-z0-9ñ])').test(' ' + limpia(texto) + ' '));
+  if (n.tipo === 'agregador' && !capNom && OTROS.test(f)) return sal('medio de otra ciudad: ' + f.match(OTROS)[2]);
+  if (/policia local|ayuntamiento abona|retribuciones/.test(t) && !HERMANDAD.test(t)) return sal('tema municipal, no cofrade');
   if (COFRADES.some((m) => f.includes(m))) return OTROS.test(t) && !capNom ? sal('medio cofrade, pero de otro pueblo o ciudad: ' + t.match(OTROS)[2]) : dentro('medio cofrade');
   // vocabulario claro, palabra propia, advocación o nombre de una hermandad del portal
   const claro = CLARO.test(t) || PROPIAS.test(t) || DEVOCION.test(t) || PORNOMBRE.some(([r]) => r.test(' ' + t + ' '));
   if (DIOCESIS.some((d) => f.includes(d))) return claro ? dentro('diócesis, tema cofrade') : sal('diócesis, tema no cofrade');
   if (!claro) return sal('sin vocabulario cofrade claro');
+  if (SECCION_AJENA.test(norm(n.url))) return sal('sección ajena del periódico');
   const aj = t.match(AJENO);
   if (aj) return sal('tema ajeno: ' + aj[2]);
   // de otro pueblo o ciudad (y sin nombrar una capital): fuera
