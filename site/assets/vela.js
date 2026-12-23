@@ -153,7 +153,7 @@
   function previa(si) { clearTimeout(pide3); if (!enlace) return; if (si) pide3 = setTimeout(function () { if (visible && !bajando) enlace.setAttribute('data-previa', ''); }, 600); else enlace.removeAttribute('data-previa'); }
   function recoge() { [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); sec.classList.remove('is-lista'); }
   function suelta() { // fuera de la vista, se suelta su memoria; un lienzo que ha perdido su contexto no sirve más
-    clearTimeout(pide2); pide2 = 0; caliente = false; previa(false); if (!mar && !vu) return; [mar, vu].forEach(function (m) { if (m && m.suelta) m.suelta(); }); mar = vu = llegada = null; cap = '';
+    clearTimeout(pide2); pide2 = 0; caliente = false; previa(false); cap = ''; llegada = null; if (!mar && !vu) return; [mar, vu].forEach(function (m) { if (m && m.suelta) m.suelta(); }); mar = vu = null;
     var n = aire.cloneNode(false); aire.replaceWith(n); aire = n; recoge();
   }
   // el lienzo, a pantalla completa. F: dónde está ahora la foto de la portada; D: dónde estará la de la otra página (portada.css, .oc-vela-foto)
