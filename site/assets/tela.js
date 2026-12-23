@@ -34,7 +34,9 @@
     'vec3 met=col*(.62+.5*max(dot(B,L),0.0))+vec3(1.0,.80,.44)*esp*hilo*(.26+.62*cerca)+vec3(1.0,.95,.8)*esp2*(.25+.75*cerca);' +
     'gl_FragColor=vec4(mix(vel,met,o)*a,a);}';
 
-  function compila(gl, tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+  function compila(gl, tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  // un paso por fotograma: compilar y subir ocho texturas de una vez paraba la página casi medio segundo en un móvil lento
+  function porPasos(pasos) { return new Promise(function (ok, ko) { (function sigue() { var p = pasos[0]; if (!p) return ok(); try { if (p() !== false) pasos.shift(); } catch (e) { return ko(e); } requestAnimationFrame(sigue); })(); }); }
 
   // sin tarjeta gráfica (WebGL por programa) se quedaría todo a tirones: ahí, lo de siempre
   function sinGrafica(gl) { var x = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER))); }
@@ -116,7 +118,7 @@
     var W = 512, H = 1024, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
     x.drawImage(img, 0, 0, W, H);
     // el color del paño (una tira lisa del centro): en las colgaduras de fondo dorado, el paño no brilla como el bordado
-    var d = x.getImageData(150, 480, 60, 60).data, s = [0, 0, 0], z; for (z = 0; z < d.length; z += 4) { s[0] += d[z]; s[1] += d[z + 1]; s[2] += d[z + 2]; } campos[n] = s.map(function (v) { return v / (d.length / 4) / 255; });
+    var m = document.createElement('canvas'); m.width = m.height = 12; var y = m.getContext('2d', { willReadFrequently: true }), ex = img.naturalWidth / W, ey = img.naturalHeight / H; y.drawImage(img, 150 * ex, 480 * ey, 60 * ex, 60 * ey, 0, 0, 12, 12); var d = y.getImageData(0, 0, 12, 12).data, s = [0, 0, 0], z; for (z = 0; z < d.length; z += 4) { s[0] += d[z]; s[1] += d[z + 1]; s[2] += d[z + 2]; } campos[n] = s.map(function (v) { return v / (d.length / 4) / 255; });
     if (nombre) {
       var ri = img.getBoundingClientRect(), t = [].slice.call(nombre.querySelectorAll('i')), cs = getComputedStyle(nombre), sx = W / img.offsetWidth, sy = H / img.offsetHeight, pr = nombre.getBoundingClientRect(), q = img.offsetWidth / (ri.width || 1);
       if (t.length) {
@@ -135,8 +137,16 @@
     var cv = document.createElement('canvas'); cv.className = 'oc-tela'; cv.setAttribute('aria-hidden', 'true');
     var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, depth: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
     if (!gl || sinGrafica(gl) || !gl.getExtension('OES_standard_derivatives')) return null;
-    var vs = compila(gl, gl.VERTEX_SHADER, VERT), fs = compila(gl, gl.FRAGMENT_SHADER, FRAG); if (!vs || !fs) return null;
-    var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    var pr = gl.createProgram(), par = gl.getExtension('KHR_parallel_shader_compile'), vueltas = 0; gl.attachShader(pr, compila(gl, gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, compila(gl, gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+    var tex = [], campos = [];
+    return porPasos([function () { return !par || ++vueltas > 90 || !!gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR); }, function () { if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('tela'); }].concat(o.piezas.map(function (p, n) { return function () { ponTextura(p, n); }; }))).then(cuelga);
+    function ponTextura(p, n) {
+      tex[n] = tex[n] || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex[n]); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, textura(p.img, p.nombre, n, campos)); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      var an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    }
+    function cuelga() {
     gl.useProgram(pr);
     var U = {}; ['res', 'des', 'luz', 'px', 'fuerza', 'sombra', 'campo'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     var aP = gl.getAttribLocation(pr, 'p'), aN = gl.getAttribLocation(pr, 'n'), aT = gl.getAttribLocation(pr, 't');
@@ -150,15 +160,8 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
     gl.uniform2f(U.px, 1.6 / 512, 1.6 / 1024);
 
-    var campos = [], telas = o.piezas.map(function (p, n) { return new Tela(o.caer ? o.turno ? o.turno(n) : n * 0.075 : 0); }), tex = [];
-    function ponTexturas() {
-      o.piezas.forEach(function (p, n) {
-        tex[n] = tex[n] || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex[n]); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, textura(p.img, p.nombre, n, campos)); gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        var an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-      });
-    }
+    var telas = o.piezas.map(function (p, n) { return new Tela(o.caer ? o.turno ? o.turno(n) : n * 0.075 : 0); });
+    function ponTexturas() { o.piezas.forEach(ponTextura); }
 
     // sitio de cada imagen en la página, sin las transformaciones de los botones (offset*), y del lienzo, con margen para el vuelo
     var W = 0, H = 0, MX = o.margen || 60, luz = { x: 0, y: 0, z: 0, tx: 0, ty: 0 }, dentro = false;
@@ -237,13 +240,14 @@
 
     o.caja.appendChild(cv);
     if (!medir(!!o.caer)) { cv.remove(); return null; }
-    ponTexturas(); pintar(); o.marca.classList.add('con-tela');
+    pintar(); o.marca.classList.add('con-tela');
     if (!o.caer) telas.forEach(function (t, n) { t.viento(t.w * 0.008, -t.w * (0.022 + 0.006 * (n % 3))); });
     despierta();
     // otra vuelta del globo: se recogen en el palo y se sueltan al llegar
     return { quitar: quitar,
       recoge: function () { if (muerto) return; telas.forEach(function (t) { t.w = 0; t.espera = 1e9; }); medir.firma = ''; medir(true); ponTexturas(); pintar(); },
       suelta: function () { if (muerto) return; telas.forEach(function (t, n) { t.espera = o.turno ? o.turno(n) : n * 0.075; }); despierta(); } };
+    }
   }
 
   // primero, la página: la tela empieza con todo cargado y un respiro, para no retrasar la foto principal
@@ -261,7 +265,7 @@
     listas(piezas.map(function (p) { return p.img; })).then(function espera() {
       if (html.classList.contains('oc-entrando') || document.querySelector('.oc-globo')) return void setTimeout(espera, 60);
       if (portada.classList.contains('is-ciudad')) return void setTimeout(espera, 600);
-      var g = montar({ caja: portada, zona: fila, marca: portada, piezas: piezas, caer: caer, turno: turno }); fuera(); if (g) document.addEventListener('oc-globo', function (e) { if (e.detail === 'empieza') g.recoge(); else g.suelta(); });
+      return Promise.resolve(montar({ caja: portada, zona: fila, marca: portada, piezas: piezas, caer: caer, turno: turno })).then(function (g) { fuera(); if (g) document.addEventListener('oc-globo', function (e) { if (e.detail === 'empieza') g.recoge(); else g.suelta(); }); }, fuera);
     }).catch(fuera);
   }
   // Capital: la suya, que cuelga de lo alto de la foto
@@ -269,7 +273,7 @@
   if (una) {
     // si va a caer, no se ve colgada antes; si la página tarda, se queda colgada y solo la mueve la brisa
     var puesta = function () { cab.classList.remove('tela-espera'); }, cae = scrollY < 80; if (cae) { cab.classList.add('tela-espera'); setTimeout(function () { cae = false; puesta(); }, 2200); }
-    listas([una]).then(function () { montar({ caja: cab, zona: cab, marca: cab, piezas: [{ img: una }], caer: cae, margen: 90 }); puesta(); }).catch(puesta);
+    listas([una]).then(function () { return montar({ caja: cab, zona: cab, marca: cab, piezas: [{ img: una }], caer: cae, margen: 90 }); }).then(puesta).catch(puesta);
   }
 
   // ---------- fichas: la luz de la vela sigue al puntero sobre las imágenes ----------

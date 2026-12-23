@@ -3,7 +3,6 @@
   "admitidas": {
     "la-resurreccion-cadiz|paso": { "metros": 880, "motivo": "Va de San Antonio a la Catedral y vuelve por las mismas calles: el itinerario oficial las repite en orden inverso." },
     "la-buena-muerte-cordoba|paso": { "metros": 50, "motivo": "Entra en la Catedral por la Puerta de las Cofradías, sale al Patio de los Naranjos y vuelve a la Puerta del Perdón." },
-    "amor-malaga|paso": { "metros": 80, "veces": 2, "motivo": "Sube por Fernando el Católico hasta Ladrón de Guevara y baja por la misma calle; la casa hermandad está en ese tramo." },
     "esperanza-malaga|paso": { "metros": 65, "motivo": "El itinerario pasa por la glorieta de Lola Carrera antes de tomar Hilera hacia el puente." },
     "fusionadas-malaga|paso": { "metros": 150, "motivo": "Baja al pasillo de Santa Isabel y sube por Cisneros, la misma calle que une la casa hermandad con el pasillo." },
     "la-piedad-cordoba|paso": { "metros": 80, "motivo": "Rodea la glorieta de la Cruz Roja: entra por un lado y sale por el otro." },

@@ -47,6 +47,16 @@
     const h5 = (t) => { let x = 2166136261; for (const ch of norm(t)) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619); } return ((x >>> 0) % 60466176).toString(36).padStart(5, '0'); };
     const DT = Object.fromEntries(Object.entries(J.dt || {}).map(([s, v]) => [s, new Set(v.match(/.{5}/g) || [])]));
     const dedicadaA = (slug, t) => !!(DT[slug] && DT[slug].has(h5(t)));
+    // el título delata a su cofradía si lleva su nombre («Macarena», «Al Cristo del Amor»): esas no valen ni para «¿a cuál está dedicada?» ni para adivinar el título
+    const GENERICA = new Set('jesus cristo santo santa santos santisimo santisima senor senora nuestra nuestro maria virgen madre padre hermandad cofradia capilla iglesia semana divino divina'.split(' '));
+    const palabras = (t) => norm(t).split(/[^a-z0-9]+/).filter(Boolean);
+    const raiz = (w) => w.replace('iend', 'end').replace(/^resurre.*/, 'resuci').slice(0, 6).replace(/[aeo]s?$/, ''); // «resucitó» y «Resucitado», «desciendo» y «Descendimiento», «macareno» y «Macarena»
+    const seDelata = (m) => {
+      const n = palabras(sinArt(m.h.n)), t = palabras(m.t), claves = n.filter((w) => w.length > 3 && !GENERICA.has(w));
+      if (!claves.length) return (' ' + t.join(' ') + ' ').includes(' ' + n.join(' ') + ' ');
+      return claves.some((w) => t.some((x) => x === w || (w.length > 4 && raiz(x) === raiz(w))));
+    };
+    M.forEach((m) => { m.del = seDelata(m); });
     const DEDIC = new Set(M.map((m) => m.k + '|' + m.h.s)), POR_TIT = new Map(); M.forEach((m) => { if (!POR_TIT.has(m.k)) POR_TIT.set(m.k, []); POR_TIT.get(m.k).push(m); });
 
     // ---- utilidades sobre el azar ----
@@ -136,7 +146,7 @@
         return { cat: 'Marchas', q: '¿Quién compuso «' + m.t + '», dedicada ' + conCap(m.h, 'a') + '?', ...o, explica: '«' + m.t + '» es de ' + m.a + (m.y ? ' (' + m.y + ')' : '') + '.', enlace: m.s ? ['Ver la marcha', BASE + 'marcha/' + m.s + '/'] : ficha(m.h), h: m.h.s };
       },
       dedicada(z, f) {
-        const l = M.filter((m) => !f.c || m.h.c === f.c); if (!l.length) return null;
+        const l = M.filter((m) => !m.del && (!f.c || m.h.c === f.c)); if (!l.length) return null;
         const m = z.pick(l), conEse = new Set(POR_TIT.get(m.k).map((x) => x.h.s));
         const malas = deCap(m.h.c).filter((h) => !conEse.has(h.s) && !dedicadaA(h.s, m.t)).map((h) => h.n);
         const o = opciones(z, m.h.n, malas); if (!o) return null;
@@ -243,11 +253,11 @@
     const pistaM = (m) => norm(m.a) + '|' + (m.y || '') + '|' + m.h.s, nPista = new Map();
     M.forEach((m) => nPista.set(pistaM(m), (nPista.get(pistaM(m)) || 0) + 1));
     function marcha(z, f) {
-      const l = M.filter((m) => (!f.c || m.h.c === f.c) && nPista.get(pistaM(m)) === 1); if (!l.length) return null;
+      const l = M.filter((m) => !m.del && (!f.c || m.h.c === f.c) && nPista.get(pistaM(m)) === 1); if (!l.length) return null;
       const m = z.pick(l);
       // las otras: del mismo compositor (si tiene) o de la misma capital; ninguna dedicada a esa cofradía
-      let malas = M.filter((x) => x.a === m.a && x.h !== m.h).map((x) => x.t);
-      if (malas.length < 3) malas = malas.concat(M.filter((x) => x.h.c === m.h.c && x.h !== m.h).map((x) => x.t));
+      let malas = M.filter((x) => !x.del && x.a === m.a && x.h !== m.h).map((x) => x.t);
+      if (malas.length < 3) malas = malas.concat(M.filter((x) => !x.del && x.h.c === m.h.c && x.h !== m.h).map((x) => x.t));
       malas = malas.filter((t) => !DEDIC.has(norm(t) + '|' + m.h.s) && !dedicadaA(m.h.s, t));
       const o = opciones(z, m.t, malas); if (!o) return null;
       return { cat: 'Marchas', q: 'La compuso ' + m.a + (m.y ? ' en ' + m.y : '') + ' y está dedicada ' + conCap(m.h, 'a') + '. ¿Cuál es?', ...o, explica: '«' + m.t + '», de ' + m.a + '.', enlace: m.s ? ['Ver la marcha', BASE + 'marcha/' + m.s + '/'] : ficha(m.h), h: m.h.s };
@@ -328,7 +338,9 @@
   const BASE = window.OC_BASE || '/';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoyISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
-  const ayerISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date(Date.now() - 864e5));
+  // el día anterior del calendario: restar 24 horas al reloj falla la noche del cambio de hora y se perdía la racha
+  const diaAntes = (iso) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+  const ayerISO = () => diaAntes(hoyISO());
   const guarda = { leer() { try { return JSON.parse(localStorage.getItem('oc-juegos') || '{}'); } catch (e) { return {}; } }, poner(x) { try { localStorage.setItem('oc-juegos', JSON.stringify(x)); } catch (e) { } } };
   const el = (tag, cls, txt) => { const x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; };
   const SI = ['¡Olé! Eso es de cofrade de cuna.', 'Toma ya. Ni el capataz lo canta mejor.', 'Bien visto, cuñao.', 'Esa la sabías de sobra, no me engañes.', '¡Arriba! Al cielo con ella.', 'Eso es mirar con ojos de bulla.'];

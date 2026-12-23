@@ -274,11 +274,15 @@
 .oc-portada.is-ciudad .oc-colg-otra { display: none; }
 
 /* ---- planos de ciudad más legibles (Pablo, 26-oct: «no se ven claros estos mapas») ---- */
-.oc-portada .oc-pl-calles { stroke: rgb(226 212 246 / .32); stroke-width: 1.25; }
-.oc-portada .oc-pl-princ { stroke: rgb(242 230 255 / calc(.56 + var(--noche, 0) * .1)); stroke-width: 2.8; }
-.oc-portada .oc-c-agua { fill: rgb(78 120 200 / .46); }
-.oc-portada .oc-c-costa { stroke: rgb(160 192 246 / .75); }
-.oc-portada .oc-c-parque { fill: rgb(104 168 116 / .3); }
+.oc-portada .oc-pl-calles { stroke: rgb(240 214 196 / .3); stroke-width: 1; }
+.oc-portada .oc-pl-princ { stroke: rgb(255 224 176 / calc(.62 + var(--noche, 0) * .1)); stroke-width: 1.8; --luz: 15 255 176 92 .05 / 8 255 190 112 .09; }
+/* con los recorridos de una jornada puestos, las calles bajan para que ellos manden */
+.oc-portada .is-recorridos .oc-pl-calles { stroke: rgb(240 214 196 / .17); }
+.oc-portada .is-recorridos .oc-pl-princ { stroke: rgb(255 224 176 / .32); --luz: 12 255 176 92 .035 / 6 255 190 112 .05; }
+.oc-portada .oc-c-mar { fill: rgb(19 32 66); }
+.oc-portada .oc-c-agua { fill: rgb(27 44 86); }
+.oc-portada .oc-c-costa { stroke: rgb(178 202 236 / .55); }
+.oc-portada .oc-c-parque { fill: rgb(96 146 112 / .24); }
 .oc-portada .oc-c-plaza { fill: rgb(226 210 248 / .18); stroke: rgb(226 210 248 / .3); }
 .oc-pl-calle-n { font: 500 10.5px/1 Heebo, system-ui, sans-serif; letter-spacing: .02em; fill: rgb(238 228 250 / .82); text-anchor: middle; paint-order: stroke; stroke: rgb(20 8 30 / .9); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 .oc-pl-calle-n.is-princ { font-weight: 600; fill: #f6ead0; }
@@ -327,6 +331,7 @@
 .oc-calle-hora[data-momento="dia"]::before, .oc-colg-hora[data-momento="dia"]::before { background: radial-gradient(circle, #ffd56a 52%, transparent 56%), repeating-conic-gradient(#ffd56a 0 12deg, transparent 12deg 30deg); }
 .oc-calle-hora[data-momento="tarde"]::before, .oc-colg-hora[data-momento="tarde"]::before { background: linear-gradient(#f39a4a 50%, transparent 50%); border-radius: 50% 50% 0 0; height: .62em; }
 .oc-calle-hora[data-momento="noche"]::before, .oc-colg-hora[data-momento="noche"]::before { background: transparent; box-shadow: inset -.2em -.06em 0 0 #e9dcff; transform: rotate(-20deg); }
+.oc-calle-hora[data-momento="noche"]::before { box-shadow: inset -.2em -.06em 0 0 #7a5cab; } /* sobre la tarjeta clara del reloj, la luna lila no se veía */
 .oc-gl-tierra5 { fill: #4a2668; stroke: #e2bf6e; stroke-width: 1.1px; stroke-linejoin: round; }
 
 /* ---- banderas: todas del mismo tamaño y el nombre legible (Pablo, 27-oct) ---- */
@@ -373,11 +378,6 @@
 .oc-colg-emblema { display: block; width: clamp(20px, 2.2vw, 30px); }
 .oc-colg-emblema:empty { display: none; }
 .oc-colg-emblema img { display: block; width: 100%; height: auto; aspect-ratio: 265 / 971; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .45)); }
-
-/* los recorridos del plano de la portada, más visibles: con su color, más gruesos y con un filo oscuro debajo */
-.oc-portada .oc-pl-ruta { stroke-opacity: .5; stroke-width: 3px; }
-.oc-portada .oc-pl-ruta[data-estado="calle"] { stroke-opacity: 1; stroke-width: 4.5px; }
-.oc-pl-ruta-filo { fill: none; stroke: rgb(16 6 24 / .6); stroke-width: 7.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 
 /* el mismo cielo oscuro y estrellado en la portada que en el globo (se define en línea en el HTML); en la ciudad se apaga */
 .oc-home .oc-portada { background: #07030c; }

@@ -1,0 +1,5 @@
+{
+  "nota": "Encuadre (object-position) de la foto pequeña de cada titular en su ficha, cuando el normal deja fuera la cara.",
+  "cristo": { "jesus-caido-cordoba": "72% 22%", "la-amargura-jaen": "25% 22%", "la-santa-faz-cordoba": "100% 22%", "nuestro-padre-jesus-el-abuelo-jaen": "17% 22%", "rescate-malaga": "100% 22%", "salutacion-malaga": "30% 22%", "santa-marta-sevilla": "15% 22%", "santo-entierro-granada": "5% 22%", "santo-sepulcro-malaga": "0% 22%" },
+  "virgen": { "el-despojado-silencio-blanco-granada": "19% 22%", "el-santo-entierro-sevilla": "77% 22%", "la-vera-cruz-los-civiles-jaen": "78% 22%", "monte-calvario-malaga": "0% 22%" }
+}
