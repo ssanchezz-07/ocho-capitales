@@ -4,7 +4,10 @@
 #   1. Datos: marchas (tools/comprobar-marchas.mjs) y origen único de portal.json (tools/comprobar-origen.mjs), 0 errores;
 #      que las fichas de cada capital cuadren con su cifra oficial, con los cortejos de otra hermandad y las fichas sin hermandad
 #      (sin_hermandad) apuntados con su motivo y su fuente (tools/comprobar-cuadre-hermandades.mjs, tools/sources/cuadre-hermandades.json);
-#      y que cada texto de autor tenga su fuente registrada (tools/comprobar-fuentes-textos.mjs).
+#      y que cada texto de autor tenga su fuente registrada (tools/comprobar-fuentes-textos.mjs). Y que ningún
+#      recorrido vaya y vuelva por el mismo sitio sin motivo ni rodee la Catedral por fuera (tools/itinerarios/revisar-trazados.mjs),
+#      ni que las horas pongan al paso por delante de su cruz de guía (tools/itinerarios/revisar-cruz.mjs),
+#      ni en los datos ni en lo publicado.
 #   2. Enlaces internos rotos en la web generada (tools/comprobar-enlaces.mjs), y que cada ficha lleve a su apartado de fuentes
 #      en «Fuentes y metodología», con alguna fuente dentro (tools/comprobar-fuentes-fichas.mjs).
 #   3. Límites de Cloudflare Pages: menos de 20.000 archivos (aviso desde 18.000) y ninguno de más de 25 MiB.
@@ -30,6 +33,9 @@ paso "Datos: marchas";            node tools/comprobar-marchas.mjs;             
 paso "Datos: origen de portal";   node tools/comprobar-origen.mjs;                  fin $? "comprobar-origen"
 paso "Cuadre de hermandades";   node tools/comprobar-cuadre-hermandades.mjs;     fin $? "cuadre de hermandades"
 paso "Fuentes de los textos";    node tools/comprobar-fuentes-textos.mjs;          fin $? "fuentes de los textos"
+paso "Trazados de los recorridos"; node tools/itinerarios/revisar-trazados.mjs;   fin $? "trazados de los recorridos"
+paso "Orden del cortejo";       node tools/itinerarios/revisar-cruz.mjs --web "$DIST";       fin $? "el paso, por delante de su cruz de guía"
+paso "Filtro de las noticias";     node tools/probar-filtro-noticias.mjs;            fin $? "filtro de las noticias"
 paso "Enlaces internos";          node tools/comprobar-enlaces.mjs "$DIST" "$BASE"; fin $? "enlaces internos"
 paso "Fuentes de las fichas";   node tools/comprobar-fuentes-fichas.mjs "$DIST" "$BASE"; fin $? "fuentes de las fichas"
 paso "Límites de Cloudflare";     node site/despliegue.mjs "$DIST";                 fin $? "límites de archivos"
