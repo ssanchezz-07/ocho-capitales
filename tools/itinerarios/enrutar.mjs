@@ -8,7 +8,8 @@
 // Si un punto trae «por» ([[lat,lon],…], lo pone geocodificar.mjs cuando el itinerario oficial va por calles que no están entre los
 // puntos), el camino hasta el siguiente pasa por esos nodos, en orden, aunque no sea el más corto. Tienen que ser nodos de la caché;
 // si no lo son o no hay camino, se avisa, no se escribe la ciudad y el script sale con error.
-// Uso: node tools/itinerarios/enrutar.mjs [ciudad]      (después de geocodificar.mjs; antes de build.mjs)
+// Uso: node tools/itinerarios/enrutar.mjs [ciudad]      (después de geocodificar.mjs; antes de conservar-trazados.mjs)
+// Después hay que pasar SIEMPRE conservar-trazados.mjs, que recupera los trazados revisados el 23-dic-2026, y revisar-trazados.mjs.
 // En Huelva mueve algunos puntos (ESPOLON_FUERA_ITINERARIO: al nodo donde el dibujo da la vuelta; RODEO_EN_SU_CALLE: a donde el camino
 // entra en su calle o sale de ella; EN_LA_ARISTA: un estimado, al nodo del dibujo): hay que pasarlo siempre justo después de
 // geocodificar.mjs, nunca dos veces seguidas sobre su propia salida (la segunda vez partiría de los puntos ya movidos).
