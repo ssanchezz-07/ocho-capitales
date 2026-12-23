@@ -6,7 +6,7 @@
 - **Fechas y titulares:** 11 fechas de fundación, 6 años de imágenes y los titulares de La Misión (Sevilla) y La Redención (Huelva), con la web de la hermandad o de su Consejo. Mandan sobre la ficha de Wikipedia. Año de una imagen: el de la talla; la bendición va en la historia. Fundación: la fecha más antigua que da la hermandad y, entre paréntesis, desde cuándo es de penitencia. En `tools/sources/fichas-correcciones.json`, con tres campos nuevos: `titulares_detalle`, `titulares_anadir` y `titulares_orden`.
 - **Sin tocar por falta de acuerdo entre fuentes:** la fundación de La Piedad de Cádiz (1731, 1721 o hacia 1590), el año de Jesús de Nazaret de Pino Montano (1986 o 1989) y el autor de tres marchas (Victoria del Patrocinio Gaditana, Crucifixión y Salud y Lágrimas).
 - **Marchas repetidas:** `tools/sources/marchas-unidas.json` y `tools/unir-marchas.py`, después de `unificar-marchas.mjs` y `norma-marchas.py`. La dirección vieja redirige.
-- **Agenda:** 9 actos de 2027 anunciados por las agrupaciones, las federaciones y los consejos, en `portal-cofrade/data/eventos.json`. Sin glorias.
+- **Agenda:** 23 actos de 2027, cada uno con la página que lo anuncia, en `portal-cofrade/data/eventos.json`. Sin glorias (fuera los del año jubilar de la Virgen del Mar de Almería) y sin el pregón de Almería, porque su fuente da una fecha que no cuadra.
 - **Fuera de los textos de la web** cualquier «según…» que cite la fuente: solo en Fuentes y créditos (regla del 9-dic).
 
 ## 2026-12-23 · «Enciende la vela»: un mar de velas (Pablo: «debería ser algo que funcione para todo», «y debe ser impresionante»)
