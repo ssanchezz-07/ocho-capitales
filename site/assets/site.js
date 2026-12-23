@@ -165,17 +165,17 @@
       t.oc = { n: l.length, w: Math.max.apply(null, l.map(function (x) { return x.length; })), pos: -1 }; return t;
     },
     // Coloca los nombres sin que se pisen: debajo, encima, a un lado o en diagonal al medallón, donde menos tape. El que no cabe se esconde (al acercar, sale).
-    // ms: [{ t: texto, x, y: en píxeles, ver }]; esc: escala del medallón; puntos: [x, y] por donde pasan los cortejos; tapas: [x, y, medio ancho, medio alto]
+    // ms: [{ t: texto, x, y: en píxeles, ver }]; esc: escala del medallón; puntos: [x, y, es la punta] por donde pasan los cortejos; tapas: [x, y, medio ancho, medio alto]
     rotular: function (ms, esc, W, H, puntos, tapas) {
       var F = 12.5, r = 24 * esc, cajas = ms.map(function (m) { return [m.x, m.y, r - 2, r - 2]; }).concat(tapas || []);
       ms.forEach(function (m, yo) {
         var o = m.t.oc, mejor = -1, nota = 1e9; if (!m.ver) { if (o.pos !== -1) { o.pos = -1; m.t.style.display = 'none'; } m.caja = null; return; }
-        var w = (o.w * F * 0.56 + 6) / 2, h = (o.n * F * 1.1 + 2) / 2, C = [[0, r + h + 1], [0, -r - h - 1], [r + w + 1, 0], [-r - w - 1, 0], [-w * 0.6, r + h + 1], [w * 0.6, r + h + 1], [-w * 0.6, -r - h - 1], [w * 0.6, -r - h - 1]];
+        var w = (o.w * F * 0.56 + 6) / 2, h = (o.n * F * 1.1 + 2) / 2, C = [[0, r + h + 1], [0, -r - h - 1], [r + w + 1, 0], [-r - w - 1, 0], [-w * 0.6, r + h + 1], [w * 0.6, r + h + 1], [-w * 0.6, -r - h - 1], [w * 0.6, -r - h - 1], [w + 5, r + h + 1], [-w - 5, r + h + 1], [w + 5, -r - h - 1], [-w - 5, -r - h - 1]];
         C.forEach(function (c, i) {
-          var x = m.x + c[0], y = m.y + c[1], n = i * 0.4 - (o.pos === i ? 1.2 : 0) + (m.palo && !(i % 4 && i !== 5) ? 3 : 0); // con el palo hasta el suelo (en 3D), debajo solo si no hay otro sitio
+          var x = m.x + c[0], y = m.y + c[1], n = i * 0.4 - (o.pos === i ? 1.2 : 0) + (m.palo && (!i || i === 4 || i === 5) ? 3 : 0); // con el palo hasta el suelo (en 3D), debajo solo si no hay otro sitio
           if (x - w < 2 || x + w > W - 2 || y - h < 2 || y + h > H - 2) n += 100;
           cajas.forEach(function (q, k) { if (k !== yo && Math.abs(q[0] - x) < q[2] + w && Math.abs(q[1] - y) < q[3] + h) n += 100; });
-          puntos.forEach(function (p) { if (Math.abs(p[0] - x) < w + 3 && Math.abs(p[1] - y) < h + 3) n += 0.5; });
+          puntos.forEach(function (p) { var hol = p[2] ? 9 : 3; if (Math.abs(p[0] - x) < w + hol && Math.abs(p[1] - y) < h + hol) n += p[2] ? 5 : 0.4; }); // la punta de la flecha pesa más: dice hacia dónde va
           if (n < nota) { nota = n; mejor = i; }
         });
         if (nota >= 90) { o.pos = -1; m.t.style.display = 'none'; m.caja = null; return; }
