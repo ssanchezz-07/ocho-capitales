@@ -25,12 +25,12 @@ html:has(.oc-sd) .oc-cunao-btn, html:has(.oc-sd) .oc-citychip { display: none !i
 /* ---- el plano: siempre terciopelo; sus piezas leen los tonos del modo oscuro también con la web en claro ---- */
 .oc-sd-mapa { position: absolute; inset: 0; z-index: 0; --ink: #f4eff9; --bg: #14081d; --gold: #d9b560; --gold-ink: #e0c27a; --focus: #e2c47a; }
 .oc-sd .oc-pl-svg { touch-action: none; }
-.oc-sd .oc-pl-calles { stroke: rgb(226 212 246 / .32); stroke-width: 1.25; }
-.oc-sd .oc-pl-princ { stroke: rgb(242 230 255 / .56); stroke-width: 2.8; }
-.oc-sd .oc-c-mar { fill: rgb(78 120 200 / .34); }
-.oc-sd .oc-c-agua { fill: rgb(78 120 200 / .46); }
-.oc-sd .oc-c-costa { stroke: rgb(160 192 246 / .75); }
-.oc-sd .oc-c-parque { fill: rgb(104 168 116 / .3); }
+.oc-sd .oc-pl-calles { stroke: rgb(240 214 196 / .3); stroke-width: 1; }
+.oc-sd .oc-pl-princ { stroke: rgb(255 224 176 / .64); stroke-width: 1.8; --luz: 15 255 176 92 .05 / 8 255 190 112 .09; }
+.oc-sd .oc-c-mar { fill: rgb(19 32 66); }
+.oc-sd .oc-c-agua { fill: rgb(27 44 86); }
+.oc-sd .oc-c-costa { stroke: rgb(178 202 236 / .55); }
+.oc-sd .oc-c-parque { fill: rgb(96 146 112 / .24); }
 .oc-sd .oc-c-plaza { fill: rgb(226 210 248 / .18); stroke: rgb(226 210 248 / .3); }
 .oc-sd .oc-pl-sede-nom, .oc-sd .oc-pl-calle-n { font-size: 12px; }
 /* el aviso de fallo del plano: blanco sobre el velo (la regla de los botones de aquí le quitaba el color) y en la parte del plano que se

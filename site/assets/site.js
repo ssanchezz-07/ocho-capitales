@@ -12,6 +12,48 @@
     set: function (k, v) { try { if (v == null || v === '') localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } },
     json: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   };
+  // ---------- luz de los planos (plano.js y calle.js pintan el fondo en un canvas) ----------
+  // En el CSS, --luz: «ancho r g b a pasos / …»: cada grupo son trazos cada vez más finos y casi transparentes que juntos hacen un
+  // resplandor (sin desenfoque, que en el iPhone cuesta). Con --luz-dentro: 1 se recorta a la figura: la claridad del agua en la orilla.
+  window.OCPlanoLuz = {
+    // la orilla del mar: su contorno sin los lados rectos del recuadro donde acaba el dibujo
+    orilla: function (mar) {
+      var a = [Infinity, Infinity, -Infinity, -Infinity], d = '';
+      (mar || []).forEach(function (z) { z.forEach(function (l) { for (var i = 0; i < l.length; i += 2) { a[0] = Math.min(a[0], l[i]); a[1] = Math.min(a[1], l[i + 1]); a[2] = Math.max(a[2], l[i]); a[3] = Math.max(a[3], l[i + 1]); } }); });
+      var borde = function (x, y) { return (x === a[0] ? 1 : 0) | (y === a[1] ? 2 : 0) | (x === a[2] ? 4 : 0) | (y === a[3] ? 8 : 0); };
+      (mar || []).forEach(function (z) { z.forEach(function (l) {
+        var n = l.length, sigue = false;
+        for (var i = 0; i < n; i += 2) { var x = l[i], y = l[i + 1], u = l[(i + 2) % n], v = l[(i + 3) % n]; if (borde(x, y) & borde(u, v)) { sigue = false; continue; } d += (sigue ? '' : 'M' + x + ' ' + y) + 'L' + u + ' ' + v; sigue = true; }
+      }); });
+      return d;
+    },
+    pintar: function (x, t, cs, px) {
+      if (!cs.luz) { var v = (cs.getPropertyValue('--luz') || '').trim(); cs.luz = []; if (v) v.split('/').forEach(function (c) { var q = c.trim().split(/\s+/).map(Number), n = q[5] || 1; for (var i = n; i > 0; i--) cs.luz.push([q[0] * Math.pow(i / n, 1.4), q[1], q[2], q[3], q[4] / n]); }); cs.dentro = +cs.getPropertyValue('--luz-dentro') || 0; }
+      if (!cs.luz.length) return;
+      if (t.orilla && !t.o) t.o = new Path2D(t.orilla);
+      x.save(); if (cs.dentro) x.clip(t.p, 'evenodd');
+      x.setLineDash([]); x.lineCap = 'butt'; x.lineJoin = cs.dentro ? 'round' : 'bevel'; // sin puntas redondas: son miles de calles y no se nota x.globalAlpha = 1;
+      cs.luz.forEach(function (c) { x.lineWidth = c[0] * px; x.strokeStyle = 'rgba(' + c[1] + ',' + c[2] + ',' + c[3] + ',' + c[4] + ')'; x.stroke(t.o || t.p); });
+      x.restore();
+    },
+    // el sitio del nombre de un agua: el que ya tenía, si aún cabe; si no, el primero de su lista que entra en la caja (en píxeles) sin pisar
+    // nada de «ocupado» [x, y, medio ancho, medio alto]
+    sitio: function (q, vb, Z, caja, ocupado) {
+      var cabe = function (p) {
+        if (p[3] && p[3] / Z < Math.min(26, q.w / 5)) return false; // muy pegado a la costa
+        var a = p[2] * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)); p.hw = (q.w * c + 16 * s) / 2; p.hh = (q.w * s + 16 * c) / 2;
+        if (p[3] && p[3] / Z < Math.hypot(p.hw, p.hh) * 0.6) return false;
+        var x = (p[0] - vb.x) / Z, y = (p[1] - vb.y) / Z;
+        if (x - p.hw < caja[0] || x + p.hw > caja[2] || y - p.hh < caja[1] || y + p.hh > caja[3]) return false;
+        return !(ocupado || []).some(function (b) { return Math.abs(b[0] - x) < b[2] + p.hw && Math.abs(b[1] - y) < b[3] + p.hh; });
+      };
+      if (q.va && cabe(q.va)) return q.va;
+      q.va = null; for (var i = 0; i < q.l.length && !q.va; i++) if (cabe(q.l[i])) q.va = q.l[i];
+      return q.va;
+    },
+    // las calles engordan al acercarse y adelgazan al alejarse (a 10 m por píxel, el grosor del CSS)
+    grosor: function (clase, px) { return /calles|princ/.test(clase) ? Math.max(0.6, Math.min(1.6, Math.pow(10 / px, 0.3))) : 1; }
+  };
   // ---------- búsqueda por palabras (filtros de los listados) ----------
   // «¡El Día del Señor!» → «el dia del senor»: sin tildes, mayúsculas ni signos
   var palabras = function (s) { return norm(s).replace(/[^a-z0-9]+/g, ' ').trim(); };

@@ -149,25 +149,34 @@
     return b;
   }
   // el fondo en el canvas: los trazados del SVG oculto, con sus colores y grosores del CSS (uno por clase), con la vista fondoVb
+  var luzCv = null;
   function pintarFondoCv() {
     var t = tamMapa(), dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(t[0] * 1.5 * dpr), ph = Math.round(t[1] * 1.5 * dpr), a = fondoVb;
     if (!pw || !ph) return;
     if (fondoCv.width !== pw || fondoCv.height !== ph) { fondoCv.width = pw; fondoCv.height = ph; }
-    var x = fondoCv.getContext('2d'), k = pw / a.w, px = dpr / k, m = 12 * px, estilos = {};
+    var LUZ = window.OCPlanoLuz, x = fondoCv.getContext('2d'), k = pw / a.w, px = dpr / k, m = 12 * px, estilos = {};
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, pw, ph); x.setTransform(k, 0, 0, k, -a.x * k, -a.y * k);
+    // la luz va en un lienzo aparte a media resolución (es difusa) y se pone encima al acabar
+    var xl = null;
+    if (LUZ) {
+      luzCv = luzCv || document.createElement('canvas'); var lw = Math.round(pw / 2), lh = Math.round(ph / 2); if (luzCv.width !== lw || luzCv.height !== lh) { luzCv.width = lw; luzCv.height = lh; }
+      xl = luzCv.getContext('2d'); xl.setTransform(1, 0, 0, 1, 0, 0); xl.clearRect(0, 0, lw, lh); xl.setTransform(k / 2, 0, 0, k / 2, -a.x * k / 2, -a.y * k / 2);
+    }
     Array.prototype.forEach.call(fondo.querySelectorAll('path'), function (n) {
       var d = n.getAttribute('d'); if (!d) return;
-      if (!n.__p) { n.__p = new Path2D(d); n.__b = cajaDe(d); }
+      if (!n.__p) { n.__p = new Path2D(d); n.__b = cajaDe(d); n.__t = { p: n.__p, orilla: LUZ && n.getAttribute('class') === 'oc-c-mar' ? LUZ.orilla(D.areas.mar) : '' }; }
       var b = n.__b; if (b[0] > a.x + a.w + m || b[2] < a.x - m || b[1] > a.y + a.h + m || b[3] < a.y - m) return;
       var cl = n.getAttribute('class'), cs = estilos[cl] || (estilos[cl] = getComputedStyle(n)); if (cs.display === 'none') return;
       var op = parseFloat(cs.opacity); if (isNaN(op)) op = 1;
       if (cs.fill && cs.fill !== 'none') { x.globalAlpha = op * parseFloat(cs.fillOpacity || 1); x.fillStyle = cs.fill; x.fill(n.__p, 'evenodd'); }
+      if (LUZ) LUZ.pintar(xl, n.__t, cs, px);
       if (cs.stroke && cs.stroke !== 'none') {
         var da = cs.strokeDasharray && cs.strokeDasharray !== 'none' ? cs.strokeDasharray.split(/[\s,]+/).map(function (v) { return parseFloat(v) * px; }) : [];
-        x.globalAlpha = op * parseFloat(cs.strokeOpacity || 1); x.strokeStyle = cs.stroke; x.lineWidth = parseFloat(cs.strokeWidth) * px; x.setLineDash(da);
+        x.globalAlpha = op * parseFloat(cs.strokeOpacity || 1); x.strokeStyle = cs.stroke; x.lineWidth = parseFloat(cs.strokeWidth) * px * (LUZ ? LUZ.grosor(cl, px) : 1); x.setLineDash(da);
         x.lineCap = cs.strokeLinecap || 'butt'; x.lineJoin = cs.strokeLinejoin || 'miter'; x.stroke(n.__p);
       }
     });
+    if (LUZ) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.drawImage(luzCv, 0, 0, pw, ph); x.restore(); }
     x.globalAlpha = 1;
   }
   function moverFondo() {
@@ -219,6 +228,11 @@
     var poner = function (clase, x, y, ang, txt) {
       var t = el('text', { 'class': clase, transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang + ') scale(' + Z.toFixed(3) + ')' }); t.textContent = txt; frag.appendChild(t);
     };
+    // nombres del mar y de los ríos, antes que los de las calles
+    if (window.OCPlanoLuz && Z < 26) ((D.areas || {}).nombres || []).forEach(function (n) {
+      var q = n.q || (n.q = { l: n[1], w: n[0].length * 9 + 8 }), p = window.OCPlanoLuz.sitio(q, vb, Z, [6, 6, W - 6, H - 6], cajas); if (!p) return;
+      cajas.push([(p[0] - vb.x) / Z, (p[1] - vb.y) / Z, p.hw, p.hh]); poner('oc-pl-agua-n', p[0], p[1], p[2], n[0]);
+    });
     // iglesias: cruz de tamaño fijo y, muy cerca, su nombre
     (D.templos || []).forEach(function (t) {
       var sx = (t.x - vb.x) / Z, sy = (t.y - vb.y) / Z; if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30 || Z > 14) return;

@@ -55,5 +55,5 @@ for (const e of JSON.parse(fs.readFileSync(archivo, 'utf8')).elements) {
 }
 const cuenta = (a) => Object.entries(a || {}).map(([k, v]) => k + ' ' + v.length).join(', ');
 console.log(ciudad, '· antes:', cuenta(P.areas), '· ahora:', cuenta(areas));
-if (P.areas.mar) areas.mar = P.areas.mar; // el mar viene hecho con la línea de costa: no se toca
+for (const k of ['mar', 'nombres']) if (P.areas[k]) areas[k] = P.areas[k]; // el mar viene hecho con la línea de costa y los nombres del agua, de nombres-agua.py
 P.areas = areas; fs.writeFileSync(dest, JSON.stringify(P));

@@ -274,12 +274,12 @@
 .oc-portada.is-ciudad .oc-colg-otra { display: none; }
 
 /* ---- planos de ciudad más legibles (Pablo, 26-oct: «no se ven claros estos mapas») ---- */
-.oc-portada .oc-pl-calles { stroke: rgb(226 212 246 / .32); stroke-width: 1.25; }
-.oc-portada .oc-pl-princ { stroke: rgb(242 230 255 / calc(.56 + var(--noche, 0) * .1)); stroke-width: 2.8; }
-.oc-portada .oc-c-mar { fill: rgb(78 120 200 / .34); }
-.oc-portada .oc-c-agua { fill: rgb(78 120 200 / .46); }
-.oc-portada .oc-c-costa { stroke: rgb(160 192 246 / .75); }
-.oc-portada .oc-c-parque { fill: rgb(104 168 116 / .3); }
+.oc-portada .oc-pl-calles { stroke: rgb(240 214 196 / .3); stroke-width: 1; }
+.oc-portada .oc-pl-princ { stroke: rgb(255 224 176 / calc(.62 + var(--noche, 0) * .1)); stroke-width: 1.8; --luz: 15 255 176 92 .05 / 8 255 190 112 .09; }
+.oc-portada .oc-c-mar { fill: rgb(19 32 66); }
+.oc-portada .oc-c-agua { fill: rgb(27 44 86); }
+.oc-portada .oc-c-costa { stroke: rgb(178 202 236 / .55); }
+.oc-portada .oc-c-parque { fill: rgb(96 146 112 / .24); }
 .oc-portada .oc-c-plaza { fill: rgb(226 210 248 / .18); stroke: rgb(226 210 248 / .3); }
 .oc-pl-calle-n { font: 500 10.5px/1 Heebo, system-ui, sans-serif; letter-spacing: .02em; fill: rgb(238 228 250 / .82); text-anchor: middle; paint-order: stroke; stroke: rgb(20 8 30 / .9); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 .oc-pl-calle-n.is-princ { font-weight: 600; fill: #f6ead0; }

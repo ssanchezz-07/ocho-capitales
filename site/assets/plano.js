@@ -115,12 +115,14 @@
     // al fijar la vista, con los colores del CSS (leídos de los mismos elementos SVG, que siguen ahí para el vuelo de la portada:
     // durante el vuelo se ve el SVG, como antes; fuera de él, el canvas).
     var fondoSvg = el('g', { 'class': 'oc-pl-fondo-svg' }); while (mundo.firstChild) fondoSvg.appendChild(mundo.firstChild); mundo.appendChild(fondoSvg);
-    var cvs = [0, 1, 2].map(function (i) { var n = document.createElement('canvas'); n.className = 'oc-pl-cv' + (i === 1 ? ' oc-pl-cv-calles' : ''); n.setAttribute('aria-hidden', 'true'); mueve.insertBefore(n, base); return n; });
-    var trazos = [[], [], []], conPath2D = typeof Path2D === 'function';
+    // 3: la luz (resplandor de las avenidas y claridad del agua junto a la orilla), entre el agua y las calles
+    var cvs = [0, 1, 2, 3].map(function (i) { var n = document.createElement('canvas'); n.className = 'oc-pl-cv' + (i === 1 ? ' oc-pl-cv-calles' : i === 3 ? ' oc-pl-cv-luz' : ''); n.setAttribute('aria-hidden', 'true'); mueve.insertBefore(n, base); return n; });
+    if (cvs[1].parentNode) mueve.insertBefore(cvs[3], cvs[1]);
+    var LUZ = window.OCPlanoLuz, trazos = [[], [], []], conPath2D = typeof Path2D === 'function';
     if (conPath2D) {
       Array.prototype.forEach.call(fondoSvg.querySelectorAll('path'), function (p) {
         var c = p.getAttribute('class') || '', i = c === 'oc-pl-calles' ? 1 : /oc-pl-princ|oc-c-templo|oc-c-casa/.test(c) ? 2 : 0;
-        trazos[i].push({ el: p, p: null, b: null, fuera: !!(gFuera && p.parentNode === gFuera) }); // el trazado y su recuadro, al pintar por primera vez (crear el plano retrasaba el vuelo)
+        trazos[i].push({ orilla: c === 'oc-c-mar' && LUZ ? LUZ.orilla(A.mar) : '', el: p, p: null, b: null, fuera: !!(gFuera && p.parentNode === gFuera) }); // el trazado y su recuadro, al pintar por primera vez (crear el plano retrasaba el vuelo)
       });
     }
     var gR = el('g', {}, mundo), capa = el('g', {}, svg), gE = el('g', { 'class': 'oc-pl-etq', 'aria-hidden': 'true' }, capa), gC = el('g', {}, capa), gM = el('g', {}, capa), estados = {};
@@ -168,16 +170,22 @@
     function modoCanvas(si) {
       si = !!si && conPath2D; if (si === enCanvas) return;
       enCanvas = si; mueve.classList.toggle('is-cv', si);
-      if (si) { pintarCanvas(); if (!calm) { cvs[1].style.transition = 'none'; cvs[1].style.opacity = '0'; cvs[1].getBoundingClientRect(); cvs[1].style.transition = ''; cvs[1].style.opacity = ''; } }
+      if (si) { pintarCanvas(); if (!calm) { [cvs[1], cvs[3]].forEach(function (n) { n.style.transition = 'none'; n.style.opacity = '0'; n.getBoundingClientRect(); n.style.transition = ''; n.style.opacity = ''; }); } }
     }
-    function pintarCanvas(soloArriba) {
+    // la primera vez, la luz se pinta aparte, un momento después, y aparece poco a poco: así el plano no tarda más en salir
+    var luzYa = false;
+    function primeraLuz() {
+      if (luzYa || !enCanvas) return; luzYa = true; cvs[3].style.transition = 'none'; cvs[3].style.opacity = '0'; pintarCanvas(false, true); cvs[3].getBoundingClientRect(); cvs[3].style.transition = ''; cvs[3].style.opacity = '';
+    }
+    function pintarCanvas(soloArriba, soloLuz) {
       var dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(W() * 1.5 * dpr), ph = Math.round(H() * 1.5 * dpr);
       var ax = vb.x - vb.w / 4, ay = vb.y - vb.h / 4, k = pw / (vb.w * 1.5), px = dpr / k; // k: píxeles del canvas por metro; px: un píxel de pantalla, en metros
       if (soloArriba && (cvs[2].width !== pw || cvs[2].height !== ph)) soloArriba = false;
       var ctxs = cvs.map(function (c, i) {
-        if (soloArriba && i < 2) return null;
-        if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
-        var x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, pw, ph); x.setTransform(k, 0, 0, k, -ax * k, -ay * k); return x;
+        if ((soloArriba && i !== 2) || (soloLuz && i !== 3) || (i === 3 && !luzYa)) return null;
+        var e = i === 3 ? 0.5 : 1, cw = Math.round(pw * e), ch = Math.round(ph * e), q = k * e; // la luz es difusa: a media resolución se ve igual y cuesta la cuarta parte
+        if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+        var x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cw, ch); x.setTransform(q, 0, 0, q, -ax * q, -ay * q); return x;
       });
       var estilos = {}; // uno por clase: hay cientos de celdas de calles con la misma
       var bx0 = ax - 12 * px, by0 = ay - 12 * px, bx1 = ax + vb.w * 1.5 + 12 * px, by1 = ay + vb.h * 1.5 + 12 * px;
@@ -186,15 +194,19 @@
         if (t.b[0] > bx1 || t.b[2] < bx0 || t.b[1] > by1 || t.b[3] < by0) return false;
         var cl = t.el.getAttribute('class') + (t.fuera ? ' f' : ''), cs = estilos[cl] || (estilos[cl] = getComputedStyle(t.el)); if (cs.display === 'none') return false;
         var op = parseFloat(cs.opacity); if (isNaN(op)) op = 1;
+        if (LUZ && ctxs[3]) LUZ.pintar(ctxs[3], t, cs, px);
+        if (!x) return false;
         if (cs.fill && cs.fill !== 'none') { x.globalAlpha = op * parseFloat(cs.fillOpacity || 1); x.fillStyle = cs.fill; x.fill(t.p, 'evenodd'); }
         if (cs.stroke && cs.stroke !== 'none') {
           var da = cs.strokeDasharray && cs.strokeDasharray !== 'none' ? cs.strokeDasharray.split(/[\s,]+/).map(function (v) { return parseFloat(v) * px; }) : [];
-          x.globalAlpha = op * parseFloat(cs.strokeOpacity || 1); x.strokeStyle = cs.stroke; x.lineWidth = parseFloat(cs.strokeWidth) * px; x.setLineDash(da);
+          x.globalAlpha = op * parseFloat(cs.strokeOpacity || 1); x.strokeStyle = cs.stroke; x.lineWidth = parseFloat(cs.strokeWidth) * px * (LUZ ? LUZ.grosor(cl, px) : 1); x.setLineDash(da);
           x.lineCap = cs.strokeLinecap || 'butt'; x.lineJoin = cs.strokeLinejoin || 'miter'; x.stroke(t.p);
         }
         x.globalAlpha = 1; return true;
       };
+      if (soloLuz) { trazos[0].concat(trazos[2]).forEach(function (t) { pintar(null, t); }); return; }
       if (!soloArriba) pintarAbajo();
+      if (LUZ && !luzYa) setTimeout(primeraLuz, 80);
       trazos[2].forEach(function (t) { pintar(ctxs[2], t); });
       var pr = trazos[2][0]; colorPrinc = pr ? getComputedStyle(pr.el).stroke : '';
       function pintarAbajo() {
@@ -428,10 +440,21 @@
     // (a pantalla completa los rótulos van a 12 px, no a 10,5: su hueco se calcula con esa letra)
     var anchoLetra = o.pantalla ? 6.65 : 5.8, altoEtq = o.pantalla ? 16 : 14;
     var ETQ = (D.etiquetas || []).slice().sort(function (a, b) { return (b[5] || 0) - (a[5] || 0); }).slice(0, 240).map(function (e) { var t = el('text', { 'class': 'oc-pl-calle-n' + (e[4] ? ' is-princ' : ''), dy: '.35em' }, gE); t.textContent = e[3]; t.style.display = 'none'; return { e: e, t: t, w: e[3].length * anchoLetra + 10 }; });
+    // nombres del mar y de los ríos (areas.nombres, tools/itinerarios/nombres-agua.py): el primer sitio que cabe en lo que se ve del plano
+    var AGUAS = (A.nombres || []).map(function (n) { var t = el('text', { 'class': 'oc-pl-agua-n', dy: '.35em' }, gE); t.textContent = n[0]; t.style.display = 'none'; return { l: n[1], t: t, w: n[0].length * 9 + 8 }; });
+    function colocarAguas(puestos) {
+      var m = (o.margenes && o.margenes()) || (cajaSedes && cajaSedes.m) || { arriba: 60, abajo: 60, izq: 8, der: 50 };
+      AGUAS.forEach(function (q) {
+        var p = window.OCPlanoLuz && Z < 26 && window.OCPlanoLuz.sitio(q, vb, Z, [m.izq, m.arriba, W() - m.der, H() - m.abajo], gS.style.display === 'none' ? [] : simbolos.map(function (h) { return [(h.x - vb.x) / Z, (h.y - vb.y) / Z - 8, 16, 22]; }));
+        q.t.style.display = p ? '' : 'none'; if (!p) return;
+        q.t.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ') scale(' + Z.toFixed(3) + ')'); puestos.push([p[0], p[1], p.hw * Z, p.hh * Z]);
+      });
+    }
     function colocarEtiquetas() {
       if (!ETQ.length) return;
       var volando = base.classList.contains('is-volando'), puestos = [], x0 = vb.x, y0 = vb.y, x1 = vb.x + vb.w, y1 = vb.y + vb.h;
       gE.style.display = volando ? 'none' : ''; if (volando) return;
+      colocarAguas(puestos);
       ETQ.forEach(function (q) {
         var e = q.e, vis = Z < 7 && e[0] > x0 && e[0] < x1 && e[1] > y0 && e[1] < y1 && (e[5] || 0) / Z > q.w * 1.15;
         if (vis) {

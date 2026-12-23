@@ -3088,3 +3088,12 @@ Empiezan cuando Pablo diga «sigue». Cada bloque se sube por separado: rebase j
   - Una regla solo por cobertura de palabras: los nombres oficiales largos nombran titulares de gloria que el portal no tiene, y fallaba en las dos direcciones.
   - Arreglar caso a caso en `marchas-revision.json`: eran cientos y volverían a salir mal en cada regeneración.
   - Dar de alta ya las marchas que ahora ligarían: son contenido nuevo y van aparte.
+
+## 23-dic · Planos: la ciudad de noche, con el agua profunda y con nombre (web)
+
+- **Qué se ve ahora:** mar y ríos en azul noche con una claridad fina junto a la costa; avenidas en dorado cálido con halo; templos encendidos; calles menores más suaves y más finas al alejar; nombres del mar y de los ríos en cursiva. Vale para el plano de sedes y para el de los recorridos.
+- **Dónde está:** `OCPlanoLuz` en `site/assets/site.js` (lo usan `plano.js` y `calle.js`). Los colores y halos se declaran en CSS con `--luz`, no en el código.
+- **Halo en un lienzo aparte, a media resolución,** y la primera vez se pinta después del plano: así el plano no tarda más en salir que antes.
+- **Nombres del agua:** `tools/itinerarios/nombres-agua.py` los escribe en `areas.nombres`. Solo salen si caben dentro del agua y no pisan otra etiqueta. Jaén no tiene.
+- **Encuadre de 13 fotos pequeñas de titulares:** `site/data/encuadres-titulares.json`; solo afecta a la ficha, no al resto de usos de la foto.
+- **Descartado:** un halo de mar más saturado (se veía a bandas y artificial).
