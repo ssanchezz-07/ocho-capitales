@@ -3,7 +3,7 @@
 ## 2026-12-23 · Los recorridos, por donde van de verdad (Pablo: «revisa el apartado de mapas y recorridos a fondo»)
 
 - **Qué fallaba:** en 625 sitios el dibujo se salía hasta un punto mal situado y volvía sobre sus pasos. En Sevilla, las cofradías rodeaban la Catedral por la plaza del Triunfo en vez de cruzarla.
-- **Causa:** los puntos caían en cualquier lugar de su calle y `enrutar.mjs` los unía por el camino más corto. Las caché de OpenStreetMap incompletas dejaban además trozos rectos a través de las manzanas.
+- **Causa:** los puntos caían en cualquier lugar de su calle y `enrutar.mjs` los unía por el camino más corto. Las cachés de OpenStreetMap incompletas dejaban además trozos rectos a través de las manzanas.
 - **Arreglo:** cada recorrido pasa por las calles de su itinerario oficial, en orden, y los puntos están donde el cortejo entra en su calle. Quedan cuatro idas y vueltas, todas reales, en `tools/itinerarios/trazados-admitidos.json`.
 - **Por dentro del templo:** campo nuevo `interior: true` en el punto donde empieza el trozo; hasta el punto siguiente es una recta sin `via`. Sevilla (San Miguel a Palos), Granada, Córdoba y Málaga. En Cádiz no se marca.
 - **Fuentes:** Sevilla, Nómina del Consejo y guía de Radio Sevilla para las vísperas. Granada, guía de la Federación, con más calles y horas que antes. Almería, guía oficial de 2025 (https://turismodealmeria.org/wp-content/uploads/2025/04/semana-santa-almeria--2025.pdf) con la carrera oficial de 2026 (https://www.movelia.es/es/blog/eventos/almeria/semana-santa-de-almeria-2026-tradicion-y-emocion).
