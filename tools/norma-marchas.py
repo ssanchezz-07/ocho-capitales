@@ -20,6 +20,7 @@ def romanos(s):
 NOMBRES = [('Luís', 'Luis'), ('Ruíz', 'Ruiz'), ('Juán', 'Juan'), ('Maria', 'María'), ('Joaquin', 'Joaquín'), ('Garcia', 'García'),
            ('Martinez', 'Martínez'), ('Rodriguez', 'Rodríguez')]
 def espacios(s):
+    s = s.replace('Cristo de la Sancre', 'Cristo de la Sangre')
     s = re.sub(r'\b(de|del|los|la|el) \1\b', r'\1', s)
     s = re.sub(r' +([,;)])', r'\1', s); s = re.sub(r'\( +', '(', s); s = re.sub(r'…\.+|\.{4,}', '…', s)
     s = re.sub(r'…(?=\w)', '… ', s)
@@ -27,7 +28,7 @@ def espacios(s):
 def titulo(s):
     s = FIJOS.get(s, s)
     s = re.sub(r'\b([Tt])í\b', r'\1i', s); s = re.sub(r'\bFé\b', 'Fe', s); s = re.sub(r'\bVírgen\b', 'Virgen', s)
-    s = s.replace('Misericorida', 'Misericordia').replace('Sancre', 'Sangre'); s = re.sub(r'\bDiós\b', 'Dios', s)
+    s = s.replace('Misericorida', 'Misericordia'); s = re.sub(r'\bDiós\b', 'Dios', s)
     return espacios(romanos(s))
 def autor(s):
     if 'Rodrigues' not in s:
