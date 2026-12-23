@@ -397,7 +397,7 @@
         var e = (R - d) / 2; A.x -= dx / d * e; A.y -= dy / d * e; B.x += dx / d * e; B.y += dy / d * e;
       }
       ms.forEach(function (m) { m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ' ' + m.y.toFixed(1) + ') scale(' + Z.toFixed(3) + ')'); });
-      svg.classList.toggle('con-nombres', Z < 3.2); svg.classList.toggle('is-lejos', Z > 5);
+      svg.classList.toggle('con-nombres', Z < 3.2); svg.classList.toggle('is-lejos', Z > 5); cortejos.forEach(function (c) { c.escala(Z); });
     }
     api.ponerHora = function (t) {
       T = t; gC.textContent = ''; cortejos = [];
