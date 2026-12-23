@@ -232,9 +232,6 @@
 .oc-vela.is-baja .oc-vela-txt { z-index: 6; }
 .oc-vela.is-baja .oc-vela-luz { animation: none; opacity: 0; }
 .oc-vela-js .oc-vela:is(.is-baja, .is-cae) :is(.oc-vela-frase, .oc-vela-cab > *) { opacity: 0 !important; transform: translateY(-10px); transition: opacity .32s ease, transform .4s ease-in; }
-.oc-vela-credito { position: absolute; z-index: 3; left: 0; bottom: 0; display: flex; align-items: flex-end; min-height: 44px; padding: 0 16px 8px; font-size: .75rem; line-height: 1.3; color: #efe9f7; text-decoration: none; text-shadow: 0 0 3px #08050f, 0 0 8px #08050f, 0 1px 2px #08050f; }
-.oc-vela-credito:hover { text-decoration: underline; }
-@media (min-width: 760px) { .oc-vela-credito { padding-left: max(16px, 6vw); } }
 /* la llegada: el último fotograma del vuelo y la página están en el mismo sitio; se funden, bajan las barras y entran los textos */
 @media (prefers-reduced-motion: no-preference) {
   .oc-vuela :is(.oc-header, .oc-tabbar, .oc-tabpill, .oc-vela *), .oc-llega :is(.oc-tabpill, .oc-vela *) { view-transition-name: none !important; }
@@ -242,7 +239,7 @@
   :is(.oc-llega, .oc-vuela)::view-transition-new(root) { animation: oc-vuelo-funde .55s ease both; mix-blend-mode: normal; }
   .oc-llega::view-transition-new(oc-header) { animation: oc-vuelo-cae .6s cubic-bezier(.2, .8, .2, 1) both; }
   .oc-llega::view-transition-new(oc-tabbar) { animation: oc-vuelo-sube .6s cubic-bezier(.2, .8, .2, 1) both; }
-  .oc-llega .oc-vela :is(.oc-vela-frase, .oc-vela-cab > *, .oc-vela-credito) { animation: oc-vuelo-texto .9s cubic-bezier(.2, .8, .2, 1) .3s both; }
+  .oc-llega .oc-vela :is(.oc-vela-frase, .oc-vela-cab > *) { animation: oc-vuelo-texto .9s cubic-bezier(.2, .8, .2, 1) .3s both; }
   .oc-llega .oc-vela-cab > :nth-child(2) { animation-delay: .4s; }
   .oc-llega .oc-vela-cab > :nth-child(3) { animation-delay: .52s; }
   .oc-llega .oc-vela-cab > :nth-child(4) { animation-delay: .66s; }

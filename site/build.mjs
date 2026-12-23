@@ -1112,7 +1112,7 @@ ${TEMPORADA.fuera ? seccionVela(true) : ''}
 // Los textos de siempre (año, cuenta atrás y botón) están en el HTML desde el principio; en la portada aparecen al final.
 function seccionVela(enPortada) {
   const boton = enPortada ? `<a class="oc-btn oc-vela-btn" href="${u('proxima-semana-santa/')}">Fechas y qué traerá cada capital${icon('arrow')}</a>` : `<a class="oc-btn oc-vela-btn is-abajo" href="#prox-jornadas">Las jornadas y cada capital${icon('arrow')}</a>`;
-  return escenaVela({ modo: enPortada ? 'portada' : 'proxima', anio: TEMPORADA.anio, lead: leadHoy(), boton, img: (f) => `${u('assets/img/' + f)}?v=${huellaImg(f)}`, mar: `${u('assets/vela-mar.js')}?v=${HUELLA.mar}`, creditos: u('acerca/#imagenes') });
+  return escenaVela({ modo: enPortada ? 'portada' : 'proxima', anio: TEMPORADA.anio, lead: leadHoy(), boton, img: (f) => `${u('assets/img/' + f)}?v=${huellaImg(f)}`, mar: `${u('assets/vela-mar.js')}?v=${HUELLA.mar}` });
 }
 const VELA_HEAD = () => cabezaVela(`${u('assets/vela.js')}?v=${HUELLA.vela}`);
 // Próxima Semana Santa (botón de la portada fuera de temporada): cuenta atrás, fechas de cada jornada y qué tendrá cada capital.
