@@ -122,6 +122,8 @@
       if (q.k < .99) { usa(3); gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(vao[0]); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N); }
       return { ancho: A * f / z };
     };
+    // lo que tarda de verdad (ms) en pintarse lo que haga f: leer un punto obliga a que la gráfica acabe
+    S.mide = function (f) { var p = new Uint8Array(4), t = performance.now(); if (f) f(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p); return performance.now() - t; };
     S.suelta = function () { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); };
     return S;
   };
