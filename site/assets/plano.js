@@ -100,7 +100,7 @@
       });
       fondoCv = OCPlanoLuz.Fondo({ padre: mueve, antes: base, trazos: ts, mascara: D.limCentro ? { L: L, fx: fx, fy: fy, circulos: circulos } : null, limites: function () { return F; }, calm: calm, alLlegar: llegaCanvas });
     }
-    var gR = el('g', {}, mundo), red = window.OCRutas.Capa(gR), capa = el('g', {}, svg), gE = el('g', { 'class': 'oc-pl-etq', 'aria-hidden': 'true' }, capa), gC = el('g', {}, capa), gM = el('g', {}, capa), estados = {};
+    var gR = el('g', {}, mundo), red = window.OCRutas.Capa(gR), cortejos = [], capa = el('g', {}, svg), gE = el('g', { 'class': 'oc-pl-etq', 'aria-hidden': 'true' }, capa), gC = el('g', {}, capa), gM = el('g', {}, capa), estados = {};
     var lim = [Infinity, Infinity, -Infinity, -Infinity];
     D.principales.forEach(function (l) { for (var i = 0; i < l.length; i += 2) { lim[0] = Math.min(lim[0], l[i]); lim[1] = Math.min(lim[1], l[i + 1]); lim[2] = Math.max(lim[2], l[i]); lim[3] = Math.max(lim[3], l[i + 1]); } });
     var vb = { x: lim[0], y: lim[1], w: lim[2] - lim[0], h: lim[3] - lim[1] }, Z = 1, T = 0, hs = [], marcas = {}, anim = 0;
@@ -130,7 +130,7 @@
       var cy = vb.y + vb.h / 2; vb.h = vb.w * H() / W(); if (centro) vb.y = cy - vb.h / 2;
       if (!libre()) { var c = limitar(vb); vb.x = c.x; vb.y = c.y; vb.w = c.w; vb.h = vb.w * H() / W(); }
       if (lejanas) pista();
-      Z = vb.w / W(); fijarVista(); red.escala(Z);
+      Z = vb.w / W(); fijarVista();
     }
     // pinta la vista (con su margen del 25 % por cada lado) y la deja sin transform
     var vbC = null, tVista = 0;
@@ -176,6 +176,7 @@
       var Zs = Z * escalaSede();
       simbolos.forEach(function (s) { if (s.g.style.visibility !== 'hidden' && s.g.hasAttribute('transform')) s.g.setAttribute('transform', 'translate(' + s.x.toFixed(1) + ' ' + s.y.toFixed(1) + ') scale(' + Zs.toFixed(3) + ')'); });
       for (var k in marcas) { var t = marcas[k].getAttribute('transform'); if (t) marcas[k].setAttribute('transform', t.replace(/scale\([^)]*\)/, 'scale(' + Z.toFixed(3) + ')')); }
+      cortejos.forEach(function (c) { c.escala(Z); });
       colocarYo();
       gE.style.display = 'none';
     }
@@ -221,7 +222,7 @@
         el('text', { 'class': 'oc-pl-nombre', y: '38' }, a).textContent = h.n.length > 22 ? h.n.slice(0, 21).replace(/\s+\S*$/, '') + '…' : h.n;
         marcas[h.s] = a;
       });
-      red.poner(hs.map(function (h) { return { s: h.s, c: h.hc, pts: ruta(h) }; }));
+      red.poner(hs.map(ruta));
       api.ponerHora(T);
     };
     // ---- Sedes (fuera de temporada): un símbolo por hermandad en su templo (una espadaña) y otro en su casa hermandad (una fachada),
@@ -400,23 +401,27 @@
       svg.classList.toggle('con-nombres', Z < 3.2);
     }
     api.ponerHora = function (t) {
-      T = t; gC.textContent = '';
+      T = t; gC.textContent = ''; cortejos = [];
       if (enCanvas && !tNoche) tNoche = requestAnimationFrame(function () { tNoche = 0; if (enCanvas && !mueve.style.transform) pintarCanvas(); }); // en pleno gesto no: al soltar se pinta todo
       hs.forEach(function (h) {
         var pts = ruta(h), paso = enTramo(pts, T), cruz = h.t.cruz ? enTramo(h.t.cruz, T) : null, est = estado(h, T);
         if (marcas[h.s]) marcas[h.s].setAttribute('data-estado', est);
         estados[h.s] = est;
         // el cortejo ocupa la calle desde el paso hasta la cruz de guía (solo si la cruz va por el recorrido conocido)
-        if (est === 'calle' && h.t.paso && cruz && paso) {
-          var d = 'M' + paso.x + ' ' + paso.y, best = paso.i, bd = Infinity;
-          for (var j = paso.i; j < Math.min(pts.length, paso.i + 600); j++) { var dd = Math.hypot(pts[j][0] - cruz.x, pts[j][1] - cruz.y); if (dd < bd) { bd = dd; best = j; } }
-          for (var k = paso.i + 1; k <= best; k++) d += 'L' + pts[k][0] + ' ' + pts[k][1];
-          if (bd < 80) d += 'L' + cruz.x + ' ' + cruz.y;
-          var gc = el('g', { 'class': 'oc-c-cortejo', style: '--hc:' + h.hc }, gC);
-          ['filo', 'tunica', 'cirios'].forEach(function (c) { el('path', { 'class': 'oc-c-cortejo-' + c, d: d }, gc); });
+        if (est === 'calle' && paso) {
+          var d = '', cab = paso, tc = T, ult = pts[pts.length - 1][2];
+          if (h.t.paso && cruz) {
+            var best = paso.i, bd = Infinity; d = 'M' + paso.x + ' ' + paso.y;
+            for (var j = paso.i; j < Math.min(pts.length, paso.i + 600); j++) { var dd = Math.hypot(pts[j][0] - cruz.x, pts[j][1] - cruz.y); if (dd < bd) { bd = dd; best = j; } }
+            for (var k = paso.i + 1; k <= best; k++) d += 'L' + pts[k][0] + ' ' + pts[k][1];
+            if (bd < 80) d += 'L' + cruz.x + ' ' + cruz.y;
+            if (best > paso.i) { cab = { x: pts[best][0], y: pts[best][1], i: best }; tc = pts[best][2]; }
+          }
+          // y la próxima media hora de su cabeza, como en «En la calle»
+          var meta = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult)), gc = OCRutas.grupo(h.hc); gC.appendChild(gc.g); cortejos.push(gc);
+          gc.poner(d, meta && meta.i >= cab.i && ult > tc ? OCRutas.proximo(pts, cab, meta) : null, Z);
         }
       });
-      red.estado(estados);
       colocar();
     };
     api.cuantas = function () { var n = { calle: 0, antes: 0, despues: 0 }; hs.forEach(function (h) { var e = estado(h, T); if (n[e] != null) n[e]++; }); return n; };

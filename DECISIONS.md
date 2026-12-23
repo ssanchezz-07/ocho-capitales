@@ -1,13 +1,17 @@
 # Decisiones de diseño y técnicas
 
-## 2026-12-23 · Los recorridos de la jornada, todos a la vista y cada uno con su color (Pablo: «se deben diferenciar recorridos que sean visibles»)
-- **Qué cambia:** desde el 25-oct («un recorrido cada vez») solo se dibujaba el de la hermandad elegida. Ahora salen todos, en «En la calle» y en el plano de la portada: enteros los que están en la calle, finos los que aún no han salido o ya se han recogido. Al elegir una queda la suya, con flechas de sentido y la vuelta más fina, y las demás se apagan. Las extraordinarias solas en su jornada siguen como estaban (oro).
-- **Calles compartidas:** donde pasan varias, sus trazos van en paralelo, como en un plano de metro, con el ancho repartido (de 9 en la carrera oficial, 1,7 px cada una). Los tramos comunes se calculan en el navegador (`OCRutas` en `site.js`), una vez por jornada, y se separan otra vez al cambiar de escala. Se probó antes un trazo trenzado de colores: parecía una valla de obra.
-- **Color:** el del hábito. El que se parece demasiado a otro del mismo día se mueve en luz y tono hasta distinguirse (distancia en OKLab; si ni así, un color de la paleta). En las 8 capitales y todas sus jornadas quedan a 0,10 o más, y entonces la ficha dice «Su hábito: morado», no «Color del recorrido: su hábito». El mismo color va en el aro del medallón y en el de la foto de la lista, que hace de leyenda.
-- **Cortejo:** el tramo que ocupa ahora, en el color de su hermandad y con la fila de cirios encima. Sin sombras ni filtros.
-- **Móvil:** al abrir una ficha, el plano sube hasta la cabecera y el recorrido se encuadra en lo que queda a la vista (antes quedaba en una franja de unos 100 px). De lejos los medallones se encogen, sin bajar de 44 px para el dedo.
+## 2026-12-23 · Recorridos sin liarse: por dónde va cada una y su próxima media hora
+- **Por qué:** Pablo pidió primero que los recorridos «se deben diferenciar» y «que sean visibles». Se dibujaron todos enteros, cada uno con su color y en paralelo donde comparten calle, y lo rechazó: «No me gusta, investiga cómo hacerlo para ver sin liarte». No volver a poner todos los recorridos enteros a la vez.
+- **Por defecto:** el medallón de cada hermandad que está en la calle, el tramo que ocupa su cortejo y una flecha con lo que recorre en los próximos 30 minutos, todo en su color. Las que no están en la calle son un punto pequeño en su sitio. Las calles por las que pasa algo ese día van en una red fina y neutra.
+- **El recorrido entero** sale solo al elegir una, con flechas de sentido y la vuelta más fina; las demás se apagan.
+- **De lejos** el cortejo es una línea limpia; los cirios y la cruz de guía aparecen al acercarse.
+- **Encuadre:** el plano se ajusta a donde están ahora y a su próxima media hora, también al soltar la hora o al reproducir, salvo que la persona haya movido el plano.
+- **En qué se basa:** las apps de cofradías enseñan cabeza y cola de cada procesión, y las de transporte dejan el detalle para cuando se toca una línea.
+- **Color:** el del hábito. El que se parece demasiado a otro del mismo día se mueve hasta distinguirse (0,10 o más en OKLab en las 8 capitales), y entonces la ficha dice «Color del recorrido: su hábito». El mismo color va en el aro del medallón y en el de la foto de la lista.
+- **Velocidad:** la red de calles va en su propio SVG para no repintarla al cambiar la hora, y el halo de las que están en la calle no late.
+- **Móvil:** al abrir una ficha, el plano sube hasta la cabecera y el recorrido se encuadra en lo que queda a la vista. La zona de toque de los medallones no baja de 44 px.
+- **Sin cambios:** las extraordinarias solas en su jornada (oro) y el plano de sedes fuera de temporada.
 - **Cíngulo de dos colores** del nazareno: trenzado, como en los juegos de la app.
-- **Portada:** con recorridos puestos, las calles bajan de luz. Fuera de temporada (sedes) el plano es el de siempre.
 
 ## 2026-12-23 · Planos: la ciudad de noche, con el agua profunda y con nombre (web)
 

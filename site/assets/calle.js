@@ -11,6 +11,8 @@
   // el SVG va dentro de una capa HTML, que es la que se desplaza y escala en caliente: si se transformara el propio SVG, el navegador
   // volvería a maquetar todos sus rótulos en cada fotograma (elige el tamaño de letra según la escala en pantalla)
   capa.className = 'oc-calle-capa'; svg.parentNode.insertBefore(capa, svg); capa.appendChild(svg);
+  // las calles por las que pasa algo hoy no cambian con la hora: en su propio SVG, para no repintarlas en cada fotograma de la reproducción
+  var quieto = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); quieto.setAttribute('class', 'oc-calle-quieto'); quieto.setAttribute('aria-hidden', 'true'); quieto.setAttribute('focusable', 'false'); capa.insertBefore(quieto, svg);
   var D = null, dia = null, T = 0, vb = { x: 0, y: 0, w: 1000, h: 1000 }, capas = {}, yo = null, sel = null;
   var ultMin = null, cortejoDe = {}, filaDe = {}, fichaDe = '', firmaLista = '', firmaFicha = ''; // lo último pintado, para no repetirlo en cada fotograma
   var el = function (t, a) { var n = document.createElementNS(NS, t); for (var k in a) n.setAttribute(k, a[k]); return n; };
@@ -58,8 +60,8 @@
     // templos y casas hermandad, como edificios encima de las calles (sus nombres los rotula el plano)
     if (A.edificios) { base.appendChild(el('path', { 'class': 'oc-c-templo', d: poli(A.edificios.filter(function (e) { return e.c === 'templo'; }).map(function (e) { return e.p; })) })); base.appendChild(el('path', { 'class': 'oc-c-casa', d: poli(A.edificios.filter(function (e) { return e.c === 'casa'; }).map(function (e) { return e.p; })) })); }
     // nombres de calles e iglesias: se repintan al mover el plano (tamaño fijo en pantalla, sin solaparse)
-    // todos los recorridos de la jornada, cada uno con su color (OCRutas, en site.js); encima, el de la hermandad elegida
-    var gRed = el('g', { 'class': 'oc-c-red', 'aria-hidden': 'true' }); capas.mundo.appendChild(gRed); capas.red = window.OCRutas.Capa(gRed);
+    // por qué calles pasa algo hoy (OCRutas, en site.js), fino y neutro; encima, el recorrido de la hermandad elegida
+    capas.red = OCRutas.Capa(quieto);
     capas.rutas = el('g', { 'class': 'oc-c-rutas' }); capas.mundo.appendChild(capas.rutas);
     capas.sentido = el('g', { 'class': 'oc-c-sentido', 'aria-hidden': 'true' }); capas.mundo.appendChild(capas.sentido);
     // los nombres, encima de los recorridos: son justo los de las calles por las que pasan
@@ -114,11 +116,10 @@
   function fijarVista() {
     clearTimeout(tVista);
     vbC = { x: vb.x, y: vb.y, w: vb.w, h: vb.h }; var a = ampliada(vbC);
-    svg.setAttribute('viewBox', a.x + ' ' + a.y + ' ' + a.w + ' ' + a.h); capa.style.transform = '';
+    var cv = a.x + ' ' + a.y + ' ' + a.w + ' ' + a.h; svg.setAttribute('viewBox', cv); quieto.setAttribute('viewBox', cv); capa.style.transform = '';
     moverFondo();
     svg.classList.toggle('con-nombres', Z < 2.6);
     if (D && dia) colocarMarcas();
-    if (capas.red) capas.red.escala(Z);
     colocarSentido();
     // los rótulos, en el mismo fotograma que el viewBox nuevo (si no, se verían un instante a la escala anterior)
     if (nombresPend) { cancelAnimationFrame(nombresPend); nombresPend = 0; }
@@ -265,9 +266,9 @@
   function margenes() {
     var hoja = sel && mapa.clientWidth < 600 && !ficha.hidden && ficha.querySelector('.oc-sheet-panel');
     if (hoja) { var fin = window.innerHeight - hoja.offsetHeight - 10 - (relojEl && !relojEl.hidden ? relojEl.offsetHeight : 0), tapa = altoCab() + mapa.clientHeight - fin; return { arriba: 44, abajo: Math.max(20, Math.min(tapa + 16, mapa.clientHeight - 170)), izq: 24, der: 68 }; }
-    var ancho = mapa.clientWidth < 600, abajo = ancho ? (sel ? Math.round(window.innerHeight * 0.42) : 120) : 96;
+    var ancho = mapa.clientWidth < 600, abajo = ancho ? (sel ? Math.round(window.innerHeight * 0.42) : 84) : 96;
     if (relojEl && !relojEl.hidden) { var rm = mapa.getBoundingClientRect(), rr = relojEl.getBoundingClientRect(); if (rr.height && rr.top < rm.bottom && rr.top > rm.top + rm.height / 2) abajo = Math.max(abajo, Math.min(Math.round(rm.bottom - rr.top) + 44, Math.round(rm.height * 0.35))); } // solo si está abajo (con la ficha, en tableta, sube)
-    return { arriba: 20, abajo: abajo, izq: 20, der: !ancho && sel ? 400 : 68 };
+    return { arriba: ancho ? 84 : 44, abajo: abajo, izq: ancho ? 30 : 40, der: !ancho && sel ? 400 : 68 };
   }
   function encuadrar(xs, ys, animar) {
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
@@ -293,14 +294,14 @@
   svg.addEventListener('pointerdown', function (e) {
     cancelAnimationFrame(inercia); rueda = null; punteros[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (Object.keys(punteros).length === 1) { inicio = { x: e.clientX, y: e.clientY }; movido = false; }
-    else { movido = true; Object.keys(punteros).forEach(function (id) { try { svg.setPointerCapture(+id); } catch (er) { } }); }
+    else { movido = aMano = true; Object.keys(punteros).forEach(function (id) { try { svg.setPointerCapture(+id); } catch (er) { } }); }
     ultimo = { t: performance.now(), x: e.clientX, y: e.clientY }; vel = { x: 0, y: 0 };
   });
   svg.addEventListener('pointermove', function (e) {
     if (!punteros[e.pointerId]) return;
     var ids = Object.keys(punteros), r = rectSvg(), s = vb.w / r.width;
     if (ids.length === 1) {
-      if (!movido) { if (Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) < 6) return; movido = true; try { svg.setPointerCapture(e.pointerId); } catch (er) { } svg.classList.add('is-arrastrando'); }
+      if (!movido) { if (Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) < 6) return; movido = aMano = true; try { svg.setPointerCapture(e.pointerId); } catch (er) { } svg.classList.add('is-arrastrando'); }
       var p = punteros[e.pointerId], dx = e.clientX - p.x, dy = e.clientY - p.y;
       vb.x -= dx * s; vb.y -= dy * s; aplicarVista();
       var now = performance.now(), dt = Math.max(1, now - ultimo.t); vel = { x: dx / dt, y: dy / dt }; ultimo = { t: now, x: e.clientX, y: e.clientY };
@@ -331,7 +332,7 @@
   // (antes cada golpe era un salto seco). Con «menos movimiento», salto directo.
   var rueda = null;
   svg.addEventListener('wheel', function (e) {
-    e.preventDefault(); cancelAnimationFrame(inercia);
+    e.preventDefault(); cancelAnimationFrame(inercia); aMano = true;
     var c = aMundo(e.clientX, e.clientY), d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
     var w = Math.min(Math.max((rueda ? rueda.w : vb.w) * Math.exp(d * 0.0016), 150), anchoMax());
     if (calm) return zoomEn(c.x, c.y, w / vb.w);
@@ -343,9 +344,9 @@
     });
   }, { passive: false });
   svg.addEventListener('dblclick', function (e) { e.preventDefault(); });
-  $$('[data-zoom]').forEach(function (b) { b.addEventListener('click', function () { var f = b.getAttribute('data-zoom') === '1' ? 0.6 : 1.6; zoomAnimado(vb.x + vb.w / 2, vb.y + vb.h / 2, f); }); });
+  $$('[data-zoom]').forEach(function (b) { b.addEventListener('click', function () { aMano = true; var f = b.getAttribute('data-zoom') === '1' ? 0.6 : 1.6; zoomAnimado(vb.x + vb.w / 2, vb.y + vb.h / 2, f); }); });
   // botón «encuadrar»: vuelve a ver todos los recorridos de la jornada
-  var bEnc = $('[data-encuadrar]'); if (bEnc) bEnc.addEventListener('click', function () { capas.yaEncuadrado = true; encuadrarDia(true); });
+  var bEnc = $('[data-encuadrar]'); if (bEnc) bEnc.addEventListener('click', function () { aMano = false; capas.yaEncuadrado = true; encuadrarDia(true, true); aMano = true; });
 
   // ---------- tiempo y posiciones ----------
   function enTramo(pts, t) {
@@ -425,8 +426,9 @@
       if (da) capas.rutas.appendChild(el('path', { 'class': 'oc-c-ruta is-aprox', d: da, 'data-s': h.s, style: st }));
       if (de) { capas.rutas.appendChild(el('path', { 'class': 'oc-c-ruta is-estimado', d: de, 'data-s': h.s, style: st })); h.est = true; }
       // marca de la hermandad: su titular (o su inicial bordada) en un medallón con galón de oro
-      var g = el('g', { 'class': 'oc-c-marca', 'data-s': h.s, tabindex: '0', role: 'button', 'aria-label': h.n, style: '--hc:' + h.hc });
-      g.appendChild(el('circle', { 'class': 'oc-c-toque', r: '30' })); // lo que toca el dedo: el halo late y se encoge
+      var gm = el('g', { 'class': 'oc-c-marca', 'data-s': h.s, tabindex: '0', role: 'button', 'aria-label': h.n, style: '--hc:' + h.hc });
+      var g = el('g', { 'class': 'oc-c-medalla' }); // lo que se encoge cuando no está en la calle
+      gm.appendChild(el('circle', { 'class': 'oc-c-toque', r: '30' })); gm.appendChild(g); // lo que toca el dedo: el halo late y se encoge
       g.appendChild(el('circle', { 'class': 'oc-c-halo', r: '30' }));
       g.appendChild(el('circle', { 'class': 'oc-c-galon', r: '22' }));
       if (h.img) { var cp = el('clipPath', { id: 'cp-' + h.s }); cp.appendChild(el('circle', { r: '19' })); g.appendChild(cp); g.appendChild(el('image', Object.assign({ href: h.img, 'clip-path': 'url(#cp-' + h.s + ')', preserveAspectRatio: 'xMidYMid slice' }, encuadre(h, 19)))); }
@@ -434,8 +436,8 @@
       // nombre corto bajo el medallón (se ve al acercar el plano o al elegirla)
       var nom = el('text', { 'class': 'oc-c-nombre', y: '40' }); nom.textContent = h.n.length > 24 ? h.n.slice(0, 23).replace(/\s+\S*$/, '') + '…' : h.n; g.appendChild(nom);
       var cz = el('circle', { 'class': 'oc-c-cruz', r: '6', 'data-cruz': h.s });
-      capas.marcas.appendChild(cz); capas.marcas.appendChild(g);
-      g.addEventListener('click', function () { if (performance.now() - finArrastre < 250) return; abrir(h); }); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(h); } });
+      capas.marcas.appendChild(cz); capas.marcas.appendChild(gm);
+      gm.addEventListener('click', function () { if (performance.now() - finArrastre < 250) return; abrir(h); }); gm.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(h); } });
     });
     // una salida extraordinaria sola en su jornada: su recorrido se ve siempre, sin tener que elegirla
     var dd = delDia(), sola = dd.length === 1 && dd[0].x ? dd[0] : null;
@@ -443,21 +445,35 @@
     // al redibujar con una hermandad elegida (p. ej. al girar el móvil), sigue resaltada
     if (sel && sel.d === dia) $$('.oc-c-marca, .oc-c-cruz, .oc-c-ruta').forEach(function (n) { if ((n.getAttribute('data-s') || n.getAttribute('data-cruz')) === sel.s) n.classList.add('is-sel'); });
     capas.mundo.insertBefore(capas.nombres, sola ? capas.rutas : capas.cortejos); // en las extraordinarias, los nombres siguen debajo
-    capas.red.poner(sola ? [] : dd.map(function (h) { return { s: h.s, c: h.hc, pts: h.t.paso || h.t.cruz }; }));
+    capas.red.poner(sola ? [] : dd.map(function (h) { return h.t.paso || h.t.cruz; }));
     adornar(sola || (sel && sel.d === dia ? sel : null));
     var ley = $('[data-leyenda]'); if (ley) { ley.style.setProperty('--ley', sola ? sola.hc : ''); ley.classList.toggle('is-sola', !!sola); }
-    encuadrarDia(!!capas.yaEncuadrado); capas.yaEncuadrado = true;
+    aMano = false; encuadrarDia(!!capas.yaEncuadrado); capas.yaEncuadrado = true;
   }
-  // Encuadre de la jornada: las cofradías que están en la calle (y su recorrido); si no hay ninguna, toda la jornada
-  function encuadrarDia(animar) {
-    var xs = [], ys = [], hs = delDia();
-    var enCalle = hs.filter(function (h) { var p = enTramo(h.t.paso || h.t.cruz, T); return p && p.estado === 'calle'; });
-    (enCalle.length ? enCalle : hs).forEach(function (h) { (h.t.paso || h.t.cruz).forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); });
-    if (xs.length) encuadrar(xs, ys, animar);
+  // Encuadre: dónde están las que van por la calle y su próxima media hora, para verlo de cerca (con el recorrido entero de todas, el centro
+  // era un montón de medallones). Con «todo» (el botón) o sin ninguna en la calle, los recorridos enteros de la jornada.
+  var aMano = false, tEnc = 0; // en cuanto la persona mueve el plano, la vista es suya
+  function encuadrarDia(animar, todo) {
+    var xs = [], ys = [], hs = delDia(), suma = function (p) { xs.push(p[0]); ys.push(p[1]); };
+    if (!todo) hs.forEach(function (h) {
+      var pts = h.t.paso || h.t.cruz, a = enTramo(pts, T), c = h.t.cruz && enTramo(h.t.cruz, T); if (!a || (a.estado !== 'calle' && !(c && c.estado === 'calle'))) return;
+      var t1 = Math.min(Math.max(T, pts[0][2]) + ventaja(h, T) + OCRutas.MEDIA, pts[pts.length - 1][2]), z = enTramo(pts, t1); suma([a.x, a.y]); if (z) { for (var k = a.i + 1; k <= z.i; k++) suma(pts[k]); suma([z.x, z.y]); }
+    });
+    if (!xs.length) hs.forEach(function (h) { (h.t.paso || h.t.cruz).forEach(suma); });
+    tEnc = performance.now(); if (xs.length) encuadrar(xs, ys, animar);
+  }
+  // Al soltar la hora, o si en la reproducción alguna se sale de la vista: se vuelve a encuadrar, salvo que la vista sea de la persona
+  function seguir(reproduciendo) {
+    if (aMano || sel) return;
+    if (reproduciendo) {
+      if (performance.now() - tEnc < 2500) return; var m = margenes(), W = mapa.clientWidth, H = mapa.clientHeight;
+      if (!delDia().some(function (h) { var p = h.est0 === 'calle' && enTramo(h.t.paso || h.t.cruz, T); if (!p) return false; var x = (p.x - vb.x) / Z, y = (p.y - vb.y) / Z; return x < m.izq || x > W - m.der || y < m.arriba || y > H - m.abajo; })) return;
+    }
+    encuadrarDia(true);
   }
   // posición de las marcas (se llama al cambiar la hora y al mover o ampliar el plano)
   // De lejos los medallones se encogen (hasta 44 px con su halo, que es lo que toca el dedo) para no tapar los recorridos
-  function escMarca() { return Math.max(0.74, Math.min(1, 1 - (Z - 2.5) * 0.05)); }
+  function escMarca() { return Math.max(0.74, Math.min(mapa.clientWidth < 600 ? 0.84 : 1, 1 - (Z - 2.5) * 0.05)); }
   function colocarMarcas() {
     // posiciones reales y, si dos medallones se pisan en pantalla, se separan (como las chinchetas de Mapas) con una guía
     var ms = [];
@@ -465,7 +481,7 @@
       var paso = enTramo(h.t.paso || h.t.cruz, T), cruz = enTramo(h.t.cruz || h.t.paso, T);
       var g = capas.marcas.querySelector('.oc-c-marca[data-s="' + h.s + '"]'), cz = capas.marcas.querySelector('[data-cruz="' + h.s + '"]');
       if (g && paso) ms.push({ g: g, x: paso.x, y: paso.y, px: paso.x, py: paso.y, sel: g.classList.contains('is-sel') });
-      if (cz && cruz) { cz.setAttribute('cx', cruz.x.toFixed(1)); cz.setAttribute('cy', cruz.y.toFixed(1)); cz.setAttribute('r', (6 * Z).toFixed(2)); }
+      if (cz && cruz) { cz.setAttribute('cx', cruz.x.toFixed(1)); cz.setAttribute('cy', cruz.y.toFixed(1)); cz.setAttribute('r', (4.6 * Z).toFixed(2)); }
     });
     var e = Z * escMarca(), R = Math.max(46 * e, 40 * Z), hayUna = !!sel; // diámetro del medallón con su galón, en metros a este zoom
     for (var it = 0; it < 8; it++) for (var a = 0; a < ms.length; a++) for (var b = a + 1; b < ms.length; b++) {
@@ -475,6 +491,8 @@
       var emp = (R - d) / 2, ux = dx / d, uy = dy / d;
       A.px -= ux * emp; A.py -= uy * emp; B.px += ux * emp; B.py += uy * emp;
     }
+    for (var c in cortejoDe) cortejoDe[c].escala(Z);
+    capa.classList.toggle('is-lejos', Z > 2.6); // de lejos, el cortejo es una línea limpia; los cirios, al acercarse
     posMarcas = ms.map(function (m) { return [m.px, m.py]; });
     var guias = capas.guias; if (guias) guias.textContent = '';
     ms.forEach(function (m) {
@@ -489,14 +507,13 @@
     // (en el iPhone, cambiar la página sin parar hacía que Safari se tragara el toque de «Pausar»)
     var mm = Math.round(T);
     if (mm !== ultMin) { ultMin = mm; var hd = ((mm % 1440) + 1440) % 1440 / 60, mo = hd >= 21 || hd < 7 ? 'noche' : hd >= 18 ? 'tarde' : 'dia'; hora.textContent = hhmm(T) + ' h'; if (hora.getAttribute('data-momento') !== mo) hora.setAttribute('data-momento', mo); rango.setAttribute('aria-valuetext', hhmm(T) + ' horas' + (dia ? ', ' + dia : '')); }
-    var filas = [], vivos = {}, estados = {};
+    var filas = [], vivos = {};
     colocarMarcas();
     delDia().forEach(function (h) {
       var paso = enTramo(h.t.paso || h.t.cruz, T), cruz = enTramo(h.t.cruz || h.t.paso, T);
       var g = capas.marcas.querySelector('.oc-c-marca[data-s="' + h.s + '"]'), cz = capas.marcas.querySelector('[data-cruz="' + h.s + '"]');
       // (el menú «Secciones» usa este mismo criterio en Semana Santa: build.mjs, menuSemanaSanta; si cambia aquí, cámbialo allí)
       var est = !paso ? 'fuera' : (cruz && cruz.estado === 'calle') || paso.estado === 'calle' ? 'calle' : paso.estado === 'antes' && (!cruz || cruz.estado === 'antes') ? 'antes' : 'despues';
-      estados[h.s] = est;
       if (h.est0 !== est) {
         h.est0 = est;
         if (g) g.setAttribute('data-estado', est);
@@ -505,18 +522,23 @@
       // el cortejo ocupa la calle desde el paso hasta la cruz de guía: es el tramo que el paso recorrerá en los minutos de
       // ventaja que le lleva la cruz (contado por hora, no por cercanía: en las idas y vueltas por la misma calle, el punto
       // más cercano a la cruz podía caer en la vuelta y el cortejo se dibujaba de más)
-      if (est === 'calle' && h.t.paso && cruz) {
-        var pts = h.t.paso, i0 = paso.i, d = 'M' + paso.x + ' ' + paso.y;
-        var fin = enTramo(pts, Math.min(T + ventaja(h, T), pts[pts.length - 1][2])) || paso;
-        // por los tramos sin calle conocida (recta de más de 150 m entre puntos oficiales) el cortejo no se dibuja
-        for (var k = i0 + 1; k <= fin.i; k++) { var pa = pts[k - 1], pb = pts[k], salto = !pa[6] && !pb[6] && Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) > 150; d += (salto ? 'M' : 'L') + pb[0] + ' ' + pb[1]; }
-        if (fin.i >= i0 && fin.estado === 'calle') d += 'L' + fin.x + ' ' + fin.y;
-        // la cruz de guía solo se une si está junto a donde acaba el cortejo (si no, sería una recta inventada a través de la ciudad)
-        if (Math.hypot(fin.x - cruz.x, fin.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
+      if (est === 'calle' && paso) {
+        var pts = h.t.paso || h.t.cruz, ult = pts[pts.length - 1][2], d = '', cabeza = paso, tc = T;
+        if (h.t.paso && cruz) {
+          var i0 = paso.i; tc = Math.min(T + ventaja(h, T), ult); d = 'M' + paso.x + ' ' + paso.y;
+          var fin = enTramo(pts, tc) || paso; cabeza = fin;
+          // por los tramos sin calle conocida (recta de más de 150 m entre puntos oficiales) el cortejo no se dibuja
+          for (var k = i0 + 1; k <= fin.i; k++) { var pa = pts[k - 1], pb = pts[k], salto = !pa[6] && !pb[6] && Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) > 150; d += (salto ? 'M' : 'L') + pb[0] + ' ' + pb[1]; }
+          if (fin.i >= i0 && fin.estado === 'calle') d += 'L' + fin.x + ' ' + fin.y;
+          // la cruz de guía solo se une si está junto a donde acaba el cortejo (si no, sería una recta inventada a través de la ciudad)
+          if (Math.hypot(fin.x - cruz.x, fin.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
+        }
+        // y por dónde irá la cabeza en la próxima media hora: es lo que hace falta para decidir dónde esperarla
+        var meta = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult));
         // el mismo trazo se alarga o se acorta: no se crea uno nuevo en cada fotograma
-        var cp = cortejoDe[h.s]; if (!cp) { cp = cortejoDe[h.s] = el('g', { 'class': 'oc-c-cortejo', 'data-s': h.s, style: '--hc:' + h.hc }); ['filo', 'tunica', 'cirios'].forEach(function (c) { cp.appendChild(el('path', { 'class': 'oc-c-cortejo-' + c })); }); capas.cortejos.appendChild(cp); }
-        cp.classList.toggle('is-sel', !!sel && sel.s === h.s);
-        if (cp.d0 !== d) { cp.d0 = d; $$('path', cp).forEach(function (n) { n.setAttribute('d', d); }); }
+        var cp = cortejoDe[h.s]; if (!cp) { cp = cortejoDe[h.s] = OCRutas.grupo(h.hc); cp.g.setAttribute('data-s', h.s); capas.cortejos.appendChild(cp.g); }
+        cp.g.classList.toggle('is-sel', !!sel && sel.s === h.s);
+        cp.poner(d, meta && meta.i >= cabeza.i && ult > tc ? OCRutas.proximo(pts, cabeza, meta) : null, Z);
         vivos[h.s] = 1;
       }
       var pts2 = h.t.paso || h.t.cruz, sal = salidaDe(h), fin = pts2[pts2.length - 1][2];
@@ -526,8 +548,7 @@
     });
     // lista: primero las que están en la calle, luego las que van a salir y al final las recogidas; dentro de cada grupo, por hora
     var orden = { calle: 0, antes: 1, despues: 2, fuera: 3 };
-    capas.red.estado(estados);
-    for (var cs in cortejoDe) if (!vivos[cs]) { cortejoDe[cs].remove(); delete cortejoDe[cs]; }
+    for (var cs in cortejoDe) if (!vivos[cs]) { cortejoDe[cs].g.remove(); delete cortejoDe[cs]; }
     filas.sort(function (a, b) { return orden[a.est] - orden[b.est] || a.t - b.t; });
     // la lista (con sus fotos) solo se rehace si cambia el orden, el estado o el texto de alguna fila
     var firma = filas.map(function (f) { return f.h.s + '|' + f.est + '|' + f.txt; }).join('~');
@@ -583,14 +604,17 @@
     if (mapa.clientWidth < 600) window.scrollBy({ top: mapa.getBoundingClientRect().top - altoCab(), behavior: calm ? 'auto' : 'smooth' });
     var rp = h.t.paso || h.t.cruz; if (rp && rp.length) encuadrar(rp.map(function (q) { return q[0]; }), rp.map(function (q) { return q[1]; }), !calm);
   }
+  // «Tramo estimado» solo cuando se ve: con el recorrido entero de una hermandad que lo tiene
+  function leyendaDe(h) { var se = $('[data-leyenda] .is-estimado'); if (se) se.hidden = !h || !(h.t.paso || h.t.cruz || []).some(function (p) { return p[5]; }); }
   function marcarSel(h) {
+    leyendaDe(h);
     $$('.oc-c-marca, .oc-c-cruz, .oc-c-ruta, .oc-c-cortejo').forEach(function (n) { n.classList.toggle('is-sel', (n.getAttribute('data-s') || n.getAttribute('data-cruz')) === h.s); });
     // la elegida, por encima de las demás (marca y recorrido), y el resto atenuado
     var gm = capas.marcas.querySelector('.oc-c-marca[data-s="' + h.s + '"]'); if (gm) capas.marcas.appendChild(gm);
     var rr = capas.rutas.querySelector('.oc-c-ruta[data-s="' + h.s + '"]'); if (rr) capas.rutas.appendChild(rr);
     svg.classList.add('has-sel'); adornar(h);
   }
-  function cerrar() { sel = null; svg.classList.remove('has-sel'); sec.classList.remove('has-ficha'); ficha.classList.remove('is-open'); setTimeout(function () { ficha.hidden = true; }, calm ? 0 : 200); $$('.is-sel').forEach(function (n) { n.classList.remove('is-sel'); }); var unica = delDia(); adornar(unica.length === 1 && unica[0].x ? unica[0] : null); colocarMarcas(); if (abridor && abridor.focus && document.contains(abridor)) abridor.focus({ preventScroll: true }); abridor = null; }
+  function cerrar() { sel = null; svg.classList.remove('has-sel'); leyendaDe(null); sec.classList.remove('has-ficha'); ficha.classList.remove('is-open'); setTimeout(function () { ficha.hidden = true; }, calm ? 0 : 200); $$('.is-sel').forEach(function (n) { n.classList.remove('is-sel'); }); var unica = delDia(); adornar(unica.length === 1 && unica[0].x ? unica[0] : null); colocarMarcas(); if (abridor && abridor.focus && document.contains(abridor)) abridor.focus({ preventScroll: true }); abridor = null; }
   $('[data-ficha-cerrar]').addEventListener('click', cerrar);
   ficha.addEventListener('click', function (e) { if (e.target === ficha) cerrar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ficha.hidden) cerrar(); });
@@ -682,10 +706,9 @@
     var ley = $('[data-leyenda]');
     var hay = delDia(), extra = hay.some(function (h) { return h.x; });
     if (ley) {
-      // ida y regreso, en las salidas extraordinarias; «tramo estimado», si alguna cofradía de la jornada lo tiene
-      var est = hay.some(function (h) { return (h.t.paso || h.t.cruz || []).some(function (p) { return p[5]; }); });
-      ley.hidden = !extra && !est;
-      $$('.is-ida, .is-regreso', ley).forEach(function (s) { s.hidden = !extra; }); var se = $('.is-estimado', ley); if (se) se.hidden = !est;
+      // ida y regreso, en las salidas extraordinarias; en Semana Santa, por dónde va cada una y su próxima media hora
+      ley.hidden = false; $$('.is-ida, .is-regreso', ley).forEach(function (s) { s.hidden = !extra; }); $$('.is-ahora, .is-luego', ley).forEach(function (s) { s.hidden = extra; });
+      leyendaDe(sel || (extra && hay.length === 1 ? hay[0] : null));
     }
     var L = limites(); rango.min = L[0]; rango.max = L[1];
     var hoy = fechas[d] === hoyISO(), ah = ahoraMin();
@@ -695,6 +718,7 @@
   }
   $$('[data-dia]').forEach(function (b) { b.addEventListener('click', function () { parar(); ponerDia(b.getAttribute('data-dia')); }); });
   rango.addEventListener('input', function () { parar(); T = +rango.value; actualizar(); });
+  rango.addEventListener('change', function () { seguir(); });
   $('[data-ahora]').addEventListener('click', function () { parar(); var a = ahoraMin(); T = a < +rango.min - 180 ? a + 1440 : a; rango.value = T; actualizar(); });
   // el botón cambia de verdad su icono y su nombre (el truco de CSS «d: path()» no funciona en Safari)
   var playB = $('[data-play]'), ICO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>', ICO_PAUSA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
@@ -715,7 +739,7 @@
       if (prev) T += Math.min(100, t - prev) / 1000 * 12;
       prev = t;
       if (T >= +rango.max) { T = +rango.max; rango.value = T; actualizar(); return parar(); }
-      rango.value = T; actualizar(); raf = requestAnimationFrame(paso);
+      rango.value = T; actualizar(); seguir(true); raf = requestAnimationFrame(paso);
     });
   }
   function alternar() { if (playing) parar(); else reproducir(); }
