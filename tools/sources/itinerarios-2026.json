@@ -13247,9 +13247,10 @@
    "tramos": {
     "cruz de guía": [
      {
-      "fila": "13:30",
+      "fila": "14:00",
       "lugar": "Salida",
-      "hora": "13:45"
+      "hora": "14:00",
+      "fuente_hora": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      },
      {
       "fila": "14:00",
@@ -14706,7 +14707,8 @@
      {
       "fila": "14:30",
       "lugar": "Salida",
-      "hora": "14:40"
+      "hora": "14:45",
+      "fuente_hora": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      },
      {
       "fila": "15:00",
@@ -16394,27 +16396,31 @@
    "tramos": {
     "cruz de guía": [
      {
-      "fila": "15:30",
-      "lugar": "Salida"
-     },
-     {
       "fila": "16:00",
-      "lugar": "Muro de los Navarros"
-     },
-     {
-      "fila": "16:30",
-      "lugar": "Juan de Mesa"
+      "lugar": "Salida",
+      "hora": "16:00",
+      "fuente_hora": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      },
      {
       "fila": "17:00",
+      "lugar": "Muro de los Navarros",
+      "fuente_hora": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%202026/radio%20sevilla_%20cruz%20de%20guia%202026.pdf"
+     },
+     {
+      "fila": "",
+      "lugar": "Juan de Mesa"
+     },
+     {
+      "fila": "",
       "lugar": "Laraña"
      },
      {
-      "fila": "17:30",
-      "lugar": "Orfila"
+      "fila": "18:30",
+      "lugar": "Orfila",
+      "fuente_hora": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%202026/radio%20sevilla_%20cruz%20de%20guia%202026.pdf"
      },
      {
-      "fila": "18:00",
+      "fila": "",
       "lugar": "Trajano"
      },
      {
@@ -16795,8 +16801,10 @@
    "tramos": {
     "cruz de guía": [
      {
-      "fila": "15:00",
-      "lugar": "Salida"
+      "fila": "14:30",
+      "lugar": "Salida",
+      "hora": "14:45",
+      "fuente_hora": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      },
      {
       "fila": "15:30",
@@ -18021,8 +18029,10 @@
    "tramos": {
     "cruz de guía": [
      {
-      "fila": "21:00",
-      "lugar": "Salida"
+      "fila": "20:30",
+      "lugar": "Salida",
+      "hora": "20:50",
+      "fuente_hora": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      },
      {
       "fila": "21:30",
@@ -18712,7 +18722,8 @@
      {
       "fila": "19:30",
       "lugar": "Salida",
-      "hora": "19:35"
+      "hora": "19:36",
+      "fuente_hora": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      },
      {
       "fila": "20:00",
@@ -20487,7 +20498,8 @@
      {
       "fila": "19:30",
       "lugar": "Salida",
-      "hora": "19:45"
+      "hora": "19:40",
+      "fuente_hora": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      },
      {
       "fila": "20:00",
@@ -20996,7 +21008,8 @@
      {
       "fila": "15:00",
       "lugar": "Salida",
-      "hora": "15:05"
+      "hora": "15:15",
+      "fuente_hora": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf"
      },
      {
       "fila": "15:30",
@@ -29371,6 +29384,181 @@
    "fuente": "Itinerario oficial de la Agrupación de Hermandades y Cofradías de Córdoba 2026",
    "pdf": "Itinerario Córdoba 2026.pdf",
    "tramos": {
+    "cruz de guía": [
+     {
+      "fila": "17:10",
+      "lugar": "SALIDA",
+      "hora": "17:15"
+     },
+     {
+      "fila": "17:20",
+      "lugar": "BUEN PASTOR"
+     },
+     {
+      "fila": "17:30",
+      "lugar": "VALLADARES"
+     },
+     {
+      "fila": "17:40",
+      "lugar": "TESORO"
+     },
+     {
+      "fila": "17:50",
+      "lugar": "TESORO"
+     },
+     {
+      "fila": "18:00",
+      "lugar": "PLAZA DE LA TRINIDAD"
+     },
+     {
+      "fila": "18:10",
+      "lugar": "LOPE DE HOCES"
+     },
+     {
+      "fila": "18:20",
+      "lugar": "PUERTA ALMODÓVAR"
+     },
+     {
+      "fila": "18:30",
+      "lugar": "DOCTOR FLEMING"
+     },
+     {
+      "fila": "18:40",
+      "lugar": "DOCTOR FLEMING"
+     },
+     {
+      "fila": "18:50",
+      "lugar": "DOCTOR FLEMING"
+     },
+     {
+      "fila": "19:00",
+      "lugar": "DOCTOR FLEMING"
+     },
+     {
+      "fila": "19:10",
+      "lugar": "CAMPO SANTOS MÁRTIRES"
+     },
+     {
+      "fila": "19:20",
+      "lugar": "SANTA TERESA JORNET"
+     },
+     {
+      "fila": "19:30",
+      "lugar": "RONDA DE ISASA"
+     },
+     {
+      "fila": "19:40",
+      "lugar": "ENTRADA C.O.",
+      "hora": "19:45"
+     },
+     {
+      "fila": "19:50",
+      "lugar": "TRIUNFO"
+     },
+     {
+      "fila": "20:00",
+      "lugar": "TORRIJOS"
+     },
+     {
+      "fila": "20:10",
+      "lugar": "PUERTA DEL PERDÓN"
+     },
+     {
+      "fila": "20:20",
+      "lugar": "PUERTA DE LAS COFRADÍAS",
+      "hora": "20:25"
+     },
+     {
+      "fila": "20:30",
+      "lugar": "INTERIOR S.I.C."
+     },
+     {
+      "fila": "20:40",
+      "lugar": "PATIO NARANJOS"
+     },
+     {
+      "fila": "20:50",
+      "lugar": "SALIDA C.O.",
+      "hora": "20:50"
+     },
+     {
+      "fila": "21:00",
+      "lugar": "MAGISTRAL GONZÁLEZ FRANCÉS"
+     },
+     {
+      "fila": "21:10",
+      "lugar": "CARDENAL GONZÁLEZ"
+     },
+     {
+      "fila": "21:20",
+      "lugar": "CARDENAL GONZÁLEZ"
+     },
+     {
+      "fila": "21:30",
+      "lugar": "CRUZ DEL RASTRO"
+     },
+     {
+      "fila": "21:40",
+      "lugar": "SAN FERNADO"
+     },
+     {
+      "fila": "21:50",
+      "lugar": "SAN FERNANDO"
+     },
+     {
+      "fila": "22:00",
+      "lugar": "SAN FERNANDO"
+     },
+     {
+      "fila": "22:10",
+      "lugar": "CLAUDIO MARCELO"
+     },
+     {
+      "fila": "22:20",
+      "lugar": "MARIA CRISTINA"
+     },
+     {
+      "fila": "22:30",
+      "lugar": "CONDE DE CÁRDENAS"
+     },
+     {
+      "fila": "22:40",
+      "lugar": "PLAZA DE LA COMPAÑÍA"
+     },
+     {
+      "fila": "22:50",
+      "lugar": "SANTA VICTORIA"
+     },
+     {
+      "fila": "23:00",
+      "lugar": "ÁNGEL DE SAAVEDRA"
+     },
+     {
+      "fila": "23:10",
+      "lugar": "BARROSO"
+     },
+     {
+      "fila": "23:20",
+      "lugar": "PLAZA SAN JUAN"
+     },
+     {
+      "fila": "23:30",
+      "lugar": "VALLADARES"
+     },
+     {
+      "fila": "23:40",
+      "lugar": "BUEN PASTOR"
+     },
+     {
+      "fila": "23:50",
+      "lugar": "BUEN PASTOR"
+     },
+     {
+      "fila": "0:00",
+      "lugar": "ENTRADA",
+      "hora": "0:00"
+     }
+    ],
     "final del cortejo": [
      {
       "fila": "17:40",
