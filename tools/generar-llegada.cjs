@@ -1,7 +1,7 @@
 // Las dos imágenes con las que empieza «Próxima Semana Santa»: el último cuadro del vuelo desde la portada, ante el nazareno. Lo pinta el
 // mismo assets/vela-mar.js (S.baja con s = 1), así que el vuelo y la página encajan sin fundidos. Repetir si cambian sus medidas, las velas o
 // el nazareno (tools/nazareno/).
-// Uso: node tools/generar-llegada.cjs CARPETA, y después: cwebp -q 84 CARPETA/abajo-m.png -o site/assets/img/abajo-m.webp (y abajo-pc)
+// Uso: node tools/generar-llegada.cjs CARPETA, y después, a WebP con calidad 74 en site/assets/img/ (abajo-m y abajo-pc), y abajo-m-900, la de móvil a 900 px de ancho y calidad 78
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
 const out = process.argv[2], A = path.join(__dirname, '..', 'site', 'assets');
 (async () => {

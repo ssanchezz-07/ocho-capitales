@@ -187,7 +187,7 @@
       if (paso < 5) pide2 = setTimeout(calienta, 60, paso + 1); else { caliente = true; previa(true); }
     } catch (e) { recoge(); }
   }
-  function trae() { if (!naz) naz = carga(dato('nazareno')); return llegada || (llegada = carga(dato(vertical ? 'abajo-m' : 'abajo'))); }
+  function trae() { if (!naz) naz = carga(dato('nazareno')); if (!llegada) { llegada = new Image(); llegada.sizes = 'max(100vw, 44vh)'; if (vertical) llegada.srcset = dato('abajo-m'); else llegada.src = dato('abajo'); } return llegada; }
   function cuadro(ahora) {
     raf = 0; if (!bajando) return;
     var dt = ultimo ? Math.min(ahora - ultimo, 64) : 16; ultimo = ahora; tb += bajando > 0 ? dt * prisa : dt;
@@ -232,13 +232,13 @@
     addEventListener('keydown', function (e) { if (bajando <= 0) return; if (e.key === 'Escape') { if (window.stop) window.stop(); vuelve(); } else if (e.key === 'Tab') e.preventDefault(); }); // lo de debajo está tapado
     var recoloca = function () { if (bajando && mar && sec.classList.contains('is-baja')) { midePantalla(); recorta(); } }; // si se gira o la página aún se movía al tocar
     addEventListener('resize', recoloca); addEventListener('scroll', recoloca, { passive: true });
-    addEventListener('pagehide', function () { clearTimeout(espera); });
+    addEventListener('pagehide', function () { clearTimeout(espera); previa(false); }); // y al volver no se abre otra vez mientras se sube
     // de vuelta con la flecha de atrás: la portada sigue abajo, ante el nazareno, y sube
     addEventListener('pageshow', function (e) { if (!e.persisted || !bajando) return; if (!sec.classList.contains('is-baja') || !mar || mar.falla) { vuelve(); return; } bajando = -1; tb = ultimo = 0; sb = TOPE; cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro); });
   }
   // recién llegados desde la portada: los textos y las barras entran una vez, y ya
   var llego = function () { if (raiz.classList.contains('oc-llega')) setTimeout(function () { raiz.classList.remove('oc-llega'); }, 2600); };
-  if (!portada) { if (document.prerendering) document.addEventListener('prerenderingchange', llego, { once: true }); else llego(); }
+  if (!portada) { if (document.prerendering && foto.decode) foto.decode().catch(function () {}); if (document.prerendering) document.addEventListener('prerenderingchange', llego, { once: true }); else llego(); }
 
   function enciende(ev) {
     if (encendida) return; encendida = true; pide(); despega();
