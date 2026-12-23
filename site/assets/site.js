@@ -13,28 +13,29 @@
     json: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   };
   // ---------- fondo de los planos (plano.js y calle.js): lo pinta plano-pintor.js en un hilo aparte ----------
-  var URL_PINTOR = document.currentScript && document.currentScript.getAttribute('data-pintor'), hilo = null, sinHilo = false, tHilo = 0, responde = false, tareas = {}, nTarea = 0, nEscena = 0, vivas = [], pintorP = null;
+  var URL_PINTOR = document.currentScript && document.currentScript.getAttribute('data-pintor'), hilo = null, sinHilo = false, tHilo = 0, tareas = {}, nTarea = 0, nEscena = 0, vivas = [], pintorP = null;
   function pintorAqui() { return pintorP || (pintorP = new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = URL_PINTOR; s.onload = function () { ok(window.OCPintor); }; s.onerror = ko; document.head.appendChild(s); })); }
   function elHilo() {
     if (hilo || sinHilo) return hilo;
     try {
       if (!window.Worker || !window.OffscreenCanvas || !OffscreenCanvas.prototype.transferToImageBitmap || !window.ImageBitmapRenderingContext) throw 0;
       hilo = new Worker(URL_PINTOR);
-      hilo.onmessage = function (e) { responde = true; clearTimeout(tHilo); var f = tareas[e.data.n]; delete tareas[e.data.n]; if (e.data.error) return caeHilo(f); if (f) f(e.data.im); else if (e.data.im) e.data.im.close(); };
+      hilo.onmessage = function (e) { clearTimeout(tHilo); tHilo = 0; for (var k in tareas) if (+k !== e.data.n) { vigila(); break; } var f = tareas[e.data.n]; delete tareas[e.data.n]; if (e.data.error) return caeHilo(f); if (f) f(e.data.im); else if (e.data.im) e.data.im.close(); };
       hilo.onerror = function () { caeHilo(); };
     } catch (er) { sinHilo = true; hilo = null; }
     return hilo;
   }
   // si el hilo falla (navegador antiguo, sin memoria…), se sigue pintando en la página
-  function caeHilo(f) { if (hilo) hilo.terminate(); hilo = null; sinHilo = true; var fs = f ? [f] : []; for (var k in tareas) fs.push(tareas[k]); tareas = {}; fs.forEach(function (g) { g(null); }); }
+  function caeHilo(f) { clearTimeout(tHilo); tHilo = 0; if (hilo) hilo.terminate(); hilo = null; sinHilo = true; var fs = f ? [f] : []; for (var k in tareas) fs.push(tareas[k]); tareas = {}; fs.forEach(function (g) { g(null); }); }
   // Fondo de un plano. «padre»: donde van los lienzos (cajas de 1,5 × 1,5 la vista), delante de «antes»; «trazos»: [{ el, d, orilla, capa, fuera }];
   // «limites»: hasta dónde llega el dibujo. Lo pintado se desliza y escala con la vista hasta que llega lo nuevo; donde aún no hay,
   // se ve la ciudad entera pintada antes, a menos detalle: nunca asoma vacío ni se espera a nada.
+  function vigila() { if (!tHilo) tHilo = setTimeout(function () { tHilo = setTimeout(function () { tHilo = 0; caeHilo(); }, 1500); }, 5500); } // un hilo que no contesta ni falla (en dos plazos: al volver de tener el móvil bloqueado, el primero ya ha vencido)
+  var BORDE = 0.05; // la franja de cada lado que se funde con la vista de lejos
   function Fondo(o) {
     var id = ++nEscena, W = 1, H = 1, C = null, frente = null, lejos = null, ocupado = false, cola = null, tLejos = 0, muerto = false;
     var nuevo = function (c) { var n = document.createElement('canvas'); n.className = 'oc-pl-cv ' + c; n.setAttribute('aria-hidden', 'true'); n.style.visibility = 'hidden'; o.padre.insertBefore(n, o.antes); return { n: n, v: null, clave: '' }; };
-    function lienzos() { [lejos, frente].forEach(function (c) { if (c) c.n.remove(); }); lejos = nuevo('oc-pl-cv-lejos'); frente = nuevo('oc-pl-cv-frente'); }
-    lienzos();
+    lejos = nuevo('oc-pl-cv-lejos'); frente = nuevo('oc-pl-cv-frente');
     var unicas = {}; o.trazos.forEach(function (t) { t.cl = t.el.getAttribute('class') + (t.fuera ? ' f' : ''); unicas[t.cl] = unicas[t.cl] || t.el; });
     var escena = { mascara: o.mascara || null, arriba: !!o.arriba, trazos: o.trazos.map(function (t) { return { d: t.d, orilla: t.orilla || '', capa: t.capa, cl: t.cl, fuera: !!t.fuera }; }) };
     // los colores y grosores, los del CSS (leídos de los trazados del SVG)
@@ -48,22 +49,30 @@
       return r;
     }
     function encargar(c, v, vista, clave) {
-      ocupado = true; c.clave = clave;
+      ocupado = true; c.clave = clave; var deLejos = c === lejos;
       var listo = function (im) {
         if (muerto) { if (im && im.close) im.close(); return; }
-        if (!im) { lienzos(); return encargarAqui(c === lejos ? null : v, vista, clave); }
+        if (!im) return encargarAqui(deLejos ? null : v, vista, clave);
         if (c.n.width !== vista.pw || c.n.height !== vista.ph) { c.n.width = vista.pw; c.n.height = vista.ph; }
         c.n.getContext('bitmaprenderer').transferFromImageBitmap(im); puesto(c, v);
       };
-      var h = elHilo(); if (!h) return encargarAqui(c === lejos ? null : v, vista, clave);
+      var h = elHilo(); if (!h) return encargarAqui(deLejos ? null : v, vista, clave);
       var m = { id: id, n: ++nTarea, vista: vista }; tareas[m.n] = listo;
       if (vivas.indexOf(id) < 0) { m.escena = escena; vivas.push(id); if (vivas.length > 3) h.postMessage({ soltar: vivas.shift() }); }
-      h.postMessage(m); if (!responde) { clearTimeout(tHilo); tHilo = setTimeout(function () { if (!responde) caeHilo(); }, 7000); } // un hilo que no contesta ni falla
+      h.postMessage(m); vigila();
     }
     // sin hilo: en la página, sin la vista de lejos (sería otra parada)
     function encargarAqui(v, vista, clave) {
       if (!v) { ocupado = false; return siguiente(); }
-      ocupado = true; pintorAqui().then(function (P) { var c = frente; c.clave = clave; if (c.n.width !== vista.pw || c.n.height !== vista.ph) { c.n.width = vista.pw; c.n.height = vista.ph; } P.pintar(escena, vista, c.n.getContext('2d')); puesto(c, v); }).catch(function () { ocupado = false; });
+      ocupado = true; pintorAqui().then(function (P) {
+        if (muerto) return;
+        // el lienzo que recibía las imágenes del hilo no se puede pintar: se cambia por otro, ya pintado, en el mismo sitio
+        var viejo = frente, c = frente; if (!c.aqui) { c = nuevo('oc-pl-cv-frente'); c.aqui = true; }
+        c.clave = clave; if (c.n.width !== vista.pw || c.n.height !== vista.ph) { c.n.width = vista.pw; c.n.height = vista.ph; }
+        P.pintar(escena, vista, c.n.getContext('2d'));
+        if (c !== viejo) { frente = c; if (viejo.n.style.visibility !== 'hidden') c.n.style.visibility = ''; viejo.n.remove(); }
+        puesto(c, v);
+      }).catch(function () { ocupado = false; });
     }
     function puesto(c, v) {
       var primera = c === frente && c.n.style.visibility === 'hidden'; c.v = v; ocupado = false;
@@ -77,9 +86,9 @@
     function siguiente() { if (cola && !ocupado) { var q = cola; cola = null; api.pedir(q); } else if (!ocupado && !sinHilo) { clearTimeout(tLejos); tLejos = setTimeout(pedirLejos, lejos.v ? 900 : 250); } }
     function pedirLejos() {
       if (ocupado || cola || api.oculto || !o.limites || !frente.v) return;
-      var L = o.limites(), w = Math.max(L[2] - L[0], (L[3] - L[1]) * W / H), h = w * H / W, g = 1400 / Math.max(W, H), pw = Math.round(W * g), ph = Math.round(H * g), k = pw / w, ax = (L[0] + L[2] - w) / 2, ay = (L[1] + L[3] - h) / 2, es = estilos(), clave = JSON.stringify([ax, ay, k, es]);
+      var L = o.limites(), w = Math.max(L[2] - L[0], (L[3] - L[1]) * W / H), h = w * H / W, g = 1400 / Math.max(W, H), pw = Math.round(W * g), ph = Math.round(H * g), k = pw / w, ax = (L[0] + L[2] - w) / 2, ay = (L[1] + L[3] - h) / 2, es = estilos(), zl = Math.pow(2, Math.round(Math.log(frente.v.w / W) / Math.LN2 * 2) / 2), clave = JSON.stringify([ax, ay, k, zl, es]); // la luz, al ancho que tiene en lo pintado con detalle: así casan
       if (clave === lejos.clave) return;
-      encargar(lejos, { x: ax + w / 6, y: ay + h / 6, w: w / 1.5, h: h / 1.5 }, { pw: pw, ph: ph, ax: ax, ay: ay, k: k, px: 1 / k, estilos: es }, clave);
+      encargar(lejos, { x: ax + w / 6, y: ay + h / 6, w: w / 1.5, h: h / 1.5 }, { pw: pw, ph: ph, ax: ax, ay: ay, k: k, px: 1 / k, pxLuz: zl, estilos: es }, clave);
     }
     var pon = function (n, p, v) { if (n.style[p] !== v) n.style[p] = v; };
     // cada lienzo, desde la vista con la que se pintó (c.v) hasta la que enseña la caja (C.a); C.v es lo que se ve de verdad
@@ -88,7 +97,7 @@
       [lejos, frente].forEach(function (c) { if (c.v) pon(c.n, 'transform', c.v.x === C.a.x && c.v.y === C.a.y && c.v.w === C.a.w ? 'none' : 'translate(' + ((c.v.x - c.v.w / 4 - C.a.x + C.a.w / 4) / C.a.w * W).toFixed(2) + 'px,' + ((c.v.y - c.v.h / 4 - C.a.y + C.a.h / 4) / C.a.w * W).toFixed(2) + 'px) scale(' + (c.v.w / C.a.w).toFixed(5) + ')'); });
       var f = frente.v, l = lejos.v, v = C.v;
       if (!l || api.oculto || !f) return pon(lejos.n, 'visibility', 'hidden');
-      var fx = f.x - f.w / 4, fy = f.y - f.h / 4, fw = f.w * 1.5, fh = f.h * 1.5;
+      var fx = f.x - f.w * (0.25 - 1.5 * BORDE), fy = f.y - f.h * (0.25 - 1.5 * BORDE), fw = f.w * 1.5 * (1 - 2 * BORDE), fh = f.h * 1.5 * (1 - 2 * BORDE);
       if (fx <= v.x && fy <= v.y && fx + fw >= v.x + v.w && fy + fh >= v.y + v.h) return pon(lejos.n, 'visibility', 'hidden');
       // el hueco de lo que ya está pintado con detalle
       var e = W / l.w, a = ((fx - l.x + l.w / 4) * e).toFixed(1) + 'px', b = ((fy - l.y + l.h / 4) * e).toFixed(1) + 'px', c = ((fx + fw - l.x + l.w / 4) * e).toFixed(1) + 'px', d = ((fy + fh - l.y + l.h / 4) * e).toFixed(1) + 'px';
@@ -102,7 +111,7 @@
         if (ocupado) { cola = v; return; }
         var dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(W * 1.5 * dpr), ph = Math.round(H * 1.5 * dpr), k = pw / (v.w * 1.5), es = estilos(), clave = JSON.stringify([v.x, v.y, v.w, pw, ph, es]);
         if (W < 2 || H < 2) return; if (clave === frente.clave && frente.v) return siguiente();
-        encargar(frente, v, { pw: pw, ph: ph, ax: v.x - v.w / 4, ay: v.y - v.h / 4, k: k, px: dpr / k, estilos: es }, clave);
+        encargar(frente, v, { pw: pw, ph: ph, ax: v.x - v.w / 4, ay: v.y - v.h / 4, k: k, px: dpr / k, borde: elHilo() ? BORDE : 0, estilos: es }, clave);
       },
       // hasta que llegue otra imagen, nada (el vuelo de la portada enseña el SVG)
       ocultar: function (si) { api.oculto = si; if (si) cola = null; frente.v = null; frente.clave = ''; frente.n.style.visibility = 'hidden'; colocar(); },
@@ -127,9 +136,10 @@
     // nada de «ocupado» [x, y, medio ancho, medio alto]
     sitio: function (q, vb, Z, caja, ocupado) {
       var cabe = function (p) {
-        if (p[3] && p[3] / Z < Math.min(26, q.w / 5)) return false; // muy pegado a la costa
+        if (p[3] < 0 && q.w * 0.9 > -p[3] / Z) return false; // en un río: más largo que su tramo recto, cruzaría tierra
+        if (p[3] > 0 && p[3] / Z < Math.min(26, q.w / 5)) return false; // muy pegado a la costa
         var a = p[2] * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)); p.hw = (q.w * c + 16 * s) / 2; p.hh = (q.w * s + 16 * c) / 2;
-        if (p[3] && p[3] / Z < Math.hypot(p.hw, p.hh) * 0.6) return false;
+        if (p[3] > 0 && p[3] / Z < Math.hypot(p.hw, p.hh) * 0.8) return false;
         var x = (p[0] - vb.x) / Z, y = (p[1] - vb.y) / Z;
         if (x - p.hw < caja[0] || x + p.hw > caja[2] || y - p.hh < caja[1] || y + p.hh > caja[3]) return false;
         return !(ocupado || []).some(function (b) { return Math.abs(b[0] - x) < b[2] + p.hw && Math.abs(b[1] - y) < b[3] + p.hh; });

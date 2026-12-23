@@ -29,7 +29,7 @@
   function deTrabajo(n, w, h) { var c = aux[n] || (aux[n] = lienzo()); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } var x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); return x; }
   // E: { trazos: [{ d, orilla, capa (0 suelo, 1 calles, 2 encima), cl, fuera }], mascara, arriba }; v: { pw, ph, ax, ay, k, px, estilos }
   function pintar(E, v, x) {
-    var pw = v.pw, ph = v.ph, k = v.k, px = v.px, m = 12 * px, x1 = v.ax + pw / k + m, y1 = v.ay + ph / k + m, x0 = v.ax - m, y0 = v.ay - m;
+    var pw = v.pw, ph = v.ph, k = v.k, px = v.px, pl = v.pxLuz || px, m = 12 * px, x1 = v.ax + pw / k + m, y1 = v.ay + ph / k + m, x0 = v.ax - m, y0 = v.ay - m;
     var alPlano = function (c, e) { c.setTransform(k * e, 0, 0, k * e, -v.ax * k * e, -v.ay * k * e); };
     var vistos = [[], [], []];
     E.trazos.forEach(function (t) {
@@ -47,7 +47,7 @@
     vistos[0].concat(vistos[2]).forEach(function (t) {
       var s = v.estilos[t.cl], cs = capasLuz(s); if (!cs.length) return;
       luz.save(); if (s.dentro) luz.clip(t.p, 'evenodd'); luz.lineCap = 'butt'; luz.lineJoin = s.dentro ? 'round' : 'bevel'; // sin puntas redondas: son miles de calles y no se nota
-      cs.forEach(function (c) { luz.lineWidth = c[0] * px; luz.strokeStyle = 'rgba(' + c[1] + ',' + c[2] + ',' + c[3] + ',' + c[4] + ')'; luz.stroke(t.o || t.p); });
+      cs.forEach(function (c) { luz.lineWidth = c[0] * pl; luz.strokeStyle = 'rgba(' + c[1] + ',' + c[2] + ',' + c[3] + ',' + c[4] + ')'; luz.stroke(t.o || t.p); });
       luz.restore();
     });
     var poner = function (c) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.drawImage(c, 0, 0, pw, ph); x.restore(); };
@@ -74,6 +74,15 @@
     vistos[2].forEach(function (t) { trazar(x, t); });
     if (E.arriba) poner(aux.luz);
     x.globalAlpha = 1;
+    // los bordes se desvanecen: a mitad de un gesto largo, lo detallado se funde con la vista de lejos en vez de cortarse
+    if (v.borde) {
+      x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-out';
+      [[0, 0, 1, 0], [pw, 0, -1, 0], [0, 0, 0, 1], [0, ph, 0, -1]].forEach(function (g) {
+        var bw = pw * v.borde, bh = ph * v.borde, d = x.createLinearGradient(g[0], g[1], g[0] + g[2] * bw, g[1] + g[3] * bh); d.addColorStop(0, '#000'); d.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = d; if (g[2]) x.fillRect(g[2] > 0 ? 0 : pw - bw, 0, bw, ph); else x.fillRect(0, g[3] > 0 ? 0 : ph - bh, pw, bh);
+      });
+      x.restore();
+    }
   }
   if (!enHilo) { window.OCPintor = { pintar: pintar }; return; }
   var escenas = {}, salida = new OffscreenCanvas(1, 1);

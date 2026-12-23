@@ -4,8 +4,8 @@
 
 - **Qué se ve ahora:** mar y ríos en azul noche con una claridad fina junto a la costa; avenidas en dorado cálido con halo; templos encendidos; calles menores más suaves y más finas al alejar; nombres del mar y de los ríos en cursiva. Vale para el plano de sedes y para el de los recorridos.
 - **Dónde está:** lo usan `plano.js` y `calle.js`. Los colores y halos se declaran en CSS con `--luz`, no en el código.
-- **El fondo se pinta en otro hilo** (`site/assets/plano-pintor.js`, un Worker con OffscreenCanvas; `OCPlanoLuz.Fondo` en `site.js` lo encarga y coloca). Pablo: «sin olvidar la velocidad y eficiencia, sin cuelgues ni ralentizaciones». Antes, al parar de ampliar o arrastrar, la página se detenía mientras se pintaban miles de calles (0,6-0,9 s en un móvil lento simulado, también en la web ya publicada); ahora, menos de 0,16 s. Mientras llega lo nuevo se ve la ciudad entera pintada antes con menos detalle.
-- **Sin Worker, OffscreenCanvas o si el hilo falla o no contesta en 7 s,** se pinta en la página con el mismo archivo.
+- **El fondo se pinta en otro hilo** (`site/assets/plano-pintor.js`, un Worker con OffscreenCanvas; `OCPlanoLuz.Fondo` en `site.js` lo encarga y coloca). Pablo: «sin olvidar la velocidad y eficiencia, sin cuelgues ni ralentizaciones». Antes, al parar de ampliar o arrastrar, la página se detenía mientras se pintaban miles de calles (0,6-0,9 s en un móvil lento simulado, también en la web ya publicada); ahora, entre 0,06 y 0,16 s (mediana de tres). Mientras llega lo nuevo se ve la ciudad entera pintada antes con menos detalle.
+- **Sin Worker, OffscreenCanvas o si el hilo falla o deja de contestar 7 s,** se pinta en la página con el mismo archivo.
 - **Portada:** las colgaduras y la vela compilan sus efectos sin esperar, y las colgaduras suben una textura por fotograma.
 - **Nombres del agua:** `tools/itinerarios/nombres-agua.py` los escribe en `areas.nombres`. Solo salen si caben dentro del agua y no pisan otra etiqueta. Jaén no tiene.
 - **Encuadre de 13 fotos pequeñas de titulares:** `site/data/encuadres-titulares.json`; solo afecta a la ficha, no al resto de usos de la foto.

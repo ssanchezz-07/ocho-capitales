@@ -4,7 +4,7 @@
   python3 tools/itinerarios/nombres-agua.py
 
 Cada nombre lleva varios sitios posibles, del más céntrico al más lejano: [x, y, ángulo, hueco]. En el mar, «hueco» son los metros
-libres hasta la costa; en un río, 0 (el rótulo va a lo largo del cauce). plano.js y calle.js usan el primero que cabe en la vista.
+libres hasta la costa; en un río (el rótulo va a lo largo del cauce), en negativo, los metros de cauce casi recto que hay ahí. plano.js y calle.js usan el primero que cabe en la vista.
 Los ríos se reconocen por un punto de su cauce, a mano: OpenStreetMap no trae su nombre en los contornos que usamos.
 """
 import json, math, pathlib
@@ -76,7 +76,12 @@ for f in sorted(RAIZ.glob('*.json')):
                 continue  # una curva: el nombre se saldría del cauce
             ang = math.degrees(math.atan2(y2 - y1, x2 - x1)); ang = ang - 180 if ang > 90 else ang + 180 if ang <= -90 else ang
             if math.hypot(x, y) < 4500:
-                ps.append([int(x), int(y), round(ang), 0])
+                ux, uy, r = math.cos(math.radians(round(ang))), math.sin(math.radians(round(ang))), 200
+                while r < 2500 and s - r > 0 and s + r < largo[-1]:  # hasta dónde sigue recto a los dos lados
+                    if max(abs((q[0] - x) * uy - (q[1] - y) * ux) for q in (en(s - r), en(s + r))) > max(45, .1 * r):
+                        break
+                    r += 40
+                ps.append([int(x), int(y), round(ang), -2 * (r - 40)])
         nombres.append([n, separa(sorted(ps, key=lambda p: math.hypot(p[0], p[1])), 240, 30)])
     A.pop('nombres', None)
     if nombres:
