@@ -6,10 +6,10 @@
     "amor-malaga|paso": { "metros": 80, "veces": 2, "motivo": "Sube por Fernando el Católico hasta Ladrón de Guevara y baja por la misma calle; la casa hermandad está en ese tramo." },
     "esperanza-malaga|paso": { "metros": 65, "motivo": "El itinerario pasa por la glorieta de Lola Carrera antes de tomar Hilera hacia el puente." },
     "fusionadas-malaga|paso": { "metros": 150, "motivo": "Baja al pasillo de Santa Isabel y sube por Cisneros, la misma calle que une la casa hermandad con el pasillo." },
-    "vera-cruz-y-oracion-huelva|palio": { "metros": 190, "motivo": "Sube por Concepción hasta José Nogales, donde empieza la carrera oficial, y vuelve por Concepción, que es parte de ella." },
-    "la-sagrada-cena-huelva|palio": { "metros": 90, "motivo": "Baja por un lado de la avenida hasta el paso y sube por el otro hasta la calle G." },
     "la-piedad-cordoba|paso": { "metros": 80, "motivo": "Rodea la glorieta de la Cruz Roja: entra por un lado y sale por el otro." },
     "el-rico-malaga|paso": { "metros": 65, "motivo": "Baja por Molina Lario a la plaza del Obispo, donde es la Liberación, y vuelve por Molina Lario: el itinerario oficial la repite." },
-    "luz-y-mar-malaga|paso": { "metros": 105, "motivo": "El itinerario va por la avenida Europa hasta Calerito y vuelve a la avenida Europa." }
+    "luz-y-mar-malaga|paso": { "metros": 105, "motivo": "El itinerario va por la avenida Europa hasta Calerito y vuelve a la avenida Europa." },
+    "nuestra-senora-del-prado-huelva|paso": { "metros": 60, "motivo": "Sale por Costa Rica hasta la plaza de Fuentepiña y vuelve por Costa Rica para bajar por Sainete: el itinerario oficial la repite." },
+    "nuestra-senora-del-prado-huelva|cruz de guía": { "metros": 60, "motivo": "Sale por Costa Rica hasta la plaza de Fuentepiña y vuelve por Costa Rica para bajar por Sainete: el itinerario oficial la repite." }
   }
 }

@@ -32,6 +32,7 @@ paso "Datos: origen de portal";   node tools/comprobar-origen.mjs;              
 paso "Cuadre de hermandades";   node tools/comprobar-cuadre-hermandades.mjs;     fin $? "cuadre de hermandades"
 paso "Fuentes de los textos";    node tools/comprobar-fuentes-textos.mjs;          fin $? "fuentes de los textos"
 paso "Trazados de los recorridos"; node tools/itinerarios/revisar-trazados.mjs;   fin $? "trazados de los recorridos"
+paso "Filtro de las noticias";     node tools/probar-filtro-noticias.mjs;            fin $? "filtro de las noticias"
 paso "Enlaces internos";          node tools/comprobar-enlaces.mjs "$DIST" "$BASE"; fin $? "enlaces internos"
 paso "Fuentes de las fichas";   node tools/comprobar-fuentes-fichas.mjs "$DIST" "$BASE"; fin $? "fuentes de las fichas"
 paso "Límites de Cloudflare";     node site/despliegue.mjs "$DIST";                 fin $? "límites de archivos"

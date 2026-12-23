@@ -41541,13 +41541,18 @@
    "ciudad": "jaen",
    "dia": "Lunes Santo",
    "fuente": "Programa «Nazareno» de Canal Sur Radio, Semana Santa de Jaén 2026",
+   "fuentes": {
+    "cruz de guía": {
+     "fuente": "Guía de actos, cultos e itinerarios 2026 de la Agrupación de Cofradías y el Ayuntamiento de Jaén, https://www.aytojaen.es/portal/RecursosWeb/DOCUMENTOS/1/0_35179_1.pdf"
+    }
+   },
    "pdf": "JAEN 26.pdf",
    "tramos": {
     "cruz de guía": [
      {
       "fila": "17:30",
       "lugar": "SALIDA",
-      "hora": "17:20"
+      "hora": "17:30"
      },
      {
       "fila": "18:00",
