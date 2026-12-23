@@ -251,19 +251,24 @@
   .oc-vela .oc-hero2-count strong { font-size: 50px; }
   .oc-vela .oc-vela-btn { margin-top: 10px; }
 }
-/* Portada → «Próxima Semana Santa» (Pablo, 23-dic: «debe tener una transición de zoom impresionante»): un solo plano de cámara, con View
-   Transitions. Al tocar el enlace, la cámara cae desde la órbita hasta rozar las luces de Andalucía (--v-pico) y se abre sobre las ocho
-   capitales, ya más cerca que en la portada (--v-zoom); al volver, lo mismo hacia atrás. Las capturas de las dos páginas van encajadas todo
-   el viaje (mismo punto, --v-x y --v-y desde abajo, misma curva; una lleva la escala de la cámara y la otra la misma entre --v-zoom), y el
-   relevo es en lo más bajo, donde las dos llenan la escena. Solo cambian transform y opacidad.
-   --v-zoom: lo más cerca que se puede sin que ninguna de las ocho se salga (en el móvil, de Huelva a Almería ya llenan el ancho) */
-:root { --v-zoom: 1.55; --v-pico: 3.6; --v-f: max(100vw, calc(clamp(560px, 100vh, 920px) * 1.7742)); --v-x: clamp(100vw - var(--v-f) * .335, 66vw, var(--v-f) * .665); --v-y: calc(var(--v-f) / 1.7742 * .19); }
-@media (max-aspect-ratio: 3/4) { :root { --v-zoom: 1.14; --v-x: 52%; --v-y: calc(100vw / .55 * .235); } }
-/* la foto mide lo mismo que en la portada, aunque aquí la escena sea más baja: si no, en el relevo las luces se verían dobles */
-.oc-vela[data-vela="proxima"] .oc-vela-foto { --fw: max(100vw, calc((var(--vh) + var(--migas)) * var(--r))); transform: scale(var(--v-zoom)); transform-origin: calc(var(--cx) * 100%) 81%; }
-@media (max-aspect-ratio: 3/4) { .oc-vela[data-vela="proxima"] .oc-vela-foto { transform-origin: 52% 76.5%; } }
+/* Portada → «Próxima Semana Santa» (Pablo, 23-dic: «debe tener una transición de zoom impresionante»). La bajada de la órbita a las velas la hace
+   assets/vela.js en la portada y acaba en la misma foto con la que empieza esta página, en el mismo sitio; aquí solo queda el relevo de una
+   página a otra y acomodar los textos (.oc-vuela). Sin ese vuelo (sin WebGL, o aún sin preparar), un acercamiento con las dos fotos.
+   La foto mide lo mismo en las dos páginas, aunque en esta la escena sea más baja */
+.oc-vela[data-vela="proxima"] .oc-vela-foto { --fw: max(100vw, calc((var(--vh) + var(--migas)) * var(--r))); transform-origin: 50% 60%; }
+/* sobre las velas, los textos necesitan más sombra que sobre el mar de noche */
+@media (min-aspect-ratio: 3/4) { .oc-vela:is([data-vela="proxima"], .is-baja, .is-abajo) .oc-vela-velo { background: linear-gradient(90deg, rgb(8 5 18 / .84), rgb(8 5 18 / .7) 26%, rgb(8 5 18 / 0) 58%); } }
+@media (max-aspect-ratio: 3/4) and (max-height: 640px) { .oc-vela:is([data-vela="proxima"], .is-baja, .is-abajo) .oc-vela-velo { background: linear-gradient(180deg, rgb(8 5 18 / .74), rgb(8 5 18 / .7) 52%, rgb(8 5 18 / 0) 78%); } }
 @media (min-width: 960px) { .oc-vela[data-vela="proxima"] .oc-vela-foto { --fw: max(100vw, calc(clamp(560px, 100vh, 920px) * var(--r))); } }
+.oc-vela-llegada { z-index: 1; opacity: 0; pointer-events: none; }
+.oc-vela.is-baja .oc-vela-vuelo { opacity: 1; visibility: visible; transition: none; }
+.oc-vela-js .oc-vela.is-baja .oc-vela-foto .oc-vela-luz { animation: none; opacity: 0; }
+.oc-vela-js [data-vela="portada"].is-baja :is(.oc-vela-frase, .oc-vela-cab > .oc-vela-btn) { opacity: 0 !important; transition: opacity .22s ease-out; }
 @media (prefers-reduced-motion: no-preference) {
+  /* entre las velas, la cámara sigue avanzando un poco y el resplandor respira */
+  .oc-vela-js [data-vela="proxima"] .oc-vela-foto { animation: oc-v-avanza 14s cubic-bezier(.3, 0, .3, 1) .4s both paused; }
+  .oc-vela-js [data-vela="proxima"] .oc-vela-foto::after { content: ""; position: absolute; inset: 20% 0 0; background: radial-gradient(60% 40% at 50% 52%, rgb(255 176 88 / .34), rgb(255 150 60 / 0)); opacity: .3; animation: oc-v-respira 4.6s ease-in-out infinite alternate paused; }
+  .oc-vela-js [data-vela="proxima"].is-viva .oc-vela-foto, .oc-vela-js [data-vela="proxima"].is-viva .oc-vela-foto::after { animation-play-state: running; }
   .oc-vela-escena { view-transition-name: vela-escena; }
   .oc-vela-frase { view-transition-name: vela-frase; }
   .oc-vela .oc-kicker { view-transition-name: vela-kicker; }
@@ -271,31 +276,29 @@
   .oc-vela .oc-hero2-count { view-transition-name: vela-cuenta; }
   .oc-vela-btn { view-transition-name: vela-btn; }
   ::view-transition-group(vela-escena), ::view-transition-group(vela-frase), ::view-transition-group(vela-kicker), ::view-transition-group(vela-titulo),
-  ::view-transition-group(vela-cuenta), ::view-transition-group(vela-btn) { animation-duration: 1.5s; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  ::view-transition-group(vela-cuenta), ::view-transition-group(vela-btn) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
   ::view-transition-group(vela-escena) { overflow: clip; }
-  /* apoyadas abajo, como la foto en su escena (las dos escenas no miden lo mismo de alto) */
-  ::view-transition-old(vela-escena), ::view-transition-new(vela-escena) { top: auto; bottom: 0; mix-blend-mode: normal; transform-origin: var(--v-x) calc(100% - var(--v-y)); }
-  html:has([data-vela="proxima"])::view-transition-old(vela-escena) { animation: 1.5s both oc-v-cae; }
-  html:has([data-vela="proxima"])::view-transition-new(vela-escena) { animation: 1.5s both oc-v-llega, .24s linear .6s both oc-v-asoma; }
-  html:has([data-vela="portada"])::view-transition-old(vela-escena) { animation: 1.5s both oc-v-deja; }
-  html:has([data-vela="portada"])::view-transition-new(vela-escena) { animation: 1.5s both oc-v-sube, .24s linear .6s both oc-v-asoma; }
-  /* si solo está en una de las dos páginas (se llega desde el menú), sin vuelo */
+  /* apoyadas abajo, como la foto en su escena (las dos escenas no miden lo mismo de alto). La de antes no se va: la nueva aparece encima */
+  ::view-transition-old(vela-escena), ::view-transition-new(vela-escena) { top: auto; bottom: 0; mix-blend-mode: normal; transform-origin: 50% 62%; }
+  html:has([data-vela])::view-transition-old(vela-escena) { animation: .6s linear both oc-v-queda; }
+  html:has([data-vela])::view-transition-new(vela-escena) { animation: .3s linear both oc-v-asoma; }
+  html:not(.oc-vuela):has([data-vela="proxima"])::view-transition-old(vela-escena) { animation: .7s cubic-bezier(.5, 0, .3, 1) both oc-v-cae; }
+  html:not(.oc-vuela):has([data-vela="proxima"])::view-transition-new(vela-escena) { animation: .4s linear .22s both oc-v-asoma; }
+  html:not(.oc-vuela):has([data-vela="portada"])::view-transition-new(vela-escena) { animation: .4s linear both oc-v-asoma, .9s cubic-bezier(.2, .7, .2, 1) both oc-v-sube; }
+  /* si solo está en una de las dos páginas (se llega desde el menú), sin acercamiento */
   html:has([data-vela])::view-transition-new(vela-escena):only-child { animation: 360ms var(--ease-out, ease-out) both oc-v-asoma; }
   html:has([data-vela])::view-transition-old(vela-escena):only-child { animation: 140ms linear both oc-vt-out; }
-  /* los textos comunes acompañan el viaje; la frase y el botón cambian sin verse dos a la vez */
-  ::view-transition-image-pair(vela-titulo), ::view-transition-image-pair(vela-cuenta) { transform-origin: 0 100%; animation: 1.5s ease-in-out both oc-v-pulso; }
-  ::view-transition-old(vela-frase), ::view-transition-old(vela-btn) { height: 100%; animation: .22s ease-in both oc-v-pasa; }
-  ::view-transition-new(vela-frase), ::view-transition-new(vela-btn) { height: 100%; animation: .5s cubic-bezier(.2, .8, .3, 1) .95s both oc-v-entra; }
+  /* la frase y el botón cambian sin verse dos a la vez */
+  ::view-transition-old(vela-frase), ::view-transition-old(vela-btn) { height: 100%; animation: .16s ease-in both oc-vt-out; }
+  ::view-transition-new(vela-frase), ::view-transition-new(vela-btn) { height: 100%; animation: .45s cubic-bezier(.2, .8, .3, 1) .22s both oc-v-entra; }
 }
-/* la cámara: baja, roza (48 %) y se abre. Las cuatro son el mismo viaje visto desde cada captura */
-@keyframes oc-v-cae { 0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .4, 1); } 48% { transform: scale(var(--v-pico)) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, .15, 1); } 100% { transform: scale(var(--v-zoom)); } }
-@keyframes oc-v-llega { 0% { transform: scale(calc(1 / var(--v-zoom))); animation-timing-function: cubic-bezier(.6, 0, .4, 1); } 48% { transform: scale(calc(var(--v-pico) / var(--v-zoom))) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, .15, 1); } 100% { transform: none; } }
-@keyframes oc-v-deja { 0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .4, 1); } 48% { transform: scale(calc(var(--v-pico) / var(--v-zoom))) rotate(5deg); animation-timing-function: cubic-bezier(.6, 0, .15, 1); } 100% { transform: scale(calc(1 / var(--v-zoom))); } }
-@keyframes oc-v-sube { 0% { transform: scale(var(--v-zoom)); animation-timing-function: cubic-bezier(.6, 0, .4, 1); } 48% { transform: scale(var(--v-pico)) rotate(5deg); animation-timing-function: cubic-bezier(.6, 0, .15, 1); } 100% { transform: none; } }
+@keyframes oc-v-queda { to { opacity: 1; } }
+@keyframes oc-v-cae { to { transform: scale(3.4); } }
+@keyframes oc-v-sube { from { transform: scale(2.2); } }
 @keyframes oc-v-asoma { from { opacity: 0; } }
-@keyframes oc-v-pulso { 48% { transform: scale(1.12); } }
-@keyframes oc-v-pasa { to { opacity: 0; transform: scale(1.12); } }
-@keyframes oc-v-entra { from { opacity: 0; transform: scale(.9); } }
+@keyframes oc-v-entra { from { opacity: 0; transform: translateY(10px); } }
+@keyframes oc-v-avanza { to { transform: scale(1.05); } }
+@keyframes oc-v-respira { to { opacity: 1; } }
 
 /* volver a ver la llegada desde el globo: un globo pequeño en la esquina del mapa */
 .oc-colg-otra { position: absolute; z-index: 4; left: 4px; top: 4px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #e7c877; opacity: .75; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .2s ease, transform .16s cubic-bezier(.2, .8, .2, 1); }

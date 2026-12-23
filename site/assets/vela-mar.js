@@ -8,6 +8,7 @@
     m: { O: [-13.0526, -577.8752, 425.4646], F: [.001812, .962973, -.269591], U: [-.001365, .269593, .962973], D: [.999997, -.001377, .001803], T: .753554 },
     pc: { O: [-268.387, -550.3469, 422.4621], F: [.102576, .930036, -.35286], U: [.005332, .354212, .93515], D: [.994711, -.097805, .031374], T: .509525 }
   };
+  var LLEGA = { lejos: 28, alza: .17, m: [.5, .67], pc: [.66, .71] };
   // GIRO: lo que gira la cámara alrededor de la vela mientras sube (radianes); acaba en cero, de L0 a L1 (logaritmo de los km a la vela)
   var GIRO = { m: 1.05, pc: 1.05 }, L0 = Math.log(9), L1 = Math.log(420), PASOS = 9, giro = function (l) { var x = Math.min(1, Math.max(0, (Math.log(l) - L0) / (L1 - L0))); return 1 - x * x * (3 - 2 * x); };
   var CAB = '#version 300 es\nprecision highp float;uniform vec3 O,F,U,D;uniform vec4 v,w;uniform float k,s;const float R=6371.;' +
@@ -15,7 +16,7 @@
     'float az(float n){return fract(sin(n*12.9898)*43758.5453);}' +
     // el parpadeo de cada llama: dos senos que no casan, a destiempo de las demás
     'float late(float a,float b){return .5*sin(s*(5.1+a*2.3)+b*40.)+.3*sin(s*(11.3+b*3.)+a*70.)+.2*sin(s*23.+a*90.);}' +
-    'uniform float lz,z0;uniform vec4 ru;float claro(vec2 p){float n=length(p),h=ru.x+ru.y*(1.-smoothstep(ru.z,ru.w,log(max(n,1.))));vec2 q=vec2(cos(h),sin(h));float t=dot(p,q),d=abs(p.x*q.y-p.y*q.x);return max(1.-smoothstep(4.4,5.2,length(p)),step(0.,t)*step(t,42.)*(1.-smoothstep(1.9,2.5,d)));}' +   // el claro alrededor de la que se enciende y el pasillo por el que retrocede la cámara: esas velas aparecen después
+    'uniform float lz,z0,lleno;uniform vec4 ru;float claro(vec2 p){float n=length(p),h=ru.x+ru.y*(1.-smoothstep(ru.z,ru.w,log(max(n,1.))));vec2 q=vec2(cos(h),sin(h));float t=dot(p,q),d=abs(p.x*q.y-p.y*q.x);return max(1.-smoothstep(4.4,5.2,length(p)),step(0.,t)*step(t,42.)*(1.-smoothstep(1.9,2.5,d)));}' +   // el claro alrededor de la que se enciende y el pasillo por el que retrocede la cámara: esas velas aparecen después
     // la luz pasa de vela en vela: on, hasta dónde ha llegado (km). frente: cuánto hace que pasó por aquí; no avanza igual por todas partes.
     // luce: cuánto está encendida. llamarada: el golpe de luz al prender
     'uniform float on;float frente(vec2 p){float o=.6*sin(p.x*.023+1.7*sin(p.y*.017))+.4*sin(p.y*.041-p.x*.019+1.3),c=.6*sin(p.x*.31+p.y*.17)+.4*sin(p.y*.43-p.x*.13+2.);return on-length(p)*(1.+.13*o+.08*c*exp(-length(p)/60.));}' +
@@ -36,7 +37,7 @@
   // cada vela, con su llama, en un solo rectángulo de pie que mira a la cámara; así la de delante tapa a la de detrás
   var VELA_V = CAB + 'in vec2 e;in vec2 p;in vec2 l;out vec2 u,f;out float ap,fr;flat out vec3 t;flat out float nit;flat out vec2 enc;void main(){float a=l.y,b=az(a*7.+p.x*.013+p.y*.0071),yo=step(dot(p,p),.5);vec3 P=pie(p);float fx=frente(P.xy)-(b-.5)*(.10*on+1.2),lu=max(luce(fx),yo),ll=llamarada(fx)*(1.-yo),me=mengua(),z=dot(P-O,F),g=me*A*mix(.86+.30*b,1.,yo),H=ALTO*mix(.60+.38*a,1.,yo);'.replace(/\bA\*/g, A + '*').replace(/ALTO\*/g, ALTO + '.*') +
     'vec2 lado=normalize(vec2(O.y-P.y,P.x-O.x))*-1.;float y=mix(-H,2.3,e.y),x=e.x*.70;' +
-    'float px=g*v.z/max(z,.01);ap=smoothstep(.55,1.6,px)*smoothstep(1.2,4.2,z)*(1.-smoothstep(.45,.75,k))*mix(1.,smoothstep(46.,95.,lz),claro(P.xy)*(1.-yo));P+=normalize(P+vec3(0.,0.,R))*(H*1.5*me+y*g);P.xy+=lado*x*g;gl_Position=ap>0.?pon(P):vec4(2.,2.,2.,1.);' +
+    'float px=g*v.z/max(z,.01);ap=smoothstep(.55,1.6,px)*smoothstep(1.2,4.2,z)*(1.-smoothstep(.45,.75,k))*mix(1.,max(lleno,smoothstep(46.,95.,lz)),claro(P.xy)*(1.-yo));P+=normalize(P+vec3(0.,0.,R))*(H*1.5*me+y*g);P.xy+=lado*x*g;gl_Position=ap>0.?pon(P):vec4(2.,2.,2.,1.);' +
     'u=vec2(x*240.+143.4,49.8-y*240.)/vec2(286.,1780.);enc=vec2(lu,ll+(1.-yo)*(1.-lu)*exp(min(fx,0.)/(.10*on+1.5))*.45);float n=late(a,b),q=(.25+.75*lu+.75*ll)*mix(1.05+.55*b,.84+1.0*smoothstep(z0*2.4,z0*5.,z),yo)*(1.+.06*n*(1.-yo));f=vec2(x*(a>.5?1.:-1.),y+.03)/q;f.x+=n*.07*f.y*(1.-yo*(1.-smoothstep(z0*2.4,z0*4.,z)));f=vec2(.5+f.x*430./240.,(500.-f.y*430.)/560.);' +
     'fr=-y/H;nit=clamp(log2(lz*.62/max(z,.1))*1.7,0.,5.);t=mix(vec3(1.24,1.13,.96),vec3(.98,.88+.05*a,.74+.12*a),1.-yo)*(.92+.05*n);}';
   var VELA_F = '#version 300 es\nprecision highp float;uniform sampler2D m,m2;in vec2 u,f;in float ap,fr;flat in vec3 t;flat in float nit;flat in vec2 enc;out vec4 o;void main(){vec4 c=texture(m,u,nit);if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)c=vec4(0.);' +
@@ -45,11 +46,11 @@
   // el resplandor de cada llama; de lejos es lo único que queda: un punto de luz, que al final coincide con el de la vista desde la órbita
   var LUZ_V = CAB + 'in vec2 e;in vec2 p;in vec2 l;out vec2 u;out vec3 c;void main(){float a=l.y,b=az(a*7.+p.x*.013+p.y*.0071),yo=step(dot(p,p),.5);vec3 P=pie(p);float H=' + ALTO + '.*mix(.60+.38*a,1.,yo),n=late(a,b),fx=frente(P.xy)-(b-.5)*(.10*on+1.2),lu=max(luce(fx),yo),ll=llamarada(fx)*(1.-yo);P+=normalize(P+vec3(0.,0.,R))*(H*1.5+.75)*mengua();' +
     'vec4 g=pon(P);float z=g.w,r=3.6*(1.+.8*ll+1.9*yo*smoothstep(z0*2.2,z0*4.,z)*(1.-smoothstep(90.,260.,z)))*v.z/max(z,.01),mi=w.z*3.2,q=max(r,mi);q=min(q,w.y*1.3);gl_Position=z>1.&&dot(P-O,P+vec3(0.,0.,R))<0.?g+vec4(e*q/w.xy*z,-min(z*.25,2.),0.):vec4(2.,2.,2.,1.);u=e;' +
-    'float f=mix(.95,.20,smoothstep(mi*.8,mi*7.,r))*smoothstep(1.2,5.,z),luz=mix(1.,l.x,smoothstep(.12,.55,k))*(1.-smoothstep(.62,.97,k));f*=min(1.,pow(r/mi,1.5)+.05*k)*luz*(1.+.16*n)*mix(1.,smoothstep(46.,95.,lz),claro(P.xy)*(1.-yo))*mix(1.,.55,smoothstep(20.,120.,z)*(1.-smoothstep(.05,.25,k)));' +
+    'float f=mix(.95,.20,smoothstep(mi*.8,mi*7.,r))*smoothstep(1.2,5.,z),luz=mix(1.,l.x,smoothstep(.12,.55,k))*(1.-smoothstep(.62,.97,k));f*=min(1.,pow(r/mi,1.5)+.05*k)*luz*(1.+.16*n)*mix(1.,max(lleno,smoothstep(46.,95.,lz)),claro(P.xy)*(1.-yo))*mix(1.,.55,smoothstep(20.,120.,z)*(1.-smoothstep(.05,.25,k)));' +
     'f*=lu*(1.+mix(1.2,2.8,smoothstep(8.,60.,z))*ll);f*=1.+1.6*yo*smoothstep(z0*2.2,z0*4.,z)*(1.-smoothstep(90.,260.,z));c=mix(mix(vec3(1.,.50,.17),vec3(1.,.70,.36),b),vec3(1.,.84,.58),smoothstep(.25,.7,k))*f;}';
   var LUZ_F = '#version 300 es\nprecision highp float;in vec2 u;in vec3 c;out vec4 o;void main(){float r=dot(u,u);if(r>1.)discard;float k=1.-r;o=vec4(c*(exp(-r*26.)*.62+exp(-r*5.)*.26*k+.07*k*k),0.);}';
   // y el que deja en el suelo, a su alrededor
-  var CHARCO_V = CAB + 'in vec2 e;in vec2 p;in vec2 l;out vec2 u;out float a;void main(){vec3 P=pie(p);P.xy+=e*7.;float z=dot(P-O,F);a=(1.-smoothstep(.04,.30,k))*mix(1.,smoothstep(46.,95.,lz),claro(p*.05)*step(.5,dot(p,p)))*smoothstep(.8,3.,7.*v.z/max(z,.01)/w.z)*.045*(1.+.1*late(l.y,l.y))*max(luce(frente(p*.05)),step(dot(p,p),.5))*(1.+1.2*llamarada(frente(p*.05)));gl_Position=a>.001?pon(P):vec4(2.,2.,2.,1.);u=e;}';
+  var CHARCO_V = CAB + 'in vec2 e;in vec2 p;in vec2 l;out vec2 u;out float a;void main(){vec3 P=pie(p);P.xy+=e*7.;float z=dot(P-O,F);a=(1.-smoothstep(.04,.30,k))*mix(1.,max(lleno,smoothstep(46.,95.,lz)),claro(p*.05)*step(.5,dot(p,p)))*smoothstep(.8,3.,7.*v.z/max(z,.01)/w.z)*.045*(1.+.1*late(l.y,l.y))*max(luce(frente(p*.05)),step(dot(p,p),.5))*(1.+1.2*llamarada(frente(p*.05)));gl_Position=a>.001?pon(P):vec4(2.,2.,2.,1.);u=e;}';
   var CHARCO_F = '#version 300 es\nprecision highp float;in vec2 u;in float a;out vec4 o;void main(){float r=dot(u,u);if(r>1.)discard;o=vec4(vec3(.95,.44,.15)*a*exp(-r*3.5)*(1.-r),0.);}';
 
   // ims: { cirio, llama, m, pc } ya pedidas; bin: dónde va cada vela
@@ -94,6 +95,12 @@
     // v: qué cámara; q: { lejos: distancia en km a la vela, cerca: la del principio, k: de 0 a la vista final (1), luz: hasta dónde ha llegado (km), gira: lo que lleva girado hacia ella, alza: ángulo sobre el horizonte (radianes) desde el que se mira, x, y, ancho: dónde se quiere la vela en la pantalla,
     // en px }; r: dónde queda la vista final. Devuelve dónde ha quedado la vela
     S.fin = function (v) { var c = CAM[v], h = [c.O[0], c.O[1], c.O[2] - ALTO * A]; return { lejos: Math.hypot(h[0], h[1], h[2]), alza: Math.asin(h[2] / Math.hypot(h[0], h[1], h[2])) }; };
+    // de la órbita (e = 0) a entre las velas, ya todas encendidas (e = 1). De esa llegada salen llegada-m.webp y llegada-pc.webp (tools/generar-llegada.mjs):
+    // si se toca LLEGA hay que volver a hacerlas
+    S.baja = function (v, e, r, dpr, seg) {
+      var n = S.fin(v), l = n.lejos * Math.pow(LLEGA.lejos / n.lejos, e), s = S.sitio(v, r), p = 1 - e, g = function (a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, m = g(0, .85, e), a = n.alza * l / (l + 130) * (n.lejos + 130) / n.lejos;
+      return S.pinta(v, { lejos: l, cerca: 3, lleno: 1, luz: 6e4, alza: a + (LLEGA.alza - a) * g(.5, 1, e), x: s.x + (r.x + r.w * LLEGA[v][0] - s.x) * m, y: s.y + (r.y + r.h * LLEGA[v][1] - s.y) * m, k: e <= 0 ? 1 : Math.pow(Math.min(1, Math.max(0, (l - 40) / (n.lejos - 40))), 1.12), gira: g(.12, 1, p) }, r, dpr, seg);
+    };
     S.foco = function (v, r) { return r.h / 2 / CAM[v].T; };
     S.sitio = function (v, r) { var c = CAM[v], d = [-c.O[0], -c.O[1], ALTO * A - c.O[2]], p = function (a) { return a[0] * d[0] + a[1] * d[1] + a[2] * d[2]; }, z = p(c.F), f = r.h / 2 / c.T; return { x: r.x + r.w / 2 + p(c.D) / z * f, y: r.y + r.h / 2 - p(c.U) / z * f }; };
     S.pinta = function (v, q, r, dpr, seg) {
@@ -106,7 +113,7 @@
       var d = [-O[0], -O[1], al - O[2]], p = function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }, cy = r.y + r.h / 2, an = q.k >= 1 ? 0 : Math.atan2(p(d, U0), p(d, F0)) - Math.atan((cy - q.y) / f), cs = Math.cos(an), sn = Math.sin(an);
       var F = F0.map(function (x, i) { return x * cs + U0[i] * sn; }), Up = U0.map(function (x, i) { return x * cs - F0[i] * sn; }), z = p(d, F), cx = q.k >= 1 ? r.x + r.w / 2 : q.x - p(d, D0) / z * f, V = [cx * dpr, H - cy * dpr, f * dpr], h = Math.hypot(O[0], O[1], O[2] + R) - R;
       gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-      function usa(i) { var a = P[i]; gl.useProgram(a); gl.uniform3fv(U(a, 'O'), O); gl.uniform3fv(U(a, 'F'), F); gl.uniform3fv(U(a, 'U'), Up); gl.uniform3fv(U(a, 'D'), D0); gl.uniform4f(U(a, 'v'), V[0], V[1], V[2], 0); gl.uniform4f(U(a, 'w'), W / 2, H / 2, dpr, 0); gl.uniform1f(U(a, 'k'), q.k); gl.uniform1f(U(a, 's'), seg); gl.uniform1f(U(a, 'lz'), q.lejos); gl.uniform1f(U(a, 'z0'), q.cerca); gl.uniform4f(U(a, 'ru'), fin, GIRO[v], L0, L1); gl.uniform1f(U(a, 'on'), q.luz); return a; }
+      function usa(i) { var a = P[i]; gl.useProgram(a); gl.uniform3fv(U(a, 'O'), O); gl.uniform3fv(U(a, 'F'), F); gl.uniform3fv(U(a, 'U'), Up); gl.uniform3fv(U(a, 'D'), D0); gl.uniform4f(U(a, 'v'), V[0], V[1], V[2], 0); gl.uniform4f(U(a, 'w'), W / 2, H / 2, dpr, 0); gl.uniform1f(U(a, 'k'), q.k); gl.uniform1f(U(a, 's'), seg); gl.uniform1f(U(a, 'lz'), q.lejos); gl.uniform1f(U(a, 'z0'), q.cerca); gl.uniform1f(U(a, 'lleno'), q.lleno || 0); gl.uniform4f(U(a, 'ru'), fin, GIRO[v], L0, L1); gl.uniform1f(U(a, 'on'), q.luz); return a; }
       var a = usa(0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texs[3]); gl.uniform3fv(U(a, 'O1'), c.O); gl.uniform3fv(U(a, 'F1'), c.F); gl.uniform3fv(U(a, 'U1'), c.U); gl.uniform3fv(U(a, 'D1'), c.D); gl.uniform4f(U(a, 'v1'), c.T * r.w / r.h, c.T, 0, 0); gl.uniform1f(U(a, 'h'), h); gl.uniform1f(U(a, 'n'), (S.n = (S.n + 7) % 97));
       gl.bindVertexArray(vao[0]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); if (q.k < .3) { usa(1); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N); }

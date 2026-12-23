@@ -31,7 +31,7 @@
   }
 
   // ---------- frases: cada 3,6 s se va una y entra la siguiente ----------
-  var fi = -1, tic = 0, visible = false, acabada = !portada;
+  var adios = 0, vuelo = 0, fi = -1, tic = 0, visible = false, acabada = !portada;
   function pasaFrase() {
     if (!frase || !FR.length) return;
     frase.style.opacity = 0;
@@ -44,6 +44,7 @@
     if (si && acabada && !tic) { if (fi < 0) pasaFrase(); tic = setInterval(pasaFrase, 3600); }
     else if (!si && tic) { clearInterval(tic); tic = 0; }
     if (si && encendida && !acabada) arranca();
+    clearTimeout(adios); if (si) alista(); else if (portada && acabada && !vuelo) adios = setTimeout(suelta, 8000);
   }
   function vigila() {
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; if (visible) pide(); ritmo(); }, { rootMargin: '80px 0px' }).observe(esc);
@@ -57,7 +58,7 @@
   function pide() {
     if (!portada || luz) return;
     luz = carga(dato('luz')); llama = carga(dato('llama')); cirio = carga(dato('cirio')); foto.loading = 'eager'; fetch(dato('velas')).catch(function () {});
-    var s = document.createElement('script'); s.src = dato('mar'); s.onerror = function () { mar = { falla: true }; }; s.onload = function () { if (encendida) despega(); }; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = dato('mar'); s.onerror = function () { mar = { falla: true }; }; s.onload = function () { if (encendida) despega(); alista(); }; document.head.appendChild(s);
   }
   function despega() { if (!mar && window.ocMar) try { mar = window.ocMar(aire, { cirio: cirio, llama: llama, fin: foto }, dato('velas')); } catch (e) { mar = { falla: true }; } }
   var lista = function (i) { return i && i.complete && i.naturalWidth > 0; };
@@ -138,9 +139,55 @@
   }
   function termina() {
     acabada = true; textos(); velo.style.opacity = ''; sec.classList.add('is-final');
-    setTimeout(function () { if (mar && mar.suelta) mar.suelta(); [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); mar = null; }, 900); // ya retirados, se suelta su memoria
+    setTimeout(function () { if (!vuelo) recoge(); alista(); }, 900); // ya retirados, los lienzos sueltan su memoria; el mar de velas se queda preparado para la bajada
     ritmo();
   }
+  function recoge() { [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); }
+  // fuera de la vista se suelta también el mar de velas; un lienzo ya soltado no sirve para otro
+  function suelta() { if (!mar || vuelo) return; if (mar.suelta) mar.suelta(); mar = null; var n = aire.cloneNode(false); aire.replaceWith(n); aire = n; }
+
+  // ---------- la bajada a «Próxima Semana Santa» ----------
+  // Al tocar el enlace la cámara cae de la órbita hasta quedarse entre las velas, que es la foto de esa página: se cambia de página sin que se
+  // note. Al volver con «Atrás» sube otra vez. Si el mar de velas no está listo (o no hay WebGL), el enlace funciona como cualquiera.
+  var BAJA = 1700, llegada = null, enlace = portada && $('.oc-vela-btn'), caja = $('.oc-vela-llegada'), prep = 0;
+  function alista() {
+    if (!portada || !acabada || !visible || vuelo || prep || !enlace || !luz) return;
+    if (!llegada) { llegada = carga(dato('llegada-' + CUAL)); llegada.alt = ''; caja.appendChild(llegada); }
+    if (!window.ocMar) return; if (!mar) despega();
+    var libre = window.requestIdleCallback || function (f) { return setTimeout(f, 60); };
+    (function paso() { prep = libre(function () { prep = 0; if (visible && !vuelo && mar && mar.prepara && mar.prepara(CUAL)) paso(); }, { timeout: 400 }); })();
+  }
+  // e: de 0 (órbita) a 1 (entre las velas). Arranca suave, cae deprisa y se posa
+  function vuela(baja, fin) {
+    var t = 0, antes = 0, yo = ++vuelo, dura = baja ? BAJA : 1900;
+    aire.style.display = ''; mide(); lienzo.width = lienzo.height = 1; dprA = Math.min(dprA, 2);
+    (function cuadro(ahora) {
+      if (yo !== vuelo) return;
+      if (ahora) { var dt = antes ? ahora - antes : 0; antes = ahora; t += Math.min(dt, 50); if (dt > 40 && ++lentos > 3 && brio > .4) { lentos = 0; brio *= .7; mide(); lienzo.width = lienzo.height = 1; } }
+      var u = cl(t / dura), e = 1 - Math.pow(1 - Math.pow(u, 1.8), 2.4);
+      if (!baja) e = 1 - (u * u * u * (u * (u * 6 - 15) + 10));
+      if (mar.falla) { fin(); return; }
+      mar.baja(CUAL, e, F, dprA, 10 + (baja ? t - dura : t) / 1000);
+      caja.style.opacity = baja ? ss(dura - 260, dura - 40, t) : 1 - ss(0, 260, t);
+      if (!t) sec.classList.add('is-baja');
+      if (u >= 1) fin(); else requestAnimationFrame(cuadro);
+    })(0);
+  }
+  function posada() { vuelo++; vuelo = 0; sec.classList.remove('is-baja', 'is-abajo'); raiz.classList.remove('oc-vuela'); caja.style.opacity = 0; lentos = 0; if (portada) recoge(); ritmo(); }
+  function sube() { if (mar && mar.listo && !mar.falla && visible) vuela(false, posada); else posada(); }
+  if (enlace) {
+    var ir = function () { sec.classList.add('is-abajo'); raiz.classList.add('oc-vuela'); try { sessionStorage.setItem('oc-vuela', '1'); } catch (e) {} vuelta = setTimeout(sube, 9000); location.href = enlace.href; }, vuelta = 0;
+    enlace.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if (vuelo) { if (!sec.classList.contains('is-abajo')) { ev.preventDefault(); caja.style.opacity = 1; vuelo++; ir(); } return; } // otro toque: directo
+      if (!acabada || !mar || !mar.listo || mar.falla || !visible) return;
+      ev.preventDefault(); fetch(enlace.href).catch(function () {}); // la página se va pidiendo mientras se baja
+      try { vuela(true, ir); } catch (e) { vuelo = 0; location.href = enlace.href; }
+    });
+    addEventListener('pagehide', function () { clearTimeout(vuelta); });
+    addEventListener('pageshow', function (ev) { if (ev.persisted && sec.classList.contains('is-abajo')) { sec.classList.remove('is-abajo'); vuelo++; try { sessionStorage.removeItem('oc-vuela'); } catch (e) {} setTimeout(sube, 320); } });
+  }
+
   function enciende(ev) {
     if (encendida) return; encendida = true; pide(); despega();
     try { mide(); dibuja(0); } catch (e) { termina(); return; }
