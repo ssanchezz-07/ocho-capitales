@@ -50,7 +50,7 @@
     // el título delata a su cofradía si lleva su nombre («Macarena», «Al Cristo del Amor»): esas no valen ni para «¿a cuál está dedicada?» ni para adivinar el título
     const GENERICA = new Set('jesus cristo santo santa santos santisimo santisima senor senora nuestra nuestro maria virgen madre padre hermandad cofradia capilla iglesia semana divino divina'.split(' '));
     const palabras = (t) => norm(t).split(/[^a-z0-9]+/).filter(Boolean);
-    const raiz = (w) => w.replace('iend', 'end').slice(0, 6).replace(/[aeo]s?$/, ''); // «resucitó» y «Resucitado», «desciendo» y «Descendimiento», «macareno» y «Macarena»
+    const raiz = (w) => w.replace('iend', 'end').replace(/^resurre.*/, 'resuci').slice(0, 6).replace(/[aeo]s?$/, ''); // «resucitó» y «Resucitado», «desciendo» y «Descendimiento», «macareno» y «Macarena»
     const seDelata = (m) => {
       const n = palabras(sinArt(m.h.n)), t = palabras(m.t), claves = n.filter((w) => w.length > 3 && !GENERICA.has(w));
       if (!claves.length) return (' ' + t.join(' ') + ' ').includes(' ' + n.join(' ') + ' ');
