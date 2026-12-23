@@ -2,15 +2,16 @@
 
 ## 2026-12-23 · Recorridos sin liarse: por dónde va cada una y su próxima media hora
 - **Por qué:** Pablo pidió primero que los recorridos «se deben diferenciar» y «que sean visibles». Se dibujaron todos enteros, cada uno con su color y en paralelo donde comparten calle, y lo rechazó: «No me gusta, investiga cómo hacerlo para ver sin liarte». No volver a poner todos los recorridos enteros a la vez.
-- **Por defecto:** el medallón de cada hermandad que está en la calle, el tramo que ocupa su cortejo y una flecha con lo que recorre en los próximos 30 minutos, todo en su color. Las que no están en la calle son un punto pequeño en su sitio. Las calles por las que pasa algo ese día van en una red fina y neutra.
+- **Por defecto:** el medallón de cada hermandad que está en la calle, el tramo que ocupa su cortejo y una flecha con lo que recorre en los próximos 30 minutos, todo en su color. Las que no están en la calle son un punto pequeño en su sitio. Se probó una red fina y neutra con las calles por las que pasa algo ese día: se confundía con el callejero y se quitó.
 - **El recorrido entero** sale solo al elegir una, con flechas de sentido y la vuelta más fina; las demás se apagan.
 - **De lejos** el cortejo es una línea limpia; los cirios y la cruz de guía aparecen al acercarse.
+- **En la portada,** con la ciudad entera a la vista (móvil), solo los medallones: las líneas quedaban tapadas y asomaban puntas sueltas.
 - **Encuadre:** el plano se ajusta a donde están ahora y a su próxima media hora, también al soltar la hora o al reproducir, salvo que la persona haya movido el plano.
 - **En qué se basa:** las apps de cofradías enseñan cabeza y cola de cada procesión, y las de transporte dejan el detalle para cuando se toca una línea.
-- **Color:** el del hábito. El que se parece demasiado a otro del mismo día se mueve hasta distinguirse (0,10 o más en OKLab en las 8 capitales), y entonces la ficha dice «Color del recorrido: su hábito». El mismo color va en el aro del medallón y en el de la foto de la lista.
-- **Velocidad:** la red de calles va en su propio SVG para no repintarla al cambiar la hora, y el halo de las que están en la calle no late.
+- **Color:** el del hábito. El que se parece demasiado a otro del mismo día se mueve hasta distinguirse (0,10 o más en OKLab en las 8 capitales). La ficha dice «Color del recorrido: su hábito» si es el mismo, y solo «Su hábito» si se ha movido. El mismo color va en el aro del medallón y en el de la foto de la lista.
+- **Velocidad:** el halo de las que están en la calle no late, que obligaba a repintar en cada fotograma.
 - **Móvil:** al abrir una ficha, el plano sube hasta la cabecera y el recorrido se encuadra en lo que queda a la vista. La zona de toque de los medallones no baja de 44 px.
-- **Sin cambios:** las extraordinarias solas en su jornada (oro) y el plano de sedes fuera de temporada.
+- **Sin cambios:** las extraordinarias solas en su jornada (oro, con el recorrido entero encuadrado) y el plano de sedes fuera de temporada.
 - **Cíngulo de dos colores** del nazareno: trenzado, como en los juegos de la app.
 
 ## 2026-12-23 · Planos: la ciudad de noche, con el agua profunda y con nombre (web)

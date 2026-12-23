@@ -157,46 +157,28 @@
       });
       return sal;
     },
-    // El fondo: por qué calles pasa algo hoy, en un solo trazo fino y neutro. Al ser un único camino, donde pasan nueve se ve igual que donde
-    // pasa una. Los tramos sin calle conocida (recta de más de 150 m entre dos puntos oficiales) o estimados, en puntos.
-    Capa: function (g) {
-      function el(c, d) { if (!d) return; var n = document.createElementNS('http://www.w3.org/2000/svg', 'path'); n.setAttribute('class', c); n.setAttribute('d', d); g.appendChild(n); }
-      return {
-        poner: function (lista) {
-          var d = '', dp = ''; g.textContent = '';
-          lista.forEach(function (pts) {
-            var sigue = false;
-            for (var j = 1; j < pts.length; j++) {
-              var a = pts[j - 1], b = pts[j]; if (a[0] === b[0] && a[1] === b[1]) continue;
-              if (OCRutas.sinCalle(a, b)) { dp += 'M' + a[0] + ' ' + a[1] + 'L' + b[0] + ' ' + b[1]; sigue = false; continue; }
-              d += (sigue ? '' : 'M' + a[0] + ' ' + a[1]) + 'L' + b[0] + ' ' + b[1]; sigue = true;
-            }
-          });
-          el('oc-ru', d); el('oc-ru is-puntos', dp);
-        }
-      };
-    },
+    // Tramo sin calle conocida: recta de más de 150 m entre dos puntos oficiales, o estimado
     sinCalle: function (a, b) { return !!a[5] || (!a[6] && !b[6] && Math.hypot(b[0] - a[0], b[1] - a[1]) > 150); },
     // Por dónde va a pasar: del punto «de» al punto «a» del recorrido (lo que da enTramo). Devuelve el trazo y su punta (sitio y rumbo)
     proximo: function (pts, de, a) {
-      var d = 'M' + de.x + ' ' + de.y, q = [de.x, de.y], rumbo = null;
+      var d = 'M' + de.x + ' ' + de.y, q = [de.x, de.y], punta = null; // la punta, al final de lo último que va por calle conocida
       for (var k = de.i + 1; k <= a.i + 1; k++) {
         var fin = k === a.i + 1, p = fin ? [a.x, a.y] : pts[k]; if (fin && !(a.i in pts)) break;
         if (p[0] === q[0] && p[1] === q[1]) continue;
-        if (OCRutas.sinCalle(pts[k - 1], pts[Math.min(k, pts.length - 1)])) { d += 'M' + p[0] + ' ' + p[1]; rumbo = null; } else { d += 'L' + p[0] + ' ' + p[1]; rumbo = Math.round(Math.atan2(p[1] - q[1], p[0] - q[0]) * 180 / Math.PI); }
+        if (OCRutas.sinCalle(pts[k - 1], pts[Math.min(k, pts.length - 1)])) d += 'M' + p[0] + ' ' + p[1]; else { d += 'L' + p[0] + ' ' + p[1]; punta = [p[0], p[1], Math.round(Math.atan2(p[1] - q[1], p[0] - q[0]) * 180 / Math.PI)]; }
         q = p;
       }
-      return { d: d, x: q[0], y: q[1], rumbo: rumbo };
+      return punta ? { d: d, x: punta[0], y: punta[1], rumbo: punta[2] } : null;
     },
     // Lo que se dibuja de cada una que está en la calle: la próxima media hora (fina, con su punta) y, encima, el cortejo
     MEDIA: 30,
     grupo: function (hc) {
       var NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'g'), t = {}, punta = document.createElementNS(NS, 'path'), pos = null, z0 = 1; g.setAttribute('class', 'oc-c-cortejo'); g.style.setProperty('--hc', hc);
-      ['luego-filo', 'luego', 'filo', 'tunica', 'cirios'].forEach(function (c) { var n = document.createElementNS(NS, 'path'); n.setAttribute('class', 'oc-c-cortejo-' + c); g.appendChild(n); t[c] = [n, '']; });
+      ['hueco', 'luego-filo', 'luego', 'filo', 'tunica', 'cirios'].forEach(function (c) { var n = document.createElementNS(NS, 'path'); n.setAttribute('class', 'oc-c-cortejo-' + c); g.appendChild(n); t[c] = [n, '']; });
       punta.setAttribute('class', 'oc-c-cortejo-punta'); punta.setAttribute('d', 'M-5 -6.5L6 0L-5 6.5L-2 0Z'); g.appendChild(punta);
       var pon = function (cs, d) { cs.forEach(function (c) { if (t[c][1] !== d) { t[c][1] = d; t[c][0].setAttribute('d', d); } }); };
       function escala(z) { z0 = z; if (!pos || pos.rumbo == null) punta.style.display = 'none'; else { punta.style.display = ''; punta.setAttribute('transform', 'translate(' + pos.x + ' ' + pos.y + ') rotate(' + pos.rumbo + ') scale(' + z.toFixed(3) + ')'); } }
-      return { g: g, escala: escala, poner: function (cortejo, luego, z) { pon(['filo', 'tunica', 'cirios'], cortejo || ''); pon(['luego-filo', 'luego'], luego ? luego.d : ''); pos = luego; escala(z || z0); } };
+      return { g: g, escala: escala, poner: function (cortejo, luego, z, hueco) { pon(['hueco'], hueco || ''); pon(['filo', 'tunica', 'cirios'], cortejo || ''); pon(['luego-filo', 'luego'], luego ? luego.d : ''); pos = luego; escala(z || z0); } };
     }
   };
   var OCRutas = window.OCRutas;

@@ -100,7 +100,7 @@
       });
       fondoCv = OCPlanoLuz.Fondo({ padre: mueve, antes: base, trazos: ts, mascara: D.limCentro ? { L: L, fx: fx, fy: fy, circulos: circulos } : null, limites: function () { return F; }, calm: calm, alLlegar: llegaCanvas });
     }
-    var gR = el('g', {}, mundo), red = window.OCRutas.Capa(gR), cortejos = [], capa = el('g', {}, svg), gE = el('g', { 'class': 'oc-pl-etq', 'aria-hidden': 'true' }, capa), gC = el('g', {}, capa), gM = el('g', {}, capa), estados = {};
+    var cortejos = [], capa = el('g', {}, svg), gE = el('g', { 'class': 'oc-pl-etq', 'aria-hidden': 'true' }, capa), gC = el('g', {}, capa), gM = el('g', {}, capa), estados = {};
     var lim = [Infinity, Infinity, -Infinity, -Infinity];
     D.principales.forEach(function (l) { for (var i = 0; i < l.length; i += 2) { lim[0] = Math.min(lim[0], l[i]); lim[1] = Math.min(lim[1], l[i + 1]); lim[2] = Math.max(lim[2], l[i]); lim[3] = Math.max(lim[3], l[i + 1]); } });
     var vb = { x: lim[0], y: lim[1], w: lim[2] - lim[0], h: lim[3] - lim[1] }, Z = 1, T = 0, hs = [], marcas = {}, anim = 0;
@@ -176,7 +176,7 @@
       var Zs = Z * escalaSede();
       simbolos.forEach(function (s) { if (s.g.style.visibility !== 'hidden' && s.g.hasAttribute('transform')) s.g.setAttribute('transform', 'translate(' + s.x.toFixed(1) + ' ' + s.y.toFixed(1) + ') scale(' + Zs.toFixed(3) + ')'); });
       for (var k in marcas) { var t = marcas[k].getAttribute('transform'); if (t) marcas[k].setAttribute('transform', t.replace(/scale\([^)]*\)/, 'scale(' + Z.toFixed(3) + ')')); }
-      cortejos.forEach(function (c) { c.escala(Z); });
+      cortejos.forEach(function (c) { c.escala(Z); }); svg.classList.toggle('is-lejos', Z > 5); // con la ciudad entera, solo los medallones: las líneas quedarían tapadas
       colocarYo();
       gE.style.display = 'none';
     }
@@ -210,7 +210,7 @@
       if (!xs.length) return null; if (soloCaja) return api.caja(xs, ys, m); api.volar(api.caja(xs, ys, m), ms);
     };
     api.ponerDia = function (lista) {
-      hs = lista; mueve.classList.toggle('is-recorridos', !!hs.length); gR.textContent = ''; gM.textContent = ''; marcas = {}; estados = {}; var cols = window.OCRutas.colores(hs);
+      hs = lista; mueve.classList.toggle('is-recorridos', !!hs.length); gM.textContent = ''; marcas = {}; estados = {}; var cols = window.OCRutas.colores(hs);
       hs.forEach(function (h, i) {
         var hc = h.hc = cols[i].c;
         // Cada medallón lleva a la ficha completa en «En la calle» (enlace real, también con teclado)
@@ -222,7 +222,6 @@
         el('text', { 'class': 'oc-pl-nombre', y: '38' }, a).textContent = h.n.length > 22 ? h.n.slice(0, 21).replace(/\s+\S*$/, '') + '…' : h.n;
         marcas[h.s] = a;
       });
-      red.poner(hs.map(ruta));
       api.ponerHora(T);
     };
     // ---- Sedes (fuera de temporada): un símbolo por hermandad en su templo (una espadaña) y otro en su casa hermandad (una fachada),
@@ -398,7 +397,7 @@
         var e = (R - d) / 2; A.x -= dx / d * e; A.y -= dy / d * e; B.x += dx / d * e; B.y += dy / d * e;
       }
       ms.forEach(function (m) { m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ' ' + m.y.toFixed(1) + ') scale(' + Z.toFixed(3) + ')'); });
-      svg.classList.toggle('con-nombres', Z < 3.2);
+      svg.classList.toggle('con-nombres', Z < 3.2); svg.classList.toggle('is-lejos', Z > 5);
     }
     api.ponerHora = function (t) {
       T = t; gC.textContent = ''; cortejos = [];

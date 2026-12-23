@@ -1528,12 +1528,14 @@ button, .oc-btn, .oc-chips a, .oc-chips button, .oc-daynav a, .oc-tabbar a, .oc-
 .oc-c-cortejo-luego { stroke: var(--hc); stroke-width: 3px; }
 .oc-c-cortejo path.oc-c-cortejo-punta { fill: var(--hc); stroke: #12061b; stroke-width: 1.4px; }
 .has-sel .oc-c-cortejo :is(.oc-c-cortejo-luego, .oc-c-cortejo-luego-filo, .oc-c-cortejo-punta) { display: none; }
+.oc-c-cortejo-hueco { stroke: var(--hc); stroke-width: 3px; stroke-dasharray: 0 7; }
 .oc-c-cortejo-filo { stroke: #12061b; stroke-width: 12px; }
 .oc-c-cortejo-tunica { stroke: var(--hc); stroke-width: 8.5px; }
 .oc-c-cortejo-cirios { stroke: #fff3cf; stroke-width: 3.2px; stroke-dasharray: 0 7; }
 .is-lejos .oc-c-cortejo-filo { stroke-width: 7.5px; }
 .is-lejos .oc-c-cortejo-tunica { stroke-width: 4.6px; }
 .is-lejos .oc-c-cortejo-cirios { display: none; }
+.oc-pl-svg.is-lejos .oc-c-cortejo { display: none; }
 .has-sel .oc-c-cortejo:not(.is-sel) { opacity: .3; }
 .oc-c-marca { cursor: pointer; transition: opacity 300ms var(--ease-out); }
 /* la que aún no ha salido o ya se ha recogido: su medalla pequeña en su templo (el dedo la toca igual, oc-c-toque) */
@@ -1963,11 +1965,6 @@ main ol:not([class]) { padding-left: 1.4em; }
    qué calles pasa algo hoy. En color, solo dónde está cada una ahora y su próxima media hora: a la misma hora van por calles distintas, así
    que no se pisan. El recorrido entero sale al tocarla. */
 .oc-c-ruta { display: none; }
-.oc-ru { fill: none; stroke: #f4e9ff; stroke-opacity: .3; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.oc-ru.is-puntos { stroke-dasharray: 1 5; stroke-opacity: .34; }
-.oc-calle.has-ficha .oc-ru { display: none; }
-.oc-calle-quieto { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; will-change: transform; }
-.oc-calle-capa .oc-calle-svg { position: relative; }
 .oc-c-ruta.is-sel { display: inline; stroke: var(--hc, #f0d79c); stroke-opacity: 1; stroke-width: 5px; filter: none; }
 .oc-c-ruta.is-sel.is-regreso { stroke-dasharray: none; stroke-width: 3px; stroke-opacity: .72; } /* la vuelta, más fina y apagada, como en las extraordinarias */
 .oc-c-ruta.is-sel.is-aprox, .oc-c-ruta.is-sel.is-estimado { stroke-dasharray: 1.5 6; stroke-width: 3px; stroke-opacity: .9; }
@@ -2186,7 +2183,7 @@ html { overflow-x: clip; } /* el lienzo de la portada va de borde a borde (100vw
 .oc-c-cruz-templo { stroke: rgb(205 186 230 / .42); } /* las cruces de los templos, en lila tenue: el oro es del cortejo */
 /* con la ficha de una cofradía abierta: en el móvil (hoja abajo) el reloj sube sobre ella; desde 600 px (panel a la derecha)
    el reloj se acorta hasta el borde del panel para poder arrastrar hasta la última hora. Volver arriba se aparta mientras tanto. */
-@media (max-width: 599px) { .oc-calle.has-ficha .oc-calle-leyenda:not(:has(.is-estimado:not([hidden]))) { display: none; } .oc-calle.has-ficha .oc-calle-reloj { bottom: calc(var(--ficha-h, 40dvh) + 10px); } }
+@media (max-width: 599px) { .oc-calle.has-ficha .oc-calle-reloj { bottom: calc(var(--ficha-h, 40dvh) + 10px); } }
 @media (min-width: 600px) { .oc-calle.has-ficha .oc-calle-reloj { margin-right: max(8px, calc(min(380px, 92vw) + 16px - (100vw - 100%) / 2)); } }
 html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 /* móvil en horizontal: el reloj no acompaña al desplazar (taparía el plano, sus botones y la cofradía) */
@@ -2235,6 +2232,7 @@ html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 .oc-calle-leyenda .is-ahora::before { border-top: 7px solid #f4e9ff; border-radius: 4px; }
 .oc-calle-leyenda .is-luego::before { width: 24px; height: 9px; border: 0; background: #f4e9ff; clip-path: polygon(0 34%, 64% 34%, 64% 0, 100% 50%, 64% 100%, 64% 66%, 0 66%); }
 .oc-calle.has-ficha .oc-calle-leyenda :is(.is-ahora, .is-luego) { display: none; }
+.oc-calle.has-ficha .oc-calle-leyenda:not(:has(.is-estimado:not([hidden]))) { display: none; }
 .oc-calle-leyenda [hidden] { display: none; }
 
 /* Fichas de bandas desde su web oficial (revision-marchas, fase 0; pendiente de que Diseño lo pula): logo, datos y marca de marcha propia */
