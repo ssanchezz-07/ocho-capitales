@@ -1,5 +1,16 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · «En la calle» en 3D, a la par con la app
+- **Por qué:** Pablo preguntó si la ciudad en 3D salía también en los demás apartados con mapa y pidió: «Deben ir a la par y bien optimizados». Van en 3D «En la calle» y «Tu ruta de penitencia» (misma página). Las sedes y el mapa de Andalucía siguen planos, igual que en la app.
+- **Cómo llega:** primero sale el plano de siempre. Cuando la página está libre, `assets/calle3d.js` baja la ciudad y la funde encima con el mismo encuadre y la misma escala; después se inclina. Si tarda más de 25 s, falla, no hay WebGL2 o hay ahorro de datos, se queda el plano y el botón «3D» se esconde. El botón cambia de vista y se recuerda.
+- **Qué se ve:** lo mismo que en el plano (medallón con su nombre, por dónde va y hasta dónde llega en media hora; el recorrido entero solo al elegir una). Los medallones y los nombres son los del plano, colocados donde dice la cámara: los toques, el lector de pantalla y la lista no cambian. Las líneas van en un segundo lienzo, por encima de las casas, para que no se pierdan entre ellas.
+- **Medallones con palo** hasta el punto exacto de la calle. El nombre va a un lado o encima: debajo taparía ese punto.
+- **Gestos:** un dedo mueve el suelo, dos acercan y giran; con ratón, el botón derecho o Mayúsculas gira. La inclinación depende de lo cerca que se esté.
+- **La luz** es la de la fecha de esa jornada, con el cambio de hora.
+- **Barrios sin edificios en OpenStreetMap** (Padre Pío, Bellavista, Torreblanca, Alcolea, El Higuerón, partes de Huelva): el suelo quedaba vacío. Ahí se pintan sus calles, que salen del callejero del plano.
+- **Velocidad** (móvil de 390 px simulado, CPU ×4): el plano sigue saliendo antes que la ciudad; arrastrar y pellizcar no crean tareas largas. Parada, no pinta.
+- **Nombres a la vista** en los planos de recorridos y en la portada, y **«Hasta aquí a las HH:MM»** en la leyenda de «En la calle»: con solo la foto no se sabía cuál era cada una, y «Próxima media hora» obligaba a echar la cuenta. La portada encuadra donde están ahora y su próxima media hora.
+
 ## 2026-12-23 · «Quedamos aquí» y formato de los avisos
 - **`/quedamos/`** abre el enlace que comparte la app con un punto de encuentro: `#c=<capital>&p=<lat>,<lon>&t=AAAA-MM-DDTHH:MM&h=<slug>&n=<quién espera>`. `n` es el nombre de quien espera, como lo usa la app; el nombre de la calle lo pone la página con los datos de OpenStreetMap.
 - **La ciudad en 3D, como en la app.** La primera versión era un plano con el texto debajo; Pablo: «Puede ser mejor, ¿no?». Ahora la cámara baja hasta el punto en la ciudad de verdad, con la luz que habrá a esa hora y la cofradía donde va a esa hora, y encima va la papeleta con la hora, el sitio y cómo llegar. Se mira a lo largo de la calle, con la cofradía de frente, para que las casas no la tapen.

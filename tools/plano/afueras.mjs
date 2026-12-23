@@ -143,6 +143,8 @@ for (const z of zonas) {
     (esP ? princ : calles).push(l);
   }
   const out = { _fuente: '© colaboradores de OpenStreetMap (ODbL), ' + path.basename(PBF), _sedes: z.fuera.map((f) => f[2]), lim: z.T.map(Math.round), principales: princ, calles, costa };
+  // las calles de los recorridos sin fondo las pone tools/plano/barrios.py: se conservan (y conviene volver a pasarlo)
+  if (fs.existsSync(z.fO)) { const b = JSON.parse(fs.readFileSync(z.fO, 'utf8')).barrios; if (b) out.barrios = b; }
   fs.writeFileSync(z.fO, JSON.stringify(out));
   console.log(`${z.c}: ${z.fuera.length} sedes fuera del centro (${[...new Set(z.fuera.map((f) => f[2]))].join(', ')}); ${princ.length} principales, ${calles.length} calles de barrio y ${costa.length} tramos de costa; recuadro ${Math.round((z.T[2] - z.T[0]) / 100) / 10}×${Math.round((z.T[3] - z.T[1]) / 100) / 10} km; ${Math.round(fs.statSync(z.fO).size / 1024)} KB`);
 }
