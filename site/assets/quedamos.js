@@ -61,17 +61,17 @@
   }
   // ---- cuándo pasa por aquí, con las horas del itinerario
   // cada vez que una línea [x, y, minuto…] pasa a menos de «r» metros: el minuto en su punto más cercano y cuántos metros lleva andados.
-  // Un tramo estimado o sin calle conocida no cuenta: de ahí no se afirma ninguna hora
+  // Las de un tramo estimado o sin calle conocida llevan «x»: cuentan para saber a cuál se va, pero su hora no se da
   function pasadas(l, x, y, r) {
     var todas = [], m = null, max = 0, s = 0, rato = 0;
-    function otra(d, t, s, o) { m = { d: d, t: t, s: s, o: o, e: rato }; todas.push(m); max = 0; }
+    function otra(d, t, s, o, x) { m = { d: d, t: t, s: s, o: o, x: x, e: rato }; todas.push(m); max = 0; }
     for (var i = 1; l && window.OCRutas && i < l.length; i++) {
-      var a = l[i - 1], b = l[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (L * L || 1))), d = Math.hypot(a[0] + k * dx - x, a[1] + k * dy - y), t = a[2] + k * (b[2] - a[2]), o = k > 0.98 && b[4] || k < 0.02 && a[4];
-      if (d < r && !window.OCRutas.sinCalle(a, b)) {
-        if (!m || (max > r * 1.3 && s + k * L - m.s > 100)) { rato++; otra(d, t, s + k * L, o); } // se había ido y vuelve
-        else if (t - m.t > 8 && d < m.d + 12) otra(d, t, s + k * L, o); // sigue o vuelve aquí un buen rato después, sin haberse alejado
-        else if (d < m.d - 0.5) { m.d = d; m.t = t; m.s = s + k * L; m.o = o; max = 0; }
-        if (L < 5 && b[2] - m.t > 8 && d < m.d + 12) otra(d, b[2], s + L, b[4]); // parada: hasta que echa a andar
+      var a = l[i - 1], b = l[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (L * L || 1))), d = Math.hypot(a[0] + k * dx - x, a[1] + k * dy - y), t = a[2] + k * (b[2] - a[2]), o = k > 0.98 && b[4] || k < 0.02 && a[4], z = window.OCRutas.sinCalle(a, b);
+      if (d < r) {
+        if (!m || (max > r * 1.3 && s + k * L - m.s > 100)) { rato++; otra(d, t, s + k * L, o, z); } // se había ido y vuelve
+        else if (t - m.t > 8 && d < m.d + 12) otra(d, t, s + k * L, o, z); // sigue o vuelve aquí un buen rato después, sin haberse alejado
+        else if (m.x === z ? d < m.d - 0.5 : !z && t - m.t <= 8) { m.d = d; m.t = t; m.s = s + k * L; m.o = o; m.x = z; max = 0; } // en una misma pasada, antes el tramo de hora conocida
+        if (L < 5 && b[2] - m.t > 8 && d < m.d + 12) otra(d, b[2], s + L, b[4], z); // parada: hasta que echa a andar
       }
       max = Math.max(max, Math.hypot(b[0] - x, b[1] - y)); s += L;
     }
@@ -116,7 +116,8 @@
     // a quién se va a ver y a qué hora pasa
     var m = h && h.t ? enJornada(h) : null, P = m == null ? null : laDeLaCita(pasadas(h.t.paso || h.t.cruz, x, y, 45), m), Z = P && h.t.paso && h.t.cruz ? menor(pasadas(h.t.cruz, x, y, 45), function (q) { return Math.abs(q.k - P.k); }) : null, // la cruz, en esa misma pasada: la que está a la misma altura del recorrido
       paso = h && h.pa ? 'palio' : 'paso';
-    if (Z && (Z.t > P.t - 2 || Math.abs(Z.k - P.k) > 0.12)) Z = null;
+    if (P && P.x) P = null; // toca una pasada de hora estimada: mejor callar que dar la de otra
+    if (Z && (!P || Z.x || Z.t > P.t - 2 || Math.abs(Z.k - P.k) > 0.12)) Z = null;
     var ver = $('[data-qd-ver]'), f = $('[data-qd-foto]'), im = $('[data-qd-hi]'), s = $('[data-qd-grupo]'); ver.hidden = f.hidden = !h && !cita.n; f.hidden = !h || !h.img;
     ver.textContent = '';
     if (h) { var a = document.createElement('a'); a.href = BASE + 'hermandad/' + h.s + '/'; a.textContent = h.n; ver.append((cita.n ? cita.n + ' te espera para ver ' : 'Para ver '), a, '.'); f.href = a.href; } else if (cita.n) ver.textContent = cita.n + ' te espera.';
