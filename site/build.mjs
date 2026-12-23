@@ -301,7 +301,9 @@ const SERVIDO = (() => {
   for (const r of minificaJsComprobado(js)) { m.set(r.nombre, r.codigo); if (r.motivo) console.warn(`::warning::assets/${r.nombre} se sirve sin minificar: ${r.motivo}`); }
   return m;
 })();
-const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['ciudad3d', 'ciudad3d.js'], ['ciudad3dmotor', 'ciudad3d-motor.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+// las ciudades en 3D y los nombres de sus calles (tools/ciudad3d-web.mjs): una sola huella para todas
+const HUELLA_CIUDADES = (() => { const d = path.join(DIR, 'assets', 'ciudad3d'), h = createHash('sha256'); for (const f of fs.readdirSync(d).sort()) h.update(f).update(fs.readFileSync(path.join(d, f))); return h.digest('hex').slice(0, 10); })();
 // Precarga de la página siguiente (Chrome y Edge; los demás lo ignoran): las pestañas de abajo se piden en cuanto se ven,
 // y cualquier otro enlace de la web al empezar a tocarlo. Solo se descarga el HTML (prefetch, sin ejecutar nada).
 const ESPECULA = `<script type="speculationrules">${JSON.stringify({ prefetch: [
@@ -2279,17 +2281,18 @@ ${buscaFuentes()}
 // «Quedamos aquí»: abre el enlace que comparte la app con un punto de encuentro (assets/quedamos.js). Los datos van detrás de «#» y no
 // llegan al servidor, así que la página es la misma para todos: fuera del buscador y del mapa del sitio
 function pageQuedamos() {
-  const body = `<section class="oc-qd" data-quedamos="${u('data/calle/')}">
-<header class="oc-pagehead"><h1 class="oc-title">Quedamos aquí</h1></header>
+  const body = `<section class="oc-qd" data-quedamos="${u('data/calle/')}" data-hilo="${u('assets/ciudad3d.js')}?v=${HUELLA.ciudad3d}" data-motor="${u('assets/ciudad3d-motor.js')}?v=${HUELLA.ciudad3dmotor}" data-ciudades="${u('assets/ciudad3d/')}" data-v="?v=${HUELLA_CIUDADES}">
+<header class="oc-qd-tit"><h1 class="oc-title">Quedamos aquí</h1><p data-qd-c hidden></p></header>
 <p class="oc-hint" data-qd-espera role="status" hidden>Abriendo el plano…</p>
 <div class="oc-qd-cita" data-qd-cita hidden>
-  <div class="oc-qd-plano"><div class="oc-qd-mapa" data-qd-mapa></div><div class="oc-qd-zoom" role="group" aria-label="Plano"><button type="button" data-qd-zoom="0.6" aria-label="Acercar"><span aria-hidden="true">+</span></button><button type="button" data-qd-zoom="1.6" aria-label="Alejar"><span aria-hidden="true">−</span></button></div></div>
-  <div>
-    <p class="oc-qd-cap" data-qd-c></p><h2 class="oc-qd-n" data-qd-n tabindex="-1"></h2>
-    <p class="oc-qd-t" data-qd-t></p><p class="oc-qd-falta" data-qd-falta></p>
-    <a class="oc-qd-h" data-qd-h hidden><img data-qd-hi alt="" width="48" height="48"><span data-qd-hn></span>${icon('arrow')}</a>
-    <div class="oc-qd-acc"><a class="oc-btn" data-qd-google target="_blank" rel="noopener noreferrer">Cómo llegar · Google Maps</a><a class="oc-btn is-quiet" data-qd-apple target="_blank" rel="noopener noreferrer">Apple Maps</a><a class="oc-btn is-quiet" data-qd-plano> </a></div>
+  <div class="oc-qd-escena" data-qd-escena><div class="oc-qd-mapa" data-qd-mapa></div><div class="oc-qd-rotulos" data-qd-rotulos aria-hidden="true"></div><div class="oc-qd-signo" data-qd-signo aria-hidden="true"><span><img alt="" width="68" height="68"></span></div><div class="oc-qd-zoom" role="group" aria-label="Plano"><button type="button" data-qd-zoom="0.7" aria-label="Acercar"><span aria-hidden="true">+</span></button><button type="button" data-qd-zoom="1.43" aria-label="Alejar"><span aria-hidden="true">−</span></button><button type="button" data-qd-gira aria-label="Girar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.4h-4.4"/></svg></button></div><a class="oc-qd-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© colaboradores de OpenStreetMap, alturas aproximadas</a><div class="oc-qd-horas" data-qd-horas role="group" aria-label="La ciudad a otra hora" hidden></div></div>
+  <div class="oc-qd-papel">
+    <div class="oc-qd-cab"><div><p class="oc-qd-hora" data-qd-hora></p><h2 class="oc-qd-n" data-qd-n tabindex="-1"></h2></div><a class="oc-qd-foto" data-qd-foto tabindex="-1" aria-hidden="true" hidden><img data-qd-hi alt="" width="132" height="165"></a></div>
+    <p data-qd-ver></p><p data-qd-pasa></p>
+    <p class="oc-qd-dia" data-qd-dia><span data-qd-t></span><span data-qd-falta></span></p>
+    <div class="oc-qd-acc"><a class="oc-btn" data-qd-ir target="_blank" rel="noopener noreferrer">Cómo llegar</a><button class="oc-btn is-quiet" type="button" data-qd-guarda>Guardar en el calendario</button></div>
   </div>
+  <p class="oc-qd-mas"><a data-qd-otro target="_blank" rel="noopener noreferrer"></a><a data-qd-plano></a></p>
 </div>
 <div class="oc-qd-vacio" data-qd-fallo hidden role="alert"><p>No se ha podido cargar el plano.</p><button class="oc-btn" type="button" data-qd-otra>Volver a intentarlo</button></div>
 <div class="oc-qd-vacio" data-qd-nada hidden><p data-qd-mal>A este enlace le falta el punto de encuentro o no es correcto. Pide que te lo envíen otra vez.</p><p data-qd-fuera hidden>El punto de este enlace queda fuera del plano de su capital. Pide que te lo envíen otra vez.</p><p data-qd-sin>Aquí se abre el punto de encuentro que alguien comparte contigo, con su sitio en el plano y la hora.</p><a class="oc-btn" href="${u('en-la-calle/')}">Ver los planos${icon('arrow')}</a></div>
