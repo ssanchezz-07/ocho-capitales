@@ -11,7 +11,7 @@ const FUERA = [
   // la misma sin la sección en la dirección, y con la dirección de deportes pero sin palabras de deporte
   n('El Cajasol Coto Córdoba mueve ficha y renueva a Mike Nuga hasta 2028', { ...CORDOBA, extracto: lesion }),
   n('Procesión de bajas en el equipo de Córdoba', { ...CORDOBA, url: 'https://www.eldiadecordoba.es/deportes/procesion-bajas_0_2.html' }),
-  n('El besamanos del delantero del Málaga', { ciudades: ['malaga'] }),
+  n('El besamanos del delantero centro del Málaga', { ciudades: ['malaga'] }),
   n('Más de 3.200 hogares de Dos Hermanas reciben el Ingreso Mínimo Vital', { extracto: 'El municipio nazareno registra 230 prestaciones. El mapa en Sevilla', ciudades: ['sevilla'] }),
   n('Las obras para crear 10 kilómetros de rutas verdes en Granada arrancarán en Semana Santa', { ciudades: ['granada'] }),
   n('Los mejores planes para esta Semana Santa de 2026 en Sevilla', { tipo: 'agregador', fuente: 'Sevilla Secreta', ciudades: ['sevilla'] }),
@@ -20,6 +20,7 @@ const FUERA = [
   n('TikTok · COFRADES EN EL MUNDO OFICIAL', { tipo: 'agregador', fuente: 'Howl.Link', ciudades: ['sevilla'] }),
 ];
 const DENTRO = [
+  n('La Macarena restaura el bordado del faldón delantero del palio en Sevilla', { ciudades: ['sevilla'] }),
   n('La Quinta Angustia de Córdoba saldrá en vísperas de Semana Santa', CORDOBA),
   n('La hermandad de San Roque de Sevilla estrena manto', { ciudades: ['sevilla'] }),
   n('Cambio de capataz y de banda para el paso de la Soledad de Santo Entierro', { fuente: 'Diario de Cádiz', ciudades: ['cadiz'] }),
