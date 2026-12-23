@@ -8,8 +8,8 @@
     m: { O: [-13.0526, -577.8752, 425.4646], F: [.001812, .962973, -.269591], U: [-.001365, .269593, .962973], D: [.999997, -.001377, .001803], T: .753554 },
     pc: { O: [-268.387, -550.3469, 422.4621], F: [.102576, .930036, -.35286], U: [.005332, .354212, .93515], D: [.994711, -.097805, .031374], T: .509525 }
   };
-  // ABAJO: dónde acaba el descenso (km a la vela del centro y su sitio en la imagen, en tanto por uno)
-  var ABAJO = { m: [15, .5, .74], pc: [15, .7, .86] };
+  // ABAJO: dónde acaba el descenso: ante el cirio del nazareno (km a la vela y sitio de su llama en la foto, en tanto por uno; tools/nazareno.py)
+  var ABAJO = { m: [16.6, .2311, .5474], pc: [15.3, .593, .4976] };
   // GIRO: lo que gira la cámara alrededor de la vela mientras sube (radianes); acaba en cero, de L0 a L1 (logaritmo de los km a la vela)
   var GIRO = { m: 1.05, pc: 1.05 }, L0 = Math.log(9), L1 = Math.log(420), PASOS = 9, giro = function (l) { var x = Math.min(1, Math.max(0, (Math.log(l) - L0) / (L1 - L0))); return 1 - x * x * (3 - 2 * x); };
   var CAB = '#version 300 es\nprecision highp float;uniform vec3 O,F,U,D;uniform vec4 v,w;uniform float k,s;const float R=6371.;' +
@@ -54,6 +54,10 @@
   var CHARCO_V = CAB + 'in vec2 e;in vec2 p;in vec2 l;out vec2 u;out float a;void main(){vec3 P=pie(p);P.xy+=e*7.;float z=dot(P-O,F);a=(1.-smoothstep(.04,.30,k))*mix(1.,smoothstep(46.,95.,lz),claro(p*.05)*step(.5,dot(p,p)))*smoothstep(.8,3.,7.*v.z/max(z,.01)/w.z)*.045*(1.+.1*late(l.y,l.y))*max(luce(frente(p*.05)),step(dot(p,p),.5))*(1.+1.2*llamarada(frente(p*.05)));gl_Position=a>.001?pon(P):vec4(2.,2.,2.,1.);u=e;}';
   var CHARCO_F = '#version 300 es\nprecision highp float;in vec2 u;in float a;out vec4 o;void main(){float r=dot(u,u);if(r>1.)discard;o=vec4(vec3(.95,.44,.15)*a*exp(-r*3.5)*(1.-r),0.);}';
 
+  // la foto del nazareno: se descubre desde la llama hacia fuera, como si la luz del cirio llegara cada vez más lejos. r: dónde está (px); c: la llama; a: hasta dónde se ve
+  var FOTO_V = '#version 300 es\nin vec2 p;out vec2 q;uniform vec4 r;uniform vec2 w;void main(){q=(vec2(p.x*.5+.5,.5-p.y*.5)*w-r.xy)/r.zw;gl_Position=vec4(p,0.,1.);}';
+  var FOTO_F = '#version 300 es\nprecision highp float;uniform sampler2D m;uniform vec4 r;uniform vec2 c;uniform float a,h;in vec2 q;out vec4 o;void main(){vec2 d=(q-c)*r.zw/h;d.y*=d.y>0.?.62:.9;float l=length(d),b=1.-a,x=1.-smoothstep(a*1.9-.16-.46*a,a*1.9,l);vec2 e=max(-q,q-1.);x*=1.-smoothstep(-.30,.02,max(e.x,e.y))*min(1.,b*5.);o=vec4(texture(m,q).rgb*(1.+.5*b*exp(-l*5.)),x);}';
+
   // ims: { cirio, llama, m, pc } ya pedidas; bin: dónde va cada vela
   window.ocMar = function (lienzo, ims, bin) {
     var gl = lienzo.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }), S = { listo: false, falla: !gl, n: 0 }, N = 0, vaos = [], P = null, texs = {}, datos = null, paso = 0;
@@ -78,7 +82,7 @@
     // una tarea corta cada vez, mientras se mira la vela; devuelve si queda algo por hacer
     S.prepara = function (v) {
       if (S.listo || S.falla) return false; var L = [ims.cirio, ims.llama, ims.fin];
-      if (paso < 1) { P = [prog(SUELO_V, SUELO_F, ['p']), prog(CHARCO_V, CHARCO_F, ['e', 'p', 'l']), prog(VELA_V, VELA_F, ['e', 'p', 'l']), prog(LUZ_V, LUZ_F, ['e', 'p', 'l'])]; paso = 1; return true; }
+      if (paso < 1) { P = [prog(SUELO_V, SUELO_F, ['p']), prog(CHARCO_V, CHARCO_F, ['e', 'p', 'l']), prog(VELA_V, VELA_F, ['e', 'p', 'l']), prog(LUZ_V, LUZ_F, ['e', 'p', 'l']), prog(FOTO_V, FOTO_F, ['p'])]; paso = 1; return true; }
       if (vistos < P.length) { compilados(); return !S.falla; }
       if (paso < 4) { var im = L[paso - 1]; if (im.complete && !im.naturalWidth) { S.falla = true; return false; } if (im.complete) { texs[paso] = textura(im, true); paso++; } return true; }
       if (!datos) return true;
@@ -98,14 +102,22 @@
     S.fin = function (v) { var c = CAM[v], h = [c.O[0], c.O[1], c.O[2] - ALTO * A]; return { lejos: Math.hypot(h[0], h[1], h[2]), alza: Math.asin(h[2] / Math.hypot(h[0], h[1], h[2])) }; };
     S.foco = function (v, r) { return r.h / 2 / CAM[v].T; };
     S.sitio = function (v, r) { var c = CAM[v], d = [-c.O[0], -c.O[1], ALTO * A - c.O[2]], p = function (a) { return a[0] * d[0] + a[1] * d[1] + a[2] * d[2]; }, z = p(c.F), f = r.h / 2 / c.T; return { x: r.x + r.w / 2 + p(c.D) / z * f, y: r.y + r.h / 2 - p(c.U) / z * f }; };
-    // El descenso: s va de 0 (la vista final) a 1 (a ras de las velas, todas encendidas: la imagen de «Próxima Semana Santa», tools/generar-llegada.cjs)
-    S.baja = function (v, s, r, seg, dpr, aire) {
+    // El descenso: s va de 0 (la vista final) a 1 (ante el cirio del nazareno: la imagen de «Próxima Semana Santa»)
+    // foto: cuánto se ve ya la del nazareno (0 a 1). Va pegada a la vela: crece con ella y al final llena su sitio
+    S.baja = function (v, s, r, seg, dpr, aire, foto) {
       var fin = S.fin(v), o = S.sitio(v, r), a = ABAJO[v], p = 1 - s, l = s <= 0 ? fin.lejos : Math.exp(Math.log(fin.lejos) * p + Math.log(a[0]) * s), e = function (x, y) { x = Math.min(1, Math.max(0, (p - x) / (y - x))); return x * x * (3 - 2 * x); }, m = e(.1, 1);
       // se cae de lejos y, ya cerca, se vuela a ras de las llamas; en medio, la cámara se ladea como un avión y se endereza antes de llegar
       var w = Math.min(1, Math.max(0, Math.log(150 / l) / Math.log(150 / 28))), alza = fin.alza * l / (l + 130) * (fin.lejos + 130) / fin.lejos + .2 * Math.exp(-Math.pow(l / 110, 1.6)); w = w * w * (3 - 2 * w);
       alza += (.13 + .0016 * l - alza) * w; var lado = Math.sin(Math.PI * Math.min(1, s * 1.04)); lado = -.24 * lado * lado * lado;
-      return S.pinta(v, { lejos: l, cerca: 5.6, alza: alza, x: r.x + r.w * a[1] + (o.x - r.x - r.w * a[1]) * m, y: r.y + r.h * a[2] + (o.y - r.y - r.h * a[2]) * m - r.h * .17 * Math.pow(Math.sin(Math.PI * s), 2), k: s <= 0 ? 1 : Math.pow(Math.max(0, (l - 40) / (fin.lejos - 40)), 1.12), luz: 3000, gira: e(.3, 1), ladea: lado, viento: aire || 0 }, r, dpr, seg);
+      var X = r.x + r.w * a[1] + (o.x - r.x - r.w * a[1]) * m, Y = r.y + r.h * a[2] + (o.y - r.y - r.h * a[2]) * m - r.h * .17 * Math.pow(Math.sin(Math.PI * s), 2), res = S.pinta(v, { lejos: l, cerca: 5.6, alza: alza, x: X, y: Y, k: s <= 0 ? 1 : Math.pow(Math.max(0, (l - 40) / (fin.lejos - 40)), 1.12), luz: 3000, gira: e(.3, 1), ladea: lado, viento: aire || 0 }, r, dpr, seg);
+      if (foto > 0 && texs[4]) { var g = a[0] / l; estampa([X - r.w * a[1] * g, Y - r.h * a[2] * g, r.w * g, r.h * g], a, foto, dpr); }
+      return res;
     };
+    function estampa(r, a, foto, dpr) {
+      var p = P[4]; gl.viewport(0, 0, lienzo.width, lienzo.height); gl.useProgram(p); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texs[4]);
+      gl.uniform4f(U(p, 'r'), r[0] * dpr, r[1] * dpr, r[2] * dpr, r[3] * dpr); gl.uniform2f(U(p, 'w'), lienzo.width, lienzo.height); gl.uniform2f(U(p, 'c'), a[1], a[2]); gl.uniform1f(U(p, 'a'), foto); gl.uniform1f(U(p, 'h'), lienzo.height); gl.bindVertexArray(vaos[0][0]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    S.foto = function (im) { if (im && !texs[4]) texs[4] = textura(im, false); return !!texs[4]; };
     S.pinta = function (v, q, r, dpr, seg) {
       var W = lienzo.width, H = lienzo.height, c = CAM[v], f = r.h / 2 / c.T, fin = Math.atan2(c.O[1], c.O[0]), gi = giro(q.lejos), rum = fin + GIRO[v] * gi, vao = vaos[Math.round(gi * (PASOS - 1))], ca = Math.cos(q.alza), al = ALTO * A, O = [Math.cos(rum) * ca * q.lejos, Math.sin(rum) * ca * q.lejos, al + Math.sin(q.alza) * q.lejos];
       if (q.k >= 1) O = c.O;

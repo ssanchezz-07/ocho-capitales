@@ -20,16 +20,16 @@ const CAPITALES = [[[0.3043, 0.7493], [0.5643, 0.7869]], [[0.5589, 0.8011], [0.6
 
 // La sección entera. modo «portada»: vela apagada; los textos aparecen al final del alejamiento. modo «proxima»: ya en la escena
 // final, con los textos puestos. lead: la cuenta atrás (leadHoy() de build.mjs; site.js la recalcula en el navegador). boton: el
-// enlace de abajo, ya montado. img: de nombre de archivo a dirección, con su huella. mar: la dirección de assets/vela-mar.js.
-export function escenaVela({ modo = 'portada', anio, lead, boton, img, mar }) {
+// enlace de abajo, ya montado. creditos: la página de los créditos de imágenes. img: de nombre de archivo a dirección, con su huella. mar: la dirección de assets/vela-mar.js.
+export function escenaVela({ modo = 'portada', anio, lead, boton, img, mar, creditos }) {
   const portada = modo === 'portada', H = portada ? 'h2' : 'h1', I = IMG_VELA;
   return `<section class="oc-vela" data-vela="${portada ? 'portada' : 'proxima'}" aria-labelledby="vela-t"><div class="oc-vela-escena">
-<div class="oc-vela-foto"><picture><source media="(max-aspect-ratio: 3/4)" srcset="${img(portada ? I.orbitaM : I.abajoM)}" width="1650" height="3000"><img src="${img(portada ? I.orbita : I.abajo)}" width="2640" height="1488" alt="${portada ? 'Andalucía de noche vista desde el espacio, con las luces de sus ciudades' : 'Miles de velas encendidas en la noche'}"${portada ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="${portada ? 'async' : 'sync'}"></picture>${!portada ? '' : CAPITALES.map(([a, b], i) => `<i class="oc-vela-luz" aria-hidden="true" style="--mx:${a[0]};--my:${a[1]};--px:${b[0]};--py:${b[1]};--n:${i}"></i>`).join('')}</div>
+<div class="oc-vela-foto"><picture><source media="(max-aspect-ratio: 3/4)" srcset="${img(portada ? I.orbitaM : I.abajoM)}" width="1650" height="3000"><img src="${img(portada ? I.orbita : I.abajo)}" width="2640" height="1488" alt="${portada ? 'Andalucía de noche vista desde el espacio, con las luces de sus ciudades' : 'Un nazareno con su cirio encendido, de noche, en una calle'}"${portada ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="${portada ? 'async' : 'sync'}"></picture>${!portada ? '' : CAPITALES.map(([a, b], i) => `<i class="oc-vela-luz" aria-hidden="true" style="--mx:${a[0]};--my:${a[1]};--px:${b[0]};--py:${b[1]};--n:${i}"></i>`).join('')}</div>
 <div class="oc-vela-velo" aria-hidden="true"></div>
 ${portada ? `<canvas class="oc-vela-vuelo" aria-hidden="true"></canvas><canvas class="oc-vela-lienzo" aria-hidden="true"></canvas><img class="oc-vela-cera" src="${img(I.cera)}" data-luz="${img(I.luz)}" data-llama="${img(I.llama)}" data-cirio="${img(I.cirio)}" data-mar="${mar}" data-velas="${img(I.velas)}" data-abajo="${img(I.abajo)}" data-abajo-m="${img(I.abajoM)}" width="470" height="1260" alt="" loading="lazy" decoding="async">
 <button type="button" class="oc-vela-boton" aria-label="Enciende la vela" aria-describedby="vela-pista"><span class="oc-vela-pista"><span aria-hidden="true">Enciende la vela</span><small id="vela-pista">Tócala y empieza el camino hacia la próxima Semana Santa</small></span></button>` : ''}
 <div class="oc-vela-txt"><p class="oc-vela-frase" aria-hidden="true" data-frases="${FRASES_VELA.join('|')}">${FRASES_VELA[FRASES_VELA.length - 1]}</p><p class="oc-sr">${FRASES_VELA.join(' ')}</p>
-<header class="oc-vela-cab"><p class="oc-kicker">Próxima Semana Santa</p><${H} class="oc-vela-titulo" id="vela-t" tabindex="-1">Semana Santa ${anio}</${H}>${lead}${boton}</header></div>
+<header class="oc-vela-cab"><p class="oc-kicker">Próxima Semana Santa</p><${H} class="oc-vela-titulo" id="vela-t" tabindex="-1">Semana Santa ${anio}</${H}>${lead}${boton}</header></div>${portada ? '' : `<a class="oc-vela-credito" href="${creditos}">Foto: Edmundo Sáez, CC BY-SA 3.0</a>`}
 </div></section>`;
 }
 
