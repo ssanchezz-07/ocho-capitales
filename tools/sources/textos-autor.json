@@ -202,7 +202,7 @@
    "fuentes": []
   },
   {
-   "texto": "${FUERA ? `Las salidas extraordinarias anunciadas en ${esc(c.nombre)}, sobre su plano: dónde va la cofradía a cada hora. Fuera de Semana Santa no se enseñan los recorridos de ${datos.anio}.` : `Dónde va cada cofradía, minuto a minuto, sobre el plano de ${esc(c.nombre)}. Elige jornada${extras.length ? ' o salida extraordinaria' : ''} y hora, o pulsa reproducir.`}",
+   "texto": "${FUERA ? `Las salidas extraordinarias anunciadas en ${esc(c.nombre)}, sobre su plano: dónde va la cofradía a cada hora. Fuera de Semana Santa no se enseñan los recorridos de ${datos.anio}.` : `Dónde va cada cofradía, minuto a minuto, sobre el plano de ${esc(c.nombre)}. Elige jornada${extras.length ? ' o salida extraordinaria' : ''} y hora, o pulsa reproducir. Toca una cofradía y verás su recorrido entero.`}",
    "tipo": "web",
    "fuentes": []
   },

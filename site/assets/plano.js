@@ -41,29 +41,7 @@
     return { fondo: 'rgb(' + c.join(' ') + ')', noche: t >= 21 * 60 && t <= 30 * 60 ? 1 : t > 19 * 60 && t < 21 * 60 ? (t - 19 * 60) / 120 : 0 };
   }
   function pathDe(ls) { var d = ''; for (var i = 0; i < ls.length; i++) { var l = ls[i]; d += 'M' + l[0] + ' ' + l[1]; for (var j = 2; j < l.length; j += 2) d += 'L' + l[j] + ' ' + l[j + 1]; } return d; }
-  var PAL = ['#e0b84f', '#e8735a', '#5fb3d9', '#9c7ce0', '#6cc58a', '#e86fa6', '#f09a3e', '#4fc7c0', '#c9d36a', '#d98bd9', '#7fa2f0', '#e5c07b'];
 
-  // Mismo tono en la misma jornada (hay muchos morados y negros): las siguientes se separan en luz y un poco de tono
-  function variar(hex, k) {
-    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
-    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0, h = 0;
-    if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60;
-    var paso = [[0, 0], [0.13, 10], [-0.13, -10], [0.22, -18], [-0.2, 18]][k % 5]; l = Math.min(0.88, Math.max(0.42, l + paso[0])); h = (h + paso[1] + 360) % 360;
-    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, q = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
-    return '#' + q.map(function (v) { return ('0' + Math.round((v + m) * 255).toString(16)).slice(-2); }).join('');
-  }
-  // recuadro de un trazado (solo M, m, L, l, como los genera build.mjs), para no pintar en el canvas lo que cae fuera de la vista
-  function cajaDe(d) {
-    var t = d.match(/[MmLl]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], c = 'M', x = 0, y = 0, b = [Infinity, Infinity, -Infinity, -Infinity];
-    for (var i = 0; i < t.length; i++) {
-      if (/[MmLl]/.test(t[i])) { c = t[i]; continue; }
-      var a = +t[i], o = +t[++i]; if (c === 'M' || c === 'L') { x = a; y = o; } else { x += a; y += o; }
-      if (c === 'M') c = 'L'; else if (c === 'm') c = 'l';
-      if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y;
-    }
-    return b;
-  }
-  var mascara = null; // lienzo auxiliar del desvanecido de las calles: uno para todos los planos
   function Plano(host, D, o) {
     o = o || {};
     // Dos capas con la misma vista: abajo lo fijo (calles y recorridos) y arriba lo que se mueve (cortejos y medallones).
@@ -79,7 +57,9 @@
     var cred = document.createElement('p'); cred.className = 'oc-pl-osm'; cred.innerHTML = (o.pantalla ? '' : 'Plano: ') + '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a>'; host.appendChild(cred);
     // Fondo fiel (si el plano lo trae, tools/itinerarios/fondo-osm.mjs): agua, ríos, costa, playas, parques y plazas debajo de las calles
     var A = D.areas || {}, poli = function (ls) { var d = ''; (ls || []).forEach(function (l) { d += pathDe([l]) + 'Z'; }); return d; };
-    [['oc-c-agua', poli(A.agua)], ['oc-c-playa', poli(A.playas)], ['oc-c-parque', poli(A.parques)], ['oc-c-plaza', poli(A.plazas)], ['oc-c-rio', D.rios ? pathDe(D.rios) : ''], ['oc-c-costa', D.costa ? pathDe(D.costa) : '']]
+    // el mar: cada pieza es [borde, hueco, hueco…]; con evenodd la tierra queda recortada
+    var mar = ''; (A.mar || []).forEach(function (z) { mar += poli(z); });
+    [['oc-c-mar', mar], ['oc-c-agua', poli(A.agua)], ['oc-c-playa', poli(A.playas)], ['oc-c-parque', poli(A.parques)], ['oc-c-plaza', poli(A.plazas)], ['oc-c-rio', D.rios ? pathDe(D.rios) : ''], ['oc-c-costa', D.costa ? pathDe(D.costa) : '']]
       .forEach(function (c) { if (c[1]) mundo.appendChild(el('path', { 'class': c[0], d: c[1] })); });
     // calles menores: ya vienen como trazado por celdas de 1 km (build.mjs, celdasCalles); el navegador solo pinta las que se ven
     var gFuera = null, gCalles = el('g', {}, mundo); (D.calles || []).forEach(function (d) { el('path', { 'class': 'oc-pl-calles', d: typeof d === 'string' ? d : pathDe([d]) }, gCalles); });
@@ -108,20 +88,19 @@
     // templos y casas hermandad, como edificios encima de las calles (sus nombres los rotula el plano)
     if (A.edificios) { mundo.appendChild(el('path', { 'class': 'oc-c-templo', d: poli(A.edificios.filter(function (e) { return e.c === 'templo'; }).map(function (e) { return e.p; })) })); mundo.appendChild(el('path', { 'class': 'oc-c-casa', d: poli(A.edificios.filter(function (e) { return e.c === 'casa'; }).map(function (e) { return e.p; })) })); }
     // ---- Fondo en <canvas>: calles, agua, parques, arterias y edificios ----
-    // Safari (iPhone) vuelve a pintar un SVG entero cada vez que cambia su escala (para que se vea nítido): con miles de calles,
-    // pellizcar daba tirones aunque la capa se moviera con transform. Un canvas es una imagen: se escala sin repintarse. Se pinta
-    // al fijar la vista, con los colores del CSS (leídos de los mismos elementos SVG, que siguen ahí para el vuelo de la portada:
-    // durante el vuelo se ve el SVG, como antes; fuera de él, el canvas).
+    // Safari (iPhone) vuelve a pintar un SVG entero cada vez que cambia su escala: con miles de calles, pellizcar daba tirones aunque la
+    // capa se moviera con transform. Un canvas es una imagen: se escala sin repintarse. Lo pinta otro hilo (OCPlanoLuz.Fondo en site.js y
+    // plano-pintor.js), con los colores del CSS leídos de estos mismos elementos SVG, que siguen ahí para el vuelo de la portada.
     var fondoSvg = el('g', { 'class': 'oc-pl-fondo-svg' }); while (mundo.firstChild) fondoSvg.appendChild(mundo.firstChild); mundo.appendChild(fondoSvg);
-    var cvs = [0, 1, 2].map(function (i) { var n = document.createElement('canvas'); n.className = 'oc-pl-cv' + (i === 1 ? ' oc-pl-cv-calles' : ''); n.setAttribute('aria-hidden', 'true'); mueve.insertBefore(n, base); return n; });
-    var trazos = [[], [], []], conPath2D = typeof Path2D === 'function';
-    if (conPath2D) {
-      Array.prototype.forEach.call(fondoSvg.querySelectorAll('path'), function (p) {
-        var c = p.getAttribute('class') || '', i = c === 'oc-pl-calles' ? 1 : /oc-pl-princ|oc-c-templo|oc-c-casa/.test(c) ? 2 : 0;
-        trazos[i].push({ el: p, p: null, b: null, fuera: !!(gFuera && p.parentNode === gFuera) }); // el trazado y su recuadro, al pintar por primera vez (crear el plano retrasaba el vuelo)
+    var conPath2D = typeof Path2D === 'function' && !!window.OCPlanoLuz, fondoCv = null;
+    function crearFondo() {
+      var ts = Array.prototype.map.call(fondoSvg.querySelectorAll('path'), function (p) {
+        var c = p.getAttribute('class') || '';
+        return { el: p, d: p.getAttribute('d') || '', orilla: c === 'oc-c-mar' ? OCPlanoLuz.orilla(A.mar) : '', capa: c === 'oc-pl-calles' ? 1 : /oc-pl-princ|oc-c-templo|oc-c-casa/.test(c) ? 2 : 0, fuera: !!(gFuera && p.parentNode === gFuera) };
       });
+      fondoCv = OCPlanoLuz.Fondo({ padre: mueve, antes: base, trazos: ts, mascara: D.limCentro ? { L: L, fx: fx, fy: fy, circulos: circulos } : null, limites: function () { return F; }, calm: calm, alLlegar: llegaCanvas });
     }
-    var gR = el('g', {}, mundo), capa = el('g', {}, svg), gE = el('g', { 'class': 'oc-pl-etq', 'aria-hidden': 'true' }, capa), gC = el('g', {}, capa), gM = el('g', {}, capa), estados = {};
+    var cortejos = [], capa = el('g', {}, svg), gE = el('g', { 'class': 'oc-pl-etq', 'aria-hidden': 'true' }, capa), gC = el('g', {}, capa), gM = el('g', {}, capa), estados = {};
     var lim = [Infinity, Infinity, -Infinity, -Infinity];
     D.principales.forEach(function (l) { for (var i = 0; i < l.length; i += 2) { lim[0] = Math.min(lim[0], l[i]); lim[1] = Math.min(lim[1], l[i + 1]); lim[2] = Math.max(lim[2], l[i]); lim[3] = Math.max(lim[3], l[i + 1]); } });
     var vb = { x: lim[0], y: lim[1], w: lim[2] - lim[0], h: lim[3] - lim[1] }, Z = 1, T = 0, hs = [], marcas = {}, anim = 0;
@@ -162,61 +141,18 @@
       if (enCanvas) pintarCanvas();
     }
     // modo canvas (normal) o modo SVG (durante el vuelo de la portada, que necesita ver la ciudad entera al alejarse)
-    var enCanvas = false, colorPrinc = '', tNoche = 0;
+    var enCanvas = false, tNoche = 0, tLlega = 0, alPrincipio = true;
     function modoCanvas(si) {
-      si = !!si && conPath2D; if (si === enCanvas) return;
-      enCanvas = si; mueve.classList.toggle('is-cv', si);
-      if (si) { pintarCanvas(); if (!calm) { cvs[1].style.transition = 'none'; cvs[1].style.opacity = '0'; cvs[1].getBoundingClientRect(); cvs[1].style.transition = ''; cvs[1].style.opacity = ''; } }
+      si = !!si && conPath2D; if (!si) alPrincipio = false; if (si === enCanvas) return;
+      enCanvas = si; clearTimeout(tLlega);
+      if (!si) { mueve.classList.remove('is-cv', 'is-espera'); if (fondoCv) fondoCv.ocultar(true); return; }
+      if (!fondoCv) crearFondo(); fondoCv.ocultar(false);
+      // tras un vuelo sigue a la vista el SVG (sin las calles menores) hasta que el canvas aparece encima; al abrir el plano, ni se pinta
+      mueve.classList.add(alPrincipio ? 'is-cv' : 'is-espera'); pintarCanvas();
     }
-    function pintarCanvas(soloArriba) {
-      var dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(W() * 1.5 * dpr), ph = Math.round(H() * 1.5 * dpr);
-      var ax = vb.x - vb.w / 4, ay = vb.y - vb.h / 4, k = pw / (vb.w * 1.5), px = dpr / k; // k: píxeles del canvas por metro; px: un píxel de pantalla, en metros
-      if (soloArriba && (cvs[2].width !== pw || cvs[2].height !== ph)) soloArriba = false;
-      var ctxs = cvs.map(function (c, i) {
-        if (soloArriba && i < 2) return null;
-        if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
-        var x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, pw, ph); x.setTransform(k, 0, 0, k, -ax * k, -ay * k); return x;
-      });
-      var estilos = {}; // uno por clase: hay cientos de celdas de calles con la misma
-      var bx0 = ax - 12 * px, by0 = ay - 12 * px, bx1 = ax + vb.w * 1.5 + 12 * px, by1 = ay + vb.h * 1.5 + 12 * px;
-      var pintar = function (x, t) {
-        if (!t.p) { var d = t.el.getAttribute('d') || ''; t.p = new Path2D(d); t.b = cajaDe(d); }
-        if (t.b[0] > bx1 || t.b[2] < bx0 || t.b[1] > by1 || t.b[3] < by0) return false;
-        var cl = t.el.getAttribute('class') + (t.fuera ? ' f' : ''), cs = estilos[cl] || (estilos[cl] = getComputedStyle(t.el)); if (cs.display === 'none') return false;
-        var op = parseFloat(cs.opacity); if (isNaN(op)) op = 1;
-        if (cs.fill && cs.fill !== 'none') { x.globalAlpha = op * parseFloat(cs.fillOpacity || 1); x.fillStyle = cs.fill; x.fill(t.p, 'evenodd'); }
-        if (cs.stroke && cs.stroke !== 'none') {
-          var da = cs.strokeDasharray && cs.strokeDasharray !== 'none' ? cs.strokeDasharray.split(/[\s,]+/).map(function (v) { return parseFloat(v) * px; }) : [];
-          x.globalAlpha = op * parseFloat(cs.strokeOpacity || 1); x.strokeStyle = cs.stroke; x.lineWidth = parseFloat(cs.strokeWidth) * px; x.setLineDash(da);
-          x.lineCap = cs.strokeLinecap || 'butt'; x.lineJoin = cs.strokeLinejoin || 'miter'; x.stroke(t.p);
-        }
-        x.globalAlpha = 1; return true;
-      };
-      if (!soloArriba) pintarAbajo();
-      trazos[2].forEach(function (t) { pintar(ctxs[2], t); });
-      var pr = trazos[2][0]; colorPrinc = pr ? getComputedStyle(pr.el).stroke : '';
-      function pintarAbajo() {
-      trazos[0].forEach(function (t) { pintar(ctxs[0], t); });
-      // calles del centro con su desvanecido (las dos máscaras: degradado y círculos de cada eje, multiplicadas) y luego las de fuera
-      var x1 = ctxs[1], hay = false;
-      trazos[1].forEach(function (t) { if (!t.fuera && pintar(x1, t)) hay = true; });
-      if (hay && D.limCentro) {
-        if (!mascara) mascara = document.createElement('canvas');
-        if (mascara.width !== pw || mascara.height !== ph) { mascara.width = pw; mascara.height = ph; }
-        var m = mascara.getContext('2d');
-        [['x', L[0], 0, L[2], 0, fx], ['y', 0, L[1], 0, L[3], fy]].forEach(function (g) {
-          m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, pw, ph); m.setTransform(k, 0, 0, k, -ax * k, -ay * k);
-          m.save(); m.beginPath(); m.rect(L[0], L[1], L[2] - L[0], L[3] - L[1]); m.clip();
-          var lg = m.createLinearGradient(g[1], g[2], g[3], g[4]); [[0, 0], [g[5], 1], [1 - g[5], 1], [1, 0]].forEach(function (st) { lg.addColorStop(st[0], 'rgba(255,255,255,' + st[1] + ')'); });
-          m.fillStyle = lg; m.fillRect(L[0], L[1], L[2] - L[0], L[3] - L[1]);
-          circulos.forEach(function (q) { var r = m.createRadialGradient(q[0], q[1], 0, q[0], q[1], 700); [[0, 1], [0.55, 1], [1, 0]].forEach(function (st) { r.addColorStop(st[0], 'rgba(255,255,255,' + st[1] + ')'); }); m.fillStyle = r; m.beginPath(); m.arc(q[0], q[1], 700, 0, 2 * Math.PI); m.fill(); });
-          m.restore();
-          x1.save(); x1.setTransform(1, 0, 0, 1, 0, 0); x1.globalCompositeOperation = 'destination-in'; x1.drawImage(mascara, 0, 0); x1.restore();
-        });
-      }
-      trazos[1].forEach(function (t) { if (t.fuera) pintar(x1, t); });
-      }
-    }
+    function llegaCanvas() { clearTimeout(tLlega); tLlega = setTimeout(function () { if (enCanvas) { mueve.classList.remove('is-espera'); mueve.classList.add('is-cv'); } }, calm ? 0 : 620); }
+    function encajarCanvas() { if (enCanvas) fondoCv.colocar(vbC, { x: vb.x, y: vb.y, w: vb.w, h: vb.h }, W(), H()); }
+    function pintarCanvas() { encajarCanvas(); fondoCv.pedir({ x: vb.x, y: vb.y, w: vb.w, h: vb.h }); }
     // en caliente: la capa ya pintada se desplaza y escala hasta la vista de ahora; si no la cubre o se ha escalado mucho, se pinta ya.
     // Lo que va encima (medallones, sedes, rótulos) se escala con ella hasta que se pinta al parar (140 ms).
     function mover() {
@@ -228,7 +164,7 @@
       if (k < 0.5 || k > 2.5 || x0 > 0 || y0 > 0 || x1 < w || y1 < h) return aplicar();
       Z = vb.w / w; if (lejanas) pista();
       mueve.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
-      reescalar();
+      encajarCanvas(); reescalar();
       clearTimeout(tVista); tVista = setTimeout(aplicar, 140);
     }
     // Tamaño de los símbolos de sede: en la portada, más pequeños al alejar (hasta un 60 %), para que la ciudad entera no quede tapada.
@@ -240,6 +176,7 @@
       var Zs = Z * escalaSede();
       simbolos.forEach(function (s) { if (s.g.style.visibility !== 'hidden' && s.g.hasAttribute('transform')) s.g.setAttribute('transform', 'translate(' + s.x.toFixed(1) + ' ' + s.y.toFixed(1) + ') scale(' + Zs.toFixed(3) + ')'); });
       for (var k in marcas) { var t = marcas[k].getAttribute('transform'); if (t) marcas[k].setAttribute('transform', t.replace(/scale\([^)]*\)/, 'scale(' + Z.toFixed(3) + ')')); }
+      cortejos.forEach(function (c) { c.escala(Z); }); svg.classList.toggle('is-lejos', Z > 5); // con la ciudad entera, solo los medallones: las líneas quedarían tapadas
       colocarYo();
       gE.style.display = 'none';
     }
@@ -273,14 +210,11 @@
       if (!xs.length) return null; if (soloCaja) return api.caja(xs, ys, m); api.volar(api.caja(xs, ys, m), ms);
     };
     api.ponerDia = function (lista) {
-      hs = lista; gR.textContent = ''; gM.textContent = ''; marcas = {}; estados = {}; var usados = {};
+      hs = lista; mueve.classList.toggle('is-recorridos', !!hs.length); gM.textContent = ''; marcas = {}; estados = {}; var cols = window.OCRutas.colores(hs);
       hs.forEach(function (h, i) {
-        var base = h.col || h.coln0 || PAL[i % PAL.length], k = usados[base] = (usados[base] || 0) + 1, hc = k > 1 ? variar(base, k - 1) : base, d = '', pts = ruta(h);
-        pts.forEach(function (p, j) { var q = pts[j - 1]; d += (!j || (!p[6] && !q[6] && Math.hypot(p[0] - q[0], p[1] - q[1]) > 150)) ? 'M' + p[0] + ' ' + p[1] : 'L' + p[0] + ' ' + p[1]; });
-        el('path', { 'class': 'oc-pl-ruta-filo', d: d }, gR); // filo oscuro debajo: el recorrido se separa de las calles
-        el('path', { 'class': 'oc-pl-ruta', d: d, 'data-s': h.s, style: '--hc:' + hc }, gR);
+        var hc = h.hc = cols[i].c;
         // Cada medallón lleva a la ficha completa en «En la calle» (enlace real, también con teclado)
-        var a = el('a', { 'class': 'oc-pl-marca', href: o.enlace ? o.enlace(h) : '#', 'aria-label': h.n, 'data-s': h.s }, gM);
+        var a = el('a', { 'class': 'oc-pl-marca', href: o.enlace ? o.enlace(h) : '#', 'aria-label': h.n, 'data-s': h.s, style: '--hc:' + hc }, gM);
         el('circle', { 'class': 'oc-pl-sombra', r: '22', cy: '2' }, a);
         el('circle', { 'class': 'oc-pl-galon', r: '21' }, a);
         if (h.img) { var cp = el('clipPath', { id: 'oc-pl-' + h.s }, a); el('circle', { r: '18' }, cp); el('image', Object.assign({ href: h.img, 'clip-path': 'url(#oc-pl-' + h.s + ')', preserveAspectRatio: 'xMidYMid slice' }, encuadre(h, 18)), a); }
@@ -426,10 +360,21 @@
     // (a pantalla completa los rótulos van a 12 px, no a 10,5: su hueco se calcula con esa letra)
     var anchoLetra = o.pantalla ? 6.65 : 5.8, altoEtq = o.pantalla ? 16 : 14;
     var ETQ = (D.etiquetas || []).slice().sort(function (a, b) { return (b[5] || 0) - (a[5] || 0); }).slice(0, 240).map(function (e) { var t = el('text', { 'class': 'oc-pl-calle-n' + (e[4] ? ' is-princ' : ''), dy: '.35em' }, gE); t.textContent = e[3]; t.style.display = 'none'; return { e: e, t: t, w: e[3].length * anchoLetra + 10 }; });
+    // nombres del mar y de los ríos (areas.nombres, tools/itinerarios/nombres-agua.py): el primer sitio que cabe en lo que se ve del plano
+    var AGUAS = (A.nombres || []).map(function (n) { var t = el('text', { 'class': 'oc-pl-agua-n', dy: '.35em' }, gE); t.textContent = n[0]; t.style.display = 'none'; return { l: n[1], t: t, w: n[0].length * 9 + 8 }; });
+    function colocarAguas(puestos) {
+      var m = (o.margenes && o.margenes()) || (cajaSedes && cajaSedes.m) || { arriba: 60, abajo: 60, izq: 8, der: 50 };
+      AGUAS.forEach(function (q) {
+        var p = window.OCPlanoLuz && Z < 26 && window.OCPlanoLuz.sitio(q, vb, Z, [m.izq, m.arriba, W() - m.der, H() - m.abajo], gS.style.display === 'none' ? [] : simbolos.map(function (h) { return [(h.x - vb.x) / Z, (h.y - vb.y) / Z - 8, 16, 22]; }));
+        q.t.style.display = p ? '' : 'none'; if (!p) return;
+        q.t.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ') scale(' + Z.toFixed(3) + ')'); puestos.push([p[0], p[1], p.hw * Z, p.hh * Z]);
+      });
+    }
     function colocarEtiquetas() {
       if (!ETQ.length) return;
       var volando = base.classList.contains('is-volando'), puestos = [], x0 = vb.x, y0 = vb.y, x1 = vb.x + vb.w, y1 = vb.y + vb.h;
       gE.style.display = volando ? 'none' : ''; if (volando) return;
+      colocarAguas(puestos);
       ETQ.forEach(function (q) {
         var e = q.e, vis = Z < 7 && e[0] > x0 && e[0] < x1 && e[1] > y0 && e[1] < y1 && (e[5] || 0) / Z > q.w * 1.15;
         if (vis) {
@@ -452,23 +397,28 @@
         var e = (R - d) / 2; A.x -= dx / d * e; A.y -= dy / d * e; B.x += dx / d * e; B.y += dy / d * e;
       }
       ms.forEach(function (m) { m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ' ' + m.y.toFixed(1) + ') scale(' + Z.toFixed(3) + ')'); });
-      svg.classList.toggle('con-nombres', Z < 3.2);
+      svg.classList.toggle('con-nombres', Z < 3.2); svg.classList.toggle('is-lejos', Z > 5); cortejos.forEach(function (c) { c.escala(Z); });
     }
     api.ponerHora = function (t) {
-      T = t; gC.textContent = '';
-      if (enCanvas && trazos[2][0] && !tNoche) tNoche = requestAnimationFrame(function () { tNoche = 0; if (enCanvas && !mueve.style.transform && getComputedStyle(trazos[2][0].el).stroke !== colorPrinc) pintarCanvas(true); }); // en pleno gesto no: al soltar se pinta todo
+      T = t; gC.textContent = ''; cortejos = [];
+      if (enCanvas && !tNoche) tNoche = requestAnimationFrame(function () { tNoche = 0; if (enCanvas && !mueve.style.transform) pintarCanvas(); }); // en pleno gesto no: al soltar se pinta todo
       hs.forEach(function (h) {
         var pts = ruta(h), paso = enTramo(pts, T), cruz = h.t.cruz ? enTramo(h.t.cruz, T) : null, est = estado(h, T);
         if (marcas[h.s]) marcas[h.s].setAttribute('data-estado', est);
-        if (estados[h.s] !== est) { estados[h.s] = est; Array.prototype.forEach.call(gR.querySelectorAll('[data-s="' + h.s + '"]'), function (r) { r.setAttribute('data-estado', est); }); }
+        estados[h.s] = est;
         // el cortejo ocupa la calle desde el paso hasta la cruz de guía (solo si la cruz va por el recorrido conocido)
-        if (est === 'calle' && h.t.paso && cruz && paso) {
-          var d = 'M' + paso.x + ' ' + paso.y, best = paso.i, bd = Infinity;
-          for (var j = paso.i; j < Math.min(pts.length, paso.i + 600); j++) { var dd = Math.hypot(pts[j][0] - cruz.x, pts[j][1] - cruz.y); if (dd < bd) { bd = dd; best = j; } }
-          for (var k = paso.i + 1; k <= best; k++) d += 'L' + pts[k][0] + ' ' + pts[k][1];
-          if (bd < 80) d += 'L' + cruz.x + ' ' + cruz.y;
-          el('path', { 'class': 'oc-pl-cortejo-halo', d: d }, gC);
-          el('path', { 'class': 'oc-pl-cortejo', d: d }, gC);
+        if (est === 'calle' && paso) {
+          var d = '', cab = paso, tc = T, ult = pts[pts.length - 1][2];
+          if (h.t.paso && cruz) {
+            var best = paso.i, bd = Infinity; d = 'M' + paso.x + ' ' + paso.y;
+            for (var j = paso.i; j < Math.min(pts.length, paso.i + 600); j++) { var dd = Math.hypot(pts[j][0] - cruz.x, pts[j][1] - cruz.y); if (dd < bd) { bd = dd; best = j; } }
+            for (var k = paso.i + 1; k <= best; k++) d += 'L' + pts[k][0] + ' ' + pts[k][1];
+            if (bd < 80) d += 'L' + cruz.x + ' ' + cruz.y;
+            if (best > paso.i) { cab = { x: pts[best][0], y: pts[best][1], i: best }; tc = pts[best][2]; }
+          }
+          // y la próxima media hora de su cabeza, como en «En la calle»
+          var meta = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult)), gc = OCRutas.grupo(h.hc); gC.appendChild(gc.g); cortejos.push(gc);
+          gc.poner(d, meta && meta.i >= cab.i && ult > tc ? OCRutas.proximo(pts, cab, meta) : null, Z);
         }
       });
       colocar();

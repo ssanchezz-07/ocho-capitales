@@ -1,5 +1,37 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · Recorridos sin liarse: por dónde va cada una y su próxima media hora
+- **Por qué:** Pablo pidió primero que los recorridos «se deben diferenciar» y «que sean visibles». Se dibujaron todos enteros, cada uno con su color y en paralelo donde comparten calle, y lo rechazó: «No me gusta, investiga cómo hacerlo para ver sin liarte». No volver a poner todos los recorridos enteros a la vez.
+- **Por defecto:** el medallón de cada hermandad que está en la calle, el tramo que ocupa su cortejo y una flecha con lo que recorre en los próximos 30 minutos, todo en su color. Las que no están en la calle son un punto pequeño en su sitio. Se probó una red fina y neutra con las calles por las que pasa algo ese día: se confundía con el callejero y se quitó.
+- **El recorrido entero** sale solo al elegir una, con flechas de sentido y la vuelta más fina; las demás se apagan.
+- **De lejos** el cortejo es una línea limpia; los cirios y la cruz de guía aparecen al acercarse.
+- **En la portada,** con la ciudad entera a la vista, solo los medallones: las líneas quedaban tapadas y asomaban puntas sueltas.
+- **Encuadre:** el plano se ajusta a donde están ahora y a su próxima media hora, también al soltar la hora o al reproducir, salvo que la persona haya movido el plano.
+- **En qué se basa:** las apps de cofradías enseñan cabeza y cola de cada procesión, y las de transporte dejan el detalle para cuando se toca una línea.
+- **Color:** el del hábito. El que se parece demasiado a otro del mismo día se mueve hasta distinguirse (0,10 o más en OKLab en las 8 capitales). La ficha dice «Color del recorrido: su hábito» si es el mismo, y solo «Su hábito» si se ha movido. El mismo color va en el aro del medallón y en el de la foto de la lista.
+- **Velocidad:** el halo de las que están en la calle no late, que obligaba a repintar en cada fotograma.
+- **Móvil:** al abrir una ficha, el plano sube hasta la cabecera y el recorrido se encuadra en lo que queda a la vista. La zona de toque de los medallones no baja de 44 px.
+- **Sin cambios:** las extraordinarias solas en su jornada (oro, con el recorrido entero encuadrado) y el plano de sedes fuera de temporada.
+- **Cíngulo de dos colores** del nazareno: trenzado, como en los juegos de la app.
+
+## 2026-12-23 · Planos: la ciudad de noche, con el agua profunda y con nombre (web)
+
+- **Qué se ve ahora:** mar y ríos en azul noche con una claridad fina junto a la costa; avenidas en dorado cálido con halo; templos encendidos; calles menores más suaves y más finas al alejar; nombres del mar y de los ríos en cursiva. Vale para el plano de sedes y para el de los recorridos.
+- **Dónde está:** lo usan `plano.js` y `calle.js`. Los colores y halos se declaran en CSS con `--luz`, no en el código.
+- **El fondo se pinta en otro hilo** (`site/assets/plano-pintor.js`, un Worker con OffscreenCanvas; `OCPlanoLuz.Fondo` en `site.js` lo encarga y coloca). Pablo: «sin olvidar la velocidad y eficiencia, sin cuelgues ni ralentizaciones». Antes, al parar de ampliar o arrastrar, la página se detenía mientras se pintaban miles de calles (0,6-0,9 s en un móvil lento simulado, también en la web ya publicada); ahora, entre 0,06 y 0,16 s (mediana de tres). Mientras llega lo nuevo se ve la ciudad entera pintada antes con menos detalle.
+- **Sin Worker, OffscreenCanvas o si el hilo falla o deja de contestar 7 s,** se pinta en la página con el mismo archivo.
+- **Portada:** las colgaduras y la vela compilan sus efectos sin esperar, y las colgaduras suben una textura por fotograma.
+- **Nombres del agua:** `tools/itinerarios/nombres-agua.py` los escribe en `areas.nombres`. Solo salen si caben dentro del agua y no pisan otra etiqueta. Jaén no tiene.
+- **Encuadre de 13 fotos pequeñas de titulares:** `site/data/encuadres-titulares.json`; solo afecta a la ficha, no al resto de usos de la foto.
+- **Descartado:** un halo de mar más saturado (se veía a bandas y artificial).
+
+## 2026-12-23 · El mar en los planos y tres arreglos en los juegos
+
+- **Mar:** en Cádiz, Málaga, Huelva y Almería tenía el mismo color que la tierra. `areas.mar` (hecho por el hilo de la app con la línea de costa de OpenStreetMap) es una lista de piezas: el primer anillo es el borde y los demás, huecos. Se pinta con `evenodd`. `superficies.mjs` lo conserva. En esas cuatro, «En la calle» no deja alejar ni mover la vista más allá de donde llega el mar, para que no se vea cortado en recto.
+- **Juegos, marchas:** no se pregunta por una marcha cuyo título lleva el nombre de su cofradía («Al Cristo del Amor»), ni en «¿a cuál está dedicada?» ni en «Adivina la marcha». Tampoco sale como respuesta falsa, porque se descartaba sola.
+- **Juegos, nazareno:** va sobre fondo claro, porque los hábitos negros no se veían.
+- **Juegos, racha:** «ayer» es el día anterior del calendario, no 24 horas menos: la noche del cambio de hora se perdía la racha.
+
 ## 2026-12-23 · Repaso de toda la web con auditores independientes (Pablo: «no pares hasta que los auditores escépticos expertos digan OK»)
 
 - **Método:** tres auditorías (diseño, contenido, técnica) sobre la web publicada; se arregla por tandas y otra ronda revisa el resultado compilado. Se compila en GitHub con una rama `prueba-red/…`, que pasa la red de seguridad y no publica nada.
