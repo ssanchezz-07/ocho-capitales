@@ -224,16 +224,14 @@
     var S = [0], T = p.map(function (q) { return q[2]; }), zT = z.map(function (q) { return q[2]; }), n = p.length - 1, i, j;
     for (i = 1; i <= n; i++) S.push(S[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
     if (z.length === p.length && z.every(function (q, k) { return q[0] === p[k][0] && q[1] === p[k][1]; })) return { S: S, T: T, zS: S, zT: zT };
-    var antes = T[0] - zT[0], sk = [], de = [], G = new Float64Array(n), ini = 0; // solo a 900 m de donde tocaría por la hora
+    var antes = T[0] - zT[0], sk = [], de = [], G = new Float64Array(n);
     for (j = 0; j < z.length; j++) {
       var q = z[j], N = new Float64Array(n).fill(1e15), D = new Int32Array(n), s = [], esp = interpola(T, S, q[2] + antes), m = 1e18, mi = 0;
-      for (i = ini; i < n && S[i] <= esp + 900; i++) {
+      for (i = 0; i < n; i++) {
         if (j && G[i] < m) { m = G[i]; mi = i; }
-        if (S[i + 1] < esp - 900) continue;
         var a = p[i], c = p[i + 1], dx = c[0] - a[0], dy = c[1] - a[1], k = Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
         s[i] = S[i] + k * (S[i + 1] - S[i]); N[i] = (j ? m : 0) + Math.hypot(a[0] + k * dx - q[0], a[1] + k * dy - q[1]) + Math.abs(s[i] - esp) * 0.03; D[i] = mi;
       }
-      while (ini < n - 1 && S[ini + 1] < esp - 1800) ini++;
       sk.push(s); de.push(D); G = N;
     }
     var l = []; i = G.indexOf(Math.min.apply(null, G));
