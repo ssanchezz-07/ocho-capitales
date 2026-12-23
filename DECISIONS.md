@@ -1,5 +1,12 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · Portada → «Semana Santa 2027»: vuelo de cámara
+
+- **Pablo:** «El clicar ahí debe tener una transición de zoom impresionante a la dicha página» (el botón «Fechas y qué traerá cada capital»).
+- **Decisión:** un solo plano de cámara con View Transitions (portada.css, sin JavaScript): cae desde la órbita hasta rozar las luces de Andalucía y se abre sobre las ocho capitales. Dura 1,5 s y al volver hace el viaje contrario. La página de llegada enseña la foto algo más cerca que la portada.
+- **Descartado:** quedarse muy cerca al llegar (2,3 aumentos): en el móvil, Huelva, Cádiz y Almería quedaban fuera de la pantalla.
+- Con «reducir movimiento», sin vuelo. Si se llega desde otra página, la escena solo aparece.
+
 ## 2026-12-23 · Buscadores con IA, títulos y remates de «En la calle»
 - **Buscadores con IA, abiertos.** Pablo eligió «Abrir solo la búsqueda». Salen de la lista cerrada de robots.txt OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot y MistralAI-User. Los que recogen contenido para entrenar (GPTBot, ClaudeBot, Google-Extended, CCBot…) siguen cerrados, igual que la reserva de minería de datos y la cabecera noai. El aviso legal lo dice.
 - **Títulos con lo que busca la gente** (pestaña y Google; el título visible no cambia): «Semana Santa de X: hermandades y horarios», «Recorridos y templos de la Semana Santa de X» y «Hermandades de Semana Santa de las ocho capitales andaluzas». Lleva «templos» porque fuera de temporada la página enseña los templos.
