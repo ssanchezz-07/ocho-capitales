@@ -63,12 +63,15 @@
   // cada vez que una línea [x, y, minuto…] pasa a menos de «r» metros: el minuto en su punto más cercano y cuántos metros lleva andados.
   // Un tramo estimado o sin calle conocida no cuenta: de ahí no se afirma ninguna hora
   function pasadas(l, x, y, r) {
-    var todas = [], m = null, max = 0, s = 0;
+    var todas = [], m = null, max = 0, s = 0, rato = 0;
+    function otra(d, t, s, o) { m = { d: d, t: t, s: s, o: o, e: rato }; todas.push(m); max = 0; }
     for (var i = 1; l && window.OCRutas && i < l.length; i++) {
-      var a = l[i - 1], b = l[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (L * L || 1))), d = Math.hypot(a[0] + k * dx - x, a[1] + k * dy - y);
+      var a = l[i - 1], b = l[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (L * L || 1))), d = Math.hypot(a[0] + k * dx - x, a[1] + k * dy - y), t = a[2] + k * (b[2] - a[2]), o = k > 0.98 && b[4] || k < 0.02 && a[4];
       if (d < r && !window.OCRutas.sinCalle(a, b)) {
-        if (!m || (max > r * 1.3 && s + k * L - m.s > 100)) { todas.push(m = { d: 1e9 }); max = 0; } // se había ido y vuelve: es otra pasada
-        if (d < m.d - 0.5) { m.d = d; m.t = a[2] + k * (b[2] - a[2]); m.s = s + k * L; max = 0; }
+        if (!m || (max > r * 1.3 && s + k * L - m.s > 100)) { rato++; otra(d, t, s + k * L, o); } // se había ido y vuelve
+        else if (t - m.t > 8 && d < m.d + 12) otra(d, t, s + k * L, o); // sigue o vuelve aquí un buen rato después, sin haberse alejado
+        else if (d < m.d - 0.5) { m.d = d; m.t = t; m.s = s + k * L; m.o = o; max = 0; }
+        if (L < 5 && b[2] - m.t > 8 && d < m.d + 12) otra(d, b[2], s + L, b[4]); // parada: hasta que echa a andar
       }
       max = Math.max(max, Math.hypot(b[0] - x, b[1] - y)); s += L;
     }
@@ -76,8 +79,12 @@
     return todas;
   }
   var menor = function (l, f) { return l.reduce(function (a, b) { return a && f(a) <= f(b) ? a : b; }, null); };
-  // la pasada a la que se va: la más cercana a la cita, y antes la que está por venir que la que ya ha pasado
-  function laDeLaCita(l, m) { return menor(l, function (q) { return q.t >= m - 1 ? Math.max(0, q.t - m) : (m - q.t) * 6; }); }
+  // la pasada a la que se va: la más cercana a la cita, y antes la que está por venir que la que ya ha pasado. Si en ese mismo rato
+  // hay una hora oficial, manda esa
+  function laDeLaCita(l, m) {
+    var P = menor(l, function (q) { return q.t >= m - 1 ? Math.max(0, q.t - m) : (m - q.t) * 6; });
+    return P && !P.o && l.filter(function (q) { return q.o && q.e === P.e && q.t >= m - 1; })[0] || P;
+  }
   var JORNADA = { 'Viernes de Dolores': -9, 'Sábado de Pasión': -8, 'Domingo de Ramos': -7, 'Lunes Santo': -6, 'Martes Santo': -5, 'Miércoles Santo': -4, 'Jueves Santo': -3, 'Jueves Santo y Madrugada': -3, 'Madrugá': -2, 'Viernes Santo': -2, 'Sábado Santo': -1, 'Domingo de Resurrección': 0 };
   function pascua(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1) / 6e4; }
   // la hora de la cita en minutos de la jornada de esa cofradía (pasa de 1.440 de madrugada); null si ese día no sale
