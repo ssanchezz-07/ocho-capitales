@@ -1518,9 +1518,8 @@ button, .oc-btn, .oc-chips a, .oc-chips button, .oc-daynav a, .oc-tabbar a, .oc-
 .has-sel .oc-c-marca:not(.is-sel), .has-sel .oc-c-cruz:not(.is-sel) { opacity: .34; }
 .oc-c-guia { fill: none; stroke: rgb(240 215 156 / .75); stroke-width: 1.5px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .oc-c-guia-punto { fill: #f0d79c; }
-/* nombre bajo cada medallón: solo al acercar (o en la elegida), con contorno para leerse sobre las calles */
+/* nombre junto a cada medallón, con contorno para leerse sobre las calles; el sitio y el tamaño los pone OCRutas.rotular */
 .oc-c-nombre { display: none; fill: #fff; font: 600 13px/1 var(--sans); text-anchor: middle; paint-order: stroke; stroke: #1a0b26; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
-.con-nombres .oc-c-nombre, .oc-c-marca.is-sel .oc-c-nombre { display: block; }
 .oc-calle-svg.is-arrastrando { cursor: grabbing; }
 /* el cortejo: la calle que ocupa ahora, en el color de su hermandad y con la fila de cirios encendidos encima */
 .oc-c-cortejo path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -2067,8 +2066,7 @@ html { overflow-x: clip; } /* el lienzo de la portada va de borde a borde (100vw
 .oc-pl-marca[data-estado="calle"] .oc-pl-galon { stroke-width: 3.5; }
 .oc-pl-fondo { fill: #3a1c55; }
 .oc-pl-ini { font: 400 22px/1 var(--display); fill: var(--oro-claro); text-anchor: middle; }
-.oc-pl-nombre { font: 600 11px/1 var(--sans); fill: var(--marfil); text-anchor: middle; paint-order: stroke; stroke: rgb(20 8 30 / .85); stroke-width: 3.5px; stroke-linejoin: round; opacity: 0; transition: opacity 160ms; }
-.con-nombres .oc-pl-marca[data-estado="calle"] .oc-pl-nombre { opacity: 1; }
+.oc-pl-nombre { font: 600 11px/1 var(--sans); fill: var(--marfil); text-anchor: middle; paint-order: stroke; stroke: rgb(20 8 30 / .85); stroke-width: 3.5px; stroke-linejoin: round; display: none; pointer-events: none; }
 .oc-pl-marca[data-estado="antes"], .oc-pl-marca[data-estado="despues"] { opacity: .42; }
 .oc-pl-marca[data-estado="despues"] image { filter: grayscale(1); }
 /* pie: en Andalucía, la invitación y la cuenta atrás; en la ciudad, jornada, hora y la entrada a la calle */

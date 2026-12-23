@@ -206,7 +206,9 @@
     // con «soloCaja», devuelven el encuadre sin mover la cámara (la portada lo usa como destino de su vuelo)
     api.encuadrar = function (ms, m, soloCaja) {
       var xs = [], ys = [], vivos = hs.filter(function (h) { return estado(h, T) === 'calle'; });
-      (vivos.length ? vivos : hs).forEach(function (h) { ruta(h).forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); });
+      // donde van ahora y su próxima media hora, como «En la calle»; una extraordinaria sola, o si no hay ninguna en la calle, el recorrido entero
+      if (vivos.length && !(hs.length === 1 && hs[0].x)) vivos.forEach(function (h) { [ruta(h), h.t.cruz].forEach(function (p) { if (p) for (var a = 0; a <= 30; a += 5) { var q = enTramo(p, T + a); if (q) { xs.push(q.x); ys.push(q.y); } } }); });
+      else hs.forEach(function (h) { ruta(h).forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); });
       if (!xs.length) return null; if (soloCaja) return api.caja(xs, ys, m); api.volar(api.caja(xs, ys, m), ms);
     };
     api.ponerDia = function (lista) {
@@ -219,7 +221,7 @@
         el('circle', { 'class': 'oc-pl-galon', r: '21' }, a);
         if (h.img) { var cp = el('clipPath', { id: 'oc-pl-' + h.s }, a); el('circle', { r: '18' }, cp); el('image', Object.assign({ href: h.img, 'clip-path': 'url(#oc-pl-' + h.s + ')', preserveAspectRatio: 'xMidYMid slice' }, encuadre(h, 18)), a); }
         else { el('circle', { 'class': 'oc-pl-fondo', r: '18' }, a); el('text', { 'class': 'oc-pl-ini', y: '7' }, a).textContent = h.ini; }
-        el('text', { 'class': 'oc-pl-nombre', y: '38' }, a).textContent = h.n.length > 22 ? h.n.slice(0, 21).replace(/\s+\S*$/, '') + '…' : h.n;
+        h.nomPl = OCRutas.nombre('oc-pl-nombre', h.n); a.appendChild(h.nomPl);
         marcas[h.s] = a;
       });
       api.ponerHora(T);
@@ -337,7 +339,11 @@
       var n = 0, vistas = {}; lejanas.forEach(function (s) { if ((s.x < vb.x || s.x > vb.x + vb.w || s.y < vb.y || s.y > vb.y + vb.h) && !vistas[s.h.s]) { vistas[s.h.s] = 1; n++; } });
       mas.hidden = !n; if (n) { var t = '+' + n + ' más lejos'; if (mas.textContent !== t) { mas.textContent = t; mas.setAttribute('aria-label', t + ': ver también ' + (n === 1 ? 'la sede más alejada' : 'las ' + n + ' sedes más alejadas')); } }
     }
-    api.zoom = function (f, ms) { var w = Math.max(250, Math.min(vb.w * f, maxAncho())), cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2; api.volar({ x: cx - w / 2, y: cy - w * H() / W() / 2, w: w }, ms == null ? 320 : ms); };
+    api.zoom = function (f, ms) { var w = Math.max(250, Math.min(vb.w * f, maxAncho())), m = (o.margenes && o.margenes()) || { arriba: 0, abajo: 0, izq: 0, der: 0 }, k = w / vb.w, px = (m.izq + W() - m.der) / 2, py = (m.arriba + H() - m.abajo) / 2, cx = vb.x + px * Z, cy = vb.y + py * Z, Zn = Z * k, cerca = null, dm = Infinity;
+      // si al acercar no quedaría a la vista ninguna cofradía de las que están en la calle, se va hacia la más próxima
+      if (k < 1) hs.forEach(function (h) { var p = estado(h, T) === 'calle' && enTramo(ruta(h), T); if (!p) return; var d = Math.max(Math.abs(p.x - cx) / ((W() - m.izq - m.der) / 2), Math.abs(p.y - cy) / ((H() - m.arriba - m.abajo) / 2)) / Zn; if (d < dm) { dm = d; cerca = p; } });
+      if (cerca && dm > 0.8) { cx = cerca.x; cy = cerca.y; }
+      api.volar({ x: cx - px * Zn, y: cy - py * Zn, w: w }, ms == null ? 320 : ms); }; // al centro de lo que se ve (la portada tapa el pie), no del plano entero
     function colocarSedes() {
       if (!simbolos.length) return;
       // más pequeños al alejar (escalaSede); a pantalla completa, se juntan los que están a menos de 46 px (lo que ocupa su zona de
@@ -372,9 +378,10 @@
         q.t.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ') scale(' + Z.toFixed(3) + ')'); puestos.push([p[0], p[1], p.hw * Z, p.hh * Z]);
       });
     }
+    var rotulos = [];
     function colocarEtiquetas() {
       if (!ETQ.length) return;
-      var volando = base.classList.contains('is-volando'), puestos = [], x0 = vb.x, y0 = vb.y, x1 = vb.x + vb.w, y1 = vb.y + vb.h;
+      var volando = base.classList.contains('is-volando'), puestos = rotulos.slice(), x0 = vb.x, y0 = vb.y, x1 = vb.x + vb.w, y1 = vb.y + vb.h;
       gE.style.display = volando ? 'none' : ''; if (volando) return;
       colocarAguas(puestos);
       ETQ.forEach(function (q) {
@@ -389,9 +396,9 @@
       });
     }
     function colocar() {
-      colocarEtiquetas(); colocarSedes(); colocarYo();
+      colocarSedes(); colocarYo(); rotulos = [];
       var ms = [];
-      hs.forEach(function (h) { var p = enTramo(ruta(h), T), g = marcas[h.s]; if (g && p) ms.push({ g: g, x: p.x, y: p.y }); });
+      hs.forEach(function (h) { var p = enTramo(ruta(h), T), g = marcas[h.s]; if (g && p) ms.push({ g: g, h: h, x: p.x, y: p.y }); });
       var R = 44 * Z; // si dos medallones se pisan en pantalla, se separan
       for (var it = 0; it < 6; it++) for (var a = 0; a < ms.length; a++) for (var b = a + 1; b < ms.length; b++) {
         var A = ms[a], B = ms[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy); if (d >= R) continue;
@@ -399,7 +406,15 @@
         var e = (R - d) / 2; A.x -= dx / d * e; A.y -= dy / d * e; B.x += dx / d * e; B.y += dy / d * e;
       }
       ms.forEach(function (m) { m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ' ' + m.y.toFixed(1) + ') scale(' + Z.toFixed(3) + ')'); });
-      svg.classList.toggle('con-nombres', Z < 3.2); svg.classList.toggle('is-lejos', Z > 5); cortejos.forEach(function (c) { c.escala(Z); });
+      if (ms.length && !base.classList.contains('is-volando')) {
+        var mg = (o.margenes && o.margenes()) || { abajo: 0, der: 0, arriba: 0 }, px = function (m) { return [(m.x - vb.x) / Z, (m.y - vb.y) / Z]; }, cam = [];
+        hs.forEach(function (h) { if (estado(h, T) === 'calle') for (var a = 5; a <= 30; a += 5) cam.push(px(enTramo(ruta(h), T + a))); });
+        var lr = ms.map(function (m) { var p = px(m); return { t: m.h.nomPl, x: p[0], y: p[1], ver: estado(m.h, T) === 'calle' }; });
+        OCRutas.rotular(lr, 1, W() - 8, H() - mg.abajo + 8, cam, [[W() / 2, 20, W() / 2, 22], [W() - 28, H() - mg.abajo - 70, 34, 90]]);
+        lr.forEach(function (q) { var x = vb.x + q.x * Z, y = vb.y + q.y * Z, c = q.caja; rotulos.push([x, y, 23 * Z, 23 * Z]); if (c) rotulos.push([x + c[0] * Z, y + c[1] * Z, c[2] * Z, c[3] * Z]); });
+      }
+      colocarEtiquetas(); // las calles, al final: no pisan medallones ni nombres de hermandades
+      svg.classList.toggle('is-lejos', Z > 5); cortejos.forEach(function (c) { c.escala(Z); });
     }
     api.ponerHora = function (t) {
       T = t; gC.textContent = ''; cortejos = [];
