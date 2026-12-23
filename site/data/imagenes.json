@@ -5848,22 +5848,22 @@
   },
   "servitas-cadiz": {
    "virgen": {
-    "w": 766,
-    "h": 1024,
+    "w": 960,
+    "h": 1288,
     "widths": [
      160,
      480,
-     766
+     960
     ],
     "escudo": false,
-    "autor": "Consejo de Hermandades de Cádiz",
+    "autor": "Servitas (Cádiz)",
     "licencia": "",
     "licurl": "",
-    "pagina": "https://consejocofradiascadiz.es/servitas-cadiz/",
-    "foco": "50% 30%",
+    "pagina": "https://servitascadiz.es/?page_id=226",
+    "foco": "50% 45%",
     "cedida": true,
     "local": "scripts/cedidas/cadiz/servitas-cadiz-virgen.jpg",
-    "tam": 235110,
+    "tam": 592542,
     "titular": "María Santísima de los Dolores"
    }
   },
