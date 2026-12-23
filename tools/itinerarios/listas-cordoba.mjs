@@ -32,7 +32,7 @@ const IDS = {
 // El lector no recoge la columna «cruz de guía» del Perdón (Miércoles Santo, primera columna de la página).
 // Transcrita a mano del texto del PDF (pdftotext -layout), fila a fila y con la misma ortografía.
 const PERDON_CRUZ = [
-  ['17:00', 'SALIDA (17:15)'], ['17:10', 'BUEN PASTOR'], ['17:20', 'VALLADARES'], ['17:40', 'TESORO'], ['17:50', 'TESORO'],
+  ['17:10', 'SALIDA (17:15)'], ['17:20', 'BUEN PASTOR'], ['17:30', 'VALLADARES'], ['17:40', 'TESORO'], ['17:50', 'TESORO'],
   ['18:00', 'PLAZA DE LA TRINIDAD'], ['18:10', 'LOPE DE HOCES'], ['18:20', 'PUERTA ALMODÓVAR'], ['18:30', 'DOCTOR FLEMING'],
   ['18:40', 'DOCTOR FLEMING'], ['18:50', 'DOCTOR FLEMING'], ['19:00', 'DOCTOR FLEMING'], ['19:10', 'CAMPO SANTOS MÁRTIRES'],
   ['19:20', 'SANTA TERESA JORNET'], ['19:30', 'RONDA DE ISASA'], ['19:40', 'ENTRADA C.O. 19:45'], ['19:50', 'TRIUNFO'],
