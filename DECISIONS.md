@@ -1,5 +1,14 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · Horas de salida que no cuadraban entre la ficha y el plano
+
+- **El Perdón (Córdoba):** la ficha daba 17:40, que es la salida del final del cortejo. La cruz de guía sale a las 17:15 (rejilla oficial de la Agrupación, p. 5). El lector no recogía su columna, así que la ficha tomaba la otra. Ahora está en `itinerarios-2026.json`. En el plano, Buen Pastor pasa a 17:20 y Valladares a 17:30, que se habían copiado una fila antes.
+- **Sevilla, 8 cofradías:** la ficha estaba bien (Nómina oficial del Consejo, y Radio Sevilla da lo mismo). El plano llevaba la hora del programa de Canal Sur. La salida del plano pasa a la de la Nómina: la Cena 14:00, la Redención 14:45, San Benito 16:00, el Carmen 14:45, las Siete Palabras 20:50, la Quinta Angustia 19:36, San Isidoro 19:40 y los Servitas 15:15.
+- **San Benito, hasta la Campana:** las filas de Canal Sur la ponían en la calle antes de salir. Muro de los Navarros (17:00) y Orfila (18:30) van con Radio Sevilla. Juan de Mesa, Laraña y Trajano se quedan sin hora, porque ninguna otra fuente la da.
+- **No son errores:**
+  - Cádiz: la ficha da la cruz de guía y el plano el paso, entre 15 y 40 minutos después, en las 33 salidas.
+  - Monte Calvario (Málaga): sale a las 15:00 de la ermita con el Yacente y a las 16:00 de la basílica con los tronos. Las dos horas están en el PDF de la Agrupación.
+
 ## 2026-12-23 · «Enciende la vela»: un mar de velas (Pablo: «debería ser algo que funcione para todo», «y debe ser impresionante»)
 
 - **Qué fallaba:** la escena pasaba por un palio de Granada. Para quien es de otra ciudad, esa imagen no venía a cuento.

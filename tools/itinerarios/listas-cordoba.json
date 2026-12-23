@@ -7659,7 +7659,7 @@
      "tipo": "salida",
      "origen": "prensa y rejilla",
      "rejilla": "SALIDA",
-     "cruz": "17:00",
+     "cruz": "17:10",
      "final": "17:40",
      "hora": "17:15",
      "hora_final": "17:40",
@@ -7670,7 +7670,7 @@
      "tipo": "calle",
      "origen": "rejilla",
      "rejilla": "BUEN PASTOR",
-     "cruz": "17:10",
+     "cruz": "17:20",
      "final": "17:50",
      "tramo": "ida"
     },
@@ -7679,7 +7679,7 @@
      "tipo": "calle",
      "origen": "prensa y rejilla",
      "rejilla": "VALLADARES",
-     "cruz": "17:20",
+     "cruz": "17:30",
      "final": "18:00",
      "tramo": "ida"
     },
