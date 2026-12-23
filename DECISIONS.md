@@ -1,5 +1,12 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · El mar en los planos y tres arreglos en los juegos
+
+- **Mar:** en Cádiz, Málaga, Huelva y Almería tenía el mismo color que la tierra. `areas.mar` (hecho por el hilo de la app con la línea de costa de OpenStreetMap) es una lista de piezas: el primer anillo es el borde y los demás, huecos. Se pinta con `evenodd`. `superficies.mjs` lo conserva.
+- **Juegos, marchas:** no se pregunta por una marcha cuyo título lleva el nombre de su cofradía («Al Cristo del Amor»), ni en «¿a cuál está dedicada?» ni en «Adivina la marcha».
+- **Juegos, nazareno:** va sobre fondo claro, porque los hábitos negros no se veían.
+- **Juegos, racha:** «ayer» es el día anterior del calendario, no 24 horas menos: la noche del cambio de hora se perdía la racha.
+
 ## 2026-12-23 · Repaso de toda la web con auditores independientes (Pablo: «no pares hasta que los auditores escépticos expertos digan OK»)
 
 - **Método:** tres auditorías (diseño, contenido, técnica) sobre la web publicada; se arregla por tandas y otra ronda revisa el resultado compilado. Se compila en GitHub con una rama `prueba-red/…`, que pasa la red de seguridad y no publica nada.

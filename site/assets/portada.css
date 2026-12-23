@@ -276,6 +276,7 @@
 /* ---- planos de ciudad más legibles (Pablo, 26-oct: «no se ven claros estos mapas») ---- */
 .oc-portada .oc-pl-calles { stroke: rgb(226 212 246 / .32); stroke-width: 1.25; }
 .oc-portada .oc-pl-princ { stroke: rgb(242 230 255 / calc(.56 + var(--noche, 0) * .1)); stroke-width: 2.8; }
+.oc-portada .oc-c-mar { fill: rgb(78 120 200 / .34); }
 .oc-portada .oc-c-agua { fill: rgb(78 120 200 / .46); }
 .oc-portada .oc-c-costa { stroke: rgb(160 192 246 / .75); }
 .oc-portada .oc-c-parque { fill: rgb(104 168 116 / .3); }
