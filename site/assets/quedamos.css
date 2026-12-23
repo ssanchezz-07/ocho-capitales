@@ -1,0 +1,86 @@
+/* «Quedamos aquí» (assets/quedamos.js): la ciudad en 3D con la luz de la cita y, encima, la papeleta con la hora, el sitio y cómo llegar */
+.oc-qd [hidden] { display: none !important; }
+.oc-qd-cita { position: relative; }
+.oc-qd-escena { position: relative; height: clamp(390px, 62svh, 640px); margin-inline: calc(50% - 50vw); overflow: hidden; isolation: isolate; background: linear-gradient(#1b0f33, #2c1a44 45%, #14081d); color: #fff; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.oc-qd-escena > canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; }
+.oc-qd-escena.es-3d > canvas { opacity: 1; transition: opacity .6s linear; cursor: grab; }
+.oc-qd-mapa { position: absolute; inset: 0; --ink: #f4eff9; --bg: #14081d; --gold: #d9b560; }
+.oc-qd-pin path { fill: #d9b560; stroke: #14081d; stroke-width: 2px; stroke-linejoin: round; }
+.oc-qd-pin circle { fill: #14081d; }
+.oc-qd-pin .oc-qd-pie { fill: rgb(20 8 29 / .45); }
+/* arriba, el título sobre el cielo; abajo, la ciudad se apaga hacia la papeleta */
+.oc-qd-escena::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(rgb(20 8 29 / .74), rgb(20 8 29 / .34) 88px, transparent 170px), linear-gradient(0deg, rgb(20 8 29 / .86), transparent 170px); }
+.oc-qd { position: relative; }
+.oc-qd-tit { margin: 0 0 14px; }
+.con-cita .oc-qd-tit { position: absolute; z-index: 4; top: 14px; left: 0; right: 74px; margin: 0; pointer-events: none; }
+.con-cita .oc-qd-tit h1 { margin: 0; color: #fff; font: 400 clamp(min(2.3rem, 40px), 10.5vw, min(3.4rem, 56px))/.95 var(--display); }
+.con-cita .oc-qd-tit p { margin: 4px 0 0; color: #efe6f7; font-size: min(1.05rem, 22px); font-weight: 600; }
+/* el pie de la escena: el crédito y, debajo, las horas; con letra grande crece hacia arriba y no se pisan */
+.oc-qd-pie { position: absolute; z-index: 5; left: 12px; right: 12px; bottom: 66px; display: grid; gap: 6px; justify-items: end; pointer-events: none; }
+.oc-qd-pie > * { pointer-events: auto; }
+.oc-qd .oc-pl-osm { position: absolute; z-index: 4; top: auto; bottom: 62px; right: 8px; left: auto; }
+.oc-qd-osm, .oc-qd .oc-pl-osm { padding: 5px 8px; border-radius: 8px; background: rgb(20 8 29 / .62); color: #efe6f7; font-size: min(.72rem, 13px); line-height: 1.25; text-decoration: none; text-align: right; }
+.oc-qd-escena:not(.es-3d) .oc-qd-osm, .oc-qd-escena.es-3d .oc-pl-osm { display: none; }
+/* el punto: un clavo dorado con su anillo en el suelo; la cofradía: el titular con su nombre, donde va a esa hora */
+.oc-qd-signo, .oc-qd-grupo { position: absolute; z-index: 3; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.es-3d .oc-qd-signo, .es-3d .oc-qd-grupo.is-ver { opacity: 1; transition: opacity .3s linear; }
+.oc-qd-signo { background: none; }
+.oc-qd-signo::before { content: ''; position: absolute; left: -27px; top: -14px; width: 48px; height: 22px; border: 3px solid #f0d28a; border-radius: 50%; background: rgb(240 210 138 / .28); box-shadow: 0 0 0 1.5px rgb(20 8 29 / .7), inset 0 0 0 1px rgb(20 8 29 / .5); }
+.oc-qd-signo::after { content: ''; position: absolute; left: -15px; bottom: 0; width: 30px; height: 42px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 42'%3E%3Cpath d='M15 40.5C9 30 2 22.500 2 14.500a13 13 0 0 1 26 0C28 22.500 21 30 15 40.5z' fill='%23f0d28a' stroke='%2314081d' stroke-width='2'/%3E%3Ccircle cx='15' cy='14.5' r='4.500' fill='%2314081d'/%3E%3C/svg%3E") center / contain no-repeat; }
+.oc-qd-signo.es-junto::after { opacity: 0; }
+.oc-qd-grupo { z-index: 4; }
+.oc-qd-grupo::before { content: ''; position: absolute; left: -1px; bottom: 0; width: 2px; height: 30px; background: #fff4d4; box-shadow: 0 0 0 1px rgb(20 8 29 / .55); }
+.oc-qd-grupo img { position: absolute; left: -30px; bottom: 44px; width: 60px; max-width: none; height: 60px; box-sizing: border-box; border: 3px solid #fff4d4; border-radius: 50%; object-fit: cover; background: #2b1140; box-shadow: 0 0 0 2px #14081d, 0 8px 18px rgb(0 0 0 / .55); }
+.oc-qd-grupo b { position: absolute; left: 0; bottom: 26px; transform: translateX(-50%); padding: 3px 9px 4px; border-radius: 7px; background: #fff4d4; color: #1a0b26; font-size: min(.84rem, 19px); font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.oc-qd-rotulos { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; }
+.en-reposo .oc-qd-rotulos { opacity: 1; transition: opacity .35s linear; }
+.oc-qd-rotulos span { position: absolute; left: 0; top: 0; color: #fff; font-size: min(.8rem, 17px); font-weight: 600; line-height: 1.2; white-space: nowrap; text-shadow: 0 0 3px #14081d, 0 0 6px #14081d, 0 1px 2px #14081d; }
+.oc-qd-zoom { position: absolute; z-index: 5; right: 12px; top: 14px; display: grid; gap: 8px; }
+.oc-qd-zoom button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgb(255 255 255 / .22); border-radius: 14px; background: rgb(28 14 42 / .78); color: #fff; font: 600 22px/1 var(--sans); cursor: pointer; }
+.oc-qd-zoom svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.oc-qd-escena:not(.es-3d) [data-qd-gira] { display: none; }
+/* las horas que se pueden mirar: la ciudad cambia de luz y la cofradía avanza hasta ahí */
+.oc-qd-horas { display: flex; gap: 6px; width: 100%; max-width: 420px; }
+.oc-qd-horas button { flex: 1; min-width: 0; min-height: 56px; padding: 6px 4px; border: 1px solid rgb(255 255 255 / .24); border-radius: 14px; background: rgb(28 14 42 / .84); color: #f1e8fa; font: 500 min(.82rem, 17px)/1.15 var(--sans); cursor: pointer; }
+.oc-qd-horas b { display: block; color: #fff; font: 400 1.65rem/1 var(--display); }
+.oc-qd-horas button[aria-pressed="true"] { border-color: #e6c678; background: #e6c678; color: #1a0b26; }
+.oc-qd-horas button[aria-pressed="true"] b { color: #1a0b26; }
+.oc-qd-horas button:active { transform: scale(.97); }
+/* la papeleta */
+.oc-qd-papel { position: relative; z-index: 6; width: min(100%, 470px); margin: -56px auto 0; padding: 26px 20px 24px; box-sizing: border-box; background: #f5ead3; color: #2a1038; --m: radial-gradient(circle 6px at 50% 0, #0000 97%, #000) 0 0 / 22px 51% repeat-x, radial-gradient(circle 6px at 50% 100%, #0000 97%, #000) 0 100% / 22px 51% repeat-x; -webkit-mask: var(--m); mask: var(--m); }
+.oc-qd-cab { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.oc-qd-cab > div { min-width: min-content; flex: 1 1 0; }
+.oc-qd-hora { margin: 0; color: #4a1b63; font: 400 clamp(88px, 29vw, 134px)/.78 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.oc-qd-hora:empty { display: none; }
+.oc-qd-n { margin: 16px 0 0; color: #2a1038; font: 400 clamp(1.9rem, 8.4vw, 2.5rem)/1 var(--display); overflow-wrap: anywhere; text-wrap: balance; }
+.oc-qd-n:focus, .oc-qd-vacio p:focus { outline: none; }
+.oc-qd-foto { flex: none; width: clamp(96px, 29vw, 132px); aspect-ratio: 4 / 5; overflow: hidden; background: #2b1140; }
+.oc-qd-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.oc-qd-papel > p { margin: 10px 0 0; font-size: 1.06rem; line-height: 1.42; }
+.oc-qd-papel > p a { color: #4a1b63; font-weight: 700; }
+.oc-qd-papel > .oc-qd-dia { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin: 18px 0 16px; padding: 12px 0; border-block: 2px dashed #b49b72; font-weight: 600; }
+.oc-qd-dia span:first-child::first-letter { text-transform: uppercase; }
+.oc-qd-dia span + span { color: #5d4668; font-weight: 500; }
+.oc-qd-acc { display: grid; gap: 10px; margin-top: 18px; }
+.oc-qd-acc .oc-btn { white-space: normal; text-align: center; min-height: 52px; border-color: #2b1140; background: #2b1140; color: #fff; }
+.oc-qd-acc .oc-btn.is-quiet { border-color: #8a7350; background: transparent; color: #2a1038; }
+.oc-qd-papel a:focus-visible, .oc-qd-papel button:focus-visible { outline: 3px solid #4a1b63; outline-offset: 2px; }
+.oc-qd-zoom button:focus-visible, .oc-qd-horas button:focus-visible, .oc-qd-osm:focus-visible { outline: 3px solid #e2c47a; outline-offset: 2px; }
+.oc-qd-mas { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; margin: 14px auto 0; }
+.oc-qd-mas a { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-weight: 600; }
+.oc-qd-vacio { max-width: 46ch; font-size: 1.1rem; }
+.oc-qd-vacio p { margin: 0 0 18px; }
+@media (hover: hover) { .oc-qd-acc .oc-btn:hover { background: #43205f; } .oc-qd-acc .oc-btn.is-quiet:hover { background: #ecdcb9; color: #2a1038; border-color: #2a1038; } .oc-qd-horas button[aria-pressed="false"]:hover { background: #3a2352; } }
+@media (min-width: 740px) {
+  .oc-qd-cita { display: grid; grid-template-columns: minmax(0, 1fr) 386px 28px; }
+  .oc-qd-escena { grid-area: 1 / 1 / 2 / 4; height: auto; min-height: clamp(520px, 80svh, 860px); margin-inline: 0; border-radius: 22px; }
+  .oc-qd-papel { grid-area: 1 / 2; align-self: center; width: auto; margin: 28px 0; }
+  .oc-qd-mas { grid-area: 2 / 1 / 3 / 4; }
+  .con-cita .oc-qd-tit { top: 22px; left: 26px; }
+  .oc-qd-pie { left: 20px; right: 434px; bottom: 20px; justify-items: start; }
+  .oc-qd .oc-pl-osm { bottom: 14px; right: auto; left: 16px; }
+  .oc-qd-osm { text-align: left; }
+  .oc-qd-hora { font-size: 122px; } .oc-qd-foto { width: 116px; }
+  .oc-qd-zoom { right: auto; left: 26px; top: 122px; }
+}
+@media (prefers-reduced-motion: reduce) { .oc-qd-escena > canvas, .oc-qd-signo, .oc-qd-grupo, .oc-qd-rotulos { transition: none !important; } }

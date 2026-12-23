@@ -138,6 +138,7 @@ export function escribeCabeceras({ DIST, BASE, SITE, redirecciones = [] }) {
       .map((f) => [b + 'assets/' + f, ['Cache-Control: ' + fijo]]),
     [b + 'assets/vendor/*', ['Cache-Control: ' + fijo]],
     [b + 'assets/fonts/*', ['Cache-Control: ' + fijo]],
+    [b + 'assets/ciudad3d/*', ['Cache-Control: ' + fijo]], // se piden con ?v=<huella>
     // imágenes con nombre fijo: una semana, y renovación en segundo plano durante un mes
     // fotos de assets/img: todas se piden con ?v=<huella> (localUrl y los logos de banda), así que pueden guardarse un año como el
     // CSS y el JS (PageSpeed, 14-nov). La única sin huella es la textura img/grano.png de vida.css, que no cambia.
