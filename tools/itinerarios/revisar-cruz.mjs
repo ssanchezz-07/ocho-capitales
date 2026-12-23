@@ -4,7 +4,8 @@
 // entre dos horas conocidas, como hace «En la calle». Si una parte está en un sitio por el que la que lleva delante aún no ha
 // pasado y le saca más de MARGEN metros, es un error: alguna hora está mal. La hora mala se comprueba con la fuente y, si la fuente
 // la trae así, se quita (`fila` vacía): nunca se inventa otra.
-// También es un error que la hora de un punto sea anterior a la del punto de antes.
+// También es un error que la hora de un punto sea anterior a la del punto de antes, que entre dos horas haya que ir a más de RITMO
+// metros por minuto, que dos sitios separados tengan la misma hora o que falte la hora de salida o la de entrada.
 // Uso: node tools/itinerarios/revisar-cruz.mjs [--todo]     (--todo lista también lo que queda por debajo del margen)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,6 +16,7 @@ export const MARGEN = 60; // metros: menos que eso cabe en el ancho de una plaza
 const SEPARADOS = {
   'el-encuentro-jesus-nazareno-almeria': '21:00', // la Virgen llega por Reina Regente y el Nazareno por Rafael Alberti al Encuentro de las 20:45 (guía del Ayuntamiento, 2026)
 };
+const RITMO = 60; // metros por minuto: más deprisa que eso no anda ninguna cofradía
 const CERCA = 25, PASO_MIN = 5;
 const min = (t) => { const m = /^(\d{1,2})[:.](\d\d)$/.exec(t || ''); return m ? (+m[1] * 60 + +m[2]) : null; };
 const hhmm = (m) => { const x = (Math.round(m) + 2880) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
@@ -22,18 +24,20 @@ const dist = (a, b) => { const k = Math.cos(a[0] * Math.PI / 180) * 111320; retu
 
 // línea con distancia acumulada y las horas conocidas a lo largo de ella
 function linea(p, base = null) {
-  const l = [], s = [], h = [], atras = []; let d = 0, u = base;
+  const l = [], s = [], h = [], atras = [], prisa = []; let d = 0, u = base;
   const mete = (q) => { if (l.length) d += dist(l[l.length - 1], q); l.push(q); s.push(d); };
   for (const x of p) {
     mete([x.lat, x.lon]);
     let t = min(x.hora) ?? min(x.fila);
     if (t !== null) {
       if (u !== null) t += Math.round((u - t) / 1440) * 1440; // pasada la medianoche se sigue contando
-      if (h.length && t < u) atras.push(x.lugar); else { if (!h.length || t > u) h.push({ t, d }); u = t; }
+      const a = h[h.length - 1];
+      if (a && t >= a.t && (t === a.t ? d - a.d > MARGEN : d - a.d > 150 && (d - a.d) / (t - a.t) > RITMO)) prisa.push(`${a.lugar} (${hhmm(a.t)}) y ${x.lugar} (${hhmm(t)}): ${Math.round(d - a.d)} m`);
+      if (h.length && t < u) atras.push(x.lugar); else { if (!h.length || t > u) h.push({ t, d, lugar: x.lugar }); u = t; }
     }
     for (const v of x.via || []) mete(v);
   }
-  return { l, s, h, atras, largo: d };
+  return { l, s, h, atras, prisa, largo: d };
 }
 const enHora = (L, t) => {
   const { h } = L; if (t <= h[0].t) return h[0].d; if (t >= h[h.length - 1].t) return L.largo;
@@ -81,7 +85,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
     const H = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')).hermandades || {};
     for (const [slug, h] of Object.entries(H)) {
-      for (const [k, p] of Object.entries(h.tramos)) for (const l of linea(p).atras) { e++; console.log(`✗ ${slug} · ${k}: la hora de «${l}» es anterior a la del punto de antes`); }
+      for (const [k, p] of Object.entries(h.tramos)) {
+        for (const x of [p[0], p[p.length - 1]]) if (!x.hora && !x.fila) { e++; console.log(`✗ ${slug} · ${k}: «${x.lugar}» no tiene hora`); }
+        for (const l of linea(p).prisa) { e++; console.log(`✗ ${slug} · ${k}: no da tiempo entre ${l}`); }
+        for (const l of linea(p).atras) { e++; console.log(`✗ ${slug} · ${k}: la hora de «${l}» es anterior a la del punto de antes`); }
+      }
       if (Object.keys(h.tramos).length < 2) continue; n++;
       for (const r of revisa(h.tramos, slug)) {
         const mal = r.max > MARGEN; if (mal) e++;
