@@ -54,12 +54,14 @@
 
     // Un cartel de lotería o un aviso de secretaría no abre la portada, aunque traiga imagen
     var menor = function (n) { return /loteri|participacion|papeleta|aviso|convocatoria|felicit|feliz navidad|horario de|reserva|cuota|tablon/.test(norm(n.titulo)); };
+    // la que abre la página tiene que ser cofrade ya en el titular, sin dudas
+    var clara = function (n) { return /hermandad|cofrad|semana santa|virgen|cristo|nazaren|procesion|costaler|capata[zc]|\bpaso\b|palio|esperanza|macarena|senor de|nuestra senora|maria santisima|jesus |coronacion|pregon|vi?a ?crucis|imaginer|\bmarchas?\b|cornetas|agrupacion musical|estacion de penitencia|(domingo|lunes|martes|miercoles|jueves|viernes) santo|madruga/.test(norm(n.titulo)); };
     var html = '', resto = r.slice(), portada = !q.length && !o.oficiales && !o.tema;
     // 1) destacada + «Lo último»
     if (portada && resto.length) {
       // destacada: la más reciente con foto de entre las 24 primeras, y mejor si es de un tema importante (coronación, salida, pregón…)
       var k = -1, k2 = -1;
-      for (var i = 0; i < Math.min(24, resto.length); i++) if (resto[i].img && !menor(resto[i])) { if (k2 < 0) k2 = i; if ((resto[i].temas || []).some(function (t) { return IMPORTANTES.indexOf(t) !== -1; })) { k = i; break; } }
+      for (var i = 0; i < Math.min(24, resto.length); i++) if (resto[i].img && !menor(resto[i]) && clara(resto[i])) { if (k2 < 0) k2 = i; if ((resto[i].temas || []).some(function (t) { return IMPORTANTES.indexOf(t) !== -1; })) { k = i; break; } }
       if (k < 0) k = k2;
       var d = k >= 0 ? resto.splice(k, 1)[0] : null;
       var ultimas = resto.splice(0, d ? 5 : 6);

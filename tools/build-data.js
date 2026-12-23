@@ -289,7 +289,7 @@ for (const c of raw) {
         if (!autorRaw) {
           // «texto»: la autoría tal como la da la fuente oficial cuando no es un nombre limpio («Anónimo… atribuido tradicionalmente a…»)
           if (ta && ta.texto) { autorRaw = ta.texto; autorFuente = ta.fuente; }
-          else if (ta && ta.autor) { autorRaw = (ta.atribucion ? 'Atribuido a ' : '') + ta.autor + (ta.anio ? ', ' + ta.anio : ''); autorFuente = ta.fuente; }
+          else if (ta && ta.autor) { autorRaw = (ta.atribucion && !/^an[oó]nim/i.test(ta.autor) ? 'Atribuido a ' : '') + ta.autor + (ta.anio ? ', ' + ta.anio : ''); autorFuente = ta.fuente; }
         } else if (ta && ta.fuente && ta.autor && autorRaw.startsWith(ta.autor)) autorFuente = ta.fuente; // el autor ya venía, aquí solo se anota su fuente
         // «vinculo»: la obra sigue en la ficha de ese imaginero, como atribución (con la nota de «texto»), aunque la autoría sea anónima
         const a = parseAuthor(autorRaw) || (ta && ta.texto && ta.vinculo ? { nombre: ta.vinculo, atrib: true } : null);

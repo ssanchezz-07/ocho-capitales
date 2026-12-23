@@ -28,7 +28,7 @@ const PROPIAS = re(['glorias', 'cultos', 'pregon(es)?','cartelista', 'kerygma', 
 // Temas que no son de este portal: con ellos la noticia sale, aunque nombre a una hermandad (salvo fuente cofrade)
 const AJENO = re([
   // política
-  'psoe', 'pp', 'vox', 'sumar', 'elecciones (generales|municipales|autonomicas|andaluzas)', 'diputad[oa]s?', 'senado', 'parlamento', 'oposicion municipal', 'campana electoral', 'precampana', 'pleno (municipal|del ayuntamiento)', 'moncloa', 'gobierno central', 'ministr[oa]', 'concejal(es|a)? de (urbanismo|hacienda|movilidad)',
+  'psoe', 'socialistas?', 'portavoz municipal', 'pp', 'vox', 'sumar', 'elecciones (generales|municipales|autonomicas|andaluzas)', 'diputad[oa]s?', 'senado', 'parlamento', 'oposicion municipal', 'campana electoral', 'precampana', 'pleno (municipal|del ayuntamiento)', 'moncloa', 'gobierno central', 'ministr[oa]', 'concejal(es|a)? de (urbanismo|hacienda|movilidad)',
   // sucesos
   'detenid[oa]s?', 'arrestad[oa]s?', 'asesin\[a-zñ]*', 'apuñal\[a-zñ]*', 'agresion', 'agredid[oa]', 'robo', 'robad[oa]', 'hurto', 'roban', 'robar', 'robaron', 'estafa\[a-zñ]*', 'incendio', 'accidente', 'atropell\[a-zñ]*', 'heridos', 'fallecid[oa]s? en','tiroteo', 'violencia de genero', 'guardia civil investiga', 'policia investiga', 'juzgado', 'condenad[oa]',
   // deporte
@@ -38,12 +38,12 @@ const AJENO = re([
   // comercio y consumo
   'ryanair', 'vueling', 'aerolineas?', 'vuelos?', 'mercadona', 'carrefour', 'lidl', 'aldi', 'centro comercial', 'rebajas', 'black friday', 'franquicia', 'restaurante', 'bar', 'tapas?', 'hosteler\[a-zñ]*', 'gastronom\[a-zñ]*', 'receta', 'inmobiliari\[a-zñ]*', 'alquiler', 'hipoteca', 'precio de la vivienda',
   // otros temas que no son del portal
-  'vacuna\[a-zñ]*', 'boquer(on|ones)', 'pesca', 'pesquer[oa]s?', 'ciencia y fe', 'covid', 'gripe', 'metro de', 'licitacion\[a-zñ]*','festival de (cine|rock|jazz)', 'concierto de rock', 'carnaval', 'chirigota', 'comparsa', 'trump', 'putin', 'ucrania', 'gaza', 'pregon de (la )?feria', 'feria del libro', 'flamenc[oa]s?', 'cantaor[a-zñ]*', 'jazz', 'tenorio', 'danza', 'conservatorio', 'candlelight','festival de malaga', 'salud mental', 'navidad']);
+  'vacuna\[a-zñ]*', 'boquer(on|ones)', 'pesca', 'pesquer[oa]s?', 'ciencia y fe', 'covid', 'gripe', 'metro de', 'licitacion\[a-zñ]*','festival de (cine|rock|jazz)', 'concierto de rock', 'carnaval', 'chirigota', 'comparsa', 'trump', 'putin', 'ucrania', 'gaza', 'pregon de (la )?feria', 'feria del libro', 'flamenc[oa]s?', 'cantaor[a-zñ]*', 'jazz', 'tenorio', 'danza', 'conservatorio', 'candlelight','festival de malaga', 'salud mental', 'navidad', 'verbenas', 'procesionaria', 'trajes tradicionales']);
 const CAPITALES = ['sevilla', 'malaga', 'granada', 'cordoba', 'cadiz', 'huelva', 'almeria', 'jaen'];
 const CAP_RE = re(CAPITALES);
 
 // Secciones de un periódico que nunca son de este portal, por su dirección (el titular puede llevar «procesión» en sentido figurado)
-const SECCION_AJENA = /^https?:\/\/[^/]+\/(?:[^/]+\/)?(deportes?|futbol|baloncesto|toros|turismo|economia|empresas|politica|sucesos|tribunales|motor|television|gastronomia)\//;
+const SECCION_AJENA = /^https?:\/\/[^/]+\/(?:[^/]+\/)?(opinion|deportes?|futbol|baloncesto|toros|turismo|economia|empresas|politica|sucesos|tribunales|motor|television|gastronomia)\//;
 // Nombres que comparten dos cofradías y solo una está en el portal: por lo que cuenta la noticia se sabe cuál es
 const HOMONIMAS = [[/quinta angustia/, /higueron|primera (salida|estacion)|(ingresa|incorporacion).*agrupacion|diputacion|visperas|financiacion de la salida/, 'cordoba']];
 
@@ -56,9 +56,24 @@ try {
   PORNOMBRE = [...cuenta].filter(([k, s]) => s.size === 1 && k.length >= 14 && k.includes(' ')).map(([k, s]) => [new RegExp('(^|[^a-z0-9ñ])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^a-z0-9ñ])'), [...s][0]]);
 } catch (e) { /* sin portal.json: solo por el nombre de la capital */ }
 
+// Los medios de toda Andalucía (Gente de Paz) llegan por la búsqueda de una capital que no siempre es la suya. Si el texto no nombra
+// ninguna, la capital es la de la hermandad de la que habla; si no se sabe, la noticia se queda sin capital antes que con una falsa.
+const DE_SEVILLA = /(^|[^a-z])(tiro de linea|san gonzalo|la carreteria|cautivo del juncal|pio xii|esperanza de triana|la macarena|esperanza macarena)(?=$|[^a-z])/;
+let NOMBRES = [];
+try {
+  const P = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'portal-cofrade', 'data', 'portal.json'), 'utf8')), M = new Map();
+  for (const h of P.hermandades) { const k = norm(h.nombre).replace(/^(la|el|los|las)\s+/, '').replace(/\s*\(.*\)$/, '').trim(); if (k.length > 4) (M.get(k) || M.set(k, new Set()).get(k)).add(h.ciudad); }
+  NOMBRES = [...M].map(([k, c]) => [new RegExp('(^|[^a-z0-9ñ])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^a-z0-9ñ])'), c]);
+} catch (e) { /* sin portal.json */ }
+function capitalDeMedioGeneral(t, traia) {
+  if (DE_SEVILLA.test(t)) return ['sevilla'];
+  const de = new Set(); for (const [r, c] of NOMBRES) if (r.test(t)) for (const x of c) de.add(x);
+  return [...new Set([...traia.filter((c) => de.has(c)), ...ciudadesDe(t)])];
+}
+
 // Pueblos y ciudades que no son capital y salen a menudo en las noticias cofrades (de Andalucía y del resto de España).
 // Si la noticia nombra uno de estos y no nombra una capital, es de ese pueblo: fuera.
-const OTROS = re(['jerez', 'algeciras', 'san fernando', 'el puerto de santa maria', 'chiclana', 'arcos( de la frontera)?', 'sanlucar', 'rota', 'roteñ[oa]s?', 'conil', 'la linea', 'puerto real', 'ubrique', 'barbate', 'medina sidonia', 'picaduenas',
+const OTROS = re(['vejer', 'chipiona', 'tarifa', '(de|en) el puerto', 'garrucha', 'tijola', 'velez', 'palos', 'gibraleon', 'teba', 'villaviciosa', 'puebla de guzman', 'doña mencia', 'dona mencia', 'corrales', 'jerez', 'algeciras', 'san fernando', 'el puerto de santa maria', 'chiclana', 'arcos( de la frontera)?', 'sanlucar', 'rota', 'roteñ[oa]s?', 'conil', 'la linea', 'puerto real', 'ubrique', 'barbate', 'medina sidonia', 'picaduenas',
   'dos hermanas', 'utrera', 'ecija', 'osuna', 'carmona', 'marchena', 'alcala de guadaira', 'lebrija', 'moron de la frontera', 'gines', 'aljarafe', 'tomares', 'mairena del (alcor|aljarafe)', 'camas', 'arahal', 'montellano', 'salteras', 'san juan de aznalfarache', 'valme', 'la rinconada', 'estepa', 'coria del rio', 'alcala del rio', 'el viso', 'brenes', 'castilleja',
   'antequera', 'velez(-| )malaga', 'velenñ?[oa]s?', 'veleñ[oa]s?', 'marbella', 'ronda', 'archidona', 'alhaurin( de la torre| el grande)?', 'torremolinos', 'fuengirola', 'benalmadena', 'coin', 'nerja', 'bobadilla', 'mijas', 'estepona', 'alora', 'cartama', 'rincon de la victoria', 'axarquia', 'campillos', 'san pedro alcantara',
   'motril', 'guadix', 'baza', 'loja', 'almunecar', 'atarfe', 'maracena', 'pinos puente', 'ogijares', 'santa fe', 'armilla', 'la herradura', 'salobrena', 'huetor', 'alhama',
@@ -106,7 +121,11 @@ export function clasificar(n) {
   // de Málaga también cuenta cosas del «mundo cofrade sevillano»
   const gent = n.tipo === 'oficial' ? [] : gentilicio(texto);
   let ciudades = [...new Set([...(gent.length ? gent : n.ciudades || []), ...ciudadesDe(texto)])];
-  for (const [nombre, pista, cap] of HOMONIMAS) if (nombre.test(t) && pista.test(t) && !(' ' + t + ' ').match(/[^a-z]sevilla[^a-z]/)) ciudades = [cap];
+  if (n.tipo !== 'oficial' && !CAPITALES.some((c) => new RegExp('(^|[^a-z0-9ñ])' + c + '(?=$|[^a-z0-9ñ])').test(t)) && !gent.length) {
+    if (f.includes('gente de paz')) ciudades = capitalDeMedioGeneral(t, n.ciudades || []);
+    else if (/(^|[^a-z])(tiro de linea|esperanza de triana)(?=$|[^a-z])/.test(t) || (/arco de la macarena|(^|[^a-z])la macarena(?=$|[^a-z])/.test(t) && !ciudades.includes('almeria'))) ciudades = ['sevilla'];
+  }
+  for (const [nombre, pista, cap] of HOMONIMAS) if (nombre.test(t) && (pista.test(t) || String(n.ciudades) === cap) && !(' ' + t + ' ').match(/[^a-z]sevilla[^a-z]/)) ciudades = [cap];
   const temas = temasDe(texto);
   const sal = (motivo) => ({ entra: false, motivo, temas, ciudades });
   const dentro = (motivo) => ({ entra: true, motivo, temas, ciudades });

@@ -15,6 +15,7 @@ AUTORES = [('Ricardo Dorado Jaineiro', 'Ricardo Dorado Janeiro'), ('Moisés Vire
 def romanos(s):
     # «Iii Aniversario», «(Ii)»: en mayúsculas. «Vi» solo si numera algo («Cuando te vi» no se toca)
     s = re.sub(r'\b(Ii|Iii|Iv|Vii|Viii|Ix|Xi|Xii|Xiii|Xiv|Xv|Xvi|Xx|Xxv)\b', lambda m: m.group(1).upper(), s)
+    s = re.sub(r'\b([IVX]+-)([ivx]+)\b', lambda m: m.group(1) + m.group(2).upper(), s)  # «(I-iii)»
     return re.sub(r'\bVi (?=Estación|Aniversario)', 'VI ', s)
 NOMBRES = [('Luís', 'Luis'), ('Ruíz', 'Ruiz'), ('Juán', 'Juan'), ('Maria', 'María'), ('Joaquin', 'Joaquín'), ('Garcia', 'García'),
            ('Martinez', 'Martínez'), ('Rodriguez', 'Rodríguez')]
@@ -26,7 +27,7 @@ def espacios(s):
 def titulo(s):
     s = FIJOS.get(s, s)
     s = re.sub(r'\b([Tt])í\b', r'\1i', s); s = re.sub(r'\bFé\b', 'Fe', s); s = re.sub(r'\bVírgen\b', 'Virgen', s)
-    s = s.replace('Misericorida', 'Misericordia'); s = re.sub(r'\bDiós\b', 'Dios', s)
+    s = s.replace('Misericorida', 'Misericordia').replace('Sancre', 'Sangre'); s = re.sub(r'\bDiós\b', 'Dios', s)
     return espacios(romanos(s))
 def autor(s):
     if 'Rodrigues' not in s:
