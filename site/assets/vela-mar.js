@@ -8,6 +8,8 @@
     m: { O: [-13.0526, -577.8752, 425.4646], F: [.001812, .962973, -.269591], U: [-.001365, .269593, .962973], D: [.999997, -.001377, .001803], T: .753554 },
     pc: { O: [-268.387, -550.3469, 422.4621], F: [.102576, .930036, -.35286], U: [.005332, .354212, .93515], D: [.994711, -.097805, .031374], T: .509525 }
   };
+  // ABAJO: dónde acaba el descenso (km a la vela del centro y su sitio en la imagen, en tanto por uno)
+  var ABAJO = { m: [26, .5, .74], pc: [26, .7, .93] };
   // GIRO: lo que gira la cámara alrededor de la vela mientras sube (radianes); acaba en cero, de L0 a L1 (logaritmo de los km a la vela)
   var GIRO = { m: 1.05, pc: 1.05 }, L0 = Math.log(9), L1 = Math.log(420), PASOS = 9, giro = function (l) { var x = Math.min(1, Math.max(0, (Math.log(l) - L0) / (L1 - L0))); return 1 - x * x * (3 - 2 * x); };
   var CAB = '#version 300 es\nprecision highp float;uniform vec3 O,F,U,D;uniform vec4 v,w;uniform float k,s;const float R=6371.;' +
@@ -96,6 +98,12 @@
     S.fin = function (v) { var c = CAM[v], h = [c.O[0], c.O[1], c.O[2] - ALTO * A]; return { lejos: Math.hypot(h[0], h[1], h[2]), alza: Math.asin(h[2] / Math.hypot(h[0], h[1], h[2])) }; };
     S.foco = function (v, r) { return r.h / 2 / CAM[v].T; };
     S.sitio = function (v, r) { var c = CAM[v], d = [-c.O[0], -c.O[1], ALTO * A - c.O[2]], p = function (a) { return a[0] * d[0] + a[1] * d[1] + a[2] * d[2]; }, z = p(c.F), f = r.h / 2 / c.T; return { x: r.x + r.w / 2 + p(c.D) / z * f, y: r.y + r.h / 2 - p(c.U) / z * f }; };
+    // El descenso: s va de 0 (la vista final) a 1 (a ras de las velas, todas encendidas: la imagen de «Próxima Semana Santa», tools/generar-llegada.cjs)
+    S.baja = function (v, s, r, seg, dpr) {
+      var fin = S.fin(v), o = S.sitio(v, r), a = ABAJO[v], p = 1 - s, l = s <= 0 ? fin.lejos : Math.exp(Math.log(fin.lejos) * p + Math.log(a[0]) * s), e = function (x, y) { x = Math.min(1, Math.max(0, (p - x) / (y - x))); return x * x * (3 - 2 * x); }, m = e(.1, 1);
+      var alza = fin.alza * l / (l + 130) * (fin.lejos + 130) / fin.lejos + .2 * Math.exp(-Math.pow(l / 110, 1.6));
+      return S.pinta(v, { lejos: l, cerca: 5.6, alza: alza, x: r.x + r.w * a[1] + (o.x - r.x - r.w * a[1]) * m, y: r.y + r.h * a[2] + (o.y - r.y - r.h * a[2]) * m, k: s <= 0 ? 1 : Math.pow(Math.max(0, (l - 40) / (fin.lejos - 40)), 1.12), luz: 3000, gira: e(.3, 1) }, r, dpr, seg);
+    };
     S.pinta = function (v, q, r, dpr, seg) {
       var W = lienzo.width, H = lienzo.height, c = CAM[v], f = r.h / 2 / c.T, fin = Math.atan2(c.O[1], c.O[0]), gi = giro(q.lejos), rum = fin + GIRO[v] * gi, vao = vaos[Math.round(gi * (PASOS - 1))], ca = Math.cos(q.alza), al = ALTO * A, O = [Math.cos(rum) * ca * q.lejos, Math.sin(rum) * ca * q.lejos, al + Math.sin(q.alza) * q.lejos];
       if (q.k >= 1) O = c.O;

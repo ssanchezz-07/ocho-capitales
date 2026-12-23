@@ -1,5 +1,12 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · De la portada a «Próxima Semana Santa», cayendo entre las velas
+- **Por qué:** las dos páginas empezaban con la misma foto y los mismos textos, y al tocar «Fechas y qué traerá cada capital» parecía que no pasaba nada. Pablo: «debe tener una transición de zoom impresionante a la dicha página».
+- **Qué hace:** la cámara de «Enciende la vela» hace el camino contrario en unos 2 s, con todo encendido: de la órbita a ras de suelo, y las luces de Andalucía vuelven a ser velas. «Próxima Semana Santa» empieza en ese último fotograma (`abajo-m.webp` y `abajo-pc.webp`, que pinta el mismo código: `tools/generar-llegada.cjs`), así que no se nota el cambio de página. El título y la cuenta atrás se quedan puestos.
+- **La red no la para:** la página y su imagen se piden al tocar; si tardan, la cámara sigue acercándose, cada vez más despacio (4 s como mucho). Otro toque pasa ya. Con la flecha de atrás, sube otra vez.
+- **Se prepara de poco en poco** con la escena quieta y a la vista, y se suelta al salir de la vista. Sin WebGL2, con ahorro de datos, con menos de 3 GB de memoria o si aún no está listo, es un acercamiento de la foto. Con «reducir movimiento», el enlace de siempre.
+- **La cruz de guía** nunca se pinta por detrás de su paso: cuando los horarios se cruzan, el cortejo empieza en el paso. Y su línea acaba donde va la cruz, contado en la hora del paso (la misma cuenta que la app).
+
 ## 2026-12-23 · Buscadores con IA, títulos y remates de «En la calle»
 - **Buscadores con IA, abiertos.** Pablo eligió «Abrir solo la búsqueda». Salen de la lista cerrada de robots.txt OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot y MistralAI-User. Los que recogen contenido para entrenar (GPTBot, ClaudeBot, Google-Extended, CCBot…) siguen cerrados, igual que la reserva de minería de datos y la cabecera noai. El aviso legal lo dice.
 - **Títulos con lo que busca la gente** (pestaña y Google; el título visible no cambia): «Semana Santa de X: hermandades y horarios», «Recorridos y templos de la Semana Santa de X» y «Hermandades de Semana Santa de las ocho capitales andaluzas». Lleva «templos» porque fuera de temporada la página enseña los templos.

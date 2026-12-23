@@ -219,6 +219,17 @@
 .oc-vela.is-encendida .oc-vela-cera { display: none; }
 /* la vista final ya está debajo: el lienzo se retira sobre ella, para que no haya ni un instante a oscuras */
 .oc-vela.is-final :is(.oc-vela-lienzo, .oc-vela-vuelo) { opacity: 0; transition: opacity .5s ease .12s; }
+/* bajando a «Próxima Semana Santa»: el lienzo, ya encajado con la vista final, vuelve a tapar la foto; el título y la cuenta se quedan */
+.oc-vela.is-final.is-baja .oc-vela-vuelo { opacity: 1; transition: none; }
+.oc-vela.is-baja .oc-vela-luz { animation: none; opacity: 0; }
+.oc-vela:is(.is-baja, .is-cae) :is(.oc-vela-frase, .oc-vela-btn) { opacity: 0 !important; transition: opacity .35s ease; }
+/* con los textos al lado, abajo suben un poco: el horizonte de velas queda por debajo de ellos */
+@media (min-width: 1101px), (min-width: 760px) and (orientation: landscape) {
+  .oc-vela-txt { transition: transform 1.3s cubic-bezier(.4, 0, .2, 1); }
+  .oc-vela:is(.is-baja, [data-vela="proxima"]) .oc-vela-txt { transform: translateY(calc(-50% - var(--vh) * .12)); }
+}
+/* sin WebGL (o si aún no está listo), un acercamiento de la foto */
+.oc-vela.is-cae .oc-vela-foto { transform: scale(3.4); opacity: .25; transition: transform .8s cubic-bezier(.5, 0, .7, .4), opacity .8s ease-in; transform-origin: 52% 74%; }
 /* hasta el final del alejamiento, la foto y los textos esperan */
 .oc-vela-js [data-vela="portada"]:not(.is-final, .is-vuelo) .oc-vela-foto { visibility: hidden; }
 .oc-vela-js [data-vela="portada"]:not(.is-encendida) .oc-vela-velo { opacity: 0; }

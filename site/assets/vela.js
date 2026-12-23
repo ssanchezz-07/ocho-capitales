@@ -44,6 +44,7 @@
     if (si && acabada && !tic) { if (fi < 0) pasaFrase(); tic = setInterval(pasaFrase, 3600); }
     else if (!si && tic) { clearInterval(tic); tic = 0; }
     if (si && encendida && !acabada) arranca();
+    if (portada && acabada && !bajando) { if (si) listoParaBajar(); else if (!visible) suelta(); }
   }
   function vigila() {
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; if (visible) pide(); ritmo(); }, { rootMargin: '80px 0px' }).observe(esc);
@@ -138,9 +139,56 @@
   }
   function termina() {
     acabada = true; textos(); velo.style.opacity = ''; sec.classList.add('is-final');
-    setTimeout(function () { if (mar && mar.suelta) mar.suelta(); [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); mar = null; }, 900); // ya retirados, se suelta su memoria
+    setTimeout(function () { if (!bajando) recoge(); }, 900);
     ritmo();
   }
+  // ---------- bajar a la página siguiente ----------
+  // Al tocar «Fechas y qué traerá cada capital», la cámara cae desde la órbita hasta quedar entre las velas, y ahí se abre la página, que
+  // empieza en esa misma imagen. Frena sin llegar a pararse: si la red tarda, sigue acercándose. Al volver atrás, sube otra vez.
+  var enlace = portada && $('.oc-vela-btn'), bajando = 0, tb = 0, pide2 = 0, RITMO = 3.4, SALTA = 1900;
+  var cae = function (t) { t *= RITMO / 1000; return 1 - (1 + t + t * t / 2) * Math.exp(-t); };
+  function recoge() { [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); }
+  function suelta() { // fuera de la vista, se suelta su memoria; un lienzo que ha perdido su contexto no sirve más
+    clearTimeout(pide2); pide2 = 0; if (!mar) return; if (mar.suelta) mar.suelta(); mar = null;
+    var n = aire.cloneNode(false); aire.replaceWith(n); aire = n; recoge();
+  }
+  function listoParaBajar() { // con la escena quieta y a la vista, se deja todo preparado, de poco en poco
+    if (pide2 || (mar && (mar.listo || mar.falla)) || navigator.deviceMemory < 3 || (navigator.connection && navigator.connection.saveData)) return;
+    pide2 = setTimeout(function sigue() { pide2 = 0; if (!visible || document.hidden || bajando) return; pide(); despega(); if (mar && mar.falla) return; if (!mar || mar.prepara(CUAL)) pide2 = setTimeout(sigue, 40); }, 1200);
+  }
+  function cuadro(ahora) {
+    raf = 0; if (!bajando) return;
+    var dt = ultimo ? Math.min(ahora - ultimo, 64) : 16; ultimo = ahora; tb += dt;
+    lentos = dt > 40 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 5 && brio > .3) { lentos = 0; brio *= .7; mide(); }
+    var s = bajando > 0 ? cae(tb) : Math.max(0, 1 - cae(tb * 1.25) * 1.03);
+    if (mar.falla) { if (bajando < 0) vuelve(); else sec.classList.replace('is-baja', 'is-cae'); return; }
+    mar.baja(CUAL, s, F, ahora / 1000, dprA);
+    if (bajando < 0 && s <= 0) { vuelve(); return; }
+    raf = requestAnimationFrame(cuadro);
+  }
+  function vuelve() { bajando = 0; cancelAnimationFrame(raf); raf = 0; sec.classList.remove('is-baja', 'is-cae'); foto.style.transform = foto.style.transformOrigin = ''; setTimeout(function () { if (!bajando) recoge(); }, 600); }
+  function baja(ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || !acabada) return;
+    if (bajando > 0) return; // otro toque: el enlace de siempre, sin esperar
+    var ir = enlace.href; ev.preventDefault(); bajando = 1; tb = ultimo = 0; clearTimeout(pide2); pide2 = 0;
+    var t0 = performance.now(), listos = false, ido = false, pasa = function () { if (!ido && bajando > 0) { ido = true; location.href = ir; } };
+    // la página y su primera imagen, pedidas ya: al llegar abajo están
+    var im = carga(dato(vertical ? 'abajo-m' : 'abajo')), p1 = fetch(ir).then(function (r) { return r.text(); }), p2 = im.decode ? im.decode() : 0;
+    var aire3d = mar && mar.listo && !mar.falla;
+    if (aire3d) { try { aire.style.display = ''; mide(); mar.baja(CUAL, 0, F, t0 / 1000, dprA); } catch (e) { aire3d = false; } }
+    sec.classList.add(aire3d ? 'is-baja' : 'is-cae');
+    // si la escena asoma a medias, se coloca entera debajo de la cabecera: el descenso se ve completo
+    var cab = document.querySelector('.oc-header'), d = esc.getBoundingClientRect().top - (cab ? cab.getBoundingClientRect().bottom : 0); if (Math.abs(d) > 24) scrollBy({ top: d, behavior: 'smooth' });
+    if (aire3d) { cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro); }
+    var hasta = aire3d ? SALTA : 700;
+    Promise.race([Promise.all([p1, p2]).catch(function () {}), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () { setTimeout(pasa, Math.max(0, hasta - (performance.now() - t0))); });
+  }
+  if (enlace) {
+    enlace.addEventListener('click', baja);
+    // de vuelta con la flecha de atrás: la portada sigue abajo, entre las velas, y sube
+    addEventListener('pageshow', function (e) { if (!e.persisted || !bajando) return; if (!sec.classList.contains('is-baja') || !mar || mar.falla) { vuelve(); return; } bajando = -1; tb = ultimo = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro); });
+  }
+
   function enciende(ev) {
     if (encendida) return; encendida = true; pide(); despega();
     try { mide(); dibuja(0); } catch (e) { termina(); return; }
