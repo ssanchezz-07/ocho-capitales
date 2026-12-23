@@ -261,9 +261,9 @@
   function altoCab() { return cabecera ? Math.round(cabecera.getBoundingClientRect().height) : 0; }
   // En el móvil, con la ficha abierta el plano sube hasta debajo de la cabecera (abrir): lo que se ve va de ahí al reloj, que se pone sobre la ficha
   function margenes() {
-    var hoja = sel && mapa.clientWidth < 600 && !ficha.hidden && ficha.querySelector('.oc-sheet-panel');
+    var hoja = sel && tamMapa()[0] < 600 && !ficha.hidden && ficha.querySelector('.oc-sheet-panel');
     if (hoja) { var fin = window.innerHeight - hoja.offsetHeight - 10 - (relojEl && !relojEl.hidden ? relojEl.offsetHeight : 0), tapa = altoCab() + mapa.clientHeight - fin; return { arriba: 44, abajo: Math.max(20, Math.min(tapa + 16, mapa.clientHeight - 170)), izq: 24, der: 68 }; }
-    var ancho = mapa.clientWidth < 600, abajo = ancho ? (sel ? Math.round(window.innerHeight * 0.42) : 84) : 96;
+    var ancho = tamMapa()[0] < 600, abajo = ancho ? (sel ? Math.round(window.innerHeight * 0.42) : 84) : 96;
     if (relojEl && !relojEl.hidden) { var rm = mapa.getBoundingClientRect(), rr = relojEl.getBoundingClientRect(); if (rr.height && rr.top < rm.bottom && rr.top > rm.top + rm.height / 2) abajo = Math.max(abajo, Math.min(Math.round(rm.bottom - rr.top) + 44, Math.round(rm.height * 0.35))); } // solo si está abajo (con la ficha, en tableta, sube)
     return { arriba: ancho ? 84 : 44, abajo: abajo, izq: ancho ? 30 : 40, der: !ancho && sel ? 400 : 68 };
   }
@@ -462,14 +462,14 @@
   function seguir(reproduciendo) {
     if (aMano || sel) return;
     if (reproduciendo) {
-      if (performance.now() - tEnc < 2500) return; var m = margenes(), W = mapa.clientWidth, H = mapa.clientHeight;
+      if (performance.now() - tEnc < 2500) return; var m = margenes(), W = tamMapa()[0], H = tamMapa()[1];
       if (!delDia().some(function (h) { var p = h.est0 === 'calle' && enTramo(h.t.paso || h.t.cruz, T); if (!p) return false; var x = (p.x - vb.x) / Z, y = (p.y - vb.y) / Z; return x < m.izq || x > W - m.der || y < m.arriba || y > H - m.abajo; })) return;
     }
     encuadrarDia(true);
   }
   // posición de las marcas (se llama al cambiar la hora y al mover o ampliar el plano)
   // De lejos los medallones se encogen (hasta 44 px con su halo, que es lo que toca el dedo) para no tapar los recorridos
-  function escMarca() { return Math.max(0.74, Math.min(mapa.clientWidth < 600 ? 0.84 : 1, 1 - (Z - 2.5) * 0.05)); }
+  function escMarca() { return Math.max(0.74, Math.min(tamMapa()[0] < 600 ? 0.84 : 1, 1 - (Z - 2.5) * 0.05)); }
   function colocarMarcas() {
     // posiciones reales y, si dos medallones se pisan en pantalla, se separan (como las chinchetas de Mapas) con una guía
     var ms = [];

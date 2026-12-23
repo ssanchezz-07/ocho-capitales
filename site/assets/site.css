@@ -1961,8 +1961,8 @@ main ol:not([class]) { padding-left: 1.4em; }
 /* ── Plano: un recorrido cada vez (2026-10-25) ──
    Por defecto solo se ven los puntos de cada hermandad según la hora; al elegir una se dibuja
    su recorrido completo en su color propio (ida continua, regreso discontinuo). La ficha no tapa el plano. */
-/* (23-dic, Pablo: «se deben diferenciar recorridos» y, con todos a color, «no me gusta… para ver sin liarte») De fondo, fino y neutro, por
-   qué calles pasa algo hoy. En color, solo dónde está cada una ahora y su próxima media hora: a la misma hora van por calles distintas, así
+/* (23-dic, Pablo: «se deben diferenciar recorridos» y, con todos a color, «no me gusta… para ver sin liarte») En color,
+   solo dónde está cada una ahora y su próxima media hora: a la misma hora van por calles distintas, así
    que no se pisan. El recorrido entero sale al tocarla. */
 .oc-c-ruta { display: none; }
 .oc-c-ruta.is-sel { display: inline; stroke: var(--hc, #f0d79c); stroke-opacity: 1; stroke-width: 5px; filter: none; }

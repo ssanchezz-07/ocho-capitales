@@ -1,0 +1,28 @@
+/* «Quedamos aquí» (assets/quedamos.js): el punto en el plano, la hora y cómo llegar */
+.oc-qd [hidden] { display: none !important; }
+.oc-qd-cita { display: grid; gap: 20px; }
+.oc-qd-plano { position: relative; height: min(52svh, 460px); min-height: 260px; overflow: hidden; border-radius: 20px; background: #1f0f2f; isolation: isolate; }
+.oc-qd-mapa { position: absolute; inset: 0; --ink: #f4eff9; --bg: #14081d; --gold: #d9b560; }
+.oc-qd .oc-pl-osm { top: 10px; right: 10px; }
+.oc-qd-pin path { fill: #d9b560; stroke: #14081d; stroke-width: 2px; stroke-linejoin: round; }
+.oc-qd-pin circle { fill: #14081d; }
+.oc-qd-pin .oc-qd-pie { fill: rgb(20 8 29 / .45); }
+.oc-qd-zoom { position: absolute; right: 10px; bottom: 10px; z-index: 4; display: grid; gap: 8px; }
+.oc-qd-zoom button { width: 46px; height: 46px; border: 1px solid rgb(255 255 255 / .22); border-radius: 14px; background: rgb(28 14 42 / .9); color: #fff; font: 600 22px/1 var(--sans); cursor: pointer; }
+.oc-qd-zoom button:focus-visible { outline: 3px solid #e2c47a; outline-offset: 2px; }
+.oc-qd-cap { margin: 0; color: var(--muted); font-weight: 600; }
+.oc-qd-n { margin: 2px 0 0; font: 400 clamp(2.1rem, 9vw, 3rem)/1.02 var(--display); overflow-wrap: anywhere; }
+.oc-qd-t { margin: 12px 0 0; font-size: 1.16rem; font-weight: 600; }
+.oc-qd-t::first-letter { text-transform: uppercase; }
+.oc-qd-falta { margin: 4px 0 0; color: var(--muted); }
+.oc-qd-h { display: flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 18px; padding: 8px 14px 8px 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.oc-qd-h img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.oc-qd-h span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.oc-qd-h .oc-i { flex: none; width: 18px; height: 18px; }
+.oc-qd-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.oc-qd-vacio { max-width: 46ch; font-size: 1.1rem; }
+.oc-qd-vacio p { margin: 0 0 18px; }
+@media (min-width: 860px) {
+  .oc-qd-cita { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 36px; align-items: center; }
+  .oc-qd-plano { height: min(68vh, 600px); }
+}

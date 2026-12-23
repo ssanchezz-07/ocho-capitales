@@ -1,5 +1,11 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · «Quedamos aquí» y formato de los avisos
+- **`/quedamos/`** abre el enlace que comparte la app con un punto de encuentro: `#c=<capital>&p=<lat>,<lon>&t=AAAA-MM-DDTHH:MM&h=<slug>&n=<texto>`. Enseña el punto en el plano, la hora de Madrid con lo que falta, la cofradía y cómo llegar.
+- **Privacidad:** los datos van detrás de `#`, que el navegador no manda al servidor. La página es la misma para todos y no sale en buscadores.
+- **El enlace lo puede escribir cualquiera:** se valida entero, el nombre se enseña como texto (40 caracteres, sin caracteres de control) y se descarta un punto fuera del plano de su capital. `t`, `h` y `n` pueden faltar o estar mal: se enseña el punto sin ellos.
+- **`/app/v1/avisos.json`** pasa al formato acordado con la app (`esquema: 1`), descrito en `site/data/app-v1.json`. Sigue vacío; un aviso mal escrito para la compilación. Quién los publica está por decidir.
+
 ## 2026-12-23 · Recorridos sin liarse: por dónde va cada una y su próxima media hora
 - **Por qué:** Pablo pidió primero que los recorridos «se deben diferenciar» y «que sean visibles». Se dibujaron todos enteros, cada uno con su color y en paralelo donde comparten calle, y lo rechazó: «No me gusta, investiga cómo hacerlo para ver sin liarte». No volver a poner todos los recorridos enteros a la vez.
 - **Por defecto:** el medallón de cada hermandad que está en la calle, el tramo que ocupa su cortejo y una flecha con lo que recorre en los próximos 30 minutos, todo en su color. Las que no están en la calle son un punto pequeño en su sitio. Se probó una red fina y neutra con las calles por las que pasa algo ese día: se confundía con el callejero y se quitó.
