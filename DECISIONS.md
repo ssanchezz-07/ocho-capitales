@@ -7,6 +7,10 @@
 - **Sin tocar por falta de acuerdo entre fuentes:** la fundación de La Piedad de Cádiz (1731, 1721 o hacia 1590), el año de Jesús de Nazaret de Pino Montano (1986 o 1989) y el autor de tres marchas (Victoria del Patrocinio Gaditana, Crucifixión y Salud y Lágrimas).
 - **Marchas repetidas:** `tools/sources/marchas-unidas.json` y `tools/unir-marchas.py`, después de `unificar-marchas.mjs` y `norma-marchas.py`. La dirección vieja redirige.
 - **Agenda:** 23 actos de 2027, cada uno con la página que lo anuncia, en `portal-cofrade/data/eventos.json`. Sin glorias (fuera los del año jubilar de la Virgen del Mar de Almería) y sin el pregón de Almería, porque su fuente da una fecha que no cuadra.
+- **Noticias (`site/filtro-noticias.mjs`):** fuera, por la sección del periódico, deportes, toros, turismo y opinión. La capital de una noticia de un medio de toda Andalucía es la de la hermandad de la que habla o ninguna, nunca una supuesta. La que abre la página tiene que ser cofrade ya en el titular.
+- **erCuñao:** a quien habla de suicidio o de hacerse daño se le contesta en serio, sin personaje, con el 024 y el 112, antes que cualquier otra cosa. En el móvil solo saluda en la portada.
+- **Plano, primer paso:** 18 cofradías (16 de Almería, El Amor de Sevilla y El Abuelo de Jaén) salían a la hora del palio. Sin cruz de guía en la fuente, `t.cruz` lleva el primer paso y la ficha `mi: 1`; con cruz, va en `t.mist`. La app lee el mismo formato.
+- **Plano, superficies:** `dp()` dejaba en dos puntos todo contorno cerrado y ninguna plaza, parque ni templo se dibujaba. Corregido en `plano.mjs`; `superficies.mjs` rehace solo esas capas a partir de una respuesta de Overpass.
 - **Fuera de los textos de la web** cualquier «según…» que cite la fuente: solo en Fuentes y créditos (regla del 9-dic).
 
 ## 2026-12-23 · «Enciende la vela»: un mar de velas (Pablo: «debería ser algo que funcione para todo», «y debe ser impresionante»)
