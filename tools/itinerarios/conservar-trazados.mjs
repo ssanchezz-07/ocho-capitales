@@ -46,8 +46,6 @@ for (const ciudad of solo ? [solo] : CIUDADES) {
   }
   const publicado = JSON.parse(execFileSync('git', ['show', `${base}:${rel}`], { cwd: RAIZ, encoding: 'utf8', maxBuffer: 1 << 28 })).hermandades;
   let iguales = 0, quitadas = 0; const nuevos = [];
-  // lo que se puso a mano en la hermandad y la cadena no sabe: la que sale pasada la medianoche del día en que figura
-  for (const [slug, h] of Object.entries(R.hermandades)) if (publicado[slug]?.trasMedianoche) h.trasMedianoche = true;
   for (const [slug, h] of Object.entries(R.hermandades)) for (const [capa, puntos] of Object.entries(h.tramos)) {
     const clave = `${slug}|${capa}`, antes = publicado[slug]?.tramos[capa];
     if (antes && (revisados[ciudad]?.[clave]?.itinerarios || []).includes(huella(itinerario(puntos)))) {
@@ -59,6 +57,14 @@ for (const ciudad of solo ? [solo] : CIUDADES) {
     // primero lo que va por dentro: la vuelta por fuera del templo no es una ida y vuelta que haya que recortar
     for (const k of tramosPorDentro(ciudad, puntos)) { delete puntos[k].via; puntos[k].interior = true; }
     if (!admitidas[clave]) quitadas += quitarIdasYVueltas(puntos, CORTA_M);
+  }
+  // La hermandad que conserva todos sus recorridos conserva también lo demás (su fuente, «trasMedianoche»…), corregido a mano al revisarla;
+  // «trasMedianoche» (sale pasada la medianoche del día en que figura) vale aunque cambie el itinerario.
+  for (const [slug, h] of Object.entries(R.hermandades)) {
+    const antes = publicado[slug];
+    if (!antes) continue;
+    if (!nuevos.some((k) => k.startsWith(`${slug}|`))) R.hermandades[slug] = antes;
+    else if (antes.trasMedianoche) h.trasMedianoche = true;
   }
   fs.writeFileSync(fichero, JSON.stringify(R));
   console.log(`${ciudad}: ${iguales} con el trazado revisado · ${nuevos.length} nuevos o cambiados${nuevos.length ? ` (${nuevos.join(', ')})` : ''} · ${quitadas} idas y vueltas cortas quitadas`);
