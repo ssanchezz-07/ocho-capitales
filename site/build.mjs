@@ -2500,6 +2500,7 @@ function datosCalle(c) {
         // detrás del punto oficial que le sigue y la hora retrocedía unas centésimas (El Rescatado, La Sentencia, Zamarrilla)
         const t = Math.round(tt[i] * 10) / 10, [x, y] = xyp[i];
         const q = [x, y, t, limpiaLugar(p.lugar), p.hora ? 1 : 0, p.como === 'estimado' ? 1 : 0, 0, p.tramo === 'regreso' ? 1 : 0];
+        if (p.interior) q.push(1); // posición 8: de aquí al punto siguiente va por dentro de la catedral (la app lo dibuja a trazos)
         if (p.via && p.via.length) Object.defineProperty(q, 'via', { value: p.via.map(([la, lo]) => xy(la, lo)) });
         out.push(q);
       });

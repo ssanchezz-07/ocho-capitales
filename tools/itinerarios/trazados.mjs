@@ -121,8 +121,8 @@ export function tramosPorDentro(ciudad, puntos) {
   return r;
 }
 
-// Lo que dice el itinerario, sin el dibujo: si no cambia, el trazado revisado sigue valiendo.
-export const itinerario = (puntos) => puntos.map((p) => [p.lugar, p.hora || ''].join('@')).join('|');
+// Lo que dice el itinerario (lugar, hora exacta y franja de la rejilla), sin el dibujo: si no cambia, el trazado revisado sigue valiendo.
+export const itinerario = (puntos) => puntos.map((p) => [p.lugar, p.hora || '', p.fila || ''].join('@')).join('|');
 
 // Rectas de más de 150 m sin ninguna calle: «En la calle» las da por no enrutadas (las dibuja a trazos y no pinta el cortejo). Si la calle
 // es de verdad recta, basta un vértice en medio. Devuelve los puntos donde empiezan.
