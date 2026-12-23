@@ -628,6 +628,25 @@ for (const f of ['marchas-hermandades-wikipedia.json', 'marchas-malaga.json']) {
         imgOut.sort((x, y) => y.obras.length - x.obras.length || x.nombre.localeCompare(y.nombre, 'es'));
         continue;
       }
+      // autor o año equivocados de un titular (23-dic): también en la obra de su imaginero
+      if (campo === 'titulares_detalle') {
+        for (const [nombre, x] of Object.entries(c)) {
+          const t = h.titulares.find((y) => y.nombre === nombre); if (!t) { console.warn('titulares_detalle: no está', slug, nombre); continue; }
+          t.autor = x.autor; t.autor_fuente = x.fuente;
+          for (const im of imgOut) for (const o of im.obras || []) if (o.hermandad_slug === slug && o.titular === nombre) o.detalle = x.autor;
+        }
+        continue;
+      }
+      if (campo === 'titulares_anadir') {
+        for (const x of c) {
+          if (h.titulares.some((y) => y.nombre === x.nombre)) continue;
+          h.titulares.push({ nombre: x.nombre, autor: x.autor || '', imaginero: x.imaginero || '', atrib: !!x.atrib, nombre_fuente: x.fuente });
+          const im = x.imaginero && imgOut.find((y) => y.nombre === x.imaginero); if (x.imaginero && !im) console.warn('titulares_anadir: sin ficha de', x.imaginero);
+          if (im) { if (!im.ciudades.includes(h.ciudad)) im.ciudades.push(h.ciudad); im.obras.push({ titular: x.nombre, hermandad: h.nombre, hermandad_slug: slug, ciudad: h.ciudad, detalle: x.autor, atrib: !!x.atrib }); }
+        }
+        continue;
+      }
+      if (campo === 'titulares_orden') { const p = (t) => (c.indexOf(t.nombre) + 1) || 99; h.titulares.sort((x, y) => p(x) - p(y)); continue; }
       if (campo === 'titulares') { if (!h.titulares.length) { h.titulares = c.valor.map((n) => ({ nombre: n, autor: '', imaginero: '', atrib: false, nombre_fuente: c.fuente })); } continue; }
       h[campo] = c.valor;
       if (c.fuente && campo !== 'fuente_url') (h.relleno_fuentes = h.relleno_fuentes || {})[campo] = c.fuente;

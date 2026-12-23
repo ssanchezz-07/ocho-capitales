@@ -1279,7 +1279,7 @@ function acompHtml(a, max = Infinity, h = null) {
   if (corta) a = r;
   const bandaLi = (x) => {
     const nom = x.slug ? '<a href="' + u('banda/' + x.slug + '/') + '">' + esc(x.nombre) + '</a>' : esc(x.nombre);
-    const loc = x.banda && x.localidad && x.localidad !== 'Málaga' ? ' <span class="oc-muted">(' + esc(x.localidad) + ')</span>' : '';
+    const loc = x.banda && x.localidad && x.localidad !== 'Málaga' && !norm(x.nombre || x.texto || '').includes(norm(x.localidad)) ? ' <span class="oc-muted">(' + esc(x.localidad) + ')</span>' : '';
     const nota = [x.novedad ? 'novedad' : '', x.nota].filter(Boolean).join(', ');
     const src = ''; // la fuente del acompañamiento va en «Fuentes de esta ficha», no aquí (regla de Pablo, 9-dic-2026)
     return nom + loc + (nota ? ' <span class="oc-muted">(' + esc(nota) + ')</span>' : '') + src;

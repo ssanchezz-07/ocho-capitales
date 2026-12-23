@@ -1,105 +1,829 @@
 {
- "nota": "Correcciones de fichas de hermandad con su fuente (27-oct, inventario H1, H6, fechas en conflicto, La Cena y La Borriquita de Sevilla). Mandan sobre la ficha original: build-data.js las aplica al final y guarda la fuente de cada campo (relleno_fuentes). Formato: slug → campo → {valor, fuente, nota}. «titulares_renombrar»: nombre antiguo → {nombre, fuente}. «titulares_autor»: titular → {autor, imaginero, atrib, fuente}, solo si no traía autor. «titulares»: lista de nombres, solo si la ficha no trae ninguno.",
+ "nota": "Correcciones de fichas de hermandad con su fuente (27-oct, inventario H1, H6, fechas en conflicto, La Cena y La Borriquita de Sevilla). Mandan sobre la ficha original: build-data.js las aplica al final y guarda la fuente de cada campo (relleno_fuentes). Formato: slug → campo → {valor, fuente, nota}. «titulares_renombrar»: nombre antiguo → {nombre, fuente}. «titulares_autor»: titular → {autor, imaginero, atrib, fuente}, solo si no traía autor. «titulares»: lista de nombres, solo si la ficha no trae ninguno. «titulares_detalle»: titular → {autor, fuente}, cambia el autor y año que traía. «titulares_anadir»: titulares que faltan. «titulares_orden»: nombres en el orden bueno.",
  "fichas": {
-  "resucitado-malaga": { "web": { "valor": "https://agrupaciondecofradias.com/", "fuente": "https://agrupaciondecofradias.com/" } },
-  "vera-cruz-malaga": { "web": { "valor": "https://cofradiasfusionadas.org/", "fuente": "https://cofradiasfusionadas.org/" } },
-  "lagrimas-y-favores-malaga": { "web": { "valor": "https://cofradiasfusionadas.org/", "fuente": "https://cofradiasfusionadas.org/" } },
-  "fusionadas-malaga": { "web": { "valor": "https://cofradiasfusionadas.org/", "fuente": "https://cofradiasfusionadas.org/" } },
-  "el-nazareno-huelva": { "fundacion": { "valor": "1583", "fuente": "https://hermandadnazarenohuelva.com/cronologia/", "nota": "cronología de la web oficial" } },
-  "el-descendimiento-cadiz": { "fundacion": { "valor": "hacia 1664", "fuente": "http://descendimientocadiz.com/hermandad/historia/", "nota": "web oficial; el Consejo de Cádiz da «hacia 1668». Pablo, 27-oct: se queda la de la web oficial" } },
-  "la-resurreccion-sevilla": { "fundacion": { "valor": "1969", "fuente": "https://www.hermandaddelaresurreccion.com/historia/", "nota": "web oficial (reglas de 1972)" } },
-  "servitas-cadiz": { "fundacion": { "valor": "1727 (primeras reglas en 1731)", "fuente": "https://servitascadiz.es/?page_id=19", "nota": "«reglas de 1735» no tenía respaldo: 1735 es el año de las primeras procesiones claustrales" } },
-  "luz-y-mar-malaga": { "titulares_autor": {"Santísimo Cristo Luz del Mundo": {"autor": "Valerio Téllez Bermúdez, 2016", "imaginero": "Valerio Téllez", "fuente": "https://www.elespanol.com/malaga/cultura/cofradias/20250412/luz-mar-grupo-parroquial-san-andres-cumple-anos-raices-carnavaleras-solo-pensamos-hacer-barrio/1003743711145_0.html"}, "María Santísima del Mar": {"autor": "Rafael Ruiz Liébana, 2006", "imaginero": "Rafael Ruiz Liébana", "fuente": "https://malagaguia.com/horarios-itinerarios-hermandades-no-agrupadas-malaga-2026/"}}, "fundacion": { "valor": "2000", "fuente": "https://www.elespanol.com/malaga/cultura/cofradias/20250412/luz-mar-grupo-parroquial-san-andres-cumple-anos-raices-carnavaleras-solo-pensamos-hacer-barrio/1003743711145_0.html", "nota": "nace como asociación de fieles en 2000; «2013» no tenía respaldo" } },
-  "buen-camino-gamarra-malaga": { "titulares_autor": {"Nuestra Purísima Madre del Buen Camino": {"autor": "José María Ruiz Montes, 2017", "imaginero": "José María Ruiz Montes", "fuente": "https://buencaminogamarra.com/historia/"}}, "fundacion": { "valor": "2012", "fuente": "https://buencaminogamarra.com/historia/", "nota": "web oficial: origen en abril de 2012, primera procesión en 2013; «2011» no tenía respaldo" } },
-  "medinaceli-martiricos-malaga": { "titulares_autor": {"Jesús de Medinaceli": {"autor": "Israel Cornejo, 2005", "imaginero": "Israel Cornejo", "fuente": "https://elitinerario.es/medinaceli/"}, "María Santísima de la Candelaria": {"autor": "Israel Cornejo, 2006", "imaginero": "Israel Cornejo", "fuente": "https://elitinerario.es/medinaceli/"}},
-   "fundacion": { "valor": "2004", "fuente": "https://semanasantadeandalucia.es/hermandades/cofradia-de-jesus-de-medinaceli-santo-cristo-del-socorro-y-maria-santisima-de-la-candelaria/", "nota": "«1994» no tenía respaldo" },
-   "sede": { "valor": "Parroquia de Santo Tomás de Aquino", "fuente": "https://semanasantadeandalucia.es/hermandades/cofradia-de-jesus-de-medinaceli-santo-cristo-del-socorro-y-maria-santisima-de-la-candelaria/", "nota": "sale desde Martiricos (calle Poeta Bernardo de la Torre)" },
-   "nombre_oficial": { "valor": "Cofradía de Jesús de Medinaceli, Santo Cristo del Socorro y María Santísima de la Candelaria", "fuente": "https://semanasantadeandalucia.es/hermandades/cofradia-de-jesus-de-medinaceli-santo-cristo-del-socorro-y-maria-santisima-de-la-candelaria/" }
+  "resucitado-malaga": {
+   "web": {
+    "valor": "https://agrupaciondecofradias.com/",
+    "fuente": "https://agrupaciondecofradias.com/"
+   }
   },
-  "dolores-del-puerto-de-la-torre-malaga": { "titulares_autor": {"Nuestra Señora de los Dolores": {"autor": "Juan Manuel García Palomo, 1993", "imaginero": "Juan Manuel García Palomo", "fuente": "https://doloresdelpuerto.com/patrimonio/trono-de-cristo/"}, "Santísimo Cristo de Hermandad y Caridad": {"autor": "Manuel Ramos Corona, 2001", "imaginero": "Manuel Ramos Corona", "fuente": "https://malagaguia.com/horarios-itinerarios-hermandades-no-agrupadas-malaga-2026/"}},
-   "fundacion": { "valor": "1949 (reorganizada en 1992)", "fuente": "https://doloresdelpuerto.com/historia/", "nota": "web oficial; «1983» no tenía respaldo" },
-   "web": { "valor": "https://doloresdelpuerto.com/", "fuente": "https://doloresdelpuerto.com/" },
-   "nombre_oficial": { "valor": "Cofradía Sacramental del Santísimo Cristo de la Hermandad y Nuestra Señora de los Dolores", "fuente": "https://doloresdelpuerto.com/historia/" }
+  "vera-cruz-malaga": {
+   "web": {
+    "valor": "https://cofradiasfusionadas.org/",
+    "fuente": "https://cofradiasfusionadas.org/"
+   }
   },
-  "dolores-de-churriana-malaga": { "titulares_autor": {"Nuestro Padre Jesús Nazareno del Paso": {"autor": "Anónimo, atribuido a Salvador Gutiérrez de León", "imaginero": "Salvador Gutiérrez de León", "atrib": true, "fuente": "https://malagaguia.com/agenda/viernes-de-dolores-2026-horarios-traslados-procesiones-no-agrupadas/"}, "Nuestra Señora de los Dolores": {"autor": "Anónimo, siglo XVIII", "imaginero": "", "fuente": "https://malagaguia.com/agenda/viernes-de-dolores-2026-horarios-traslados-procesiones-no-agrupadas/"}}, "fundacion": { "valor": "hacia 1712 (unificación actual en 1990)", "fuente": "https://gloriasdemalaga.org/hermandad-de-san-antonio-abad-patron-de-churriana/", "nota": "«reorganizada en 1980» no tenía respaldo: la fusión fue el 4-1-1990" } },
-  "la-sangre-de-el-higueron-cordoba": { "titulares_autor": {"Nuestro Padre Jesús Nazareno de la Compasión": {"autor": "Manuel Luque Bonillo, 2024", "imaginero": "Manuel Luque Bonillo", "fuente": "https://www.gentedepaz.es/la-sangre-del-higueron-ya-es-hermandad/"}},
-   "fundacion": { "valor": "procesiona desde 2000; hermandad de pleno derecho en 2024", "fuente": "https://www.eldebate.com/espana/la-voz-de-cordoba/religion-y-cofradias/20240205/sangre-higueron-pasa-hermandad-pleno-derecho_172412.html", "nota": "«2005» no tenía respaldo" },
-   "nombre_oficial": { "valor": "Hermandad del Santísimo Cristo de la Sangre, Nuestro Padre Jesús Nazareno de la Compasión y San Isidro Labrador", "fuente": "https://www.gentedepaz.es/la-sangre-del-higueron-ya-es-hermandad/" },
-   "titulares": { "valor": ["Santísimo Cristo de la Sangre", "Nuestro Padre Jesús Nazareno de la Compasión", "San Isidro Labrador"], "fuente": "https://www.gentedepaz.es/la-sangre-del-higueron-ya-es-hermandad/" },
-   "sede": { "valor": "Parroquia de San Isidro Labrador (El Higuerón)", "fuente": "https://cordopolis.eldiario.es/cordoba-hoy/local/directo-sigue-directo-sabado-pasion_6_13106270_1120926.html", "nota": "5-nov: la sede era «El Higuerón», el barrio. No pertenece a la Agrupación, que no tiene ficha suya; Cordópolis, 28-mar-2026: la cruz de guía «ha abandonado la parroquia de San Isidro Labrador». De apoyo, la Wikipedia (Hermandad de la Compasión y Semana Santa en Córdoba, Vísperas)" }
+  "lagrimas-y-favores-malaga": {
+   "web": {
+    "valor": "https://cofradiasfusionadas.org/",
+    "fuente": "https://cofradiasfusionadas.org/"
+   }
   },
-  "la-o-cordoba": { "titulares": {"valor": ["Nuestro Padre Jesús de la Victoria en sus Tres Caídas", "María Santísima de la O"], "fuente": "https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-la-o/"}, "titulares_autor": {"Nuestro Padre Jesús de la Victoria en sus Tres Caídas": {"autor": "Antonio Bernal Redondo, 2019", "imaginero": "Antonio Bernal", "fuente": "https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-la-o/"}, "María Santísima de la O": {"autor": "Antonio Bernal Redondo, 1996", "imaginero": "Antonio Bernal", "fuente": "https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-la-o/"}},
-   "sede": { "valor": "Parroquia de Nuestra Señora de la Aurora", "fuente": "https://www.hermandadesdecordoba.es/wp-content/uploads/2026/10/LIBRITO-DE-ITINERARIOS-Y-HORARIOS.pdf", "nota": "5-nov: la sede era «Barrio de Fátima»; programa oficial de horarios e itinerarios 2026 de la Agrupación, p. 2 (Sábado de Pasión: «La O · Parroquia de Nuestra Señora de la Aurora»)" }
+  "fusionadas-malaga": {
+   "web": {
+    "valor": "https://cofradiasfusionadas.org/",
+    "fuente": "https://cofradiasfusionadas.org/"
+   }
+  },
+  "el-nazareno-huelva": {
+   "fundacion": {
+    "valor": "1583",
+    "fuente": "https://hermandadnazarenohuelva.com/cronologia/",
+    "nota": "cronología de la web oficial"
+   }
+  },
+  "el-descendimiento-cadiz": {
+   "fundacion": {
+    "valor": "hacia 1664",
+    "fuente": "http://descendimientocadiz.com/hermandad/historia/",
+    "nota": "web oficial; el Consejo de Cádiz da «hacia 1668». Pablo, 27-oct: se queda la de la web oficial"
+   }
+  },
+  "la-resurreccion-sevilla": {
+   "fundacion": {
+    "valor": "1969",
+    "fuente": "https://www.hermandaddelaresurreccion.com/historia/",
+    "nota": "web oficial (reglas de 1972)"
+   }
+  },
+  "servitas-cadiz": {
+   "fundacion": {
+    "valor": "1727 (primeras reglas en 1731)",
+    "fuente": "https://servitascadiz.es/?page_id=19",
+    "nota": "«reglas de 1735» no tenía respaldo: 1735 es el año de las primeras procesiones claustrales"
+   }
+  },
+  "luz-y-mar-malaga": {
+   "titulares_autor": {
+    "Santísimo Cristo Luz del Mundo": {
+     "autor": "Valerio Téllez Bermúdez, 2016",
+     "imaginero": "Valerio Téllez",
+     "fuente": "https://www.elespanol.com/malaga/cultura/cofradias/20250412/luz-mar-grupo-parroquial-san-andres-cumple-anos-raices-carnavaleras-solo-pensamos-hacer-barrio/1003743711145_0.html"
+    },
+    "María Santísima del Mar": {
+     "autor": "Rafael Ruiz Liébana, 2006",
+     "imaginero": "Rafael Ruiz Liébana",
+     "fuente": "https://malagaguia.com/horarios-itinerarios-hermandades-no-agrupadas-malaga-2026/"
+    }
+   },
+   "fundacion": {
+    "valor": "2000",
+    "fuente": "https://www.elespanol.com/malaga/cultura/cofradias/20250412/luz-mar-grupo-parroquial-san-andres-cumple-anos-raices-carnavaleras-solo-pensamos-hacer-barrio/1003743711145_0.html",
+    "nota": "nace como asociación de fieles en 2000; «2013» no tenía respaldo"
+   }
+  },
+  "buen-camino-gamarra-malaga": {
+   "titulares_autor": {
+    "Nuestra Purísima Madre del Buen Camino": {
+     "autor": "José María Ruiz Montes, 2017",
+     "imaginero": "José María Ruiz Montes",
+     "fuente": "https://buencaminogamarra.com/historia/"
+    }
+   },
+   "fundacion": {
+    "valor": "2012",
+    "fuente": "https://buencaminogamarra.com/historia/",
+    "nota": "web oficial: origen en abril de 2012, primera procesión en 2013; «2011» no tenía respaldo"
+   }
+  },
+  "medinaceli-martiricos-malaga": {
+   "titulares_autor": {
+    "Jesús de Medinaceli": {
+     "autor": "Israel Cornejo, 2005",
+     "imaginero": "Israel Cornejo",
+     "fuente": "https://elitinerario.es/medinaceli/"
+    },
+    "María Santísima de la Candelaria": {
+     "autor": "Israel Cornejo, 2006",
+     "imaginero": "Israel Cornejo",
+     "fuente": "https://elitinerario.es/medinaceli/"
+    }
+   },
+   "fundacion": {
+    "valor": "2004",
+    "fuente": "https://semanasantadeandalucia.es/hermandades/cofradia-de-jesus-de-medinaceli-santo-cristo-del-socorro-y-maria-santisima-de-la-candelaria/",
+    "nota": "«1994» no tenía respaldo"
+   },
+   "sede": {
+    "valor": "Parroquia de Santo Tomás de Aquino",
+    "fuente": "https://semanasantadeandalucia.es/hermandades/cofradia-de-jesus-de-medinaceli-santo-cristo-del-socorro-y-maria-santisima-de-la-candelaria/",
+    "nota": "sale desde Martiricos (calle Poeta Bernardo de la Torre)"
+   },
+   "nombre_oficial": {
+    "valor": "Cofradía de Jesús de Medinaceli, Santo Cristo del Socorro y María Santísima de la Candelaria",
+    "fuente": "https://semanasantadeandalucia.es/hermandades/cofradia-de-jesus-de-medinaceli-santo-cristo-del-socorro-y-maria-santisima-de-la-candelaria/"
+   }
+  },
+  "dolores-del-puerto-de-la-torre-malaga": {
+   "titulares_autor": {
+    "Nuestra Señora de los Dolores": {
+     "autor": "Juan Manuel García Palomo, 1993",
+     "imaginero": "Juan Manuel García Palomo",
+     "fuente": "https://doloresdelpuerto.com/patrimonio/trono-de-cristo/"
+    },
+    "Santísimo Cristo de Hermandad y Caridad": {
+     "autor": "Manuel Ramos Corona, 2001",
+     "imaginero": "Manuel Ramos Corona",
+     "fuente": "https://malagaguia.com/horarios-itinerarios-hermandades-no-agrupadas-malaga-2026/"
+    }
+   },
+   "fundacion": {
+    "valor": "1949 (reorganizada en 1992)",
+    "fuente": "https://doloresdelpuerto.com/historia/",
+    "nota": "web oficial; «1983» no tenía respaldo"
+   },
+   "web": {
+    "valor": "https://doloresdelpuerto.com/",
+    "fuente": "https://doloresdelpuerto.com/"
+   },
+   "nombre_oficial": {
+    "valor": "Cofradía Sacramental del Santísimo Cristo de la Hermandad y Nuestra Señora de los Dolores",
+    "fuente": "https://doloresdelpuerto.com/historia/"
+   }
+  },
+  "dolores-de-churriana-malaga": {
+   "titulares_autor": {
+    "Nuestro Padre Jesús Nazareno del Paso": {
+     "autor": "Anónimo, atribuido a Salvador Gutiérrez de León",
+     "imaginero": "Salvador Gutiérrez de León",
+     "atrib": true,
+     "fuente": "https://malagaguia.com/agenda/viernes-de-dolores-2026-horarios-traslados-procesiones-no-agrupadas/"
+    },
+    "Nuestra Señora de los Dolores": {
+     "autor": "Anónimo, siglo XVIII",
+     "imaginero": "",
+     "fuente": "https://malagaguia.com/agenda/viernes-de-dolores-2026-horarios-traslados-procesiones-no-agrupadas/"
+    }
+   },
+   "fundacion": {
+    "valor": "hacia 1712 (unificación actual en 1990)",
+    "fuente": "https://gloriasdemalaga.org/hermandad-de-san-antonio-abad-patron-de-churriana/",
+    "nota": "«reorganizada en 1980» no tenía respaldo: la fusión fue el 4-1-1990"
+   }
+  },
+  "la-sangre-de-el-higueron-cordoba": {
+   "titulares_autor": {
+    "Nuestro Padre Jesús Nazareno de la Compasión": {
+     "autor": "Manuel Luque Bonillo, 2024",
+     "imaginero": "Manuel Luque Bonillo",
+     "fuente": "https://www.gentedepaz.es/la-sangre-del-higueron-ya-es-hermandad/"
+    }
+   },
+   "fundacion": {
+    "valor": "procesiona desde 2000; hermandad de pleno derecho en 2024",
+    "fuente": "https://www.eldebate.com/espana/la-voz-de-cordoba/religion-y-cofradias/20240205/sangre-higueron-pasa-hermandad-pleno-derecho_172412.html",
+    "nota": "«2005» no tenía respaldo"
+   },
+   "nombre_oficial": {
+    "valor": "Hermandad del Santísimo Cristo de la Sangre, Nuestro Padre Jesús Nazareno de la Compasión y San Isidro Labrador",
+    "fuente": "https://www.gentedepaz.es/la-sangre-del-higueron-ya-es-hermandad/"
+   },
+   "titulares": {
+    "valor": [
+     "Santísimo Cristo de la Sangre",
+     "Nuestro Padre Jesús Nazareno de la Compasión",
+     "San Isidro Labrador"
+    ],
+    "fuente": "https://www.gentedepaz.es/la-sangre-del-higueron-ya-es-hermandad/"
+   },
+   "sede": {
+    "valor": "Parroquia de San Isidro Labrador (El Higuerón)",
+    "fuente": "https://cordopolis.eldiario.es/cordoba-hoy/local/directo-sigue-directo-sabado-pasion_6_13106270_1120926.html",
+    "nota": "5-nov: la sede era «El Higuerón», el barrio. No pertenece a la Agrupación, que no tiene ficha suya; Cordópolis, 28-mar-2026: la cruz de guía «ha abandonado la parroquia de San Isidro Labrador». De apoyo, la Wikipedia (Hermandad de la Compasión y Semana Santa en Córdoba, Vísperas)"
+   }
+  },
+  "la-o-cordoba": {
+   "titulares": {
+    "valor": [
+     "Nuestro Padre Jesús de la Victoria en sus Tres Caídas",
+     "María Santísima de la O"
+    ],
+    "fuente": "https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-la-o/"
+   },
+   "titulares_autor": {
+    "Nuestro Padre Jesús de la Victoria en sus Tres Caídas": {
+     "autor": "Antonio Bernal Redondo, 2019",
+     "imaginero": "Antonio Bernal",
+     "fuente": "https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-la-o/"
+    },
+    "María Santísima de la O": {
+     "autor": "Antonio Bernal Redondo, 1996",
+     "imaginero": "Antonio Bernal",
+     "fuente": "https://www.hermandadesdecordoba.es/hermandades-agrupadas/hermandad-de-la-o/"
+    }
+   },
+   "sede": {
+    "valor": "Parroquia de Nuestra Señora de la Aurora",
+    "fuente": "https://www.hermandadesdecordoba.es/wp-content/uploads/2026/10/LIBRITO-DE-ITINERARIOS-Y-HORARIOS.pdf",
+    "nota": "5-nov: la sede era «Barrio de Fátima»; programa oficial de horarios e itinerarios 2026 de la Agrupación, p. 2 (Sábado de Pasión: «La O · Parroquia de Nuestra Señora de la Aurora»)"
+   }
   },
   "el-via-crucis-granada": {
-   "sede": { "valor": "Iglesia de San Juan de los Reyes (Albaicín)", "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf", "nota": "5-nov: la sede era «Albaicín», el barrio; guía oficial de horarios 2026 de la Federación, p. 27: «Casa de Hermandad - Ig. S. Juan de los Reyes (2 pasos)»; su ficha de la Federación: «partiendo de la Iglesia de San Juan de los Reyes, desde el año 1989»" }
+   "sede": {
+    "valor": "Iglesia de San Juan de los Reyes (Albaicín)",
+    "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf",
+    "nota": "5-nov: la sede era «Albaicín», el barrio; guía oficial de horarios 2026 de la Federación, p. 27: «Casa de Hermandad - Ig. S. Juan de los Reyes (2 pasos)»; su ficha de la Federación: «partiendo de la Iglesia de San Juan de los Reyes, desde el año 1989»"
+   }
   },
   "el-cachorro-sevilla": {
-   "sede": { "valor": "Basílica del Santísimo Cristo de la Expiración (Triana)", "fuente": "https://hermandaddelcachorro.org/contacto/", "nota": "9-nov: la sede era «Basílica del Patrocinio», de Wikipedia; «Patrocinio» es el título de la Virgen. Web oficial, Contacto: «Basílica del Santísimo Cristo de la Expiración, Calle Castilla nº 182, 41010, Triana, Sevilla»" }
+   "sede": {
+    "valor": "Basílica del Santísimo Cristo de la Expiración (Triana)",
+    "fuente": "https://hermandaddelcachorro.org/contacto/",
+    "nota": "9-nov: la sede era «Basílica del Patrocinio», de Wikipedia; «Patrocinio» es el título de la Virgen. Web oficial, Contacto: «Basílica del Santísimo Cristo de la Expiración, Calle Castilla nº 182, 41010, Triana, Sevilla»"
+   }
   },
   "la-esperanza-de-triana-sevilla": {
-   "titulares_renombrar": { "Nuestro Padre Jesús de las Tres Caídas": { "nombre": "Santísimo Cristo de las Tres Caídas", "fuente": "https://esperanzadetriana.es/stmo-cristo-de-las-tres-caidas/" }, "María Santísima de la Esperanza de Triana": { "nombre": "Nuestra Señora de la Esperanza", "fuente": "https://esperanzadetriana.es/ntra-sra-de-la-esperanza/" } }
+   "titulares_renombrar": {
+    "Nuestro Padre Jesús de las Tres Caídas": {
+     "nombre": "Santísimo Cristo de las Tres Caídas",
+     "fuente": "https://esperanzadetriana.es/stmo-cristo-de-las-tres-caidas/"
+    },
+    "María Santísima de la Esperanza de Triana": {
+     "nombre": "Nuestra Señora de la Esperanza",
+     "fuente": "https://esperanzadetriana.es/ntra-sra-de-la-esperanza/"
+    }
+   }
   },
   "la-amargura-sevilla": {
-   "sede": { "valor": "Iglesia de San Juan de la Palma", "fuente": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf", "nota": "5-nov: la sede era «San Juan de la Palma», sin templo; nómina oficial 2026 del Consejo, p. 2: «Iglesia filial de San Juan Bautista (vulgo de la Palma)»" }
+   "sede": {
+    "valor": "Iglesia de San Juan de la Palma",
+    "fuente": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf",
+    "nota": "5-nov: la sede era «San Juan de la Palma», sin templo; nómina oficial 2026 del Consejo, p. 2: «Iglesia filial de San Juan Bautista (vulgo de la Palma)»"
+   }
   },
   "los-javieres-sevilla": {
-   "sede": { "valor": "Iglesia del Sagrado Corazón", "fuente": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf", "nota": "5-nov: la sede era «Omnium Sanctorum»; nómina oficial 2026 del Consejo, p. 4: «Iglesia del Sagrado Corazón»; igual en la web de la hermandad, apartado Sede canónica (https://javieres.com/iglesia-sagrado-corazon/)" }
+   "sede": {
+    "valor": "Iglesia del Sagrado Corazón",
+    "fuente": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf",
+    "nota": "5-nov: la sede era «Omnium Sanctorum»; nómina oficial 2026 del Consejo, p. 4: «Iglesia del Sagrado Corazón»; igual en la web de la hermandad, apartado Sede canónica (https://javieres.com/iglesia-sagrado-corazon/)"
+   }
   },
-  "traslado-al-sepulcro-pro-hermandad-cordoba": { "titulares": {"valor": ["Santísimo Cristo de las Almas", "Nuestra Señora de la Salud y Traspaso"], "fuente": "https://cordopolis.eldiario.es/cordoba-hoy/cristo-almas-realidad-traslado-sepulcro_1_7029686.html"}, "titulares_autor": {"Santísimo Cristo de las Almas": {"autor": "José Antonio Cabello Montilla, 2019", "imaginero": "José Antonio Cabello", "fuente": "https://cordopolis.eldiario.es/cordoba-hoy/cristo-almas-realidad-traslado-sepulcro_1_7029686.html"}, "Nuestra Señora de la Salud y Traspaso": {"autor": "José Antonio Cabello Montilla, 2007", "imaginero": "José Antonio Cabello", "fuente": "https://cordopolis.eldiario.es/cordoba-hoy/cristo-almas-realidad-traslado-sepulcro_1_7029686.html"}},
-   "sede": { "valor": "Parroquia de Nuestra Señora de Consolación", "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf", "nota": "5-nov: la sede era «Colonia de la Paz», el barrio; no pertenece a la Agrupación; guía El Relicario Cofrade 2026 (Fundación Cajasol), p. 13, Sábado de Pasión: «Traslado al Sepulcro · Parroquia de Nuestra Señora de Consolación»" }
+  "traslado-al-sepulcro-pro-hermandad-cordoba": {
+   "titulares": {
+    "valor": [
+     "Santísimo Cristo de las Almas",
+     "Nuestra Señora de la Salud y Traspaso"
+    ],
+    "fuente": "https://cordopolis.eldiario.es/cordoba-hoy/cristo-almas-realidad-traslado-sepulcro_1_7029686.html"
+   },
+   "titulares_autor": {
+    "Santísimo Cristo de las Almas": {
+     "autor": "José Antonio Cabello Montilla, 2019",
+     "imaginero": "José Antonio Cabello",
+     "fuente": "https://cordopolis.eldiario.es/cordoba-hoy/cristo-almas-realidad-traslado-sepulcro_1_7029686.html"
+    },
+    "Nuestra Señora de la Salud y Traspaso": {
+     "autor": "José Antonio Cabello Montilla, 2007",
+     "imaginero": "José Antonio Cabello",
+     "fuente": "https://cordopolis.eldiario.es/cordoba-hoy/cristo-almas-realidad-traslado-sepulcro_1_7029686.html"
+    }
+   },
+   "sede": {
+    "valor": "Parroquia de Nuestra Señora de Consolación",
+    "fuente": "https://fundacioncajasol.com/wp-content/uploads/El-Relicario-Cofrade-2026-Fundacion-Cajasol-84-pag-web.pdf",
+    "nota": "5-nov: la sede era «Colonia de la Paz», el barrio; no pertenece a la Agrupación; guía El Relicario Cofrade 2026 (Fundación Cajasol), p. 13, Sábado de Pasión: «Traslado al Sepulcro · Parroquia de Nuestra Señora de Consolación»"
+   }
   },
   "la-lanzada-huelva": {
-   "sede": { "valor": "Parroquia de Nuestra Señora de los Dolores (Las Colonias)", "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-sagrada-lanzada/", "nota": "5-nov: ficha del Consejo, Sede canónica: «se erige canónicamente en la Parroquia de Nuestra Señora de los Dolores… en el barrio de Las Colonias»" },
-   "titulares_renombrar": { "María Santísima titular": { "nombre": "Nuestra Señora de los Dolores", "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-sagrada-lanzada/" } }
+   "sede": {
+    "valor": "Parroquia de Nuestra Señora de los Dolores (Las Colonias)",
+    "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-sagrada-lanzada/",
+    "nota": "5-nov: ficha del Consejo, Sede canónica: «se erige canónicamente en la Parroquia de Nuestra Señora de los Dolores… en el barrio de Las Colonias»"
+   },
+   "titulares_renombrar": {
+    "María Santísima titular": {
+     "nombre": "Nuestra Señora de los Dolores",
+     "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-sagrada-lanzada/"
+    }
+   }
   },
-  "la-clemencia-jaen": { "fundacion": { "valor": "1593 (refundada como cofradía de penitencia en 1945)", "fuente": "https://clemenciajaen.wixsite.com/clemenciajaen/información", "nota": "web oficial: 17-3-1593; resuelve el conflicto 1945/1593" } },
-  "el-resucitado-jaen": { "fundacion": { "valor": "1987", "fuente": "https://web.archive.org/web/20260124045627/https://cofradiasjaen.org/resucitado/", "nota": "acta de la Agrupación de Cofradías de Jaén de 4-4-1987; el 1982 solo lo da Wikipedia" } },
-  "la-borriquita-almeria": { "fuente_url": { "valor": "https://cofradiasdealmeria.es/penitencia/borriquita/", "nota": "la dirección anterior lleva a una imagen; esta ficha da 1928, que resuelve el conflicto 1928/1924" } },
-  "la-borriquita-sevilla": { "nombre_oficial": {"valor": "Primitiva Archicofradía Pontificia y Real Hermandad de Nazarenos de la Sagrada Entrada de Jesús en Jerusalén, Santísimo Cristo del Amor, Nuestra Señora del Socorro y Santiago Apóstol", "fuente": "https://es.wikipedia.org/wiki/Hermandad_del_Amor_(Sevilla)", "nota": "es la misma corporación que el Amor"}, "titulares_renombrar": {"Entrada en Jerusalén: Cristo sobre la borriquita, anónimo s. XVII": {"nombre": "Señor de la Sagrada Entrada en Jerusalén", "fuente": "https://web.archive.org/web/20190406084455/https://hermandaddelamor.net/senor-de-la-sagrada-entrada-en-jerusalen"}},
-   "fuente_url": { "valor": "https://web.archive.org/web/20190406084455/https://hermandaddelamor.net/senor-de-la-sagrada-entrada-en-jerusalen", "nota": "ficha del titular en la web oficial de la Hermandad del Amor, de la que la Borriquita es parte desde la fusión de 1618 (la web está en mantenimiento: copia de archive.org); antes apuntaba al artículo de Wikipedia del Amor" },
-   "fundacion": { "valor": "unida al Amor en 1618", "fuente": "https://web.archive.org/web/20180209134215/http://hermandaddelamor.net/2018/01/29/iv-centenario-triptico-la-exposicion/", "nota": "IV centenario de la fusión (1618-2018)" }
+  "la-clemencia-jaen": {
+   "fundacion": {
+    "valor": "1593 (refundada como cofradía de penitencia en 1945)",
+    "fuente": "https://clemenciajaen.wixsite.com/clemenciajaen/información",
+    "nota": "web oficial: 17-3-1593; resuelve el conflicto 1945/1593"
+   }
   },
-  "el-sol-sevilla": { "dia": { "valor": "Sábado Santo", "fuente": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf", "nota": "nómina oficial del Consejo de 2026: hace estación a la Catedral el Sábado Santo (salida 12:45, venia 17:15); no está en la nómina de los días previos" } },
+  "el-resucitado-jaen": {
+   "fundacion": {
+    "valor": "1987",
+    "fuente": "https://web.archive.org/web/20260124045627/https://cofradiasjaen.org/resucitado/",
+    "nota": "acta de la Agrupación de Cofradías de Jaén de 4-4-1987; el 1982 solo lo da Wikipedia"
+   }
+  },
+  "la-borriquita-almeria": {
+   "fuente_url": {
+    "valor": "https://cofradiasdealmeria.es/penitencia/borriquita/",
+    "nota": "la dirección anterior lleva a una imagen; esta ficha da 1928, que resuelve el conflicto 1928/1924"
+   }
+  },
+  "la-borriquita-sevilla": {
+   "nombre_oficial": {
+    "valor": "Primitiva Archicofradía Pontificia y Real Hermandad de Nazarenos de la Sagrada Entrada de Jesús en Jerusalén, Santísimo Cristo del Amor, Nuestra Señora del Socorro y Santiago Apóstol",
+    "fuente": "https://es.wikipedia.org/wiki/Hermandad_del_Amor_(Sevilla)",
+    "nota": "es la misma corporación que el Amor"
+   },
+   "titulares_renombrar": {
+    "Entrada en Jerusalén: Cristo sobre la borriquita, anónimo s. XVII": {
+     "nombre": "Señor de la Sagrada Entrada en Jerusalén",
+     "fuente": "https://web.archive.org/web/20190406084455/https://hermandaddelamor.net/senor-de-la-sagrada-entrada-en-jerusalen"
+    }
+   },
+   "fuente_url": {
+    "valor": "https://web.archive.org/web/20190406084455/https://hermandaddelamor.net/senor-de-la-sagrada-entrada-en-jerusalen",
+    "nota": "ficha del titular en la web oficial de la Hermandad del Amor, de la que la Borriquita es parte desde la fusión de 1618 (la web está en mantenimiento: copia de archive.org); antes apuntaba al artículo de Wikipedia del Amor"
+   },
+   "fundacion": {
+    "valor": "s. XVI (unida al Amor en 1618)",
+    "fuente": "http://www.conocersevilla.org/hermandades/penitencia/dramos/amor/index.html"
+   }
+  },
+  "el-sol-sevilla": {
+   "dia": {
+    "valor": "Sábado Santo",
+    "fuente": "https://www.hermandades-de-sevilla.org/wp-content/uploads/2026/03/Nomina_OFICIAL_Semana_Santa_2026.pdf",
+    "nota": "nómina oficial del Consejo de 2026: hace estación a la Catedral el Sábado Santo (salida 12:45, venia 17:15); no está en la nómina de los días previos"
+   }
+  },
   "la-cena-sevilla": {
-   "titulares_renombrar": { "Señor de la Humillación": { "nombre": "Santísimo Cristo de la Humildad y Paciencia", "fuente": "https://lacenadesevilla.es/cristo-de-la-humildad-y-paciencia/" } }
+   "titulares_renombrar": {
+    "Señor de la Humillación": {
+     "nombre": "Santísimo Cristo de la Humildad y Paciencia",
+     "fuente": "https://lacenadesevilla.es/cristo-de-la-humildad-y-paciencia/"
+    }
+   }
   },
   "ecce-mater-tua-cadiz": {
-   "fuente_url": { "valor": "https://semanasantacadiz.com/ecce-mater/", "nota": "es autónoma del Consejo de Cádiz, que no tiene ficha suya; confirma 1953 y la primera salida en 1956" },
-   "nombre_oficial": { "valor": "Sección de Penitencia de las Congregaciones Marianas Ecce Mater Tua", "fuente": "https://contenidos.ondacadiz.es/ficha-cofradia/ecce-mater-tua" },
-   "dia": { "valor": "Sábado Santo", "fuente": "https://okdiario.com/andalucia/procesiones-semana-santa-cadiz-2026-fechas-horario-recorrido-16449980", "nota": "sale la madrugada del Sábado Santo (confirmado por Pablo el 27-oct; Onda Cádiz lo ponía en Viernes Santo)" },
-   "hora": { "valor": "01:00", "fuente": "https://okdiario.com/andalucia/procesiones-semana-santa-cadiz-2026-fechas-horario-recorrido-16449980", "nota": "de 1.00 a 3.45, madrugada del Sábado Santo de 2026" },
-   "hora_fuente": { "valor": "https://okdiario.com/andalucia/procesiones-semana-santa-cadiz-2026-fechas-horario-recorrido-16449980" }
+   "fuente_url": {
+    "valor": "https://semanasantacadiz.com/ecce-mater/",
+    "nota": "es autónoma del Consejo de Cádiz, que no tiene ficha suya; confirma 1953 y la primera salida en 1956"
+   },
+   "nombre_oficial": {
+    "valor": "Sección de Penitencia de las Congregaciones Marianas Ecce Mater Tua",
+    "fuente": "https://contenidos.ondacadiz.es/ficha-cofradia/ecce-mater-tua"
+   },
+   "dia": {
+    "valor": "Sábado Santo",
+    "fuente": "https://okdiario.com/andalucia/procesiones-semana-santa-cadiz-2026-fechas-horario-recorrido-16449980",
+    "nota": "sale la madrugada del Sábado Santo (confirmado por Pablo el 27-oct; Onda Cádiz lo ponía en Viernes Santo)"
+   },
+   "hora": {
+    "valor": "01:00",
+    "fuente": "https://okdiario.com/andalucia/procesiones-semana-santa-cadiz-2026-fechas-horario-recorrido-16449980",
+    "nota": "de 1.00 a 3.45, madrugada del Sábado Santo de 2026"
+   },
+   "hora_fuente": {
+    "valor": "https://okdiario.com/andalucia/procesiones-semana-santa-cadiz-2026-fechas-horario-recorrido-16449980"
+   }
   },
   "cristo-de-la-escucha-almeria": {
-   "fuente_url": { "valor": "https://semanasantadeandalucia.es/hermandades/hermandad-del-santo-cristo-de-la-escucha/", "nota": "no tiene ficha en cofradiasdealmeria.es" },
-   "fundacion": { "valor": "1958", "fuente": "https://www.parroquiamontserrat.com/archivo/archivo-2022/", "nota": "erigida por el obispo Ródenas en 1958" },
-   "nombre_oficial": { "valor": "Hermandad del Santo Cristo de la Escucha", "fuente": "https://semanasantadeandalucia.es/hermandades/hermandad-del-santo-cristo-de-la-escucha/" }
+   "fuente_url": {
+    "valor": "https://semanasantadeandalucia.es/hermandades/hermandad-del-santo-cristo-de-la-escucha/",
+    "nota": "no tiene ficha en cofradiasdealmeria.es"
+   },
+   "fundacion": {
+    "valor": "1958",
+    "fuente": "https://www.parroquiamontserrat.com/archivo/archivo-2022/",
+    "nota": "erigida por el obispo Ródenas en 1958"
+   },
+   "nombre_oficial": {
+    "valor": "Hermandad del Santo Cristo de la Escucha",
+    "fuente": "https://semanasantadeandalucia.es/hermandades/hermandad-del-santo-cristo-de-la-escucha/"
+   }
   },
-  "soledad-de-nuestra-senora-humildad-granada": { "web": { "valor": "https://www.cofradiadelahumildad.com/", "fuente": "https://www.cofradiadelahumildad.com/" },
-  
-   "sede": { "valor": "Iglesia de Santo Domingo", "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf", "nota": "guía oficial de horarios 2026 de la Federación, p. 48: «Iglesia de Santo Domingo (1 paso)»; igual en el libro de horarios 2026 de Perdón y Aurora, p. 39" },
-   "paso": { "valor": "Un paso: la Soledad de Nuestra Señora.", "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf", "nota": "guía oficial de horarios 2026 de la Federación, p. 48: «Iglesia de Santo Domingo (1 paso)», con «Música Virgen»; el horario oficial de 2025 (p. 27) decía «Sólo el Paso de la Soledad de Nuestra Señora»" }
+  "soledad-de-nuestra-senora-humildad-granada": {
+   "web": {
+    "valor": "https://www.cofradiadelahumildad.com/",
+    "fuente": "https://www.cofradiadelahumildad.com/"
+   },
+   "sede": {
+    "valor": "Iglesia de Santo Domingo",
+    "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf",
+    "nota": "guía oficial de horarios 2026 de la Federación, p. 48: «Iglesia de Santo Domingo (1 paso)»; igual en el libro de horarios 2026 de Perdón y Aurora, p. 39"
+   },
+   "paso": {
+    "valor": "Un paso: la Soledad de Nuestra Señora.",
+    "fuente": "https://hermandadesdegranada.com/wp-content/uploads/2026/03/GUIA-HORARIOS-2026_FEDERACION.pdf",
+    "nota": "guía oficial de horarios 2026 de la Federación, p. 48: «Iglesia de Santo Domingo (1 paso)», con «Música Virgen»; el horario oficial de 2025 (p. 27) decía «Sólo el Paso de la Soledad de Nuestra Señora»"
+   }
   },
-  "humillacion-piedad-cadiz": { "titulares_autor": {"Nuestro Padre Jesús de la Humillación": {"autor": "Anónimo, círculo de Pedro Roldán, siglo XVII (cuerpo de Ángel Rengel, 1993)", "imaginero": "Pedro Roldán", "atrib": true, "fuente": "https://rodin.uca.es/handle/10498/39882"}},
-   "sede": { "valor": "Iglesia de Santiago Apóstol", "fuente": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%20varios/cruz%20de%20gu%C3%ADa%20radio%20c%C3%A1diz%202026.pdf", "nota": "«Cruz de Guía» de Radio Cádiz 2026, pág. 6: «Iglesia de Santiago Apóstol. Un paso.» (el PDF de Canal Sur que se citaba da 404)" },
-   "paso": { "valor": "Un paso.", "fuente": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%20varios/cruz%20de%20gu%C3%ADa%20radio%20c%C3%A1diz%202026.pdf", "nota": "«Cruz de Guía» de Radio Cádiz 2026, pág. 6" }
+  "humillacion-piedad-cadiz": {
+   "titulares_autor": {
+    "Nuestro Padre Jesús de la Humillación": {
+     "autor": "Anónimo, círculo de Pedro Roldán, siglo XVII (cuerpo de Ángel Rengel, 1993)",
+     "imaginero": "Pedro Roldán",
+     "atrib": true,
+     "fuente": "https://rodin.uca.es/handle/10498/39882"
+    }
+   },
+   "sede": {
+    "valor": "Iglesia de Santiago Apóstol",
+    "fuente": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%20varios/cruz%20de%20gu%C3%ADa%20radio%20c%C3%A1diz%202026.pdf",
+    "nota": "«Cruz de Guía» de Radio Cádiz 2026, pág. 6: «Iglesia de Santiago Apóstol. Un paso.» (el PDF de Canal Sur que se citaba da 404)"
+   },
+   "paso": {
+    "valor": "Un paso.",
+    "fuente": "https://files.qualifio.com/library/prisa_noticias/emails/emisoras%20varios/cruz%20de%20gu%C3%ADa%20radio%20c%C3%A1diz%202026.pdf",
+    "nota": "«Cruz de Guía» de Radio Cádiz 2026, pág. 6"
+   }
   },
-  "san-buenaventura-sevilla": {"titulares_renombrar": {"Crucificado titular": {"nombre": "Santísimo Cristo de la Salvación", "fuente": "https://es.wikipedia.org/wiki/Hermandad_de_la_Soledad_de_San_Buenaventura_(Sevilla)"}, "Dolorosa titular": {"nombre": "Nuestra Señora de la Soledad", "fuente": "https://es.wikipedia.org/wiki/Hermandad_de_la_Soledad_de_San_Buenaventura_(Sevilla)"}}},
-  "el-carmen-doloroso-sevilla": {"titulares_renombrar": {"Nazareno": {"nombre": "Nuestro Padre Jesús de la Paz", "fuente": "https://www.hermandaddelcarmen.es/nuestro-padre-jesus-de-la-paz/"}, "María Santísima del Carmen en sus Dolores": {"nombre": "Nuestra Señora del Carmen en sus Misterios Dolorosos", "fuente": "https://www.hermandaddelcarmen.es/nuestra-senora-del-carmen/"}}, "titulares_autor": {"Nuestro Padre Jesús de la Paz": {"autor": "Francisco José Reyes Villadiego, 1990", "imaginero": "Francisco José Reyes Villadiego", "fuente": "https://www.hermandaddelcarmen.es/nuestro-padre-jesus-de-la-paz/"}}},
-  "la-trinidad-sevilla": {"titulares_renombrar": {"Sagrada Decisión": {"nombre": "Sagrado Decreto de la Santísima Trinidad", "fuente": "https://hermandaddelatrinidad.es/sagrados-titulares/"}}, "titulares_autor": {"Sagrado Decreto de la Santísima Trinidad": {"autor": "Grupo de varios autores; Dios Padre, de la órbita de Juan de Mesa", "imaginero": "", "fuente": "https://hermandaddelatrinidad.es/sagrados-titulares/"}}},
-  "la-mision-sevilla": {"titulares_renombrar": {"Ntra. Sra. del Amparo": {"nombre": "Nuestra Señora del Amparo", "fuente": "https://archicofradiamision.es/nuestra-senora-del-amparo/"}}, "titulares_autor": {"Inmaculado Corazón de María": {"autor": "Rafael Barbero Medina, 1960", "imaginero": "Rafael Barbero Medina", "fuente": "https://archicofradiamision.es/inmaculado-corazon-de-maria/"}, "Santo Cristo de la Misión": {"autor": "José Manuel Bonilla Cornejo, 1988", "imaginero": "José Manuel Bonilla", "fuente": "https://archicofradiamision.es/santo-cristo-de-la-mision/"}, "Nuestra Señora del Amparo": {"autor": "José Manuel Bonilla Cornejo, 1999 (réplica de la de Miguel Laínez Capote, 1967)", "imaginero": "José Manuel Bonilla", "fuente": "https://archicofradiamision.es/nuestra-senora-del-amparo/"}}},
-  "san-jose-obrero-sevilla": {"titulares": {"valor": ["Nuestro Padre Jesús de la Caridad", "Nuestra Señora de los Dolores", "San José Obrero"], "fuente": "http://hermandadsanjoseobrerosevilla.blogspot.com/2001/01/la-hermandad.html"}, "titulares_autor": {"Nuestro Padre Jesús de la Caridad": {"autor": "Fernando José Aguado Hernández, 2004", "imaginero": "Fernando José Aguado", "fuente": "http://hermandadsanjoseobrerosevilla.blogspot.com/2001/01/jesus-de-la-caridad.html"}, "Nuestra Señora de los Dolores": {"autor": "Luis Álvarez Duarte, 1962", "imaginero": "Luis Álvarez Duarte", "fuente": "http://hermandadsanjoseobrerosevilla.blogspot.com/2001/01/madre-de-los-dolores-san-jose-obrero.html"}, "San José Obrero": {"autor": "Anónimo", "imaginero": "", "fuente": "http://hermandadsanjoseobrerosevilla.blogspot.com/2001/01/titular-san-jose-obrero.html"}}},
-  "la-unidad-almeria": {"titulares": {"valor": ["Nuestro Padre Jesús de la Paz en su Flagelación", "María Santísima de la Unidad"], "fuente": "https://cofradiasdealmeria.es/penitencia/unidad/"}, "titulares_autor": {"Nuestro Padre Jesús de la Paz en su Flagelación": {"autor": "Francisco Javier López del Espino, 2012", "imaginero": "Francisco Javier López del Espino", "fuente": "https://cofradiasdealmeria.es/penitencia/unidad/"}, "María Santísima de la Unidad": {"autor": "Luis González Rey, 2003", "imaginero": "Luis González Rey", "fuente": "https://cofradiasdealmeria.es/penitencia/unidad/"}}},
-  "verdad-y-sagrario-malaga": {"titulares_autor": {"Nuestro Padre Jesús de la Verdad ante Caifás": {"autor": "Mario Zambrano Pareja, 2016", "imaginero": "Mario Zambrano", "fuente": "https://elitinerario.es/verdad-y-sagrario/"}, "María Santísima del Sagrario": {"autor": "Wilfredo Tadeo Layug", "imaginero": "Wilfredo Tadeo Layug", "fuente": "https://elitinerario.es/verdad-y-sagrario/"}}},
-  "desamparados-malaga": {"titulares_autor": {"Nuestra Señora de los Desamparados": {"autor": "Juan Vega, 2007", "imaginero": "Juan Vega", "fuente": "https://elitinerario.es/desamparados/"}}},
-  "la-bendicion-huelva": {"titulares_autor": {"Cristo de la Bendición": {"autor": "Rubén Fernández Parra, 2010", "imaginero": "Rubén Fernández Parra", "fuente": "https://www.huelva.es/portal/sites/default/files/documentos/cultura/guia_semana_santa_20262.pdf"}}},
-  "bendicion-y-esperanza-sevilla": {"titulares_renombrar": {"Jesús de la Bendición en el Santo Encuentro.": {"nombre": "Nuestro Padre Jesús de la Bendición en el Santo Encuentro", "fuente": "https://bendicionyesperanza.es/?page_id=78"}}},
-  "mutilado-clemencia-malaga": {"titulares_autor": {"Santísimo Cristo de la Clemencia": {"autor": "Jerónimo Gómez de Hermosilla, finales del siglo XVII", "imaginero": "Jerónimo Gómez de Hermosilla", "fuente": "https://es.wikipedia.org/wiki/Hermandad_del_Mutilado_(M%C3%A1laga)"}}},
-  "paz-y-misericordia-sevilla": {"fundacion": {"valor": "2018", "fuente": "https://sevillabuenasnoticias.com/viernes-de-dolores-2025-paz-y-misericordia/"}, "titulares_autor": {"Santísimo Cristo de la Paz": {"autor": "Juan Manuel Miñarro, 1985", "imaginero": "Juan Manuel Miñarro", "fuente": "https://sevillabuenasnoticias.com/viernes-de-dolores-2025-paz-y-misericordia/"}, "Nuestra Señora de la Misericordia": {"autor": "Luis Álvarez Duarte, 2000", "imaginero": "Luis Álvarez Duarte", "fuente": "https://sevillabuenasnoticias.com/viernes-de-dolores-2025-paz-y-misericordia/"}}},
-  "san-jeronimo-sevilla": {"fundacion": {"valor": "2015 (agrupación parroquial)", "fuente": "https://www.hermanosdelasaguas.org/primera-salida-procesional-del-senor-del-amor-en-su-divina-misericordia/"}, "titulares_autor": {"Nuestro Padre Jesús del Amor en su Divina Misericordia": {"autor": "Mariano Sánchez del Pino, 2015", "imaginero": "Mariano Sánchez del Pino", "fuente": "https://www.hermanosdelasaguas.org/primera-salida-procesional-del-senor-del-amor-en-su-divina-misericordia/"}, "María Santísima de la Salud": {"autor": "Mariano Sánchez del Pino", "imaginero": "Mariano Sánchez del Pino", "fuente": "https://sevillabuenasnoticias.com/sabado-de-pasion-2025-san-jeronimo/"}}},
-  "las-maravillas-sevilla": {"fundacion": {"valor": "2019 (agrupación parroquial)", "fuente": "https://pasionyesperanza.com/2019/06/05/las-maravillas-ya-es-agrupacion-parroquial/"}, "titulares_autor": {"Nuestro Señor de los Afligidos": {"autor": "Antonio Dubé de Luque, 2009", "imaginero": "Antonio Dubé de Luque", "fuente": "https://sevillabuenasnoticias.com/sabado-de-pasion-2025-las-maravillas/"}, "María Santísima de las Maravillas": {"autor": "Antonio Dubé de Luque, 1997", "imaginero": "Antonio Dubé de Luque", "fuente": "https://sevillabuenasnoticias.com/sabado-de-pasion-2025-las-maravillas/"}}},
-  "la-humildad-la-espiga-sevilla": {"fundacion": {"valor": "2008 (tertulia cofrade); 2018 (asociación de fieles); 2023 (agrupación parroquial)", "fuente": "https://humildadsevillaeste.es/?page_id=8"}, "titulares_autor": {"Nuestro Padre Jesús de la Humildad": {"autor": "Israel Redondo, 2011", "imaginero": "Israel Redondo", "fuente": "https://humildadsevillaeste.es/?page_id=8"}, "Nuestra Señora de los Ángeles": {"autor": "José Antonio Navarro Arteaga, 2023", "imaginero": "José Antonio Navarro Arteaga", "fuente": "https://humildadsevillaeste.es/?page_id=8"}}},
-  "los-desamparados-santo-angel-sevilla": {"fundacion": {"valor": "2017 (grupo de fieles); 2024 (agrupación)", "fuente": "https://www.artesacro.org/Noticia/Ver/155539/estreno-sabor-cofradia-cristo-desamparados-santo-angel-se-estreno-este"}, "titulares_autor": {"Santísimo Cristo de los Desamparados": {"autor": "Juan Martínez Montañés, 1617", "imaginero": "Juan Martínez Montañés", "fuente": "https://www.artesacro.org/Noticia/Ver/155539/estreno-sabor-cofradia-cristo-desamparados-santo-angel-se-estreno-este"}, "María Santísima de la Salud": {"autor": "atribuida a Juan de Astorga, hacia 1820", "imaginero": "Juan de Astorga", "fuente": "https://www.artesacro.org/Noticia/Ver/155539/estreno-sabor-cofradia-cristo-desamparados-santo-angel-se-estreno-este"}}}
+  "san-buenaventura-sevilla": {
+   "titulares_renombrar": {
+    "Crucificado titular": {
+     "nombre": "Santísimo Cristo de la Salvación",
+     "fuente": "https://es.wikipedia.org/wiki/Hermandad_de_la_Soledad_de_San_Buenaventura_(Sevilla)"
+    },
+    "Dolorosa titular": {
+     "nombre": "Nuestra Señora de la Soledad",
+     "fuente": "https://es.wikipedia.org/wiki/Hermandad_de_la_Soledad_de_San_Buenaventura_(Sevilla)"
+    }
+   }
+  },
+  "el-carmen-doloroso-sevilla": {
+   "titulares_renombrar": {
+    "Nazareno": {
+     "nombre": "Nuestro Padre Jesús de la Paz",
+     "fuente": "https://www.hermandaddelcarmen.es/nuestro-padre-jesus-de-la-paz/"
+    },
+    "María Santísima del Carmen en sus Dolores": {
+     "nombre": "Nuestra Señora del Carmen en sus Misterios Dolorosos",
+     "fuente": "https://www.hermandaddelcarmen.es/nuestra-senora-del-carmen/"
+    }
+   },
+   "titulares_autor": {
+    "Nuestro Padre Jesús de la Paz": {
+     "autor": "Francisco José Reyes Villadiego, 1990",
+     "imaginero": "Francisco José Reyes Villadiego",
+     "fuente": "https://www.hermandaddelcarmen.es/nuestro-padre-jesus-de-la-paz/"
+    }
+   }
+  },
+  "la-trinidad-sevilla": {
+   "titulares_renombrar": {
+    "Sagrada Decisión": {
+     "nombre": "Sagrado Decreto de la Santísima Trinidad",
+     "fuente": "https://hermandaddelatrinidad.es/sagrados-titulares/"
+    }
+   },
+   "titulares_autor": {
+    "Sagrado Decreto de la Santísima Trinidad": {
+     "autor": "Grupo de varios autores; Dios Padre, de la órbita de Juan de Mesa",
+     "imaginero": "",
+     "fuente": "https://hermandaddelatrinidad.es/sagrados-titulares/"
+    }
+   }
+  },
+  "la-mision-sevilla": {
+   "titulares_renombrar": {
+    "Ntra. Sra. del Amparo": {
+     "nombre": "Nuestra Señora del Amparo",
+     "fuente": "https://archicofradiamision.es/nuestra-senora-del-amparo/"
+    }
+   },
+   "titulares_autor": {
+    "Inmaculado Corazón de María": {
+     "autor": "Rafael Barbero Medina, 1960",
+     "imaginero": "Rafael Barbero Medina",
+     "fuente": "https://archicofradiamision.es/inmaculado-corazon-de-maria/"
+    },
+    "Santo Cristo de la Misión": {
+     "autor": "José Manuel Bonilla Cornejo, 1988",
+     "imaginero": "José Manuel Bonilla",
+     "fuente": "https://archicofradiamision.es/santo-cristo-de-la-mision/"
+    },
+    "Nuestra Señora del Amparo": {
+     "autor": "José Manuel Bonilla Cornejo, 1999 (réplica de la de Miguel Laínez Capote, 1967)",
+     "imaginero": "José Manuel Bonilla",
+     "fuente": "https://archicofradiamision.es/nuestra-senora-del-amparo/"
+    }
+   },
+   "titulares_anadir": [
+    {
+     "nombre": "San Juan Evangelista",
+     "autor": "Antonio Eslava Rubio, 1970",
+     "imaginero": "Antonio Eslava Rubio",
+     "fuente": "https://archicofradiamision.es/san-juan-evangelista/"
+    }
+   ],
+   "titulares_orden": [
+    "Santo Cristo de la Misión",
+    "Nuestra Señora del Amparo",
+    "San Juan Evangelista",
+    "Inmaculado Corazón de María",
+    "Santísimo Sacramento"
+   ]
+  },
+  "san-jose-obrero-sevilla": {
+   "titulares": {
+    "valor": [
+     "Nuestro Padre Jesús de la Caridad",
+     "Nuestra Señora de los Dolores",
+     "San José Obrero"
+    ],
+    "fuente": "http://hermandadsanjoseobrerosevilla.blogspot.com/2001/01/la-hermandad.html"
+   },
+   "titulares_autor": {
+    "Nuestro Padre Jesús de la Caridad": {
+     "autor": "Fernando José Aguado Hernández, 2004",
+     "imaginero": "Fernando José Aguado",
+     "fuente": "http://hermandadsanjoseobrerosevilla.blogspot.com/2001/01/jesus-de-la-caridad.html"
+    },
+    "Nuestra Señora de los Dolores": {
+     "autor": "Luis Álvarez Duarte, 1962",
+     "imaginero": "Luis Álvarez Duarte",
+     "fuente": "http://hermandadsanjoseobrerosevilla.blogspot.com/2001/01/madre-de-los-dolores-san-jose-obrero.html"
+    },
+    "San José Obrero": {
+     "autor": "Anónimo",
+     "imaginero": "",
+     "fuente": "http://hermandadsanjoseobrerosevilla.blogspot.com/2001/01/titular-san-jose-obrero.html"
+    }
+   }
+  },
+  "la-unidad-almeria": {
+   "titulares": {
+    "valor": [
+     "Nuestro Padre Jesús de la Paz en su Flagelación",
+     "María Santísima de la Unidad"
+    ],
+    "fuente": "https://cofradiasdealmeria.es/penitencia/unidad/"
+   },
+   "titulares_autor": {
+    "Nuestro Padre Jesús de la Paz en su Flagelación": {
+     "autor": "Francisco Javier López del Espino, 2012",
+     "imaginero": "Francisco Javier López del Espino",
+     "fuente": "https://cofradiasdealmeria.es/penitencia/unidad/"
+    },
+    "María Santísima de la Unidad": {
+     "autor": "Luis González Rey, 2003",
+     "imaginero": "Luis González Rey",
+     "fuente": "https://cofradiasdealmeria.es/penitencia/unidad/"
+    }
+   }
+  },
+  "verdad-y-sagrario-malaga": {
+   "titulares_autor": {
+    "Nuestro Padre Jesús de la Verdad ante Caifás": {
+     "autor": "Mario Zambrano Pareja, 2016",
+     "imaginero": "Mario Zambrano",
+     "fuente": "https://elitinerario.es/verdad-y-sagrario/"
+    },
+    "María Santísima del Sagrario": {
+     "autor": "Wilfredo Tadeo Layug",
+     "imaginero": "Wilfredo Tadeo Layug",
+     "fuente": "https://elitinerario.es/verdad-y-sagrario/"
+    }
+   }
+  },
+  "desamparados-malaga": {
+   "titulares_autor": {
+    "Nuestra Señora de los Desamparados": {
+     "autor": "Juan Vega, 2007",
+     "imaginero": "Juan Vega",
+     "fuente": "https://elitinerario.es/desamparados/"
+    }
+   },
+   "fundacion": {
+    "valor": "2007",
+    "fuente": "https://elitinerario.es/desamparados/"
+   }
+  },
+  "la-bendicion-huelva": {
+   "titulares_autor": {
+    "Cristo de la Bendición": {
+     "autor": "Rubén Fernández Parra, 2010",
+     "imaginero": "Rubén Fernández Parra",
+     "fuente": "https://www.huelva.es/portal/sites/default/files/documentos/cultura/guia_semana_santa_20262.pdf"
+    }
+   }
+  },
+  "bendicion-y-esperanza-sevilla": {
+   "titulares_renombrar": {
+    "Jesús de la Bendición en el Santo Encuentro.": {
+     "nombre": "Nuestro Padre Jesús de la Bendición en el Santo Encuentro",
+     "fuente": "https://bendicionyesperanza.es/?page_id=78"
+    }
+   }
+  },
+  "mutilado-clemencia-malaga": {
+   "titulares_autor": {
+    "Santísimo Cristo de la Clemencia": {
+     "autor": "Jerónimo Gómez de Hermosilla, finales del siglo XVII",
+     "imaginero": "Jerónimo Gómez de Hermosilla",
+     "fuente": "https://es.wikipedia.org/wiki/Hermandad_del_Mutilado_(M%C3%A1laga)"
+    }
+   }
+  },
+  "paz-y-misericordia-sevilla": {
+   "fundacion": {
+    "valor": "2018",
+    "fuente": "https://sevillabuenasnoticias.com/viernes-de-dolores-2025-paz-y-misericordia/"
+   },
+   "titulares_autor": {
+    "Santísimo Cristo de la Paz": {
+     "autor": "Juan Manuel Miñarro, 1985",
+     "imaginero": "Juan Manuel Miñarro",
+     "fuente": "https://sevillabuenasnoticias.com/viernes-de-dolores-2025-paz-y-misericordia/"
+    },
+    "Nuestra Señora de la Misericordia": {
+     "autor": "Luis Álvarez Duarte, 2000",
+     "imaginero": "Luis Álvarez Duarte",
+     "fuente": "https://sevillabuenasnoticias.com/viernes-de-dolores-2025-paz-y-misericordia/"
+    }
+   }
+  },
+  "san-jeronimo-sevilla": {
+   "fundacion": {
+    "valor": "2015 (agrupación parroquial)",
+    "fuente": "https://www.hermanosdelasaguas.org/primera-salida-procesional-del-senor-del-amor-en-su-divina-misericordia/"
+   },
+   "titulares_autor": {
+    "Nuestro Padre Jesús del Amor en su Divina Misericordia": {
+     "autor": "Mariano Sánchez del Pino, 2015",
+     "imaginero": "Mariano Sánchez del Pino",
+     "fuente": "https://www.hermanosdelasaguas.org/primera-salida-procesional-del-senor-del-amor-en-su-divina-misericordia/"
+    },
+    "María Santísima de la Salud": {
+     "autor": "Mariano Sánchez del Pino",
+     "imaginero": "Mariano Sánchez del Pino",
+     "fuente": "https://sevillabuenasnoticias.com/sabado-de-pasion-2025-san-jeronimo/"
+    }
+   }
+  },
+  "las-maravillas-sevilla": {
+   "fundacion": {
+    "valor": "2019 (agrupación parroquial)",
+    "fuente": "https://pasionyesperanza.com/2019/06/05/las-maravillas-ya-es-agrupacion-parroquial/"
+   },
+   "titulares_autor": {
+    "Nuestro Señor de los Afligidos": {
+     "autor": "Antonio Dubé de Luque, 2009",
+     "imaginero": "Antonio Dubé de Luque",
+     "fuente": "https://sevillabuenasnoticias.com/sabado-de-pasion-2025-las-maravillas/"
+    },
+    "María Santísima de las Maravillas": {
+     "autor": "Antonio Dubé de Luque, 1997",
+     "imaginero": "Antonio Dubé de Luque",
+     "fuente": "https://sevillabuenasnoticias.com/sabado-de-pasion-2025-las-maravillas/"
+    }
+   }
+  },
+  "la-humildad-la-espiga-sevilla": {
+   "fundacion": {
+    "valor": "2008 (tertulia cofrade); 2018 (asociación de fieles); 2023 (agrupación parroquial)",
+    "fuente": "https://humildadsevillaeste.es/?page_id=8"
+   },
+   "titulares_autor": {
+    "Nuestro Padre Jesús de la Humildad": {
+     "autor": "Israel Redondo, 2011",
+     "imaginero": "Israel Redondo",
+     "fuente": "https://humildadsevillaeste.es/?page_id=8"
+    },
+    "Nuestra Señora de los Ángeles": {
+     "autor": "José Antonio Navarro Arteaga, 2023",
+     "imaginero": "José Antonio Navarro Arteaga",
+     "fuente": "https://humildadsevillaeste.es/?page_id=8"
+    }
+   }
+  },
+  "los-desamparados-santo-angel-sevilla": {
+   "fundacion": {
+    "valor": "2017 (grupo de fieles); 2024 (agrupación)",
+    "fuente": "https://www.artesacro.org/Noticia/Ver/155539/estreno-sabor-cofradia-cristo-desamparados-santo-angel-se-estreno-este"
+   },
+   "titulares_autor": {
+    "Santísimo Cristo de los Desamparados": {
+     "autor": "Juan Martínez Montañés, 1617",
+     "imaginero": "Juan Martínez Montañés",
+     "fuente": "https://www.artesacro.org/Noticia/Ver/155539/estreno-sabor-cofradia-cristo-desamparados-santo-angel-se-estreno-este"
+    },
+    "María Santísima de la Salud": {
+     "autor": "atribuida a Juan de Astorga, hacia 1820",
+     "imaginero": "Juan de Astorga",
+     "fuente": "https://www.artesacro.org/Noticia/Ver/155539/estreno-sabor-cofradia-cristo-desamparados-santo-angel-se-estreno-este"
+    }
+   }
+  },
+  "el-baratillo-sevilla": {
+   "fundacion": {
+    "valor": "1693 (de penitencia desde 1892)",
+    "fuente": "https://hermandadelbaratillo.es/historia/"
+   }
+  },
+  "san-bernardo-sevilla": {
+   "fundacion": {
+    "valor": "1570 (de penitencia desde hacia 1748)",
+    "fuente": "https://www.hermandaddesanbernardo.com/nuestra-historia/"
+   }
+  },
+  "divino-perdon-sevilla": {
+   "fundacion": {
+    "valor": "1992",
+    "fuente": "https://www.hermandades-de-sevilla.org/semanasanta/sp_divino_perdon.html"
+   }
+  },
+  "santa-marta-sevilla": {
+   "fundacion": {
+    "valor": "1948",
+    "fuente": "https://hermandaddesantamarta.org/historia/hermandad-de-gloria/"
+   }
+  },
+  "las-penas-sevilla": {
+   "fundacion": {
+    "valor": "1875 (refundada en 1923)",
+    "fuente": "https://www.hermandaddelaspenas.es/historia/"
+   }
+  },
+  "el-rescatado-cordoba": {
+   "fundacion": {
+    "valor": "1941",
+    "fuente": "https://www.hermandadesdecordoba.es/domingo-de-ramos/hermandad-del-rescatado/"
+   }
+  },
+  "cristo-de-gracia-el-esparraguero-cordoba": {
+   "fundacion": {
+    "valor": "1736",
+    "fuente": "https://www.hermandadesdecordoba.es/jueves-santo/jueves-santo-hermandad-del-cristo-de-gracia/"
+   }
+  },
+  "la-redencion-huelva": {
+   "fundacion": {
+    "valor": "1983 (de penitencia desde 2000)",
+    "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-rendencion/"
+   },
+   "titulares_renombrar": {
+    "Nuestro Padre Jesús de la Redención": {
+     "nombre": "Santísimo Cristo de la Redención",
+     "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-rendencion/"
+    }
+   },
+   "titulares_anadir": [
+    {
+     "nombre": "Santo Cristo de la Preciosa Sangre",
+     "autor": "Elías Rodríguez Picón, 2009",
+     "imaginero": "Elías Rodríguez Picón",
+     "fuente": "https://consejohermandadeshuelva.es/hermandad-de-la-rendencion/"
+    }
+   ],
+   "titulares_orden": [
+    "Santísimo Cristo de la Redención",
+    "Santo Cristo de la Preciosa Sangre",
+    "María Santísima del Dulce Nombre"
+   ]
+  },
+  "la-carreteria-sevilla": {
+   "fundacion": {
+    "valor": "1586 (primeras reglas)",
+    "fuente": "https://hermandaddelacarreteria.org/siglo-xvi/"
+   }
+  },
+  "el-silencio-sevilla": {
+   "titulares_detalle": {
+    "María Santísima de la Concepción": {
+     "autor": "Sebastián Santos, 1951",
+     "fuente": "https://www.hermandaddeelsilencio.org/maria-santisima-de-la-concepcion/"
+    }
+   }
+  },
+  "el-santo-entierro-sevilla": {
+   "titulares_detalle": {
+    "Nuestra Señora de Villaviciosa": {
+     "autor": "Antonio Cardoso de Quirós, 1693",
+     "fuente": "https://www.santoentierro.org/patrimonio/nuestros-titulares"
+    }
+   }
+  },
+  "la-sanidad-cadiz": {
+   "titulares_detalle": {
+    "María Santísima de la Salud": {
+     "autor": "Francisco Buiza, 1977",
+     "fuente": "https://consejocofradiascadiz.es/sanidad/"
+    }
+   }
+  },
+  "dolores-de-torreblanca-sevilla": {
+   "titulares_detalle": {
+    "Mª Stma. de los Dolores": {
+     "autor": "José María Gamero Viñau, 1988",
+     "fuente": "https://hermandaddelosdolores.org/comienzos-de-la-hermandad/"
+    }
+   }
+  },
+  "san-esteban-sevilla": {
+   "titulares_detalle": {
+    "María Santísima de los Desamparados": {
+     "autor": "Manuel Galiano Delgado, 1926",
+     "fuente": "https://repositorio.iaph.es/bitstream/11532/317227/4/INFORME_DIAGN%c3%93STICO_VIRGEN_DESAMPARADOS_SAN_ESTEBAN_copia_difusi%c3%b3n.pdf"
+    }
+   }
+  },
+  "la-sagrada-cena-huelva": {
+   "titulares_detalle": {
+    "María Santísima del Rosario en sus Misterios Dolorosos": {
+     "autor": "Antonio León Ortega, 1954",
+     "fuente": "https://consejohermandadeshuelva.es/hermandad-sacramental-de-la-sagrada-cena/"
+    }
+   }
+  }
  }
 }

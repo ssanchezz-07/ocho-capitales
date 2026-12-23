@@ -17,7 +17,7 @@
    "fuentes": []
   },
   {
-   "texto": "Catálogo de marchas procesionales: compositor, año, formación, dedicatoria cuando una fuente la da y enlace para escucharlas.",
+   "texto": "Catálogo de marchas procesionales: compositor, año, formación, a quién está dedicada y enlace para escucharla.",
    "tipo": "web",
    "fuentes": []
   },
@@ -92,7 +92,7 @@
    "fuentes": []
   },
   {
-   "texto": "${h.nombre}, hermandad de la Semana Santa de ${c.nombre} que procesiona el ${h.dia}${h.sede ? ' desde ' + h.sede : ''}. ${h.historia || ''}",
+   "texto": "${h.nombre}, hermandad de la Semana Santa de ${c.nombre} que procesiona ${elDia(h.dia)}${h.sede ? ' desde ' + laSede(h.sede) : ''}. ${h.historia || ''}",
    "tipo": "web",
    "fuentes": []
   },
@@ -107,7 +107,7 @@
    "fuentes": []
   },
   {
-   "texto": "${i.nombre}${i.vida ? ' (' + i.vida + ')' : ''}: ${i.obras.length} obras en las hermandades de las ocho capitales del portal. ${i.bio || ''}",
+   "texto": "${i.nombre}${i.vida ? ' (' + i.vida + ')' : ''}: ${plural(i.obras.length, 'obra', 'obras')} en las hermandades de las ocho capitales andaluzas. ${i.bio || ''}",
    "tipo": "web",
    "fuentes": []
   },
@@ -634,6 +634,11 @@
    "tipo": "web",
    "fuentes": [],
    "nota": "Juegos de erCuñao (8-nov-2026): presentación de la página /juegos/; las preguntas salen de las fichas."
+  },
+  {
+   "texto": "Las marchas que suenan detrás de los pasos: quién las compuso, en qué año, para qué formación y a quién van dedicadas.",
+   "tipo": "web",
+   "fuentes": []
   }
  ]
 }

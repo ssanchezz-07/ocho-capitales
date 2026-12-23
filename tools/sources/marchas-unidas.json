@@ -1,0 +1,47 @@
+{
+ "nota": "Fichas repetidas de una misma marcha, comprobadas una a una (23-dic-2026): «sobra» se une a «queda» y su dirección redirige. Las aplica tools/unir-marchas.py. sin_anio: el año de la fuente no puede ser el de composición.",
+ "unidas": [
+  {
+   "queda": "madre-de-dios-macarena-francisco-lopez-cepero-garcia",
+   "sobra": "madre-de-dios-macarena-paco-cepero",
+   "fuente": "https://es.wikipedia.org/wiki/Paco_Cepero",
+   "nota": "Paco Cepero es Francisco López-Cepero García."
+  },
+  {
+   "queda": "caridad-del-guadalquivir-francisco-joaquin-perez-garrido-y-juan-jose-puntas-fernandez",
+   "sobra": "caridad-del-guadalquivir-paco-lola",
+   "fuente": "https://www.patrimoniomusical.com/bd-autor-41",
+   "nota": "Paco Lola es Francisco Joaquín Pérez Garrido."
+  },
+  {
+   "queda": "domine-iesu-christe-javier-calvo-gavino",
+   "sobra": "domine-iesuchriste-javier-calvo-gavino",
+   "fuente": "https://www.cofradiasyhermandades.es/fichamarcha.php?mm=907308",
+   "nota": "Mismo autor, año y vídeo."
+  },
+  {
+   "queda": "azahar-de-san-gonzalo-cesar-cadaval-perez-y-juan-jose-puntas-fernandez",
+   "sobra": "azahar-de-san-gonzalo-cesar-ramon-cadaval-perez",
+   "fuente": "https://www.patrimoniomusical.com/bd-marcha-730",
+   "nota": "De Cadaval, adaptada e instrumentada por Puntas."
+  },
+  {
+   "queda": "cadiz-cofrade-abel-moreno-gomez",
+   "sobra": "cadiz-cofrade-abel-moreno-gomez-2",
+   "fuente": "https://www.patrimoniomusical.com/bd-marcha-85",
+   "nota": "La misma obra para agrupación musical."
+  },
+  {
+   "queda": "requiem-bienvenido-puelles-oliver",
+   "sobra": "requiem-bienvenido-puelles-oliver-2",
+   "fuente": "https://www.patrimoniomusical.com/bd-marcha-2358",
+   "nota": "La misma obra para cornetas y tambores."
+  }
+ ],
+ "sin_anio": [
+  {
+   "slug": "dolores-de-nuestra-senora-miguel-hilarion-eslava-elizondo",
+   "nota": "«1995» no puede ser el año de composición: Eslava murió en 1878."
+  }
+ ]
+}
