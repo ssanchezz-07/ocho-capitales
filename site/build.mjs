@@ -2514,7 +2514,8 @@ function datosCalle(c) {
       }
       for (const i of fuera) tt[i] = null;
       const xyp = pl.map((p) => xy(p.lat, p.lon)), acum = [0];
-      for (let i = 1; i < xyp.length; i++) acum.push(acum[i - 1] + Math.hypot(xyp[i][0] - xyp[i - 1][0], xyp[i][1] - xyp[i - 1][1]));
+      // andada por las calles (los «via» del punto anterior), no en línea recta: si no, el paso podía ir por delante de su cruz (DECISIONS, 23-dic)
+      for (let i = 1; i < xyp.length; i++) { const cad = [xyp[i - 1], ...(pl[i - 1].via || []).map(([la, lo]) => xy(la, lo)), xyp[i]]; acum.push(cad.reduce((s, q, k) => k ? s + Math.hypot(q[0] - cad[k - 1][0], q[1] - cad[k - 1][1]) : s, acum[i - 1])); }
       for (let i = 0; i < tt.length; i++) if (tt[i] == null) {
         let a0 = i - 1; while (a0 >= 0 && tt[a0] == null) a0--; let b0 = i + 1; while (b0 < tt.length && tt[b0] == null) b0++;
         if (a0 >= 0 && b0 < tt.length) tt[i] = tt[a0] + (tt[b0] - tt[a0]) * ((acum[i] - acum[a0]) / ((acum[b0] - acum[a0]) || 1));
