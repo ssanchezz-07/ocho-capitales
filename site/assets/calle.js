@@ -90,8 +90,14 @@
     if (k < 0.5 || k > kMax || x0 > 0 || y0 > 0 || x1 < W || y1 < H) return null;
     return 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
   }
+  // con mar (Cádiz, Málaga, Huelva y Almería), la vista no pasa de donde llega dibujado (1,4 km más allá de lim): más lejos se vería cortado en recto
+  function cajaMar() { return lim && D && D.areas && D.areas.mar ? [lim[0] - 1400, lim[1] - 1400, lim[2] + 1400, lim[3] + 1400] : null; }
+  function anchoMax() { var b = cajaMar(); return b ? Math.min(30000, b[2] - b[0], (b[3] - b[1]) * vb.w / vb.h) : 30000; }
+  function dentro(v, l, a, b) { return l >= b - a ? (a + b - l) / 2 : Math.min(Math.max(v, a), b - l); }
   function aplicarVista(fijar) {
-    if (lim) { var cx = Math.min(Math.max(vb.x + vb.w / 2, lim[0]), lim[2]), cy = Math.min(Math.max(vb.y + vb.h / 2, lim[1]), lim[3]); vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; }
+    var bm = cajaMar();
+    if (bm) { vb.x = dentro(vb.x, vb.w, bm[0], bm[2]); vb.y = dentro(vb.y, vb.h, bm[1], bm[3]); }
+    else if (lim) { var cx = Math.min(Math.max(vb.x + vb.w / 2, lim[0]), lim[2]), cy = Math.min(Math.max(vb.y + vb.h / 2, lim[1]), lim[3]); vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; }
     var t = tamMapa(), W = Math.max(1, t[0]), H = Math.max(1, t[1]); Z = vb.w / W;
     var tr = !fijar && vbC && !calm ? encaje(ampliada(vbC), W, H, 2.5) : null;
     if (!tr) return fijarVista();
@@ -279,7 +285,7 @@
   // ---------- gestos: arrastrar con inercia, rueda y pellizco anclados al dedo ----------
   var punteros = {}, vel = { x: 0, y: 0 }, ultimo = null, inercia = 0, inicio = null, movido = false, finArrastre = 0, toque = null;
   function aMundo(cx, cy) { var r = rectSvg(); return { x: vb.x + (cx - r.left) / r.width * vb.w, y: vb.y + (cy - r.top) / r.height * vb.h }; }
-  function zoomEn(px, py, f) { var w = Math.min(Math.max(vb.w * f, 150), 30000), k = w / vb.w; vb.x = px - (px - vb.x) * k; vb.y = py - (py - vb.y) * k; vb.w = w; vb.h = vb.h * k; aplicarVista(); }
+  function zoomEn(px, py, f) { var w = Math.min(Math.max(vb.w * f, 150), anchoMax()), k = w / vb.w; vb.x = px - (px - vb.x) * k; vb.y = py - (py - vb.y) * k; vb.w = w; vb.h = vb.h * k; aplicarVista(); }
   function zoomAnimado(px, py, f) {
     if (calm) return zoomEn(px, py, f);
     var de = vb.w, t0 = performance.now();
@@ -329,7 +335,7 @@
   svg.addEventListener('wheel', function (e) {
     e.preventDefault(); cancelAnimationFrame(inercia);
     var c = aMundo(e.clientX, e.clientY), d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
-    var w = Math.min(Math.max((rueda ? rueda.w : vb.w) * Math.exp(d * 0.0016), 150), 30000);
+    var w = Math.min(Math.max((rueda ? rueda.w : vb.w) * Math.exp(d * 0.0016), 150), anchoMax());
     if (calm) return zoomEn(c.x, c.y, w / vb.w);
     var nueva = !rueda; rueda = { w: w, x: c.x, y: c.y };
     if (nueva) requestAnimationFrame(function paso() {

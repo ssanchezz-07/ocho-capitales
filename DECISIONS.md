@@ -2,8 +2,8 @@
 
 ## 2026-12-23 · El mar en los planos y tres arreglos en los juegos
 
-- **Mar:** en Cádiz, Málaga, Huelva y Almería tenía el mismo color que la tierra. `areas.mar` (hecho por el hilo de la app con la línea de costa de OpenStreetMap) es una lista de piezas: el primer anillo es el borde y los demás, huecos. Se pinta con `evenodd`. `superficies.mjs` lo conserva.
-- **Juegos, marchas:** no se pregunta por una marcha cuyo título lleva el nombre de su cofradía («Al Cristo del Amor»), ni en «¿a cuál está dedicada?» ni en «Adivina la marcha».
+- **Mar:** en Cádiz, Málaga, Huelva y Almería tenía el mismo color que la tierra. `areas.mar` (hecho por el hilo de la app con la línea de costa de OpenStreetMap) es una lista de piezas: el primer anillo es el borde y los demás, huecos. Se pinta con `evenodd`. `superficies.mjs` lo conserva. En esas cuatro, «En la calle» no deja alejar ni mover la vista más allá de donde llega el mar, para que no se vea cortado en recto.
+- **Juegos, marchas:** no se pregunta por una marcha cuyo título lleva el nombre de su cofradía («Al Cristo del Amor»), ni en «¿a cuál está dedicada?» ni en «Adivina la marcha». Tampoco sale como respuesta falsa, porque se descartaba sola.
 - **Juegos, nazareno:** va sobre fondo claro, porque los hábitos negros no se veían.
 - **Juegos, racha:** «ayer» es el día anterior del calendario, no 24 horas menos: la noche del cambio de hora se perdía la racha.
 

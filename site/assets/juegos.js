@@ -48,12 +48,13 @@
     const DT = Object.fromEntries(Object.entries(J.dt || {}).map(([s, v]) => [s, new Set(v.match(/.{5}/g) || [])]));
     const dedicadaA = (slug, t) => !!(DT[slug] && DT[slug].has(h5(t)));
     // el título delata a su cofradía si lleva su nombre («Macarena», «Al Cristo del Amor»): esas no valen ni para «¿a cuál está dedicada?» ni para adivinar el título
-    const GENERICA = new Set('jesus cristo santo santa santos santisimo santisima senor senora nuestra nuestro maria virgen madre padre hermandad cofradia capilla iglesia semana'.split(' '));
+    const GENERICA = new Set('jesus cristo santo santa santos santisimo santisima senor senora nuestra nuestro maria virgen madre padre hermandad cofradia capilla iglesia semana divino divina'.split(' '));
     const palabras = (t) => norm(t).split(/[^a-z0-9]+/).filter(Boolean);
+    const raiz = (w) => w.replace('iend', 'end').slice(0, 6).replace(/[aeo]s?$/, ''); // «resucitó» y «Resucitado», «desciendo» y «Descendimiento», «macareno» y «Macarena»
     const seDelata = (m) => {
       const n = palabras(sinArt(m.h.n)), t = palabras(m.t), claves = n.filter((w) => w.length > 3 && !GENERICA.has(w));
       if (!claves.length) return (' ' + t.join(' ') + ' ').includes(' ' + n.join(' ') + ' ');
-      return claves.some((w) => t.some((x) => x === w || (w.length > 4 && x.length > 4 && x.slice(0, Math.max(5, w.length - 2)) === w.slice(0, Math.max(5, w.length - 2)))));
+      return claves.some((w) => t.some((x) => x === w || (w.length > 4 && raiz(x) === raiz(w))));
     };
     M.forEach((m) => { m.del = seDelata(m); });
     const DEDIC = new Set(M.map((m) => m.k + '|' + m.h.s)), POR_TIT = new Map(); M.forEach((m) => { if (!POR_TIT.has(m.k)) POR_TIT.set(m.k, []); POR_TIT.get(m.k).push(m); });
@@ -255,8 +256,8 @@
       const l = M.filter((m) => !m.del && (!f.c || m.h.c === f.c) && nPista.get(pistaM(m)) === 1); if (!l.length) return null;
       const m = z.pick(l);
       // las otras: del mismo compositor (si tiene) o de la misma capital; ninguna dedicada a esa cofradía
-      let malas = M.filter((x) => x.a === m.a && x.h !== m.h).map((x) => x.t);
-      if (malas.length < 3) malas = malas.concat(M.filter((x) => x.h.c === m.h.c && x.h !== m.h).map((x) => x.t));
+      let malas = M.filter((x) => !x.del && x.a === m.a && x.h !== m.h).map((x) => x.t);
+      if (malas.length < 3) malas = malas.concat(M.filter((x) => !x.del && x.h.c === m.h.c && x.h !== m.h).map((x) => x.t));
       malas = malas.filter((t) => !DEDIC.has(norm(t) + '|' + m.h.s) && !dedicadaA(m.h.s, t));
       const o = opciones(z, m.t, malas); if (!o) return null;
       return { cat: 'Marchas', q: 'La compuso ' + m.a + (m.y ? ' en ' + m.y : '') + ' y está dedicada ' + conCap(m.h, 'a') + '. ¿Cuál es?', ...o, explica: '«' + m.t + '», de ' + m.a + '.', enlace: m.s ? ['Ver la marcha', BASE + 'marcha/' + m.s + '/'] : ficha(m.h), h: m.h.s };
