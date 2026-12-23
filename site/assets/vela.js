@@ -146,9 +146,9 @@
   // Al tocar «Fechas y qué traerá cada capital» la escena llena la pantalla y la cámara cae desde la órbita, sobre una capital
   // con el recorrido de una cofradía encendido, y entra en una calle suya entre dos filas de nazarenos, hasta el último (assets/vuelo.js). No hay
   // fundidos: es una sola toma. La cámara no se para: la otra página empieza con ese mismo cuadro y sigue acercándose hasta CERCA (portada.css, oc-acerca). Al volver atrás, sube desde ahí.
-  var enlace = portada && $('.oc-vela-btn'), bajando = 0, tb = 0, sb = 0, pide2 = 0, pide3 = 0, caliente = false, espera = 0, llegada = null, cap = '', ims = null, D = null, CERCA = 1.07, EJE = vertical ? [.70, .70] : [.72, .60], TOPE = 1.02, RITMO = 1.86, SALTA = 4300, prisa = 1, turno = 0, salta = null; // prisa: la primera vez, unos 4 s; las siguientes de la visita, menos de 3
-  // la bajada no llega a pararse nunca; la subida sí tiene final
-  var cae = function (t, fin) { var u = t * RITMO / 1000; return TOPE * (1 - (1 + u + u * u / 2) * Math.exp(-u) * (fin ? 1 - ss(2050, 4050, t) : 1)); };
+  var enlace = portada && $('.oc-vela-btn'), bajando = 0, tb = 0, sb = 0, pide2 = 0, pide3 = 0, caliente = false, espera = 0, llegada = null, cap = '', ims = null, D = null, CERCA = 1.07, EJE = vertical ? [.70, .70] : [.72, .60], TOPE = 1.005, RITMO = .32, SALTA = 4350, prisa = 1, turno = 0, salta = null; // prisa: la primera vez, unos 4 s; las siguientes de la visita, menos de 3
+  // Arranca suave, cae a ritmo parejo (cada segundo se acerca las mismas veces) y frena ante el último nazareno, sin llegar a pararse; la subida sí tiene final
+  var cae = function (t, fin) { var A = 700, B = .88, v = RITMO / 1000, x = t < A ? v * t * t / 2 / A : v * (t - A / 2), t1 = B / v + A / 2, q = TOPE - B; return x <= B ? x : TOPE - q * Math.exp(-(t - t1) * v / q) * (fin ? 1 - ss(t1 + 500, t1 + 1900, t) : 1); };
   // Chrome y Edge abren ya la otra página, sin enseñarla: al llegar la cámara no hay que esperar a que se pinte. Los demás, como siempre
   function previa(si) { clearTimeout(pide3); if (!enlace) return; if (si) pide3 = setTimeout(function () { if (visible && !bajando) enlace.setAttribute('data-previa', ''); }, 600); else enlace.removeAttribute('data-previa'); }
   function recoge() { [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); sec.classList.remove('is-lista'); }

@@ -286,6 +286,8 @@
 
 /* ante el nazareno, los textos van en el cielo, por encima de las velas */
 .oc-vela[data-vela="proxima"] .oc-vela-txt { top: clamp(14px, 6%, 64px); transform: none; }
+/* en apaisado, los textos van sobre las fachadas: el velo, más cerrado */
+@media (min-aspect-ratio: 3/4) { .oc-vela[data-vela="proxima"] .oc-vela-velo { background: linear-gradient(90deg, rgb(8 5 18 / .82), rgb(8 5 18 / .68) 30%, rgb(8 5 18 / 0) 60%); } }
 @media (min-aspect-ratio: 3/4) and (max-height: 559px) and (max-width: 959px) { .oc-vela[data-vela="proxima"] .oc-vela-velo { background: linear-gradient(90deg, rgb(8 5 18 / .86), rgb(8 5 18 / .74) 34%, rgb(8 5 18 / 0) 58%); } }
 /* móvil y tableta de pie: textos arriba, en el cielo, y Andalucía abajo */
 @media (max-width: 759px), (max-width: 1100px) and (orientation: portrait) {

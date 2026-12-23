@@ -76,7 +76,7 @@
   window.ocVuelo = function (lienzo, v, ims, datos, velas) {
     var gl = lienzo.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }), S = { listo: false, falla: !gl, n: 0 };
     if (!gl) return S;
-    var P = {}, X = {}, G = {}, J = null, crudo = null, paso = 0, aniso = gl.getExtension('EXT_texture_filter_anisotropic'), par = gl.getExtension('KHR_parallel_shader_compile'), vueltas = 0, cam, km, meta, elv, azi, mir;
+    var P = {}, X = {}, G = {}, J = null, crudo = null, paso = 0, aniso = gl.getExtension('EXT_texture_filter_anisotropic'), par = gl.getExtension('KHR_parallel_shader_compile'), vueltas = 0, luces = null, cam, km, meta, elv, azi, mir;
     var mal = function (e) { S.falla = true; S.error = String(e && e.message || e); };
     lienzo.addEventListener('webglcontextlost', function () { S.falla = true; });
     var abre = function (u, z) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return z ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : r.arrayBuffer(); }); };
@@ -99,8 +99,12 @@
     var tareas = [
       function () { P.suelo = prog(LLENA, SUELO, ['p']); P.muro = prog(MURO_V, MURO_F, ['e', 'p', 'q']); P.teja = prog(TEJA_V, TEJA_F, ['p']); P.balc = prog(BALC_V, BALC_F, ['e', 'p', 'q']); P.naz = prog(NAZ_V, NAZ_F, ['e', 'p', 'q']); P.som = prog(SOM_V, SOM_F, ['e', 'p', 'q']); P.vela = prog(VELA_V, VELA_F, ['e', 'p', 'q']); P.bri = prog(BRI_V, BRI_F, ['e', 'p', 'q']); return true; },
       function () { var L = Object.keys(P); if (par && ++vueltas < 240 && !L.every(function (k) { return gl.getProgramParameter(P[k], par.COMPLETION_STATUS_KHR); })) return false; L.forEach(function (k) { if (!gl.getProgramParameter(P[k], gl.LINK_STATUS)) throw new Error(k + ': ' + gl.getProgramInfoLog(P[k]) + gl.getAttachedShaders(P[k]).map(function (s) { return gl.getShaderInfoLog(s); })); }); return true; },
-      function () { return !!crudo; }, lee, camaras, geometria, gente, reflejos, ciudad
-    ].concat([['fin', {}], ['fachada', { repite: true, suelta: true }], ['suelo', { repite: true, suelta: true }], ['naz', {}], ['cirio', {}], ['llama', {}]].map(function (x) { return function () { var i = ims[x[0]]; if (!i.complete) return false; if (!i.naturalWidth) throw new Error('imagen ' + x[0]); X[x[0]] = textura(i, x[1]); }; }));
+      function () { return !!crudo; }, lee, camaras, geometria, gente, pueblos, reflejos, camino, ciudad, resplandor
+    ].concat([['fin', {}], ['fachada', { repite: true, suelta: true }], ['suelo', { repite: true, suelta: true }], ['naz', {}], ['cirio', {}], ['llama', {}]].map(function (x) { return function () {
+      var i = ims[x[0]], t = X[x[0]]; if (!i.complete) return false; if (!i.naturalWidth) throw new Error('imagen ' + x[0]); if (t === 0) return false;
+      if (t || t === null || !window.createImageBitmap) { X[x[0]] = textura(t || i, x[1]); if (t) t.close(); return true; }
+      X[x[0]] = 0; fetch(i.currentSrc || i.src).then(function (r) { return r.blob(); }).then(function (b) { return createImageBitmap(b, { premultiplyAlpha: x[1].suelta ? 'none' : 'premultiply', colorSpaceConversion: 'none' }); }).then(function (b) { X[x[0]] = b; }, function () { X[x[0]] = null; }); return false; // se descodifica en otro hilo
+    }; }));
     // una tarea corta cada vez, con la escena quieta; devuelve si queda algo por hacer
     S.prepara = function () { if (S.listo || S.falla) return false; try { if (tareas[paso]() !== false) paso++; } catch (e) { mal(e); return false; } S.listo = paso >= tareas.length; return !S.listo; };
 
@@ -133,10 +137,15 @@
     }
     // las luces de toda la ciudad, en un mapa de 13 km: sus niveles más pequeños son el resplandor
     function ciudad() {
-      var n = 1024, d = new Float32Array(n * n), o = new Uint8Array(n * n * 4), f = J.luces, i, a, b; for (i = 0; i < f.length; i += 2) { var x = f[i + 1] / 5, y = f[i] / 5, q = Math.hypot(x, y), w = Math.min(4, 1 / Math.min(1, Math.pow(1500 / q, 1.5))) * (1 - ss(2300, 5000 + 900 * Math.sin(3 * Math.atan2(y, x) + 1), q)), u = (x / 13000 + .5) * n, v2 = (y / 13000 + .5) * n, cu = Math.floor(u), cv = Math.floor(v2); if (cu < 4 || cv < 4 || cu > n - 5 || cv > n - 5) continue; for (a = -3; a < 4; a++) for (b = -3; b < 4; b++) { var e = cu + a + .5 - u, g = cv + b + .5 - v2; d[(cv + b) * n + cu + a] += w * .46 * Math.exp(-(e * e + g * g) / 2.6); } }
-      for (i = 0; i < n * n; i++) { o[i * 4] = 255 * (1 - Math.exp(-d[i])); o[i * 4 + 3] = 255; } X.lc = textura(new ImageData(new Uint8ClampedArray(o.buffer), n, n), { suelta: true });
+      var n = 1024, d = new Float32Array(n * n), f = J.luces, i, a, b; for (i = 0; i < f.length; i += 2) { var x = f[i + 1] / 5, y = f[i] / 5, q = Math.hypot(x, y), w = Math.min(4, 1 / Math.min(1, Math.pow(1500 / q, 1.5))) * (1 - ss(2300, 5000 + 900 * Math.sin(3 * Math.atan2(y, x) + 1), q)), u = (x / 13000 + .5) * n, v2 = (y / 13000 + .5) * n, cu = Math.floor(u), cv = Math.floor(v2); if (cu < 4 || cv < 4 || cu > n - 5 || cv > n - 5) continue; for (a = -3; a < 4; a++) for (b = -3; b < 4; b++) { var e = cu + a + .5 - u, g = cv + b + .5 - v2; d[(cv + b) * n + cu + a] += w * .46 * Math.exp(-(e * e + g * g) / 2.6); } }
+      luces = d;
+    }
+    function resplandor() {
+      var n = 1024, d = luces, o = new Uint8Array(n * n), i, t = X.lc = gl.createTexture(), W = gl.TEXTURE_2D; for (i = 0; i < n * n; i++) if (d[i]) o[i] = 255 * (1 - Math.exp(-d[i])); luces = null;
+      gl.bindTexture(W, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(W, 0, gl.R8, n, n, 0, gl.RED, gl.UNSIGNED_BYTE, o); gl.generateMipmap(W); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(W, x[0], x[1]); });
     }
     function borde(y, l) { var b = J.bordes, i = Math.max(0, Math.min(b.length / 2 - 1.001, (y + J.antes) / 3)), k = Math.floor(i), f = i - k; return (b[k * 2 + l] * (1 - f) + b[Math.min(k * 2 + 2 + l, b.length - 2 + l)] * f) / 10; }
+    function lote(a) { var b = bufer(new Float32Array(a)); return [vao([[G.lado, 2, gl.FLOAT, false, 0, 0], [b, 4, gl.FLOAT, false, 24, 0, 1], [b, 2, gl.FLOAT, false, 24, 16, 1]]), a.length / 6]; }
     function gente() {
       var N = [], C = [], L = [], i, y, l;
       // dos filas, de lo más lejano a lo más cercano: la cámara avanza y ese orden vale siempre
@@ -146,21 +155,27 @@
       }
       for (y = 74; y > -J.antes; y -= .47) for (l = 0; l < 2; l++) for (var g = 0; g < (az(y * 3 + l) > .45 ? 2 : 1); g++) { var b = borde(y, l) - .30 - g * .16 - az(y * 5 + l) * .1, H = .16 + .42 * Math.pow(az(y * 7.3 + l * 9 + g * 3), 1.6), xx = (l ? 1 : -1) * b, yy = y + (az(y * 11 + g + l) - .5) * .3; C.push(xx, yy, H, az(y + l + g), .75 + .5 * az(y * 2.1 + g), 0, 0, az(y * 1.3 + l)); L.push(xx, yy, H + .06, az(y * 3.3 + l), .34, .50); }
       var bn = bufer(new Float32Array(N)), bc = bufer(new Float32Array(C)), at = function (b) { return vao([[G.q, 2, gl.FLOAT, false, 0, 0], [b, 4, gl.FLOAT, false, 32, 0, 1], [b, 4, gl.FLOAT, false, 32, 16, 1]]); }; G.nazs = N.length / 8; G.naz = at(bn); G.velas = C.length / 8; G.vela = at(bc);
-      var br = function (a) { var b = bufer(new Float32Array(a)); return [vao([[G.lado, 2, gl.FLOAT, false, 0, 0], [b, 4, gl.FLOAT, false, 24, 0, 1], [b, 2, gl.FLOAT, false, 24, 16, 1]]), a.length / 6]; };
+      var br = lote;
       G.llamas = br(L);
       // la cofradía entera por su recorrido, y las farolas de la ciudad
       var r = J.ruta, Q = []; for (i = 2; i < r.length; i += 2) { var ax = r[i - 1] / 10, ay = r[i - 2] / 10, cx = r[i + 1] / 10, cy = r[i] / 10, d = Math.hypot(cx - ax, cy - ay); for (var z = 0; z < d; z += 7) { var px = ax + (cx - ax) * z / d, py = ay + (cy - ay) * z / d; if (py > -J.antes + 8 && py < 70 && Math.abs(px) < 7) continue; Q.push(px + (az(z + i) - .5) * 3, py + (az(z * 3 + i) - .5) * 3, 1.5, az(z + i * 3), 1.5, 1); } } G.ruta = br(Q);
       var f = J.luces, W = []; for (i = 0; i < f.length; i += 2) { px = f[i + 1] / 5; py = f[i] / 5; if (Math.abs(px) < 9 && py > -J.antes && py < 76) continue; W.push(px, py, 4.2, az(i * 1.1), 3.4, (.35 + .5 * az(i * 2.7)) * (1 - .93 * ss(2300, 5000 + 900 * Math.sin(3 * Math.atan2(py, px) + 1), Math.hypot(px, py)))); } G.farolas = br(W);
-      var e = new Int16Array(crudo[1]), y8 = new Uint8Array(crudo[1]), E = [], PU = []; for (i = 0; i < e.length; i += 3) { var xk = e[i] / 20, yk = e[i + 1] / 20, lz = y8[i * 2 + 4] / 255; if (lz < .02) lz = .10; var zk = Math.sqrt(R * R - xk * xk - yk * yk) - R + .02, gx = km[0] * xk + km[4] * yk + km[8] * zk + km[12], gy = km[1] * xk + km[5] * yk + km[9] * zk + km[13], gd = Math.hypot(gx, gy); if (gd < 7500) continue; E.push(xk, yk, zk, az(i), 1, lz);
+    }
+    function pueblos() {
+      var i, z, br = lote, e = new Int16Array(crudo[1]), y8 = new Uint8Array(crudo[1]), E = [], PU = []; for (i = 0; i < e.length; i += 3) { var xk = e[i] / 20, yk = e[i + 1] / 20, lz = y8[i * 2 + 4] / 255; if (lz < .02) lz = .10; var zk = Math.sqrt(R * R - xk * xk - yk * yk) - R + .02, gx = km[0] * xk + km[4] * yk + km[8] * zk + km[12], gy = km[1] * xk + km[5] * yk + km[9] * zk + km[13], gd = Math.hypot(gx, gy); if (gd < 7500) continue; E.push(xk, yk, zk, az(i), 1, lz);
         if (gd < 60000) PU.push(gx, gy, 0, az(i), 900 * (.3 + lz), .10 + .16 * lz);
         if (gd < 60000) for (z = 0; z < 16 + 110 * lz * (.4 + az(i * 1.9)); z++) { var ra = 1900 * (.22 + lz) * Math.pow(az(i + z * 3.7), .9) * (.4 + az(z + i * 1.9)), an = 6.283 * az(i * 1.3 + z * 7.1); PU.push(gx + Math.cos(an) * ra, gy + Math.sin(an) * ra, 0, az(z + i), 4, .5 + .6 * az(z * 2.3 + i)); } } G.cerca = br(PU); G.pueblos = br(E); crudo = null;
     }
     // el mapa de luz: por dónde va la cofradía (rojo) y las farolas (verde), 640 m de lado
     function reflejos() {
       var n = 512, t = document.createElement('canvas'), c = t.getContext('2d'), k = n / 640; t.width = t.height = n; c.fillStyle = '#000'; c.fillRect(0, 0, n, n); c.globalCompositeOperation = 'lighter'; c.setTransform(k, 0, 0, k, n / 2, n / 2);
-      var f = J.luces, i; for (i = 0; i < f.length; i += 2) { var x = f[i + 1] / 5, y = f[i] / 5; if (Math.abs(x) > 330 || Math.abs(y) > 330) continue; var g = c.createRadialGradient(x, y, 0, x, y, 15); g.addColorStop(0, 'rgba(0,120,0,1)'); g.addColorStop(.4, 'rgba(0,55,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.fillRect(x - 15, y - 15, 30, 30); }
+      var h = document.createElement('canvas'), q = h.getContext('2d'), g; h.width = h.height = 48; g = q.createRadialGradient(24, 24, 0, 24, 24, 24); g.addColorStop(0, 'rgba(0,120,0,1)'); g.addColorStop(.4, 'rgba(0,55,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)'); q.fillStyle = g; q.fillRect(0, 0, 48, 48);
+      var f = J.luces, i; for (i = 0; i < f.length; i += 2) { var x = f[i + 1] / 5, y = f[i] / 5; if (Math.abs(x) > 330 || Math.abs(y) > 330) continue; c.drawImage(h, x - 15, y - 15, 30, 30); } luces = t;
+    }
+    function camino() {
+      var t = luces, c = t.getContext('2d'), i;
       c.lineJoin = c.lineCap = 'round'; var r = J.ruta; [[26, 14], [19, 24], [13, 44], [9, 80]].forEach(function (z) { c.lineWidth = z[0]; c.strokeStyle = 'rgb(' + z[1] + ',0,0)'; c.beginPath(); for (i = 0; i < r.length; i += 2) c.lineTo(r[i + 1] / 10, r[i] / 10); c.stroke(); c.beginPath(); c.moveTo(0, -J.antes); c.lineTo(0, 74); c.stroke(); });
-      X.lu = textura(t, { suelta: true });
+      X.lu = textura(t, { suelta: true }); luces = null;
     }
 
     // r: dónde está en la pantalla (px) la imagen de la órbita y, al final, la de la otra página; s: de 0 a 1
