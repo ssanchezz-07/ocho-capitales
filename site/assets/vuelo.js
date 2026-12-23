@@ -23,13 +23,13 @@
   var ejes = function (lo, la) { var u = ecef(lo, la, 1), e = [-Math.sin(lo * RAD), Math.cos(lo * RAD), 0]; return [e, V3.por(u, e), u]; };
 
   // ---------- sombreadores ----------
-  var CAB = '#version 300 es\nprecision highp float;uniform vec3 O,F,U,D;uniform vec4 v,w;uniform float s,l;vec4 pon(vec3 P){vec3 d=P-O;float z=dot(d,F);return vec4(dot(d,D)*v.z/w.x+(v.x/w.x-1.)*z,dot(d,U)*v.z/w.y+(v.y/w.y-1.)*z,z-.36,z);}' +
+  var CAB = '#version 300 es\nprecision highp float;uniform vec3 O,F,U,D;uniform vec4 v,w;uniform float s,l,pega;vec4 pon(vec3 P){vec3 d=P-O;float z=dot(d,F);return vec4(dot(d,D)*v.z/w.x+(v.x/w.x-1.)*z,dot(d,U)*v.z/w.y+(v.y/w.y-1.)*z,z-.36,z);}' +
     'float az(float n){return fract(sin(n*12.9898)*43758.5453);}float late(float a,float b){return .5*sin(s*(5.1+a*2.3)+b*40.)+.3*sin(s*(11.3+b*3.)+a*70.)+.2*sin(s*23.+a*90.);}',
     // el aire de la calle, encendido por tanta vela: lo de lejos se funde en él
-    AIRE = 'uniform float br;vec3 aire(vec3 c,vec3 P){float d=distance(P,O),k=(1.-exp(-d/115.))*br*exp(-max(P.z,0.)/9.);return mix(c,vec3(.235,.125,.075),k*.80);}',
+    AIRE = 'uniform float br;vec3 aire(vec3 c,vec3 P){float d=distance(P,O),k=(1.-exp(-d/115.))*br*exp(-max(P.z,0.)/9.);return mix(c,vec3(.195,.125,.090),k*.80);}',
     LUZ = 'uniform sampler2D lu,lc;vec2 luz(vec2 p){vec2 u=p/640.+.5;vec2 b=smoothstep(0.,.08,u)*(1.-smoothstep(.92,1.,u));vec2 L=texture(lu,u).rg;return vec2(L.r*b.x*b.y,mix(textureLod(lc,p/13000.+.5,1.).r*.9,L.g,b.x*b.y));}float halo(vec2 p){vec2 u=p/13000.+.5;return textureLod(lc,u,3.5).r*.45+textureLod(lc,u,5.).r*.75+textureLod(lc,u,6.3).r*.8;}' +
-      'vec3 lejos(vec3 c,vec2 p,float h){vec2 u=p/13000.+.5,m=step(abs(u-.5),vec2(.5));return c+m.x*m.y*(1.-smoothstep(45.,130.,h))*(vec3(1.,.55,.23)*texture(lc,u).r*mix(.30,.46,smoothstep(.3,1.2,h))*smoothstep(.02,.16,h)+vec3(1.,.50,.24)*halo(p)*mix(.13,.42,smoothstep(1.,14.,h)));}' +
-      'vec3 orla(vec3 c,vec2 p,float l){return mix(c,lejos(vec3(.013,.012,.027),p,l*.0007),smoothstep(110.,300.,length(p))*smoothstep(300.,900.,l));}';
+      'vec3 lejos(vec3 c,vec2 p,float h){vec2 u=p/13000.+.5,m=step(abs(u-.5),vec2(.5));return c+m.x*m.y*(1.-smoothstep(45.,130.,h))*(vec3(1.,.66,.40)*.92*texture(lc,u).r*mix(.30,.46,smoothstep(.3,1.2,h))*smoothstep(.02,.16,h)+vec3(1.,.62,.38)*.9*halo(p)*mix(.13,.42,smoothstep(1.,14.,h)));}' +
+      'vec3 orla(vec3 c,vec2 p,float l){return mix(c,lejos(vec3(.013,.012,.027),p,l*.0007),mix(smoothstep(110.,300.,length(p)),1.,smoothstep(1100.,2600.,l))*smoothstep(300.,900.,l));}';
   var LLENA = '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,1.,1.);}';
   // suelo y cielo. De lejos, la foto de la órbita proyectada sobre la Tierra (al empezar encaja píxel a píxel); de cerca, la calle
   var SUELO = CAB + AIRE + LUZ + 'uniform sampler2D m,ad;uniform vec3 K,O1,F1,U1,D1;uniform vec4 v1;uniform float h,n,k,bo;out vec4 o;' +
@@ -37,39 +37,41 @@
     'vec2 e=vec2(c.x/v1.x,c.y/v1.y)*.5+.5;vec3 fin=texture(m,vec2(e.x,1.-e.y)).rgb;float dm=sqrt(max(r*r-b*b,0.))-R,al=max(z+sqrt(max(1.-R*R/(r*r),0.)),0.),es=smoothstep(.80,.99,lo)*smoothstep(.02,-.02,b/r);' +
     'vec3 ca=vec3(.010,.009,.030)+vec3(.030,.026,.070)*exp(-al*2.6)+vec3(.20,.105,.055)*exp(-al*7.)*(1.-smoothstep(.0,.5,lo));ca+=es*(exp(-max(dm,0.)/26.)*vec3(.26,.24,.66)*.5+exp(-pow((dm-86.)/17.,2.))*vec3(.62,.44,.26)*.12);vec3 col=ca;' +
     'if(q>0.&&z<0.){float t=h*(2.*R+h)/(sqrt(q)-b);vec3 P=K+d*t,g=P-O1;float y=dot(g,F1);vec2 u=vec2(dot(g,D1),dot(g,U1))/max(y,1.)/v1.xy*.5+.5,bb=smoothstep(vec2(-.02),vec2(.05),u)*smoothstep(vec2(1.02),vec2(.95),u);' +
-    'vec3 g0=mix(vec3(.013,.012,.027),vec3(.018,.017,.044),smoothstep(3.,40.,h)),su=texture(m,vec2(u.x,1.-u.y)).rgb;float ve=smoothstep(35.,150.,h);col=mix(g0,mix(su*mix(vec3(.40,.27,.22),vec3(1.),smoothstep(50.,260.,h)),su,k),ve*bb.x*bb.y);' +
+    'vec3 g0=mix(vec3(.013,.012,.027),vec3(.026,.025,.064),smoothstep(3.,40.,h)),su=texture(m,vec2(u.x,1.-u.y)).rgb;float ve=smoothstep(35.,150.,h);col=mix(g0,mix(su*mix(vec3(.40,.27,.22),vec3(1.),smoothstep(50.,260.,h)),su,k),ve*bb.x*bb.y);' +
     'if(h<130.)col=lejos(col,P.xy*1000.,h);' +
     'col=mix(col,ca,(1.-exp(-t/(16.+h*10.)))*(1.-smoothstep(20.,200.,h)));' +
     'if(h<9.){vec3 Q=vec3(O.xy-d.xy/d.z*O.z,0.);vec2 L=luz(Q.xy);float ce=1.-smoothstep(4.,9.,h);vec3 a=vec3(.62,.58,.62);float br2=.35;' +
-    'if(O.z<140.){float dd=distance(Q,O);vec4 x=texture(ad,Q.xy/2.3);x.a=x.a*2.-1.;float f=1.-smoothstep(30.,140.,dd);a=mix(a,mix(vec3(dot(x.rgb,vec3(.33))),x.rgb,.35)*1.30,f);vec2 m2=normalize(Q.xy-O.xy);float es2=(luz(Q.xy+m2*2.2).r+luz(Q.xy+m2*4.5).r*.8+luz(Q.xy+m2*8.).r*.6)*.42;float fr=pow(1.-abs(d.z),3.);br2=0.;col+=f*vec3(1.,.55,.22)*es2*fr*(x.a*x.a)*.55;}' +
-    'col+=ce*a*(vec3(1.,.60,.31)*L.r*.50+vec3(.95,.60,.32)*L.g*.22);col=aire(col,Q);}}' +
+    'if(O.z<140.){float dd=distance(Q,O);vec4 x=texture(ad,Q.xy/2.3);x.a=x.a*2.-1.;float f=1.-smoothstep(30.,140.,dd);a=mix(a,mix(vec3(dot(x.rgb,vec3(.33))),x.rgb,.35)*1.30,f);vec2 m2=normalize(Q.xy-O.xy);float es2=(luz(Q.xy+m2*2.2).r+luz(Q.xy+m2*4.5).r*.8+luz(Q.xy+m2*8.).r*.6)*.42;float fr=pow(1.-abs(d.z),3.);br2=0.;col+=f*vec3(1.,.64,.36)*es2*fr*(x.a*x.a)*.55;}' +
+    'col+=ce*a*(vec3(1.,.70,.46)*L.r*.42+vec3(.95,.68,.44)*L.g*.20);col=aire(col,Q);}}' +
     'col=mix(col,fin,smoothstep(.93,1.,k));o=vec4(col+(az(dot(gl_FragCoord.xy,vec2(1.,61.7))+n)-.5)*.010,1.);}';
   // las casas: cada muro repite la fachada a su medida (tramos de 3,2 m y plantas de 3,5)
   var MURO_V = CAB + 'in vec2 e;in vec4 p;in vec2 q;out vec3 P;out vec2 u;flat out vec4 t;flat out vec2 n;void main(){vec2 a=p.yx*.1,b=p.wz*.1;float H=q.x*.1,L=max(distance(a,b),.1),n1=max(1.,floor(L/3.2+.5));P=vec3(mix(a,b,e.x),e.y*H);u=vec2(e.x*n1,e.y);t=vec4(max(1.,floor(H/3.5+.5)),q.y,H,L);vec2 r=(b-a)/L;n=vec2(r.y,-r.x);if(dot(n,O.xy-a)<0.)n=-n;gl_Position=pon(P);}';
-  var MURO_F = CAB + AIRE + LUZ + 'uniform sampler2D m;uniform float ve;in vec3 P;in vec2 u;flat in vec4 t;flat in vec2 n;out vec4 o;void main(){float y=u.y*t.x,i=min(floor(y),t.x-1.),f=y-i,r=i<.5?0.:i>t.x-1.5?2.:1.,a=t.y;vec2 g=vec2((u.x+floor(a*4.))/4.,1.-(r+clamp(f,.004,.996))/3.);' +
-    'vec4 c=textureGrad(m,g,dFdx(u)/vec2(4.,1.),dFdy(u)*vec2(1.,-t.x)/vec2(4.,3.));float b=fract(a*7.13);c.a=c.a*2.-1.;vec3 ti=b<.46?vec3(1.,.985,.95):b<.70?vec3(1.02,.80,.50):b<.84?vec3(1.,.90,.72):b<.93?vec3(.98,.70,.58):vec3(.80,.38,.28);c.rgb*=mix(vec3(1.),ti,c.a);' +
-    'vec2 L=luz(P.xy+n*2.);float z=P.z,cae=mix(.72,.16,smoothstep(1.,8.,z));vec3 al=c.rgb/cae*.62;float mas=i>1.5&&r<1.5?.55:1.;vec3 col=c.rgb*(L.r*.88+L.g*.25*exp(-z/9.))*mas+al*(vec3(.034,.038,.082)*(1.+.5*smoothstep(0.,12.,z))+vec3(1.,.52,.24)*halo(P.xy)*.10*(1.-br));' +
+  var MURO_F = CAB + AIRE + LUZ + 'uniform sampler2D m;uniform float ve;in vec3 P;in vec2 u;flat in vec4 t;flat in vec2 n;out vec4 o;float rui(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=dot(i,vec2(1.,57.));return mix(mix(az(a),az(a+1.),f.x),mix(az(a+57.),az(a+58.),f.x),f.y);}void main(){float y=u.y*t.x,i=min(floor(y),t.x-1.),f=y-i,r=i<.5?0.:i>t.x-1.5?2.:1.,a=t.y;vec2 g=vec2((u.x+floor(a*4.))/4.,1.-(r+clamp(f,.004,.996))/3.);' +
+    'vec4 c=textureGrad(m,g,dFdx(u)/vec2(4.,1.),dFdy(u)*vec2(1.,-t.x)/vec2(4.,3.));float b=fract(a*7.13);c.a=c.a*2.-1.;vec3 ti=b<.46?vec3(1.,.985,.95):b<.70?vec3(.98,.88,.70):b<.84?vec3(1.,.94,.84):b<.93?vec3(.94,.83,.75):vec3(.76,.62,.52);c.rgb=mix(vec3(dot(c.rgb,vec3(.3,.55,.15)))*vec3(1.08,1.,.88),c.rgb,.58)*mix(vec3(1.),ti,c.a);float br1=dot(c.rgb,vec3(.33));c.rgb=mix(c.rgb*mix(vec3(1.),vec3(.98,.76,.50)*(.62+.38*f),smoothstep(.35,.6,br1)),c.rgb,c.a);'+
+    'float ce=1.-smoothstep(25.,90.,distance(P,O));if(ce>0.){vec2 w=vec2(dot(P.xy,vec2(-n.y,n.x)),P.z)+t.y*37.;float d=rui(w*vec2(.9,.35))*.6+rui(w*vec2(3.1,.6))*.28+rui(w*31.)*.12;c.rgb*=mix(1.,.70+.50*d,c.a*ce);c.rgb*=mix(1.,.80+.20*smoothstep(0.,.9,P.z+d*.7),c.a*ce);}'+
+    '' +
+    'vec2 L=luz(P.xy+n*2.);float z=P.z,cae=mix(.72,.16,smoothstep(1.,8.,z));vec3 al=c.rgb/cae*.62;float mas=i>1.5&&r<1.5?.55:1.;vec3 col=c.rgb*(L.r*.88+L.g*.25*exp(-z/9.))*mas+al*(vec3(.034,.038,.082)*(1.+.5*smoothstep(0.,12.,z))+vec3(1.,.62,.36)*halo(P.xy)*.10*(1.-br));' +
     'o=vec4(orla(mix(vec3(.013,.012,.027),aire(col,P),ve),P.xy,l),1.);}';
   var TEJA_V = CAB + 'in vec4 p;out vec3 P;flat out float a;void main(){P=vec3(p.yx*.1,p.z*.1);a=p.w;gl_Position=pon(P);}';
-  var TEJA_F = CAB + AIRE + LUZ + 'uniform float ve;in vec3 P;flat in float a;out vec4 o;void main(){vec2 L=luz(P.xy);float f=1.-smoothstep(120.,420.,distance(P,O)),te=dot(P.xy,vec2(cos(a*6.),sin(a*6.)))*26.;vec3 c=mix(vec3(.036,.031,.062),vec3(.056,.037,.050),fract(a*5.7))*(1.+f*.22*sin(te)*(1.-smoothstep(.6,2.2,fwidth(te))));c=c*1.25+vec3(1.,.5,.22)*(L.r*.12+L.g*.05+halo(P.xy)*.07);o=vec4(orla(mix(vec3(.013,.012,.027),aire(c,P),ve),P.xy,l),1.);}';
+  var TEJA_F = CAB + AIRE + LUZ + 'uniform float ve;in vec3 P;flat in float a;out vec4 o;void main(){vec2 L=luz(P.xy);float f=1.-smoothstep(120.,420.,distance(P,O)),te=dot(P.xy,vec2(cos(a*6.),sin(a*6.)))*26.;vec3 c=mix(vec3(.036,.031,.062),vec3(.056,.037,.050),fract(a*5.7))*(1.+f*.22*sin(te)*(1.-smoothstep(.6,2.2,fwidth(te))));c=c*1.25+vec3(1.,.6,.36)*(L.r*.12+L.g*.05+halo(P.xy)*.07);o=vec4(orla(mix(vec3(.013,.012,.027),aire(c,P),ve),P.xy,l),1.);}';
   // balcones de los que se ven de cerca: losa, barandilla y, en algunos, colgadura
   var BALC_V = CAB + 'in vec3 e;in vec4 p;in vec2 q;out vec3 P,g;flat out float a;void main(){vec2 r=vec2(cos(p.w),sin(p.w)),n=vec2(r.y,-r.x)*q.y;float k=e.z,A=.86;vec3 x;' +
     'if(k<.5)x=vec3(mix(-A,A,e.x),.56,mix(.0,.95,e.y));else if(k<1.5)x=vec3(-A,.56*e.x,mix(0.,.95,e.y));else if(k<2.5)x=vec3(A,.56*e.x,mix(0.,.95,e.y));else if(k<3.5)x=vec3(mix(-A,A,e.x)*1.05,.60*e.y,-.26);else if(k<4.5)x=vec3(mix(-A,A,e.x)*1.05,.60,mix(-.26,-.04,e.y));else if(k<5.5)x=vec3(-A*1.05,.60*e.x,mix(-.26,-.04,e.y));else x=vec3(A*1.05,.60*e.x,mix(-.26,-.04,e.y));' +
     'P=vec3(p.xy+r*x.x+n*x.y,p.z+x.z);g=vec3(k<.5?x.x:x.y,x.z,k);a=q.x;gl_Position=pon(P);}';
   var BALC_F = CAB + AIRE + LUZ + 'in vec3 P,g;flat in float a;out vec4 o;void main(){vec2 L=luz(P.xy);float z=P.z,ll=L.r*mix(1.,.34,smoothstep(2.5,9.,z)),al=1.;vec3 c;if(g.z>2.5){c=vec3(.60,.44,.29)*(g.z<3.5?.95:.55)*ll;}' +
     'else{float x=g.x/.105,an=fwidth(x)*.75,b=1.-smoothstep(.085-an*.5,.085+an,abs(fract(x)-.5));b=mix(b,.17,smoothstep(.5,1.4,an*1.6));float y=g.y,ay=fwidth(y),h=max(1.-smoothstep(.014,.014+ay,abs(y-.93)),max(1.-smoothstep(.010,.010+ay,abs(y-.82)),1.-smoothstep(.012,.012+ay,abs(y-.06))));al=max(b,h);c=vec3(.050,.042,.045)*(.5+ll);' +
-    'if(a>.62&&g.z<.5){float f=.5+.5*sin(g.x*19.+sin(g.x*7.+a*30.)*1.6),t=smoothstep(.955,.945,y)*smoothstep(.10,.11,y),fl=smoothstep(.16,.155,y);vec3 te=a>.82?vec3(.36,.040,.055):vec3(.22,.055,.27);te=mix(te,vec3(.78,.55,.22),max(fl,smoothstep(.90,.91,y)));c=mix(c,te*(.55+.55*f)*(ll*1.5+.05),t);al=max(al,t);}}' +
+    'if(a>.62&&g.z<.5){float f=.5+.5*sin(g.x*19.+sin(g.x*7.+a*30.)*1.6),t=smoothstep(.955,.945,y)*smoothstep(.10,.11,y),fl=smoothstep(.16,.155,y);vec3 te=a>.82?vec3(.17,.030,.036):vec3(.105,.042,.125);te=mix(te,vec3(.46,.36,.20),max(fl,smoothstep(.90,.91,y)));c=mix(c,te*(.55+.55*f)*(ll*1.5+.05),t);al=max(al,t);}}' +
     'o=vec4(aire(c+vec3(.006,.007,.014),P),1.)*al;}';
   // una lámina de pie que mira a la cámara, con su llama: nazarenos y velas
   var NAZ_V = CAB + 'uniform vec4 T[3],M[3];uniform vec3 z0;in vec2 e;in vec4 p;in vec4 q;out vec2 u,h,f;out vec3 P;flat out vec2 a;flat out vec4 b;void main(){int i=int(q.z+.5);vec4 t=T[i],m=M[i];float g=q.y,k=q.x;vec2 c=vec2((e.x-m.x)*z0.x*g,(1.-e.y)*z0.y+z0.z)*k,la=normalize(vec2(O.y-p.y,p.x-O.x)*-1.+vec2(1e-4,0.));vec3 in_=normalize(vec3(p.xy-O.xy,0.));' +
     'P=vec3(p.xy+la*c.x,c.y);float n=late(q.w,p.w);gl_Position=pon(P);u=e;h=t.xy+e*t.zw;vec2 r=vec2((e.x-m.x)*z0.x,(m.y-e.y)*z0.y)*k/.115;f=vec2(.5+(r.x+n*.05*(r.y+.03))*430./240.,(500.-(r.y+.03)*430.)/560.);a=vec2(n,q.w);b=vec4(z0.xy,m.xy);}';
-  var NAZ_F = CAB + AIRE + 'uniform sampler2D m,m2;uniform float ve;in vec2 u,h,f;in vec3 P;flat in vec2 a;flat in vec4 b;out vec4 o;void main(){vec4 c=texture(m,h);float d=length((u-b.zw)*b.xy);c.rgb*=(1.+.10*a.x*exp(-d*3.));c.rgb=aire(c.rgb/max(c.a,.001),P)*c.a;vec4 l=texture(m2,f);if(f.x<0.||f.x>1.||f.y<0.||f.y>1.)l=vec4(0.);o=vec4(l.rgb*1.12,l.a*.9)+c*(1.-l.a);if(o.a<.12)discard;o*=ve;}';
+  var NAZ_F = CAB + AIRE + 'uniform sampler2D m,m2;uniform float ve;in vec2 u,h,f;in vec3 P;flat in vec2 a;flat in vec4 b;out vec4 o;void main(){vec4 c=texture(m,h);float d=length((u-b.zw)*b.xy);c.rgb=mix(vec3(dot(c.rgb,vec3(.33,.5,.17)))*vec3(1.05,.98,1.02),c.rgb,.70)*.93*(1.+.10*a.x*exp(-d*3.));c.rgb=aire(c.rgb/max(c.a,.001),P)*c.a;vec4 l=texture(m2,f);if(f.x<0.||f.x>1.||f.y<0.||f.y>1.)l=vec4(0.);o=vec4(l.rgb*1.12,l.a*.9)+c*(1.-l.a);if(o.a<.12)discard;o*=ve;}';
   var VELA_V = CAB + 'in vec2 e;in vec4 p;in vec4 q;out vec2 u,f;out vec3 P;flat out vec3 a;void main(){float H=p.z,g=.046*q.x,n=late(q.w,p.w);vec2 la=normalize(vec2(O.y-p.y,p.x-O.x)*-1.+vec2(1e-4,0.));float x=(e.x-.5)*2.*.72,y=mix(-H/g,2.4,e.y);P=vec3(p.xy+la*x*g,H+y*g);gl_Position=pon(P);u=vec2(x*240.+143.4,49.8-y*240.)/vec2(286.,1780.);vec2 r=vec2(x,y+.03);r.x+=n*.07*r.y;f=vec2(.5+r.x*430./240.,(500.-r.y*430.)/560.);a=vec3(n,q.w,H/g);}';
   var VELA_F = CAB + AIRE + 'uniform sampler2D m,m2;uniform float ve;in vec2 u,f;in vec3 P;flat in vec3 a;out vec4 o;void main(){vec4 c=texture(m,u);if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)c=vec4(0.);c.rgb*=mix(vec3(1.02,.92,.72),vec3(.52,.27,.12),smoothstep(0.,a.z*36.,(u.y*1780.-50.)/6.));c.rgb=aire(c.rgb/max(c.a,.001),P)*c.a;vec4 l=texture(m2,f);if(f.x<0.||f.x>1.||f.y<0.||f.y>1.)l=vec4(0.);o=vec4(l.rgb*1.12,l.a*.9)+c*(1.-l.a);if(o.a<.12)discard;o*=ve;}';
   var SOM_V = CAB + 'in vec2 e;in vec4 p;in vec4 q;out vec2 u;void main(){u=e*2.-1.;gl_Position=pon(vec3(p.xy+u*vec2(.52,.46)*q.x,.012));}';
   var SOM_F = '#version 300 es\nprecision highp float;in vec2 u;out vec4 o;void main(){float r=dot(u,u);if(r>1.)discard;o=vec4(0.,0.,0.,.72*(1.-r)*(1.-.4*r));}';
   // resplandores: p.xyz en metros (o en km si rg), q: tamaño, fuerza
-  var BRI_V = CAB + 'uniform mat4 A;uniform vec4 j;in vec2 e;in vec4 p;in vec2 q;out vec2 u;out vec3 c;void main(){vec3 P=(A*vec4(p.xyz,1.)).xyz;vec4 g=pon(P);float z=g.w,n=late(p.w,fract(p.w*7.3)),r=q.x*j.x*v.z/max(z,.01),mi=w.z*j.y,k=max(r,mi);k=min(k,w.y*.8);float f=q.y*j.z*(1.+.14*n)*min(1.,pow(r/mi,j.w)+.02)*smoothstep(.5,2.5,z)*mix(1.,.22,smoothstep(8.,45.,z)*step(q.x,.5));gl_Position=z>.4&&f>.004?g+vec4(e*k/w.xy*z,-min(z*.02,.5),0.):vec4(2.,2.,2.,1.);u=e;c=mix(vec3(1.,.50,.17),vec3(1.,.72,.40),smoothstep(mi*5.,mi,r))*f;}';
+  var BRI_V = CAB + 'uniform mat4 A;uniform vec4 j;in vec2 e;in vec4 p;in vec2 q;out vec2 u;out vec3 c;void main(){vec3 P=(A*vec4(p.xyz,1.)).xyz;vec4 g=pon(P);float z=g.w,n=late(p.w,fract(p.w*7.3)),r=q.x*j.x*v.z/max(z,.01),mi=w.z*j.y,k=max(r,mi);k=min(k,w.y*.8);float f=q.y*j.z*(1.+.14*n)*min(1.,pow(r/mi,j.w)+.02)*smoothstep(.5,2.5,z)*mix(1.,.22,smoothstep(8.,45.,z)*step(q.x,.5));gl_Position=z>.4&&f>.004?g+vec4(e*k/w.xy*z,-min(z*.02,pega),0.):vec4(2.,2.,2.,1.);u=e;c=mix(vec3(1.,.58,.28),vec3(1.,.76,.50),smoothstep(mi*5.,mi,r))*f;}';
   var BRI_F = '#version 300 es\nprecision highp float;in vec2 u;in vec3 c;out vec4 o;void main(){float r=dot(u,u);if(r>1.)discard;float k=1.-r;o=vec4(c*(exp(-r*26.)*.62+exp(-r*5.)*.26*k+.07*k*k),0.);}';
 
   // ims: { fin, naz, cirio, llama, fachada, suelo } (imágenes ya pedidas); datos: la calle; velas: velas.bin
@@ -137,7 +139,7 @@
     }
     // las luces de toda la ciudad, en un mapa de 13 km: sus niveles más pequeños son el resplandor
     function ciudad() {
-      var n = 1024, d = new Float32Array(n * n), f = J.luces, i, a, b; for (i = 0; i < f.length; i += 2) { var x = f[i + 1] / 5, y = f[i] / 5, q = Math.hypot(x, y), w = Math.min(4, 1 / Math.min(1, Math.pow(1500 / q, 1.5))) * (1 - ss(2300, 5000 + 900 * Math.sin(3 * Math.atan2(y, x) + 1), q)), u = (x / 13000 + .5) * n, v2 = (y / 13000 + .5) * n, cu = Math.floor(u), cv = Math.floor(v2); if (cu < 4 || cv < 4 || cu > n - 5 || cv > n - 5) continue; for (a = -3; a < 4; a++) for (b = -3; b < 4; b++) { var e = cu + a + .5 - u, g = cv + b + .5 - v2; d[(cv + b) * n + cu + a] += w * .46 * Math.exp(-(e * e + g * g) / 2.6); } }
+      var n = 1024, d = new Float32Array(n * n), f = J.luces, i, a, b; for (i = 0; i < f.length; i += 2) { var x = f[i + 1] / 5, y = f[i] / 5, q = Math.hypot(x, y), w = Math.min(4, 1 / Math.min(1, Math.pow(1500 / q, 1.5))) * (1 - ss(3000, 5700 + 700 * Math.sin(3 * Math.atan2(y, x) + 1), q)), u = (x / 13000 + .5) * n, v2 = (y / 13000 + .5) * n, cu = Math.floor(u), cv = Math.floor(v2); if (cu < 4 || cv < 4 || cu > n - 5 || cv > n - 5) continue; for (a = -3; a < 4; a++) for (b = -3; b < 4; b++) { var e = cu + a + .5 - u, g = cv + b + .5 - v2; d[(cv + b) * n + cu + a] += w * .46 * Math.exp(-(e * e + g * g) / 2.6); } }
       luces = d;
     }
     function resplandor() {
@@ -159,12 +161,14 @@
       G.llamas = br(L);
       // la cofradía entera por su recorrido, y las farolas de la ciudad
       var r = J.ruta, Q = []; for (i = 2; i < r.length; i += 2) { var ax = r[i - 1] / 10, ay = r[i - 2] / 10, cx = r[i + 1] / 10, cy = r[i] / 10, d = Math.hypot(cx - ax, cy - ay); for (var z = 0; z < d; z += 7) { var px = ax + (cx - ax) * z / d, py = ay + (cy - ay) * z / d; if (py > -J.antes + 8 && py < 70 && Math.abs(px) < 7) continue; Q.push(px + (az(z + i) - .5) * 3, py + (az(z * 3 + i) - .5) * 3, 1.5, az(z + i * 3), 1.5, 1); } } G.ruta = br(Q);
-      var f = J.luces, W = []; for (i = 0; i < f.length; i += 2) { px = f[i + 1] / 5; py = f[i] / 5; if (Math.abs(px) < 9 && py > -J.antes && py < 76) continue; W.push(px, py, 4.2, az(i * 1.1), 3.4, (.35 + .5 * az(i * 2.7)) * (1 - .93 * ss(2300, 5000 + 900 * Math.sin(3 * Math.atan2(py, px) + 1), Math.hypot(px, py)))); } G.farolas = br(W);
+      var f = J.luces, W = []; for (i = 0; i < f.length; i += 2) { px = f[i + 1] / 5; py = f[i] / 5; if (Math.abs(px) < 9 && py > -J.antes && py < 76) continue; W.push(px, py, 4.2, az(i * 1.1), 3.4, (.35 + .5 * az(i * 2.7)) * (1 - .93 * ss(3000, 5700 + 700 * Math.sin(3 * Math.atan2(py, px) + 1), Math.hypot(px, py)))); } G.farolas = br(W);
     }
     function pueblos() {
       var i, z, br = lote, e = new Int16Array(crudo[1]), y8 = new Uint8Array(crudo[1]), E = [], PU = []; for (i = 0; i < e.length; i += 3) { var xk = e[i] / 20, yk = e[i + 1] / 20, lz = y8[i * 2 + 4] / 255; if (lz < .02) lz = .10; var zk = Math.sqrt(R * R - xk * xk - yk * yk) - R + .02, gx = km[0] * xk + km[4] * yk + km[8] * zk + km[12], gy = km[1] * xk + km[5] * yk + km[9] * zk + km[13], gd = Math.hypot(gx, gy); if (gd < 7500) continue; E.push(xk, yk, zk, az(i), 1, lz);
-        if (gd < 60000) PU.push(gx, gy, 0, az(i), 900 * (.3 + lz), .10 + .16 * lz);
-        if (gd < 60000) for (z = 0; z < 16 + 110 * lz * (.4 + az(i * 1.9)); z++) { var ra = 1900 * (.22 + lz) * Math.pow(az(i + z * 3.7), .9) * (.4 + az(z + i * 1.9)), an = 6.283 * az(i * 1.3 + z * 7.1); PU.push(gx + Math.cos(an) * ra, gy + Math.sin(an) * ra, 0, az(z + i), 4, .5 + .6 * az(z * 2.3 + i)); } } G.cerca = br(PU); G.pueblos = br(E); crudo = null;
+        // cada pueblo brilla lo que brilla de verdad, y hacia el borde del corro se apagan: que no se vea dónde acaba
+        var pz = (.10 + .90 * Math.min(1, lz * 1.7)) * (1 - ss(18000, 58000, gd)), qa = 6.283 * az(i * 4.7); gx += Math.cos(qa) * 1500 * az(i * 5.3); gy += Math.sin(qa) * 1500 * az(i * 5.3);
+        if (gd < 60000) PU.push(gx, gy, 0, az(i), 900 * (.3 + lz), (.10 + .16 * lz) * (.3 + .7 * pz));
+        if (gd < 60000) for (z = 0; z < 16 + 110 * lz * (.4 + az(i * 1.9)); z++) { var ra = 1900 * (.22 + lz) * Math.pow(az(i + z * 3.7), .9) * (.4 + az(z + i * 1.9)), an = 6.283 * az(i * 1.3 + z * 7.1); PU.push(gx + Math.cos(an) * ra, gy + Math.sin(an) * ra, 0, az(z + i), 4, (.5 + .6 * az(z * 2.3 + i)) * pz); } } G.cerca = br(PU); G.pueblos = br(E); crudo = null;
     }
     // el mapa de luz: por dónde va la cofradía (rojo) y las farolas (verde), 640 m de lado
     function reflejos() {
@@ -204,12 +208,12 @@
         p = usa('vela'); tex(p, 'm', 'cirio', 0); tex(p, 'm2', 'llama', 1); gl.bindVertexArray(G.vela); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, G.velas);
       }
       if (l < 1500) { p = usa('naz'); gl.uniform1f(U(p, 've'), 1 - ss(500, 1500, l)); tex(p, 'm', 'naz', 0); tex(p, 'm2', 'llama', 1); gl.uniform3f(U(p, 'z0'), NAZ.w, NAZ.h, NAZ.z0); gl.uniform4fv(U(p, 'T'), [].concat.apply([], NAZ.de.map(function (x) { return x.slice(2); }))); gl.uniform4fv(U(p, 'M'), [].concat.apply([], NAZ.de.map(function (x) { return [x[0], x[1], 0, 0]; }))); gl.bindVertexArray(G.naz); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, G.nazs); }
-      gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE); p = usa('bri'); var UNO = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], bri = function (g, A, a, b, c, e) { if (c < .004) return; gl.uniformMatrix4fv(U(p, 'A'), false, A); gl.uniform4f(U(p, 'j'), a, b, c, e); gl.bindVertexArray(g[0]); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, g[1]); };
-      if (s > 0) bri(G.pueblos, km, 420, 2.4, (1.1 + 1.3 * ss(40000, 110000, l)) * (1 - k) * ss(12000, 60000, l), .55);
-      if (l < 90000) bri(G.cerca, UNO, 1.6, 1.3, 1.5 * (1 - ss(30000, 90000, l)), .3);
+      gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE); p = usa('bri'); var UNO = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], bri = function (g, A, a, b, c, e, ad) { if (c < .004) return; gl.uniform1f(U(p, 'pega'), ad || .5); gl.uniformMatrix4fv(U(p, 'A'), false, A); gl.uniform4f(U(p, 'j'), a, b, c, e); gl.bindVertexArray(g[0]); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, g[1]); };
+      if (s > 0) bri(G.pueblos, km, 420, 2.4, (1.4 + 2.6 * ss(30000, 90000, l)) * (1 - .55 * k) * ss(12000, 60000, l), .55);
+      if (l < 200000) bri(G.cerca, UNO, 1.6, 1.4, (1.5 + .7 * ss(15000, 40000, l)) * (1 - ss(60000, 190000, l)), .3);
       if (l < 160000) bri(G.farolas, UNO, 1.6, 1.5, (.95 + 2.4 * ss(400, 2000, l)) * (1 - .8 * ss(7000, 60000, l)) * (1 - ss(60000, 160000, l)), .75 - .45 * ss(500, 4000, l));
       if (l < 60000) bri(G.ruta, UNO, 1.5, 1.9, 1.6 * (1 - ss(20000, 60000, l)), .40);
-      if (l < 9000) bri(G.llamas, UNO, 1.15, 1.5, .85 * (1 - ss(4000, 9000, l)), .8);
+      if (l < 9000) bri(G.llamas, UNO, 1.15, 1.5, .85 * (1 - ss(4000, 9000, l)), .8, .08); // pegadas a la pared: que no se vean a través
       gl.depthMask(true); gl.bindVertexArray(null);
     };
     S.tope = function (v0, z) { return 1 + Math.log(z) / Math.log(cam.lejos / FIN[v].d); };
