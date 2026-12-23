@@ -56,7 +56,7 @@
 
   // la foto del nazareno: se descubre desde la llama hacia fuera, como si la luz del cirio llegara cada vez más lejos. r: dónde está (px); c: la llama; a: hasta dónde se ve
   var FOTO_V = '#version 300 es\nin vec2 p;out vec2 q;uniform vec4 r;uniform vec2 w;void main(){q=(vec2(p.x*.5+.5,.5-p.y*.5)*w-r.xy)/r.zw;gl_Position=vec4(p,0.,1.);}';
-  var FOTO_F = '#version 300 es\nprecision highp float;uniform sampler2D m;uniform vec4 r;uniform vec2 c;uniform float a,h;in vec2 q;out vec4 o;void main(){vec2 d=(q-c)*r.zw/h;d.y*=d.y>0.?.62:.9;float l=length(d),b=1.-a,x=1.-smoothstep(a*1.9-.16-.46*a,a*1.9,l);vec2 e=max(-q,q-1.);x*=1.-smoothstep(-.30,.02,max(e.x,e.y))*min(1.,b*5.);o=vec4(texture(m,q).rgb*(1.+.5*b*exp(-l*5.)),x);}';
+  var FOTO_F = '#version 300 es\nprecision highp float;uniform sampler2D m;uniform vec4 r;uniform vec2 c;uniform float a,h;in vec2 q;out vec4 o;void main(){vec2 d=(q-c)*r.zw/h;d.y*=d.y>0.?.62:.9;float l=length(d),b=1.-a,x=1.-smoothstep(a*1.9-.16-.46*a,a*1.9,l);vec2 e=max(-q,q-1.);x*=1.-smoothstep(-.30,.02,max(e.x,e.y))*min(1.,b*5.);o=vec4(mix(texture(m,q).rgb,vec3(.012,.01,.039),smoothstep(0.,.07,q.y-1.))*(1.+.5*b*exp(-l*5.)),x);}';
 
   // ims: { cirio, llama, m, pc } ya pedidas; bin: dónde va cada vela
   window.ocMar = function (lienzo, ims, bin) {

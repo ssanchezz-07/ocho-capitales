@@ -1,7 +1,7 @@
 // Ocho Capitales · «Enciende la vela»: de una llama a toda Andalucía, camino de la próxima Semana Santa.
-// Va en la portada fuera de temporada (empieza con una vela apagada, a oscuras) y en «Próxima Semana Santa» (empieza ya abajo, entre las velas
-// encendidas: ahí llega la cámara cuando se toca el botón de la portada). Al tocar la vela, la cámara retrocede sin cortes: la vela es una entre miles, y esas velas, vistas desde la órbita,
-// son las luces de Andalucía. No sale ninguna imagen de una sola ciudad: vale para toda Andalucía (Pablo, 23-dic).
+// Va en la portada fuera de temporada (empieza con una vela apagada, a oscuras) y en «Próxima Semana Santa» (empieza ante un nazareno en la
+// calle: a su cirio llega la cámara cuando se toca el botón de la portada). Al tocar la vela, la cámara retrocede sin cortes: la vela es una entre miles, y esas velas, vistas desde la órbita,
+// son las luces de Andalucía. En la portada no sale ninguna imagen de una sola ciudad (Pablo, 23-dic); la foto del nazareno es de Córdoba, sin nombrarla.
 //
 // Las velas de cera, de tools/generar-vela.cjs; Andalucía de noche, con la luz de la NASA (tools/generar-orbita.py), y cada vela puesta
 // donde hay una luz de verdad (tools/generar-velas-mar.py). Sin JavaScript o con «reducir movimiento» se ve la vista final, quieta y con
