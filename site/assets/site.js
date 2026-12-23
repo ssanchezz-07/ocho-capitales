@@ -157,6 +157,35 @@
       });
       return sal;
     },
+    // El nombre de una hermandad junto a su medallón: en dos líneas si es largo
+    nombre: function (clase, n) {
+      var NS = 'http://www.w3.org/2000/svg', t = document.createElementNS(NS, 'text'), l = [n.length > 34 ? n.slice(0, 33).replace(/\s+\S*$/, '') + '…' : n]; t.setAttribute('class', clase);
+      if (l[0].length > 15) { var m = l[0].length / 2, c = -1; for (var i = 0; i < l[0].length; i++) if (l[0][i] === ' ' && Math.abs(i - m) < Math.abs(c - m)) c = i; if (c > 0) l = [l[0].slice(0, c), l[0].slice(c + 1)]; }
+      l.forEach(function (x) { var s = document.createElementNS(NS, 'tspan'); s.textContent = x; t.appendChild(s); });
+      t.oc = { n: l.length, w: Math.max.apply(null, l.map(function (x) { return x.length; })), pos: -1 }; return t;
+    },
+    // Coloca los nombres sin que se pisen: debajo, encima, a un lado o en diagonal al medallón, donde menos tape. El que no cabe se esconde (al acercar, sale).
+    // ms: [{ t: texto, x, y: en píxeles, ver }]; esc: escala del medallón; puntos: [x, y] por donde pasan los cortejos; tapas: [x, y, medio ancho, medio alto]
+    rotular: function (ms, esc, W, H, puntos, tapas) {
+      var F = 12.5, r = 24 * esc, cajas = ms.map(function (m) { return [m.x, m.y, r - 2, r - 2]; }).concat(tapas || []);
+      ms.forEach(function (m, yo) {
+        var o = m.t.oc, mejor = -1, nota = 1e9; if (!m.ver) { if (o.pos !== -1) { o.pos = -1; m.t.style.display = 'none'; } m.caja = null; return; }
+        var w = (o.w * F * 0.56 + 6) / 2, h = (o.n * F * 1.1 + 2) / 2, C = [[0, r + h + 1], [0, -r - h - 1], [r + w + 1, 0], [-r - w - 1, 0], [-w * 0.6, r + h + 1], [w * 0.6, r + h + 1], [-w * 0.6, -r - h - 1], [w * 0.6, -r - h - 1]];
+        C.forEach(function (c, i) {
+          var x = m.x + c[0], y = m.y + c[1], n = i * 0.4 - (o.pos === i ? 1.2 : 0);
+          if (x - w < 2 || x + w > W - 2 || y - h < 2 || y + h > H - 2) n += 100;
+          cajas.forEach(function (q, k) { if (k !== yo && Math.abs(q[0] - x) < q[2] + w && Math.abs(q[1] - y) < q[3] + h) n += 100; });
+          puntos.forEach(function (p) { if (Math.abs(p[0] - x) < w + 3 && Math.abs(p[1] - y) < h + 3) n += 0.5; });
+          if (n < nota) { nota = n; mejor = i; }
+        });
+        if (nota >= 90) { o.pos = -1; m.t.style.display = 'none'; m.caja = null; return; }
+        var c = C[mejor]; cajas.push([m.x + c[0], m.y + c[1], w, h]); m.caja = [c[0], c[1], w, h];
+        var clave = mejor + '/' + esc.toFixed(2); if (o.clave === clave && o.pos === mejor) return; o.clave = clave; o.pos = mejor;
+        m.t.style.display = 'inline'; m.t.style.fontSize = (F / esc).toFixed(2) + 'px'; m.t.style.textAnchor = mejor === 2 ? 'start' : mejor === 3 ? 'end' : 'middle';
+        var x0 = (mejor === 2 ? r + 4 : mejor === 3 ? -r - 4 : c[0]) / esc;
+        Array.prototype.forEach.call(m.t.childNodes, function (s, i) { s.setAttribute('x', x0.toFixed(1)); s.setAttribute('y', ((c[1] - h + F * (0.9 + i * 1.1)) / esc).toFixed(1)); });
+      });
+    },
     // Tramo sin calle conocida: recta de más de 150 m entre dos puntos oficiales, o estimado
     sinCalle: function (a, b) { return !!a[5] || (!a[6] && !b[6] && Math.hypot(b[0] - a[0], b[1] - a[1]) > 150); },
     // Por dónde va a pasar: del punto «de» al punto «a» del recorrido (lo que da enTramo). Devuelve el trazo y su punta (sitio y rumbo)
@@ -967,6 +996,7 @@
       entrarA.href = urlCalle();
     }
     rango.addEventListener('input', function () { if (plano) ponerHora(+rango.value); });
+    rango.addEventListener('change', function () { if (plano && dia) plano.encuadrar(calm ? 0 : 520, margenes()); }); // al soltar, la cámara va a donde están a esa hora
     $$('[data-colg-jor]', colg).forEach(function (b) { b.addEventListener('click', function () { if (!plano) return; var i = J.indexOf(dia) + +b.dataset.colgJor; ponerJornada(J[(i + J.length) % J.length]); plano.encuadrar(calm ? 0 : 520, margenes()); }); });
     // cada medallón abre su ficha en «En la calle», a la misma jornada y hora
     host.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.oc-pl-marca'); if (a && actual) a.setAttribute('href', urlCalle('&h=' + encodeURIComponent(a.getAttribute('data-s')))); });
