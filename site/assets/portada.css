@@ -94,7 +94,8 @@
 }
 
 /* ---- Próxima Semana Santa ---- */
-.oc-prox-jornadas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.oc-proxima > section:not(.oc-vela) { margin-top: clamp(44px, 6vw, 64px); }
+.oc-prox-jornadas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 640px; border-top: 1px solid var(--line); }
 .oc-prox-jornadas li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .oc-prox-jornadas span { font-weight: 600; }
 .oc-prox-jornadas time { color: var(--muted); text-align: right; }
@@ -427,3 +428,4 @@ html:has(.oc-home.hay-ext) .oc-cunao-btn .oc-cunao-bocadillo { bottom: 6px; }
 .oc-home .oc-portada .oc-punto::after { inset: -19px; }
 .oc-mares text { fill: rgb(214 200 236 / .6); }
 @media (prefers-reduced-motion: reduce) { .oc-mapa-tierra, .oc-mapa-luces, .is-encendido .oc-mapa-luces, .oc-home .oc-portada .oc-prov2, .oc-home .oc-portada .oc-capnom { transition: none; } }
+.oc-prox-nota { max-width: 62ch; margin: 0 0 18px; color: var(--muted); }

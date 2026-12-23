@@ -52,12 +52,14 @@
       return '<article class="nx-card vida-entra' + (f ? ' has-foto' : '') + '" style="--i:' + (i % 6) + '">' + vis + '<div class="nx-body"><h3 class="nx-tit">' + enlace(n, 'nx-a') + '</h3>' + meta(n, conCiudad) + otros(n) + (n.extracto ? '<p class="nx-ext">' + esc(n.extracto) + '</p>' : '') + '</div></article>';
     };
 
+    // Un cartel de lotería o un aviso de secretaría no abre la portada, aunque traiga imagen
+    var menor = function (n) { return /loteri|participacion|papeleta|aviso|convocatoria|felicit|feliz navidad|horario de|reserva|cuota|tablon/.test(norm(n.titulo)); };
     var html = '', resto = r.slice(), portada = !q.length && !o.oficiales && !o.tema;
     // 1) destacada + «Lo último»
     if (portada && resto.length) {
       // destacada: la más reciente con foto de entre las 24 primeras, y mejor si es de un tema importante (coronación, salida, pregón…)
       var k = -1, k2 = -1;
-      for (var i = 0; i < Math.min(24, resto.length); i++) if (resto[i].img) { if (k2 < 0) k2 = i; if ((resto[i].temas || []).some(function (t) { return IMPORTANTES.indexOf(t) !== -1; })) { k = i; break; } }
+      for (var i = 0; i < Math.min(24, resto.length); i++) if (resto[i].img && !menor(resto[i])) { if (k2 < 0) k2 = i; if ((resto[i].temas || []).some(function (t) { return IMPORTANTES.indexOf(t) !== -1; })) { k = i; break; } }
       if (k < 0) k = k2;
       var d = k >= 0 ? resto.splice(k, 1)[0] : null;
       var ultimas = resto.splice(0, d ? 5 : 6);
@@ -91,9 +93,18 @@
     var nombreDia = function (kd, ts) { var base = fDia(ts, { weekday: 'long', day: 'numeric', month: 'long' }); return kd === hoy ? 'Hoy<small>' + base + '</small>' : kd === ayer ? 'Ayer<small>' + base + '</small>' : base; };
     if (lista.length) html += '<h2 class="oc-sr">Todas las noticias</h2>' + dias.map(function (kd) {
       var L = porDia[kd];
-      return '<section class="nx-dia"><h3 class="nx-dia-t">' + nombreDia(kd, L[0].ts) + '<span class="nx-dia-n">' + L.length + '</span></h3><div class="nx-grid">' + L.map(tarjeta).join('') + '</div></section>';
+      return '<section class="nx-dia"><h3 class="nx-dia-t" data-ts="' + L[0].ts + '">' + nombreDia(kd, L[0].ts) + '<span class="nx-dia-n">' + L.length + '</span></h3><div class="nx-grid">' + L.map(tarjeta).join('') + '</div></section>';
     }).join('');
     return { html: html, total: r.length, quedan: Math.max(0, resto.length - shown) };
   }
-  root.OCNoticias = { vista: vista, iniciales: iniciales, TEMAS: TEMAS };
+  // «Hoy» y «Ayer» se escriben al compilar: el navegador los rehace con su día (de madrugada, «ayer» era ya anteayer)
+  function dias(raiz) {
+    var hoy = claveDia(Date.now()), ayer = claveDia(Date.now() - 864e5);
+    [].forEach.call(raiz.querySelectorAll('.nx-dia-t[data-ts]'), function (h) {
+      var ts = +h.getAttribute('data-ts'), k = claveDia(ts), n = h.querySelector('.nx-dia-n'), base = fDia(ts, { weekday: 'long', day: 'numeric', month: 'long' });
+      h.innerHTML = k === hoy ? 'Hoy<small>' + base + '</small>' : k === ayer ? 'Ayer<small>' + base + '</small>' : base;
+      if (n) h.appendChild(n);
+    });
+  }
+  root.OCNoticias = { vista: vista, dias: dias, iniciales: iniciales, TEMAS: TEMAS };
 })(typeof window !== 'undefined' ? window : globalThis);

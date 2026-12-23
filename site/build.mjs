@@ -644,11 +644,26 @@ function hermDeEvento(e) {
   }
   return best && !best.dup ? best.h.slug : '';
 }
-function agendaItem(e) {
-  const d = new Date(e.fecha + 'T12:00:00Z').getTime();
+// Un mismo culto en días seguidos (un quinario, un triduo) es una sola fila «1–5 ene». La misma regla está en site.js (agrupa)
+function agrupaDias(L, [f, t, c, tipo, hr] = ['fecha', 'titulo', 'ciudad', 'tipo', 'hora']) {
+  const out = [];
+  for (const e of L) {
+    const g = out.find((x) => x.e[t] === e[t] && x.e[c] === e[c] && x.e[tipo] === e[tipo] && (x.e[hr] || '') === (e[hr] || '') && Date.parse(e[f]) - Date.parse(x.fin) === 864e5);
+    if (g) { g.fin = e[f]; g.dias.push(e); } else out.push({ e, fin: e[f], dias: [e] });
+  }
+  return out;
+}
+const sello = (f, fin) => { const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], m1 = M[+f.slice(5, 7) - 1], m2 = M[+fin.slice(5, 7) - 1], varios = f !== fin; return `<time class="oc-ev-date${varios ? ' is-rango' : ''}" datetime="${f}"><span>${+f.slice(8)}${varios ? '–' + +fin.slice(8) : ''}</span>${m1}${m1 !== m2 ? '–' + m2 : ''}</time>`; };
+// La agenda de la portada: por fecha, pero con dos actos como mucho por capital mientras haya de otras (si no, salían los seis de Sevilla)
+function agendaPortada(evs, n) {
+  const G = agrupaDias(evs), pocos = [], resto = [], ve = {};
+  for (const g of G) { const c = g.e.ciudad || ''; ve[c] = (ve[c] || 0) + 1; (ve[c] <= 2 ? pocos : resto).push(g); }
+  return [...pocos.slice(0, n), ...resto.slice(0, Math.max(0, n - pocos.length))].sort((a, b) => a.e.fecha.localeCompare(b.e.fecha));
+}
+function agendaItem({ e, fin }) {
   const c = CAP[e.ciudad];
   const link = e.fuentes ? `<a href="${esc(e.fuentes[0].url)}" target="_blank" rel="nofollow noopener noreferrer">${esc(e.titulo)}<span class="oc-sr"> (abre ${esc(e.fuentes[0].medio)})</span></a>` : esc(e.titulo);
-  return `<li class="oc-ev" data-grupo="${GRUPO_DE[e.tipo]}" data-ciudad="${e.ciudad}" data-fecha="${e.fecha}"${c ? ` style="--c:${c.color}"` : ''}><time class="oc-ev-date" datetime="${e.fecha}"><span>${fmtDay(d, { day: 'numeric' })}</span>${fmtDay(d, { month: 'short' }).replace('.', '')}</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-${GRUPO_DE[e.tipo]}">${TIPOS[e.tipo]}</span>${c ? cityTag(e.ciudad) : '<span>Todas las capitales</span>'}${e.verificado ? '<span class="oc-ev-ok">Confirmado</span>' : ''}</p><p class="oc-ev-title">${link}</p>${e.nota ? `<p class="oc-ev-note">${esc(e.nota)}</p>` : ''}</div></li>`;
+  return `<li class="oc-ev" data-grupo="${GRUPO_DE[e.tipo]}" data-ciudad="${e.ciudad}" data-fecha="${e.fecha}" data-fin="${fin}"${c ? ` style="--c:${c.color}"` : ''}>${sello(e.fecha, fin)}<div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-${GRUPO_DE[e.tipo]}">${TIPOS[e.tipo]}</span>${c ? cityTag(e.ciudad) : '<span>Todas las capitales</span>'}${e.verificado ? '<span class="oc-ev-ok">Confirmado</span>' : ''}</p><p class="oc-ev-title">${link}</p>${e.nota ? `<p class="oc-ev-note">${esc(e.nota)}</p>` : ''}</div></li>`;
 }
 
 // ---------- maqueta común ----------
@@ -764,7 +779,7 @@ function crumbsHtml(items) {
   return `<nav class="oc-crumbs" aria-label="Migas de pan"><ol>${items.map(([l, h], i) => `<li>${h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`}</li>`).join('')}</ol></nav>`;
 }
 const facts = (rows, cls = '') => { const r = rows.filter(([, v]) => v && String(v).trim()); return r.length ? `<dl class="oc-facts ${cls}">${r.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
-const section = (title, inner, id = '', cls = '') => (inner && inner.trim() ? `<section class="oc-section ${cls}"${id ? ` id="${id}"` : ''}><h2 class="oc-h2">${title}</h2>${inner}</section>` : '');
+const section = (title, inner, id = '', cls = '') => (inner && inner.trim() ? `<section class="oc-section ${cls}"${id ? ` id="${id}"` : ''}><h2 class="nx-h">${title}</h2>${inner}</section>` : ''); // el mismo encabezado con galón que las fichas de hermandad e imaginero
 const chips = (links) => (links.length ? `<ul class="oc-chips">${links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>` : '');
 // Los primeros MAX_CHIPS y, si hay más, un botón «Ver las N…» a la lista completa (el mismo de «Ver todas las bandas» de la ficha)
 const MAX_CHIPS = 8;
@@ -1073,7 +1088,7 @@ function pageHome() {
 </section>
 <section class="oc-section" aria-labelledby="capitales-titulo"><h2 class="oc-h2" id="capitales-titulo">Las ocho capitales</h2>${plates(false)}</section>
 ${TEMPORADA.fuera ? seccionVela(true) : ''}
-<section class="oc-agenda-home" aria-labelledby="agenda-home"><h2 class="oc-h2" id="agenda-home">Agenda</h2>${evs.length ? `<ol class="oc-evs">${evs.slice(0, 6).map(agendaItem).join('')}</ol>` : '<p class="oc-empty">Aún no hay actos próximos.</p>'}<a class="oc-link" href="${u('calendario/')}">Calendario cofrade completo${icon('arrow')}</a></section>
+<section class="oc-agenda-home" aria-labelledby="agenda-home"><h2 class="oc-h2" id="agenda-home">Agenda</h2>${evs.length ? `<ol class="oc-evs">${agendaPortada(evs, 8).map(agendaItem).join('')}</ol>` : '<p class="oc-empty">Aún no hay actos próximos.</p>'}<a class="oc-link" href="${u('calendario/')}">Calendario cofrade completo${icon('arrow')}</a></section>
 </div>`;
   write('index.html', layout({ title: '', body, path: '', head: `${COLG_PRELOAD}${EXT.length ? `<script>window.OCX=${JSON.stringify(EXT).replace(/</g, '\\u003c')};${EXT_CALC}</script>` : ''}${HEAD_ENTRADA}<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}">${INMERSIVA()}${TEMPORADA.fuera ? VELA_HEAD() : ''}`, jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, url: abs(''), inLanguage: 'es', description: TAGLINE, potentialAction: { '@type': 'SearchAction', target: abs('buscar/') + '?q={q}', 'query-input': 'required name=q' } } }));
 }
@@ -1096,14 +1111,14 @@ function pageProxima() {
   const jornadas = SLOTS.map((s) => `<li><span>${esc(s.label)}</span><time datetime="${isoDay(e + s.off * 864e5)}">${esc(slotDate(s, A))}</time></li>`).join('');
   const caps = D.capitales.map((c) => {
     const plano = tieneSedes(c.slug) && fs.existsSync(path.join(DIR, 'data', 'planos', c.slug + '.json'));
-    return `<li class="oc-prox-cap" id="${c.slug}" style="--c:${c.color}"><h3><i aria-hidden="true"></i>${esc(c.nombre)}</h3><p>${cifraCap(c)}. Recorridos y horarios de ${A}: en cuanto se publiquen los itinerarios oficiales.</p><p class="oc-prox-links">${plano ? `<a class="oc-link" href="${u('en-la-calle/' + c.slug + '/')}">Sus hermandades en el plano${icon('arrow')}</a>` : ''}<a class="oc-link" href="${capHref(c)}">Su Semana Santa${icon('arrow')}</a></p></li>`;
+    return `<li class="oc-prox-cap" id="${c.slug}" style="--c:${c.color}"><h3><i aria-hidden="true"></i>${esc(c.nombre)}</h3><p>${cifraCap(c)}.</p><p class="oc-prox-links">${plano ? `<a class="oc-link" href="${u('en-la-calle/' + c.slug + '/')}">Sus hermandades en el plano${icon('arrow')}</a>` : ''}<a class="oc-link" href="${capHref(c)}">Su Semana Santa${icon('arrow')}</a></p></li>`;
   }).join('');
   const aprobado = D.capitales.filter((c) => APROBADO[c.slug]).map((c) => `<section class="oc-prox-apr" style="--c:${c.color}" aria-labelledby="apr-${c.slug}"><h3 id="apr-${c.slug}"><i aria-hidden="true"></i>${esc(c.nombre)}</h3><dl>${APROBADO[c.slug].puntos.map(([d, t]) => `<div><dt>${esc(d)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl><p>${esc(APROBADO[c.slug].pendiente)}</p></section>`).join('');
   const body = `<div class="oc-proxima" data-proxima>
 ${seccionVela(false)}
 <section aria-labelledby="prox-jornadas"><h2 class="oc-h2" id="prox-jornadas">Las jornadas</h2><ol class="oc-prox-jornadas">${jornadas}</ol></section>
 ${aprobado ? `<section aria-labelledby="prox-apr"><h2 class="oc-h2" id="prox-apr">Lo que ya se sabe</h2><div class="oc-prox-aprs">${aprobado}</div></section>` : ''}
-<section aria-labelledby="prox-caps"><h2 class="oc-h2" id="prox-caps">Qué tendrá cada capital</h2><ul class="oc-prox-caps">${caps}</ul></section>
+<section aria-labelledby="prox-caps"><h2 class="oc-h2" id="prox-caps">Qué tendrá cada capital</h2><p class="oc-prox-nota">Los recorridos y horarios de ${A} llegarán a cada capital en cuanto se publiquen sus itinerarios oficiales.</p><ul class="oc-prox-caps">${caps}</ul></section>
 <p class="oc-note">Mientras tanto, las salidas extraordinarias anunciadas están en el plano de cada ciudad (portada) y en el <a href="${u('calendario/')}">calendario cofrade</a>.</p>
 </div>`;
   write('proxima-semana-santa/index.html', layout({ title: `Semana Santa ${A}: fechas y cuenta atrás`, desc: `Fechas de cada jornada de la Semana Santa ${A} en las ocho capitales andaluzas y cuenta atrás para el Domingo de Ramos.`, body, path: 'proxima-semana-santa/', head: `${VELA_HEAD()}<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}">`, crumbs: [['Portada', u()], [`Semana Santa ${A}`, '']] }));
@@ -1744,8 +1759,6 @@ function notaDedicatoriaPartes(m) {
   return ['Dedicatoria sin verificar:', ` solo la recoge ${DEBIL(m)}; no se ha podido confirmar en una fuente fiable.`];
 }
 function notaDedicatoria(m) { const n = notaDedicatoriaPartes(m); return !n ? '' : (n[0] ? `<strong>${esc(n[0])}</strong>` : '') + esc(n[1]); }
-// toLocaleString('es-ES') no pone el punto en las cifras de cuatro dígitos
-const miles = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 // de qué canal sale cada grabación queda en su apartado de fuentes, no en la ficha (regla de Pablo, 9-dic-2026)
 const textoGrabacion = () => 'Grabación en YouTube';
 function pageMarcha(m) {
@@ -1756,7 +1769,7 @@ function pageMarcha(m) {
   const resumen = `«${m.titulo}»${m.autor ? ', marcha procesional de ' + m.autor : ', marcha procesional'}${m.anio ? ' (' + m.anio + ')' : ''}, ${h ? (sinVer ? 'asociada a ' : 'dedicada a ') + h.nombre + ' (' + c.nombre + ')' + (sinVer ? ', sin verificar.' : '.') : (m.dedicatoria ? fraseDedicatoria(m.dedicatoria) + '.' : '')}${m.tipo ? ' Formación: ' + m.tipo.toLowerCase() + '.' : ''}`;
   const yt = m.video ? 'https://www.youtube.com/watch?v=' + m.video : `https://www.youtube.com/results?search_query=${q}`;
   const escucha = `<div class="oc-escucha"><a class="oc-escucha-play" href="${esc(yt)}" target="_blank" rel="noopener nofollow" aria-label="${m.video ? 'Escuchar' : 'Buscar'} «${esc(m.titulo)}» en YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></a><div class="oc-escucha-txt"><strong>${m.video ? 'Escúchala en YouTube' : 'Búscala en YouTube'}</strong><span>${m.video ? textoGrabacion(m) : 'La grabación depende de la banda que la interprete'}</span><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener nofollow">Buscar en Spotify${icon('out')}</a></div></div>`;
-  const ded = h ? `<a href="${u('hermandad/' + h.slug + '/')}">${esc(h.nombre)}</a>${m.titularDed ? ' · ' + esc(m.titularDed) : ''}${sinVer ? ' <span class="oc-muted">(sin verificar)</span>' : m.est === 'contrastada' ? ' <span class="oc-muted">(contrastada)</span>' : ''}` : esc(m.dedicatoria);
+  const ded = h ? `<a href="${u('hermandad/' + h.slug + '/')}">${esc(h.nombre)}</a>${m.titularDed ? ' · ' + esc(m.titularDed) : ''}${sinVer ? ' <span class="oc-muted">(sin verificar)</span>' : ''}` : esc(m.dedicatoria);
   const body = `<header class="oc-dossier"><p class="oc-kicker" style="--c:${c ? c.color : 'var(--primary)'}">Marcha procesional${m.anio ? ' · ' + esc(m.anio) : ''}</p><h1 class="oc-title">${esc(m.titulo)}</h1>${escucha}${facts([['Compositor', m.autorSlug ? `<a href="${u('compositor/' + m.autorSlug + '/')}">${esc(m.autor)}</a>` : esc(m.autor)], ['Año', esc(m.anio)], ['Formación', esc(m.tipo) + (m.arreglos ? ` (también para ${esc(m.arreglos)})` : '')], [sinVer ? 'Asociada a' : 'Dedicada a', ded], ['Capital', ciudadMarcha(m) ? `<a href="${u('semana-santa/' + ciudadMarcha(m) + '/')}">${esc(CAP[ciudadMarcha(m)].nombre)}</a>` : ''], ['Repertorio de', (m.repertorio || []).filter((r) => BANDA[r.banda]).map((r) => `<a href="${u('banda/' + r.banda + '/')}">${esc(BANDA[r.banda].nombre)}</a>${r.arreglo ? ' (arreglo de ' + esc(r.arreglo) + ')' : ''}`).join(', ')], ['Tipo de marcha', esc(m.tipoMarcha)], ['Banda que la estrenó', esc(m.estreno)], ['Lugar', esc(m.lugar)]])}</header>
 ${otras.length ? section('Más marchas', `<ul class="oc-entries">${otras.map((x) => filaHerm(x.h, `<a href="${u('marcha/' + x.slug + '/')}">${esc(x.titulo)}</a>`, [esc(x.autor), esc(x.anio)].filter(Boolean).join(' · '))).join('')}</ul>`) : ''}
 ${fuentesM ? enlaceFuentes(`acerca/fuentes/marchas/${letraMarcha(m.slug)}/`, m.slug) : ''}`;
@@ -1803,7 +1816,7 @@ function pageDirMarchas() {
   // Por capital: cuántas marchas tiene cada una y una con grabación como muestra (la primera, por orden alfabético, de las mejor documentadas)
   const porCap = D.capitales.map((c) => { const ms = MARCHAS.filter((m) => ciudadMarcha(m) === c.slug); const ej = [...ms].sort((x, y) => (!!y.video - !!x.video) || ((y.est === 'contrastada') - (x.est === 'contrastada')) || x.titulo.localeCompare(y.titulo, 'es'))[0]; return { c, n: ms.length, ej }; }).filter((x) => x.n);
   const topAut = [...AUTORES.values()].sort((x, y) => y.marchas.length - x.marchas.length || x.nombre.localeCompare(y.nombre, 'es')).slice(0, 12);
-  const body = `<header class="nx-head vx-head"><div class="nx-head-in"><h1 class="oc-title nx-title">Marchas</h1><p class="nx-lead">Las marchas que suenan detrás de los pasos: quién las compuso, en qué año, para qué formación y a quién van dedicadas.</p><p class="nx-pulso"><span><b>${miles(MARCHAS.length)}</b> marchas</span><span><b>${miles(AUTORES.size)}</b> compositores</span><span><b>${miles(conVideo)}</b> con grabación</span><span><b>${miles(conHerm)}</b> dedicadas a hermandades del portal</span></p></div></header>
+  const body = `<header class="nx-head vx-head"><div class="nx-head-in"><h1 class="oc-title nx-title">Marchas</h1><p class="nx-lead">Las marchas que suenan detrás de los pasos: quién las compuso, en qué año, para qué formación y a quién van dedicadas.</p><p class="nx-pulso"><span><b>${mil(MARCHAS.length)}</b> marchas</span><span><b>${mil(AUTORES.size)}</b> compositores</span><span><b>${mil(conVideo)}</b> con grabación</span><span><b>${mil(conHerm)}</b> dedicadas a hermandades del portal</span></p></div></header>
 ${porCap.length ? `<section class="nx-caps" aria-labelledby="vx-caps-t"><h2 class="nx-h" id="vx-caps-t">Por capital</h2><ul>${porCap.map(({ c, n, ej }) => `<li class="nx-cap vida-entra" style="--c:${c.color}"><button type="button" class="nx-cap-nombre" data-filtro-ciudad="${c.slug}" aria-label="Ver las ${n} marchas de ${esc(c.nombre)}"><span>${esc(c.nombre)}</span><b>${n}</b></button>${ej ? `<h3 class="nx-cap-tit"><a class="nx-a" href="${u('marcha/' + ej.slug + '/')}">${esc(ej.titulo)}</a></h3><p class="nx-meta"><span class="nx-src">${esc(ej.autor || '')}</span>${ej.video ? '<span class="vx-play">Grabación</span>' : ''}</p>` : ''}</li>`).join('')}</ul></section>` : ''}
 ${topAut.length ? `<section class="vx-autores" aria-labelledby="vx-aut-t"><h2 class="nx-h" id="vx-aut-t">Compositores con más marchas</h2><ul>${topAut.map((a) => `<li><a href="${u('compositor/' + a.slug + '/')}"><span class="vx-sello" aria-hidden="true"><span>${esc(inicialesM(a.nombre))}</span></span><span class="vx-aut-n">${esc(a.nombre)}</span><b>${a.marchas.length}</b></a></li>`).join('')}</ul></section>` : ''}
 <h2 class="nx-h vx-todas">Todas las marchas</h2>${dirFilters(false, tipos, MARCHAS.length, false, 'Título, compositor, hermandad…')}<h2 class="oc-sr">Resultados</h2><ul class="oc-entries vx-grid" data-dir data-resto="marchas/resto.json" data-extra="${Math.max(0, items.length - PRIMERAS)}">${items.slice(0, PRIMERAS).join('')}</ul>${dirMore}${dirEmpty}`;
@@ -1819,7 +1832,7 @@ function dirFilters(withDay, tipos, total, bandas = false, ph = 'Nombre, sede, t
   ${tipos ? `<div class="oc-field"><label for="ft">${etqTipo}</label><select id="ft" data-f="tipo"><option value="">Todos</option>${tipos.map((t) => `<option value="${slugify(t)}">${esc(t)}</option>`).join('')}</select></div>` : ''}
   </div></details>
 </div>
-<p class="oc-count" aria-live="polite" data-dir-count>${total} resultados</p>`;
+<p class="oc-count" aria-live="polite" data-dir-count>${mil(total)} resultados</p>`;
 }
 // Tras cada listado: el navegador muestra 50 y este botón carga 50 más (sin JS se ven todos).
 const dirMore = '<p class="oc-dirmore" data-dir-more hidden><button class="oc-btn is-quiet" type="button">Mostrar 50 más</button></p>';
@@ -1845,7 +1858,8 @@ function pageDirHerm() {
   write('hermandades/index.html', layout({ title: 'Hermandades', desc: `Directorio de ${D.hermandades.length} hermandades de la Semana Santa de las capitales andaluzas, filtrable por ciudad y día.`, body, path: 'hermandades/', active: 'hermandades/', crumbs: [['Portada', u()], ['Hermandades', '']] }));
 }
 // Siglas del tipo de formación para el sello de las tarjetas de bandas
-const SIGLA_TIPO = { 'Banda de cornetas y tambores': 'CT', 'Agrupación musical': 'AM', 'Banda de música': 'BM', 'Capilla musical': 'CM', 'Música militar': 'MM', 'Formación musical': 'FM' };
+// El nombre propio de la banda, sin su tipo: de ahí salen las iniciales del sello (con el tipo, «AM» se repetía en media lista)
+const propioBanda = (b) => b.nombre.replace(/^(Agrupación Musical|Asociación( Cultural)? Musical( y Cultural)?|Banda de Cornetas y Tambores|Banda( Municipal| Sinfónica)?( de Música)?( y Unidad de Música)?|Unión Musical|Sociedad( Filarmónica)?|Capilla Musical)\s+((de|y)\s+)?/i, '') || b.nombre;
 function entryBanda(b, mas = false) {
   const cs = [...new Set(b.acompana.map((a) => a.ciudad))];
   const herms = new Set(b.acompana.filter((a) => HERM[a.hermandad_slug]).map((a) => a.hermandad_slug)).size;
@@ -1854,7 +1868,7 @@ function entryBanda(b, mas = false) {
   const meta = [b.tipo ? `<span class="nx-tema">${esc(b.tipo)}</span>` : '', b.localidad ? `<span class="vx-autor">${esc(b.localidad)}</span>` : ''].join('');
   const acomp = herms ? `<p class="vx-ded">Acompaña a <b>${plural(herms, 'cofradía', 'cofradías')}</b></p>` : '';
   const pie = cs.map(cityTag).join('') + (rep ? `<span class="vx-play is-rep">${plural(rep, 'marcha', 'marchas')} en su repertorio</span>` : '');
-  return `<li class="oc-entry vx-m${mas ? ' is-mas' : ''}" data-q="${esc(norm(b.nombre + ' ' + b.localidad + ' ' + b.acompana.map((a) => a.hermandad).join(' ')))}" data-ciudad="${cs.join(' ')}" data-origen="${b.origen || ''}" data-tipo="${slugify(b.tipo)}"><span class="vx-sello" aria-hidden="true"${col ? ` style="--c:${col}"` : ''}><span>${esc(SIGLA_TIPO[b.tipo] || inicialesM(b.nombre))}</span></span><div class="vx-body"><h3 class="vx-tit"><a href="${u('banda/' + b.slug + '/')}"${tLargo(b.nombre)}>${esc(b.nombre)}</a></h3>${meta ? `<p class="vx-meta">${meta}</p>` : ''}${acomp}${pie ? `<p class="vx-pie">${pie}</p>` : ''}</div></li>`;
+  return `<li class="oc-entry vx-m${mas ? ' is-mas' : ''}" data-q="${esc(norm(b.nombre + ' ' + b.localidad + ' ' + b.acompana.map((a) => a.hermandad).join(' ')))}" data-ciudad="${cs.join(' ')}" data-origen="${b.origen || ''}" data-tipo="${slugify(b.tipo)}"><span class="vx-sello" aria-hidden="true"${col ? ` style="--c:${col}"` : ''}><span>${esc(inicialesM(propioBanda(b).replace(/^((Nuestr[oa]|Santísim[oa]|Sagrad[oa]|Mar[ií]a|Padre|Señora?|Madre)\s+)+/i, '')))}</span></span><div class="vx-body"><h3 class="vx-tit"><a href="${u('banda/' + b.slug + '/')}"${tLargo(b.nombre)}>${esc(b.nombre)}</a></h3>${meta ? `<p class="vx-meta">${meta}</p>` : ''}${acomp}${pie ? `<p class="vx-pie">${pie}</p>` : ''}</div></li>`;
 }
 function pageDirBandas() {
   const tipos = [...new Set(D.bandas.map((b) => b.tipo))].sort();
@@ -1938,13 +1952,12 @@ function pageCalendario() {
   const data = JSON.stringify(EVD).replace(/</g, '\\u003c');
   // la lista de próximos, con el MISMO marcado que pinta site.js (item() de la agenda): al rehacerla nada cambia de alto y no
   // hay salto de diseño (CLS 0,15 en el móvil cuando el servidor la pintaba sin hora, hermandad ni «Añadir al calendario»)
-  const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-  const itemCal = (e) => {
-    const d = new Date(e.f + 'T12:00:00Z'), city = e.c ? `<span class="oc-city" style="--c:${CAP[e.c] ? CAP[e.c].color : 'var(--primary)'}">${esc(CAP[e.c] ? CAP[e.c].nombre : e.c)}</span>` : '<span>Todas las capitales</span>';
+  const itemCal = ({ e, fin, dias }) => {
+    const city = e.c ? `<span class="oc-city" style="--c:${CAP[e.c] ? CAP[e.c].color : 'var(--primary)'}">${esc(CAP[e.c] ? CAP[e.c].nombre : e.c)}</span>` : '<span>Todas las capitales</span>';
     const title = e.u ? `<a href="${esc(e.u)}" target="_blank" rel="nofollow noopener noreferrer">${esc(e.n)}<span class="oc-sr"> (abre ${esc(e.m)})</span></a>` : esc(e.n);
-    return `<li class="oc-ev"${e.c && CAP[e.c] ? ` style="--c:${CAP[e.c].color}"` : ''}><time class="oc-ev-date" datetime="${e.f}"><span>${d.getUTCDate()}</span>${MES3[d.getUTCMonth()]}</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-${e.g}">${esc(TIPOS[e.t] || e.t)}</span>${city}${e.v ? '<span class="oc-ev-ok">Confirmado</span>' : ''}${e.hr ? `<span class="oc-ev-hora">${esc(e.hr)} h</span>` : ''}</p><p class="oc-ev-title">${title}</p>${e.hn ? `<p class="oc-ev-note">Hermandad: <a href="${esc(e.hu)}">${esc(e.hn)}</a></p>` : ''}${e.o ? `<p class="oc-ev-note">${esc(e.o)}</p>` : ''}<p class="oc-ev-note"><button class="oc-textbtn" type="button" data-ics="${EVD.indexOf(e)}">Añadir al calendario</button></p></div></li>`;
+    return `<li class="oc-ev"${e.c && CAP[e.c] ? ` style="--c:${CAP[e.c].color}"` : ''}>${sello(e.f, fin)}<div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-${e.g}">${esc(TIPOS[e.t] || e.t)}</span>${city}${e.v ? '<span class="oc-ev-ok">Confirmado</span>' : ''}${e.hr ? `<span class="oc-ev-hora">${esc(e.hr)} h</span>` : ''}</p><p class="oc-ev-title">${title}</p>${e.hn ? `<p class="oc-ev-note">Hermandad: <a href="${esc(e.hu)}">${esc(e.hn)}</a></p>` : ''}${e.o ? `<p class="oc-ev-note">${esc(e.o)}</p>` : ''}<p class="oc-ev-note"><button class="oc-textbtn" type="button" data-ics="${dias.map((x) => EVD.indexOf(x)).join(',')}">Añadir al calendario</button></p></div></li>`;
   };
-  const proximosH = EVD.filter((e) => e.f >= today).slice(0, 14).map(itemCal).join('');
+  const proximosH = agrupaDias(EVD.filter((e) => e.f >= today), ['f', 'n', 'c', 't', 'hr']).slice(0, 14).map(itemCal).join('');
   // el mes de hoy, también con el marcado de site.js (renderMonth): la rejilla vacía crecía al pintarla y empujaba la lista (CLS)
   const MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const mesY = +today.slice(0, 4), mesM = +today.slice(5, 7) - 1, mesTit = MESES_L[mesM].charAt(0).toUpperCase() + MESES_L[mesM].slice(1) + ' ' + mesY;
@@ -1961,7 +1974,7 @@ function pageCalendario() {
     return h;
   })();
   const porVenir = EV.filter((e) => e.fecha >= today);
-  const body = `<header class="nx-head vx-head cx-head" data-head-capital><div class="nx-head-in"><h1 class="oc-title nx-title">Calendario cofrade</h1><p class="nx-lead">La agenda de cultos, salidas y actos de las ocho capitales, y el orden de paso de cada jornada de la Semana Santa.</p><p class="nx-pulso"><span><b>${mil(porVenir.length)}</b> actos por venir</span><span><b>${mil(porVenir.filter((e) => e.verificado).length)}</b> confirmados</span><span><b>${D.capitales.length}</b> capitales</span></p></div></header>
+  const body = `<header class="nx-head vx-head cx-head" data-head-capital><div class="nx-head-in"><h1 class="oc-title nx-title">Calendario cofrade</h1><p class="nx-lead">La agenda de cultos, salidas y actos de las ocho capitales, y el orden de paso de cada jornada de la Semana Santa.</p><p class="nx-pulso"><span><b>${mil(porVenir.length)}</b> actos por venir</span>${porVenir.some((e) => e.verificado) ? `<span><b>${mil(porVenir.filter((e) => e.verificado).length)}</b> confirmados</span>` : ''}<span><b>${D.capitales.length}</b> capitales</span></p></div></header>
 <section class="cx-agenda" aria-labelledby="agenda-titulo" data-agenda data-hoy="${today}">
   <h2 class="oc-sr" id="agenda-titulo">Agenda cofrade</h2>
   <div class="cx-filtros">
@@ -1982,7 +1995,7 @@ function pageCalendario() {
       <p class="hy-nota">Las fechas litúrgicas se calculan a partir de la Pascua. Los eventos marcados como «Confirmado» están verificados en fuentes oficiales o prensa; el resto se detecta automáticamente en las noticias de cada mañana. Confirma siempre en la fuente enlazada.</p>
     </div>
   </div>
-  <div class="cx-suscribe"><h3>Llévatela a tu calendario</h3><p>Suscríbete y tu móvil se actualizará solo con los nuevos actos. En Google Calendar: «Otros calendarios» → «Desde URL» y pega el enlace. En iPhone o Mac: Ajustes → Calendario → Cuentas → Añadir calendario suscrito.</p><ul class="cx-ics"><li><a class="is-toda" href="${u('agenda.ics')}" download>Toda la agenda</a></li>${D.capitales.map((c) => `<li><a href="${u('agenda-' + c.slug + '.ics')}" download style="--c:${c.color}"><i></i>${esc(c.nombre)}</a></li>`).join('')}</ul></div>
+  <div class="cx-suscribe"><h3>Llévatela a tu calendario</h3><p>Suscríbete y tu móvil se actualizará solo con los nuevos actos. En Google Calendar: «Otros calendarios» → «Desde URL» y pega el enlace. En iPhone o Mac: Ajustes → Calendario → Cuentas → Añadir calendario suscrito.</p><ul class="cx-ics"><li><a class="is-toda" href="${u('agenda.ics')}" download>Toda la agenda</a></li>${D.capitales.filter((c) => porVenir.some((e) => e.ciudad === c.slug)).map((c) => `<li><a href="${u('agenda-' + c.slug + '.ics')}" download style="--c:${c.color}"><i></i>${esc(c.nombre)}</a></li>`).join('')}</ul></div>
   <script type="application/json" id="oc-eventos">${data}</script>
   <script type="application/json" id="oc-tipos">${JSON.stringify(TIPOS)}</script>
 </section>
@@ -2261,7 +2274,7 @@ function searchIndex() {
   const idx = [];
   // i: miniatura (foto del titular); c: capital, para el monograma de color si no hay foto
   for (const c of D.capitales) idx.push({ t: 'c', n: 'Semana Santa de ' + c.nombre, s: cifraCap(c), u: 'semana-santa/' + c.slug + '/', c: c.slug, k: norm(c.nombre + ' semana santa capital') });
-  for (const h of D.hermandades) idx.push({ t: 'h', n: h.nombre, s: CAP[h.ciudad].nombre + ', ' + h.dia, u: 'hermandad/' + h.slug + '/', i: h.imagen && h.imagen.local && !h.imagen.escudo ? u(localUrl(h.imagen, h.imagen.sizes[0])) : h.imagen && !h.imagen.escudo ? '' : medUrl(h), ...(h.imagen && h.imagen.local && h.imagen.foco ? { f: h.imagen.foco } : {}), ...(h.imagen && h.imagen.kind !== 'd' && dipCls(h.imagen) ? { w: 1 } : {}), c: h.ciudad, k: norm([h.nombre, ...(h.alias || []), h.nombre_oficial, h.sede, h.dia, CAP[h.ciudad].nombre, ...h.titulares.map((t) => t.nombre + ' ' + t.autor), ...(h.marchas || []).map((m) => m.titulo)].join(' ')) });
+  for (const h of D.hermandades) idx.push({ t: 'h', n: h.nombre, s: CAP[h.ciudad].nombre + ', ' + h.dia, a: h.titulares.map((t) => String(t.nombre).split(',')[0]).join(' · '), u: 'hermandad/' + h.slug + '/', i: h.imagen && h.imagen.local && !h.imagen.escudo ? u(localUrl(h.imagen, h.imagen.sizes[0])) : h.imagen && !h.imagen.escudo ? '' : medUrl(h), ...(h.imagen && h.imagen.local && h.imagen.foco ? { f: h.imagen.foco } : {}), ...(h.imagen && h.imagen.kind !== 'd' && dipCls(h.imagen) ? { w: 1 } : {}), c: h.ciudad, k: norm([h.nombre, ...(h.alias || []), h.nombre_oficial, h.sede, h.dia, CAP[h.ciudad].nombre, ...h.titulares.map((t) => t.nombre + ' ' + t.autor), ...(h.marchas || []).map((m) => m.titulo)].join(' ')) });
   for (const b of D.bandas) idx.push({ t: 'b', n: b.nombre, s: b.tipo + (b.localidad ? ', ' + b.localidad : ''), u: 'banda/' + b.slug + '/', k: norm(b.nombre + ' ' + b.localidad + ' ' + b.tipo) });
   for (const i of D.imagineros) idx.push({ t: 'i', n: i.nombre, s: plural(i.obras.length, 'obra', 'obras'), u: 'imaginero/' + i.slug + '/', k: norm(i.nombre + ' ' + i.escuela + ' ' + i.obras.map((o) => o.titular).join(' ')) });
   // Las marchas (más de 7.000) van en search-marchas.json, que el navegador pide solo al escribir 3 letras: el índice principal pesa poco.

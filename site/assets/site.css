@@ -228,7 +228,7 @@ strong, b { font-weight: 700; }
 .oc-credits li { margin: .5em 0; }
 
 /* ---------- botones y enlaces ---------- */
-.oc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 1px solid var(--primary); border-radius: var(--r); background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), transform var(--duration-instant) var(--ease-out); }
+.oc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 1px solid var(--primary); border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), transform var(--duration-instant) var(--ease-out); }
 .oc-btn:active { transform: scale(.97); }
 .oc-btn.is-quiet { background: var(--surface); color: var(--ink); border-color: var(--line-strong); font-weight: 600; }
 .oc-btn .oc-i { width: 18px; height: 18px; }
@@ -2461,3 +2461,6 @@ html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 @media (max-width: 959px) and (prefers-reduced-motion: reduce) {
   .oc-citysheet .oc-sheet-panel, .oc-citysheet.is-open .oc-sheet-panel { transform: none; transition: none; }
 }
+
+/* Portada: ocho actos en la página y seis a la vista; si uno ya pasó, site.js lo quita y sube el siguiente */
+.oc-agenda-home .oc-ev:nth-child(n+7) { display: none; }

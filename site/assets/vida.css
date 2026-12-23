@@ -62,7 +62,7 @@ a { text-underline-offset: .18em; }
 .nx-head { --c: var(--nx-c); position: relative; margin: 6px 0 40px; padding: clamp(30px, 5.2vw, 60px) clamp(22px, 4.4vw, 56px) clamp(34px, 4.8vw, 56px); border-radius: 24px 24px 6px 6px; box-shadow: 0 2px 6px rgb(20 6 30 / .18), 0 26px 50px -28px rgb(20 6 30 / .7); transition: --nx-c 320ms var(--e-salida); }
 .nx-head { --tc: color-mix(in oklab, var(--nx-c) 74%, #12061c); isolation: isolate; color: #fbf6ee; background: radial-gradient(120% 90% at 12% -10%, rgb(255 214 150 / .22), transparent 55%), linear-gradient(112deg, transparent 32%, rgb(255 255 255 / .05) 46%, transparent 62%), radial-gradient(140% 120% at 100% 120%, rgb(0 0 0 / .45), transparent 60%), var(--tc); }
 .nx-head::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--grano) 0 0 / 96px 96px; opacity: .55; pointer-events: none; }
-.nx-head-in::after { content: ""; position: absolute; z-index: -1; top: 50%; left: calc(100% + clamp(10px, 6vw, 120px)); width: clamp(280px, 32vw, 460px); aspect-ratio: 1; translate: 0 -50%; background: var(--roseta) center / contain no-repeat; pointer-events: none; }
+.nx-head-in::after { content: ""; position: absolute; z-index: -1; top: 50%; left: calc(100% + clamp(10px, 6vw, 120px)); width: min(32vw, 300px); aspect-ratio: 1; translate: 0 -50%; background: var(--roseta) center / contain no-repeat; pointer-events: none; }
 @media (max-width: 900px) { .nx-head-in { position: static; } .nx-head-in::after { top: -40px; left: auto; right: -70px; width: 230px; translate: none; opacity: .7; } .nx-head { overflow: hidden; overflow: clip; } }
 @keyframes nx-roseta { from { opacity: 0; transform: rotate(-12deg) scale(.96); } }
 @media (prefers-reduced-motion: no-preference) { .nx-head-in::after { animation: nx-roseta 520ms var(--e-salida) 60ms both; } }
@@ -277,7 +277,7 @@ a { text-underline-offset: .18em; }
 .vx-autor { font-weight: 700; color: var(--ink); }
 .vx-ded { margin: 6px 0 0; font-size: .9rem; color: var(--muted); line-height: 1.4; }
 .vx-ded b { color: var(--ink); font-weight: 600; }
-.vx-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 8px 0 0; }
+.vx-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 8px 0 0; font-size: .86rem; }
 .vx-play { display: inline-flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 9px 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--primary); font-size: .74rem; font-weight: 700; letter-spacing: .03em; }
 .vx-play::before { content: ""; width: 0; height: 0; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
 @media (max-width: 640px) { .vx-autores ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px; scrollbar-width: none; } .vx-autores ul::-webkit-scrollbar { display: none; } .vx-autores li { flex: 0 0 72%; scroll-snap-align: start; } }
@@ -552,7 +552,8 @@ html[data-city] .hy-caps { grid-template-columns: minmax(0, 1fr); }
 .cx-filtro { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .cx-etq { flex: none; width: 3.4em; font: 400 1.25rem/1 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--primary); }
 .cx-filtro .nx-chips { flex: 1 1 auto; }
-@media (min-width: 1100px) { .cx-filtro .nx-chips { flex-wrap: wrap; overflow: visible; } }
+.oc-ev-date.is-rango span { font-size: 1.45rem !important; letter-spacing: 0; white-space: nowrap; }
+@media (min-width: 1100px) { .cx-filtro .nx-chips, .nx-filtros .nx-chips { flex-wrap: wrap; overflow: visible; } }
 @media (max-width: 759px) { .cx-filtro { display: block; } .cx-etq { display: block; width: auto; margin-bottom: 6px; } .cx-filtro .nx-chips { margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter); scroll-padding: 0 var(--gutter); } }
 
 .cx-rejilla { display: grid; gap: 30px 44px; align-items: start; margin-bottom: 44px; }
