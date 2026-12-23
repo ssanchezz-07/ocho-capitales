@@ -1372,7 +1372,10 @@ function pageHerm(h) {
   const vecinos = D.hermandades.filter((x) => x.ciudad === h.ciudad && x.dia === h.dia).sort((a, b) => a.orden - b.orden);
   const idx = vecinos.findIndex((x) => x.slug === h.slug);
   const prev = vecinos[idx - 1]; const next = vecinos[idx + 1];
-  const webTxt = h.web ? h.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
+  // el dominio solo si cabe en una línea de su tarjeta: partido a mitad de palabra no se lee
+  const webLimpia = h.web ? h.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
+  const webRed = (webLimpia.match(/^(instagram|facebook|twitter|x)\.com\//) || [])[1];
+  const webTxt = webRed ? { instagram: 'Instagram', facebook: 'Facebook', twitter: 'X', x: 'X' }[webRed] : webLimpia.length > 17 ? 'Ir a su web' : webLimpia;
   const news = newsFor(c.slug, 3);
   // ---- Ficha con el lenguaje de Noticias (oc-diseno, 27-oct): repostero de terciopelo con la imagen protagonista,
   // datos en tarjetas, titulares y marchas como fichas. Estilos .fx-* en assets/vida.css.
@@ -1384,15 +1387,19 @@ function pageHerm(h) {
   const datos = [
     dato('is-salida', 'Salida', h.hora ? `<b class="fx-grande">${esc(fmtHora(h.hora))}</b><span><a href="${diaHref}">${esc(h.dia)}</a>${orden ? ' · ' + orden + ' del día' : ''} · horario de 2026</span>` : `<b class="fx-medio"><a href="${diaHref}">${esc(h.dia)}</a></b>${orden ? `<span>${orden} del día</span>` : ''}`),
     dato('is-sede', 'Sede', h.sede ? `<b class="fx-medio">${esc(h.sede)}</b><a class="oc-maplink" href="${mapLink(h.sede + ', ' + c.nombre)}" target="_blank" rel="noopener">${icon('pin')}Cómo llegar</a>` : ''),
-    dato('is-fundacion', 'Fundación', h.fundacion ? (String(h.fundacion).length <= 12 ? `<b class="fx-grande">${esc(h.fundacion)}</b>` : `<b class="fx-medio">${esc(h.fundacion)}</b>`) : ''),
-    dato('is-web', /^https?:\/\/(www\.)?(instagram|facebook|twitter|x)\.com\//.test(h.web || '') ? 'Perfil oficial' : 'Web oficial', h.web ? `<a class="oc-break fx-web" href="${esc(h.web)}" target="_blank" rel="noopener">${esc(webTxt)}${icon('out')}</a>` : ''),
+    dato('is-fundacion' + (h.web ? '' : ' is-sola'), 'Fundación', h.fundacion ? (String(h.fundacion).length <= 12 ? `<b class="fx-grande">${esc(h.fundacion)}</b>` : `<b class="fx-medio">${esc(h.fundacion)}</b>`) : ''),
+    dato('is-web' + (h.fundacion ? '' : ' is-sola'), /^https?:\/\/(www\.)?(instagram|facebook|twitter|x)\.com\//.test(h.web || '') ? 'Perfil oficial' : 'Web oficial', h.web ? `<a class="oc-break fx-web" href="${esc(h.web)}" target="_blank" rel="noopener">${esc(webTxt)}${icon('out')}</a>` : ''),
     dato('is-otras', 'Otras salidas', (h.salidas || []).map((x) => `${esc(x.dia)}${x.hora ? ', ' + esc(x.hora) + ' h' : ''}: ${esc(x.titulares)}${x.nota ? ` <span class="oc-muted">${esc(x.nota)}</span>` : ''}`).join('<br>')),
   ].join('');
   const iniTit = (t) => inicialesM(String(t).split(',')[0].replace(/^((Nuestr[oa]|Santísim[oa]|Sagrad[oa]|Mar[ií]a|Padre|Señora?|Madre|Divin[oa])\s+)+/i, '').replace(/^(de|del|la|las|los|el)\s+/i, ''));
+  // Foto de cada titular (la suya, no la de los dos juntos). Si lleva firma no se recorta: se queda el sello con las iniciales
+  const igualTit = (a, b) => { const n = (x) => slugify(String(x || '').split(',')[0]); return !!n(a) && n(a) === n(b); };
+  const fotoTit = (t) => { const d = h.diptico || {}; const x = [d.cristo, d.virgen].find((y) => y && !y.focoFicha && igualTit(y.titular, t.nombre)); return x ? imgTag(x, '', { sizes: '92px', widths: [160, 330] }) : ''; };
   const titCards = h.titulares.length ? `<ul class="fx-titulares">${h.titulares.map((t) => {
     const sl = imagSlug(t.imaginero);
     const autor = t.autor ? (sl && IMAG[sl] ? `<a href="${u('imaginero/' + sl + '/')}">${esc(t.autor)}</a>` : esc(t.autor)) : '<span class="oc-muted">Autor sin documentar</span>';
-    return `<li><span class="vx-sello" aria-hidden="true"><span>${esc(iniTit(t.nombre))}</span></span><div><h3>${esc(t.nombre)}</h3><p>${autor}</p></div></li>`;
+    const foto = fotoTit(t);
+    return `<li${foto ? ' class="con-foto"' : ''}>${foto ? `<span class="fx-tit-foto">${foto}</span>` : `<span class="vx-sello" aria-hidden="true"><span>${esc(iniTit(t.nombre))}</span></span>`}<div><h3>${esc(t.nombre)}</h3><p>${autor}</p></div></li>`;
   }).join('')}</ul>` : '';
   // Ficha ligera (Pablo, 3-nov: «ver unas cuantas y si quiero ver más me lleve a ese sitio»): aquí, 5 marchas y unas 3 bandas;
   // todas, en hermandad/<slug>/musica/, que solo existe cuando algo no cabe. Primero las marchas que toca su propia banda,
@@ -1737,7 +1744,10 @@ function notaDedicatoriaPartes(m) {
   return ['Dedicatoria sin verificar:', ` solo la recoge ${DEBIL(m)}; no se ha podido confirmar en una fuente fiable.`];
 }
 function notaDedicatoria(m) { const n = notaDedicatoriaPartes(m); return !n ? '' : (n[0] ? `<strong>${esc(n[0])}</strong>` : '') + esc(n[1]); }
-const textoGrabacion = (m) => { const f = (m.fuentes || {}).video || []; const rev = f.includes('rev') && m.revision && m.revision.at(-1).fuente; return f.includes('mdp') ? 'Grabación del canal «Marchas de Procesión»' : f.includes('fgr') ? 'Grabación enlazada en la ficha de la Federación' : rev && /^canal /.test(rev) ? 'Grabación del ' + rev : 'Grabación en YouTube'; };
+// toLocaleString('es-ES') no pone el punto en las cifras de cuatro dígitos
+const miles = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+// de qué canal sale cada grabación queda en su apartado de fuentes, no en la ficha (regla de Pablo, 9-dic-2026)
+const textoGrabacion = () => 'Grabación en YouTube';
 function pageMarcha(m) {
   const h = m.h; const c = h ? CAP[h.ciudad] : null; const sinVer = h && m.est === 'sin-verificar';
   const fuentesM = fuentesMarcha(m);
@@ -1793,7 +1803,7 @@ function pageDirMarchas() {
   // Por capital: cuántas marchas tiene cada una y una con grabación como muestra (la primera, por orden alfabético, de las mejor documentadas)
   const porCap = D.capitales.map((c) => { const ms = MARCHAS.filter((m) => ciudadMarcha(m) === c.slug); const ej = [...ms].sort((x, y) => (!!y.video - !!x.video) || ((y.est === 'contrastada') - (x.est === 'contrastada')) || x.titulo.localeCompare(y.titulo, 'es'))[0]; return { c, n: ms.length, ej }; }).filter((x) => x.n);
   const topAut = [...AUTORES.values()].sort((x, y) => y.marchas.length - x.marchas.length || x.nombre.localeCompare(y.nombre, 'es')).slice(0, 12);
-  const body = `<header class="nx-head vx-head"><div class="nx-head-in"><h1 class="oc-title nx-title">Marchas</h1><p class="nx-lead">${MARCHAS.length} marchas procesionales (bases de datos de Marchas de Procesión, Patrimonio Musical, Cofradías y Hermandades y la Biblioteca Nacional, la Federación de Granada, Wikipedia y webs de hermandades y bandas), con compositor, formación, año y a quién van dedicadas cuando una fuente lo dice. Cada ficha enlaza sus fuentes.</p><p class="nx-pulso"><span><b>${MARCHAS.length}</b> marchas</span><span><b>${AUTORES.size}</b> compositores</span><span><b>${conVideo}</b> con grabación</span><span><b>${conHerm}</b> dedicadas a hermandades del portal</span></p></div></header>
+  const body = `<header class="nx-head vx-head"><div class="nx-head-in"><h1 class="oc-title nx-title">Marchas</h1><p class="nx-lead">Las marchas que suenan detrás de los pasos: quién las compuso, en qué año, para qué formación y a quién van dedicadas.</p><p class="nx-pulso"><span><b>${miles(MARCHAS.length)}</b> marchas</span><span><b>${miles(AUTORES.size)}</b> compositores</span><span><b>${miles(conVideo)}</b> con grabación</span><span><b>${miles(conHerm)}</b> dedicadas a hermandades del portal</span></p></div></header>
 ${porCap.length ? `<section class="nx-caps" aria-labelledby="vx-caps-t"><h2 class="nx-h" id="vx-caps-t">Por capital</h2><ul>${porCap.map(({ c, n, ej }) => `<li class="nx-cap vida-entra" style="--c:${c.color}"><button type="button" class="nx-cap-nombre" data-filtro-ciudad="${c.slug}" aria-label="Ver las ${n} marchas de ${esc(c.nombre)}"><span>${esc(c.nombre)}</span><b>${n}</b></button>${ej ? `<h3 class="nx-cap-tit"><a class="nx-a" href="${u('marcha/' + ej.slug + '/')}">${esc(ej.titulo)}</a></h3><p class="nx-meta"><span class="nx-src">${esc(ej.autor || '')}</span>${ej.video ? '<span class="vx-play">Grabación</span>' : ''}</p>` : ''}</li>`).join('')}</ul></section>` : ''}
 ${topAut.length ? `<section class="vx-autores" aria-labelledby="vx-aut-t"><h2 class="nx-h" id="vx-aut-t">Compositores con más marchas</h2><ul>${topAut.map((a) => `<li><a href="${u('compositor/' + a.slug + '/')}"><span class="vx-sello" aria-hidden="true"><span>${esc(inicialesM(a.nombre))}</span></span><span class="vx-aut-n">${esc(a.nombre)}</span><b>${a.marchas.length}</b></a></li>`).join('')}</ul></section>` : ''}
 <h2 class="nx-h vx-todas">Todas las marchas</h2>${dirFilters(false, tipos, MARCHAS.length, false, 'Título, compositor, hermandad…')}<h2 class="oc-sr">Resultados</h2><ul class="oc-entries vx-grid" data-dir data-resto="marchas/resto.json" data-extra="${Math.max(0, items.length - PRIMERAS)}">${items.slice(0, PRIMERAS).join('')}</ul>${dirMore}${dirEmpty}`;

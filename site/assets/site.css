@@ -676,6 +676,9 @@ body { font-size: 1.0625rem; line-height: 1.55; letter-spacing: -.003em; }
 @media (hover: hover) and (pointer: fine) { .oc-plate:hover img { transform: scale(1.05); } .oc-plate:hover { transform: translateY(-2px); } }
 @media (max-width: 1000px) { .oc-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); } .oc-plate { min-height: 260px; } }
 .oc-plates.is-big .oc-plate { min-height: 400px; }
+/* con lema y cifras encima: velo más denso abajo y, en el móvil, una por fila (a dos columnas el texto no se leía sobre la foto) */
+.oc-plates.is-big .oc-plate::after { background: linear-gradient(180deg, rgb(8 3 14 / .5), transparent 26%, rgb(8 3 14 / .35) 42%, rgb(8 3 14 / .88) 78%); }
+@media (max-width: 640px) { .oc-plates.is-big { grid-template-columns: minmax(0, 1fr); } .oc-plates.is-big .oc-plate { min-height: 290px; } }
 
 /* ---------- portada: agenda y noticias en dos columnas ---------- */
 .oc-cols { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(40px, 6vw, 76px); }

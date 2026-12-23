@@ -368,7 +368,7 @@ a { text-underline-offset: .18em; }
 .fx-dato.is-salida .fx-grande { color: var(--oro-claro); }
 .fx-dato.is-salida dd > span { color: rgb(251 246 238 / .82); }
 .fx-dato.is-otras { grid-column: 1 / -1; }
-@media (max-width: 559px) { .fx-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .fx-dato { padding: 14px 15px 15px; } .fx-dato.is-salida, .fx-dato.is-sede { grid-column: 1 / -1; } .fx-dato.is-web .fx-web { font-size: .92rem; } }
+@media (max-width: 559px) { .fx-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .fx-dato { padding: 14px 15px 15px; } .fx-dato.is-salida, .fx-dato.is-sede { grid-column: 1 / -1; } .fx-dato.is-web .fx-web { font-size: .92rem; } .fx-dato.is-sola { grid-column: 1 / -1; } }
 
 /* Secciones: título en Karantina con galón (como Noticias); sin el filete antiguo */
 .fx .fx-sec { margin-top: clamp(40px, 5vw, 64px); }
@@ -379,6 +379,10 @@ a { text-underline-offset: .18em; }
 .fx-titulares h3 { margin: 0 0 4px; font: 600 1.04rem/1.3 var(--sans); color: var(--ink); text-wrap: pretty; overflow-wrap: anywhere; }
 .fx-titulares p { margin: 0; font-size: .92rem; color: var(--muted); }
 .fx-titulares p a { font-weight: 600; color: var(--primary); }
+.fx-titulares li.con-foto { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 0 16px 0 0; overflow: hidden; }
+.fx-tit-foto { position: relative; align-self: stretch; min-height: 116px; background: #1b0a28; }
+.fx-tit-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.con-foto > div { padding: 14px 0; }
 /* Música: cada paso, una tarjeta */
 .fx-musica .oc-acomp { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .fx-musica .oc-acomp > div { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--surface); box-shadow: 0 1px 2px rgb(20 6 30 / .05), 0 10px 22px -20px rgb(20 6 30 / .4); }
