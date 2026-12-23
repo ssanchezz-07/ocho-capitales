@@ -146,12 +146,14 @@
   // Al tocar «Fechas y qué traerá cada capital» la escena llena la pantalla y la cámara cae desde la órbita, se ladea, vuela a ras de las
   // llamas y llega ante un nazareno, que lleva una de ellas. No hay fundidos: él está en el mar de velas desde que se ve. La cámara no se
   // para: la otra página empieza con ese mismo cuadro y sigue acercándose hasta CERCA (portada.css, oc-acerca). Al volver atrás, sube desde ahí.
-  var enlace = portada && $('.oc-vela-btn'), bajando = 0, tb = 0, sb = 0, pide2 = 0, caliente = false, espera = 0, llegada = null, naz = null, D = null, CERCA = 1.07, TOPE = 1.02, RITMO = 2.55, SALTA = 3150, prisa = 1, turno = 0, salta = null; // prisa: la primera vez, algo menos de 3 s; las siguientes de la visita, menos de 2
+  var enlace = portada && $('.oc-vela-btn'), bajando = 0, tb = 0, sb = 0, pide2 = 0, pide3 = 0, caliente = false, espera = 0, llegada = null, naz = null, D = null, CERCA = 1.07, TOPE = 1.02, RITMO = 2.55, SALTA = 3150, prisa = 1, turno = 0, salta = null; // prisa: la primera vez, algo menos de 3 s; las siguientes de la visita, menos de 2
   // la bajada no llega a pararse nunca; la subida sí tiene final
   var cae = function (t, fin) { var u = t * RITMO / 1000; return TOPE * (1 - (1 + u + u * u / 2) * Math.exp(-u) * (fin ? 1 - ss(1500, 2950, t) : 1)); };
+  // Chrome y Edge abren ya la otra página, sin enseñarla: al llegar la cámara no hay que esperar a que se pinte. Los demás, como siempre
+  function previa(si) { clearTimeout(pide3); if (!enlace) return; if (si) pide3 = setTimeout(function () { if (visible && !bajando) enlace.setAttribute('data-previa', ''); }, 600); else enlace.removeAttribute('data-previa'); }
   function recoge() { [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); sec.classList.remove('is-lista'); }
   function suelta() { // fuera de la vista, se suelta su memoria; un lienzo que ha perdido su contexto no sirve más
-    clearTimeout(pide2); pide2 = 0; caliente = false; if (!mar) return; if (mar.suelta) mar.suelta(); mar = null;
+    clearTimeout(pide2); pide2 = 0; caliente = false; previa(false); if (!mar) return; if (mar.suelta) mar.suelta(); mar = null;
     var n = aire.cloneNode(false); aire.replaceWith(n); aire = n; recoge();
   }
   // el lienzo, a pantalla completa. F: dónde está ahora la foto de la portada; D: dónde estará la de la otra página (portada.css, .oc-vela-foto)
@@ -182,7 +184,7 @@
       if (!paso) { midePantalla(); trae(); }
       var ms = mar.mide(function () { vuelo([1, .3, .6, .8, .7, 0][paso], 3); }); // de uno en uno: ninguna tarea larga
       if (paso === 4 && ms > 11 && brio > .5) { brio = Math.max(.5, brio * Math.sqrt(11 / ms)); midePantalla(); }
-      if (paso < 5) pide2 = setTimeout(calienta, 60, paso + 1); else caliente = true;
+      if (paso < 5) pide2 = setTimeout(calienta, 60, paso + 1); else { caliente = true; previa(true); }
     } catch (e) { recoge(); }
   }
   function trae() { if (!naz) naz = carga(dato('nazareno')); return llegada || (llegada = carga(dato(vertical ? 'abajo-m' : 'abajo'))); }
@@ -196,7 +198,7 @@
     if (bajando < 0 && s <= 0) { vuelve(); return; }
     raf = requestAnimationFrame(cuadro);
   }
-  function vuelve() { bajando = 0; clearTimeout(espera); cancelAnimationFrame(raf); raf = 0; sec.classList.remove('is-baja', 'is-cae', 'is-llena'); raiz.classList.remove('oc-vuela', 'oc-quieta'); }
+  function vuelve() { bajando = 0; clearTimeout(espera); cancelAnimationFrame(raf); raf = 0; sec.classList.remove('is-baja', 'is-cae', 'is-llena'); raiz.classList.remove('oc-vuela', 'oc-quieta'); previa(false); if (caliente) previa(true); }
   function recorta() { // de lo que se ve de la escena, entre las dos barras, a toda la pantalla
     var q = aire.getBoundingClientRect(), e = esc.getBoundingClientRect(), cab = document.querySelector('.oc-header'), pie = document.querySelector('.oc-tabbar'), c = cab ? cab.getBoundingClientRect().bottom : 0, p = pie && pie.offsetHeight ? pie.getBoundingClientRect().top : q.bottom, n = function (v) { return v.toFixed(1) + 'px'; };
     esc.style.setProperty('--corte', 'inset(' + n(Math.max(0, c - e.top)) + ' 0px ' + n(Math.max(0, e.bottom - p)) + ' 0px)');
@@ -209,7 +211,8 @@
     var pasa = function (ya) { if (ido || bajando <= 0 || yo !== turno) return; ido = true; try { if (ya !== true && sec.classList.contains('is-baja')) sessionStorage.setItem('oc-llega', Date.now() + '|' + Math.max(1, mar.zum(CUAL, sb)).toFixed(4)); } catch (e) {} location.href = ir; espera = setTimeout(vuelve, 12000); }; // si no llega a irse (la conexión se corta o se detiene), la portada vuelve
     salta = function () { if (performance.now() - t0 > 350) pasa(true); }; // un toque doble no cuenta
     // la página y su primera imagen, pedidas ya: al llegar abajo están
-    var im = trae(), p1 = fetch(ir).then(function (r) { return r.text(); }), p2 = new Promise(function (r) { if (im.complete) r(); else im.onload = im.onerror = r; });
+    // y los nazarenos: si faltan, se les espera, hasta el mismo límite
+    var im = trae(), p1 = fetch(ir).then(function (r) { return r.text(); }), p2 = Promise.all((aire3d ? [im, naz] : [im]).map(function (i) { return new Promise(function (r) { if (i.complete) r(); else i.onload = i.onerror = r; }); }));
     if (aire3d) { try { midePantalla(); vuelo(0, t0 / 1000); recorta(); } catch (e) { aire3d = false; } }
     sec.classList.add(aire3d ? 'is-baja' : 'is-cae'); raiz.classList.add('oc-quieta');
     if (aire3d) {
@@ -234,7 +237,8 @@
     addEventListener('pageshow', function (e) { if (!e.persisted || !bajando) return; if (!sec.classList.contains('is-baja') || !mar || mar.falla) { vuelve(); return; } bajando = -1; tb = ultimo = 0; sb = TOPE; cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro); });
   }
   // recién llegados desde la portada: los textos y las barras entran una vez, y ya
-  if (!portada && raiz.classList.contains('oc-llega')) setTimeout(function () { raiz.classList.remove('oc-llega'); }, 2600);
+  var llego = function () { if (raiz.classList.contains('oc-llega')) setTimeout(function () { raiz.classList.remove('oc-llega'); }, 2600); };
+  if (!portada) { if (document.prerendering) document.addEventListener('prerenderingchange', llego, { once: true }); else llego(); }
 
   function enciende(ev) {
     if (encendida) return; encendida = true; pide(); despega();

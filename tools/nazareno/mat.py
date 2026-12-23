@@ -25,8 +25,8 @@ def tex(name,t,esc,color=None,rough=None,nor=1,sheen=0,sheen_tint=(1,1,1),disp=0
     b.inputs['Sheen Weight'].default_value=sheen; b.inputs['Sheen Tint'].default_value=(*sheen_tint,1); return m,nt,b
 def todos():
     M={}
-    M['tunica'],nt,b=tex('tunica','rough_linen',2.6,(.78,.74,.66),.85,.5,.25,disp=.0012)
-    b.inputs['Subsurface Weight'].default_value=.12; b.inputs['Subsurface Radius'].default_value=(.02,.014,.01)
+    M['tunica'],nt,b=tex('tunica','rough_linen',2.6,(.050,.027,.105),.85,.5,.3,(.45,.38,.80),disp=.0012)
+    pass
     m,nt,b=tex('antifaz','velour_velvet',3.2,(.042,.012,.10),.66,.5,.4,(.5,.38,.85),disp=.0012); M['antifaz']=m
     at=nodo(nt,'ShaderNodeAttribute',attribute_name='po'); sp=nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(at.outputs['Vector'],sp.inputs[0])
     def ma(op,a,b=None):
@@ -38,9 +38,9 @@ def todos():
         return n.outputs[0]
     # ojos: dos óvalos algo apuntados, con su dobladillo
     x=ma('SUBTRACT',ma('ABSOLUTE',sp.outputs[0]),.0345); z=ma('ADD',ma('SUBTRACT',sp.outputs[2],1.672),ma('MULTIPLY',x,.10))
-    d=ma('SQRT',ma('ADD',ma('POWER',ma('ABSOLUTE',ma('DIVIDE',x,.0165)),2.0),ma('POWER',ma('ABSOLUTE',ma('DIVIDE',z,.0090)),1.7))); d=ma('ADD',d,ma('MULTIPLY',ma('GREATER_THAN',sp.outputs[1],0),9))
+    d=ma('SQRT',ma('ADD',ma('POWER',ma('ABSOLUTE',ma('DIVIDE',x,.0150)),2.0),ma('POWER',ma('ABSOLUTE',ma('DIVIDE',z,.0080)),1.7))); d=ma('ADD',d,ma('MULTIPLY',ma('GREATER_THAN',sp.outputs[1],0),9))
     nt.links.new(ma('GREATER_THAN',d,1.0),b.inputs['Alpha'])
-    M['guante'],nt,b=tex('guante','rough_linen',6,(.82,.79,.74),.8,.3,.3,disp=.0006); b.inputs['Subsurface Weight'].default_value=.1
+    M['guante'],nt,b=tex('guante','rough_linen',6,(.006,.005,.011),.6,.3,.12,(.45,.40,.8),disp=.0006)
     m,nt,b=base('cera',(.86,.74,.52),.38,Subsurface_Weight=1.0,Subsurface_Scale=.028); b.inputs['Subsurface Radius'].default_value=(1.0,.55,.25); M['cirio']=m
     M['cingulo'],nt,b=base('cingulo',(.50,.36,.13),.6)
     M['piel'],nt,b=base('piel',(.05,.03,.025),.6)

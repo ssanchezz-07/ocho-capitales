@@ -254,6 +254,8 @@
   /* la cabecera y las migas bajan juntas, como una hoja, sobre la misma noche del vuelo; y la barra de abajo sube sobre las velas */
   .oc-llega .oc-crumbs { position: relative; z-index: 8; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
   .oc-llega .oc-vela[data-vela="proxima"] .oc-vela-escena { box-shadow: 0 -96px #04020b; }
+  /* el vuelo no lleva el velo de los textos: entra con ellos */
+  .oc-llega .oc-vela .oc-vela-velo { animation: oc-vuelo-velo 1.1s ease-in-out .15s both; }
   @media (max-width: 959px) { .oc-llega .oc-vela[data-vela="proxima"] .oc-vela-escena { box-shadow: 0 -96px #04020b, 0 60px #140b07; } }
   .oc-llega::view-transition-new(oc-tabbar) { animation: oc-vuelo-sube .6s cubic-bezier(.2, .8, .2, 1) both; }
   .oc-llega .oc-vela :is(.oc-vela-frase, .oc-vela-cab > *) { animation: oc-vuelo-texto .9s cubic-bezier(.2, .8, .2, 1) .3s both; }
@@ -263,6 +265,7 @@
 }
 @keyframes oc-vuelo-queda { from, to { opacity: 1; } }
 @keyframes oc-vuelo-funde { from { opacity: 0; } }
+@keyframes oc-vuelo-velo { from { opacity: 0; } }
 @keyframes oc-vuelo-hoja { from { transform: translateY(calc(-50px - var(--header-h))); } }
 @keyframes oc-vuelo-sube { from { transform: translateY(100%); } }
 @keyframes oc-vuelo-texto { from { opacity: 0; transform: translateY(22px); } }

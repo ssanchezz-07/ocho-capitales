@@ -309,7 +309,7 @@ const HUELLA_CIUDADES = (() => { const d = path.join(DIR, 'assets', 'ciudad3d'),
 const ESPECULA = `<script type="speculationrules">${JSON.stringify({ prefetch: [
   { where: { and: [{ selector_matches: '.oc-tabbar a' }, { href_matches: u('*') }] }, eagerness: 'eager' },
   { where: { and: [{ href_matches: u('*') }, { not: { href_matches: [u('*.json'), u('*.xml'), u('data/*'), u('assets/*')] } }, { not: { selector_matches: '[target], [download], [rel~="nofollow"]' } }] }, eagerness: 'moderate' },
-] })}</script>`;
+], prerender: [{ where: { selector_matches: '.oc-vela-btn[data-previa]' }, eagerness: 'immediate' }] })}</script>`; // la única que se abre entera de antemano: la del vuelo de la portada, cuando vela.js marca su botón, para que el cambio de página no corte el movimiento
 // Escenas inmersivas (portada, capitales y fichas de hermandad): las colgaduras de tela en WebGL y sus estilos
 // La textura del terciopelo es lo último que se pinta de la cabecera de una ficha y solo se descubre al leer vida.css: se pide ya (0,4 s menos)
 const GRANO = `<link rel="preload" as="image" href="${u('assets/img/grano.png')}">`;

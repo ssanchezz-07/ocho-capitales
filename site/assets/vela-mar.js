@@ -10,9 +10,11 @@
   };
   // ABAJO: dónde acaba el descenso: ante el nazareno (km a su cirio y sitio de su llama en la vista final, en tanto por uno)
   var ABAJO = { m: [30, .64, .72], pc: [37, .70, .76] };
-  // Los nazarenos: el primero lleva la vela de la que se partió; detrás, su fila y la de enfrente. En km desde él: a la derecha y hacia el fondo; tamaño y si va
-  // mirando al otro lado. KM: lo que mide aquí un metro suyo (su cirio es tan grueso como los del mar). NAZ: su imagen (tools/nazareno.py): ancho y alto en metros, y dónde está la boca del cirio
-  var KM = 22, NAZ = { w: .94, h: 1.88, x: .4424, y: .6096 }, FILAS = [[0, 0, 1, 1], [11, 34, .97, 1], [14, 70, 1.02, 1], [17, 108, .98, 1], [20, 150, 1, 1], [-26, 24, 1, -1], [-25, 60, .98, -1], [-23, 97, 1.03, -1], [-21, 136, 1, -1]];
+  // Los nazarenos: el primero lleva la vela de la que se partió; detrás, su fila y la de enfrente. En km desde él: a la derecha y hacia el fondo; tamaño, si va
+  // mirando al otro lado y cuál es de las tres figuras de la lámina (tools/nazareno/). KM: lo que mide aquí un metro suyo (su cirio es tan grueso como los del mar). NAZ: ancho y alto de cada figura en metros,
+  // y de cada una, dónde está la boca del cirio y qué trozo de la lámina ocupa (x, y, ancho, alto)
+  var KM = 22, NAZ = { w: .94, h: 1.88, de: [[.4424, .6096, 0, 0, .6667, 1], [.3291, .6093, .6667, 0, .3333, .5], [.5198, .6097, .6667, .5, .3333, .5]] },
+    FILAS = [[0, 0, 1, 1, 0], [11, 34, .97, 1, 2], [14, 70, 1.03, 1, 1], [17, 108, .96, 1, 0], [20, 150, 1.01, 1, 2], [-26, 24, 1, -1, 1], [-25, 60, .96, -1, 2], [-23, 97, 1.04, -1, 0], [-21, 136, .99, -1, 1]];
   // GIRO: lo que gira la cámara alrededor de la vela mientras sube (radianes); acaba en cero, de L0 a L1 (logaritmo de los km a la vela)
   var GIRO = { m: 1.05, pc: 1.05 }, L0 = Math.log(9), L1 = Math.log(420), PASOS = 9, giro = function (l) { var x = Math.min(1, Math.max(0, (Math.log(l) - L0) / (L1 - L0))); return 1 - x * x * (3 - 2 * x); };
   var CAB = '#version 300 es\nprecision highp float;uniform vec3 O,F,U,D;uniform vec4 v,w;uniform float k,s;const float R=6371.;' +
@@ -58,8 +60,8 @@
   var CHARCO_F = '#version 300 es\nprecision highp float;in vec2 u;in float a;out vec4 o;void main(){float r=dot(u,u);if(r>1.)discard;o=vec4(vec3(.95,.44,.15)*a*exp(-r*3.5)*(1.-r),0.);}';
 
   // cada nazareno es una lámina que mira a la cámara, en su sitio del mar: las velas de delante lo tapan y él tapa a las de detrás. Hacia abajo se pierde en la oscuridad
-  var NAZ_V = CAB + 'uniform vec4 q,j;uniform vec2 b;in vec2 p;out vec2 u,f;out float z,n;void main(){vec3 P=pie(b*20.),N=normalize(P+vec3(0.,0.,R));vec2 e=vec2(p.x*.5+.5,.5-p.y*.5);vec2 m=vec2((e.x-q.z)*q.x*j.y,(q.w-e.y)*q.y)*j.x;vec2 l=normalize(vec2(O.y-P.y,P.x-O.x))*-1.;P+=N*(' + ALTO * A + '+m.y);P.xy+=l*m.x;z=dot(P-O,F);n=late(j.z,j.w);gl_Position=pon(P);u=e;vec2 g=m/' + (A * 1.6) + ';f=vec2(.5+(g.x+n*.05*(g.y+.03))*430./240.,(500.-(g.y+.03)*430.)/560.);}';
-  var NAZ_F = '#version 300 es\nprecision highp float;uniform sampler2D m,m2;uniform float a;uniform vec4 q;in vec2 u,f;in float z,n;out vec4 o;void main(){vec4 c=texture(m,u);float d=length((u-q.zw)*q.xy),y=(u.y-q.w)*q.y;c.rgb*=(1.+.10*n*exp(-d*3.))*mix(vec3(1.),vec3(.16,.11,.09),smoothstep(.12,.42,y));c*=1.-smoothstep(.36,.475,y);vec4 l=texture(m2,f);if(f.x<0.||f.x>1.||f.y<0.||f.y>1.)l=vec4(0.);o=vec4(l.rgb*1.12,l.a*.9)+c*(1.-l.a);o.rgb+=vec3(1.,.52,.2)*(exp(-d*d*220.)*.34+exp(-d*9.)*.10)*(1.+.12*n)*(1.-.4*o.a);if(o.a<.25)discard;o*=a;}';
+  var NAZ_V = CAB + 'uniform vec4 q,j,t;uniform vec2 b;in vec2 p;out vec2 u,f,h;out float z,n;void main(){vec3 P=pie(b*20.),N=normalize(P+vec3(0.,0.,R));vec2 e=vec2(p.x*.5+.5,.5-p.y*.5);vec2 m=vec2((e.x-q.z)*q.x*j.y,(q.w-e.y)*q.y)*j.x;vec2 l=normalize(vec2(O.y-P.y,P.x-O.x))*-1.;P+=N*(' + ALTO * A + '+m.y);P.xy+=l*m.x;z=dot(P-O,F);n=late(j.z,j.w);gl_Position=pon(P);u=e;h=t.xy+e*t.zw;vec2 g=m/' + (A * 1.6) + ';f=vec2(.5+(g.x+n*.05*(g.y+.03))*430./240.,(500.-(g.y+.03)*430.)/560.);}';
+  var NAZ_F = '#version 300 es\nprecision highp float;uniform sampler2D m,m2;uniform float a;uniform vec4 q;in vec2 u,f,h;in float z,n;out vec4 o;void main(){vec4 c=texture(m,h);float d=length((u-q.zw)*q.xy),y=(u.y-q.w)*q.y;c.rgb*=(1.+.10*n*exp(-d*3.))*mix(vec3(1.),vec3(.16,.11,.09),smoothstep(.12,.42,y));c*=1.-smoothstep(.36,.475,y);vec4 l=texture(m2,f);if(f.x<0.||f.x>1.||f.y<0.||f.y>1.)l=vec4(0.);o=vec4(l.rgb*1.12,l.a*.9)+c*(1.-l.a);o.rgb+=vec3(1.,.52,.2)*(exp(-d*d*220.)*.34+exp(-d*9.)*.10)*(1.+.12*n)*(1.-.4*o.a);if(o.a<.25)discard;o*=a;}';
 
   // ims: { cirio, llama, m, pc } ya pedidas; bin: dónde va cada vela
   window.ocMar = function (lienzo, ims, bin) {
@@ -122,8 +124,8 @@
     S.naz = function (im) { if (im && !texs[4]) texs[4] = textura(im, true); return !!texs[4]; };
     function nazarenos(usa, v, naz, vao) {
       var a = usa(4), c = CAM[v], h = Math.atan2(c.O[1], c.O[0]) + GIRO[v] * giro(ABAJO[v][0]), ch = Math.cos(h), sh = Math.sin(h);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texs[4]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texs[2]); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U(a, 'm2'), 1); gl.uniform1f(U(a, 'a'), naz); gl.uniform4f(U(a, 'q'), NAZ.w, NAZ.h, NAZ.x, NAZ.y); gl.bindVertexArray(vao);
-      FILAS.map(function (n, i) { return [n, i]; }).sort(function (x, y) { return y[0][1] - x[0][1]; }).forEach(function (x) { var n = x[0]; gl.uniform2f(U(a, 'b'), -ch * n[1] - sh * n[0], -sh * n[1] + ch * n[0]); gl.uniform4f(U(a, 'j'), KM * n[2], n[3], x[1] * .37 % 1, x[1] * .61 % 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); });
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texs[4]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texs[2]); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U(a, 'm2'), 1); gl.uniform1f(U(a, 'a'), naz); gl.bindVertexArray(vao);
+      FILAS.map(function (n, i) { return [n, i]; }).sort(function (x, y) { return y[0][1] - x[0][1]; }).forEach(function (x) { var n = x[0], d = NAZ.de[n[4]]; gl.uniform4f(U(a, 'q'), NAZ.w, NAZ.h, d[0], d[1]); gl.uniform4f(U(a, 't'), d[2], d[3], d[4], d[5]); gl.uniform2f(U(a, 'b'), -ch * n[1] - sh * n[0], -sh * n[1] + ch * n[0]); gl.uniform4f(U(a, 'j'), KM * n[2], n[3], x[1] * .37 % 1, x[1] * .61 % 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); });
     }
     S.pinta = function (v, q, r, dpr, seg) {
       var W = lienzo.width, H = lienzo.height, c = CAM[v], f = r.h / 2 / c.T, fin = Math.atan2(c.O[1], c.O[0]), gi = giro(q.lejos), rum = fin + GIRO[v] * gi, vao = vaos[Math.round(gi * (PASOS - 1))], ca = Math.cos(q.alza), al = ALTO * A, O = [Math.cos(rum) * ca * q.lejos, Math.sin(rum) * ca * q.lejos, al + Math.sin(q.alza) * q.lejos];

@@ -2,7 +2,7 @@ import bpy,sys,os,math
 from mathutils import Vector as V, Matrix as Mx
 sys.path.insert(0,os.getcwd()); import mat
 out,px,mu,giro,var=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),sys.argv[5]
-bpy.ops.wm.open_mainfile(filepath='figura.blend'); D=bpy.data; sc=bpy.context.scene; M=mat.todos(); MM=dict(mano1='guante',mano2='guante')
+bpy.ops.wm.open_mainfile(filepath='figura'+var+'.blend'); D=bpy.data; sc=bpy.context.scene; M=mat.todos(); MM=dict(mano1='guante',mano2='guante')
 T=Mx.Rotation(giro,4,'Z')@Mx.Diagonal((-1,1,1,1))
 P=['tunica','antifaz','mano1','mano2','cirio','cingulo']
 for n in P: o=D.objects[n]; o.data.materials.clear(); o.data.materials.append(M[MM.get(n,n)]); o.matrix_world=T

@@ -1,13 +1,14 @@
-import bpy,bmesh,math,random
+import bpy,bmesh,math,random,sys
 from mathutils import Vector as V
-random.seed(4)
+SEM=int(sys.argv[1]) if len(sys.argv)>1 else 4   # cada semilla, un nazareno con otros pliegues
+random.seed(SEM); FA=1.3 if SEM==4 else random.random()*6.28
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene; D=bpy.data
 def ob(n,me): o=D.objects.new(n,me); sc.collection.objects.link(o); return o
 def act(o):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
-def cap(bm,a,b,r0,r1,n=14,sx=1,sy=1):
-    a,b=V(a),V(b); L=(b-a).length; k=max(2,int(L/.02))
+def cap(bm,a,b,r0,r1,n=14,sx=1,sy=1,paso=.02):
+    a,b=V(a),V(b); L=(b-a).length; k=max(2,int(L/paso))
     for i in range(k+1):
         t=i/k; r=r0+(r1-r0)*t; c=a.lerp(b,t)
         m=bmesh.ops.create_icosphere(bm,subdivisions=2,radius=r)
@@ -86,7 +87,7 @@ for i in range(1,K+1):
         a=2*math.pi*j/N; fr=abs(math.sin(a)); lado=1-fr**1.3; front=math.sin(a)<0; L=.30+(.36 if front else .24)*fr**1.2
         ang=math.radians(24+50*lado); l=L*t; k=min(1,l/.10); ang2=ang*(.35+.65*k)
         r=.121+l*math.sin(ang2); z=1.60-l*math.cos(ang2)
-        r+=.006*k*math.sin(9*a+1.3)*t
+        r+=(.006 if SEM==4 else .012)*k*math.sin((9 if SEM==4 else 6+SEM%4)*a+FA)*t
         row.append(bm.verts.new((r*math.cos(a),r*math.sin(a)*1.05-.012,z)))
     rows.append(row)
 for a,b in zip(rows,rows[1:]):
@@ -105,16 +106,16 @@ def mano(cx,cy,z,lado,name):
     def f(bm):
         # palma por el lado de fuera, dedos que rodean el cirio
         w=V((cx+lado*.085,cy+.055,z-.004)); p=V((cx+lado*.046,cy+.012,z))
-        cap(bm,w+V((lado*.03,.02,-.004)),w,.031,.03); cap(bm,w,p,.03,.027,sx=1)
+        cap(bm,w+V((lado*.03,.02,-.004)),w,.031,.03,paso=.006); cap(bm,w,p,.03,.027,sx=1,paso=.006)
         for i in range(4):
-            zz=z+.028-.0185*i; r=.0128 if i<3 else .0112; a0=-10; a1=205 if i<3 else 185; pr=None
-            for k in range(10):
-                a=math.radians(a0+(a1-a0)*k/9); q=V((cx+lado*math.cos(a)*R,cy-math.sin(a)*R,zz-.010*math.sin(a)-.004*math.cos(a)))
-                if pr is not None: cap(bm,pr,q,r,r)
+            zz=z+.033-.0212*i; r=(.0106,.0112,.0108,.0096)[i]; pr=None   # tres falanges rectas y los nudillos marcados
+            for k,g in enumerate((-22,48,118,190 if i<3 else 172)):
+                a=math.radians(g+(0,4,-3,2)[i]); e=R+(.004 if k<3 else -.002); q=V((cx+lado*math.cos(a)*e,cy-math.sin(a)*e,zz-.009*math.sin(a)-.004*math.cos(a)))
+                if pr is not None: cap(bm,pr,q,r*(1.0 if k>1 else 1.05),r*.93,paso=.003); cap(bm,q,q+V((0,0,.0002)),r*1.06,r*1.06)
                 pr=q
-            cap(bm,p+V((0,0,zz-z)),V((cx+lado*R,cy,zz)),.0135,.0125)
-        q0=p+V((-.0*lado,.02,.028)); q1=V((cx+lado*.012,cy+R+.004,z+.05)); q2=V((cx-lado*.018,cy+R*.75,z+.058)); cap(bm,q0,q1,.0145,.0125); cap(bm,q1,q2,.0125,.0105)
-    return de(name,f,.0028,26)
+            cap(bm,p+V((0,0,zz-z)),V((cx+lado*R,cy,zz)),.0125,.0112,paso=.004)
+        q0=p+V((-.0*lado,.02,.028)); q1=V((cx+lado*.012,cy+R+.004,z+.05)); q2=V((cx-lado*.018,cy+R*.75,z+.058)); cap(bm,q0,q1,.0145,.0125,paso=.004); cap(bm,q1,q2,.0125,.0105,paso=.004)
+    return de(name,f,.0022,7)
 M1=mano(CX,CY,HB,1,'mano1'); M2=mano(CX,CY,HA,-1,'mano2')
 # --- cirio
 bm=bmesh.new(); n=48; H=1.36; pr=[(0,0),(.0315,0),(.0315,.5),(.0312,1.0),(.0312,H-.05),(.0318,H-.012),(.0310,H-.001),(.0286,H+.002),(.0230,H-.005),(.014,H-.012),(0,H-.014)]
@@ -157,4 +158,4 @@ for x,l in((-.10,.62),(-.075,.54)):
 ob('cingulo',cu)
 for o in (T,A,M1,M2): act(o); bpy.ops.object.shade_smooth()
 D.objects.remove(B)
-bpy.ops.wm.save_as_mainfile(filepath='figura.blend')
+bpy.ops.wm.save_as_mainfile(filepath='figura%d.blend'%SEM)
