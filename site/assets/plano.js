@@ -230,8 +230,10 @@
     // «Dónde estoy» (solo lo usa assets/sedes.js): un punto a tamaño de pantalla, encima de las sedes
     var gYo = el('g', { 'class': 'oc-pl-yo', 'aria-hidden': 'true' }, capa), yoP = null;
     function colocarYo() { if (yoP) gYo.setAttribute('transform', 'translate(' + yoP[0].toFixed(1) + ' ' + yoP[1].toFixed(1) + ') scale(' + Z.toFixed(3) + ')'); }
-    api.yo = function (x, y) {
+    // (con «cita», el alfiler de «Quedamos aquí», assets/quedamos.js)
+    api.yo = function (x, y, cita) {
       yoP = x == null ? null : [x, y]; gYo.textContent = '';
+      if (yoP && cita) { var g = el('g', { 'class': 'oc-qd-pin' }, gYo); el('ellipse', { 'class': 'oc-qd-pie', rx: '9', ry: '3.5' }, g); el('path', { d: 'M0 0C-5 -11 -15 -17 -15 -29A15 15 0 0 1 15 -29C15 -17 5 -11 0 0Z' }, g); el('circle', { cy: '-29', r: '5.5' }, g); colocarYo(); return; }
       if (yoP) { el('circle', { 'class': 'oc-pl-yo-halo', r: '17' }, gYo); el('circle', { 'class': 'oc-pl-yo-punto', r: '7' }, gYo); colocarYo(); }
     };
     var ESPADANA = 'M-10 0V-17Q-10 -25 0 -29Q10 -25 10 -17V0Z', CAMPANA = 'M-3.6 -11V-16.5a3.6 3.6 0 0 1 7.2 0V-11Z', CRUZ = 'M0 -29V-36M-3 -33.2H3';
@@ -514,7 +516,7 @@
     // el canvas, en el fotograma siguiente y solo si no ha empezado un vuelo (la portada llama a fijar(…, true) nada más crearlo,
     // y pintar aquí la ciudad entera retrasaba el vuelo al tocar una bandera); al llegar, fijar(…, false) lo pone
     aplicar(); requestAnimationFrame(function () { if (!enVuelo) modoCanvas(true); });
-    if (window.ResizeObserver) new ResizeObserver(function () { aplicar(true); }).observe(host);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (host.clientWidth) aplicar(true); }).observe(host); // a 0 de ancho perdería el encuadre
     return api;
   }
 

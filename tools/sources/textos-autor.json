@@ -2,6 +2,11 @@
  "nota": "Textos fijos de site/build.mjs (descripciones de página y entradillas) revisados el 3-nov-2026 (EQUIPO/ORDEN-VERIFICAR-TEXTOS.md). tipo «web»: solo describe la propia web; «afirmacion»: afirma un hecho y lleva fuentes. Lo comprueba tools/comprobar-fuentes-textos.mjs: un texto nuevo sin registrar para la publicación. Las plantillas con ${…} se registran tal cual: lo que rellenan sale de los datos, que llevan su fuente.",
  "textos": [
   {
+   "texto": "Un punto de encuentro en el plano, con la hora y cómo llegar.",
+   "tipo": "web",
+   "fuentes": []
+  },
+  {
    "texto": "Las cofradías de cada jornada de la Semana Santa en Sevilla, Málaga, Granada, Córdoba, Cádiz, Huelva, Almería y Jaén, con su orden de paso y enlace al plano.",
    "tipo": "web",
    "fuentes": []

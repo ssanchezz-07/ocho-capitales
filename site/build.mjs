@@ -301,7 +301,9 @@ const SERVIDO = (() => {
   for (const r of minificaJsComprobado(js)) { m.set(r.nombre, r.codigo); if (r.motivo) console.warn(`::warning::assets/${r.nombre} se sirve sin minificar: ${r.motivo}`); }
   return m;
 })();
-const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['ciudad3d', 'ciudad3d.js'], ['ciudad3dmotor', 'ciudad3d-motor.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+// las ciudades en 3D y los nombres de sus calles (tools/ciudad3d-web.mjs): una sola huella para todas
+const HUELLA_CIUDADES = (() => { const d = path.join(DIR, 'assets', 'ciudad3d'), h = createHash('sha256'); for (const f of fs.readdirSync(d).sort()) h.update(f).update(fs.readFileSync(path.join(d, f))); return h.digest('hex').slice(0, 10); })();
 // Precarga de la página siguiente (Chrome y Edge; los demás lo ignoran): las pestañas de abajo se piden en cuanto se ven,
 // y cualquier otro enlace de la web al empezar a tocarlo. Solo se descarga el HTML (prefetch, sin ejecutar nada).
 const ESPECULA = `<script type="speculationrules">${JSON.stringify({ prefetch: [
@@ -2276,6 +2278,28 @@ ${buscaFuentes()}
   const conM = new Set([...FUENTES_FICHAS.marchas.values()].flat().map((x) => x.slug));
   fs.writeFileSync(path.join(DIST, 'fuentes-apartados.json'), JSON.stringify({ i: FUENTES_FICHAS.imagineros.map((x) => x.slug), b: FUENTES_FICHAS.bandas.map((x) => x.slug), mx: MARCHAS.filter((m) => !conM.has(m.slug)).map((m) => m.slug) }));
 }
+// «Quedamos aquí»: abre el enlace que comparte la app con un punto de encuentro (assets/quedamos.js). Los datos van detrás de «#» y no
+// llegan al servidor, así que la página es la misma para todos: fuera del buscador y del mapa del sitio
+function pageQuedamos() {
+  const body = `<section class="oc-qd" data-quedamos="${u('data/calle/')}" data-hilo="${u('assets/ciudad3d.js')}?v=${HUELLA.ciudad3d}" data-motor="${u('assets/ciudad3d-motor.js')}?v=${HUELLA.ciudad3dmotor}" data-ciudades="${u('assets/ciudad3d/')}" data-v="?v=${HUELLA_CIUDADES}">
+<header class="oc-qd-tit"><h1 class="oc-title">Quedamos aquí</h1><p data-qd-c hidden></p></header>
+<p class="oc-hint" data-qd-espera role="status" hidden>Abriendo el plano…</p>
+<div class="oc-qd-cita" data-qd-cita hidden>
+  <div class="oc-qd-escena" data-qd-escena><div class="oc-qd-mapa" data-qd-mapa></div><div class="oc-qd-rotulos" data-qd-rotulos aria-hidden="true"></div><div class="oc-qd-signo" data-qd-signo aria-hidden="true"></div><div class="oc-qd-grupo" data-qd-grupo aria-hidden="true"><img alt="" width="60" height="60"><b></b></div><div class="oc-qd-zoom" role="group" aria-label="Plano"><button type="button" data-qd-zoom="0.7" aria-label="Acercar"><span aria-hidden="true">+</span></button><button type="button" data-qd-zoom="1.43" aria-label="Alejar"><span aria-hidden="true">−</span></button><button type="button" data-qd-gira aria-label="Girar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.4h-4.4"/></svg></button></div><div class="oc-qd-pie"><a class="oc-qd-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© colaboradores de OpenStreetMap, alturas aproximadas</a><div class="oc-qd-horas" data-qd-horas role="group" aria-label="La ciudad a otra hora" hidden></div></div></div>
+  <div class="oc-qd-papel">
+    <div class="oc-qd-cab"><div><p class="oc-qd-hora" data-qd-hora></p><h2 class="oc-qd-n" data-qd-n tabindex="-1"></h2></div><a class="oc-qd-foto" data-qd-foto tabindex="-1" aria-hidden="true" hidden><img data-qd-hi alt="" width="132" height="165"></a></div>
+    <p data-qd-ver></p><p data-qd-pasa></p>
+    <p class="oc-qd-dia" data-qd-dia><span data-qd-t></span><span data-qd-falta></span></p>
+    <div class="oc-qd-acc"><a class="oc-btn" data-qd-ir target="_blank" rel="noopener noreferrer">Cómo llegar</a><button class="oc-btn is-quiet" type="button" data-qd-guarda>Guardar en el calendario</button></div>
+  </div>
+  <p class="oc-qd-mas"><a data-qd-otro target="_blank" rel="noopener noreferrer"></a><a data-qd-plano></a></p>
+</div>
+<div class="oc-qd-vacio" data-qd-fallo hidden role="alert"><p>No se ha podido cargar el plano.</p><button class="oc-btn" type="button" data-qd-otra>Volver a intentarlo</button></div>
+<div class="oc-qd-vacio" data-qd-nada hidden><p data-qd-mal>A este enlace le falta el punto de encuentro o no es correcto. Pide que te lo envíen otra vez.</p><p data-qd-fuera hidden>El punto de este enlace queda fuera del plano de su capital. Pide que te lo envíen otra vez.</p><p data-qd-sin>Aquí se abre el punto de encuentro que alguien comparte contigo, con su sitio en el plano y la hora.</p><a class="oc-btn" href="${u('en-la-calle/')}">Ver los planos${icon('arrow')}</a></div>
+<noscript><p class="oc-note">El punto de encuentro necesita JavaScript.</p></noscript></section>`;
+  write('quedamos/index.html', layout({ title: 'Quedamos aquí', desc: 'Un punto de encuentro en el plano, con la hora y cómo llegar.', body, path: 'quedamos/', crumbs: [['Portada', u()], ['Quedamos aquí', '']], head: `<meta name="robots" content="noindex"><link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}"><link rel="stylesheet" href="${u('assets/quedamos.css')}?v=${HUELLA.quedamoscss}"><script src="${u('assets/plano.js')}?v=${HUELLA.plano}" defer></script><script src="${u('assets/quedamos.js')}?v=${HUELLA.quedamos}" defer></script>` }));
+  const i = pages.indexOf('quedamos/'); if (i >= 0) pages.splice(i, 1);
+}
 function pageOffline() {
   const body = `<header class="oc-pagehead"><h1 class="oc-title">Sin conexión</h1><p class="oc-lead">No hay red ahora mismo. Las páginas que ya has visitado siguen disponibles; vuelve a intentarlo cuando recuperes la cobertura.</p></header><p><a class="oc-btn" href="${u()}">Ir a la portada${icon('arrow')}</a></p>`;
   write('offline/index.html', layout({ title: 'Sin conexión', desc: 'Página de reserva sin conexión.', body, path: 'offline/', head: '<meta name="robots" content="noindex">' }));
@@ -3250,9 +3274,26 @@ async function paqueteApp() {
   // avisos.json (reservado; vacío hasta que haya un aviso oficial) y el aviso del manifiesto (retirada de /v1/)
   const A = fs.existsSync(APP_V1_FILE) ? JSON.parse(fs.readFileSync(APP_V1_FILE, 'utf8')) : { aviso: null, avisos: [] };
   if (!Array.isArray(A.avisos)) throw new Error('site/data/app-v1.json: «avisos» tiene que ser una lista');
-  for (const a of A.avisos) if (!a || !a.id || !a.titulo || !a.texto || !a.fuente || !/^https:\/\//.test(a.fuente.url || '')) throw new Error(`site/data/app-v1.json: el aviso «${(a && a.id) || '?'}» necesita id, titulo, texto y su fuente oficial (fuente.url con https)`);
+  // Formato acordado con la app (23-dic-2026): { id, s, fecha, estado, min, texto, fuente, hora }. Un aviso mal escrito para la compilación
+  // (se queda publicada la versión anterior), porque un «suspendida» en la hermandad equivocada hace más daño que un aviso que tarda.
+  const vistosA = new Set();
+  for (const a of A.avisos) {
+    const mal = (q) => { throw new Error(`site/data/app-v1.json: el aviso «${(a && a.id) || '?'}» ${q}`); };
+    // Date.parse da por bueno el 30 de febrero: se comprueba que el día existe
+    const dia = (t) => { const d = new Date(`${t}T00:00:00Z`); return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === t; };
+    if (!a || typeof a !== 'object' || typeof a.id !== 'string' || !a.id) mal('no tiene id (un texto)');
+    for (const k of Object.keys(a)) if (!['id', 's', 'fecha', 'estado', 'min', 'texto', 'fuente', 'hora'].includes(k)) mal(`lleva un campo que no existe («${k}»)`);
+    if (vistosA.has(a.id)) mal('repite el id de otro'); vistosA.add(a.id);
+    if (!Object.hasOwn(HERM, a.s)) mal(`es de una hermandad que no existe («${a.s}»)`);
+    if (!/^\d{4}-\d\d-\d\d$/.test(a.fecha || '') || !dia(a.fecha)) mal('necesita fecha AAAA-MM-DD, la de la jornada');
+    if (!['suspendida', 'retrasada', 'recogida', 'anulado'].includes(a.estado)) mal(`tiene un estado que no vale («${a.estado}»)`);
+    if (a.estado === 'retrasada' ? !(Number.isInteger(a.min) && a.min > 0 && a.min < 600) : a.min !== undefined) mal('lleva «min» (minutos de retraso) solo, y siempre, si está retrasada');
+    if (typeof a.texto !== 'string' || !a.texto.trim() || [...a.texto].length > 140) mal('necesita un texto de 140 caracteres como mucho');
+    if (!/^https:\/\/\S+$/.test(a.fuente || '')) mal('necesita su fuente oficial (una dirección https)');
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?([+-]\d\d:\d\d|Z)$/.test(a.hora || '') || !dia(a.hora.slice(0, 10)) || Number.isNaN(Date.parse(a.hora))) mal('necesita la hora de publicación de la fuente, con su zona');
+  }
   if (A.aviso != null && (typeof A.aviso !== 'object' || !A.aviso.texto)) throw new Error('site/data/app-v1.json: «aviso» es null o { texto, url, desde }');
-  escribe('avisos.json', { avisos: A.avisos });
+  escribe('avisos.json', { esquema: 1, avisos: A.avisos });
   // temporada.json: el interruptor de la web y las ventanas de este año y el siguiente (sin «fuera»: lo decide la app con la hora de Madrid)
   const T = temporada();
   escribe('temporada.json', { modo: T.modo, ventanas: Object.fromEntries([T.anio, T.anio + 1].map((y) => { const [desde, hasta] = ventanaSS(y); return [String(y), { desde, hasta, pascua: isoDay(easter(y)), ramos: isoDay(easter(y) - 7 * 864e5) }]; })), diasOrden: D.dias_orden });
@@ -3379,7 +3420,7 @@ async function paqueteApp() {
 }
 
 fs.rmSync(DIST, { recursive: true, force: true });
-pageHome(); pageHoy(); pageProxima(); pageCalleIndice(); pageNews(); pageCapitales(); pageCalendario(); pageDirHerm(); pageDirBandas(); pageDirMarchas(); pageDirImag(); pageBuscar(); pageFavoritos(); pageAcerca(); pagesLegales(); pageColabora(); pageOffline(); page404();
+pageHome(); pageHoy(); pageProxima(); pageCalleIndice(); pageNews(); pageCapitales(); pageCalendario(); pageDirHerm(); pageDirBandas(); pageDirMarchas(); pageDirImag(); pageBuscar(); pageFavoritos(); pageAcerca(); pagesLegales(); pageColabora(); pageQuedamos(); pageOffline(); page404();
 // Láminas de respaldo de las hermandades sin foto de un titular (las enlazan el listado, el buscador y el plano)
 for (const h of D.hermandades) { if (sinFotoLocal(h) || sinDipCalle(h)) write('assets/naz/' + h.slug + '.svg', laminaNaz(h)); if (sinFotoLocal(h) || h.imagen.escudo || (h.salidas || []).some((x) => !fotoYTitSalida({ ...h, extra: x }).im)) write('assets/naz/' + h.slug + '-r.svg', medallonNaz(h)); }
 // las que necesitan imagen para compartir (sin ninguna foto): la lista que lee tools/diseno/og-respaldo.py
