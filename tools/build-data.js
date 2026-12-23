@@ -289,7 +289,7 @@ for (const c of raw) {
         if (!autorRaw) {
           // «texto»: la autoría tal como la da la fuente oficial cuando no es un nombre limpio («Anónimo… atribuido tradicionalmente a…»)
           if (ta && ta.texto) { autorRaw = ta.texto; autorFuente = ta.fuente; }
-          else if (ta && ta.autor) { autorRaw = (ta.atribucion ? 'Atribuido a ' : '') + ta.autor + (ta.anio ? ', ' + ta.anio : ''); autorFuente = ta.fuente; }
+          else if (ta && ta.autor) { autorRaw = (ta.atribucion && !/^an[oó]nim/i.test(ta.autor) ? 'Atribuido a ' : '') + ta.autor + (ta.anio ? ', ' + ta.anio : ''); autorFuente = ta.fuente; }
         } else if (ta && ta.fuente && ta.autor && autorRaw.startsWith(ta.autor)) autorFuente = ta.fuente; // el autor ya venía, aquí solo se anota su fuente
         // «vinculo»: la obra sigue en la ficha de ese imaginero, como atribución (con la nota de «texto»), aunque la autoría sea anónima
         const a = parseAuthor(autorRaw) || (ta && ta.texto && ta.vinculo ? { nombre: ta.vinculo, atrib: true } : null);
@@ -628,6 +628,25 @@ for (const f of ['marchas-hermandades-wikipedia.json', 'marchas-malaga.json']) {
         imgOut.sort((x, y) => y.obras.length - x.obras.length || x.nombre.localeCompare(y.nombre, 'es'));
         continue;
       }
+      // autor o año equivocados de un titular (23-dic): también en la obra de su imaginero
+      if (campo === 'titulares_detalle') {
+        for (const [nombre, x] of Object.entries(c)) {
+          const t = h.titulares.find((y) => y.nombre === nombre); if (!t) { console.warn('titulares_detalle: no está', slug, nombre); continue; }
+          t.autor = x.autor; t.autor_fuente = x.fuente; if ('atrib' in x) t.atrib = x.atrib;
+          for (const im of imgOut) for (const o of im.obras || []) if (o.hermandad_slug === slug && o.titular === nombre) { o.detalle = x.autor; if ('atrib' in x) o.atrib = x.atrib; }
+        }
+        continue;
+      }
+      if (campo === 'titulares_anadir') {
+        for (const x of c) {
+          if (h.titulares.some((y) => y.nombre === x.nombre)) continue;
+          h.titulares.push({ nombre: x.nombre, autor: x.autor || '', imaginero: x.imaginero || '', atrib: !!x.atrib, nombre_fuente: x.fuente });
+          const im = x.imaginero && imgOut.find((y) => y.nombre === x.imaginero); if (x.imaginero && !im) console.warn('titulares_anadir: sin ficha de', x.imaginero);
+          if (im) { if (!im.ciudades.includes(h.ciudad)) im.ciudades.push(h.ciudad); im.obras.push({ titular: x.nombre, hermandad: h.nombre, hermandad_slug: slug, ciudad: h.ciudad, detalle: x.autor, atrib: !!x.atrib }); }
+        }
+        continue;
+      }
+      if (campo === 'titulares_orden') { const p = (t) => (c.indexOf(t.nombre) + 1) || 99; h.titulares.sort((x, y) => p(x) - p(y)); continue; }
       if (campo === 'titulares') { if (!h.titulares.length) { h.titulares = c.valor.map((n) => ({ nombre: n, autor: '', imaginero: '', atrib: false, nombre_fuente: c.fuente })); } continue; }
       h[campo] = c.valor;
       if (c.fuente && campo !== 'fuente_url') (h.relleno_fuentes = h.relleno_fuentes || {})[campo] = c.fuente;
@@ -686,6 +705,23 @@ for (const f of ['marchas-hermandades-wikipedia.json', 'marchas-malaga.json']) {
       l.sort((a, b) => (mins(a.hora) ?? 9999) - (mins(b.hora) ?? 9999)).forEach((h, i) => { h.orden = i + 1; });
     }
     l.sort((a, b) => a.orden - b.orden).forEach((h, i) => { h.orden = i + 1; });
+  }
+}
+// «Acompañamiento» con el mismo nombre de paso que «Pasos y cortejo»: las guías llaman «Misterio» al paso de un Cristo solo o al de una
+// dolorosa (auditoría de contenido, 23-dic). Solo si la ficha tiene un único paso de ese tipo; si hay duda, se queda el de la guía.
+for (const h of hermandades) {
+  const ps = (h.pasos || []).map((p) => p.nombre); if (!ps.length) continue;
+  for (const g of [h.acompanamiento, h.acompanamiento && h.acompanamiento.novedades2027]) {
+    if (!g || !g.pasos) continue;
+    for (const p of g.pasos) { const n = ps.find((x) => x.toLowerCase() === p.paso.toLowerCase()); if (n) p.paso = n; }
+    const libres = ps.filter((n) => !g.pasos.some((p) => p.paso === n)); // los que la guía no nombra ya igual
+    const deV = libres.filter((n) => /palio|de la Virgen/i.test(n)), deC = libres.filter((n) => !/palio|de la Virgen/i.test(n));
+    const sinCasar = (p) => !ps.includes(p.paso);
+    const esC = (p) => sinCasar(p) && /^(paso de )?(misterio|cristo|señor)$/i.test(p.paso), esV = (p) => sinCasar(p) && /^(paso de )?(palio|virgen)$/i.test(p.paso);
+    const gc = g.pasos.filter(esC), gv = g.pasos.filter(esV);
+    if (gc.length === 1 && deC.length === 1) gc[0].paso = deC[0];
+    else if (gc.length === 1 && !deC.length && ps.length === 1 && !gv.length) gc[0].paso = ps[0];
+    if (gv.length === 1 && deV.length === 1) gv[0].paso = deV[0];
   }
 }
 // Un templo, un nombre: tabla en tools/sources/templos.json (la comparten las fichas, las sedes y el plano)

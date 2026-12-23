@@ -151,6 +151,7 @@
     var p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
     return { d: Date.UTC(+p.year, +p.month - 1, +p.day), m: +p.hour * 60 + +p.minute };
   }
+  function hoyMadrid() { return new Date(mMadrid().d).toISOString().slice(0, 10); }
   var mHHMM = function (m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); };
   // como la portada (EXT_CALC): ahora en la calle, hoy, mañana o más adelante; las ya terminadas no cuentan.
   // Orden: ahora, hoy, mañana, más adelante; a igualdad, la de tu capital y luego la más cercana.
@@ -1093,7 +1094,13 @@
     b.addEventListener('click', function () {
       var k = b.dataset.fav;
       if (favs[k]) delete favs[k]; else { favs[k] = { n: b.dataset.name, u: location.pathname, t: Date.now() }; if (!reduced) { b.classList.add('is-pop'); setTimeout(function () { b.classList.remove('is-pop'); }, 200); } }
-      try { localStorage.setItem('oc-favs', JSON.stringify(favs)); } catch (e) { }
+      try { localStorage.setItem('oc-favs', JSON.stringify(favs)); } catch (e) {
+        // sin sitio o con el almacenamiento bloqueado: no se dice «Guardado» si no se ha guardado
+        favs = store.json('oc-favs', {}); paintFavs();
+        var av = b.parentNode.querySelector('.oc-fav-aviso') || document.createElement('span');
+        av.className = 'oc-fav-aviso'; av.setAttribute('role', 'status'); b.parentNode.appendChild(av); av.textContent = 'No se puede guardar en este navegador.';
+        return;
+      }
       paintFavs();
     });
   });
@@ -1101,7 +1108,7 @@
   var favList = $('[data-fav-list]');
   if (favList) {
     var keys = Object.keys(favs).sort(function (a, b) { return favs[b].t - favs[a].t; });
-    var labels = { hermandad: 'Hermandad', banda: 'Banda', imaginero: 'Imaginero', capital: 'Capital' };
+    var labels = { hermandad: 'Hermandad', banda: 'Banda', imaginero: 'Imaginero', capital: 'Capital', marcha: 'Marcha', compositor: 'Compositor' };
     favList.innerHTML = keys.map(function (k) {
       var f = favs[k], type = k.split(':')[0];
       return '<li class="oc-entry is-text"><div class="oc-entry-body"><h3 class="oc-entry-title"><a href="' + esc(f.u) + '">' + esc(f.n) + '</a></h3><p class="oc-entry-meta">' + esc(labels[type] || type) + '</p></div><button type="button" class="oc-fav-quitar" data-fav-quitar="' + esc(k) + '" aria-label="Quitar ' + esc(f.n) + ' de favoritos">Quitar</button></li>';
@@ -1151,7 +1158,7 @@
       var data = { title: document.title, url: location.href };
       var label = $('span', b);
       if (navigator.share) navigator.share(data).catch(function () { });
-      else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { label.textContent = 'Enlace copiado'; setTimeout(function () { label.textContent = 'Compartir'; }, 2200); });
+      else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { return 'Enlace copiado'; }, function () { return 'No se pudo copiar'; }).then(function (t) { label.textContent = t; setTimeout(function () { label.textContent = 'Compartir'; }, 2200); });
     });
   });
 
@@ -1244,6 +1251,7 @@
       if (/^["«“]?ofrecid[ao]\s/i.test(t)) return t[0].toUpperCase() + t.slice(1);
       var sin = t.replace(/^dedicad[ao]\s+/i, '');
       if (sin !== t) return 'Dedicada ' + sin;
+      if (/^(en|por|con) /i.test(t) || /^(marcha|pieza|obra|composición|himno|homenaje|inspirad[ao]|compuest[ao]|escrit[ao])\s+(a\s|en\s|para\s|por\s|al?\s|de\s|conmemorativ|inspirad|dedicad|compuest|escrit|encargad|que\s)/i.test(t)) return t[0].toUpperCase() + t.slice(1).replace(/\bde el\b/g, 'del'); // «En memoria de…», «Marcha conmemorativa del…»: ya es la frase entera
       var prep = t.match(/^(al?)\s+/i); // con un solo espacio detrás: «A  la Semana Santa…» → «Dedicada a la Semana Santa…»
       return prep ? 'Dedicada ' + prep[1].toLowerCase() + ' ' + t.slice(prep[0].length) : 'Dedicada a ' + t;
     }
@@ -1304,7 +1312,7 @@
       vistas.forEach(function (el) { grid.appendChild(el); }); // en el orden de arriba
       if (!restoOk) n += extra;
       if (more) { more.hidden = n <= limit; if (moreBtn) moreBtn.textContent = 'Mostrar ' + Math.min(PAGE, n - limit) + ' más (quedan ' + (n - limit) + ')'; }
-      if (count) count.textContent = !restoOk && fallo ? 'No se ha podido cargar la lista completa. Revisa la conexión y vuelve a probar.' : n + (n === 1 ? ' resultado' : ' resultados');
+      if (count) count.textContent = !restoOk && fallo ? 'No se ha podido cargar la lista completa. Revisa la conexión y vuelve a probar.' : String(n).replace(/\B(?=(\d{3})+$)/g, '.') + (n === 1 ? ' resultado' : ' resultados');
       if (empty) empty.hidden = n !== 0;
       // La dirección (para compartir o volver con los filtros) se apunta después y solo si cambia:
       // replaceState en cada tecla tardaba casi 1 s con un móvil lento y dejaba el campo pillado
@@ -1354,13 +1362,16 @@
     cityListeners.push(function (c) { if (c) showCal('cal-' + c); });
   }
 
+  // Portada: fuera los actos que ya pasaron desde la última compilación (los de detrás suben: hay ocho en la página y se ven seis)
+  $$('.oc-agenda-home .oc-ev').forEach(function (li) { if ((li.dataset.fin || li.dataset.fecha) < hoyMadrid()) li.remove(); });
+
   // ---------- agenda cofrade: mes interactivo, filtros por tipo y capital ----------
   var ag = $('[data-agenda]');
   if (ag) {
     var EVS = []; try { EVS = JSON.parse($('#oc-eventos').textContent); } catch (e) { }
     var TIPOS_AG = {}; try { TIPOS_AG = JSON.parse($('#oc-tipos').textContent); } catch (e) { }
     var COLS = window.OC_COLORS || {};
-    var hoy = ag.dataset.hoy;
+    var hoy = hoyMadrid(); // el día de verdad, no el de la última compilación (de madrugada son distintos)
     var st = { g: '', c: getCity(), sel: '', y: +hoy.slice(0, 4), m: +hoy.slice(5, 7) - 1 };
     var monthBox = $('[data-month]', ag), daysBox = $('[data-month-days]', ag), titleBox = $('[data-month-title]', ag);
     var listBox = $('[data-agenda-list]', ag), listTitle = $('[data-agenda-list-title]', ag), emptyBox = $('[data-agenda-empty]', ag), resetBtn = $('[data-agenda-reset]', ag);
@@ -1371,27 +1382,41 @@
     var dotClass = function (g) { return g === 'liturgico' || g === 'salidas' || g === 'cultos' ? g : 'otros'; };
     // los eventos litúrgicos valen para todas las capitales
     var match = function (e) { return (!st.g || e.g === st.g) && (!st.c || !e.c || e.c === st.c); };
-    var item = function (e) {
-      var d = new Date(e.f + 'T12:00:00Z');
+    // Un mismo culto en días seguidos (un quinario, un triduo) es una sola fila «1–5 ene»: igual que agrupaDias en build.mjs
+    var agrupa = function (L) {
+      var out = [];
+      L.forEach(function (e) {
+        var g = out.filter(function (x) { return x.e.n === e.n && x.e.c === e.c && x.e.t === e.t && (x.e.hr || '') === (e.hr || '') && Date.parse(e.f) - Date.parse(x.fin) === 864e5; })[0];
+        if (g) { g.fin = e.f; g.ids.push(EVS.indexOf(e)); } else out.push({ e: e, fin: e.f, ids: [EVS.indexOf(e)] });
+      });
+      return out;
+    };
+    var item = function (g) {
+      var e = g.e, d = new Date(e.f + 'T12:00:00Z'), d2 = new Date(g.fin + 'T12:00:00Z'), varios = g.fin !== e.f, m1 = MESES_L[d.getUTCMonth()].slice(0, 3), m2 = MESES_L[d2.getUTCMonth()].slice(0, 3);
       var city = e.c ? '<span class="oc-city" style="--c:' + (COLS[e.c] || 'var(--primary)') + '">' + esc(CITY_NAMES[e.c] || e.c) + '</span>' : '<span>Todas las capitales</span>';
       var title = e.u ? '<a href="' + esc(e.u) + '" target="_blank" rel="nofollow noopener noreferrer">' + esc(e.n) + '<span class="oc-sr"> (abre ' + esc(e.m) + ')</span></a>' : esc(e.n);
       var hora = e.hr ? '<span class="oc-ev-hora">' + esc(e.hr) + ' h</span>' : '';
       var herm = e.hn ? '<p class="oc-ev-note">Hermandad: <a href="' + esc(e.hu) + '">' + esc(e.hn) + '</a></p>' : '';
-      return '<li class="oc-ev"' + (e.c && COLS[e.c] ? ' style="--c:' + COLS[e.c] + '"' : '') + '><time class="oc-ev-date" datetime="' + e.f + '"><span>' + d.getUTCDate() + '</span>' + MESES_L[d.getUTCMonth()].slice(0, 3) + '</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-' + e.g + '">' + esc(TIPOS_AG[e.t] || e.t) + '</span>' + city + (e.v ? '<span class="oc-ev-ok">Confirmado</span>' : '') + hora + '</p><p class="oc-ev-title">' + title + '</p>' + herm + (e.o ? '<p class="oc-ev-note">' + esc(e.o) + '</p>' : '') + '<p class="oc-ev-note"><button class="oc-textbtn" type="button" data-ics="' + EVS.indexOf(e) + '">Añadir al calendario</button></p></div></li>';
+      return '<li class="oc-ev"' + (e.c && COLS[e.c] ? ' style="--c:' + COLS[e.c] + '"' : '') + '><time class="oc-ev-date' + (varios ? ' is-rango' : '') + '" datetime="' + e.f + '"><span>' + d.getUTCDate() + (varios ? '–' + d2.getUTCDate() : '') + '</span>' + m1 + (m1 !== m2 ? '–' + m2 : '') + '</time><div class="oc-ev-body"><p class="oc-ev-meta"><span class="oc-ev-tipo is-' + e.g + '">' + esc(TIPOS_AG[e.t] || e.t) + '</span>' + city + (e.v ? '<span class="oc-ev-ok">Confirmado</span>' : '') + hora + '</p><p class="oc-ev-title">' + title + '</p>' + herm + (e.o ? '<p class="oc-ev-note">' + esc(e.o) + '</p>' : '') + '<p class="oc-ev-note"><button class="oc-textbtn" type="button" data-ics="' + g.ids.join(',') + '">Añadir al calendario</button></p></div></li>';
     };
     var renderList = function () {
-      var r;
+      var r, mesHoy = st.y === +hoy.slice(0, 4) && st.m === +hoy.slice(5, 7) - 1;
       if (st.sel) {
         r = EVS.filter(function (e) { return e.f === st.sel && match(e); });
         var d = new Date(st.sel + 'T12:00:00Z');
         listTitle.textContent = 'Eventos del ' + d.getUTCDate() + ' de ' + MESES_L[d.getUTCMonth()];
       } else {
-        r = EVS.filter(function (e) { return e.f >= hoy && match(e); }).slice(0, 14);
-        listTitle.textContent = 'Próximos eventos';
+        var mes = st.y + '-' + pad(st.m + 1);
+        r = mesHoy ? EVS.filter(function (e) { return e.f >= hoy && match(e); }) : EVS.filter(function (e) { return e.f.slice(0, 7) === mes && match(e); });
+        listTitle.textContent = mesHoy ? 'Próximos eventos' : MESES_L[st.m].charAt(0).toUpperCase() + MESES_L[st.m].slice(1) + ' de ' + st.y;
       }
+      r = agrupa(r); if (!st.sel && mesHoy) r = r.slice(0, 14);
       listBox.innerHTML = r.map(item).join('');
-      emptyBox.hidden = r.length > 0;
-      resetBtn.hidden = !st.sel;
+      // sin actos propios de la capital elegida (solo fechas litúrgicas), se dice; si no, parece que falta algo
+      var propios = !st.c || EVS.some(function (e) { return e.c === st.c && e.f >= hoy; });
+      emptyBox.innerHTML = propios ? 'No hay eventos con esos filtros en estas fechas.' : 'Aún no tenemos actos anunciados en ' + esc(CITY_NAMES[st.c]) + '. ¿Sabes de alguno? <a href="' + BASE + 'colabora/?capital=' + st.c + '">Cuéntanoslo</a>.';
+      emptyBox.hidden = propios && r.length > 0;
+      resetBtn.hidden = !st.sel && mesHoy;
     };
     var renderMonth = function () {
       titleBox.textContent = MESES_L[st.m].charAt(0).toUpperCase() + MESES_L[st.m].slice(1) + ' ' + st.y;
@@ -1413,7 +1438,7 @@
     listBox.classList.add('is-vivo'); // los botones «Añadir al calendario» solo se ven cuando funcionan (vida.css)
     listBox.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-ics]'); if (!b) return;
-      var e = EVS[+b.dataset.ics]; if (e) window.ocIcs([e], 'ocho-capitales-' + e.f);
+      var L = b.dataset.ics.split(',').map(function (i) { return EVS[+i]; }).filter(Boolean); if (L.length) window.ocIcs(L, 'ocho-capitales-' + L[0].f);
     });
     // Al cambiar de mes los días entran desde su lado; al filtrar, la lista se asienta. Con «reducir movimiento», nada.
     var CURVA = 'cubic-bezier(.23, 1, .32, 1)';
@@ -1430,7 +1455,7 @@
     });
     $('[data-month-prev]', ag).addEventListener('click', function () { st.m--; if (st.m < 0) { st.m = 11; st.y--; } st.sel = ''; render(-1); });
     $('[data-month-next]', ag).addEventListener('click', function () { st.m++; if (st.m > 11) { st.m = 0; st.y++; } st.sel = ''; render(1); });
-    resetBtn.addEventListener('click', function () { st.sel = ''; render(); });
+    resetBtn.addEventListener('click', function () { st.sel = ''; st.y = +hoy.slice(0, 4); st.m = +hoy.slice(5, 7) - 1; render(); });
     $$('[data-agenda-tipo] button', ag).forEach(function (b) {
       b.addEventListener('click', function () {
         st.g = b.dataset.v;
@@ -1563,6 +1588,7 @@
   // ---------- página de noticias (dibuja assets/noticias.js, el mismo que en la página compilada) ----------
   var nf = $('[data-news-filters]');
   if (nf && window.OCNoticias) {
+    window.OCNoticias.dias(document);
     var list = $('[data-news-list]'), more = $('[data-news-more]'), emptyN = $('[data-news-empty]'), countN = $('[data-news-count]'), quedanN = $('[data-news-quedan]'), headN = $('[data-nx-head]');
     var qIn = $('[data-f="q"]', nf), ofiB = $('[data-f="oficiales"]', nf), all = null, shown = 24, oficiales = false, tema = '';
     var NOMBRE_TEMA = {}; (window.OCNoticias.TEMAS || []).forEach(function (t) { NOMBRE_TEMA[t[0]] = t[1]; });
@@ -1656,6 +1682,7 @@
         // plural tolerado: «amarguras» encuentra «Amargura»
         if (at === -1 && w.length > 4 && /s$/.test(w)) { w = w.replace(/e?s$/, ''); at = e.nn.indexOf(w); if (at === -1) { w = ws[i].slice(0, -1); at = e.nn.indexOf(w); } }
         if (at !== -1) score += (at === 0 || e.nn.charAt(at - 1) === ' ') ? 6 : 3;
+        else if (e.a && norm(e.a).indexOf(w) !== -1) score += 4; // un titular pesa más que el texto suelto (Macarena, al buscar «esperanza»)
         else if (e.k.indexOf(w) !== -1) score += 1;
         else return;
       }
@@ -1678,8 +1705,15 @@
   }
   // Miniatura de cada resultado: foto del titular o monograma en el color de su capital.
   var ICONO_T = { b: '♪', i: '✦', m: '♫', n: '¶' };
+  // Si lo buscado está en un titular y no en el nombre, se enseña cuál es: si no, no se entiende por qué sale la hermandad
+  function titularHallado(e, q) {
+    if (!e.a) return '';
+    var ws = words(q).filter(function (w) { return e.nn.indexOf(w) === -1; });
+    var t = ws.length ? e.a.split(' · ').filter(function (x) { var n = norm(x); return ws.some(function (w) { return n.indexOf(w) !== -1; }); })[0] : '';
+    return t ? ' · ' + hl(t, q) : '';
+  }
   function miniatura(e) {
-    var col = (window.OC_COLORS && e.c && window.OC_COLORS[e.c]) || 'var(--primary)';
+    var col = (window.OC_COLORS && e.c && window.OC_COLORS[e.c]) || '#2b1140'; // no --primary: en oscuro es lila claro y el icono no se ve
     if (e.i) return '<span class="oc-sr-thumb' + (e.i.indexOf('/img/d-') > -1 || e.w ? ' is-dip' : '') + '" aria-hidden="true" style="--c:' + col + '"><img src="' + esc(e.i) + '" alt=""' + (e.f ? ' style="object-position:' + esc(e.f) + '"' : '') + ' loading="lazy" decoding="async"></span>';
     var ini = e.t === 'h' ? esc(String(e.n).replace(/^(La|El|Los|Las)\s+/i, '').charAt(0)) : e.t === 'c' ? esc(String(e.n).replace(/^Semana Santa de /, '').charAt(0)) : (ICONO_T[e.t] || '·');
     return '<span class="oc-sr-thumb is-mono" aria-hidden="true" style="--c:' + col + '">' + ini + '</span>';
@@ -1712,7 +1746,7 @@
     box.innerHTML = present.map(function (t) {
       return '<p class="oc-sr-group">' + TYPES[t] + ' <span class="oc-muted">(' + g[t].length + ')</span></p>' + g[t].slice(0, limit).map(function (e) {
         var ext = /^https?:/.test(e.u);
-        return '<a class="oc-sr-item" href="' + esc(ext ? e.u : BASE + e.u) + '"' + (ext ? ' target="_blank" rel="nofollow noopener noreferrer"' : '') + ' data-sr-n="' + esc(e.n) + '">' + miniatura(e) + '<span class="oc-sr-txt"><strong>' + hl(e.n, q) + '</strong><small>' + esc(e.s) + (ext ? ' (abre el medio)' : '') + '</small></span></a>';
+        return '<a class="oc-sr-item" href="' + esc(ext ? e.u : BASE + e.u) + '"' + (ext ? ' target="_blank" rel="nofollow noopener noreferrer"' : '') + ' data-sr-n="' + esc(e.n) + '">' + miniatura(e) + '<span class="oc-sr-txt"><strong>' + hl(e.n, q) + '</strong><small>' + esc(e.s) + titularHallado(e, q) + (ext ? ' (abre el medio)' : '') + '</small></span></a>';
       }).join('');
     }).join('');
   }
@@ -1754,6 +1788,12 @@
   // modo sin cobertura: copia de las páginas visitadas (service worker)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () { navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).catch(function () { }); });
+    // La primera página se abre antes de que el service worker mande en la pestaña: se le pide que la guarde, con sus estilos, para que
+    // también esté sin cobertura (si no, quien llega de un buscador a una ficha la pierde al quedarse sin red)
+    if (!navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(function (r) {
+      var l = $$('link[rel="stylesheet"], script[src]').map(function (x) { return x.href || x.src; }).concat($$('main img').slice(0, 4).map(function (x) { return x.currentSrc; }));
+      if (r.active) r.active.postMessage({ pagina: location.href.split('#')[0], recursos: l.filter(function (x) { return x && x.indexOf(location.origin) === 0; }) });
+    }).catch(function () { });
     // Precarga en Safari y demás navegadores sin speculationrules: al apoyar el dedo (o pasar el ratón) por un enlace de la web,
     // el service worker pide ya la página y la sirve al soltar (sw.js, precarga). En Chrome lo hacen las reglas de la cabecera.
     // Solo con intención: el dedo apoyado 50 ms sin moverse (si arrastra es scroll) o el ratón 65 ms encima; nunca con «ahorro de datos».

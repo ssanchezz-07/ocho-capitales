@@ -348,6 +348,18 @@
    },
    "fuente": "https://federband.org/banda/asociacion-musico-cultural-banda-de-musica-nuestra-senora-del-carmen-de-villalba-del-alcor",
    "nota": "Federband: una sola banda, la «Asociación músico-cultural Banda de Música Nuestra Señora del Carmen de Villalba del Alcor» (fundada en mayo de 2015); confirmado por Pablo, 4-nov."
+  },
+  {
+   "de": {
+    "nombre": "Agrupación Musical La Salud",
+    "localidad": ""
+   },
+   "a": {
+    "nombre": "Agrupación Musical La Salud",
+    "localidad": "Cádiz"
+   },
+   "fuente": "tools/sources/cadiz-musica.json",
+   "nota": "La misma agrupación de Cádiz, sin localidad en los datos antiguos: los tres pasos repetidos (La Borriquita, El Prendimiento y Siete Palabras) ya están en la de Cádiz."
   }
  ],
  "distintas": [

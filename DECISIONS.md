@@ -1,5 +1,18 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · Repaso de toda la web con auditores independientes (Pablo: «no pares hasta que los auditores escépticos expertos digan OK»)
+
+- **Método:** tres auditorías (diseño, contenido, técnica) sobre la web publicada; se arregla por tandas y otra ronda revisa el resultado compilado. Se compila en GitHub con una rama `prueba-red/…`, que pasa la red de seguridad y no publica nada.
+- **Fechas y titulares:** 11 fechas de fundación, 6 años de imágenes y los titulares de La Misión (Sevilla) y La Redención (Huelva), con la web de la hermandad o de su Consejo. Mandan sobre la ficha de Wikipedia. Año de una imagen: el de la talla; la bendición va en la historia. Fundación: la fecha más antigua que da la hermandad y, entre paréntesis, desde cuándo es de penitencia. En `tools/sources/fichas-correcciones.json`, con tres campos nuevos: `titulares_detalle`, `titulares_anadir` y `titulares_orden`.
+- **Sin tocar por falta de acuerdo entre fuentes:** la fundación de La Piedad de Cádiz (1731, 1721 o hacia 1590), el año de Jesús de Nazaret de Pino Montano (1986 o 1989) y el autor de tres marchas (Victoria del Patrocinio Gaditana, Crucifixión y Salud y Lágrimas).
+- **Marchas repetidas:** `tools/sources/marchas-unidas.json` y `tools/unir-marchas.py`, después de `unificar-marchas.mjs` y `norma-marchas.py`. La dirección vieja redirige.
+- **Agenda:** 23 actos de 2027, cada uno con la página que lo anuncia, en `portal-cofrade/data/eventos.json`. Sin glorias (fuera los del año jubilar de la Virgen del Mar de Almería) y sin el pregón de Almería, porque su fuente da una fecha que no cuadra.
+- **Noticias (`site/filtro-noticias.mjs`):** fuera, por la sección del periódico, deportes, toros, turismo y opinión. La capital de una noticia de un medio de toda Andalucía es la de la hermandad de la que habla o ninguna, nunca una supuesta. La que abre la página tiene que ser cofrade ya en el titular.
+- **erCuñao:** a quien habla de suicidio o de hacerse daño se le contesta en serio, sin personaje, con el 024 y el 112, antes que cualquier otra cosa. En el móvil solo saluda en la portada.
+- **Plano, primer paso:** 18 cofradías (16 de Almería, El Amor de Sevilla y El Abuelo de Jaén) salían a la hora del palio. Sin cruz de guía en la fuente, `t.cruz` lleva el primer paso y la ficha `mi: 1`; con cruz, va en `t.mist`. La app lee el mismo formato.
+- **Plano, superficies:** `dp()` dejaba en dos puntos todo contorno cerrado y ninguna plaza, parque ni templo se dibujaba. Corregido en `plano.mjs`; `superficies.mjs` rehace solo esas capas a partir de una respuesta de Overpass; rehechas las ocho capitales con los contornos que bajó la app (rama `contornos-osm-23dic` de su repositorio).
+- **Fuera de los textos de la web** cualquier «según…» que cite la fuente: solo en Fuentes y créditos (regla del 9-dic).
+
 ## 2026-12-23 · Horas de salida que no cuadraban entre la ficha y el plano
 
 - **El Perdón (Córdoba):** la ficha daba 17:40, que es la salida del final del cortejo. La cruz de guía sale a las 17:15 (rejilla oficial de la Agrupación, p. 5). El lector no recogía su columna, así que la ficha tomaba la otra. Ahora está en `itinerarios-2026.json`. En el plano, Buen Pastor pasa a 17:20 y Valladares a 17:30, que se habían copiado una fila antes.

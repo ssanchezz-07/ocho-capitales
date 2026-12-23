@@ -39,7 +39,7 @@ function redPrimero(e, nombre, reserva) {
   const r = e.request;
   const red = Promise.resolve(e.preloadResponse).then((p) => p || fetch(r)).then((res) => { guarda(nombre, r, res); return res; });
   e.waitUntil(red.then(() => {}, () => {}));
-  const copia = caches.open(nombre).then((c) => c.match(r)).then((m) => m || (nombre === PAGINAS ? caches.match(r) : undefined));
+  const copia = caches.open(nombre).then((c) => c.match(r)).then((m) => m || (nombre === PAGINAS ? caches.match(r).then((x) => x || caches.match(r, { ignoreSearch: true })) : undefined)); // «marchas/?ciudad=cadiz» sin red: vale la copia de «marchas/», que filtra ella sola
   return new Promise((ok) => {
     let hecho = false; const da = (x) => { if (!hecho && x) { hecho = true; ok(x); } };
     const t = setTimeout(() => copia.then(da), ESPERA);
@@ -69,6 +69,13 @@ function dePrecarga(e, pre) {
     .then((res) => { guarda(PAGINAS, r, res); return res; })
     .catch(() => redPrimero(e, PAGINAS, BASE + 'offline/'));
 }
+// La primera página de cada visitante se abrió sin pasar por aquí: site.js pide guardarla con sus estilos y sus primeras fotos
+self.addEventListener('message', (e) => {
+  const d = e.data || {}; if (typeof d.pagina !== 'string' || !e.source || e.source.url.split('#')[0] !== d.pagina) return;
+  const propia = (x) => { try { const u = new URL(x); return u.origin === location.origin && u.pathname.startsWith(BASE); } catch (_) { return false; } };
+  const mete = (nombre, x) => caches.match(x).then((m) => m || fetch(x).then((res) => guarda(nombre, new Request(x), res))).catch(() => {});
+  e.waitUntil(Promise.all([mete(PAGINAS, d.pagina), ...(Array.isArray(d.recursos) ? d.recursos : []).slice(0, 20).filter((x) => propia(x) && new URL(x).pathname.startsWith(BASE + 'assets/')).map((x) => mete(RECURSOS, x))]));
+});
 self.addEventListener('fetch', (e) => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url); if (url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
@@ -127,7 +134,7 @@ export function escribeCabeceras({ DIST, BASE, SITE, redirecciones = [] }) {
     // siempre se piden con ?v=<huella> (build.mjs): una versión nueva es otra URL
     // todo lo que se pide con ?v=<huella> (HUELLA en build.mjs): si cambia, cambia la dirección. Antes vida.css, portada.css y los
     // del globo iban con max-age=0: en cada visita, una ida y vuelta para preguntar si habían cambiado (vida.css, además, frena el pintado)
-    ...['site.css', 'site.js', 'calle.js', 'plano.js', 'sedes.js', 'sedes.css', 'cunao.js', 'cunao-ui.js', 'cunao-pinta.js', 'juegos.js', 'colabora.js', 'vida.css', 'portada.css', 'noticias.js', 'vela.js', 'globo.js', 'globo-datos.json']
+    ...['site.css', 'site.js', 'calle.js', 'plano.js', 'sedes.js', 'sedes.css', 'cunao.js', 'cunao-ui.js', 'cunao-pinta.js', 'juegos.js', 'colabora.js', 'vida.css', 'portada.css', 'noticias.js', 'vela.js', 'vela-mar.js', 'tela.js', 'impacto.css', 'globo.js', 'globo-datos.json']
       .map((f) => [b + 'assets/' + f, ['Cache-Control: ' + fijo]]),
     [b + 'assets/vendor/*', ['Cache-Control: ' + fijo]],
     [b + 'assets/fonts/*', ['Cache-Control: ' + fijo]],
@@ -135,6 +142,7 @@ export function escribeCabeceras({ DIST, BASE, SITE, redirecciones = [] }) {
     // fotos de assets/img: todas se piden con ?v=<huella> (localUrl y los logos de banda), así que pueden guardarse un año como el
     // CSS y el JS (PageSpeed, 14-nov). La única sin huella es la textura img/grano.png de vida.css, que no cambia.
     [b + 'assets/img/*', ['Cache-Control: ' + fijo]],
+    [b + 'assets/og/*', ['Cache-Control: public, max-age=604800, stale-while-revalidate=2592000']],
     [b + 'assets/plates/*', ['Cache-Control: public, max-age=604800, stale-while-revalidate=2592000']],
     ...['og.png', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'].map((f) => [b + 'assets/' + f, ['Cache-Control: public, max-age=86400, stale-while-revalidate=604800']]),
     // noticias: se leen cada hora; 5 minutos de caché y la copia vale mientras llega la nueva
