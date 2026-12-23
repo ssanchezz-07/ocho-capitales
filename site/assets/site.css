@@ -1532,6 +1532,7 @@ button, .oc-btn, .oc-chips a, .oc-chips button, .oc-daynav a, .oc-tabbar a, .oc-
 .oc-c-marca[data-estado="antes"], .oc-c-marca[data-estado="despues"] { opacity: .45; }
 .oc-c-marca:focus-visible { outline: none; }
 .oc-c-marca:focus-visible .oc-c-galon { stroke: #fff; stroke-width: 6px; }
+.oc-c-toque { fill: transparent; }
 .oc-c-halo { fill: rgb(240 215 156 / .18); }
 .oc-c-marca[data-estado="calle"] .oc-c-halo { animation: oc-latido 2.4s ease-in-out infinite; transform-origin: 0 0; }
 @keyframes oc-latido { 0%, 100% { transform: scale(.8); opacity: .9; } 50% { transform: scale(1.25); opacity: .25; } }

@@ -426,6 +426,7 @@
       if (de) { capas.rutas.appendChild(el('path', { 'class': 'oc-c-ruta is-estimado', d: de, 'data-s': h.s, style: st })); h.est = true; }
       // marca de la hermandad: su titular (o su inicial bordada) en un medallón con galón de oro
       var g = el('g', { 'class': 'oc-c-marca', 'data-s': h.s, tabindex: '0', role: 'button', 'aria-label': h.n, style: '--hc:' + h.hc });
+      g.appendChild(el('circle', { 'class': 'oc-c-toque', r: '30' })); // lo que toca el dedo: el halo late y se encoge
       g.appendChild(el('circle', { 'class': 'oc-c-halo', r: '30' }));
       g.appendChild(el('circle', { 'class': 'oc-c-galon', r: '22' }));
       if (h.img) { var cp = el('clipPath', { id: 'cp-' + h.s }); cp.appendChild(el('circle', { r: '19' })); g.appendChild(cp); g.appendChild(el('image', Object.assign({ href: h.img, 'clip-path': 'url(#cp-' + h.s + ')', preserveAspectRatio: 'xMidYMid slice' }, encuadre(h, 19)))); }
@@ -441,6 +442,7 @@
     if (sola) $$('.oc-c-ruta').forEach(function (n) { n.classList.add('is-sola'); });
     // al redibujar con una hermandad elegida (p. ej. al girar el móvil), sigue resaltada
     if (sel && sel.d === dia) $$('.oc-c-marca, .oc-c-cruz, .oc-c-ruta').forEach(function (n) { if ((n.getAttribute('data-s') || n.getAttribute('data-cruz')) === sel.s) n.classList.add('is-sel'); });
+    capas.mundo.insertBefore(capas.nombres, sola ? capas.rutas : capas.cortejos); // en las extraordinarias, los nombres siguen debajo
     capas.red.poner(sola ? [] : dd.map(function (h) { return { s: h.s, c: h.hc, pts: h.t.paso || h.t.cruz }; }));
     adornar(sola || (sel && sel.d === dia ? sel : null));
     var ley = $('[data-leyenda]'); if (ley) { ley.style.setProperty('--ley', sola ? sola.hc : ''); ley.classList.toggle('is-sola', !!sola); }
@@ -465,7 +467,7 @@
       if (g && paso) ms.push({ g: g, x: paso.x, y: paso.y, px: paso.x, py: paso.y, sel: g.classList.contains('is-sel') });
       if (cz && cruz) { cz.setAttribute('cx', cruz.x.toFixed(1)); cz.setAttribute('cy', cruz.y.toFixed(1)); cz.setAttribute('r', (6 * Z).toFixed(2)); }
     });
-    var e = Z * escMarca(), R = 46 * e, hayUna = !!sel; // diámetro del medallón con su galón, en metros a este zoom
+    var e = Z * escMarca(), R = Math.max(46 * e, 40 * Z), hayUna = !!sel; // diámetro del medallón con su galón, en metros a este zoom
     for (var it = 0; it < 8; it++) for (var a = 0; a < ms.length; a++) for (var b = a + 1; b < ms.length; b++) {
       var A = ms[a], B = ms[b], dx = B.px - A.px, dy = B.py - A.py, d = Math.hypot(dx, dy);
       if (d >= R) continue;
@@ -603,7 +605,7 @@
     if (h.coln) {
       var hb = document.createElement('p'); hb.className = 'oc-calle-habito';
       var mu = document.createElement('i'); mu.setAttribute('aria-hidden', 'true'); mu.style.background = h.hc; hb.appendChild(mu);
-      hb.appendChild(document.createTextNode((h.x && delDia().length === 1 ? 'Color del hábito: ' : h.hcIgual ? 'Color del recorrido: su hábito, ' : 'Su hábito: ') + h.coln));
+      hb.appendChild(document.createTextNode((h.x && delDia().length === 1 ? 'Color del hábito: ' : h.hcIgual && !/negr/i.test(h.coln) ? 'Color del recorrido: su hábito, ' : 'Su hábito: ') + h.coln));
       c.appendChild(hb);
     }
     var x = h.x;

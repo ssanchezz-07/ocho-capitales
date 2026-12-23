@@ -133,13 +133,13 @@
       v = Math.max(0, Math.min(1, v)); v = v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055; return ('0' + Math.round(v * 255).toString(16)).slice(-2);
     }).join('');
   }
-  var PALETA = ['#e0b84f', '#e8735a', '#5fb3d9', '#9c7ce0', '#6cc58a', '#e86fa6', '#f09a3e', '#4fc7c0', '#c9d36a', '#d98bd9', '#7fa2f0', '#e5c07b'];
+  var PALETA = ['#e0b84f', '#e8735a', '#5fb3d9', '#9c7ce0', '#6cc58a', '#e86fa6', '#efe4c8', '#4fc7c0', '#b98050', '#d9a6e8', '#7f9cf5', '#b5d94c', '#f5b3a4', '#8fa3b8'];
   window.OCRutas = {
     // Un color por hermandad: el de su hábito (o la paleta, sin dato). Hay muchos morados y negros el mismo día: el que se parece a otro ya
     // puesto se mueve en luz y en tono, lo justo para distinguirse. Devuelve [{ c: color, igual: si es el del hábito tal cual }]
     colores: function (hs) {
       var puestos = [], sal = hs.map(function () { return null; });
-      var lejos = function (o) { var d = 9; puestos.forEach(function (p) { d = Math.min(d, Math.hypot(1.3 * (o[0] - p[0]), o[1] - p[1], o[2] - p[2])); }); return d; };
+      var lejos = function (o) { var d = 9; puestos.forEach(function (p) { d = Math.min(d, Math.hypot(o[0] - p[0], o[1] - p[1], o[2] - p[2])); }); return d; };
       var poner = function (i, hex, igual) { puestos.push(oklab(hex)); sal[i] = { c: hex, igual: igual }; };
       // primero, un hábito de cada color (el suyo, sin tocar); después, los repetidos y los que no tienen dato
       var cola = [];
@@ -147,9 +147,11 @@
       cola.forEach(function (q) {
         var mejor = null, nota = -1, cands = [];
         if (q[1] && /^#[0-9a-f]{6}$/i.test(q[1])) {
+          // si ni así se separa (un día con tres blancos o cuatro negros), la paleta: distinguirlo importa más que el parecido
           var o = oklab(q[1]), c = Math.max(0.05, Math.hypot(o[1], o[2])), t = Math.atan2(o[2], o[1]);
           [[0.1, 0], [-0.12, 0], [0, 0.45], [0, -0.45], [0.1, 0.45], [0.1, -0.45], [-0.12, 0.45], [-0.12, -0.45], [0.04, 0.85], [0.04, -0.85], [-0.1, 0.85], [-0.1, -0.85]].forEach(function (v) { var L = Math.min(0.92, Math.max(0.66, o[0] + v[0])); cands.push(deOklab(L, c * Math.cos(t + v[1]), c * Math.sin(t + v[1]))); });
-        } else cands = PALETA;
+        }
+        cands = cands.concat(PALETA);
         cands.some(function (x) { var d = lejos(oklab(x)); if (d > nota) { nota = d; mejor = x; } return d >= 0.1; });
         poner(q[0], mejor, false);
       });
