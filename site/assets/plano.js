@@ -430,7 +430,7 @@
             tc = Math.min(OCRutas.cabeza(h, T), ult); cab = enTramo(pts, tc) || paso; d = 'M' + paso.x + ' ' + paso.y;
             for (var k = paso.i + 1; k <= cab.i; k++) d += 'L' + pts[k][0] + ' ' + pts[k][1];
             if (cab.i >= paso.i) d += 'L' + cab.x + ' ' + cab.y;
-            if (Math.hypot(cab.x - cruz.x, cab.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
+            if (!OCRutas.detras(h, T) && Math.hypot(cab.x - cruz.x, cab.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
           }
           // y la próxima media hora de su cabeza, como en «En la calle»
           var meta = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult)), gc = OCRutas.grupo(h.hc); gC.appendChild(gc.g); cortejos.push(gc);

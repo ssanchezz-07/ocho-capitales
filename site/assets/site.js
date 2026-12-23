@@ -188,10 +188,9 @@
     },
     // La cabeza de una cofradía (su cruz de guía), contada en la hora del paso: cuándo llegará él a donde la cruz está a las «t». Cada una
     // tiene sus horas en el itinerario y la ventaja cambia por el camino. Es la misma cuenta que la app (calle3d/cortejo.ts)
-    cabeza: function (h, t) {
-      var p = h.t.paso, z = h.t.cruz; if (!p || !z || p.length < 2 || !z.length) return t;
-      var c = h.enLinea || (h.enLinea = enLinea(p, z)); return Math.max(t, interpola(c.S, c.T, interpola(c.zT, c.zS, t)));
-    },
+    cabeza: function (h, t) { return Math.max(t, enPaso(h, t)); },
+    // Los horarios ponen a la cruz por detrás de su paso: no puede ser, así que no se pinta y el cortejo empieza en el paso (como en la app)
+    detras: function (h, t) { return enPaso(h, t) < t - 0.1; },
     // Tramo sin calle conocida: recta de más de 150 m entre dos puntos oficiales, o estimado
     sinCalle: function (a, b) { return !!a[5] || (!a[6] && !b[6] && Math.hypot(b[0] - a[0], b[1] - a[1]) > 150); },
     // Por dónde va a pasar: del punto «de» al punto «a» del recorrido (lo que da enTramo). Devuelve el trazo y su punta (sitio y rumbo)
@@ -218,6 +217,11 @@
   };
   var OCRutas = window.OCRutas;
   function interpola(xs, ys, x) { if (x <= xs[0]) return ys[0]; for (var i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1] || 1); return ys[ys.length - 1]; }
+  // La hora del paso en el sitio por donde va la cruz a las «t», aunque ya haya pasado
+  function enPaso(h, t) {
+    var p = h.t.paso, z = h.t.cruz; if (!p || !z || p.length < 2 || !z.length) return t;
+    var c = h.enLinea || (h.enLinea = enLinea(p, z)); return interpola(c.S, c.T, interpola(c.zT, c.zS, t));
+  }
   // Dónde cae cada punto de la cruz sobre la línea del paso (metros desde la salida), siempre hacia delante: el reparto que menos se aparta de
   // la calle en conjunto y, a igualdad (ida y vuelta por la misma), el que cuadra con la hora. Punto a punto se colaba en la calle de vuelta
   function enLinea(p, z) {

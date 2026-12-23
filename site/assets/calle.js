@@ -488,8 +488,8 @@
       var g = capas.marcas.querySelector('.oc-c-marca[data-s="' + h.s + '"]'), cz = capas.marcas.querySelector('[data-cruz="' + h.s + '"]');
       if (g && paso) ms.push({ g: g, h: h, x: paso.x, y: paso.y, px: paso.x, py: paso.y, sel: g.classList.contains('is-sel'), viva: paso.estado === 'calle' || !!(cruz && cruz.estado === 'calle') });
       if (tres && ms.length && ms[ms.length - 1].h === h) sube(ms[ms.length - 1], h);
-      if (tres && cz && cruz) { var qz = tres.pos(cruz.x, cruz.y); cz.style.display = qz[2] && tres.escala() > 0.45 ? '' : 'none'; cz.setAttribute('cx', qz[0].toFixed(1)); cz.setAttribute('cy', qz[1].toFixed(1)); cz.setAttribute('r', '4.6'); }
-      else if (cz && cruz) { cz.setAttribute('cx', cruz.x.toFixed(1)); cz.setAttribute('cy', cruz.y.toFixed(1)); cz.setAttribute('r', (4.6 * Z).toFixed(2)); }
+      if (tres && cz && cruz) { var qz = tres.pos(cruz.x, cruz.y); cz.style.display = qz[2] && tres.escala() > 0.45 && !OCRutas.detras(h, T) ? '' : 'none'; cz.setAttribute('cx', qz[0].toFixed(1)); cz.setAttribute('cy', qz[1].toFixed(1)); cz.setAttribute('r', '4.6'); }
+      else if (cz && cruz) { cz.style.display = OCRutas.detras(h, T) ? 'none' : ''; cz.setAttribute('cx', cruz.x.toFixed(1)); cz.setAttribute('cy', cruz.y.toFixed(1)); cz.setAttribute('r', (4.6 * Z).toFixed(2)); }
     });
     var e = Z * escMarca(), R = Math.max(46 * e, 40 * Z), hayUna = !!sel; // diámetro del medallón con su galón, en metros a este zoom
     for (var it = 0; it < 8; it++) for (var a = 0; a < ms.length; a++) for (var b = a + 1; b < ms.length; b++) {
@@ -546,7 +546,7 @@
             d += (enRecta ? 'M' : 'L') + fin.x + ' ' + fin.y;
           }
           // la cruz de guía solo se une si está junto a donde acaba el cortejo (si no, sería una recta inventada a través de la ciudad)
-          if (Math.hypot(fin.x - cruz.x, fin.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
+          if (!OCRutas.detras(h, T) && Math.hypot(fin.x - cruz.x, fin.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
         }
         if (trz) trazo3d(trz, h, pts, paso, cabeza, tc, ult);
         else {
