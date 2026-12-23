@@ -6,7 +6,7 @@
 // la trae así, se quita (`fila` vacía): nunca se inventa otra.
 // También es un error que la hora de un punto sea anterior a la del punto de antes, que entre dos horas haya que ir a más de RITMO
 // metros por minuto, que dos sitios separados tengan la misma hora o que falte la hora de salida o la de entrada.
-// Con --web se mira además lo que sale publicado (app/v1/recorridos): las horas de los puntos que no la traen se reparten al
+// Con --web se mira además lo que sale publicado (data/calle, lo mismo que lleva /app/v1/recorridos): las horas de los puntos que no la traen se reparten al
 // compilar la web, y si se reparten mal el paso adelanta a su cruz aunque los datos estén bien.
 // Uso: node tools/itinerarios/revisar-cruz.mjs [--todo] [--web site/dist]     (--todo lista también lo que queda por debajo del margen)
 import fs from 'node:fs';
@@ -103,7 +103,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const w = process.argv.indexOf('--web');
   if (w > 0) {
-    const V = path.join(process.argv[w + 1] || 'site/dist', 'app', 'v1', 'recorridos'); let g = 0;
+    const V = path.join(process.argv[w + 1] || 'site/dist', 'data', 'calle'); let g = 0;
     for (const f of fs.readdirSync(V).filter((x) => x.endsWith('.json')).sort()) {
       const J = JSON.parse(fs.readFileSync(path.join(V, f), 'utf8')), [la0, lo0] = J.origen;
       // metros desde el origen del plano y minutos con decimales; «mist» es el misterio cuando además hay cruz y palio
