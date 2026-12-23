@@ -1,16 +1,20 @@
-// Ocho Capitales: que ningún recorrido publicado se dibuje mal en dos cosas que se veían en el plano (23-dic-2026):
+// Ocho Capitales: que ningún recorrido publicado se dibuje mal en lo que se veía mal en el plano (23-dic-2026):
 //   1. Idas y vueltas falsas: el trazado se salía hasta un punto mal situado y volvía sobre sus pasos. Solo se admiten las del itinerario
 //      oficial, apuntadas con su motivo en trazados-admitidos.json.
 //   2. El paso por dentro del templo (en Sevilla, de la puerta de San Miguel a la de Palos) dibujado por fuera, dando la vuelta al edificio.
+//   3. Rectas largas sin calle: el plano las pinta a trazos y sin cortejo.
+//   4. Trazados movidos sin revisar: el dibujo tiene que ser el que se dio por bueno (trazados-revisados.json). Si se cambia a propósito, se
+//      mira en el plano y se apunta con conservar-trazados.mjs --fijar <ciudad>.
 // Sale con error si encuentra algo. Uso: node tools/itinerarios/revisar-trazados.mjs [ciudad]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CIUDADES, idasYVueltas, tramosPorDentro } from './trazados.mjs';
+import { CIUDADES, dibujo, huella, idasYVueltas, rectasSinCalle, tramosPorDentro } from './trazados.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const { admitidas } = JSON.parse(fs.readFileSync(path.join(DIR, 'trazados-admitidos.json'), 'utf8'));
-const errores = [], vistas = new Set();
+const revisados = JSON.parse(fs.readFileSync(path.join(DIR, 'trazados-revisados.json'), 'utf8'));
+const errores = [], vistas = new Map();
 const solo = process.argv[2];
 if (solo && !CIUDADES.includes(solo)) { console.error(`No hay recorridos de «${solo}»`); process.exit(1); }
 let total = 0;
@@ -21,9 +25,14 @@ for (const ciudad of solo ? [solo] : CIUDADES) {
     total++;
     const clave = `${slug}|${capa}`;
     for (const p of idasYVueltas(puntos)) {
-      if (admitidas[clave] && p.metros <= admitidas[clave].metros && !vistas.has(clave)) vistas.add(clave);
+      const a = admitidas[clave], n = vistas.get(clave) || 0;
+      if (a && p.metros <= a.metros && n < (a.veces || 1)) vistas.set(clave, n + 1);
       else errores.push(`${clave}: va y vuelve ${p.metros} m por el mismo sitio (${p.lugares.join(', ') || 'sin punto'})`);
     }
+    for (const lugar of rectasSinCalle(puntos)) errores.push(`${clave}: desde «${lugar}» hay más de 150 m en línea recta sin calle`);
+    const visto = revisados[ciudad]?.[clave];
+    if (!visto) errores.push(`${clave}: trazado sin revisar`);
+    else if (visto.dibujo !== huella(dibujo(puntos))) errores.push(`${clave}: el trazado ha cambiado desde que se revisó`);
     const dentro = new Set(tramosPorDentro(ciudad, puntos));
     puntos.forEach((p, k) => {
       if (dentro.has(k) && !p.interior) errores.push(`${clave}: de «${p.lugar}» a «${puntos[k + 1].lugar}» va por dentro del templo y no está marcado`);
@@ -35,5 +44,5 @@ for (const ciudad of solo ? [solo] : CIUDADES) {
 if (!solo) for (const c of Object.keys(admitidas)) if (!vistas.has(c)) errores.push(`trazados-admitidos.json: «${c}» ya no tiene ida y vuelta; quítala`);
 
 errores.forEach((e) => console.error('✗', e));
-console.log(`Trazados: ${total} recorridos, ${vistas.size} idas y vueltas admitidas, ${errores.length} errores`);
+console.log(`Trazados: ${total} recorridos, ${[...vistas.values()].reduce((a, b) => a + b, 0)} idas y vueltas admitidas, ${errores.length} errores`);
 process.exit(errores.length ? 1 : 0);

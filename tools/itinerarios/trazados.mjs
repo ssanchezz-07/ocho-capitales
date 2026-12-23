@@ -1,5 +1,7 @@
 // Ocho Capitales: medidas sobre el trazado de un recorrido (site/data/recorridos/<ciudad>.json), comunes a revisar-trazados.mjs y a
 // conservar-trazados.mjs.
+import crypto from 'node:crypto';
+
 export const CIUDADES = ['almeria', 'cadiz', 'cordoba', 'granada', 'huelva', 'jaen', 'malaga', 'sevilla'];
 
 // Metros entre dos puntos [lat,lon]; a esta escala basta con el plano.
@@ -16,11 +18,45 @@ export function linea(puntos) {
   return v;
 }
 
-// Idas y vueltas: el trazado llega hasta un vértice y se desanda por el mismo sitio. Devuelve, por cada una, el vértice de la punta (i),
-// cuántos vértices se desandan (j), los metros de la ida y los puntos del itinerario que quedan dentro. «max» deja fuera las que son
-// un trayecto entero de ida y vuelta por la misma calle.
-const JUNTOS_M = 6;
-export function idasYVueltas(puntos, { min = 8, max = 400 } = {}) {
+// Idas y vueltas: el trazado llega hasta un sitio y se desanda por la misma calle. Se mide sobre la línea troceada cada 5 m, porque la ida y
+// la vuelta no siempre llevan los mismos vértices; por debajo de «min» son esquinas muy cerradas, no idas y vueltas. Devuelve, por cada una, los metros de la ida y los puntos del itinerario que quedan dentro.
+const JUNTOS_M = 6, PASO_M = 5;
+export function idasYVueltas(puntos, { min = 22 } = {}) {
+  const v = linea(puntos), t = [];
+  v.forEach((q, k) => {
+    if (k) {
+      const a = v[k - 1], n = Math.floor(metros(a, q) / PASO_M);
+      for (let m = 1; m <= n; m++) { const f = m / (n + 1); t.push([a[0] + (q[0] - a[0]) * f, a[1] + (q[1] - a[1]) * f, null]); }
+    }
+    t.push(q);
+  });
+  const r = [];
+  for (let i = 1; i < t.length - 1; i++) {
+    // la vuelta puede ir unos centímetros más corta o más larga que la ida: se busca el paso más cercano en una ventana pequeña
+    let a = i, b = i, largo = 0;
+    for (;;) {
+      let mejor = null;
+      for (let da = 0; da <= 2; da++) for (let db = 0; db <= 2; db++) {
+        if (!da && !db) continue;
+        const x = a - da, y = b + db;
+        if (x < 0 || y >= t.length) continue;
+        const d = metros(t[x], t[y]);
+        if (d < JUNTOS_M && da + db >= (mejor ? mejor.s : 2) && (!mejor || da + db > mejor.s || d < mejor.d)) mejor = { x, y, d, s: da + db };
+      }
+      if (!mejor) break;
+      for (let m = mejor.x + 1; m <= a; m++) largo += metros(t[m - 1], t[m]);
+      a = mejor.x; b = mejor.y;
+    }
+    if (largo >= min) {
+      r.push({ metros: Math.round(largo), punta: t[i].slice(0, 2), lugares: t.slice(a, b + 1).filter((q) => q[2] !== null).map((q) => puntos[q[2]].lugar) });
+      i = b;
+    }
+  }
+  return r;
+}
+
+// Lo mismo, pero vértice a vértice, para poder quitarlas: i es el vértice de la punta y j cuántos se desandan.
+function puntas(puntos, max) {
   const v = linea(puntos), r = [];
   for (let i = 1; i < v.length - 1; i++) {
     let j = 0;
@@ -28,11 +64,8 @@ export function idasYVueltas(puntos, { min = 8, max = 400 } = {}) {
     if (!j) continue;
     let largo = 0;
     for (let m = i - j + 1; m <= i; m++) largo += metros(v[m - 1], v[m]);
-    if (largo >= min && largo <= max) {
-      const dentro = v.slice(i - j, i + j + 1).filter((q) => q[2] !== null).map((q) => puntos[q[2]].lugar);
-      r.push({ i, j, metros: Math.round(largo), lugares: dentro });
-      i += j;
-    }
+    if (largo >= 8 && largo <= max) r.push({ i, j });
+    i += j;
   }
   return r;
 }
@@ -42,7 +75,7 @@ export function idasYVueltas(puntos, { min = 8, max = 400 } = {}) {
 export function quitarIdasYVueltas(puntos, tope) {
   let n = 0;
   for (;;) {
-    const pico = idasYVueltas(puntos, { max: tope }).find(({ i, j }) => !linea(puntos).slice(i - j, i + j + 1).some((q) => q[2] === 0 || q[2] === puntos.length - 1));
+    const pico = puntas(puntos, tope).find(({ i, j }) => !linea(puntos).slice(i - j, i + j + 1).some((q) => q[2] === 0 || q[2] === puntos.length - 1));
     if (!pico) return n;
     const v = linea(puntos), base = v[pico.i - pico.j];
     const nueva = [];
@@ -70,7 +103,7 @@ const POR_DENTRO = {
   sevilla: [[/san miguel$/i, /palos$/i]],
   granada: [[/pasiegas/i, /^s\.? ?i\.? catedral/i], [/^s\.? ?i\.? catedral/i, /./]],
   cordoba: [[/^puerta (de )?las cofrad/i, /^interior/i], [/^interior/i, /^(patio|salida)/i]],
-  malaga: [[/estaci[oó]n de penitencia/i, /patio de los naranjos/i]],
+  malaga: [[/estaci[oó]n de penitencia/i, /patio de los naranjos/i], [/^s\.i\.c\.b\.?$/i, /^c[ií]ster/i]],
 };
 export function tramosPorDentro(ciudad, puntos) {
   const r = [];
@@ -82,3 +115,15 @@ export function tramosPorDentro(ciudad, puntos) {
 
 // Lo que dice el itinerario, sin el dibujo: si no cambia, el trazado revisado sigue valiendo.
 export const itinerario = (puntos) => puntos.map((p) => [p.lugar, p.hora || ''].join('@')).join('|');
+
+// Rectas de más de 150 m sin ninguna calle: «En la calle» las da por no enrutadas (las dibuja a trazos y no pinta el cortejo). Si la calle
+// es de verdad recta, basta un vértice en medio. Devuelve los puntos donde empiezan.
+export const RECTA_M = 150;
+export function rectasSinCalle(puntos) {
+  const p = puntos.filter((x) => x.lat != null);
+  return p.slice(0, -1).filter((x, k) => !x.via && !x.interior && metros([x.lat, x.lon], [p[k + 1].lat, p[k + 1].lon]) > RECTA_M).map((x) => x.lugar);
+}
+
+// El dibujo sin el itinerario: si cambia, alguien ha movido el trazado y hay que volver a mirarlo.
+export const dibujo = (puntos) => puntos.map((p) => [p.lat, p.lon, p.interior ? 'i' : '', ...(p.via || []).flat()].join(',')).join('|');
+export const huella = (texto) => crypto.createHash('sha256').update(texto).digest('hex').slice(0, 12);

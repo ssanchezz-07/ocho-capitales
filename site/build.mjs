@@ -2472,7 +2472,8 @@ function datosCalle(c) {
       let prevT = null; for (let i = 0; i < tt.length; i++) { if (tt[i] == null) continue; if (prevT != null && tt[i] < prevT - 180) tt[i] += 1440; prevT = tt[i]; }
       // En una jornada «… y Madrugada» (Cádiz, Córdoba), la que sale pasada la medianoche va detrás de la tarde, no al principio
       const t0 = tt.find((t) => t != null);
-      if (/ y madrugada$/i.test(h.dia) && t0 != null && t0 < 720) for (let i = 0; i < tt.length; i++) if (tt[i] != null) tt[i] += 1440;
+      // Igual la que la guía pone al final de su día y sale pasada la medianoche: «trasMedianoche» en data/recorridos (El Silencio de Granada, Jueves Santo a las 00:00)
+      if ((e.trasMedianoche || / y madrugada$/i.test(h.dia)) && t0 != null && t0 < 720) for (let i = 0; i < tt.length; i++) if (tt[i] != null) tt[i] += 1440;
       // La franja es solo la fila de la rejilla: manda la hora exacta. Un punto sin hora exacta cuya franja no cae entre las horas
       // exactas de sus vecinos (la anterior y la siguiente que la tengan) se queda sin franja y se reparte por la distancia andada,
       // como los puntos sin hora. Antes la franja empujaba la hora oficial (abajo, «el tiempo nunca retrocede»): en Vera Cruz y

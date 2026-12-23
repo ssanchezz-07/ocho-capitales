@@ -1,9 +1,10 @@
 {
-  "nota": "Idas y vueltas reales: el itinerario oficial pasa dos veces por la misma calle. Cualquier otra es un error del trazado y revisar-trazados.mjs la señala. «metros» es el máximo que se admite.",
+  "nota": "Idas y vueltas reales: el itinerario oficial pasa dos veces por la misma calle. Cualquier otra es un error del trazado y revisar-trazados.mjs la señala. «metros» es el máximo que se admite y «veces», cuántas (una si no se dice).",
   "admitidas": {
-    "la-resurreccion-cadiz|paso": { "metros": 270, "motivo": "Sube y baja por Santiago y Compañía para hacer estación en la Catedral; el itinerario oficial repite las calles." },
+    "la-resurreccion-cadiz|paso": { "metros": 880, "motivo": "Va de San Antonio a la Catedral y vuelve por las mismas calles: el itinerario oficial las repite en orden inverso." },
     "la-buena-muerte-cordoba|paso": { "metros": 50, "motivo": "Entra en la Catedral por la Puerta de las Cofradías, sale al Patio de los Naranjos y vuelve a la Puerta del Perdón." },
-    "bendicion-y-esperanza-sevilla|paso": { "metros": 105, "motivo": "Se acerca a la parroquia de Santa Genoveva y regresa por la misma calle." },
-    "la-humildad-la-espiga-sevilla|cruz de guía": { "metros": 140, "motivo": "El itinerario pasa dos veces por la avenida de Altamira." }
+    "amor-malaga|paso": { "metros": 80, "veces": 2, "motivo": "Sube por Fernando el Católico hasta Ladrón de Guevara y baja por la misma calle; la casa hermandad está en ese tramo." },
+    "esperanza-malaga|paso": { "metros": 65, "motivo": "El itinerario pasa por la glorieta de Lola Carrera antes de tomar Hilera hacia el puente." },
+    "fusionadas-malaga|paso": { "metros": 150, "motivo": "Baja al pasillo de Santa Isabel y sube por Cisneros, la misma calle que une la casa hermandad con el pasillo." }
   }
 }
