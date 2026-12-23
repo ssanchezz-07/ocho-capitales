@@ -91,7 +91,7 @@ strong, b { font-weight: 700; }
 .oc-muted { color: var(--muted); }
 .oc-center { text-align: center; }
 .oc-break { overflow-wrap: anywhere; }
-.oc-skip { position: fixed; left: 12px; top: -100px; z-index: 100; background: var(--surface); color: var(--ink); padding: 12px 16px; border-radius: var(--r); box-shadow: var(--shadow-lg); font-weight: 700; }
+.oc-skip { position: fixed; left: 12px; max-width: calc(100vw - 24px); top: -100px; z-index: 100; background: var(--surface); color: var(--ink); padding: 12px 16px; border-radius: var(--r); box-shadow: var(--shadow-lg); font-weight: 700; }
 .oc-skip:focus { top: calc(12px + env(safe-area-inset-top)); }
 
 /* ---------- cabecera: papel, filete de tinta y filete de oro ---------- */
@@ -141,7 +141,7 @@ strong, b { font-weight: 700; }
 }
 
 /* ---------- barra inferior (móvil) ---------- */
-.oc-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.oc-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .oc-tabbar a, .oc-tabbar button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: var(--tabbar-h); padding: 6px 2px; border: 0; background: none; color: var(--muted); font-size: .75rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: color var(--duration-fast) var(--ease-out); }
 .oc-tabbar .oc-i { width: 24px; height: 24px; transition: transform var(--duration-instant) var(--ease-out); }
 .oc-tabbar a:active .oc-i, .oc-tabbar button:active .oc-i { transform: scale(.88); }
@@ -262,7 +262,7 @@ strong, b { font-weight: 700; }
 .oc-field-grow { flex: 1 1 260px; }
 .oc-field label, .oc-label { font-size: .92rem; font-weight: 700; color: var(--ink); }
 .oc-field input, .oc-field select, .oc-searchform input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--field-line); border-radius: var(--r); background: var(--bg); color: var(--ink); transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out); }
-.oc-field select { appearance: none; -webkit-appearance: none; padding-right: 38px; min-width: 10.5rem; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d5466' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; cursor: pointer; }
+.oc-field select { appearance: none; -webkit-appearance: none; padding-right: 38px; min-width: min(10.5rem, 100%); max-width: 100%; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d5466' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; cursor: pointer; }
 .oc-field input:focus, .oc-field select:focus, .oc-searchform input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); outline: none; }
 .oc-field input::placeholder, .oc-searchform input::placeholder { color: var(--muted); opacity: 1; }
 .oc-field .oc-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
@@ -504,7 +504,7 @@ html[data-city] .oc-daypanel { grid-template-columns: minmax(0, 1fr); }
 /* ---------- pie ---------- */
 .oc-footer { background: var(--surface); border-top: 1px solid var(--line); padding: 40px 0 calc(28px + var(--tabbar-h) + env(safe-area-inset-bottom)); color: var(--muted); font-size: .98rem; }
 @media (min-width: 960px) { .oc-footer { padding-bottom: 28px; } }
-.oc-footer-grid { display: grid; gap: 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.oc-footer-grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.6rem), 1fr)); }
 .oc-footer-brand { grid-column: 1 / -1; }
 @media (min-width: 900px) { .oc-footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } .oc-footer-brand { grid-column: auto; } }
 .oc-footer .oc-logo { color: var(--ink); }
@@ -843,7 +843,7 @@ body { font-size: 1.0625rem; line-height: 1.55; letter-spacing: -.003em; }
 .oc-mono, .oc-crumbs ol, .oc-facts dt, .oc-table th, .oc-acomp dt, .oc-cal-day .oc-h3, .oc-city, .oc-news-meta, .oc-ev-meta, .oc-entry-meta, .oc-footer h2, .oc-daytitle, .oc-group-title span, .oc-plate-top, .oc-plate-meta, .oc-daytabs [role="tab"] small, .oc-stats span, .oc-h2 small { font-size: .8125rem; letter-spacing: .02em; }
 .oc-h3 { font-size: .875rem; }
 .oc-pin { font-size: .78rem; }
-.oc-tabbar a, .oc-tabbar button { font-size: .8125rem; }
+.oc-tabbar a, .oc-tabbar button { font-size: min(.8125rem, 4.2vw); } /* con la letra al 200 % los cinco rótulos siguen cabiendo */
 /* El nombre canónico de la hermandad se lee entero: cursiva Newsreader (el énfasis de la marca), sin mayúsculas */
 .oc-subtitle { font: italic 500 1.0625rem/1.4 var(--it); letter-spacing: 0; text-transform: none; color: var(--ink); max-width: 60ch; }
 /* Titulares grandes: el apretado de letra no baja de -0,04em, para que no se peguen las letras */
