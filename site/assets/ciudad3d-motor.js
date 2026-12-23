@@ -20,6 +20,17 @@ function sol(t, dec = 3.45, lon = -5.99, lat = 37.386) {
         alt: al / RAD
     };
 }
+function solEn(fecha, t, lon, lat) {
+    const m0 = Date.parse(`${fecha}T00:00:00Z`);
+    if (Number.isNaN(m0)) return sol((t % 1440 + 1440) % 1440, undefined, lon, lat);
+    const ya = m0 + t * 60000, y = new Date(ya).getUTCFullYear();
+    const domingo = (mes)=>{
+        const u = new Date(Date.UTC(y, mes, 31, 2));
+        return +u - u.getUTCDay() * 864e5;
+    };
+    const verano = ya >= domingo(2) && ya < domingo(9), n = (ya - Date.UTC(y, 0, 0)) / 864e5;
+    return sol(((t + (verano ? 0 : 60)) % 1440 + 1440) % 1440, -23.44 * Math.cos((n + 10) * 2 * Math.PI / 365.24), lon, lat);
+}
 const FILAS = [
     [
         -14,
@@ -283,7 +294,7 @@ mediump float rui(highp vec2 p){highp vec2 i=floor(p);mediump vec2 f=fract(p);f=
 #else
 #define rui(p) .5
 #endif
-mediump vec2 lc(highp vec2 p){highp vec2 u=(p-uVen.xy)/uVen.zw;mediump vec2 b=smoothstep(0.,.06,u)*smoothstep(1.,.94,u);return texture(tCir,u).rg*b.x*b.y;}
+mediump vec2 lc(highp vec2 p){highp vec2 u=(p-uVen.xy)/uVen.zw;mediump vec2 b=smoothstep(0.,.06,u)*(1.-smoothstep(.94,1.,u));return texture(tCir,u).rg*b.x*b.y;}
 mediump float lf(highp vec2 p){return texture(tFar,(p-uTodo.xy)/uTodo.zw).r;}
 mediump vec3 fin(mediump vec3 c,highp vec3 p){highp float d=distance(p.xy,uOjo.xy)/uLej;mediump float k=1.-exp(-pow(max(0.,d-.35)*1.15,1.7));c=mix(c,uHor,clamp(k,0.,1.));c*=.69;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14)*.98;return mix(vec3(dot(c,vec3(.3,.6,.1))),c,1.1);}
 `;
@@ -297,7 +308,7 @@ void main(){float s=float(gl_VertexID&1),z=float(gl_VertexID>>1)*aU.x*.1;vec2 a=
 #endif
 }`;
 const F_M = `in vec3 p;flat in vec2 n;in vec4 d;out vec4 o;void main(){float id=d.y,k=d.z,H=d.w,z=p.z,t=fract(id*3.3+.013);mediump vec3 a=k>.5&&k<1.5?vec3(.74,.60,.44):t<.52?vec3(.86,.83,.78):t<.74?vec3(.88,.72,.47):t<.86?vec3(.70,.36,.27):vec3(.83,.72,.66),emi=vec3(0.);
- if(k<.5||k>1.5){vec2 c=vec2(d.x/3.1,z/3.4),g=fract(c),ce=floor(c);float an=fwidth(c.x)+fwidth(c.y),le=1.-smoothstep(.35,1.1,an);if(le>0.){float v=smoothstep(.30,.36,g.x)*smoothstep(.70,.64,g.x)*smoothstep(.16,.2,g.y)*smoothstep(.82,.78,g.y)*step(z,H-1.1)*step(2.,H-2.)*le;float hv=h1(ce+id*91.);a=mix(a,vec3(.16,.15,.17),v*.8);emi=vec3(1.,.68,.34)*(v*step(.72,hv)*(.35+.9*fract(hv*17.))*uFar*.85);a*=1.-.22*smoothstep(.05,.0,abs(g.y-.08))*le;}}
+ if(k<.5||k>1.5){vec2 c=vec2(d.x/3.1,z/3.4),g=fract(c),ce=floor(c);float an=fwidth(c.x)+fwidth(c.y),le=1.-smoothstep(.35,1.1,an);if(le>0.){float v=smoothstep(.30,.36,g.x)*(1.-smoothstep(.64,.70,g.x))*smoothstep(.16,.2,g.y)*(1.-smoothstep(.78,.82,g.y))*step(z,H-1.1)*step(2.,H-2.)*le;float hv=h1(ce+id*91.);a=mix(a,vec3(.16,.15,.17),v*.8);emi=vec3(1.,.68,.34)*(v*step(.72,hv)*(.35+.9*fract(hv*17.))*uFar*.85);a*=1.-.22*(1.-smoothstep(.0,.05,abs(g.y-.08)))*le;}}
  if(z<1.4)a=mix(a,vec3(.62,.45,.24),.55);if(z>H-.7)a*=.86;
  float ld=max(0.,dot(n,uDir.xy));float s=ld>0.&&uSol.r>.02?som(p,vec3(n,0.)):0.;mediump vec3 L=uSol*ld*s+uAmb*(.85*mix(.62,1.,clamp(z/max(6.,H*.8),0.,1.)));
  vec2 q=p.xy+n*1.6;mediump vec2 C=lc(q);if(C.x+C.y>.01){float g=max(0.,lc(q+n*4.).x-C.x*.55);L+=vec3(1.,.58,.22)*((C.x*.45+g*2.2)*exp(-pow(max(0.,z)/8.5,1.3))*uCir*2.6)+vec3(1.,.50,.18)*(C.y*uCir*.3*exp(-z/16.));}
@@ -350,10 +361,10 @@ void main(){mediump vec3 m=texture(t,u).rgb;
 #endif
  o=vec4(m,1.);}`;
 const F_G = `in vec2 u;uniform float uT,uLlu;uniform vec2 uRes;out vec4 o;float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
-float g(vec2 p,float s,float v){p=vec2(p.x+p.y*.09,p.y)*vec2(s,s*.055);float c=floor(p.x),f=fract(p.x)-.5,y=p.y+uT*v+h(vec2(c,3.))*9.,k=h(vec2(c,floor(y)));return smoothstep(.10,.0,abs(f+(k-.5)*.7))*smoothstep(0.,.5,fract(y))*step(fract(y),.62)*step(.55,k);}
+float g(vec2 p,float s,float v){p=vec2(p.x+p.y*.09,p.y)*vec2(s,s*.055);float c=floor(p.x),f=fract(p.x)-.5,y=p.y+uT*v+h(vec2(c,3.))*9.,k=h(vec2(c,floor(y)));return (1.-smoothstep(.0,.10,abs(f+(k-.5)*.7)))*smoothstep(0.,.5,fract(y))*step(fract(y),.62)*step(.55,k);}
 void main(){vec2 p=u*vec2(uRes.x/uRes.y,1.)*uRes.y/800.*uRes.x/uRes.x;o=vec4(vec3(.62,.70,.80)*((g(p,34.,2.4)*.5+g(p+3.,60.,2.)*.3)*.42*uLlu),0.);}`;
 const V_R = `layout(location=0)in vec2 aP;uniform mat4 mVP;uniform float uTam;void main(){gl_Position=mVP*vec4(aP,.5,1.);gl_PointSize=uTam;}`;
-const F_R = `uniform vec4 uC;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q);if(d>1.)discard;float b=smoothstep(.62,.5,d);o=vec4(mix(vec3(.08,.03,.11),uC.rgb,b),mix(.55,uC.a,b)*smoothstep(1.,.85,d));}`;
+const F_R = `uniform vec4 uC;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q);if(d>1.)discard;float b=(1.-smoothstep(.5,.62,d));o=vec4(mix(vec3(.08,.03,.11),uC.rgb,b),mix(.55,uC.a,b)*(1.-smoothstep(.85,1.,d)));}`;
 // ---- motor
 const CALIDAD = {
     alta: {
@@ -522,8 +533,8 @@ class Motor {
             g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, this.vb.sueI);
         });
         this.vf = this.vao(()=>this.at('far', 0, 2, g.SHORT, 4, 0));
-        const S = 30000;
-        this.vb.base = this.buffer(g.ARRAY_BUFFER, new Int16Array([
+        const S = 20000 / this.J.esc;
+        this.vb.base = this.buffer(g.ARRAY_BUFFER, new Float32Array([
             -S,
             -S,
             0,
@@ -541,7 +552,7 @@ class Motor {
             0,
             9
         ]));
-        this.vq = this.vao(()=>this.at('base', 0, 4, g.SHORT, 8, 0));
+        this.vq = this.vao(()=>this.at('base', 0, 4, g.FLOAT, 16, 0));
         this.vac = g.createVertexArray();
         this.calidad(nivel);
     }
@@ -785,6 +796,7 @@ class Motor {
             ...x,
             r
         };
+        if (g.checkFramebufferStatus(g.FRAMEBUFFER) !== g.FRAMEBUFFER_COMPLETE) throw new Error('No cabe la imagen en la tarjeta gráfica');
     }
     sombras(S, D, K) {
         const g = this.g, ra = Math.min(1000, K.D * 1.05), cx = K.x - K.sr * ra * 0.35, cy = K.y - K.cr * ra * 0.35, z = this.zs;
