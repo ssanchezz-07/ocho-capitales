@@ -5,7 +5,7 @@
 - **Por defecto:** el medallón de cada hermandad que está en la calle, el tramo que ocupa su cortejo y una flecha con lo que recorre en los próximos 30 minutos, todo en su color. Las que no están en la calle son un punto pequeño en su sitio. Se probó una red fina y neutra con las calles por las que pasa algo ese día: se confundía con el callejero y se quitó.
 - **El recorrido entero** sale solo al elegir una, con flechas de sentido y la vuelta más fina; las demás se apagan.
 - **De lejos** el cortejo es una línea limpia; los cirios y la cruz de guía aparecen al acercarse.
-- **En la portada,** con la ciudad entera a la vista (móvil), solo los medallones: las líneas quedaban tapadas y asomaban puntas sueltas.
+- **En la portada,** con la ciudad entera a la vista, solo los medallones: las líneas quedaban tapadas y asomaban puntas sueltas.
 - **Encuadre:** el plano se ajusta a donde están ahora y a su próxima media hora, también al soltar la hora o al reproducir, salvo que la persona haya movido el plano.
 - **En qué se basa:** las apps de cofradías enseñan cabeza y cola de cada procesión, y las de transporte dejan el detalle para cuando se toca una línea.
 - **Color:** el del hábito. El que se parece demasiado a otro del mismo día se mueve hasta distinguirse (0,10 o más en OKLab en las 8 capitales). La ficha dice «Color del recorrido: su hábito» si es el mismo, y solo «Su hábito» si se ha movido. El mismo color va en el aro del medallón y en el de la foto de la lista.
