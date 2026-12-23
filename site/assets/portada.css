@@ -175,14 +175,19 @@
 .oc-vela-luz { --x: var(--px); --y: var(--py); position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: 64px; height: 64px; margin: -32px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 240 200 / .95), rgb(255 200 110 / .5) 16%, rgb(255 160 70 / .16) 46%, rgb(255 150 60 / 0)); opacity: .6; }
 @media (max-aspect-ratio: 3/4) { .oc-vela-foto { --r: .55; --cx: .52; --sx: 50vw; } .oc-vela-luz { --x: var(--mx); --y: var(--my); width: 44px; height: 44px; margin: -22px; } }
 @media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 1/1) { .oc-vela-foto { --sx: 52vw; } }
-/* el nazareno (la misma cuenta, en vela.js): en pantallas de pie y bajas la foto baja, para que la llama y la cara queden siempre debajo
-   de los textos, que acaban en --bajo. Con el móvil tumbado sube, y la llama queda en medio de lo que se ve */
+/* el nazareno (la misma cuenta, en vela.js): en pantallas de pie y bajas la imagen baja, para que la cara y la llama queden siempre debajo
+   de los textos, que acaban en --bajo. Con el móvil tumbado sube, y la llama queda en la parte de abajo de lo que se ve. La cámara acaba un
+   poco más cerca (CERCA, en vela.js): al llegar desde la portada, la imagen sigue acercándose desde donde iba el vuelo (--z) */
+.oc-vela[data-vela="proxima"] .oc-vela-foto img { transform: scale(1.07); transform-origin: 70% 76%; }
+@media (max-aspect-ratio: 3/4) { .oc-vela[data-vela="proxima"] .oc-vela-foto img { transform-origin: 64% 72%; } }
+@keyframes oc-acerca { from { transform: scale(var(--z, 1)); } }
+.oc-llega .oc-vela[data-vela="proxima"] .oc-vela-foto img { animation: oc-acerca 1.6s cubic-bezier(.25, .9, .4, 1) both; }
 :root { --bajo: 330px; }
 @media (max-width: 700px) and (max-height: 665px) { :root { --bajo: 272px; } }
 @media (max-width: 340px) and (max-height: 665px) { :root { --bajo: 292px; } }
-@media (max-aspect-ratio: 3/4) { .oc-vela[data-vela="proxima"] .oc-vela-foto { bottom: calc(-1 * max(0px, .5 * (179vw - var(--vh)), var(--bajo) + 82.3vw - var(--vh))); } }
+@media (max-aspect-ratio: 3/4) { .oc-vela[data-vela="proxima"] .oc-vela-foto { bottom: calc(-1 * max(0px, var(--bajo) + 87.8vw - var(--vh))); } }
 @media (min-aspect-ratio: 3/4) and (max-height: 559px) and (max-width: 959px) {
-  .oc-vela[data-vela="proxima"] .oc-vela-foto { bottom: auto; top: calc(.5 * (100vh - var(--header-h) - var(--migas) - var(--tabbar-h) - 8px) - var(--fw) / var(--r) * .4976); }
+  .oc-vela[data-vela="proxima"] .oc-vela-foto { bottom: auto; top: calc(.78 * (100vh - var(--header-h) - var(--migas) - var(--tabbar-h) - 8px) - var(--fw) / var(--r) * .76); }
   .oc-vela[data-vela="proxima"] .oc-vela-foto img { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -243,9 +248,13 @@
 /* la llegada: el último fotograma del vuelo y la página están en el mismo sitio; se funden, bajan las barras y entran los textos */
 @media (prefers-reduced-motion: no-preference) {
   .oc-vuela :is(.oc-header, .oc-tabbar, .oc-tabpill, .oc-vela *), .oc-llega :is(.oc-tabpill, .oc-vela *) { view-transition-name: none !important; }
-  :is(.oc-llega, .oc-vuela)::view-transition-old(root) { animation: oc-vuelo-queda .6s linear both; }
-  :is(.oc-llega, .oc-vuela)::view-transition-new(root) { animation: oc-vuelo-funde .55s ease both; mix-blend-mode: normal; }
-  .oc-llega::view-transition-new(oc-header) { animation: oc-vuelo-cae .6s cubic-bezier(.2, .8, .2, 1) both; }
+  :is(.oc-llega, .oc-vuela)::view-transition-old(root) { animation: oc-vuelo-queda .2s linear both; }
+  :is(.oc-llega, .oc-vuela)::view-transition-new(root) { animation: oc-vuelo-funde .18s linear both; mix-blend-mode: normal; }
+  .oc-llega::view-transition-new(oc-header) { animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
+  /* la cabecera y las migas bajan juntas, como una hoja, sobre la misma noche del vuelo; y la barra de abajo sube sobre las velas */
+  .oc-llega .oc-crumbs { position: relative; z-index: 8; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .oc-llega .oc-vela[data-vela="proxima"] .oc-vela-escena { box-shadow: 0 -96px #04020b; }
+  @media (max-width: 959px) { .oc-llega .oc-vela[data-vela="proxima"] .oc-vela-escena { box-shadow: 0 -96px #04020b, 0 60px #140b07; } }
   .oc-llega::view-transition-new(oc-tabbar) { animation: oc-vuelo-sube .6s cubic-bezier(.2, .8, .2, 1) both; }
   .oc-llega .oc-vela :is(.oc-vela-frase, .oc-vela-cab > *) { animation: oc-vuelo-texto .9s cubic-bezier(.2, .8, .2, 1) .3s both; }
   .oc-llega .oc-vela-cab > :nth-child(2) { animation-delay: .4s; }
@@ -254,7 +263,7 @@
 }
 @keyframes oc-vuelo-queda { from, to { opacity: 1; } }
 @keyframes oc-vuelo-funde { from { opacity: 0; } }
-@keyframes oc-vuelo-cae { from { transform: translateY(-100%); } }
+@keyframes oc-vuelo-hoja { from { transform: translateY(calc(-50px - var(--header-h))); } }
 @keyframes oc-vuelo-sube { from { transform: translateY(100%); } }
 @keyframes oc-vuelo-texto { from { opacity: 0; transform: translateY(22px); } }
 /* sin WebGL (o si aún no está listo), un acercamiento de la foto */
@@ -272,6 +281,9 @@
 .oc-vela-js [data-vela="portada"].is-ya .oc-vela-cab > * { transition: none; }
 .oc-vela-js [data-vela="portada"]:not(.is-texto) .oc-vela-txt a { pointer-events: none; }
 
+/* ante el nazareno, los textos van en el cielo, por encima de las velas */
+.oc-vela[data-vela="proxima"] .oc-vela-txt { top: clamp(14px, 6%, 64px); transform: none; }
+@media (min-aspect-ratio: 3/4) and (max-height: 559px) and (max-width: 959px) { .oc-vela[data-vela="proxima"] .oc-vela-velo { background: linear-gradient(90deg, rgb(8 5 18 / .86), rgb(8 5 18 / .74) 34%, rgb(8 5 18 / 0) 58%); } }
 /* móvil y tableta de pie: textos arriba, en el cielo, y Andalucía abajo */
 @media (max-width: 759px), (max-width: 1100px) and (orientation: portrait) {
   .oc-vela-velo { background: linear-gradient(180deg, rgb(8 5 18 / .55), rgb(8 5 18 / .45) 45%, rgb(8 5 18 / 0) 62%); }
