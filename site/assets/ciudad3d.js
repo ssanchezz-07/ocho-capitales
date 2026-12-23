@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var C = null, gl, lienzo, motor, W = 0, H = 0, dpr = 1, quieto = false, nivel = 'media', forzado = false;
-  var vista, meta, viaje = null, t = 0, hora = null, cor = null, color, origen, punto, marcas = [], antes = 0, pide = 0, para = false, lista = false, medidas = [], px = new Uint8Array(4);
+  var vista, meta, viaje = null, t = 0, hora = null, cor = null, color, origen, punto, marcas = [], sol = null, der = 0, antes = 0, pide = 0, para = false, lista = false, medidas = [], px = new Uint8Array(4);
   var dice = function (o) { self.postMessage(o); };
   var falla = function (e) { para = true; dice({ m: 'falla', por: String(e && e.message || e) }); };
 
@@ -55,6 +55,16 @@
   // ---- la cámara y la hora
   var suave = function (k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2; };
   function entre(a, b, k) { return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, e: a.e * Math.pow(b.e / a.e, k), inc: a.inc + (b.inc - a.inc) * k, rum: a.rum + (b.rum - a.rum) * k, py: a.py + (b.py - a.py) * k }; }
+  // la luz de esa fecha y esa hora. De noche se levanta un poco la sombra: en una pantalla al sol no se veían las calles
+  function luz(t) {
+    var c = C.cielo(t, 0, C.sol(((t + sol.mas) % 1440 + 1440) % 1440, sol.dec, origen[1], origen[0])), n = Math.max(0, Math.min(1, (4 - c.s.alt) / 10));
+    c.amb = c.amb.map(function (v) { return v * (1 + 0.5 * n); }); c.far *= 1 + 0.25 * n; return c;
+  }
+  // dónde poner el nombre de la cofradía: en el paso si se ve; si no, en lo primero de su cortejo que caiga en la vista
+  function seVe(c, r) {
+    for (var s = r.a, i = 0; s <= r.b && i < 60; s += 15, i++) { var e = C.enS(cor, s); if (e[4]) continue; var q = C.proyecta(c, e[0], e[1]); if (q[2] > c.near * 2 && q[0] > 62 && q[0] < W - der - 62 && q[1] > 200 && q[1] < H - (der ? 110 : 150)) return q; }
+    return null;
+  }
   function pinta(ms) {
     pide = 0; if (para || !motor || !W || !H) return;
     var dt = Math.min(100, ms - (antes || ms - 16)), sigue = false; antes = ms;
@@ -63,17 +73,18 @@
       var k = Math.min(1, (ms - viaje.ini) / viaje.ms); vista = entre(viaje.de, meta, suave(k)); if (k < 1) sigue = true; else { viaje = null; dice({ m: 'llega' }); }
     } else if (quieto) vista = meta; else { var q = C.acerca(vista, meta, dt); vista = q.v; if (q.quieta) vista = meta; else sigue = true; }
     if (hora) { if (hora.ini == null) hora.ini = ms; var kh = Math.min(1, (ms - hora.ini) / hora.ms); t = hora.de + (hora.a - hora.de) * suave(kh); if (kh < 1) sigue = true; else hora = null; }
-    var c = C.camara(vista, W, H), esc = Math.min(dpr, C.CALIDAD[motor.nivel].esc), w = Math.round(W * esc), h = Math.round(H * esc), a = performance.now(), hs = [], r = cor && C.tramo(cor, t);
+    var c = C.camara(vista, W, H); c.ox = (W - der) / 2; // en ancho, la papeleta tapa la derecha: el punto va al centro de lo que queda
+    var esc = Math.min(dpr, C.CALIDAD[motor.nivel].esc), w = Math.round(W * esc), h = Math.round(H * esc), a = performance.now(), hs = [], r = cor && C.tramo(cor, t);
     if (r) hs.push({ i: 0, a: r.a, b: r.b, v: 1, pal: r.fuera, c: color });
     if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
     try {
-      motor.pinta(c, { cielo: C.cielo(t, 0, C.sol((t % 1440 + 1440) % 1440, 3.45, origen[1], origen[0])), hs: hs, ms: 1200, lluvia: 0, lineas: [] }, w, h);
+      motor.pinta(c, { cielo: luz(t), hs: hs, ms: 1200, lluvia: 0, lineas: [] }, w, h);
       if (gl.getError() === gl.OUT_OF_MEMORY) throw new Error('sin memoria');
       if (medidas.length < 6 || sigue && !(medidas.n = (medidas.n || 0) + 1 & 7)) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); mide(performance.now() - a); }
     } catch (e) { return falla(e); }
     // dónde cae cada cosa que la página pone encima
-    var m = marcas.map(function (z) { return C.proyecta(c, z[0], z[1], z[2] || 0); }), paso = null; if (r && r.fuera) { var e = C.enS(cor, r.a); if (!e[4]) paso = C.proyecta(c, e[0], e[1]); }
-    dice({ m: 'cuadro', p: m, paso: paso, cerca: c.near, rum: vista.rum, t: t, sigue: sigue });
+    var m = marcas.map(function (z) { return C.proyecta(c, z[0], z[1], z[2] || 0); });
+    dice({ m: 'cuadro', p: m, va: r ? seVe(c, r) : null, cerca: c.near, rum: vista.rum, t: t, sigue: sigue });
     if (!lista) { lista = true; dice({ m: 'lista', nivel: motor.nivel }); }
     if (sigue) otra(); else antes = 0;
   }
@@ -88,7 +99,7 @@
 
   function empieza(d) {
     importScripts(d.motor); C = self.OCCiudad; // el motor, con su huella en la dirección
-    lienzo = d.lienzo; W = d.W; H = d.H; dpr = d.dpr; quieto = d.quieto; origen = d.origen; punto = d.punto; t = d.t; marcas = d.marcas; if (d.nivel) { nivel = d.nivel; forzado = true; }
+    lienzo = d.lienzo; W = d.W; H = d.H; dpr = d.dpr; quieto = d.quieto; origen = d.origen; punto = d.punto; t = d.t; marcas = d.marcas; sol = d.sol || { dec: 3.45, mas: 0 }; der = d.der || 0; if (d.nivel) { nivel = d.nivel; forzado = true; }
     var rum = 18;
     if (d.h) {
       cor = C.cortejo(d.h, d.h.col); color = C.hex(d.h.col);
@@ -106,7 +117,7 @@
   self.onmessage = function (ev) {
     var d = ev.data;
     if (d.m === 'abre') { try { empieza(d).catch(falla); } catch (e) { falla(e); } return; }
-    if (d.m === 'mide') { W = d.W; H = d.H; }
+    if (d.m === 'mide') { W = d.W; H = d.H; der = d.der; }
     else if (d.m === 'mira') { viaje = null; meta = Object.assign({}, meta, d.v); if (d.ya) vista = Object.assign({}, vista, d.v); }
     else if (d.m === 'hora') { if (quieto || !d.ms) { t = d.t; hora = null; } else hora = { de: t, a: d.t, ms: d.ms, ini: null }; }
     else if (d.m === 'para') { para = true; return; } else if (d.m === 'sigue') { para = false; antes = 0; }

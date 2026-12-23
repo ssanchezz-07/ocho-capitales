@@ -875,8 +875,8 @@ class Motor {
             -K.si,
             -(K.sr * X0 + K.cr * Y0) * K.ci
         ].map((v)=>-v * fy);
-        const R = [
-            X,
+        const ex = K.ox * 2 / W - 1, R = [
+            X.map((v, i)=>v + ex * q[i]),
             Y.map((v, i)=>v - oy * q[i]),
             q.map((v, i)=>v * A + (i === 3 ? B : 0)),
             q

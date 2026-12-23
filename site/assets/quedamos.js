@@ -40,40 +40,53 @@
     if (!planos[c]) { planos[c] = fetch(sec.getAttribute('data-quedamos') + c + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); planos[c].catch(function () { planos[c] = null; }); }
     return planos[c];
   }
-  function calles(c) { return Promise.race([fetch(sec.getAttribute('data-ciudades') + c + '-calles.json' + sec.getAttribute('data-v')).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), new Promise(function (ok) { setTimeout(ok, 6000, null); })]); }
+  // site.js (OCRutas) va detrás de este fichero: con la red lenta los datos llegan antes que él
+  var guiones = window.OCRutas ? Promise.resolve() : new Promise(function (ok) { document.addEventListener('DOMContentLoaded', ok); if (document.readyState === 'complete') ok(); });
+  function calles(c) { return fetch(sec.getAttribute('data-ciudades') + c + '-calles.json' + sec.getAttribute('data-v')).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   // «foco»: al reintentar o al cambiar de enlace, el foco va al sitio nuevo y el lector de pantalla lo dice
   function abrir(foco) {
     var q = leer(), mio = ++turno; if (!q) return nada(location.hash.length > 1, false, foco);
     $('[data-qd-nada]').hidden = true; $('[data-qd-fallo]').hidden = true; $('[data-qd-espera]').hidden = false;
     // el nombre de la calle no puede retrasar ni estropear lo demás
-    Promise.all([pedir(q.c), calles(q.c)]).then(function (r) {
+    var K = calles(q.c);
+    pedir(q.c).then(function (D) { return guiones.then(function () { return D; }); }).then(function (D) { return Promise.race([K, new Promise(function (ok) { setTimeout(ok, 500, null); })]).then(function (k) { return [D, k]; }); }).then(function (r) {
       if (mio !== turno) return; var D = r[0];
       var x = (q.lo - D.origen[1]) * D.kx, y = (D.origen[0] - q.la) * D.ky, L = D.lim || D.limCentro;
       if (x < L[0] || y < L[1] || x > L[2] || y > L[3]) return nada(true, true, foco); // fuera del plano de su capital
-      cita = q; pintar(D, r[1], x, y); if (foco === true) $('[data-qd-n]').focus({ preventScroll: true });
+      cita = q; pintar(D, r[1], x, y); if (!r[1]) K.then(function (k) { if (k && mio === turno && cita) ponSitio(calleDe(k, x, y)); }); if (foco === true) $('[data-qd-n]').focus({ preventScroll: true });
     }).catch(function (e) {
       if (mio !== turno) return; if (window.console) console.error('Quedamos aquí: ' + (e && e.message || e));
       cierra(); $('[data-qd-espera]').hidden = true; $('[data-qd-cita]').hidden = true; $('[data-qd-fallo]').hidden = false; if (foco === true) $('[data-qd-otra]').focus();
     });
   }
   // ---- cuándo pasa por aquí, con las horas del itinerario
-  // la primera vez que una línea [x, y, minuto…] pasa a menos de «r» metros: el minuto en su punto más cercano y cuántos metros lleva andados
-  function pasa(l, x, y, r) {
-    var m = null, lejos = 0, s = 0;
-    for (var i = 1; l && i < l.length; i++) {
+  // cada vez que una línea [x, y, minuto…] pasa a menos de «r» metros: el minuto en su punto más cercano y cuántos metros lleva andados.
+  // Un tramo estimado o sin calle conocida no cuenta: de ahí no se afirma ninguna hora
+  function pasadas(l, x, y, r) {
+    var todas = [], m = null, max = 0, s = 0;
+    for (var i = 1; l && window.OCRutas && i < l.length; i++) {
       var a = l[i - 1], b = l[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (L * L || 1))), d = Math.hypot(a[0] + k * dx - x, a[1] + k * dy - y);
-      if (d < r && !(a[8] && b[8])) { lejos = 0; if (!m || d < m.d - 0.5) m = { d: d, t: a[2] + k * (b[2] - a[2]), s: s + k * L }; } else if (m && ++lejos > 3) break; // ya se ha ido: la vuelta es otra cosa
-      s += L;
+      if (d < r && !window.OCRutas.sinCalle(a, b)) {
+        if (!m || (max > r * 1.3 && s + k * L - m.s > 100)) { todas.push(m = { d: 1e9 }); max = 0; } // se había ido y vuelve: es otra pasada
+        if (d < m.d - 0.5) { m.d = d; m.t = a[2] + k * (b[2] - a[2]); m.s = s + k * L; max = 0; }
+      }
+      max = Math.max(max, Math.hypot(b[0] - x, b[1] - y)); s += L;
     }
-    return m;
+    todas.forEach(function (q) { q.k = q.s / (s || 1); });
+    return todas;
   }
+  var menor = function (l, f) { return l.reduce(function (a, b) { return a && f(a) <= f(b) ? a : b; }, null); };
+  // la pasada a la que se va: la más cercana a la cita, y antes la que está por venir que la que ya ha pasado
+  function laDeLaCita(l, m) { return menor(l, function (q) { return q.t >= m - 1 ? Math.max(0, q.t - m) : (m - q.t) * 6; }); }
   var JORNADA = { 'Viernes de Dolores': -9, 'Sábado de Pasión': -8, 'Domingo de Ramos': -7, 'Lunes Santo': -6, 'Martes Santo': -5, 'Miércoles Santo': -4, 'Jueves Santo': -3, 'Jueves Santo y Madrugada': -3, 'Madrugá': -2, 'Viernes Santo': -2, 'Sábado Santo': -1, 'Domingo de Resurrección': 0 };
   function pascua(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1) / 6e4; }
   // la hora de la cita en minutos de la jornada de esa cofradía (pasa de 1.440 de madrugada); null si ese día no sale
   function enJornada(h) {
     if (cita.t == null || !Object.prototype.hasOwnProperty.call(JORNADA, h.d)) return null;
-    var l = h.t.paso || h.t.cruz, z = h.t.cruz || l, m = cita.t - (pascua(new Date(cita.t * 6e4).getUTCFullYear()) + JORNADA[h.d] * 1440);
-    return l && z[0][2] >= 60 && m >= z[0][2] - 180 && m <= l[l.length - 1][2] + 60 ? m : null; // si sale a las doce en punto no se sabe de qué noche es: no se dice nada
+    var l = h.t.paso || h.t.cruz, z = h.t.cruz || l, 
+      dia = JORNADA[h.d] + (h.d === 'Jueves Santo' && z && z[0][2] < 60 ? 1 : 0), // la que sale el Jueves Santo a las doce de la noche ya es Viernes
+      m = cita.t - (pascua(new Date(cita.t * 6e4).getUTCFullYear()) + dia * 1440);
+    return l && m >= z[0][2] - 180 && m <= l[l.length - 1][2] + 60 ? m : null;
   }
   var hhmm = function (m) { m = (Math.round(m) % 1440 + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
   // «Plaza del Salvador» → «En la plaza del Salvador»; «Cuna» → «En Cuna»
@@ -87,21 +100,22 @@
   }
 
   var MANZANA = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent), horas = [], sitio = '', herm = null, cual = -1;
+  function ponSitio(calle) { sitio = enCalle(calle) || 'En el punto del plano'; $('[data-qd-n]').textContent = sitio; document.title = 'Quedamos ' + sitio.charAt(0).toLowerCase() + sitio.slice(1); }
   function pintar(D, K, x, y) {
-    var h = herm = cita.h && (D.hermandades || []).concat(D.sedes || []).filter(function (z) { return z.s === cita.h; })[0] || null, ll = cita.la.toFixed(6) + ',' + cita.lo.toFixed(6), calle = calleDe(K, x, y);
-    cierra(); sitio = enCalle(calle) || 'En el punto del plano';
+    var h = herm = cita.h && (D.hermandades || []).concat(D.sedes || []).filter(function (z) { return z.s === cita.h; })[0] || null, ll = cita.la.toFixed(6) + ',' + cita.lo.toFixed(6);
+    cierra(); ponSitio(calleDe(K, x, y));
     $('[data-qd-espera]').hidden = true; $('[data-qd-cita]').hidden = $('[data-qd-c]').hidden = false; sec.classList.add('con-cita');
-    $('[data-qd-n]').textContent = sitio; $('[data-qd-c]').textContent = D.nombre; $('[data-qd-hora]').textContent = cita.t == null ? '' : hhmm(cita.t); cuando();
-    document.title = 'Quedamos ' + sitio.charAt(0).toLowerCase() + sitio.slice(1);
+    $('[data-qd-c]').textContent = D.nombre; $('[data-qd-hora]').textContent = cita.t == null ? '' : hhmm(cita.t); cuando();
     // a quién se va a ver y a qué hora pasa
-    var m = h && h.t ? enJornada(h) : null, P = m == null ? null : pasa(h.t.paso || h.t.cruz, x, y, 45), Z = P && h.t.paso && h.t.cruz ? pasa(h.t.cruz, x, y, 45) : null, paso = h && h.pa ? 'palio' : 'paso';
-    if (Z && Z.t > P.t - 2) Z = null;
-    var ver = $('[data-qd-ver]'), f = $('[data-qd-foto]'), im = $('[data-qd-hi]'), s = $('[data-qd-signo]'); ver.hidden = f.hidden = !h && !cita.n; f.hidden = !h || !h.img;
+    var m = h && h.t ? enJornada(h) : null, P = m == null ? null : laDeLaCita(pasadas(h.t.paso || h.t.cruz, x, y, 45), m), Z = P && h.t.paso && h.t.cruz ? menor(pasadas(h.t.cruz, x, y, 45), function (q) { return Math.abs(q.k - P.k); }) : null, // la cruz, en esa misma pasada: la que está a la misma altura del recorrido
+      paso = h && h.pa ? 'palio' : 'paso';
+    if (Z && (Z.t > P.t - 2 || Math.abs(Z.k - P.k) > 0.12)) Z = null;
+    var ver = $('[data-qd-ver]'), f = $('[data-qd-foto]'), im = $('[data-qd-hi]'), s = $('[data-qd-grupo]'); ver.hidden = f.hidden = !h && !cita.n; f.hidden = !h || !h.img;
     ver.textContent = '';
     if (h) { var a = document.createElement('a'); a.href = BASE + 'hermandad/' + h.s + '/'; a.textContent = h.n; ver.append((cita.n ? cita.n + ' te espera para ver ' : 'Para ver '), a, '.'); f.href = a.href; } else if (cita.n) ver.textContent = cita.n + ' te espera.';
     var pa = $('[data-qd-pasa]'); pa.hidden = !P;
     if (P) pa.textContent = (Z ? 'La cruz de guía pasa hacia las ' + hhmm(Z.t) + ' y su ' + paso + ', hacia las ' + hhmm(P.t) : 'Pasa hacia las ' + hhmm(P.t)) + (D.anio && +D.anio !== new Date(cita.t * 6e4).getUTCFullYear() ? ', con el itinerario de ' + D.anio : '') + '.';
-    s.className = 'oc-qd-signo' + (h && h.img ? '' : ' is-solo'); var si = s.querySelector('img');
+    var si = s.querySelector('img'); si.hidden = !h || !h.img; s.lastChild.textContent = h ? h.n : '';
     if (h && h.img) {
       // en las fotos dobles (Cristo a la izquierda, Virgen a la derecha) el centro es la raya: se enseña a quien se espera
       si.src = h.img; si.style.objectPosition = im.style.objectPosition = h.f || (/\/d-[^/]*$/.test(h.img) ? (h.pa ? '96% 25%' : '4% 25%') : '50% 25%');
@@ -119,20 +133,22 @@
   }
 
   // ---- la ciudad: en 3D y con la luz de esa hora (assets/ciudad3d.js, en otro hilo); si no se puede, el plano de siempre
-  var hilo = null, vista = null, espera3d = 0, tope3d = 0, marcas = [], nombres = [], QUIETO = matchMedia('(prefers-reduced-motion: reduce)');
+  var hilo = null, vista = null, reloj3d = 0, marcas = [], nombres = [], QUIETO = matchMedia('(prefers-reduced-motion: reduce)');
+  // en ancho, la papeleta va encima de la ciudad, a la derecha: cuánto tapa
+  function lado() { var p = $('.oc-qd-papel').offsetLeft; return p > 200 ? $('[data-qd-escena]').clientWidth - p + 12 : 0; }
   function plana(D, x, y) {
     if (plano) return; $('[data-qd-escena]').classList.add('es-plano');
     plano = window.OCPlano.Plano($('[data-qd-mapa]'), D, { color: D.color });
     plano.svg.setAttribute('aria-label', 'Plano de ' + D.nombre + ' con el punto de encuentro: ' + sitio);
-    plano.yo(x, y, true); plano.volar(plano.caja([x - 260, x + 260], [y - 260, y + 260], { arriba: 90, abajo: 110, izq: 16, der: 16 }), 0);
+    plano.yo(x, y, true); plano.volar(plano.caja([x - 260, x + 260], [y - 260, y + 260], { arriba: 90, abajo: 110, izq: 16, der: 16 + lado() }), 0);
   }
-  function cierra() { sec.classList.remove('con-cita'); $('[data-qd-c]').hidden = true; clearTimeout(espera3d); clearTimeout(tope3d); if (hilo) { hilo.terminate(); hilo = null; } var v = $('[data-qd-escena] > canvas'); if (v) v.remove(); vista = null; $('[data-qd-rotulos]').textContent = ''; $('[data-qd-escena]').classList.remove('es-3d', 'es-plano', 'en-reposo', 'con-horas'); if (plano) { $('[data-qd-mapa]').textContent = ''; plano = null; } }
+  function cierra() { sec.classList.remove('con-cita'); $('[data-qd-c]').hidden = true; clearInterval(reloj3d); if (hilo) { hilo.terminate(); hilo = null; } var v = $('[data-qd-escena] > canvas'); if (v) v.remove(); vista = null; $('[data-qd-rotulos]').textContent = ''; $('[data-qd-escena]').classList.remove('es-3d', 'es-plano', 'en-reposo', 'con-horas'); if (plano) { $('[data-qd-mapa]').textContent = ''; plano = null; } }
   function ciudad(D, x, y, h, t, P) {
     var caja = $('[data-qd-escena]'), v = document.createElement('canvas'), c = navigator.connection, forzada = window.OC_CIUDAD3D;
     if (!v.transferControlToOffscreen || !window.Worker || !window.DecompressionStream || c && c.saveData) return plana(D, x, y);
     var sin = function (por) { if (window.console) console.info('Ciudad en 3D: ' + por); cierra(); sec.classList.add('con-cita'); $('[data-qd-c]').hidden = false; $('[data-qd-horas]').hidden = true; plana(D, x, y); };
     try { hilo = new Worker(sec.getAttribute('data-hilo')); } catch (e) { return sin(e.message); }
-    var este = hilo, r = caja.getBoundingClientRect(); v.setAttribute('aria-hidden', 'true'); $('[data-qd-mapa]').before(v); v = v.transferControlToOffscreen();
+    var este = hilo, r = caja.getBoundingClientRect(); v.setAttribute('role', 'img'); v.setAttribute('aria-label', D.nombre + ' en 3D, con el punto de encuentro en el centro' + (P ? ' y ' + h.n + ' en la calle' : '') + '.'); $('[data-qd-mapa]').before(v); v = v.transferControlToOffscreen();
     // nombres de las calles de alrededor, para situarse
     nombres = (D.etiquetas || []).filter(function (e) { return e[3].length < 26 && Math.hypot(e[0] - x, e[1] - y) < 420; }).sort(function (a, b) { return Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y); }).slice(0, 26);
     marcas = [[x, y]].concat(nombres.map(function (e) { return [e[0], e[1]]; }));
@@ -142,21 +158,27 @@
       var d = ev.data; if (este !== hilo) return;
       if (d.m === 'falla') sin(d.por);
       else if (d.m === 'cuadro') coloca(d);
-      else if (d.m === 'lista') { clearTimeout(espera3d); clearTimeout(tope3d); caja.classList.add('es-3d'); $('[data-qd-horas]').hidden = !horas.length; caja.classList.toggle('con-horas', !!horas.length); setTimeout(function () { if (este === hilo && plano) { $('[data-qd-mapa]').textContent = ''; plano = null; caja.classList.remove('es-plano'); } }, 700); }
+      else if (d.m === 'lista') { clearInterval(reloj3d); caja.classList.add('es-3d'); $('[data-qd-horas]').hidden = !horas.length; caja.classList.toggle('con-horas', !!horas.length); setTimeout(function () { if (este === hilo && plano) { $('[data-qd-mapa]').textContent = ''; plano = null; caja.classList.remove('es-plano'); } }, 700); }
     };
     este.postMessage({ m: 'abre', motor: sec.getAttribute('data-motor'), datos: sec.getAttribute('data-ciudades') + cita.c + '.bin' + sec.getAttribute('data-v'), lienzo: v, W: r.width, H: r.height, dpr: window.devicePixelRatio || 1, quieto: QUIETO.matches, nivel: forzada || '',
-      origen: D.origen, punto: [x, y], h: h && h.t && P ? { s: h.s, n: h.n, t: h.t, col: h.col || '#3a2d4a' } : null, s: P && P.s, t: t, marcas: marcas, py: r.width > 700 ? 0.6 : 0.56 }, [v]);
-    espera3d = setTimeout(function () { plana(D, x, y); }, 4500); tope3d = setTimeout(function () { if (este === hilo) sin('tarda demasiado'); }, 25000);
+      origen: D.origen, punto: [x, y], h: h && h.t && P ? { s: h.s, n: h.n, t: h.t, col: h.col || '#3a2d4a' } : null, s: P && P.s, t: t, sol: cita.t == null ? null : luzDe(cita.t), der: lado(), marcas: marcas, py: lado() ? 0.6 : 0.56 }, [v]);
+    if (document.hidden) duerme();
+    // si tarda, mientras tanto el plano; si tarda demasiado, se queda. Con la pestaña detrás no se pinta, así que ese tiempo no cuenta
+    var van = 0; reloj3d = setInterval(function () { if (document.hidden) return; van += 0.5; if (van === 4.5) plana(D, x, y); else if (van >= 25) sin('tarda demasiado'); }, 500);
   }
+  // el sol de esa fecha: su declinación y cuántos minutos separan el reloj de Madrid del horario de verano (el motor cuenta con él)
+  function luzDe(t) { var d = new Date(t * 6e4), n = (t * 6e4 - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5; return { dec: -23.44 * Math.cos((n + 10) * 2 * Math.PI / 365.24), mas: 120 - (t - instante(t)) }; }
   function ponHora(i) {
     cual = i; Array.prototype.forEach.call($('[data-qd-horas]').children, function (b, j) { b.setAttribute('aria-pressed', j === i); });
     if (hilo) hilo.postMessage({ m: 'hora', t: horas[i][0], ms: 1600 });
   }
   // la cámara nueva: el signo sigue a su punto; los nombres de las calles, solo con la ciudad parada
   function coloca(d) {
-    vista = d; var caja = $('[data-qd-escena]'), s = $('[data-qd-signo]'), p = d.p[0], W = caja.clientWidth, H = caja.clientHeight, ancho = W > 700, D = ancho ? W - 434 : W; s.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
+    vista = d; var caja = $('[data-qd-escena]'), s = $('[data-qd-signo]'), p = d.p[0], W = caja.clientWidth, H = caja.clientHeight, ancho = lado(), D = W - ancho; s.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
+    // la cofradía: su medallón con el nombre, donde va (o en lo que se ve de ella)
+    var g = $('[data-qd-grupo]'), c = d.va; g.classList.toggle('is-ver', !!c); $('[data-qd-signo]').classList.toggle('es-junto', !!c && Math.hypot(c[0] - p[0], c[1] - p[1]) < 46); if (c) g.style.transform = 'translate(' + c[0].toFixed(1) + 'px,' + c[1].toFixed(1) + 'px)';
     caja.classList.toggle('en-reposo', !d.sigue); if (d.sigue) return;
-    var ocupa = [[p[0], p[1] - 55, 48, 70]], puestos = {}, n = 0;
+    var ocupa = [[p[0], p[1] - 24, 34, 40]].concat(c ? [[c[0], c[1] - 58, 62, 68]] : []), puestos = {}, n = 0;
     nombres.forEach(function (q, i) {
       var z = d.p[i + 1], w = q.w || (q.w = q.el.offsetWidth / 2 + 5), bien = n < 5 && !puestos[q.n] && z[2] > d.cerca * 2 && z[0] > w + 6 && z[0] < D - w - 6 && z[1] > 110 && z[1] < H - (horas.length ? 168 : ancho ? 50 : 110) && !ocupa.some(function (o) { return Math.abs(o[0] - z[0]) < o[2] + w && Math.abs(o[1] - z[1]) < o[3] + 11; });
       q.el.hidden = !bien; if (!bien) return; n++; puestos[q.n] = 1; ocupa.push([z[0], z[1], w, 11]); q.el.style.transform = 'translate(-50%,-50%) translate(' + z[0].toFixed(1) + 'px,' + z[1].toFixed(1) + 'px)';
@@ -171,7 +193,7 @@
   ['pointerup', 'pointercancel'].forEach(function (n) { escena.addEventListener(n, function () { dedo = null; }); });
   Array.prototype.forEach.call(sec.querySelectorAll('[data-qd-zoom]'), function (b) { b.addEventListener('click', function () { var k = +b.getAttribute('data-qd-zoom'); if (hilo && vista) { giro = dedo ? giro : vista.rum; zoom = Math.max(0.5, Math.min(3, zoom / k)); mira(); } else if (plano) plano.zoom(k, 260); }); });
   $('[data-qd-gira]').addEventListener('click', function () { if (!vista) return; giro = (vista.sigue ? giro : vista.rum) + 45; mira(); });
-  if (window.ResizeObserver) new ResizeObserver(function () { var r = escena.getBoundingClientRect(); if (hilo && r.width) hilo.postMessage({ m: 'mide', W: r.width, H: r.height }); }).observe(escena);
+  if (window.ResizeObserver) new ResizeObserver(function () { var r = escena.getBoundingClientRect(); if (hilo && r.width) hilo.postMessage({ m: 'mide', W: r.width, H: r.height, der: lado() }); }).observe(escena);
   // fuera de la vista o con la pestaña detrás no se pinta
   function duerme() { if (hilo) hilo.postMessage({ m: document.hidden ? 'para' : 'sigue' }); }
 
