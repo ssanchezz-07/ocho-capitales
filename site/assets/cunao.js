@@ -1207,6 +1207,7 @@
       if (!m[4]) return ''; const h = POR_SLUG.get(m[4]); if (h) return 'dedicada ' + cabecera(h, 'a');
       const t = m[4].trim(); if (/^["«“]?ofrecid[ao]\s/i.test(t)) return /^["«“]/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
       const sin = t.replace(/^dedicad[ao]\s+/i, ''); if (sin !== t) return 'dedicada ' + sin;
+      if (/^(en|por|con) /i.test(t) || /^(marcha|pieza|obra|composición|himno|homenaje|inspirad[ao]|compuest[ao]|escrit[ao])\s+(a\s|en\s|para\s|por\s|al?\s|de\s|conmemorativ|inspirad|dedicad|compuest|escrit|encargad|que\s)/i.test(t)) return 'dedicada: «' + t.replace(/\bde el\b/g, 'del') + '»';
       const prep = t.match(/^(al?)\s+/i); // con un solo espacio detrás: «A  la Semana Santa…» → «dedicada a la Semana Santa…»
       return prep ? 'dedicada ' + prep[1].toLowerCase() + ' ' + t.slice(prep[0].length) : 'dedicada a ' + t;
     };

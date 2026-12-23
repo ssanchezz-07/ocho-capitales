@@ -1,5 +1,5 @@
 {
- "_leeme": "Eventos verificados a mano en fuentes oficiales o prensa. Tienen prioridad sobre los que se detectan en las noticias (mismo día, capital y grupo). Campos: fecha (AAAA-MM-DD), hora (opcional), ciudad (slug de capital), tipo (magna, extraordinaria, procesion, traslado, coronacion, via-crucis, culto, besamanos, concierto, pregon, cartel), titulo, nota (opcional), fuentes [{medio, url}], pendiente (opcional: true si la fecha aún depende de una autorización u otra condición; sale sin «Confirmado»). Revisado: 2026-10-07.",
+ "_leeme": "Eventos verificados a mano en fuentes oficiales o prensa. Tienen prioridad sobre los que se detectan en las noticias (mismo día, capital y grupo). Campos: fecha (AAAA-MM-DD), hora (opcional), ciudad (slug de capital), tipo (magna, extraordinaria, procesion, traslado, coronacion, via-crucis, culto, acto, besamanos, concierto, pregon, cartel), titulo, nota (opcional), fuentes [{medio, url}], pendiente (opcional: true si la fecha aún depende de una autorización u otra condición; sale sin «Confirmado»). Revisado: 2026-12-23.",
  "eventos": [
   {
    "fecha": "2026-10-03",
@@ -194,6 +194,123 @@
     {
      "medio": "Gente de Paz",
      "url": "https://www.gentedepaz.es/granada-fija-el-28-de-noviembre-a-la-9-de-la-manana-los-traslados-de-las-imagenes-que-participan-en-la-exposicion-kerygma"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-09",
+   "ciudad": "granada",
+   "tipo": "cartel",
+   "titulo": "Presentación del cartel de la Semana Santa de Granada 2027",
+   "nota": "Obra de Israel Cornejo; presenta David Morente.",
+   "fuentes": [
+    {
+     "medio": "Real Federación de Cofradías de Granada",
+     "url": "https://hermandadesdegranada.com/golgota/david-morente-rivas-presentara-el-cartel-oficial-de-la-semana-santa-de-granada-de-2027/"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-14",
+   "ciudad": "malaga",
+   "tipo": "cartel",
+   "titulo": "Presentación del cartel de la Semana Santa de Málaga 2027",
+   "nota": "Cine Albéniz. Obra de Isabel Sola; presenta Juan Carlos Estrada.",
+   "fuentes": [
+    {
+     "medio": "Agrupación de Cofradías de Málaga",
+     "url": "https://agrupaciondecofradias.com/juan-carlos-estrada-presentara-el-cartel-oficial-de-la-semana-santa-de-malaga-de-2027/"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-02-12",
+   "ciudad": "malaga",
+   "tipo": "via-crucis",
+   "titulo": "Vía Crucis oficial de la Agrupación: Cristo del Descendimiento",
+   "nota": "Primer viernes de Cuaresma.",
+   "fuentes": [
+    {
+     "medio": "Agrupación de Cofradías de Málaga",
+     "url": "https://agrupaciondecofradias.com/sagrado-descendimiento-via-crucis-oficial-agrupacion-cofradias-2027/"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-02-15",
+   "ciudad": "cadiz",
+   "tipo": "via-crucis",
+   "titulo": "Vía Crucis de las Hermandades: Cristo de la Vera Cruz",
+   "nota": "Catedral de Cádiz.",
+   "fuentes": [
+    {
+     "medio": "Consejo de Hermandades de Cádiz",
+     "url": "https://consejocofradiascadiz.es/el-santisimo-cristo-de-la-vera-cruz-presidira-el-via-crucis-de-las-hermandades-y-cofradias-en-2027"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-02-27",
+   "ciudad": "cadiz",
+   "tipo": "pregon",
+   "titulo": "Pregón de la Juventud Cofrade de Cádiz",
+   "nota": "Iglesia del Rosario. Pregonero: David Aparicio.",
+   "fuentes": [
+    {
+     "medio": "Consejo de Hermandades de Cádiz",
+     "url": "https://consejocofradiascadiz.es/david-aparicio-rodriguez-pregonara-a-la-juventud-cofrade-en-2027"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-03-13",
+   "ciudad": "malaga",
+   "tipo": "pregon",
+   "titulo": "Pregón de la Semana Santa de Málaga 2027",
+   "nota": "Teatro Cervantes. Pregonero: Andrés Camino.",
+   "fuentes": [
+    {
+     "medio": "Agrupación de Cofradías de Málaga",
+     "url": "https://agrupaciondecofradias.com/andres-camino-pregonero-de-la-semana-santa-de-malaga-2027/"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-03-14",
+   "ciudad": "cadiz",
+   "tipo": "pregon",
+   "titulo": "Pregón de la Semana Santa de Cádiz 2027",
+   "nota": "Gran Teatro Falla. Pregonero: Juan Jesús López Gámez.",
+   "fuentes": [
+    {
+     "medio": "Consejo de Hermandades de Cádiz",
+     "url": "https://consejocofradiascadiz.es/pregonero-y-cartelista-de-la-semana-santa-2027"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-03-14",
+   "ciudad": "granada",
+   "tipo": "pregon",
+   "titulo": "Pregón del Costalero de Granada (Hermandad de la Santa Cena)",
+   "nota": "Pregonero: José Miguel González. Domingo de Pasión.",
+   "fuentes": [
+    {
+     "medio": "Granada Cofrade",
+     "url": "https://granadacofrade.zree.es/2026/11/jose-miguel-gonzalez-masa-pregonero-del-costalero-para-2027/"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-03-14",
+   "ciudad": "jaen",
+   "tipo": "pregon",
+   "titulo": "Pregón de la Semana Santa de Jaén 2027",
+   "nota": "Teatro Infanta Leonor. Pregonero: Juan Manuel Galisteo.",
+   "fuentes": [
+    {
+     "medio": "El Diario Cofrade",
+     "url": "https://eldiariocofrade.org/uncategorized/la-semana-santa-de-jaen-2027-toma-forma-con-la-eleccion-del-pregonero-el-via-crucis-y-el-cartel-oficial/"
     }
    ]
   }

@@ -1094,7 +1094,13 @@
     b.addEventListener('click', function () {
       var k = b.dataset.fav;
       if (favs[k]) delete favs[k]; else { favs[k] = { n: b.dataset.name, u: location.pathname, t: Date.now() }; if (!reduced) { b.classList.add('is-pop'); setTimeout(function () { b.classList.remove('is-pop'); }, 200); } }
-      try { localStorage.setItem('oc-favs', JSON.stringify(favs)); } catch (e) { }
+      try { localStorage.setItem('oc-favs', JSON.stringify(favs)); } catch (e) {
+        // sin sitio o con el almacenamiento bloqueado: no se dice «Guardado» si no se ha guardado
+        favs = store.json('oc-favs', {}); paintFavs();
+        var av = b.parentNode.querySelector('.oc-fav-aviso') || document.createElement('span');
+        av.className = 'oc-fav-aviso'; av.setAttribute('role', 'status'); b.parentNode.appendChild(av); av.textContent = 'No se puede guardar en este navegador.';
+        return;
+      }
       paintFavs();
     });
   });
@@ -1245,6 +1251,7 @@
       if (/^["«“]?ofrecid[ao]\s/i.test(t)) return t[0].toUpperCase() + t.slice(1);
       var sin = t.replace(/^dedicad[ao]\s+/i, '');
       if (sin !== t) return 'Dedicada ' + sin;
+      if (/^(en|por|con) /i.test(t) || /^(marcha|pieza|obra|composición|himno|homenaje|inspirad[ao]|compuest[ao]|escrit[ao])\s+(a\s|en\s|para\s|por\s|al?\s|de\s|conmemorativ|inspirad|dedicad|compuest|escrit|encargad|que\s)/i.test(t)) return t[0].toUpperCase() + t.slice(1).replace(/\bde el\b/g, 'del'); // «En memoria de…», «Marcha conmemorativa del…»: ya es la frase entera
       var prep = t.match(/^(al?)\s+/i); // con un solo espacio detrás: «A  la Semana Santa…» → «Dedicada a la Semana Santa…»
       return prep ? 'Dedicada ' + prep[1].toLowerCase() + ' ' + t.slice(prep[0].length) : 'Dedicada a ' + t;
     }
@@ -1781,6 +1788,12 @@
   // modo sin cobertura: copia de las páginas visitadas (service worker)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () { navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).catch(function () { }); });
+    // La primera página se abre antes de que el service worker mande en la pestaña: se le pide que la guarde, con sus estilos, para que
+    // también esté sin cobertura (si no, quien llega de un buscador a una ficha la pierde al quedarse sin red)
+    if (!navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(function (r) {
+      var l = $$('link[rel="stylesheet"], script[src]').map(function (x) { return x.href || x.src; }).concat($$('main img').slice(0, 4).map(function (x) { return x.currentSrc; }));
+      if (r.active) r.active.postMessage({ pagina: location.href.split('#')[0], recursos: l.filter(function (x) { return x && x.indexOf(location.origin) === 0; }) });
+    }).catch(function () { });
     // Precarga en Safari y demás navegadores sin speculationrules: al apoyar el dedo (o pasar el ratón) por un enlace de la web,
     // el service worker pide ya la página y la sirve al soltar (sw.js, precarga). En Chrome lo hacen las reglas de la cabecera.
     // Solo con intención: el dedo apoyado 50 ms sin moverse (si arrastra es scroll) o el ratón 65 ms encima; nunca con «ahorro de datos».

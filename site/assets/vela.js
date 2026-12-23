@@ -115,14 +115,14 @@
   }
 
   // ---------- encendido ----------
-  var encendida = !portada, reloj = 0, ultimo = 0, raf = 0;
+  var encendida = !portada, reloj = 0, ultimo = 0, raf = 0, espera = 0; // espera: ms parada a que llegue el mar de velas; a los 6 s, a la vista final
   function bucle(ahora) {
     raf = 0; if (acabada) return; if (!visible || document.hidden) { ultimo = 0; return; }
     var dt = ultimo ? ahora - ultimo : 16; reloj += Math.min(dt, 64); ultimo = ahora;
     // un móvil modesto que no llega a 25 imágenes por segundo en el vuelo: antes menos nítido que a tirones
     if (reloj > T.sale + 200) { lentos = dt > 40 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 7 && brio > .3) { lentos = 0; brio *= .7; mide(); } }
     // con red lenta, la vela espera encendida a que llegue todo; sin WebGL, de la vela a la vista final
-    if (reloj > T.sale) { if (mar && mar.falla) { termina(); return; } if (!mar || !mar.listo) reloj = T.sale; }
+    if (reloj > T.sale) { if (mar && mar.falla) { termina(); return; } if (!mar || !mar.listo) { reloj = T.sale; espera += dt; if (espera > 6000) { termina(); return; } } }
     if (reloj >= T.texto) textos();
     if (reloj >= FIN) { termina(); return; }
     // mientras prende la vela se prepara todo, de poco en poco, para no dar tirones después

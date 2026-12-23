@@ -37,7 +37,7 @@ const AJENO = re([
   // comercio y consumo
   'mercadona', 'carrefour', 'lidl', 'aldi', 'centro comercial', 'rebajas', 'black friday', 'franquicia', 'restaurante', 'bar', 'tapas?', 'hosteler\[a-zñ]*', 'gastronom\[a-zñ]*', 'receta', 'inmobiliari\[a-zñ]*', 'alquiler', 'hipoteca', 'precio de la vivienda',
   // otros temas que no son del portal
-  'vacuna\[a-zñ]*', 'covid', 'gripe', 'metro de', 'licitacion\[a-zñ]*','festival de (cine|rock|jazz)', 'concierto de rock', 'carnaval', 'chirigota', 'comparsa', 'trump', 'putin', 'ucrania', 'gaza', 'pregon de (la )?feria', 'feria del libro', 'flamenc[oa]s?', 'cantaor[a-zñ]*', 'jazz', 'tenorio', 'danza', 'conservatorio', 'candlelight','festival de malaga', 'salud mental', 'navidad']);
+  'vacuna\[a-zñ]*', 'boquer(on|ones)', 'pesca', 'pesquer[oa]s?', 'ciencia y fe', 'covid', 'gripe', 'metro de', 'licitacion\[a-zñ]*','festival de (cine|rock|jazz)', 'concierto de rock', 'carnaval', 'chirigota', 'comparsa', 'trump', 'putin', 'ucrania', 'gaza', 'pregon de (la )?feria', 'feria del libro', 'flamenc[oa]s?', 'cantaor[a-zñ]*', 'jazz', 'tenorio', 'danza', 'conservatorio', 'candlelight','festival de malaga', 'salud mental', 'navidad']);
 const CAPITALES = ['sevilla', 'malaga', 'granada', 'cordoba', 'cadiz', 'huelva', 'almeria', 'jaen'];
 const CAP_RE = re(CAPITALES);
 
@@ -63,10 +63,19 @@ const OTROS = re(['jerez', 'algeciras', 'san fernando', 'el puerto de santa mari
   'murcia', 'cartagena', 'lorca', 'zamora', 'semana santa de leon', 'valladolid', 'salamanca', 'cuenca', 'toledo', 'merida', 'badajoz', 'caceres', 'ciudad real', 'albacete', 'orihuela', 'valencia', 'torrent', 'riba-roja', 'manises', 'ceuta', 'melilla', 'oviedo', 'tarancon', 'astorga', 'palencia', 'medina del campo', 'toro', 'ferrol', 'hellin', 'crevillent', 'elche', 'calzada de calatrava', 'miguelturra', 'daimiel', 'puertollano', 'alcala de henares', 'cabanyal', 'bercianos', 'la laguna', 'madrid', 'barcelona', 'cataluna', 'zaragoza', 'avila', 'burgos', 'segovia', 'la solana', 'cieza', 'mula', 'santa cruz de la palma', 'canarias', 'tenerife', 'galicia', 'asturias', 'extremadura']);
 // «Vélez-Málaga», «provincia de Córdoba» o «Diputación de Jaén» no son la capital
 const limpia = (texto) => norm(texto).replace(/velez[- ]malaga|alhaurin( de la torre| el grande)?|provincia de (sevilla|malaga|granada|cordoba|cadiz|huelva|almeria|jaen)|diputacion de (sevilla|malaga|granada|cordoba|cadiz|huelva|almeria|jaen)|campo de gibraltar|(un|los|varios|dos|tres) pueblos? de (sevilla|malaga|granada|cordoba|cadiz|huelva|almeria|jaen)|pueblos de la provincia/g, ' ');
+const GENTILICIOS = [['sevillan[oa]s?', 'sevilla'], ['malaguen[oa]s?', 'malaga'], ['granadin[oa]s?', 'granada'], ['cordobes(as?|es)?', 'cordoba'], ['gaditan[oa]s?', 'cadiz'], ['onubenses?', 'huelva'], ['almerienses?', 'almeria'], ['jiennenses?', 'jaen']].map(([g, c]) => [new RegExp('(?:^|[^a-z0-9ñ])(?:cofrades?|cofradias?|hermandad(?:es)?|semana santa|capital) (?:de penitencia )?' + g + '(?=$|[^a-z0-9ñ])'), c]);
+// «el mundo cofrade sevillano» es de Sevilla aunque no se nombre la ciudad (solo si no se nombra ninguna)
+const gentilicio = (texto) => { const n = ' ' + limpia(texto) + ' '; return CAP_RE.test(n) ? [] : GENTILICIOS.filter(([g]) => g.test(n)).map(([, cap]) => cap); };
 export function ciudadesDe(texto) {
   const n = ' ' + limpia(texto) + ' ';
   const c = new Set(CAPITALES.filter((x) => new RegExp('(^|[^a-z0-9ñ])' + x + '(?=$|[^a-z0-9ñ])').test(n)));
-  for (const [r, cap] of PORNOMBRE) if (r.test(n)) c.add(cap);
+  for (const [r, cap] of PORNOMBRE) {
+    const m = r.exec(n); if (!m) continue;
+    // «la Quinta Angustia de Córdoba» no es la de Sevilla
+    const otra = /^ de (?:la )?([a-z]+)/.exec(n.slice(m.index + m[0].length));
+    if (otra && CAPITALES.includes(otra[1]) && otra[1] !== cap) continue;
+    c.add(cap);
+  }
   return [...c];
 }
 
@@ -87,7 +96,10 @@ export const temasDe = (texto) => { const n = norm(texto); return TEMAS.filter((
 export function clasificar(n) {
   const texto = (n.titulo || '') + ' ' + (n.extracto || '');
   const t = norm(texto), f = norm(n.fuente);
-  const ciudades = [...new Set([...(n.ciudades || []), ...ciudadesDe(texto)])];
+  // la ciudad que ya traía es la que nombra el texto o, si no nombra ninguna, la de su medio. En ese caso manda el gentilicio: la prensa
+  // de Málaga también cuenta cosas del «mundo cofrade sevillano»
+  const gent = n.tipo === 'oficial' ? [] : gentilicio(texto);
+  const ciudades = [...new Set([...(gent.length ? gent : n.ciudades || []), ...ciudadesDe(texto)])];
   const temas = temasDe(texto);
   const sal = (motivo) => ({ entra: false, motivo, temas, ciudades });
   const dentro = (motivo) => ({ entra: true, motivo, temas, ciudades });

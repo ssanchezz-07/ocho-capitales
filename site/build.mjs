@@ -58,6 +58,9 @@ NEWS.items = NEWS.items.flatMap((n) => { const c = clasificar(n); return c.entra
   const CIUD = /\s+(sevilla|malaga|granada|cordoba|cadiz|huelva|almeria|jaen)$/;
   const clave = (f) => { const n = norm(f).trim().replace(/\.(es|com|net|org|info)$/, ''); const sin = n.replace(CIUD, ''); return (sin !== n && !/\s/.test(sin) ? sin : n).replace(/[^a-z0-9]/g, ''); };
   const cuenta = {};
+  // el agregador da a veces la dirección en vez del nombre: «https://tuperiodico.soy/» → «Tu Periódico»
+  const PROPIO = { 'tuperiodico.soy': 'Tu Periódico', 'cancionero.es': 'Cancionero', 'hermandades-de-sevilla.org': 'Consejo de Hermandades de Sevilla' };
+  for (const n of NEWS.items) { const f = n.fuente.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, ''); n.fuente = PROPIO[f.toLowerCase()] || f; }
   for (const n of NEWS.items) { const k = clave(n.fuente); (cuenta[k] = cuenta[k] || {})[n.fuente] = (cuenta[k][n.fuente] || 0) + 1; }
   const mejor = Object.fromEntries(Object.entries(cuenta).map(([k, v]) => [k, Object.entries(v).sort((a, b) => /\.\w{2,4}$/.test(a[0]) - /\.\w{2,4}$/.test(b[0]) || b[1] - a[1] || a[0].length - b[0].length)[0][0]]));
   for (const n of NEWS.items) n.fuente = mejor[clave(n.fuente)] || n.fuente;
@@ -304,7 +307,9 @@ const ESPECULA = `<script type="speculationrules">${JSON.stringify({ prefetch: [
   { where: { and: [{ href_matches: u('*') }, { not: { href_matches: [u('*.json'), u('*.xml'), u('data/*'), u('assets/*')] } }, { not: { selector_matches: '[target], [download], [rel~="nofollow"]' } }] }, eagerness: 'moderate' },
 ] })}</script>`;
 // Escenas inmersivas (portada, capitales y fichas de hermandad): las colgaduras de tela en WebGL y sus estilos
-const INMERSIVA = () => `<link rel="stylesheet" href="${u('assets/impacto.css')}?v=${HUELLA.impacto}"><script src="${u('assets/tela.js')}?v=${HUELLA.tela}" defer></script>`;
+// La textura del terciopelo es lo último que se pinta de la cabecera de una ficha y solo se descubre al leer vida.css: se pide ya (0,4 s menos)
+const GRANO = `<link rel="preload" as="image" href="${u('assets/img/grano.png')}">`;
+const INMERSIVA = () =>`<link rel="stylesheet" href="${u('assets/impacto.css')}?v=${HUELLA.impacto}"><script src="${u('assets/tela.js')}?v=${HUELLA.tela}" defer></script>`;
 function conCsp(html) {
   const hashes = [...html.matchAll(/<script(?: type="speculationrules")?>([\s\S]*?)<\/script>/g)].map((m) => "'sha256-" + createHash('sha256').update(m[1]).digest('base64') + "'");
   // Cloudflare Web Analytics (zona ochocapitales.com, auto-instalado en el borde): su script y su envío de datos
@@ -458,6 +463,11 @@ const timeTag = (ts) => { const d = new Date(ts); return `<time datetime="${d.to
 
 // Hora siempre como HH:MM («0:00» → «00:00»)
 const mil = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+// Texto para las descripciones de buscadores y redes: como mucho n letras, sin partir una palabra
+const corta = (t, n = 300) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const c = s.slice(0, n - 1); return c.slice(0, Math.max(c.lastIndexOf(' '), n >> 1)).replace(/[\s,;:·(«]+$/, '') + '…'; };
+// «el Lunes Santo», pero «la Madrugá»; «la Parroquia de…», pero «el Convento de…»
+const elDia = (d) => (/^Madrug/.test(d) ? 'la ' : 'el ') + d;
+const laSede = (s) => (/^(Parroquia|Iglesia|Capilla|Basílica|Catedral|Ermita|Abadía|Colegiata|Plaza|Real (Parroquia|Iglesia|Capilla|Basílica|Ermita|Colegiata)|Santa Iglesia)/.test(s) ? 'la ' : /^(Convento|Santuario|Monasterio|Oratorio|Colegio|Real (Convento|Monasterio|Santuario))/.test(s) ? 'el ' : '') + s;
 const fmtHora = (s) => String(s || '').replace(/\b(\d{1,2})[:.](\d{2})\b/g, (_, a, b) => a.padStart(2, '0') + ':' + b);
 // Una salida de vísperas u otra fuera de su día (conSalidas, h.extra) dice solo sus titulares, y su miniatura es la foto propia
 // de uno de ellos (díptico: cristo, virgen o juntos) o la lámina del nazareno de la hermandad; nunca la foto de otro titular
@@ -690,14 +700,14 @@ function layout({ title, desc, body, path: p = '', image = '', jsonld = null, ac
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(description.slice(0, 300))}">${TEMP_PRUEBA ? '<meta name="robots" content="noindex, nofollow">' : ''}
+<meta name="description" content="${esc(corta(description))}">${TEMP_PRUEBA ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${esc(canonical)}">${process.env.REDIRIGIR ? `<meta http-equiv="refresh" content="0;url=${esc(canonical)}">` : ''}
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1030">
 <meta property="og:site_name" content="${BRAND}"><meta property="og:locale" content="es_ES"><meta property="og:type" content="${p.startsWith('hermandad/') || p.startsWith('banda/') || p.startsWith('imaginero/') ? 'article' : 'website'}">
-<meta property="og:title" content="${esc(title || BRAND)}"><meta property="og:description" content="${esc(description.slice(0, 200))}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(ogImage)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title || BRAND)}"><meta name="twitter:description" content="${esc(description.slice(0, 200))}"><meta name="twitter:image" content="${esc(ogImage)}">
+<meta property="og:title" content="${esc(title || BRAND)}"><meta property="og:description" content="${esc(corta(description, 200))}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(ogImage)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title || BRAND)}"><meta name="twitter:description" content="${esc(corta(description, 200))}"><meta name="twitter:image" content="${esc(ogImage)}">
 <link rel="icon" href="${u('assets/icon.svg')}?v=3" type="image/svg+xml">
 <link rel="icon" href="${u('assets/icon-192.png')}?v=3" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${u('assets/apple-touch-icon.png')}?v=3">
@@ -737,7 +747,7 @@ ${body}${colabora(p, title)}
       <div><h2>${BRAND}</h2><ul><li><a href="${u('colabora/')}">Colabora</a></li><li><a href="${u('acerca/')}">Fuentes y metodología</a></li><li><a href="${u('acerca/#imagenes')}">Créditos de imágenes</a></li><li><a href="${u('buscar/')}">Buscador</a></li><li><a href="${u('juegos/')}">Juegos</a></li></ul>
         <label class="oc-theme"><span>Tema</span><select data-theme-select><option value="">Automático</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
     </div>
-    <p class="oc-legal">Las noticias pertenecen a sus medios y se enlazan a la fuente original. Datos de hermandades tomados de consejos, agrupaciones, federaciones y Wikipedia, con la fuente enlazada en cada ficha. Imágenes de Wikimedia Commons, de las propias hermandades, de sus agrupaciones y consejos, y de fotógrafos que nos han cedido su uso; cada foto lleva su autor.</p>
+    <p class="oc-legal">Las noticias pertenecen a sus medios y se enlazan al original. Imágenes de Wikimedia Commons, de las propias hermandades, de sus agrupaciones y consejos, y de fotógrafos que nos han cedido su uso; cada foto lleva su autor.</p>
     <div class="oc-footer-legal"><p class="oc-copy">© 2026 Ocho Capitales · <span>Todos los derechos reservados</span></p>${TITULAR ? `<ul aria-label="Información legal">${LEGALES.map(([h, t]) => `<li><a href="${u(h)}">${t}</a></li>`).join('')}</ul>` : ''}</div>
   </div>
 </footer>
@@ -1397,10 +1407,12 @@ function pageHerm(h) {
   const sec = (titulo, inner, cls = '') => (inner && inner.trim() ? `<section class="oc-section fx-sec${cls ? ' ' + cls : ''}"><h2 class="nx-h">${titulo}</h2>${inner}</section>` : '');
   const media = dipticoHtml(h, c) || (im ? `<figure class="oc-figure${im.escudo ? ' is-escudo' : ''}">${imgTag(im, im.escudo ? 'Escudo de la hermandad ' + h.nombre : h.nombre + ', Semana Santa de ' + c.nombre, { sizes: '(max-width: 960px) 100vw, 44vw', widths: [500, 960], eager: true })}<figcaption>${credit(im)}</figcaption></figure>` : '');
   const orden = vecinos.length > 1 ? `${idx + 1}.ª de ${vecinos.length}` : '';
+  // el orden es el de carrera oficial, que no siempre es el de salida: la Macarena sale antes que el Silencio y pasa después
+  const deOrden = h.hora_carrera ? ' en carrera oficial' : ' del día';
   const diaHref = u('semana-santa/' + c.slug + '/#' + slugify(h.dia));
   const dato = (cls, etq, inner) => (inner ? `<div class="fx-dato ${cls}"><dt>${etq}</dt><dd>${inner}</dd></div>` : '');
   const datos = [
-    dato('is-salida', 'Salida', h.hora ? `<b class="fx-grande">${esc(fmtHora(h.hora))}</b><span><a href="${diaHref}">${esc(h.dia)}</a>${orden ? ' · ' + orden + ' del día' : ''} · horario de 2026</span>` : `<b class="fx-medio"><a href="${diaHref}">${esc(h.dia)}</a></b>${orden ? `<span>${orden} del día</span>` : ''}`),
+    dato('is-salida', 'Salida', h.hora ? `<b class="fx-grande">${esc(fmtHora(h.hora))}</b><span><a href="${diaHref}">${esc(h.dia)}</a>${orden ? ' · ' + orden + deOrden : ''} · horario de 2026</span>` : `<b class="fx-medio"><a href="${diaHref}">${esc(h.dia)}</a></b>${orden ? `<span>${orden + deOrden}</span>` : ''}`),
     dato('is-sede', 'Sede', h.sede ? `<b class="fx-medio">${esc(h.sede)}</b><a class="oc-maplink" href="${mapLink(h.sede + ', ' + c.nombre)}" target="_blank" rel="noopener">${icon('pin')}Cómo llegar</a>` : ''),
     dato('is-fundacion' + (h.web ? '' : ' is-sola'), 'Fundación', h.fundacion ? (String(h.fundacion).length <= 12 ? `<b class="fx-grande">${esc(h.fundacion)}</b>` : `<b class="fx-medio">${esc(h.fundacion)}</b>`) : ''),
     dato('is-web' + (h.fundacion ? '' : ' is-sola'), /^https?:\/\/(www\.)?(instagram|facebook|twitter|x)\.com\//.test(h.web || '') ? 'Perfil oficial' : 'Web oficial', h.web ? `<a class="oc-break fx-web" href="${esc(h.web)}" target="_blank" rel="noopener">${esc(webTxt)}${icon('out')}</a>` : ''),
@@ -1508,10 +1520,10 @@ ${marchasSec}
 ${enlaces}
 ${fuente ? enlaceFuentes(`acerca/fuentes/${h.ciudad}/`, h.slug) : ''}
 </article>
-${prev || next ? `<nav class="oc-prevnext fx-prevnext" aria-label="Hermandades del mismo día" style="--c:${c.color}">${prev ? `<a class="is-prev" href="${u('hermandad/' + prev.slug + '/')}"><span>Anterior el ${esc(h.dia)}</span><strong>${esc(prev.nombre)}</strong></a>` : '<span></span>'}${next ? `<a class="is-next" href="${u('hermandad/' + next.slug + '/')}"><span>Siguiente el ${esc(h.dia)}</span><strong>${esc(next.nombre)}</strong></a>` : ''}</nav>` : ''}
+${prev || next ? `<nav class="oc-prevnext fx-prevnext" aria-label="Hermandades del mismo día" style="--c:${c.color}">${prev ? `<a class="is-prev" href="${u('hermandad/' + prev.slug + '/')}"><span>Anterior ${esc(elDia(h.dia))}</span><strong>${esc(prev.nombre)}</strong></a>` : '<span></span>'}${next ? `<a class="is-next" href="${u('hermandad/' + next.slug + '/')}"><span>Siguiente ${esc(elDia(h.dia))}</span><strong>${esc(next.nombre)}</strong></a>` : ''}</nav>` : ''}
 ${news.length ? section('Noticias de ' + esc(c.nombre), `<div class="oc-newsgrid">${news.map((n) => newsItem(n, { ciudad: false })).join('')}</div>`) : ''}`;
   write(`hermandad/${h.slug}/index.html`, layout({
-    title: `${h.nombre} (${c.nombre})`, desc: `${h.nombre}, hermandad de la Semana Santa de ${c.nombre} que procesiona el ${h.dia}${h.sede ? ' desde ' + h.sede : ''}. ${h.historia || ''}`.slice(0, 300), body, path: `hermandad/${h.slug}/`, image: ogOf(im) || ogNaz(h), active: 'hermandades/', head: INMERSIVA() + (h.diptico && h.diptico.juntos ? heroPreload(h.diptico.juntos, '(max-width: 960px) 100vw, 42vw', [500, 960]) : h.diptico && h.diptico.cristo && h.diptico.virgen ? heroPreload(h.diptico.cristo, '(max-width: 960px) 50vw, 21vw', [500, 960]) : heroPreload(im, '(max-width: 860px) 100vw, 40vw', [500, 960])),
+    title: `${h.nombre} (${c.nombre})`, desc: `${h.nombre}, hermandad de la Semana Santa de ${c.nombre} que procesiona ${elDia(h.dia)}${h.sede ? ' desde ' + laSede(h.sede) : ''}. ${h.historia || ''}`, body, path: `hermandad/${h.slug}/`, image: ogOf(im) || ogNaz(h), active: 'hermandades/', head: GRANO + INMERSIVA() +(h.diptico && h.diptico.juntos ? heroPreload(h.diptico.juntos, '(max-width: 960px) 100vw, 42vw', [500, 960]) : h.diptico && h.diptico.cristo && h.diptico.virgen ? heroPreload(h.diptico.cristo, '(max-width: 960px) 50vw, 21vw', [500, 960]) : heroPreload(im, '(max-width: 860px) 100vw, 40vw', [500, 960])),
     crumbs: [['Portada', u()], [c.nombre, u('semana-santa/' + c.slug + '/')], [h.dia, u('semana-santa/' + c.slug + '/#' + slugify(h.dia))], [h.nombre, '']],
     jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: h.nombre_oficial || h.nombre, alternateName: h.nombre, foundingDate: (String(h.fundacion).match(/\d{4}/) || [])[0], address: h.sede ? { '@type': 'PostalAddress', streetAddress: h.sede, addressLocality: c.nombre, addressRegion: 'Andalucía', addressCountry: 'ES' } : undefined, url: h.web || undefined, image: im ? ogOf(im) : undefined, description: h.historia || undefined },
   }));
@@ -1676,7 +1688,7 @@ ${i.obras.length ? `<section class="oc-section fx-sec"><h2 class="nx-h">Sus obra
 <section class="oc-section fx-sec"><h2 class="nx-h">Más sobre su obra</h2><ul class="oc-linklist fx-enlaces"><li><a class="oc-btn is-quiet" href="https://www.youtube.com/results?search_query=${qi}" target="_blank" rel="noopener nofollow">Ver en YouTube${icon('out')}</a></li><li><a class="oc-btn is-quiet" href="https://www.google.com/search?q=${qi}" target="_blank" rel="noopener nofollow">Buscar en la web${icon('out')}</a></li></ul></section>
 ${conFuentesI ? enlaceFuentes('acerca/fuentes/imagineros/', i.slug) : ''}
 </article>`;
-  write(`imaginero/${i.slug}/index.html`, layout({ title: i.nombre, desc: `${i.nombre}${i.vida ? ' (' + i.vida + ')' : ''}: ${i.obras.length} obras en las hermandades de las ocho capitales del portal. ${i.bio || ''}`.slice(0, 300), body, path: `imaginero/${i.slug}/`, active: 'imagineros/', crumbs: [['Portada', u()], ['Imagineros', u('imagineros/')], [i.nombre, '']], jsonld: { '@context': 'https://schema.org', '@type': 'Person', name: i.nombre, jobTitle: 'Imaginero', description: i.bio || undefined } }));
+  write(`imaginero/${i.slug}/index.html`, layout({ title: i.nombre, desc: `${i.nombre}${i.vida ? ' (' + i.vida + ')' : ''}: ${plural(i.obras.length, 'obra', 'obras')} en las hermandades de las ocho capitales andaluzas. ${i.bio || ''}`, body, path: `imaginero/${i.slug}/`, active: 'imagineros/', crumbs: [['Portada', u()], ['Imagineros', u('imagineros/')], [i.nombre, '']], jsonld: { '@context': 'https://schema.org', '@type': 'Person', name: i.nombre, jobTitle: 'Imaginero', description: i.bio || undefined } }));
 }
 
 const AUTORES = new Map();
@@ -1700,6 +1712,8 @@ function fraseDedicatoria(texto) {
   if (/^["«“]?ofrecid[ao]\s/i.test(t)) return /^["«“]/.test(t) ? t : minus(t);
   const sinPalabra = t.replace(/^dedicad[ao]\s+/i, '');
   if (sinPalabra !== t) return 'dedicada ' + sinPalabra;
+  // «En memoria de…», «Marcha conmemorativa del…», «Pieza inspirada en…»: ya es la frase entera
+  if (/^(en|por|con) /i.test(t) || /^(marcha|pieza|obra|composición|himno|homenaje|inspirad[ao]|compuest[ao]|escrit[ao])\s+(a\s|en\s|para\s|por\s|al?\s|de\s|conmemorativ|inspirad|dedicad|compuest|escrit|encargad|que\s)/i.test(t)) return minus(t).replace(/\bde el\b/g, 'del');
   const prep = t.match(/^(al?)\s+/i); // con un solo espacio detrás: «A  la Semana Santa…» → «dedicada a la Semana Santa…»
   return prep ? 'dedicada ' + prep[1].toLowerCase() + ' ' + t.slice(prep[0].length) : 'dedicada a ' + t;
 }
@@ -1714,7 +1728,7 @@ function pageCompositor(a) {
   const body = `<header class="oc-dossier"><p class="oc-kicker" style="--c:var(--primary)">Compositor</p><h1 class="oc-title">${esc(a.nombre)}</h1>${cifras([[ms.length, 'marcha', 'marchas'], [ciudades.length, 'capital', 'capitales']])}<p class="oc-lead">${esc(resumen)}</p></header>
 ${section('Marchas', `<ul class="oc-entries">${lista}</ul>`)}
 ${section('Escucha su música', `<ul class="oc-linklist"><li><a class="oc-btn is-quiet" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener nofollow">Buscar en YouTube${icon('out')}</a></li><li><a class="oc-btn is-quiet" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener nofollow">Buscar en Spotify${icon('out')}</a></li></ul>`)}`;
-  write(`compositor/${a.slug}/index.html`, layout({ title: a.nombre, desc: resumen.slice(0, 300), body, path: `compositor/${a.slug}/`, active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', u('marchas/')], [a.nombre, '']], jsonld: { '@context': 'https://schema.org', '@type': 'Person', name: a.nombre, jobTitle: 'Compositor' } }));
+  write(`compositor/${a.slug}/index.html`, layout({ title: a.nombre, desc: resumen, body, path: `compositor/${a.slug}/`, active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', u('marchas/')], [a.nombre, '']], jsonld: { '@context': 'https://schema.org', '@type': 'Person', name: a.nombre, jobTitle: 'Compositor' } }));
 }
 // De dónde sale cada dato de una marcha: el modelo único guarda, por campo, las fuentes que lo dan (con su URL).
 // La dedicatoria a una hermandad: contrastada (dos fuentes fiables), dedicada (una fiable) o sin verificar (solo el foro de 2008 o Wikipedia).
@@ -1766,7 +1780,7 @@ function pageMarcha(m) {
   const fuentesM = fuentesMarcha(m);
   const q = encodeURIComponent(m.titulo + ' ' + (m.autor || '') + ' marcha procesional');
   const otras = MARCHAS.filter((x) => x.slug !== m.slug && ((m.autor && x.autor === m.autor) || (h && x.h && x.h.slug === h.slug))).slice(0, 14);
-  const resumen = `«${m.titulo}»${m.autor ? ', marcha procesional de ' + m.autor : ', marcha procesional'}${m.anio ? ' (' + m.anio + ')' : ''}, ${h ? (sinVer ? 'asociada a ' : 'dedicada a ') + h.nombre + ' (' + c.nombre + ')' + (sinVer ? ', sin verificar.' : '.') : (m.dedicatoria ? fraseDedicatoria(m.dedicatoria) + '.' : '')}${m.tipo ? ' Formación: ' + m.tipo.toLowerCase() + '.' : ''}`;
+  const resumen = `«${m.titulo}»${m.autor ? ', marcha procesional de ' + m.autor : ', marcha procesional'}${m.anio ? ' (' + m.anio + ')' : ''}${h ? (sinVer ? ', asociada a ' : ', dedicada a ') + h.nombre + ' (' + c.nombre + ')' + (sinVer ? ', sin verificar.' : '.') : (m.dedicatoria ? ', ' + fraseDedicatoria(m.dedicatoria).replace(/\.$/, '') + '.' : '.')}${m.tipo ? ' Formación: ' + m.tipo.toLowerCase() + '.' : ''}`;
   const yt = m.video ? 'https://www.youtube.com/watch?v=' + m.video : `https://www.youtube.com/results?search_query=${q}`;
   const escucha = `<div class="oc-escucha"><a class="oc-escucha-play" href="${esc(yt)}" target="_blank" rel="noopener nofollow" aria-label="${m.video ? 'Escuchar' : 'Buscar'} «${esc(m.titulo)}» en YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></a><div class="oc-escucha-txt"><strong>${m.video ? 'Escúchala en YouTube' : 'Búscala en YouTube'}</strong><span>${m.video ? textoGrabacion(m) : 'La grabación depende de la banda que la interprete'}</span><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener nofollow">Buscar en Spotify${icon('out')}</a></div></div>`;
   const ded = h ? `<a href="${u('hermandad/' + h.slug + '/')}">${esc(h.nombre)}</a>${m.titularDed ? ' · ' + esc(m.titularDed) : ''}${sinVer ? ' <span class="oc-muted">(sin verificar)</span>' : ''}` : esc(m.dedicatoria);
@@ -1775,7 +1789,7 @@ ${otras.length ? section('Más marchas', `<ul class="oc-entries">${otras.map((x)
 ${fuentesM ? enlaceFuentes(`acerca/fuentes/marchas/${letraMarcha(m.slug)}/`, m.slug) : ''}`;
   // sus fuentes, en «Fuentes y metodología» (una página por inicial)
   if (fuentesM) { const L = letraMarcha(m.slug); (FUENTES_FICHAS.marchas.get(L) || FUENTES_FICHAS.marchas.set(L, []).get(L)).push({ slug: m.slug, nombre: m.titulo + (m.autor ? ' · ' + m.autor : ''), html: fuentesM + (h ? `<p class="oc-note">${notaDedicatoria(m)}</p>` : '') }); }
-  write(`marcha/${m.slug}/index.html`, layout({ title: m.titulo + (m.autor ? ' · ' + m.autor : ''), desc: resumen.slice(0, 300), body, path: `marcha/${m.slug}/`, active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', u('marchas/')], [m.titulo, '']], jsonld: { '@context': 'https://schema.org', '@type': 'MusicComposition', name: m.titulo, composer: m.autor ? { '@type': 'Person', name: m.autor } : undefined, dateCreated: m.anio || undefined } }));
+  write(`marcha/${m.slug}/index.html`, layout({ title: m.titulo + (m.autor ? ' · ' + m.autor : ''), desc: resumen, body, path: `marcha/${m.slug}/`, active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', u('marchas/')], [m.titulo, '']], jsonld: { '@context': 'https://schema.org', '@type': 'MusicComposition', name: m.titulo, composer: m.autor ? { '@type': 'Person', name: m.autor } : undefined, dateCreated: m.anio || undefined } }));
   // Direcciones antiguas de la misma marcha (duplicados del catálogo que se han unido): redirigen a esta
   for (const a of m.alias || []) if (a && a !== m.slug && !MARCHA_SLUGS.has(a)) { write(`marcha/${a}/index.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${u('marcha/' + m.slug + '/')}"><link rel="canonical" href="${u('marcha/' + m.slug + '/')}"><title>${BRAND}</title></head><body><p><a href="${u('marcha/' + m.slug + '/')}">Ir a la marcha</a></p></body></html>`); pages.pop(); }
 }
@@ -1820,7 +1834,7 @@ function pageDirMarchas() {
 ${porCap.length ? `<section class="nx-caps" aria-labelledby="vx-caps-t"><h2 class="nx-h" id="vx-caps-t">Por capital</h2><ul>${porCap.map(({ c, n, ej }) => `<li class="nx-cap vida-entra" style="--c:${c.color}"><button type="button" class="nx-cap-nombre" data-filtro-ciudad="${c.slug}" aria-label="Ver las ${n} marchas de ${esc(c.nombre)}"><span>${esc(c.nombre)}</span><b>${n}</b></button>${ej ? `<h3 class="nx-cap-tit"><a class="nx-a" href="${u('marcha/' + ej.slug + '/')}">${esc(ej.titulo)}</a></h3><p class="nx-meta"><span class="nx-src">${esc(ej.autor || '')}</span>${ej.video ? '<span class="vx-play">Grabación</span>' : ''}</p>` : ''}</li>`).join('')}</ul></section>` : ''}
 ${topAut.length ? `<section class="vx-autores" aria-labelledby="vx-aut-t"><h2 class="nx-h" id="vx-aut-t">Compositores con más marchas</h2><ul>${topAut.map((a) => `<li><a href="${u('compositor/' + a.slug + '/')}"><span class="vx-sello" aria-hidden="true"><span>${esc(inicialesM(a.nombre))}</span></span><span class="vx-aut-n">${esc(a.nombre)}</span><b>${a.marchas.length}</b></a></li>`).join('')}</ul></section>` : ''}
 <h2 class="nx-h vx-todas">Todas las marchas</h2>${dirFilters(false, tipos, MARCHAS.length, false, 'Título, compositor, hermandad…')}<h2 class="oc-sr">Resultados</h2><ul class="oc-entries vx-grid" data-dir data-resto="marchas/resto.json" data-extra="${Math.max(0, items.length - PRIMERAS)}">${items.slice(0, PRIMERAS).join('')}</ul>${dirMore}${dirEmpty}`;
-  write('marchas/index.html', layout({ title: 'Marchas', desc: 'Catálogo de marchas procesionales: compositor, año, formación, dedicatoria cuando una fuente la da y enlace para escucharlas.', body, path: 'marchas/', active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', '']] }));
+  write('marchas/index.html', layout({ title: 'Marchas', desc: 'Catálogo de marchas procesionales: compositor, año, formación, a quién está dedicada y enlace para escucharla.', body, path: 'marchas/', active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', '']] }));
 }
 function dirFilters(withDay, tipos, total, bandas = false, ph = 'Nombre, sede, titular…', etqTipo = 'Tipo') {
   return `<div class="oc-filters" data-dir-filters>
@@ -1992,7 +2006,7 @@ function pageCalendario() {
       <div class="cx-lista-cab"><h3 class="nx-h" data-agenda-list-title>Próximos eventos</h3><button class="oc-textbtn" type="button" data-agenda-reset hidden>Ver próximos</button></div>
       <ol class="oc-evs" data-agenda-list>${proximosH}</ol>
       <p class="oc-empty" data-agenda-empty hidden>No hay eventos con esos filtros en estas fechas.</p>
-      <p class="hy-nota">Las fechas litúrgicas se calculan a partir de la Pascua. Los eventos marcados como «Confirmado» están verificados en fuentes oficiales o prensa; el resto se detecta automáticamente en las noticias de cada mañana. Confirma siempre en la fuente enlazada.</p>
+      <p class="hy-nota">Las fechas litúrgicas se calculan a partir de la Pascua. Los actos pueden cambiar: antes de ir, confírmalo con la hermandad.</p>
     </div>
   </div>
   <div class="cx-suscribe"><h3>Llévatela a tu calendario</h3><p>Suscríbete y tu móvil se actualizará solo con los nuevos actos. En Google Calendar: «Otros calendarios» → «Desde URL» y pega el enlace. En iPhone o Mac: Ajustes → Calendario → Cuentas → Añadir calendario suscrito.</p><ul class="cx-ics"><li><a class="is-toda" href="${u('agenda.ics')}" download>Toda la agenda</a></li>${D.capitales.filter((c) => porVenir.some((e) => e.ciudad === c.slug)).map((c) => `<li><a href="${u('agenda-' + c.slug + '.ics')}" download style="--c:${c.color}"><i></i>${esc(c.nombre)}</a></li>`).join('')}</ul></div>
@@ -2252,11 +2266,12 @@ ${buscaFuentes()}
 }
 function pageOffline() {
   const body = `<header class="oc-pagehead"><h1 class="oc-title">Sin conexión</h1><p class="oc-lead">No hay red ahora mismo. Las páginas que ya has visitado siguen disponibles; vuelve a intentarlo cuando recuperes la cobertura.</p></header><p><a class="oc-btn" href="${u()}">Ir a la portada${icon('arrow')}</a></p>`;
-  write('offline/index.html', layout({ title: 'Sin conexión', desc: 'Página de reserva sin conexión.', body, path: 'offline/' }));
+  write('offline/index.html', layout({ title: 'Sin conexión', desc: 'Página de reserva sin conexión.', body, path: 'offline/', head: '<meta name="robots" content="noindex">' }));
+  const i = pages.indexOf('offline/'); if (i >= 0) pages.splice(i, 1); // fuera del sitemap
 }
 function escribeSw() {
   // la carcasa: lo que se guarda al instalar para abrir al instante y sin conexión (el resto se guarda al visitarlo)
-  const carcasa = [BASE, BASE + 'offline/', BASE + 'assets/site.css?v=' + HUELLA.css, BASE + 'assets/vida.css?v=' + HUELLA.vida, BASE + 'assets/site.js?v=' + HUELLA.js, BASE + 'assets/cunao-ui.js?v=' + HUELLA.cunaoui, // el motor (cunao.js) no: se pide y se guarda al abrir erCuñao, con sus datos
+  const carcasa = [BASE, BASE + 'offline/', BASE + 'assets/site.css?v=' + HUELLA.css, BASE + 'assets/vida.css?v=' + HUELLA.vida, BASE + 'assets/site.js?v=' + HUELLA.js, BASE + 'assets/cunao-ui.js?v=' + HUELLA.cunaoui, BASE + 'assets/portada.css?v=' + HUELLA.portada, BASE + 'assets/impacto.css?v=' + HUELLA.impacto, BASE + 'assets/tela.js?v=' + HUELLA.tela, BASE + 'assets/vela.js?v=' + HUELLA.vela, BASE + 'assets/img/grano.png', // la portada también tiene que verse bien sin red; el motor (cunao.js) no: se pide y se guarda al abrir erCuñao, con sus datos
     ...['karantina-latin.woff2', 'heebo-latin.woff2'].map((f) => BASE + 'assets/fonts/' + f), ...D.capitales.map((c) => BASE + 'assets/plates/colgadura-' + c.slug + '.webp'), BASE + 'assets/icon.svg?v=3'];
   swDespliegue({ DIST, BASE, carcasa });
   // el service worker también se sirve minificado, con la misma comprobación que el resto del JS
@@ -3367,14 +3382,15 @@ for (const [a, b] of Object.entries(MU.redirecciones || {})) { if (MARCHA_SLUGS.
 { const f = path.join(DIR, '..', 'tools', 'sources', 'compositores-redirecciones.json'); const R = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).redirecciones : {}; for (const [a, b] of Object.entries(R)) { if (AUTORES.has(a)) continue; const d = u(MARCHA_SLUGS.has(b) ? 'marcha/' + b + '/' : 'marchas/'); REDIR_301.push([u('compositor/' + a + '/'), d]); write(`compositor/${a}/index.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${d}"><link rel="canonical" href="${d}"><title>${BRAND}</title></head><body><p><a href="${d}">Ir a la marcha</a></p></body></html>`); pages.pop(); } }
 // /hermandad/, /banda/, /marcha/ e /imaginero/ sin nombre (URL recortada a mano): a su listado, no a un 404
 for (const [d, a] of [['hermandad', 'hermandades/'], ['banda', 'bandas/'], ['marcha', 'marchas/'], ['imaginero', 'imagineros/']]) {
-  write(`${d}/index.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${u(a)}"><link rel="canonical" href="${u(a)}"><title>${BRAND}</title></head><body><p><a href="${u(a)}">Ir al listado</a></p></body></html>`);
+  write(`${d}/index.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${u(a)}"><link rel="canonical" href="${u(a)}"><title>${BRAND}</title></head><body><p><a href="${u(a)}">Ir al listado</a></p></body></html>`); pages.pop(); // no van al sitemap
 }
 D.capitales.forEach(pageCapital); D.capitales.forEach(pageCalle); D.hermandades.forEach(pageHerm); D.bandas.forEach(pageBanda); MARCHAS.forEach(pageMarcha); [...AUTORES.values()].forEach(pageCompositor); D.imagineros.forEach(pageImag);
 // Medallones del nazareno de las obras que no tienen foto de su talla (aunque su hermandad sí tenga fotos: ahí no se escribían)
 for (const s of NAZ_OBRAS) write('assets/naz/' + s + '-r.svg', medallonNaz(HERM[s]));
 pagesFuentes(); // después de todas las fichas: cada una ha guardado ya sus fuentes
 if (ogViejas.size || ogFaltan.size) console.warn(`Aviso: ${ogViejas.size + ogFaltan.size} fichas sin foto comparten la imagen genérica (${ogViejas.size} con el nazareno cambiado, ${ogFaltan.size} sin imagen); ejecuta tools/diseno/og-respaldo.py`);
-searchIndex(); extras(); datosCunao(); datosMenu(); pageJuegos(); escribeIcs(); escribeSw(); if (BASE === '/') escribeCabeceras({ DIST, BASE, SITE, redirecciones: REDIR_301 }); // _headers y _redirects: solo para Cloudflare (raíz del dominio)
+pageJuegos(); searchIndex(); extras(); datosCunao(); datosMenu(); escribeIcs(); // los juegos, antes de extras(): es quien escribe el sitemap
+ escribeSw(); if (BASE === '/') escribeCabeceras({ DIST, BASE, SITE, redirecciones: REDIR_301 }); // _headers y _redirects: solo para Cloudflare (raíz del dominio)
 await paqueteApp(); // /app/v1/: después de pageCalle() y pageHerm(), que dejan sus datos en CALLE_APP y FICHA_APP
 const LIM = comprobarLimites(DIST); for (const e of [LIM.aviso, ...LIM.errores].filter(Boolean)) console.warn('Cloudflare Pages: ' + e);
 console.log(`${BRAND}: ${pages.length} páginas generadas en dist/ (base ${BASE}).`);

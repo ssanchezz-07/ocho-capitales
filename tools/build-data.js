@@ -688,6 +688,23 @@ for (const f of ['marchas-hermandades-wikipedia.json', 'marchas-malaga.json']) {
     l.sort((a, b) => a.orden - b.orden).forEach((h, i) => { h.orden = i + 1; });
   }
 }
+// «Acompañamiento» con el mismo nombre de paso que «Pasos y cortejo»: las guías llaman «Misterio» al paso de un Cristo solo o al de una
+// dolorosa (auditoría de contenido, 23-dic). Solo si la ficha tiene un único paso de ese tipo; si hay duda, se queda el de la guía.
+for (const h of hermandades) {
+  const ps = (h.pasos || []).map((p) => p.nombre); if (!ps.length) continue;
+  for (const g of [h.acompanamiento, h.acompanamiento && h.acompanamiento.novedades2027]) {
+    if (!g || !g.pasos) continue;
+    for (const p of g.pasos) { const n = ps.find((x) => x.toLowerCase() === p.paso.toLowerCase()); if (n) p.paso = n; }
+    const libres = ps.filter((n) => !g.pasos.some((p) => p.paso === n)); // los que la guía no nombra ya igual
+    const deV = libres.filter((n) => /palio|de la Virgen/i.test(n)), deC = libres.filter((n) => !/palio|de la Virgen/i.test(n));
+    const sinCasar = (p) => !ps.includes(p.paso);
+    const esC = (p) => sinCasar(p) && /^(paso de )?(misterio|cristo|señor)$/i.test(p.paso), esV = (p) => sinCasar(p) && /^(paso de )?(palio|virgen)$/i.test(p.paso);
+    const gc = g.pasos.filter(esC), gv = g.pasos.filter(esV);
+    if (gc.length === 1 && deC.length === 1) gc[0].paso = deC[0];
+    else if (gc.length === 1 && !deC.length && ps.length === 1 && !gv.length) gc[0].paso = ps[0];
+    if (gv.length === 1 && deV.length === 1) gv[0].paso = deV[0];
+  }
+}
 // Un templo, un nombre: tabla en tools/sources/templos.json (la comparten las fichas, las sedes y el plano)
 const TEMPLOS = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'templos.json'), 'utf8'));
 for (const h of hermandades) { const t = (TEMPLOS[h.ciudad] || {})[h.sede]; if (t) h.sede = t; }
