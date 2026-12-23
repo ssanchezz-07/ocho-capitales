@@ -2,18 +2,18 @@
 
 ## 2026-12-23 · Los recorridos, por donde van de verdad (Pablo: «revisa el apartado de mapas y recorridos a fondo»)
 
-- **Qué fallaba:** en 625 sitios el dibujo se salía hasta un punto mal situado y volvía sobre sus pasos. En Sevilla, las cofradías rodeaban la Catedral por la plaza del Triunfo en vez de cruzarla. En Huelva y Jaén, algunos trozos iban en recta por encima de las casas.
+- **Qué fallaba:** en más de 600 sitios el dibujo se salía hasta un punto mal situado y volvía sobre sus pasos. En Sevilla, las cofradías rodeaban la Catedral por la plaza del Triunfo en vez de cruzarla. En Huelva y Jaén, algunos trozos iban en recta por encima de las casas.
 - **Causa:** los puntos caían en cualquier lugar de su calle y `enrutar.mjs` los unía por el camino más corto. Las cachés de OpenStreetMap incompletas dejaban además rectas a través de las manzanas.
-- **Arreglo:** los puntos están donde el cortejo entra en su calle. En Sevilla (las 60 de la Nómina), Granada y Almería se ha comprobado además, calle a calle, que el dibujo recorre las de la lista oficial, con los ejes de CartoCiudad donde OpenStreetMap no trae el nombre. En las demás capitales la fuente da menos calles y entre punto y punto manda el camino más corto.
+- **Arreglo:** cada punto está en su calle o plaza, por donde la toca el recorrido. En las plazas y avenidas grandes puede quedar en el borde y no en el centro. En Sevilla (las 60 de la Nómina), Granada y Almería se ha comprobado además, calle a calle, que el dibujo recorre las de la lista oficial, con los ejes de CartoCiudad donde OpenStreetMap no trae el nombre. En las demás capitales la fuente da menos calles y entre punto y punto manda el camino más corto.
 - **Jaén:** de Roldán y Marín se baja a la plaza de la Constitución y de ahí a Bernabé Soriano. Antes se iba por Pescadería y se subía Soriano para volver a bajarla.
-- **Por dentro del templo:** campo nuevo `interior: true` en el punto donde empieza el trozo; hasta el punto siguiente es una recta sin `via`. Sevilla (San Miguel a Palos), Granada, Córdoba y Málaga. En Cádiz no se marca.
-- **Idas y vueltas reales:** cinco recorridos, con su motivo, en `tools/itinerarios/trazados-admitidos.json`. Las demás son un error.
-- **Fuentes:** Sevilla, Nómina del Consejo y guía de Radio Sevilla para las vísperas. Granada, guía de la Federación, con más calles y horas que antes. Almería, guía oficial de 2026 (https://www.turismodealmeria.org/wp-content/uploads/2026/03/semana-santa-almeria-2026.pdf).
+- **Por dentro del templo:** campo nuevo `interior: true` en el punto donde empieza el trozo; hasta el punto siguiente es una recta sin `via`. Sevilla (San Miguel a Palos), Granada, Córdoba, Málaga y Cádiz (entre la fachada y la puerta de Arquitecto Acero). En Cádiz, 28 cofradías bajaban además por esa calle hasta el Campo del Sur y volvían a subir; ya no.
+- **Idas y vueltas reales:** nueve recorridos, con su motivo, en `tools/itinerarios/trazados-admitidos.json`. La comprobación mira toda vuelta de más de 22 m por la misma línea, y de más de 75 m si vuelve por el carril de al lado; las más cortas no las ve.
+- **Fuentes:** Sevilla, Nómina del Consejo y guía de Radio Sevilla para las vísperas. Granada, guía de la Federación, con más calles y horas que antes (en el Santo Entierro la guía pone las 23:35 en la Puerta del Perdón y las 23:30 en Gran Vía; se deja la segunda). Almería, guía oficial de 2026 (https://www.turismodealmeria.org/wp-content/uploads/2026/03/semana-santa-almeria-2026.pdf).
 - **Almería, listas corregidas con esa guía:** La Estrella ya no lleva Ronda, Real del Barrio Alto, Murcia ni Rambla Amatisteros, ni El Prendimiento lleva Arráez: no están en la de 2026.
 - **Sevilla:** Los Javieres sale de la iglesia del Sagrado Corazón. El palio de El Baratillo lleva también la puerta de San Miguel.
 - **El Silencio de Granada:** sale a las 00:00 del Jueves al Viernes Santo y la guía lo pone el último del Jueves. En los datos salía a las 00:00 de la mañana del jueves. `trasMedianoche: true` en la hermandad, y `build.mjs` le suma un día (minutos 1440 a 1755).
 - **Al regenerar:** `conservar-trazados.mjs` va detrás de `enrutar.mjs` y recupera lo revisado si el itinerario no ha cambiado; avisa si la cadena trae otra sede.
-- **Red de seguridad:** `revisar-trazados.mjs` para la publicación si hay una ida y vuelta sin apuntar, un paso por dentro sin marcar, una recta de más de 150 m sin calle o un trazado cambiado sin revisar (huella en `trazados-revisados.json`).
+- **Red de seguridad:** `revisar-trazados.mjs` para la publicación si hay una ida y vuelta sin apuntar, un paso por dentro sin marcar, una recta de más de 150 m sin calle o un trazado, un lugar o una hora cambiados sin revisar (huella en `trazados-revisados.json`).
 
 ## 2026-12-23 · Repaso de toda la web con auditores independientes (Pablo: «no pares hasta que los auditores escépticos expertos digan OK»)
 

@@ -21,7 +21,7 @@ export function linea(puntos) {
 // Idas y vueltas: el trazado llega hasta un sitio y se desanda por la misma calle. Se mide sobre la línea troceada cada 5 m, porque la ida y
 // la vuelta no siempre llevan los mismos vértices; por debajo de «min» son esquinas muy cerradas, no idas y vueltas. Devuelve, por cada una, los metros de la ida y los puntos del itinerario que quedan dentro.
 const JUNTOS_M = 6, PASO_M = 5;
-export function idasYVueltas(puntos, { min = 22 } = {}) {
+export function idasYVueltas(puntos, { min = 22, juntos = JUNTOS_M } = {}) {
   const v = linea(puntos), t = [];
   v.forEach((q, k) => {
     if (k) {
@@ -41,7 +41,7 @@ export function idasYVueltas(puntos, { min = 22 } = {}) {
         const x = a - da, y = b + db;
         if (x < 0 || y >= t.length) continue;
         const d = metros(t[x], t[y]);
-        if (d < JUNTOS_M && da + db >= (mejor ? mejor.s : 2) && (!mejor || da + db > mejor.s || d < mejor.d)) mejor = { x, y, d, s: da + db };
+        if (d < juntos && da + db >= (mejor ? mejor.s : 2) && (!mejor || da + db > mejor.s || d < mejor.d)) mejor = { x, y, d, s: da + db };
       }
       if (!mejor) break;
       for (let m = mejor.x + 1; m <= a; m++) largo += metros(t[m - 1], t[m]);
@@ -53,6 +53,13 @@ export function idasYVueltas(puntos, { min = 22 } = {}) {
     }
   }
   return r;
+}
+
+// Las mismas y, además, las que van por un carril y vuelven por el de al lado (en una avenida, a más de 6 m): solo las largas, porque a esa
+// distancia cualquier esquina cerrada parece una vuelta.
+export function todasLasIdasYVueltas(puntos) {
+  const r = idasYVueltas(puntos);
+  return r.concat(idasYVueltas(puntos, { min: 75, juntos: 14 }).filter((p) => !r.some((q) => metros(p.punta, q.punta) < 60)));
 }
 
 // Lo mismo, pero vértice a vértice, para poder quitarlas: i es el vértice de la punta y j cuántos se desandan.
@@ -100,9 +107,10 @@ function ponerLinea(puntos, v) {
 // Trozos que van por dentro del templo: entre el punto donde se entra y el siguiente, una recta («interior: true» en el punto donde
 // empieza, sin «via»). Por fuera, el camino más corto entre las dos puertas da la vuelta al edificio, y no es lo que hace la cofradía.
 const POR_DENTRO = {
+  cadiz: [[/^estaci[oó]n de penitencia/i, /^arquitecto acero/i]],
   sevilla: [[/san miguel$/i, /palos$/i]],
   granada: [[/pasiegas/i, /^s\.? ?i\.? catedral/i], [/^s\.? ?i\.? catedral/i, /./]],
-  cordoba: [[/^puerta (de )?las cofrad/i, /^interior/i], [/^interior/i, /^(patio|salida)/i]],
+  cordoba: [[/^puerta (de )?las cofrad/i, /^interior/i], [/^interior/i, /^(patio|salida)/i], [/^patio/i, /^puerta (de )?las cofrad/i]],
   malaga: [[/estaci[oó]n de penitencia/i, /patio de los naranjos/i], [/^s\.i\.c\.b\.?$/i, /^c[ií]ster/i]],
 };
 export function tramosPorDentro(ciudad, puntos) {

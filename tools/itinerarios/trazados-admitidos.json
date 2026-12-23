@@ -5,6 +5,10 @@
     "la-buena-muerte-cordoba|paso": { "metros": 50, "motivo": "Entra en la Catedral por la Puerta de las Cofradías, sale al Patio de los Naranjos y vuelve a la Puerta del Perdón." },
     "amor-malaga|paso": { "metros": 80, "veces": 2, "motivo": "Sube por Fernando el Católico hasta Ladrón de Guevara y baja por la misma calle; la casa hermandad está en ese tramo." },
     "esperanza-malaga|paso": { "metros": 65, "motivo": "El itinerario pasa por la glorieta de Lola Carrera antes de tomar Hilera hacia el puente." },
-    "fusionadas-malaga|paso": { "metros": 150, "motivo": "Baja al pasillo de Santa Isabel y sube por Cisneros, la misma calle que une la casa hermandad con el pasillo." }
+    "fusionadas-malaga|paso": { "metros": 150, "motivo": "Baja al pasillo de Santa Isabel y sube por Cisneros, la misma calle que une la casa hermandad con el pasillo." },
+    "vera-cruz-y-oracion-huelva|palio": { "metros": 190, "motivo": "Sube por Concepción hasta José Nogales, donde empieza la carrera oficial, y vuelve por Concepción, que es parte de ella." },
+    "la-sagrada-cena-huelva|palio": { "metros": 90, "motivo": "Baja por un lado de la avenida hasta el paso y sube por el otro hasta la calle G." },
+    "la-piedad-cordoba|paso": { "metros": 80, "motivo": "Rodea la glorieta de la Cruz Roja: entra por un lado y sale por el otro." },
+    "luz-y-mar-malaga|paso": { "metros": 105, "motivo": "El itinerario va por la avenida Europa hasta Calerito y vuelve a la avenida Europa." }
   }
 }

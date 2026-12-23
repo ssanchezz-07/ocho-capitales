@@ -3,13 +3,13 @@
 //      oficial, apuntadas con su motivo en trazados-admitidos.json.
 //   2. El paso por dentro del templo (en Sevilla, de la puerta de San Miguel a la de Palos) dibujado por fuera, dando la vuelta al edificio.
 //   3. Rectas largas sin calle: el plano las pinta a trazos y sin cortejo.
-//   4. Trazados movidos sin revisar: el dibujo tiene que ser el que se dio por bueno (trazados-revisados.json). Si se cambia a propósito, se
+//   4. Trazados, lugares u horas cambiados sin revisar: tienen que ser los que se dieron por buenos (trazados-revisados.json). Si se cambia a propósito, se
 //      mira en el plano y se apunta con conservar-trazados.mjs --fijar <ciudad>.
 // Sale con error si encuentra algo. Uso: node tools/itinerarios/revisar-trazados.mjs [ciudad]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CIUDADES, dibujo, huella, idasYVueltas, rectasSinCalle, tramosPorDentro } from './trazados.mjs';
+import { CIUDADES, dibujo, huella, itinerario, rectasSinCalle, todasLasIdasYVueltas, tramosPorDentro } from './trazados.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const { admitidas } = JSON.parse(fs.readFileSync(path.join(DIR, 'trazados-admitidos.json'), 'utf8'));
@@ -24,7 +24,7 @@ for (const ciudad of solo ? [solo] : CIUDADES) {
   for (const [slug, h] of Object.entries(hermandades)) for (const [capa, puntos] of Object.entries(h.tramos)) {
     total++;
     const clave = `${slug}|${capa}`;
-    for (const p of idasYVueltas(puntos)) {
+    for (const p of todasLasIdasYVueltas(puntos)) {
       const a = admitidas[clave], n = vistas.get(clave) || 0;
       if (a && p.metros <= a.metros && n < (a.veces || 1)) vistas.set(clave, n + 1);
       else errores.push(`${clave}: va y vuelve ${p.metros} m por el mismo sitio (${p.lugares.join(', ') || 'sin punto'})`);
@@ -33,6 +33,7 @@ for (const ciudad of solo ? [solo] : CIUDADES) {
     const visto = revisados[ciudad]?.[clave];
     if (!visto) errores.push(`${clave}: trazado sin revisar`);
     else if (visto.dibujo !== huella(dibujo(puntos))) errores.push(`${clave}: el trazado ha cambiado desde que se revisó`);
+    else if (!visto.itinerarios.includes(huella(itinerario(puntos)))) errores.push(`${clave}: ha cambiado algún lugar u hora desde que se revisó`);
     const dentro = new Set(tramosPorDentro(ciudad, puntos));
     puntos.forEach((p, k) => {
       if (dentro.has(k) && !p.interior) errores.push(`${clave}: de «${p.lugar}» a «${puntos[k + 1].lugar}» va por dentro del templo y no está marcado`);
