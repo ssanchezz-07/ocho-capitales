@@ -1,0 +1,71 @@
+{
+ "fuente": "Guía de actos, cultos e itinerarios de la Semana Santa de Jaén 2026 (Agrupación de Cofradías y Hermandades y Ayuntamiento), https://www.aytojaen.es/portal/RecursosWeb/DOCUMENTOS/1/0_35179_1.pdf",
+ "hermandades": {
+  "la-borriquilla-jaen": {
+   "itinerario": "Salida desde la Iglesia Parroquial de Nuestra Señora de Belén y San Roque, Plaza Virgen de la Paz, Calle Cuesta de la Virgen, Avenida de Madrid, Calle Virgen de la Capilla, Calle Rastro, Calle Roldán y Marín, Plaza de la Constitución, Calle Bernabé Soriano, Plaza San Francisco, Calle Campanas, Plaza Santa María, Calle Carrera de Jesús, Calle Almenas, Calle Muñoz Garnica, Plaza San Ildefonso, Calle Cuatro Torres, Plaza de la Constitución, Calle Virgen de la Capilla, Avenida de Granada, Calle Cuesta de Belén, Plaza de Belén, Calle Eras de Belén, Calle Artesanos, Calle Real Jaén, Plaza Virgen de la Paz y entrada al templo."
+  },
+  "santa-cena-jaen": {
+   "itinerario": "Salida desde la Parroquia de San Juan Pablo II, Calle Henry Dunant, Paseo de España (ascendente), Vial hacia Calle Extremadura, Calle Extremadura, Plaza Jaén por la Paz, Paseo de la Estación, Calle Roldán y Marín, Plaza de la Constitución, Calle Bernabé Soriano, Calle Ramón y Cajal, Calle Muñoz Garnica, Plaza de San Ildefonso, Calle Cuatro Torres, Plaza de la Constitución, Calle Virgen de la Capilla, Avenida de Madrid (descendente), Rotonda Donantes de Sangre, Calle Manuel Caballero Venzalá, Calle Principado de Asturias, Calle Cataluña, Paseo de España (descendente), Calle Federico Mayor Zaragoza, Calle Honorato Morente Megías, Calle Federico Mayor Zaragoza, Calle Henry Dunant y entrada al templo."
+  },
+  "la-estrella-jaen": {
+   "itinerario": "Plaza de la Purísima Concepción, Calle Ntro. Padre Jesús de la Piedad, Pilar de la Imprenta, García Requena, Molino de la Alcantarilla, Ejido Alcantarilla, Manuel Jontoya, Ramón y Cajal, Muñoz Garnica, Plaza de San Ildefonso, Reja de la Capilla, Capitán Aranda Baja, Bernardas, Puerta del Ángel, Tablerón, Virgen de la Capilla, Rastro, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Carrera de Jesús, Julio Ángel, Francisco Coello (Llana), García Requena, Pilar de la Imprenta, Ntro. Padre Jesús de la Piedad, Plaza de la Purísima Concepción y entrada a la Casa de Hermandad."
+  },
+  "el-huerto-vera-cruz-jaen": {
+   "itinerario": "Salida desde la Basílica Menor de San Ildefonso, Plaza de San Ildefonso, Calle Reja de la Capilla, Calle Capitán Aranda Baja, Calle Teodoro Calvache, Calle Tablerón, Calle Virgen de la Capilla, Calle Rastro, Calle Roldán y Marín, Plaza de la Constitución, Calle Bernabé Soriano, Plaza de San Francisco, Calle Campanas, Plaza de Santa María, Calle Carrera de Jesús, Calle Almenas, Calle Muñoz Garnica, Plaza de San Ildefonso y entrada al templo."
+  },
+  "la-sentencia-jaen": {
+   "itinerario": "Salida desde la Parroquia de San Eufrasio (Cruz Guía), Plaza San Félix, Fuente de Don Diego, Adarves Bajos, Agustina de Aragón, Alameda Adolfo Suarez - C.E.I.P. Jesús-María (salida del paso de Ntro. Padre Jesús de la Sentencia), Puerta del Ángel, Tablerón, Virgen de la Capilla, Rastro, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza San Francisco, Parra, Cerón, Colón, Maestra, Plaza Santa María, Carrera de Jesús, Almenas, Muñoz Garnica, Plaza San Ildefonso, Reja de la Capilla, Capitán Aranda Baja, Bernardas, Puerta del Ángel, Alameda Adolfo Suárez y entrada al C.E.I.P. Jesús-María."
+  },
+  "caridad-y-salud-jaen": {
+   "itinerario": "Plaza de la Iglesia, Nogal, Álamo, Ronda Juez Juan Ruiz Rico, Fuente del Alamillo, Europa, Avenida de Arjona, Glorieta Blas Infante, San Lucas, Sagrado Corazón de Jesús, Núñez de Balboa, Millán de Priego, Plaza de los Jardinillos, Madre Soledad Torres Acosta, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Álamos, Doctor Eduardo Arroyo, Plaza de los Jardinillos, Millán de Priego, Castilla, Arquitecto Berges, Ejército Español, Juan Pedro Gutiérrez Higueras, Complejo Hospitalario de Jaén, Doctor García Jiménez, Doctor Federico del Castillo, Salvador Vicente de la Torre, Doce Apóstoles, San Lucas, Glorieta Blas Infante, Avenida de Arjona, Europa, Fuente del Alamillo, Ronda Juez Juan Ruiz Rico, Álamo, Plaza de la Iglesia."
+  },
+  "la-amargura-jaen": {
+   "itinerario": "Plaza Reina del Salvador, Avenida Eduardo García Maroto, Paseo de la Estación, Plaza de las Batallas, Paseo de la Estación, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Álamos, Doctor Eduardo Arroyo, Millán de Priego, Castilla, Arquitecto Berges, Paseo de la Estación, Plaza de las Batallas, Paseo de la Estación, Avenida de Andalucía, Avenida Eduardo García Maroto, Plaza Reina del Salvador y entrada al templo."
+  },
+  "los-estudiantes-jaen": {
+   "itinerario": "Plaza de la Merced, Merced Alta, Frente a Jesús, Cantón de Jesús, Carrera de Jesús, Almenas, Muñoz Garnica, Plaza de San Ildefonso, Reja de la Capilla, Capitán Aranda Baja, Las Bernardas, Puerta del Ángel, Teodoro Calvache, Tablerón, Virgen de la Capilla, Rastro, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Maestra, Madre de Dios, Almendros Aguilar, Plaza de la Merced."
+  },
+  "divino-maestro-lavatorio-jaen": {
+   "itinerario": "Salida desde el colegio Divino Maestro, Los Peñas, Senda de los Huertos, García Requena, Molino de la Alcantarilla, Ejido de la Alcantarilla, Manuel Jontoya, Ramón y Cajal, Muñoz Garnica, Plaza de San Ildefonso, Cuatro Torres, Plaza de la Constitución, Virgen de la Capilla, Rastro, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Carrera de Jesús, Almenas, Ramón y Cajal, Manuel Jontoya, Ejido de la Alcantarilla, Molino de la Alcantarilla, García Requena, Senda de los Huertos, Los Peñas y entrada al Colegio Divino Maestro."
+  },
+  "la-clemencia-jaen": {
+   "itinerario": "Salida de la Parroquia de Santa María Magdalena, Plaza de la Magdalena, Molino de la Condesa, Carretera de Córdoba (margen derecho por jardines y muralla), Millán de Priego, Plaza de los Jardinillos, Madre Soledad Torres Acosta, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Maestra, Plaza de la Audiencia, Martínez Molina, Plaza de Santa Luisa de Marillac, Santo Domingo, Plaza de la Magdalena y entrada en el templo."
+  },
+  "el-silencio-jaen": {
+   "itinerario": "Salida de la Parroquia de Cristo Rey, San Carlos, Cristo Rey, Ejército Español, Arquitecto Berges, Paseo de la Estación, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Carrera de Jesús, Almenas, Ramón y Cajal, Muñoz Garnica, Plaza de San Ildefonso, Ignacio Figueroa, Plaza de la Constitución, Virgen de la Capilla, Rastro, Paseo de la Estación, Plaza de las Batallas, Cronista González López, Carmelo Torres, Ejército Español, Cristo Rey, San Carlos y entrada al templo."
+  },
+  "el-cautivo-jaen": {
+   "itinerario": "Plaza de Santa Isabel, Travesía Virgen del Pilar, Sagrado Corazón de Jesús, Avenida Ejército Español, Núñez de Balboa, Millán de Priego, Plaza de los Jardinillos, Madre Soledad Torres Acosta, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Campanas, Maestra, Plaza de la Audiencia, Martínez Molina, Santo Domingo, Plaza de la Magdalena, Magdalena Baja, Puerta de Martos, Juanito Valderrama, Tallista Vicente Castillo Gutiérrez, Plaza Villalobos, Santo Rostro, Hermana Esperanza, Mijas, Santa Elena, Plaza de Santa Isabel y entrada al templo."
+  },
+  "el-perdon-jaen": {
+   "itinerario": "Salida desde la Parroquia de Cristo Rey, San Carlos, Cristo Rey, Ejército Español, Puerta del Sol, Arquitecto Berges, Paseo de la Estación, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Carrera de Jesús, Almenas, Ramón y Cajal, Muñoz Garnica, Plaza de San Ildefonso, Cuatro Torres, Virgen de la Capilla, Rastro, Paseo de la Estación, Plaza de las Batallas, Ejército Español, Cristo Rey, San Carlos y entrada al templo."
+  },
+  "la-buena-muerte-jaen": {
+   "itinerario": "Salida de la Santa Iglesia Catedral, Plaza de Santa María, Campanas, Plaza de San Francisco, Álamos, Doctor Eduardo Arroyo, Plaza de los Jardinillos, Madre Soledad Torres Acosta, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María y entrada al templo."
+  },
+  "la-lanzada-jaen": {
+   "itinerario": "Salida desde la Parroquia de la Inmaculada y San Pedro Pascual, Doctor Azpitarte, Carretera de Circunvalación, Juan Montilla, Glorieta Lola Torres, Carrera de Jesús, Almenas, Ramón y Cajal, Hurtado, Plaza de San Ildefonso, Cuatro Torres, Plaza de la Constitución, Virgen de la Capilla, Rastro, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Carrera de Jesús, Glorieta Lola Torres, Juan Montilla, Carretera de Jabalcuz, Ronda Astrónomo Al-Jayyani, Doctor Azpitarte y entrada al templo."
+  },
+  "la-vera-cruz-los-civiles-jaen": {
+   "itinerario": "Plaza de San Ildefonso, Reja de la Capilla, Capitán Aranda Baja, Bernardas, Puerta del Ángel, Tablerón, Virgen de la Capilla, Rastro, Roldan y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Carrera de Jesús, Almenas, Muñoz Garnica, Plaza de San Ildefonso y entrada al templo."
+  },
+  "la-expiracion-jaen": {
+   "itinerario": "Plaza de San Bartolomé, Virgilio Anguita, Martínez Molina, Plaza de la Audiencia, Colón, Cerón, La Parra, Álamos, Doctor Civera, San Clemente, Plaza de los Jardinillos, Madre Soledad Torres Acosta, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Maestra, Plaza de la Audiencia, Martínez Molina, Virgilio Anguita, Plaza de San Bartolomé."
+  },
+  "el-gran-poder-jaen": {
+   "itinerario": "Salida de la Parroquia de la Santa Cruz, Músico Damián Martínez Linde, Avenida de Arjona, Reconciliación, Gran Capitán, Antonio Vallés Pedrix, Bilbao, Doctor Gómez Durán, Salvador Vicente de la Torre, Juan Pedro Gutiérrez Higueras, Ejército Español, Arquitecto Berges, Paseo de la Estación, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Álamos, Doctor Eduardo Arroyo, Millán de Priego, Nuñez de Balboa, Sagrado Corazón de Jesús, San Lucas, Glorieta Blas Infante, Avenida de Arjona, Música Damián Martínez Linde y a su Templo."
+  },
+  "nuestro-padre-jesus-el-abuelo-jaen": {
+   "itinerario": "Nuestro Padre Jesús y Santa Marcela: Carrera de Jesús, Cantones de Jesús, Merced Alta, Plaza de la Merced, Almendros Aguilar, Madre de Dios, Maestra, Plaza de Santa María. María Santísima de los Dolores: Carrera de Jesús, Cantones de Jesús, Obispo González y Plaza Santa María. Todo el cortejo: Almenas, Ramón y Cajal, Muñoz Garnica, Plaza de San Ildefonso, Reja de la Capilla, Capitán Aranda Baja, Teodoro Calvache, Doctor Sagaz Zubelzu, Virgen de la Capilla, Rastro, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Plaza de Santa María, Carrera de Jesús, entrada al Santuario-Camarín."
+  },
+  "el-santo-sepulcro-jaen": {
+   "itinerario": "Salida de la Parroquia de San Juan y San Pedro, Plaza de San Juan, Ayuntamiento, Martínez Molina, Plaza de la Audiencia, Colón, Álamos, Doctor Civera, San Clemente, Plaza de los Jardinillos, Madre Soledad Torres Acosta, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Maestra, Madre de Dios, Arco de San Lorenzo, Almendros Aguilar, Alcalá Wenceslada, Martínez Molina, Ayuntamiento, Plaza de San Juan y entrada al templo."
+  },
+  "la-soledad-jaen": {
+   "itinerario": "Plaza de San Ildefonso, Reja de la Capilla, Capitán Aranda Baja, Las Bernadas, Puerta del Ángel, Tablerón, Virgen de la Capilla, Rastro, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Ramón y Cajal, Mesa, Obispo Aguilar, Muñoz Garnica, Plaza de San Ildefonso y entrada al templo."
+  },
+  "el-resucitado-jaen": {
+   "itinerario": "Plaza de San Ildefonso, Teodoro Calvache, Melchor Cobo Medina, Chinchilla, Cuatro Torres, Plaza de la Constitución, Virgen de la Capilla, Rastro, Roldán y Marín, Plaza de la Constitución, Bernabé Soriano, Plaza de San Francisco, Campanas, Maestra, Colón, Cerón, La Parra, Álamos, Plaza de San Francisco, Ramón y Cajal, Hurtado, Plaza de San Ildefonso y entrada el templo."
+  }
+ }
+}

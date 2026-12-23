@@ -2377,7 +2377,8 @@ function calleDias(slug) {
 function limpiaLugar(s) {
   if (!s) return '';
   const pz = s.trim().split(/\s+/);
-  if (pz.length >= 4 && pz.filter((p) => p.length <= 2).length / pz.length > 0.6) s = pz.join('').replace(/([a-záéíóúñ.])([A-ZÁÉÍÓÚÑ])/g, '$1 $2');
+  // «de», «la»… y las iniciales («J.») no son trozos: «Cristo de la Fe» salía «Cristodela Fe»
+  if (pz.length >= 4 && pz.filter((p) => p.length <= 2 && !/^(de|la|el|y|[A-ZÁÉÍÓÚÑ]\.)$/i.test(p)).length / pz.length > 0.6) s = pz.join('').replace(/([a-záéíóúñ.])([A-ZÁÉÍÓÚÑ])/g, '$1 $2');
   // horas pegadas al nombre («Jesús Gran PoderSalida 19:35» → «Jesús Gran Poder»)
   s = s.replace(/(Salida|Entrada|Recogida)\s*\d{1,2}[:.]\d{2}/gi, ' ');
   return s.replace(/\s+/g, ' ').trim();
@@ -2499,7 +2500,8 @@ function datosCalle(c) {
       let prevT = null; for (let i = 0; i < tt.length; i++) { if (tt[i] == null) continue; if (prevT != null && tt[i] < prevT - 180) tt[i] += 1440; prevT = tt[i]; }
       // En una jornada «… y Madrugada» (Cádiz, Córdoba), la que sale pasada la medianoche va detrás de la tarde, no al principio
       const t0 = tt.find((t) => t != null);
-      if (/ y madrugada$/i.test(h.dia) && t0 != null && t0 < 720) for (let i = 0; i < tt.length; i++) if (tt[i] != null) tt[i] += 1440;
+      // Igual la que la guía pone al final de su día y sale pasada la medianoche: «trasMedianoche» en data/recorridos (El Silencio de Granada, Jueves Santo a las 00:00)
+      if ((e.trasMedianoche || / y madrugada$/i.test(h.dia)) && t0 != null && t0 < 720) for (let i = 0; i < tt.length; i++) if (tt[i] != null) tt[i] += 1440;
       // La franja es solo la fila de la rejilla: manda la hora exacta. Un punto sin hora exacta cuya franja no cae entre las horas
       // exactas de sus vecinos (la anterior y la siguiente que la tengan) se queda sin franja y se reparte por la distancia andada,
       // como los puntos sin hora. Antes la franja empujaba la hora oficial (abajo, «el tiempo nunca retrocede»): en Vera Cruz y
@@ -2513,7 +2515,8 @@ function datosCalle(c) {
       }
       for (const i of fuera) tt[i] = null;
       const xyp = pl.map((p) => xy(p.lat, p.lon)), acum = [0];
-      for (let i = 1; i < xyp.length; i++) acum.push(acum[i - 1] + Math.hypot(xyp[i][0] - xyp[i - 1][0], xyp[i][1] - xyp[i - 1][1]));
+      // andada por las calles (los «via» del punto anterior), no en línea recta: si no, el paso podía ir por delante de su cruz (DECISIONS, 23-dic)
+      for (let i = 1; i < xyp.length; i++) { const cad = [xyp[i - 1], ...(pl[i - 1].via || []).map(([la, lo]) => xy(la, lo)), xyp[i]]; acum.push(cad.reduce((s, q, k) => k ? s + Math.hypot(q[0] - cad[k - 1][0], q[1] - cad[k - 1][1]) : s, acum[i - 1])); }
       for (let i = 0; i < tt.length; i++) if (tt[i] == null) {
         let a0 = i - 1; while (a0 >= 0 && tt[a0] == null) a0--; let b0 = i + 1; while (b0 < tt.length && tt[b0] == null) b0++;
         if (a0 >= 0 && b0 < tt.length) tt[i] = tt[a0] + (tt[b0] - tt[a0]) * ((acum[i] - acum[a0]) / ((acum[b0] - acum[a0]) || 1));
@@ -2526,6 +2529,7 @@ function datosCalle(c) {
         // detrás del punto oficial que le sigue y la hora retrocedía unas centésimas (El Rescatado, La Sentencia, Zamarrilla)
         const t = Math.round(tt[i] * 10) / 10, [x, y] = xyp[i];
         const q = [x, y, t, limpiaLugar(p.lugar), p.hora ? 1 : 0, p.como === 'estimado' ? 1 : 0, 0, p.tramo === 'regreso' ? 1 : 0];
+        if (p.interior) q.push(1); // posición 8: de aquí al punto siguiente va por dentro de la catedral (la app lo dibuja a trazos)
         if (p.via && p.via.length) Object.defineProperty(q, 'via', { value: p.via.map(([la, lo]) => xy(la, lo)) });
         out.push(q);
       });
