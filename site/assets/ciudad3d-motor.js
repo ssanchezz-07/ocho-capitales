@@ -23,32 +23,32 @@ function sol(t, dec = 3.45, lon = -5.99, lat = 37.386) {
 const FILAS = [
     [
         -14,
-        '#8fa4e8',
-        .26,
-        '#434a7c',
-        .66,
-        '#2b2548',
-        '#0c0b20',
+        '#9fb2f2',
+        .5,
+        '#5660a6',
         1,
-        2.3
+        '#3d3569',
+        '#14122f',
+        1,
+        2.5
     ],
     [
         -7,
-        '#8f9ae0',
-        .22,
-        '#4e5088',
-        .74,
-        '#533c62',
-        '#171638',
+        '#9aa5ea',
+        .4,
+        '#5c5fa4',
         1,
-        1.7
+        '#64497a',
+        '#1d1c47',
+        1,
+        1.8
     ],
     [
         -2.5,
         '#ff9a6a',
-        .18,
-        '#6a5b8c',
-        .80,
+        .36,
+        '#7566a0',
+        1,
         '#c96f62',
         '#262650',
         .9,
@@ -341,7 +341,7 @@ const V_N = `layout(location=0)in vec4 aP;layout(location=1)in vec4 aQ;uniform m
 const F_N = `flat in float r;uniform vec3 uC,uLuz;out vec4 o;void main(){vec2 q=gl_PointCoord;float x=abs(q.x-.5),y=q.y;if(x>(y<.45?y*.30:.13+(y-.45)*.20))discard;o=vec4(mix(uC,vec3(.93,.9,.86),step(.5,y)*.75)*uLuz*(.8+.4*r)*(1.-.35*smoothstep(0.,.2,q.x-.5)),1.);}`;
 const F_V = `flat in float r;uniform float uT,uK;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;float p=.75+.25*sin(uT*9.+r*40.)*sin(uT*5.3+r*17.);o=vec4((vec3(1.,.93,.74)*(exp(-d*42.)*1.5)+vec3(1.,.55,.18)*(exp(-d*6.)*(1.-d)*.36))*(p*uK),0.);}`;
 const V_P = `out vec2 u;void main(){u=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(u*2.-1.,0.,1.);}`;
-const F_C = `in vec2 u;uniform vec3 uHor,uCen;uniform float uYh;out vec4 o;void main(){mediump vec3 c=mix(uHor,uCen,smoothstep(0.,.42,u.y-uYh))*.69;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14)*.98;o=vec4(c+(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)*.012,1.);}`;
+const F_C = `in vec2 u;uniform vec3 uHor,uCen;uniform float uYh;out vec4 o;void main(){mediump vec3 c=mix(uHor,uCen,smoothstep(0.,.42,u.y-uYh))*.69;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14)*.98;c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,1.1);o=vec4(c+(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)*.012,1.);}`;
 const F_K = `in vec2 u;uniform sampler2D t;uniform vec2 uPx;out vec4 o;mediump float l(mediump vec3 c){return dot(c,vec3(.3,.59,.11));}
 void main(){mediump vec3 m=texture(t,u).rgb;
 #if SUAVE
@@ -1060,7 +1060,7 @@ class Motor {
         g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
         info.llamadas += ve.length * 3 + 2;
         g.depthMask(false);
-        if (yh < 2) {
+        {
             g.bindVertexArray(this.vac);
             this.usa(this.P.q, {
                 uHor: C.hor,

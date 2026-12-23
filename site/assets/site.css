@@ -1495,6 +1495,20 @@ button, .oc-btn, .oc-chips a, .oc-chips button, .oc-daynav a, .oc-tabbar a, .oc-
 .oc-calle-capa { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; transform-origin: 0 0; will-change: transform; contain: strict; }
 .oc-calle-svg { display: block; width: 100%; height: 100%; cursor: grab; user-select: none; -webkit-user-select: none; }
 .oc-calle-svg:active { cursor: grabbing; }
+/* la ciudad en 3D (calle3d.js): se funde encima del plano, que está igual debajo; luego el plano se apaga */
+.oc-calle-3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.es-3d .oc-calle-3d { opacity: 1; transition: opacity 480ms linear; }
+.es-3d :is(.oc-c-rutas, .oc-c-sentido, .oc-c-camino) { display: none; }
+.es-3d .oc-c-guia { stroke: #fff4d4; stroke-width: 2px; stroke-dasharray: none; }
+.es-3d .oc-c-guia-punto { fill: #fff4d4; stroke: #14081d; stroke-width: 1px; }
+.es-3d :is(.oc-c-guia, .oc-c-guia-punto).es-otra { opacity: .3; }
+.oc-c-nombre-3d { fill: #fff; font: 600 12px/1 var(--sans); text-anchor: middle; paint-order: stroke; stroke: rgb(20 8 29 / .82); stroke-width: 3.4px; stroke-linejoin: round; }
+.en-viaje .oc-c-nombres { opacity: 0; }
+.oc-c-nombres { transition: opacity 160ms linear; }
+.oc-calle-btn[data-3d] { font: 700 .92rem/1 var(--sans); }
+.oc-calle-btn[data-3d][hidden] { display: none; }
+.oc-calle-btn[data-3d][aria-pressed="true"] { background: #e6c678; border-color: #e6c678; color: #1a0b26; }
+.oc-calle-btn[data-3d].is-carga { opacity: .6; }
 /* lo que no se toca no entra en el «hit test» del navegador (con rutas largas costaba en cada paso del zoom); los medallones sí */
 .oc-c-rutas, .oc-c-nombres, .oc-c-guias, .oc-c-cortejos { pointer-events: none; }
 .oc-c-calles { fill: none; stroke: rgb(240 214 196 / .17); stroke-width: 1px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -2232,6 +2246,7 @@ html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 .oc-calle.has-ficha .oc-calle-leyenda :is(.is-ahora, .is-luego) { display: none; }
 .oc-calle.has-ficha .oc-calle-leyenda:not(:has(.is-estimado:not([hidden]))) { display: none; }
 .oc-calle-leyenda [hidden] { display: none; }
+@media (max-width: 359px) { .oc-calle-leyenda { gap: 8px; padding: 6px 8px; font-size: .66rem; } .oc-calle-leyenda :is(.is-ahora, .is-luego)::before { width: 15px; margin-right: 4px; } }
 
 /* Fichas de bandas desde su web oficial (revision-marchas, fase 0; pendiente de que Diseño lo pula): logo, datos y marca de marcha propia */
 .bx-logo { margin: 0 0 14px; width: clamp(84px, 18vw, 128px); }

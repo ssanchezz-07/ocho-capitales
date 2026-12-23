@@ -172,7 +172,7 @@
         var o = m.t.oc, mejor = -1, nota = 1e9; if (!m.ver) { if (o.pos !== -1) { o.pos = -1; m.t.style.display = 'none'; } m.caja = null; return; }
         var w = (o.w * F * 0.56 + 6) / 2, h = (o.n * F * 1.1 + 2) / 2, C = [[0, r + h + 1], [0, -r - h - 1], [r + w + 1, 0], [-r - w - 1, 0], [-w * 0.6, r + h + 1], [w * 0.6, r + h + 1], [-w * 0.6, -r - h - 1], [w * 0.6, -r - h - 1]];
         C.forEach(function (c, i) {
-          var x = m.x + c[0], y = m.y + c[1], n = i * 0.4 - (o.pos === i ? 1.2 : 0);
+          var x = m.x + c[0], y = m.y + c[1], n = i * 0.4 - (o.pos === i ? 1.2 : 0) + (m.palo && !(i % 4 && i !== 5) ? 3 : 0); // con el palo hasta el suelo (en 3D), debajo solo si no hay otro sitio
           if (x - w < 2 || x + w > W - 2 || y - h < 2 || y + h > H - 2) n += 100;
           cajas.forEach(function (q, k) { if (k !== yo && Math.abs(q[0] - x) < q[2] + w && Math.abs(q[1] - y) < q[3] + h) n += 100; });
           puntos.forEach(function (p) { if (Math.abs(p[0] - x) < w + 3 && Math.abs(p[1] - y) < h + 3) n += 0.5; });
