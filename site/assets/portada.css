@@ -181,7 +181,6 @@
 }
 @keyframes oc-luz-sale { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: .6; } }
 @keyframes oc-luz-vive { 0%, 100% { opacity: .6; } 30% { opacity: .85; } 55% { opacity: .5; } 75% { opacity: .75; } }
-.oc-vela-sitio { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(34px, 9%, 84px); margin: 0; text-align: center; font: 700 clamp(30px, 3.4vw, 46px)/1 var(--display, Karantina), serif; color: #f8f3ea; text-shadow: 0 0 18px var(--v-som), 0 1px 3px var(--v-som); opacity: 0; transition: opacity .45s ease; pointer-events: none; }
 /* un poco de penumbra tras los textos */
 .oc-vela-velo { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(8 5 18 / .72), rgb(8 5 18 / .5) 30%, rgb(8 5 18 / 0) 56%); }
 
