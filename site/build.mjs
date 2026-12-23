@@ -2377,7 +2377,8 @@ function calleDias(slug) {
 function limpiaLugar(s) {
   if (!s) return '';
   const pz = s.trim().split(/\s+/);
-  if (pz.length >= 4 && pz.filter((p) => p.length <= 2).length / pz.length > 0.6) s = pz.join('').replace(/([a-záéíóúñ.])([A-ZÁÉÍÓÚÑ])/g, '$1 $2');
+  // «de», «la»… y las iniciales («J.») no son trozos: «Cristo de la Fe» salía «Cristodela Fe»
+  if (pz.length >= 4 && pz.filter((p) => p.length <= 2 && !/^(de|la|el|y|[A-ZÁÉÍÓÚÑ]\.)$/i.test(p)).length / pz.length > 0.6) s = pz.join('').replace(/([a-záéíóúñ.])([A-ZÁÉÍÓÚÑ])/g, '$1 $2');
   // horas pegadas al nombre («Jesús Gran PoderSalida 19:35» → «Jesús Gran Poder»)
   s = s.replace(/(Salida|Entrada|Recogida)\s*\d{1,2}[:.]\d{2}/gi, ' ');
   return s.replace(/\s+/g, ' ').trim();
