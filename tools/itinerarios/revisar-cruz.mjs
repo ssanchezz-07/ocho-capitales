@@ -110,6 +110,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const pts = (l) => l.map(([x, y, t, lugar]) => ({ lat: la0 - y / J.ky, lon: lo0 + x / J.kx, hora: t, lugar }));
       for (const h of J.hermandades) {
         if (h.x) continue; // salidas extraordinarias: un solo cortejo
+        for (const [k, l] of Object.entries(h.t)) for (let i = 1; i < l.length; i++) if (l[i][2] < l[i - 1][2]) { e++; console.log(`✗ publicado · ${h.s} · ${k}: la hora retrocede en «${l[i][3]}»`); break; }
         const t = Object.fromEntries(Object.entries({ 'cruz de guía': h.t.cruz, paso: h.t.mist || h.t.paso, ...(h.t.mist ? { palio: h.t.paso } : {}) }).filter(([, l]) => l).map(([k, l]) => [k, pts(l)]));
         if (Object.keys(t).length < 2) continue; g++;
         for (const r of revisa(t, h.s)) {
