@@ -11,10 +11,6 @@ const earcut = fs.readFileSync(path.join(DE, '../../scripts/ciudad3d/Earcut.mjs'
 const EJE = 'const R = [\n            X,', CAMBIOS = [
   // el centro de la vista puede no estar en medio del lienzo (la papeleta tapa un lado)
   [EJE, 'const ex = K.ox * 2 / W - 1, R = [\n            X.map((v, i)=>v + ex * q[i]),'],
-  // el suelo llega a 20 km: con ±30.000 unidades, en las ciudades de más detalle acababa a 3 km y de lejos asomaba el borde
-  ['const S = 30000;', 'const S = 20000 / this.J.esc;'],
-  ['this.vb.base = this.buffer(g.ARRAY_BUFFER, new Int16Array([', 'this.vb.base = this.buffer(g.ARRAY_BUFFER, new Float32Array(['],
-  ["this.at('base', 0, 4, g.SHORT, 8, 0)", "this.at('base', 0, 4, g.FLOAT, 16, 0)"],
 ];
 let motor = trozo('motor');
 for (const [a, b] of CAMBIOS) { if (motor.split(a).length !== 2) throw new Error('El motor de la app ha cambiado: revisa «' + a + '»'); motor = motor.replace(a, b); }
