@@ -58,9 +58,12 @@
     // templos y casas hermandad, como edificios encima de las calles (sus nombres los rotula el plano)
     if (A.edificios) { base.appendChild(el('path', { 'class': 'oc-c-templo', d: poli(A.edificios.filter(function (e) { return e.c === 'templo'; }).map(function (e) { return e.p; })) })); base.appendChild(el('path', { 'class': 'oc-c-casa', d: poli(A.edificios.filter(function (e) { return e.c === 'casa'; }).map(function (e) { return e.p; })) })); }
     // nombres de calles e iglesias: se repintan al mover el plano (tamaño fijo en pantalla, sin solaparse)
-    capas.nombres = el('g', { 'class': 'oc-c-nombres', 'aria-hidden': 'true' }); capas.mundo.appendChild(capas.nombres);
+    // todos los recorridos de la jornada, cada uno con su color (OCRutas, en site.js); encima, el de la hermandad elegida
+    var gRed = el('g', { 'class': 'oc-c-red', 'aria-hidden': 'true' }); capas.mundo.appendChild(gRed); capas.red = window.OCRutas.Capa(gRed);
     capas.rutas = el('g', { 'class': 'oc-c-rutas' }); capas.mundo.appendChild(capas.rutas);
     capas.sentido = el('g', { 'class': 'oc-c-sentido', 'aria-hidden': 'true' }); capas.mundo.appendChild(capas.sentido);
+    // los nombres, encima de los recorridos: son justo los de las calles por las que pasan
+    capas.nombres = el('g', { 'class': 'oc-c-nombres', 'aria-hidden': 'true' }); capas.mundo.appendChild(capas.nombres);
     capas.cortejos = el('g', { 'class': 'oc-c-cortejos' }); capas.mundo.appendChild(capas.cortejos);
     capas.guias = el('g', { 'class': 'oc-c-guias' }); capas.mundo.appendChild(capas.guias);
     capas.marcas = el('g', { 'class': 'oc-c-marcas' }); capas.mundo.appendChild(capas.marcas);
@@ -115,6 +118,7 @@
     moverFondo();
     svg.classList.toggle('con-nombres', Z < 2.6);
     if (D && dia) colocarMarcas();
+    if (capas.red) capas.red.escala(Z);
     colocarSentido();
     // los rótulos, en el mismo fotograma que el viewBox nuevo (si no, se verían un instante a la escala anterior)
     if (nombresPend) { cancelAnimationFrame(nombresPend); nombresPend = 0; }
@@ -223,22 +227,23 @@
     }
     g.appendChild(frag);
   }
-  // Salida extraordinaria sola en su jornada: un filo oscuro bajo el trazo (se lee sobre el plano sin sombras, que repintaban caro),
+  // Salida extraordinaria sola en su jornada, o la hermandad elegida: un filo oscuro bajo el trazo (se lee sobre el plano sin sombras, que repintaban caro),
   // flechas de sentido discretas y un punto sobrio en los lugares del itinerario oficial con hora fija: su templo (salida y entrada)
   // y el templo del final de la ida (el acto). Las flechas se reparten a distancia fija en pantalla: se recolocan al fijar la vista.
   var sentido = null;
-  function adornarSola(h) {
-    sentido = null; if (capas.sentido) capas.sentido.textContent = ''; if (!h) return;
-    $$('.oc-c-ruta.is-sola:not(.is-aprox):not(.is-estimado)').forEach(function (r) { var f = r.cloneNode(false); f.setAttribute('class', r.getAttribute('class').replace('oc-c-ruta', 'oc-c-ruta-filo')); f.removeAttribute('data-s'); capas.rutas.insertBefore(f, capas.rutas.firstChild); });
+  function adornar(h) {
+    sentido = null; $$('.oc-c-ruta-filo').forEach(function (n) { n.remove(); }); if (capas.sentido) capas.sentido.textContent = ''; if (!h) return;
+    $$('.oc-c-ruta.is-sola:not(.is-aprox):not(.is-estimado), .oc-c-ruta.is-sel:not(.is-aprox):not(.is-estimado)').forEach(function (r) { var f = r.cloneNode(false); f.setAttribute('class', r.getAttribute('class').replace('oc-c-ruta', 'oc-c-ruta-filo')); f.removeAttribute('data-s'); capas.rutas.insertBefore(f, capas.rutas.firstChild); });
     var pts = h.t.paso || h.t.cruz, ida = [], vuelta = [];
     pts.forEach(function (p) { (p[7] ? vuelta : ida).push(p); });
     if (!ida.length) return;
     if (vuelta.length) vuelta.unshift(ida[ida.length - 1]); vuelta.reg = true;
-    sentido = { tramos: [ida, vuelta], puntos: [ida[0], ida[ida.length - 1]] };
+    sentido = { col: h.x && delDia().length === 1 ? '' : h.hc, tramos: [ida, vuelta], puntos: [ida[0], ida[ida.length - 1]] };
     colocarSentido();
   }
   function colocarSentido() {
     var g = capas.sentido; if (!g) return; g.textContent = ''; if (!sentido) return;
+    if (sentido.col) g.style.setProperty('--hc', sentido.col); else g.style.removeProperty('--hc');
     var paso = 170 * Z, fr = document.createDocumentFragment();
     sentido.tramos.forEach(function (ls) {
       var acum = paso / 2;
@@ -254,7 +259,12 @@
   // Huecos de la pantalla tapados por los controles (derecha) y por el reloj (abajo): lo encuadrado queda a la vista
   // El reloj se mide: en pantallas anchas ocupa unos 150 px del plano y el medallón (con su nombre, ~44 px) quedaba debajo.
   var relojEl = sec.querySelector('.oc-calle-reloj');
+  var cabecera = document.querySelector('.oc-header');
+  function altoCab() { return cabecera ? Math.round(cabecera.getBoundingClientRect().height) : 0; }
+  // En el móvil, con la ficha abierta el plano sube hasta debajo de la cabecera (abrir): lo que se ve va de ahí al reloj, que se pone sobre la ficha
   function margenes() {
+    var hoja = sel && mapa.clientWidth < 600 && !ficha.hidden && ficha.querySelector('.oc-sheet-panel');
+    if (hoja) { var fin = window.innerHeight - hoja.offsetHeight - 10 - (relojEl && !relojEl.hidden ? relojEl.offsetHeight : 0), tapa = altoCab() + mapa.clientHeight - fin; return { arriba: 44, abajo: Math.max(20, Math.min(tapa + 16, mapa.clientHeight - 170)), izq: 24, der: 68 }; }
     var ancho = mapa.clientWidth < 600, abajo = ancho ? (sel ? Math.round(window.innerHeight * 0.42) : 120) : 96;
     if (relojEl && !relojEl.hidden) { var rm = mapa.getBoundingClientRect(), rr = relojEl.getBoundingClientRect(); if (rr.height && rr.top < rm.bottom && rr.top > rm.top + rm.height / 2) abajo = Math.max(abajo, Math.min(Math.round(rm.bottom - rr.top) + 44, Math.round(rm.height * 0.35))); } // solo si está abajo (con la ficha, en tableta, sube)
     return { arriba: 20, abajo: abajo, izq: 20, der: !ancho && sel ? 400 : 68 };
@@ -391,22 +401,13 @@
   var delDia = function () { return D.hermandades.filter(function (h) { return h.d === dia; }).sort(function (a, b) { return (a.o || 0) - (b.o || 0); }); };
   function limites() { var a = Infinity, b = -Infinity; delDia().forEach(function (h) { for (var k in h.t) { var p = h.t[k]; a = Math.min(a, p[0][2]); b = Math.max(b, p[p.length - 1][2]); } }); return [a - 30, b + 30]; }
 
-  // Mismo tono en la misma jornada (hay muchos morados y negros): las siguientes se separan en luz y un poco de tono
-  function variar(hex, k) {
-    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
-    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0, h = 0;
-    if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60;
-    var paso = [[0, 0], [0.13, 10], [-0.13, -10], [0.22, -18], [-0.2, 18]][k % 5]; l = Math.min(0.88, Math.max(0.42, l + paso[0])); h = (h + paso[1] + 360) % 360;
-    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, q = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
-    return '#' + q.map(function (v) { return ('0' + Math.round((v + m) * 255).toString(16)).slice(-2); }).join('');
-  }
   function dibujarRutas() {
     capas.rutas.textContent = ''; capas.marcas.textContent = ''; capas.cortejos.textContent = '';
     cortejoDe = {}; filaDe = {}; lista.textContent = ''; firmaLista = firmaFicha = ''; ultMin = null; delDia().forEach(function (h) { h.est0 = null; });
     var xs = [], ys = [];
-    var PAL = ['#e0b84f', '#e8735a', '#5fb3d9', '#9c7ce0', '#6cc58a', '#e86fa6', '#f09a3e', '#4fc7c0', '#c9d36a', '#d98bd9', '#7fa2f0', '#e5c07b'], usados = {};
+    var cols = window.OCRutas.colores(delDia());
     delDia().forEach(function (h, i) {
-      var pts = h.t.paso || h.t.cruz, base = h.col || h.coln0 || PAL[i % PAL.length], k = usados[base] = (usados[base] || 0) + 1; h.hc = k > 1 ? variar(base, k - 1) : base; // el color de su hábito; sin dato, la paleta
+      var pts = h.t.paso || h.t.cruz, st = '--hc:' + (h.hc = cols[i].c); h.hcIgual = cols[i].igual;
       // tramos por calle, continuos; los que no se pudieron enrutar (recta de más de 150 m entre dos puntos oficiales), discontinuos
       // salidas extraordinarias: el regreso (posición 7) va aparte, con trazo discontinuo
       var d = '', da = '', dr = '', de = '', enR = false, enE = false;
@@ -419,7 +420,6 @@
         else if (q[5]) { de += (enE ? '' : 'M' + q[0] + ' ' + q[1]) + 'L' + p[0] + ' ' + p[1]; d += 'M' + p[0] + ' ' + p[1]; enE = true; enR = false; }
         else { d += 'L' + p[0] + ' ' + p[1]; enR = enE = false; }
       });
-      var st = '--hc:' + h.hc;
       var r = el('path', { 'class': 'oc-c-ruta', d: d, 'data-s': h.s, style: st }); capas.rutas.appendChild(r);
       if (dr) capas.rutas.appendChild(el('path', { 'class': 'oc-c-ruta is-regreso', d: dr, 'data-s': h.s, style: st }));
       if (da) capas.rutas.appendChild(el('path', { 'class': 'oc-c-ruta is-aprox', d: da, 'data-s': h.s, style: st }));
@@ -439,10 +439,11 @@
     // una salida extraordinaria sola en su jornada: su recorrido se ve siempre, sin tener que elegirla
     var dd = delDia(), sola = dd.length === 1 && dd[0].x ? dd[0] : null;
     if (sola) $$('.oc-c-ruta').forEach(function (n) { n.classList.add('is-sola'); });
-    adornarSola(sola);
-    var ley = $('[data-leyenda]'); if (ley) { ley.style.setProperty('--ley', sola ? sola.hc : ''); ley.classList.toggle('is-sola', !!sola); }
     // al redibujar con una hermandad elegida (p. ej. al girar el móvil), sigue resaltada
-    if (sel && sel.d === dia) $$('.oc-c-marca, .oc-c-ruta').forEach(function (n) { if (n.getAttribute('data-s') === sel.s) n.classList.add('is-sel'); });
+    if (sel && sel.d === dia) $$('.oc-c-marca, .oc-c-cruz, .oc-c-ruta').forEach(function (n) { if ((n.getAttribute('data-s') || n.getAttribute('data-cruz')) === sel.s) n.classList.add('is-sel'); });
+    capas.red.poner(sola ? [] : dd.map(function (h) { return { s: h.s, c: h.hc, pts: h.t.paso || h.t.cruz }; }));
+    adornar(sola || (sel && sel.d === dia ? sel : null));
+    var ley = $('[data-leyenda]'); if (ley) { ley.style.setProperty('--ley', sola ? sola.hc : ''); ley.classList.toggle('is-sola', !!sola); }
     encuadrarDia(!!capas.yaEncuadrado); capas.yaEncuadrado = true;
   }
   // Encuadre de la jornada: las cofradías que están en la calle (y su recorrido); si no hay ninguna, toda la jornada
@@ -453,6 +454,8 @@
     if (xs.length) encuadrar(xs, ys, animar);
   }
   // posición de las marcas (se llama al cambiar la hora y al mover o ampliar el plano)
+  // De lejos los medallones se encogen (hasta 44 px con su halo, que es lo que toca el dedo) para no tapar los recorridos
+  function escMarca() { return Math.max(0.74, Math.min(1, 1 - (Z - 2.5) * 0.05)); }
   function colocarMarcas() {
     // posiciones reales y, si dos medallones se pisan en pantalla, se separan (como las chinchetas de Mapas) con una guía
     var ms = [];
@@ -462,7 +465,7 @@
       if (g && paso) ms.push({ g: g, x: paso.x, y: paso.y, px: paso.x, py: paso.y, sel: g.classList.contains('is-sel') });
       if (cz && cruz) { cz.setAttribute('cx', cruz.x.toFixed(1)); cz.setAttribute('cy', cruz.y.toFixed(1)); cz.setAttribute('r', (6 * Z).toFixed(2)); }
     });
-    var R = 46 * Z; // diámetro del medallón con su galón, en metros a este zoom
+    var e = Z * escMarca(), R = 46 * e, hayUna = !!sel; // diámetro del medallón con su galón, en metros a este zoom
     for (var it = 0; it < 8; it++) for (var a = 0; a < ms.length; a++) for (var b = a + 1; b < ms.length; b++) {
       var A = ms[a], B = ms[b], dx = B.px - A.px, dy = B.py - A.py, d = Math.hypot(dx, dy);
       if (d >= R) continue;
@@ -473,7 +476,7 @@
     posMarcas = ms.map(function (m) { return [m.px, m.py]; });
     var guias = capas.guias; if (guias) guias.textContent = '';
     ms.forEach(function (m) {
-      m.g.setAttribute('transform', 'translate(' + m.px.toFixed(1) + ' ' + m.py.toFixed(1) + ') scale(' + Z.toFixed(3) + ')');
+      m.g.setAttribute('transform', 'translate(' + m.px.toFixed(1) + ' ' + m.py.toFixed(1) + ') scale(' + (hayUna && !m.sel ? 0.74 * Z : hayUna ? Z : e).toFixed(3) + ')'); // con una elegida, las demás se apartan
       if (guias && Math.hypot(m.px - m.x, m.py - m.y) > 4 * Z) { guias.appendChild(el('path', { 'class': 'oc-c-guia', d: 'M' + m.x.toFixed(1) + ' ' + m.y.toFixed(1) + 'L' + m.px.toFixed(1) + ' ' + m.py.toFixed(1) })); guias.appendChild(el('circle', { 'class': 'oc-c-guia-punto', cx: m.x.toFixed(1), cy: m.y.toFixed(1), r: (3.5 * Z).toFixed(2) })); }
     });
     capas.mundo && capas.mundo.querySelectorAll('.oc-c-parada').forEach(function (m) { m.setAttribute('transform', m.getAttribute('transform').replace(/scale\([^)]*\)/, 'scale(' + Z.toFixed(3) + ')')); });
@@ -484,19 +487,18 @@
     // (en el iPhone, cambiar la página sin parar hacía que Safari se tragara el toque de «Pausar»)
     var mm = Math.round(T);
     if (mm !== ultMin) { ultMin = mm; var hd = ((mm % 1440) + 1440) % 1440 / 60, mo = hd >= 21 || hd < 7 ? 'noche' : hd >= 18 ? 'tarde' : 'dia'; hora.textContent = hhmm(T) + ' h'; if (hora.getAttribute('data-momento') !== mo) hora.setAttribute('data-momento', mo); rango.setAttribute('aria-valuetext', hhmm(T) + ' horas' + (dia ? ', ' + dia : '')); }
-    var filas = [], vivos = {};
+    var filas = [], vivos = {}, estados = {};
     colocarMarcas();
     delDia().forEach(function (h) {
       var paso = enTramo(h.t.paso || h.t.cruz, T), cruz = enTramo(h.t.cruz || h.t.paso, T);
       var g = capas.marcas.querySelector('.oc-c-marca[data-s="' + h.s + '"]'), cz = capas.marcas.querySelector('[data-cruz="' + h.s + '"]');
       // (el menú «Secciones» usa este mismo criterio en Semana Santa: build.mjs, menuSemanaSanta; si cambia aquí, cámbialo allí)
       var est = !paso ? 'fuera' : (cruz && cruz.estado === 'calle') || paso.estado === 'calle' ? 'calle' : paso.estado === 'antes' && (!cruz || cruz.estado === 'antes') ? 'antes' : 'despues';
+      estados[h.s] = est;
       if (h.est0 !== est) {
         h.est0 = est;
         if (g) g.setAttribute('data-estado', est);
         if (cz) cz.setAttribute('data-estado', est);
-        // el recorrido de la que está en la calle ahora se ve; los demás, de fondo
-        capas.rutas.querySelectorAll('.oc-c-ruta[data-s="' + h.s + '"]').forEach(function (r) { r.setAttribute('data-estado', est); });
       }
       // el cortejo ocupa la calle desde el paso hasta la cruz de guía: es el tramo que el paso recorrerá en los minutos de
       // ventaja que le lleva la cruz (contado por hora, no por cercanía: en las idas y vueltas por la misma calle, el punto
@@ -510,8 +512,9 @@
         // la cruz de guía solo se une si está junto a donde acaba el cortejo (si no, sería una recta inventada a través de la ciudad)
         if (Math.hypot(fin.x - cruz.x, fin.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
         // el mismo trazo se alarga o se acorta: no se crea uno nuevo en cada fotograma
-        var cp = cortejoDe[h.s]; if (!cp) { cp = cortejoDe[h.s] = el('path', { 'class': 'oc-c-cortejo' }); capas.cortejos.appendChild(cp); }
-        if (cp.getAttribute('d') !== d) cp.setAttribute('d', d);
+        var cp = cortejoDe[h.s]; if (!cp) { cp = cortejoDe[h.s] = el('g', { 'class': 'oc-c-cortejo', 'data-s': h.s, style: '--hc:' + h.hc }); ['filo', 'tunica', 'cirios'].forEach(function (c) { cp.appendChild(el('path', { 'class': 'oc-c-cortejo-' + c })); }); capas.cortejos.appendChild(cp); }
+        cp.classList.toggle('is-sel', !!sel && sel.s === h.s);
+        if (cp.d0 !== d) { cp.d0 = d; $$('path', cp).forEach(function (n) { n.setAttribute('d', d); }); }
         vivos[h.s] = 1;
       }
       var pts2 = h.t.paso || h.t.cruz, sal = salidaDe(h), fin = pts2[pts2.length - 1][2];
@@ -521,6 +524,7 @@
     });
     // lista: primero las que están en la calle, luego las que van a salir y al final las recogidas; dentro de cada grupo, por hora
     var orden = { calle: 0, antes: 1, despues: 2, fuera: 3 };
+    capas.red.estado(estados);
     for (var cs in cortejoDe) if (!vivos[cs]) { cortejoDe[cs].remove(); delete cortejoDe[cs]; }
     filas.sort(function (a, b) { return orden[a.est] - orden[b.est] || a.t - b.t; });
     // la lista (con sus fotos) solo se rehace si cambia el orden, el estado o el texto de alguna fila
@@ -552,7 +556,7 @@
   }
   function crearFila(h) {
     var f = { h: h };
-    var li = document.createElement('li'); li.className = 'oc-calle-item';
+    var li = document.createElement('li'); li.className = 'oc-calle-item'; li.style.setProperty('--hc', h.hc); // el aro de su foto, del color de su recorrido
     var b = document.createElement('button'); b.type = 'button';
     var thumb = document.createElement('span'); thumb.className = 'oc-calle-thumb';
     if (f.h.img) { var im = document.createElement('img'); im.src = f.h.img; if (f.h.f) im.style.objectPosition = f.h.f; im.alt = ''; im.loading = 'lazy'; thumb.appendChild(im); } else thumb.textContent = f.h.ini;
@@ -573,17 +577,18 @@
     ficha.hidden = false; sec.classList.add('has-ficha'); requestAnimationFrame(function () { ficha.classList.add('is-open'); var pn = ficha.querySelector('.oc-sheet-panel'); if (pn) sec.style.setProperty('--ficha-h', pn.offsetHeight + 'px'); });
     // el foco entra en la ficha (antes se quedaba detrás del diálogo)
     var x = $('[data-ficha-cerrar]'); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, calm ? 0 : 40);
-    var rp = h.t.paso || h.t.cruz; if (rp && rp.length) encuadrar(rp.map(function (q) { return q[0]; }), rp.map(function (q) { return q[1]; }), !calm);
     marcarSel(h);
+    if (mapa.clientWidth < 600) window.scrollBy({ top: mapa.getBoundingClientRect().top - altoCab(), behavior: calm ? 'auto' : 'smooth' });
+    var rp = h.t.paso || h.t.cruz; if (rp && rp.length) encuadrar(rp.map(function (q) { return q[0]; }), rp.map(function (q) { return q[1]; }), !calm);
   }
   function marcarSel(h) {
-    $$('.oc-c-marca, .oc-c-ruta').forEach(function (n) { n.classList.toggle('is-sel', n.getAttribute('data-s') === h.s); });
+    $$('.oc-c-marca, .oc-c-cruz, .oc-c-ruta, .oc-c-cortejo').forEach(function (n) { n.classList.toggle('is-sel', (n.getAttribute('data-s') || n.getAttribute('data-cruz')) === h.s); });
     // la elegida, por encima de las demás (marca y recorrido), y el resto atenuado
     var gm = capas.marcas.querySelector('.oc-c-marca[data-s="' + h.s + '"]'); if (gm) capas.marcas.appendChild(gm);
     var rr = capas.rutas.querySelector('.oc-c-ruta[data-s="' + h.s + '"]'); if (rr) capas.rutas.appendChild(rr);
-    svg.classList.add('has-sel');
+    svg.classList.add('has-sel'); adornar(h);
   }
-  function cerrar() { sel = null; svg.classList.remove('has-sel'); sec.classList.remove('has-ficha'); ficha.classList.remove('is-open'); setTimeout(function () { ficha.hidden = true; }, calm ? 0 : 200); $$('.is-sel').forEach(function (n) { n.classList.remove('is-sel'); }); if (abridor && abridor.focus && document.contains(abridor)) abridor.focus({ preventScroll: true }); abridor = null; }
+  function cerrar() { sel = null; svg.classList.remove('has-sel'); sec.classList.remove('has-ficha'); ficha.classList.remove('is-open'); setTimeout(function () { ficha.hidden = true; }, calm ? 0 : 200); $$('.is-sel').forEach(function (n) { n.classList.remove('is-sel'); }); var unica = delDia(); adornar(unica.length === 1 && unica[0].x ? unica[0] : null); colocarMarcas(); if (abridor && abridor.focus && document.contains(abridor)) abridor.focus({ preventScroll: true }); abridor = null; }
   $('[data-ficha-cerrar]').addEventListener('click', cerrar);
   ficha.addEventListener('click', function (e) { if (e.target === ficha) cerrar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ficha.hidden) cerrar(); });
@@ -598,7 +603,7 @@
     if (h.coln) {
       var hb = document.createElement('p'); hb.className = 'oc-calle-habito';
       var mu = document.createElement('i'); mu.setAttribute('aria-hidden', 'true'); mu.style.background = h.hc; hb.appendChild(mu);
-      hb.appendChild(document.createTextNode((h.x && delDia().length === 1 ? 'Color del hábito: ' : 'Color del recorrido: su hábito, ') + h.coln));
+      hb.appendChild(document.createTextNode((h.x && delDia().length === 1 ? 'Color del hábito: ' : h.hcIgual ? 'Color del recorrido: su hábito, ' : 'Su hábito: ') + h.coln));
       c.appendChild(hb);
     }
     var x = h.x;

@@ -1,5 +1,13 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · Los recorridos de la jornada, todos a la vista y cada uno con su color (Pablo: «se deben diferenciar recorridos que sean visibles»)
+- **Qué cambia:** desde el 25-oct («un recorrido cada vez») solo se dibujaba el de la hermandad elegida. Ahora salen todos, en «En la calle» y en el plano de la portada: enteros los que están en la calle, finos los que aún no han salido o ya se han recogido. Al elegir una queda la suya, con flechas de sentido y la vuelta más fina, y las demás se apagan. Las extraordinarias solas en su jornada siguen como estaban (oro).
+- **Calles compartidas:** donde pasan varias, sus trazos van en paralelo, como en un plano de metro, con el ancho repartido (de 9 en la carrera oficial, 1,7 px cada una). Los tramos comunes se calculan en el navegador (`OCRutas` en `site.js`), una vez por jornada, y se separan otra vez al cambiar de escala. Se probó antes un trazo trenzado de colores: parecía una valla de obra.
+- **Color:** el del hábito. El que se parece demasiado a otro del mismo día se mueve en luz y tono hasta distinguirse (distancia en OKLab), y entonces la ficha dice «Su hábito: morado», no «Color del recorrido: su hábito». El mismo color va en el aro del medallón y en el de la foto de la lista, que hace de leyenda.
+- **Cortejo:** el tramo que ocupa ahora, en el color de su hermandad y con la fila de cirios encima. Sin sombras ni filtros.
+- **Móvil:** al abrir una ficha, el plano sube hasta la cabecera y el recorrido se encuadra en lo que queda a la vista (antes quedaba en una franja de unos 100 px). De lejos los medallones se encogen, sin bajar de 44 px para el dedo.
+- **Portada:** con recorridos puestos, las calles bajan de luz. Fuera de temporada (sedes) el plano es el de siempre.
+
 ## 2026-12-23 · Planos: la ciudad de noche, con el agua profunda y con nombre (web)
 
 - **Qué se ve ahora:** mar y ríos en azul noche con una claridad fina junto a la costa; avenidas en dorado cálido con halo; templos encendidos; calles menores más suaves y más finas al alejar; nombres del mar y de los ríos en cursiva. Vale para el plano de sedes y para el de los recorridos.

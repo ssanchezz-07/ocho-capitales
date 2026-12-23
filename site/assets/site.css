@@ -1515,14 +1515,19 @@ button, .oc-btn, .oc-chips a, .oc-chips button, .oc-daynav a, .oc-tabbar a, .oc-
 .oc-calle-leyenda { position: absolute; left: 10px; top: 10px; margin: 0; display: flex; gap: 14px; padding: 6px 10px; border-radius: 8px; background: rgb(15 5 22 / .72); color: #f4e9ff; font-size: .74rem; pointer-events: none; }
 .oc-calle-leyenda span::before { content: ""; display: inline-block; width: 22px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 3px solid var(--ley, #f0d79c); }
 .oc-calle-leyenda .is-regreso::before { border-top-style: dashed; }
-.has-sel .oc-c-marca:not(.is-sel) { opacity: .55; }
+.has-sel .oc-c-marca:not(.is-sel), .has-sel .oc-c-cruz:not(.is-sel) { opacity: .34; }
 .oc-c-guia { fill: none; stroke: rgb(240 215 156 / .75); stroke-width: 1.5px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .oc-c-guia-punto { fill: #f0d79c; }
 /* nombre bajo cada medallón: solo al acercar (o en la elegida), con contorno para leerse sobre las calles */
 .oc-c-nombre { display: none; fill: #fff; font: 600 13px/1 var(--sans); text-anchor: middle; paint-order: stroke; stroke: #1a0b26; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .con-nombres .oc-c-nombre, .oc-c-marca.is-sel .oc-c-nombre { display: block; }
 .oc-calle-svg.is-arrastrando { cursor: grabbing; }
-.oc-c-cortejo { fill: none; stroke: #f0d79c; stroke-width: 7px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgb(240 215 156 / .7)); }
+/* el cortejo: la calle que ocupa ahora, en el color de su hermandad y con la fila de cirios encendidos encima */
+.oc-c-cortejo path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.oc-c-cortejo-filo { stroke: #12061b; stroke-width: 12px; }
+.oc-c-cortejo-tunica { stroke: var(--hc); stroke-width: 8.5px; }
+.oc-c-cortejo-cirios { stroke: #fff3cf; stroke-width: 3.2px; stroke-dasharray: 0 7; }
+.has-sel .oc-c-cortejo:not(.is-sel) { opacity: .3; }
 .oc-c-marca { cursor: pointer; transition: opacity 300ms var(--ease-out); }
 .oc-c-marca[data-estado="antes"], .oc-c-marca[data-estado="despues"] { opacity: .45; }
 .oc-c-marca:focus-visible { outline: none; }
@@ -1568,7 +1573,7 @@ button, .oc-btn, .oc-chips a, .oc-chips button, .oc-daynav a, .oc-tabbar a, .oc-
 @media (min-width: 860px) { .oc-calle-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .oc-calle-item button { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); text-align: left; cursor: pointer; transition: transform 140ms var(--ease-out); }
 .oc-calle-item button:active { transform: scale(.985); }
-.oc-calle-thumb { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: var(--c-plate); color: #f0d79c; font: 400 1.4rem/1 var(--display); box-shadow: 0 0 0 2px var(--gold); }
+.oc-calle-thumb { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: var(--c-plate); color: #f0d79c; font: 400 1.4rem/1 var(--display); box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--hc, var(--gold)); }
 .oc-calle-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .oc-calle-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .oc-calle-txt strong { font-weight: 600; color: var(--primary); }
@@ -1922,10 +1927,6 @@ main ol:not([class]) { padding-left: 1.4em; }
 .oc-c-nombre-calle.r3 { font-weight: 500; fill: rgb(220 208 238 / .75); }
 .oc-c-nombre-templo { font: 600 10.5px/1 var(--sans); fill: #f0d79c; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #1a0b26; stroke-width: 3.2px; stroke-linejoin: round; pointer-events: none; }
 .oc-c-cruz-templo { fill: none; stroke: rgb(240 215 156 / .7); stroke-width: 1.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
-/* recorridos: el de la cofradía que está en la calle se ve fuerte; los demás, de fondo */
-.oc-c-ruta[data-estado="antes"], .oc-c-ruta[data-estado="despues"] { stroke-opacity: .22; stroke-width: 2px; filter: none; }
-.oc-c-ruta[data-estado="calle"] { stroke-opacity: .95; stroke-width: 3.4px; }
-.oc-c-ruta.is-sel[data-estado] { stroke-opacity: 1; stroke-width: 4.5px; }
 
 /* Plano en el móvil: cabecera compacta para que el plano ocupe la pantalla (la entradilla sobra: el uso se entiende solo) */
 @media (max-width: 759px) {
@@ -1950,9 +1951,22 @@ main ol:not([class]) { padding-left: 1.4em; }
 /* ── Plano: un recorrido cada vez (2026-10-25) ──
    Por defecto solo se ven los puntos de cada hermandad según la hora; al elegir una se dibuja
    su recorrido completo en su color propio (ida continua, regreso discontinuo). La ficha no tapa el plano. */
+/* (23-dic, Pablo: «se deben diferenciar recorridos que sean visibles») Todos a la vista, cada uno con su color (OCRutas, site.js): los que están
+   en la calle, enteros; los que aún no han salido o ya se han recogido, finos. Al elegir una hermandad queda la suya y las demás se apagan. */
 .oc-c-ruta { display: none; }
-.oc-c-ruta.is-sel { display: inline; stroke: var(--hc, #f0d79c); stroke-opacity: 1; stroke-width: 4.5px; }
-.oc-c-ruta.is-sel.is-regreso { stroke-dasharray: 10 7; }
+.oc-ru, .oc-ru-filo { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.oc-ru { stroke: var(--hc); stroke-opacity: .92; } /* el ancho lo pone OCRutas: depende de cuántas pasan por la calle */
+.oc-ru-filo { stroke: #12061b; stroke-opacity: .85; }
+.oc-ru.is-calle { stroke-opacity: 1; }
+.oc-ru-filo.is-calle { stroke-opacity: .94; }
+.oc-ru.is-fondo { stroke-opacity: .72; }
+.oc-ru-filo.is-fondo { stroke-opacity: .7; }
+.oc-ru.is-puntos { stroke-dasharray: 1.5 6; stroke-width: 2.4px; }
+.has-sel .oc-ru { stroke-opacity: .24; }
+.has-sel .oc-ru-filo { stroke-opacity: .3; }
+.oc-c-ruta.is-sel { display: inline; stroke: var(--hc, #f0d79c); stroke-opacity: 1; stroke-width: 5px; filter: none; }
+.oc-c-ruta.is-sel.is-regreso { stroke-dasharray: none; stroke-width: 3px; stroke-opacity: .72; } /* la vuelta, más fina y apagada, como en las extraordinarias */
+.oc-c-ruta.is-sel.is-aprox, .oc-c-ruta.is-sel.is-estimado { stroke-dasharray: 1.5 6; stroke-width: 3px; stroke-opacity: .9; }
 /* Trazo de la salida extraordinaria (Pablo, 9-nov: «más definido y minimalista»): un solo trazo continuo con filo oscuro, el regreso
    más fino y apagado (sin rayas), flechas de sentido y un punto en su templo y en el del acto. Estilo «Oro» (las otras dos
    propuestas, «Marfil» y «Dos tonos», están en el commit 9026548 por si Pablo cambia) */
@@ -1961,12 +1975,13 @@ main ol:not([class]) { padding-left: 1.4em; }
 .oc-c-ruta.is-sola.is-aprox, .oc-c-ruta.is-sola.is-sel.is-aprox { stroke-dasharray: 2 7; stroke-width: 2px; stroke-opacity: .6; }
 .oc-c-ruta.is-sola.is-estimado, .oc-c-ruta.is-sola.is-sel.is-estimado { stroke-dasharray: 1.5 5; stroke-width: 1.6px; }
 .oc-c-ruta-filo { display: none; fill: none; stroke: #12061b; stroke-opacity: .9; stroke-width: 7px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.oc-c-ruta-filo.is-sola { display: inline; }
+.oc-c-ruta-filo.is-sola, .oc-c-ruta-filo.is-sel { display: inline; }
+.oc-c-ruta-filo.is-sel:not(.is-sola) { stroke-width: 9px; }
 .oc-c-ruta-filo.is-regreso { stroke-width: 5px; stroke-opacity: .55; }
 .oc-c-sentido { pointer-events: none; }
-.oc-c-flecha { fill: #f0d79c; stroke: #12061b; stroke-width: 1.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.oc-c-flecha { fill: color-mix(in srgb, var(--hc, #f0d79c) 45%, #fff6dc); stroke: #12061b; stroke-width: 1.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .oc-c-flecha.is-regreso { fill: #b9a882; }
-.oc-c-hito { fill: #f0d79c; stroke: #12061b; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.oc-c-hito { fill: var(--hc, #f0d79c); stroke: #12061b; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
 .oc-calle-leyenda.is-sola .is-ida::before { border-top: 3.5px solid #f0d79c; }
 .oc-calle-leyenda.is-sola .is-regreso::before { border-top: 2px solid rgb(240 215 156 / .6); }
 .oc-c-marca .oc-c-galon { stroke: var(--hc, currentColor); }
@@ -2040,11 +2055,6 @@ html { overflow-x: clip; } /* el lienzo de la portada va de borde a borde (100vw
 @media (hover: hover) and (pointer: fine) { .oc-pl-svg { cursor: grab; } .oc-pl-svg.is-arrastrando { cursor: grabbing; } }
 .oc-pl-calles { fill: none; stroke: rgb(205 186 230 / .2); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
 .oc-pl-princ { fill: none; stroke: rgb(216 198 240 / calc(.32 + var(--noche, 0) * .14)); stroke-width: 2.3; vector-effect: non-scaling-stroke; }
-.oc-pl-ruta { fill: none; stroke: var(--hc); stroke-opacity: .2; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.oc-pl-ruta[data-estado="calle"] { stroke-opacity: .6; stroke-width: 2.6; }
-.oc-pl-cortejo { fill: none; stroke: var(--oro-claro); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-/* el brillo del cortejo, más intenso de noche, con un trazo ancho y tenue (sin filtros: se repinta en cada paso de la hora) */
-.oc-pl-cortejo-halo { fill: none; stroke: var(--oro-claro); stroke-opacity: calc(.14 + var(--noche, 0) * .16); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 /* durante el vuelo de la cámara se dibujan solo las calles principales; las demás aparecen al llegar */
 .oc-pl-svg .oc-pl-calles { transition: opacity 200ms var(--ease-out); }
 .oc-pl-svg.is-volando .oc-pl-calles { opacity: 0; transition: none; }
@@ -2052,8 +2062,8 @@ html { overflow-x: clip; } /* el lienzo de la portada va de borde a borde (100vw
 .oc-pl-marca { cursor: pointer; transition: opacity 200ms var(--ease-out); }
 .oc-pl-marca:focus { outline: none; }
 .oc-pl-marca:focus-visible .oc-pl-galon { stroke: #fff; stroke-width: 4; }
-.oc-pl-galon { fill: #1c0e2a; stroke: var(--oro); stroke-width: 2.5; }
-.oc-pl-marca[data-estado="calle"] .oc-pl-galon { stroke: var(--oro-claro); stroke-width: 3.5; }
+.oc-pl-galon { fill: #1c0e2a; stroke: var(--hc, var(--oro)); stroke-width: 2.5; }
+.oc-pl-marca[data-estado="calle"] .oc-pl-galon { stroke-width: 3.5; }
 .oc-pl-fondo { fill: #3a1c55; }
 .oc-pl-ini { font: 400 22px/1 var(--display); fill: var(--oro-claro); text-anchor: middle; }
 .oc-pl-nombre { font: 600 11px/1 var(--sans); fill: var(--marfil); text-anchor: middle; paint-order: stroke; stroke: rgb(20 8 30 / .85); stroke-width: 3.5px; stroke-linejoin: round; opacity: 0; transition: opacity 160ms; }
@@ -2172,7 +2182,7 @@ html { overflow-x: clip; } /* el lienzo de la portada va de borde a borde (100vw
 .oc-c-cruz-templo { stroke: rgb(205 186 230 / .42); } /* las cruces de los templos, en lila tenue: el oro es del cortejo */
 /* con la ficha de una cofradía abierta: en el móvil (hoja abajo) el reloj sube sobre ella; desde 600 px (panel a la derecha)
    el reloj se acorta hasta el borde del panel para poder arrastrar hasta la última hora. Volver arriba se aparta mientras tanto. */
-@media (max-width: 599px) { .oc-calle.has-ficha .oc-calle-reloj { bottom: calc(var(--ficha-h, 40dvh) + 10px); } }
+@media (max-width: 599px) { .oc-calle.has-ficha .oc-calle-leyenda { display: none; } .oc-calle.has-ficha .oc-calle-reloj { bottom: calc(var(--ficha-h, 40dvh) + 10px); } }
 @media (min-width: 600px) { .oc-calle.has-ficha .oc-calle-reloj { margin-right: max(8px, calc(min(380px, 92vw) + 16px - (100vw - 100%) / 2)); } }
 html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 /* móvil en horizontal: el reloj no acompaña al desplazar (taparía el plano, sus botones y la cofradía) */

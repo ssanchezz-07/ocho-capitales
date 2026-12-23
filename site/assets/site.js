@@ -119,6 +119,139 @@
     };
     return api;
   }
+  // ---------- Recorridos de una jornada, para los dos planos (plano.js y calle.js) ----------
+  // Cada hermandad con su color y, donde varias pasan por la misma calle, sus trazos en paralelo, como en un plano de metro (si no, la
+  // última tapaba a las demás). Todo son trazos planos sobre un filo oscuro: ni sombras ni filtros, que Safari repinta caros.
+  function oklab(hex) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    var l = Math.cbrt(0.4122 * c[0] + 0.5363 * c[1] + 0.0515 * c[2]), m = Math.cbrt(0.2119 * c[0] + 0.6807 * c[1] + 0.1074 * c[2]), s = Math.cbrt(0.0883 * c[0] + 0.2817 * c[1] + 0.63 * c[2]);
+    return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
+  }
+  function deOklab(L, a, b) {
+    var l = Math.pow(L + 0.3963 * a + 0.2158 * b, 3), m = Math.pow(L - 0.1056 * a - 0.0639 * b, 3), s = Math.pow(L - 0.0895 * a - 1.2915 * b, 3);
+    return '#' + [4.0767 * l - 3.3077 * m + 0.231 * s, -1.2684 * l + 2.6098 * m - 0.3413 * s, -0.0042 * l - 0.7034 * m + 1.7076 * s].map(function (v) {
+      v = Math.max(0, Math.min(1, v)); v = v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055; return ('0' + Math.round(v * 255).toString(16)).slice(-2);
+    }).join('');
+  }
+  var PALETA = ['#e0b84f', '#e8735a', '#5fb3d9', '#9c7ce0', '#6cc58a', '#e86fa6', '#f09a3e', '#4fc7c0', '#c9d36a', '#d98bd9', '#7fa2f0', '#e5c07b'];
+  window.OCRutas = {
+    // Un color por hermandad: el de su hábito (o la paleta, sin dato). Hay muchos morados y negros el mismo día: el que se parece a otro ya
+    // puesto se mueve en luz y en tono, lo justo para distinguirse. Devuelve [{ c: color, igual: si es el del hábito tal cual }]
+    colores: function (hs) {
+      var puestos = [], sal = hs.map(function () { return null; });
+      var lejos = function (o) { var d = 9; puestos.forEach(function (p) { d = Math.min(d, Math.hypot(1.3 * (o[0] - p[0]), o[1] - p[1], o[2] - p[2])); }); return d; };
+      var poner = function (i, hex, igual) { puestos.push(oklab(hex)); sal[i] = { c: hex, igual: igual }; };
+      // primero, un hábito de cada color (el suyo, sin tocar); después, los repetidos y los que no tienen dato
+      var cola = [];
+      hs.forEach(function (h, i) { var b = h.col || h.coln0; if (b && /^#[0-9a-f]{6}$/i.test(b) && lejos(oklab(b)) >= 0.1) poner(i, b, true); else cola.push([i, b]); });
+      cola.forEach(function (q) {
+        var mejor = null, nota = -1, cands = [];
+        if (q[1] && /^#[0-9a-f]{6}$/i.test(q[1])) {
+          var o = oklab(q[1]), c = Math.max(0.05, Math.hypot(o[1], o[2])), t = Math.atan2(o[2], o[1]);
+          [[0.1, 0], [-0.12, 0], [0, 0.45], [0, -0.45], [0.1, 0.45], [0.1, -0.45], [-0.12, 0.45], [-0.12, -0.45], [0.04, 0.85], [0.04, -0.85], [-0.1, 0.85], [-0.1, -0.85]].forEach(function (v) { var L = Math.min(0.92, Math.max(0.66, o[0] + v[0])); cands.push(deOklab(L, c * Math.cos(t + v[1]), c * Math.sin(t + v[1]))); });
+        } else cands = PALETA;
+        cands.some(function (x) { var d = lejos(oklab(x)); if (d > nota) { nota = d; mejor = x; } return d >= 0.1; });
+        poner(q[0], mejor, false);
+      });
+      return sal;
+    },
+    // Capa de recorridos dentro del grupo «g» (coordenadas en metros). poner(lista): lista de { s, c, pts }; estado(mapa): { s: 'calle' | … }
+    Capa: function (g) {
+      var NS = 'http://www.w3.org/2000/svg', hs = [], tramos = [], firma = '', capas = [], Z = 1;
+      function el(c, d, hc) { var n = document.createElementNS(NS, 'path'); n.setAttribute('class', c); n.setAttribute('d', d); if (hc) n.style.setProperty('--hc', hc); g.appendChild(n); return n; }
+      var ky = function (x, y) { return x + ',' + y; };
+      // Tramos de calle sin repetir, con las hermandades que pasan por cada uno. Los recorridos vienen de la misma red de calles, pero uno
+      // puede tener un punto intermedio que el otro no: cada tramo se parte por los puntos que caen encima.
+      function red() {
+        var C = 80, celdas = {}, visto = {}, por = {}, orden = [];
+        hs.forEach(function (h) { h.pts.forEach(function (p) { var k = ky(p[0], p[1]); if (visto[k]) return; visto[k] = 1; var c = Math.floor(p[0] / C) + ',' + Math.floor(p[1] / C); (celdas[c] = celdas[c] || []).push(p); }); });
+        hs.forEach(function (h, i) {
+          for (var j = 1; j < h.pts.length; j++) {
+            var a = h.pts[j - 1], b = h.pts[j], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
+            // sin calle conocida (recta de más de 150 m entre dos puntos oficiales) o tramo estimado: aparte, en puntos
+            if (!l) continue; if ((!a[6] && !b[6] && l > 150) || a[5]) { h.puntos += 'M' + a[0] + ' ' + a[1] + 'L' + b[0] + ' ' + b[1]; continue; }
+            var en = [];
+            for (var cx = Math.floor((Math.min(a[0], b[0]) - 2) / C); cx <= Math.floor((Math.max(a[0], b[0]) + 2) / C); cx++) for (var cy = Math.floor((Math.min(a[1], b[1]) - 2) / C); cy <= Math.floor((Math.max(a[1], b[1]) + 2) / C); cy++)
+              (celdas[cx + ',' + cy] || []).forEach(function (p) { var t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l; if (t > 1 && t < l - 1 && Math.abs((p[0] - a[0]) * dy - (p[1] - a[1]) * dx) / l < 1.6) en.push([t, p]); });
+            en.sort(function (m, n) { return m[0] - n[0]; }); en.push([l, b]);
+            var q = a; en.forEach(function (e) {
+              var p = e[1], k1 = ky(q[0], q[1]), k2 = ky(p[0], p[1]); if (k1 === k2) return;
+              var k = k1 < k2 ? k1 + '|' + k2 : k2 + '|' + k1, t = por[k]; if (!t) { t = por[k] = { a: q, b: p, ka: k1, kb: k2, de: [] }; orden.push(t); }
+              if (t.de.indexOf(i) < 0) t.de.push(i); q = p;
+            });
+          }
+        });
+        return orden;
+      }
+      // Une los tramos seguidos que llevan las mismas hermandades: así los trazos en paralelo no se cortan en cada esquina
+      function cadenas(ts) {
+        var nudo = {}, sal = [];
+        ts.forEach(function (t) { t.usado = false; [t.ka, t.kb].forEach(function (k) { (nudo[k] = nudo[k] || []).push(t); }); });
+        function tirar(t, k) { // desde el nudo k, mientras quede calle; en un cruce, la que sigue más recta
+          var l = [t.ka === k ? t.a : t.b];
+          while (t) {
+            t.usado = true; var de = t.ka === k ? t.a : t.b, p = t.ka === k ? t.b : t.a; k = t.ka === k ? t.kb : t.ka; l.push(p);
+            var ux = p[0] - de[0], uy = p[1] - de[1], sig = null, rec = -2;
+            nudo[k].forEach(function (s) { if (s.usado) return; var f = s.ka === k ? s.b : s.a, vx = f[0] - p[0], vy = f[1] - p[1], c = (ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy)); if (c > rec) { rec = c; sig = s; } });
+            t = sig;
+          }
+          // siempre de oeste a este (o de norte a sur): el orden de los colores no se cruza de un tramo al siguiente
+          var a = l[0], z = l[l.length - 1], X = z[0] - a[0], Y = z[1] - a[1]; return (Math.abs(X) > Math.abs(Y) ? X : Y) < 0 ? l.reverse() : l;
+        }
+        for (var k in nudo) if (nudo[k].length % 2) nudo[k].forEach(function (t) { if (!t.usado) sal.push(tirar(t, k)); });
+        ts.forEach(function (t) { if (!t.usado) sal.push(tirar(t, t.ka)); });
+        return sal;
+      }
+      var dDe = function (l) { return 'M' + l.map(function (p) { return p[0] + ' ' + p[1]; }).join('L'); };
+      // La misma línea, apartada «m» metros a un lado; antes se quitan los quiebros más pequeños que un píxel (al apartarla harían nudos)
+      function alLado(l, m, tol) {
+        var q = [l[0]]; (function corta(i, j) {
+          var a = l[i], b = l[j], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), max = 0, c = 0;
+          for (var k = i + 1; k < j; k++) { var d = L ? Math.abs((l[k][0] - a[0]) * dy - (l[k][1] - a[1]) * dx) / L : Math.hypot(l[k][0] - a[0], l[k][1] - a[1]); if (d > max) { max = d; c = k; } }
+          if (max > tol) { corta(i, c); corta(c, j); } else q.push(b);
+        })(0, l.length - 1);
+        var s = q.map(function (p, i) {
+          var a = q[i - 1] || p, b = q[i + 1] || p, u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]], lu = Math.hypot(u[0], u[1]), lv = Math.hypot(v[0], v[1]);
+          if (!lu) { u = v; lu = lv; } if (!lv) { v = u; lv = lu; } if (!lu) return p;
+          var n1 = [-u[1] / lu, u[0] / lu], n2 = [-v[1] / lv, v[0] / lv], nx = n1[0] + n2[0], ny = n1[1] + n2[1], n = nx * nx + ny * ny;
+          if (n < 0.5) return [p[0] + n2[0] * m, p[1] + n2[1] * m]; // media vuelta: sin pico
+          var f = 2 * m / n; return [Math.round((p[0] + nx * f) * 10) / 10, Math.round((p[1] + ny * f) * 10) / 10];
+        });
+        return dDe(s);
+      }
+      // debajo, las que aún no han salido o ya se han recogido; encima, las que están en la calle
+      function agrupar(vivas) {
+        var alguna = vivas.some(Boolean);
+        capas = [false, true].map(function (viva) {
+          var grupos = {}, hay = false;
+          tramos.forEach(function (t) { var de = t.de.filter(function (i) { return vivas[i] === viva; }); if (!de.length) return; hay = true; var f = de.join(','); (grupos[f] = grupos[f] || { de: de, ts: [] }).ts.push(t); });
+          return { cl: viva ? ' is-calle' : alguna ? ' is-fondo' : '', ancho: viva ? 4.2 : alguna ? 2.6 : 3.2, hay: hay, gs: Object.keys(grupos).map(function (f) { return { de: grupos[f].de, ls: cadenas(grupos[f].ts) }; }), puntos: hs.filter(function (h, i) { return h.puntos && vivas[i] === viva; }) };
+        });
+      }
+      function pintar() {
+        g.textContent = '';
+        capas.forEach(function (c) {
+          var trazos = {}, filos = {};
+          c.gs.forEach(function (G) {
+            // una sola: su trazo entero; varias: más finas cuantas más son, para que la cinta no se coma las calles de al lado
+            var n = G.de.length, w = n === 1 ? c.ancho : Math.max(1.5, Math.min(c.ancho * 0.8, 15 / n)), todo = w * n;
+            var kf = todo.toFixed(1); filos[kf] = (filos[kf] || '') + G.ls.map(dDe).join('');
+            G.de.forEach(function (i, j) { var k = i + '/' + w.toFixed(2), m = (j - (n - 1) / 2) * w * Z; trazos[k] = (trazos[k] || '') + G.ls.map(function (l) { return n === 1 ? dDe(l) : alLado(l, m, Z * 0.9); }).join(''); });
+          });
+          for (var f in filos) el('oc-ru-filo' + c.cl, filos[f]).style.strokeWidth = (+f + 3.4) + 'px';
+          for (var k in trazos) { var q = k.split('/'); el('oc-ru' + c.cl, trazos[k], hs[+q[0]].c).style.strokeWidth = q[1] + 'px'; }
+          c.puntos.forEach(function (h) { el('oc-ru is-puntos' + c.cl, h.puntos, h.c); });
+        });
+      }
+      return {
+        poner: function (lista) { hs = lista.map(function (h) { return { s: h.s, c: h.c, pts: h.pts, puntos: '' }; }); tramos = red(); firma = ''; g.textContent = ''; },
+        // solo se rehace cuando una hermandad sale o se recoge, no a cada minuto
+        estado: function (de) { var v = hs.map(function (h) { return de[h.s] === 'calle'; }), f = 'v' + v.join(); if (f === firma) return; firma = f; agrupar(v); pintar(); },
+        // al cambiar de escala (metros por píxel), los paralelos se vuelven a separar lo mismo en pantalla
+        escala: function (z) { if (Math.abs(z / Z - 1) < 0.02) return; Z = z; if (firma) pintar(); }
+      };
+    }
+  };
   window.OCPlanoLuz = {
     Fondo: Fondo,
     // la orilla del mar: su contorno sin los lados rectos del recuadro donde acaba el dibujo
