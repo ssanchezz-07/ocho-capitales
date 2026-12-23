@@ -219,15 +219,35 @@
 .oc-vela.is-encendida .oc-vela-cera { display: none; }
 /* la vista final ya está debajo: el lienzo se retira sobre ella, para que no haya ni un instante a oscuras */
 .oc-vela.is-final :is(.oc-vela-lienzo, .oc-vela-vuelo) { opacity: 0; transition: opacity .5s ease .12s; }
-/* bajando a «Próxima Semana Santa»: el lienzo, ya encajado con la vista final, vuelve a tapar la foto; el título y la cuenta se quedan */
-.oc-vela.is-final.is-baja .oc-vela-vuelo { opacity: 1; transition: none; }
+/* volando a «Próxima Semana Santa»: el lienzo ocupa la pantalla entera, por encima de las barras, y se abre desde el hueco de la escena */
+.oc-vela.is-lista .oc-vela-vuelo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 5; visibility: hidden; pointer-events: none; }
+@supports (height: 100lvh) { .oc-vela.is-lista .oc-vela-vuelo { height: 100%; } }
+.oc-vela.is-final.is-lista.is-baja .oc-vela-vuelo { visibility: visible; opacity: 1; transition: none; }
+.oc-vela.is-baja .oc-vela-escena { clip-path: var(--corte); transition: clip-path .75s cubic-bezier(.5, 0, .15, 1); }
+.oc-vela.is-baja.is-llena .oc-vela-escena { clip-path: var(--lleno); }
+.oc-vela.is-baja { position: relative; z-index: 60; }
+.oc-vela.is-baja .oc-vela-txt { z-index: 6; }
 .oc-vela.is-baja .oc-vela-luz { animation: none; opacity: 0; }
-.oc-vela:is(.is-baja, .is-cae) :is(.oc-vela-frase, .oc-vela-btn) { opacity: 0 !important; transition: opacity .35s ease; }
-/* con los textos al lado, abajo suben un poco: el horizonte de velas queda por debajo de ellos */
-@media (min-width: 1101px), (min-width: 760px) and (orientation: landscape) {
-  .oc-vela-txt { transition: transform 1.3s cubic-bezier(.4, 0, .2, 1); }
-  .oc-vela:is(.is-baja, [data-vela="proxima"]) .oc-vela-txt { transform: translateY(calc(-50% - var(--vh) * .12)); }
+.oc-vela-js .oc-vela:is(.is-baja, .is-cae) :is(.oc-vela-frase, .oc-vela-cab > *) { opacity: 0 !important; transform: translateY(-10px); transition: opacity .32s ease, transform .4s ease-in; }
+/* con los textos al lado, en la otra página suben un poco: el horizonte de velas queda por debajo de ellos */
+@media (min-width: 1101px), (min-width: 760px) and (orientation: landscape) { .oc-vela[data-vela="proxima"] .oc-vela-txt { transform: translateY(calc(-50% - var(--vh) * .12)); } }
+/* la llegada: el último fotograma del vuelo y la página están en el mismo sitio; se funden, bajan las barras y entran los textos */
+@media (prefers-reduced-motion: no-preference) {
+  .oc-vuela :is(.oc-header, .oc-tabbar, .oc-tabpill, .oc-vela *), .oc-llega :is(.oc-tabpill, .oc-vela *) { view-transition-name: none !important; }
+  :is(.oc-llega, .oc-vuela)::view-transition-old(root) { animation: oc-vuelo-queda .6s linear both; }
+  :is(.oc-llega, .oc-vuela)::view-transition-new(root) { animation: oc-vuelo-funde .55s ease both; mix-blend-mode: normal; }
+  .oc-llega::view-transition-new(oc-header) { animation: oc-vuelo-cae .6s cubic-bezier(.2, .8, .2, 1) both; }
+  .oc-llega::view-transition-new(oc-tabbar) { animation: oc-vuelo-sube .6s cubic-bezier(.2, .8, .2, 1) both; }
+  .oc-llega .oc-vela :is(.oc-vela-frase, .oc-vela-cab > *) { animation: oc-vuelo-texto .9s cubic-bezier(.2, .8, .2, 1) .3s both; }
+  .oc-llega .oc-vela-cab > :nth-child(2) { animation-delay: .4s; }
+  .oc-llega .oc-vela-cab > :nth-child(3) { animation-delay: .52s; }
+  .oc-llega .oc-vela-cab > :nth-child(4) { animation-delay: .66s; }
 }
+@keyframes oc-vuelo-queda { from, to { opacity: 1; } }
+@keyframes oc-vuelo-funde { from { opacity: 0; } }
+@keyframes oc-vuelo-cae { from { transform: translateY(-100%); } }
+@keyframes oc-vuelo-sube { from { transform: translateY(100%); } }
+@keyframes oc-vuelo-texto { from { opacity: 0; transform: translateY(22px); } }
 /* sin WebGL (o si aún no está listo), un acercamiento de la foto */
 .oc-vela.is-cae .oc-vela-foto { transform: scale(3.4); opacity: .25; transition: transform .8s cubic-bezier(.5, 0, .7, .4), opacity .8s ease-in; transform-origin: 52% 74%; }
 /* hasta el final del alejamiento, la foto y los textos esperan */

@@ -142,15 +142,31 @@
     setTimeout(function () { if (!bajando && !caliente) recoge(); }, 900);
     ritmo();
   }
-  // ---------- bajar a la página siguiente ----------
-  // Al tocar «Fechas y qué traerá cada capital», la cámara cae desde la órbita hasta quedar entre las velas, y ahí se abre la página, que
-  // empieza en esa misma imagen. Frena sin llegar a pararse: si la red tarda, sigue acercándose. Al volver atrás, sube otra vez.
-  var enlace = portada && $('.oc-vela-btn'), bajando = 0, tb = 0, pide2 = 0, caliente = false, RITMO = 3.4, SALTA = 1900;
-  var cae = function (t) { t *= RITMO / 1000; return 1 - (1 + t + t * t / 2) * Math.exp(-t); };
-  function recoge() { [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); }
+  // ---------- volar a la página siguiente ----------
+  // Al tocar «Fechas y qué traerá cada capital» la escena llena la pantalla y la cámara cae desde la órbita, se ladea, vuela a ras de las
+  // llamas y frena entre las velas. Ese último fotograma es la imagen con la que empieza la otra página, en el mismo sitio. Si la
+  // red tarda, se espera ahí, con las llamas vivas. Al volver atrás, sube otra vez.
+  var enlace = portada && $('.oc-vela-btn'), bajando = 0, tb = 0, sb = 0, pide2 = 0, caliente = false, D = null, RITMO = 2.55, SALTA = 2750;
+  var cae = function (t) { var u = t * RITMO / 1000; return 1 - (1 + u + u * u / 2) * Math.exp(-u) * (1 - ss(1500, 2950, t)); };
+  function recoge() { [lienzo, aire].forEach(function (l) { if (l) { l.width = l.height = 1; l.style.display = 'none'; } }); sec.classList.remove('is-lista'); }
   function suelta() { // fuera de la vista, se suelta su memoria; un lienzo que ha perdido su contexto no sirve más
     clearTimeout(pide2); pide2 = 0; caliente = false; if (!mar) return; if (mar.suelta) mar.suelta(); mar = null;
     var n = aire.cloneNode(false); aire.replaceWith(n); aire = n; recoge();
+  }
+  // el lienzo, a pantalla completa. F: dónde está ahora la foto de la portada; D: dónde estará la de la otra página (portada.css, .oc-vela-foto)
+  function midePantalla() {
+    sec.classList.add('is-lista'); aire.style.display = '';
+    var q = aire.getBoundingClientRect(), f = foto.getBoundingClientRect(), W2 = q.width, H2 = q.height, cs = getComputedStyle(raiz), px = function (n) { return parseFloat(cs.getPropertyValue(n)) || 0; };
+    var cab = document.querySelector('.oc-header'), pie = document.querySelector('.oc-tabbar'), ab = pie && pie.offsetParent !== null || (pie && getComputedStyle(pie).display !== 'none') ? pie.offsetHeight : 0;
+    var ancho = window.innerWidth, migas = ancho < 760 ? 40 : 46, arriba = (cab ? cab.offsetHeight : px('--header-h')) + migas, alto = Math.min(920, H2 - arriba - (ab ? ab + 1 : 0)), r = vertical ? .55 : 1.7742, fw = Math.max(ancho, alto * r), sx = vertical ? .5 : ancho < H2 ? .52 : .66;
+    D = { x: esc.getBoundingClientRect().left - q.left + Math.min(0, Math.max(ancho - fw, sx * ancho - fw * (vertical ? .52 : .665))), y: arriba + alto - fw / r, w: fw, h: fw / r };
+    F = { x: f.left - q.left, y: f.top - q.top, w: f.width, h: f.height };
+    dprA = Math.max(.6, Math.min(window.devicePixelRatio || 1, 2.5, Math.max(1, Math.sqrt(2.4e6 / (W2 * H2)))) * brio);
+    var w = Math.round(W2 * dprA), h = Math.round(H2 * dprA); if (aire.width !== w || aire.height !== h) { aire.width = w; aire.height = h; }
+  }
+  function vuelo(s, t, corre) { // la foto de aquí se convierte en la de allí mientras se cae
+    var m = ss(0, .8, s), R = { x: F.x + (D.x - F.x) * m, y: F.y + (D.y - F.y) * m, w: F.w + (D.w - F.w) * m, h: F.h + (D.h - F.h) * m };
+    mar.baja(CUAL, s, R, t, dprA, corre);
   }
   function listoParaBajar() { // con la escena quieta y a la vista, se deja todo preparado, de poco en poco
     if (pide2 || caliente || (mar && mar.falla) || navigator.deviceMemory < 3 || (navigator.connection && navigator.connection.saveData)) return;
@@ -159,46 +175,54 @@
   // El lienzo ya a su tamaño y todo pintado una vez, sin que se vea: reservar memoria y estrenar cada programa con el toque daba un parón. De
   // paso se mide lo que tarda un cuadro; en un móvil justo se baja con menos detalle, que en pleno movimiento no se nota
   function calienta(paso) {
-    pide2 = 0; paso = paso || 0; if (!visible || document.hidden || bajando || !mar || !mar.listo || mar.falla) return;
+    pide2 = 0; if (!visible || document.hidden || bajando || !mar || !mar.listo || mar.falla) return;
     try {
-      if (!paso) { aire.style.display = ''; mide(); }
-      var ms = mar.mide(function () { mar.baja(CUAL, [1, .3, .6, .8, .7, 0][paso], F, 3, dprA); }); // de uno en uno: ninguna tarea larga
-      if (paso === 4 && ms > 11 && brio > .5) { brio = Math.max(.5, brio * Math.sqrt(11 / ms)); mide(); }
+      if (!paso) midePantalla();
+      var ms = mar.mide(function () { vuelo([1, .3, .6, .8, .7, 0][paso], 3); }); // de uno en uno: ninguna tarea larga
+      if (paso === 4 && ms > 11 && brio > .5) { brio = Math.max(.5, brio * Math.sqrt(11 / ms)); midePantalla(); }
       if (paso < 5) pide2 = setTimeout(calienta, 60, paso + 1); else caliente = true;
     } catch (e) { recoge(); }
   }
   function cuadro(ahora) {
     raf = 0; if (!bajando) return;
     var dt = ultimo ? Math.min(ahora - ultimo, 64) : 16; ultimo = ahora; tb += dt;
-    lentos = dt > 40 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 5 && brio > .3) { lentos = 0; brio *= .7; mide(); }
-    var s = bajando > 0 ? cae(tb) : Math.max(0, 1 - cae(tb * 1.25) * 1.03);
+    var s = bajando > 0 ? cae(tb) : 1 - cae(tb * 1.3), corre = Math.min(1, Math.abs(s - sb) / dt * 1000 * 1.6); sb = s;
     if (mar.falla) { if (bajando < 0) vuelve(); else sec.classList.replace('is-baja', 'is-cae'); return; }
-    mar.baja(CUAL, s, F, ahora / 1000, dprA);
+    vuelo(s, ahora / 1000, corre);
+    if (bajando < 0 && s < .16) { sec.classList.remove('is-llena'); raiz.classList.remove('oc-vuela'); }
     if (bajando < 0 && s <= 0) { vuelve(); return; }
     raf = requestAnimationFrame(cuadro);
   }
-  function vuelve() { bajando = 0; cancelAnimationFrame(raf); raf = 0; sec.classList.remove('is-baja', 'is-cae'); foto.style.transform = foto.style.transformOrigin = ''; }
+  function vuelve() { bajando = 0; cancelAnimationFrame(raf); raf = 0; sec.classList.remove('is-baja', 'is-cae', 'is-llena'); raiz.classList.remove('oc-vuela'); }
+  function recorta() { // de lo que se ve de la escena, entre las dos barras, a toda la pantalla
+    var q = aire.getBoundingClientRect(), e = esc.getBoundingClientRect(), cab = document.querySelector('.oc-header'), pie = document.querySelector('.oc-tabbar'), c = cab ? cab.getBoundingClientRect().bottom : 0, p = pie && pie.offsetHeight ? pie.getBoundingClientRect().top : q.bottom, n = function (v) { return v.toFixed(1) + 'px'; };
+    esc.style.setProperty('--corte', 'inset(' + n(Math.max(0, c - e.top)) + ' 0px ' + n(Math.max(0, e.bottom - p)) + ' 0px)');
+    esc.style.setProperty('--lleno', 'inset(' + n(q.top - e.top) + ' ' + n(e.right - q.right) + ' ' + n(e.bottom - q.bottom) + ' ' + n(q.left - e.left) + ')');
+  }
   function baja(ev) {
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || !acabada) return;
     if (bajando > 0) return; // otro toque: el enlace de siempre, sin esperar
-    var ir = enlace.href; ev.preventDefault(); bajando = 1; tb = ultimo = 0; clearTimeout(pide2); pide2 = 0;
-    var t0 = performance.now(), listos = false, ido = false, pasa = function () { if (!ido && bajando > 0) { ido = true; location.href = ir; } };
+    var ir = enlace.href; ev.preventDefault(); bajando = 1; tb = ultimo = sb = 0; clearTimeout(pide2); pide2 = 0;
+    var t0 = performance.now(), ido = false, aire3d = mar && mar.listo && !mar.falla;
+    var pasa = function () { if (ido || bajando <= 0) return; ido = true; try { if (sec.classList.contains('is-baja')) sessionStorage.setItem('oc-llega', String(Date.now())); } catch (e) {} location.href = ir; };
     // la página y su primera imagen, pedidas ya: al llegar abajo están
     var im = carga(dato(vertical ? 'abajo-m' : 'abajo')), p1 = fetch(ir).then(function (r) { return r.text(); }), p2 = new Promise(function (r) { im.onload = im.onerror = r; });
-    var aire3d = mar && mar.listo && !mar.falla;
-    if (aire3d) { try { aire.style.display = ''; mide(); mar.baja(CUAL, 0, F, t0 / 1000, dprA); } catch (e) { aire3d = false; } }
+    if (aire3d) { try { midePantalla(); vuelo(0, t0 / 1000); recorta(); } catch (e) { aire3d = false; } }
     sec.classList.add(aire3d ? 'is-baja' : 'is-cae');
-    // si la escena asoma a medias, se coloca entera debajo de la cabecera: el descenso se ve completo
-    var cab = document.querySelector('.oc-header'), d = esc.getBoundingClientRect().top - (cab ? cab.getBoundingClientRect().bottom : 0); if (Math.abs(d) > 24) scrollBy({ top: d, behavior: 'smooth' });
-    if (aire3d) { cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro); }
+    if (aire3d) {
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro);
+      setTimeout(function () { if (bajando > 0) { sec.classList.add('is-llena'); raiz.classList.add('oc-vuela'); } }, 260); // cuando la foto ya no manda, la escena se abre a toda la pantalla
+    }
     var hasta = aire3d ? SALTA : 700;
-    Promise.race([Promise.all([p1, p2]).catch(function () {}), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () { setTimeout(pasa, Math.max(0, hasta - (performance.now() - t0))); });
+    Promise.race([Promise.all([p1, p2]).catch(function () {}), new Promise(function (r) { setTimeout(r, 4500); })]).then(function () { setTimeout(pasa, Math.max(0, hasta - (performance.now() - t0))); });
   }
   if (enlace) {
     enlace.addEventListener('click', baja);
     // de vuelta con la flecha de atrás: la portada sigue abajo, entre las velas, y sube
-    addEventListener('pageshow', function (e) { if (!e.persisted || !bajando) return; if (!sec.classList.contains('is-baja') || !mar || mar.falla) { vuelve(); return; } bajando = -1; tb = ultimo = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro); });
+    addEventListener('pageshow', function (e) { if (!e.persisted || !bajando) return; if (!sec.classList.contains('is-baja') || !mar || mar.falla) { vuelve(); return; } bajando = -1; tb = ultimo = 0; sb = 1; cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro); });
   }
+  // recién llegados desde la portada: los textos y las barras entran una vez, y ya
+  if (!portada && raiz.classList.contains('oc-llega')) setTimeout(function () { raiz.classList.remove('oc-llega'); }, 2600);
 
   function enciende(ev) {
     if (encendida) return; encendida = true; pide(); despega();

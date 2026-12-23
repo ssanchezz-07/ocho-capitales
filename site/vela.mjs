@@ -35,4 +35,4 @@ ${portada ? `<canvas class="oc-vela-vuelo" aria-hidden="true"></canvas><canvas c
 
 // En el <head>: con «reducir movimiento» no se marca nada y se queda la escena final. Si vela.js no llega a arrancar en 8 s (red
 // muy lenta), también: mejor la escena quieta que una vela que no se enciende.
-export const cabezaVela = (src) => `<script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=document.documentElement;h.classList.add('oc-vela-js');setTimeout(function(){if(!window.ocVelaVivo)h.classList.remove('oc-vela-js')},8000)}catch(e){}})()</script><script src="${src}" defer></script>`;
+export const cabezaVela = (src) => `<script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=document.documentElement;h.classList.add('oc-vela-js');var t=+sessionStorage.getItem('oc-llega');sessionStorage.removeItem('oc-llega');if(t&&Date.now()-t<9000&&/proxima-semana-santa/.test(location.pathname))h.classList.add('oc-llega');setTimeout(function(){if(!window.ocVelaVivo)h.classList.remove('oc-vela-js')},8000)}catch(e){}})()</script><script src="${src}" defer></script>`;
