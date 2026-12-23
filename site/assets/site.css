@@ -2246,6 +2246,7 @@ html:has(.oc-calle.has-ficha) .oc-arriba { display: none; }
 .oc-calle-leyenda .is-luego::before { width: 24px; height: 9px; border: 0; background: #f4e9ff; clip-path: polygon(0 34%, 64% 34%, 64% 0, 100% 50%, 64% 100%, 64% 66%, 0 66%); }
 .oc-calle.has-ficha .oc-calle-leyenda :is(.is-ahora, .is-luego) { display: none; }
 .oc-calle.has-ficha .oc-calle-leyenda:not(:has(.is-estimado:not([hidden]))) { display: none; }
+@media (max-height: 500px) and (min-width: 600px) { .oc-calle-ctl { flex-direction: row; } } /* móvil apaisado: en fila, que en columna no caben */
 .oc-calle-leyenda [hidden] { display: none; }
 @media (max-width: 359px) { .oc-calle-leyenda { gap: 8px; padding: 6px 8px; font-size: .66rem; } .oc-calle-leyenda :is(.is-ahora, .is-luego)::before { width: 15px; margin-right: 4px; } }
 

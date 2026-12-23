@@ -9,7 +9,7 @@
 - **La luz** es la de la fecha de esa jornada, con el cambio de hora.
 - **Barrios sin edificios en OpenStreetMap** (Padre Pío, Bellavista, Torreblanca, Alcolea, El Higuerón, partes de Huelva): el suelo quedaba vacío. Ahí se pintan sus calles, que salen del callejero del plano.
 - **Velocidad** (móvil de 390 px simulado, CPU ×4): el plano sigue saliendo antes que la ciudad; arrastrar y pellizcar no crean tareas largas. Parada, no pinta.
-- **Nombres a la vista y «Hasta aquí a las HH:MM»** en los planos de recorridos y en la portada: con solo la foto no se sabía cuál era cada una, y «Próxima media hora» obligaba a echar la cuenta. La portada encuadra donde están ahora y su próxima media hora.
+- **Nombres a la vista** en los planos de recorridos y en la portada, y **«Hasta aquí a las HH:MM»** en la leyenda de «En la calle»: con solo la foto no se sabía cuál era cada una, y «Próxima media hora» obligaba a echar la cuenta. La portada encuadra donde están ahora y su próxima media hora.
 
 ## 2026-12-23 · «Quedamos aquí» y formato de los avisos
 - **`/quedamos/`** abre el enlace que comparte la app con un punto de encuentro: `#c=<capital>&p=<lat>,<lon>&t=AAAA-MM-DDTHH:MM&h=<slug>&n=<quién espera>`. `n` es el nombre de quien espera, como lo usa la app; el nombre de la calle lo pone la página con los datos de OpenStreetMap.

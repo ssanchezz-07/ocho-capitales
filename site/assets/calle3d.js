@@ -9,13 +9,13 @@
   function proyecta(k, x, y) { var a = x - k.x, b = y - k.y, X = a * k.cr - b * k.sr, Y = a * k.sr + b * k.cr, d = k.D - Y * k.si, w = Math.max(d, k.near); return [k.ox + X * k.f / w, k.oy + Y * k.ci * k.f / w, d]; }
   function suelo(k, sx, sy) { var u = (sx - k.ox) / k.f, w = (sy - k.oy) / k.f, Y = w * k.D / (k.ci + w * k.si), X = u * (k.D - Y * k.si); return [k.x + X * k.cr + Y * k.sr, k.y - X * k.sr + Y * k.cr]; }
   // de lejos se mira más desde arriba (se ve la ciudad entera); de cerca, más tumbado
-  function inclina(e) { return acota(40 + Math.log(e / 0.14) / Math.LN2 * 5.5, 36, 56); }
-  var MIN = 0.1, MAX = 3.2;
+  function inclina(e) { return acota(40 + Math.log(e / 0.14) / Math.LN2 * 5.5, 22, 56); }
+  var MIN = 0.015, MAX = 3.2; // píxeles por metro; con los dedos no se aleja más de lo que haga falta para verlas todas (tope)
 
   // o: { caja, antes, hilo, motor, datos, D, quieto, vb: encuadre del plano, hs, sol, t, lim, alLlegar, alMover, alFallar }
   window.OCCalle3D = function (o) {
     var W = o.caja.clientWidth, H = o.caja.clientHeight, vivo = true, visible = true, api = { va: false }, lona = document.createElement('canvas'), lona2 = document.createElement('canvas'), reloj = 0, pend = 0, van = 0;
-    var meta = { x: o.vb.x + o.vb.w / 2, y: o.vb.y + o.vb.h / 2, e: W / o.vb.w, inc: 1, rum: 0, py: 0.5 }, vista = meta, k = camara(vista, W, H), libre = false;
+    var meta = { x: o.vb.x + o.vb.w / 2, y: o.vb.y + o.vb.h / 2, e: W / o.vb.w, inc: 1, rum: 0, py: 0.5 }, vista = meta, k = camara(vista, W, H), libre = false, tope = 0.1;
     [lona, lona2].forEach(function (c, i) { c.className = 'oc-calle-3d' + (i ? ' es-trazos' : ''); c.setAttribute('aria-hidden', 'true'); o.caja.insertBefore(c, o.antes); });
     var hilo = new Worker(o.hilo), a = lona.transferControlToOffscreen(), b = lona2.transferControlToOffscreen();
     var di = function (m, t) { if (vivo) hilo.postMessage(m, t || []); };
@@ -28,7 +28,7 @@
       else if (d.m === 'lista') { clearInterval(reloj); api.va = true; o.alLlegar(); }
     };
     di({ m: 'abre', motor: o.motor, datos: o.datos, lienzo: a, lienzo2: b, W: W, H: H, dpr: window.devicePixelRatio || 1, quieto: o.quieto, nivel: window.OC_CIUDAD3D || '', origen: o.D.origen, punto: [meta.x, meta.y], v: meta, hs: o.hs, sol: o.sol, t: o.t, marcas: [], calles: (o.D.calles || []).concat(o.D.callesFuera || []) }, [a, b]);
-    reloj = setInterval(function () { if (!document.hidden && (van += 1) >= 25) fuera('tarda demasiado'); }, 1000);
+    reloj = setInterval(function () { if (!document.hidden && visible && (van += 1) >= 25) fuera('tarda demasiado'); }, 1000);
     function duerme() { di({ m: document.hidden || !visible ? 'para' : 'sigue' }); }
     document.addEventListener('visibilitychange', duerme);
     var io = window.IntersectionObserver ? new IntersectionObserver(function (l) { var v = l[l.length - 1].isIntersecting; if (v !== visible) { visible = v; duerme(); } }) : null; if (io) io.observe(o.caja);
@@ -48,8 +48,8 @@
       meta = limpia(copia({ x: meta.x + A[0] - B[0], y: meta.y + A[1] - B[1] })); manda(true);
     };
     // dos dedos: acercar y girar a la vez, con el suelo que hay entre ellos quieto
-    api.pellizca = function (f, giro, x0, y0, x1, y1) { var p = suelo(camara(meta, W, H), x0, y0), e = acota(meta.e * f, MIN, MAX); meta = clava(copia({ e: e, inc: libre ? inclina(e) : meta.inc, rum: meta.rum - giro }), p, x1, y1); manda(true); };
-    api.zoom = function (f, x, y) { if (x == null) { x = W / 2; y = H / 2; } var p = suelo(camara(meta, W, H), x, y), e = acota(meta.e * f, MIN, MAX); meta = clava(copia({ e: e, inc: inclina(e) }), p, x, y); manda(false); }
+    api.pellizca = function (f, giro, x0, y0, x1, y1) { var p = suelo(camara(meta, W, H), x0, y0), e = acota(meta.e * f, tope, MAX); meta = clava(copia({ e: e, inc: libre ? inclina(e) : meta.inc, rum: meta.rum - giro }), p, x1, y1); manda(true); };
+    api.zoom = function (f, x, y) { if (x == null) { x = W / 2; y = H / 2; } var p = suelo(camara(meta, W, H), x, y), e = acota(meta.e * f, tope, MAX); meta = clava(copia({ e: e, inc: inclina(e) }), p, x, y); manda(false); }
     api.gira = function (g, directo) { meta = copia({ rum: meta.rum + g }); manda(directo); };
     // encuadra unos puntos en el hueco que dejan los botones: la cámara se acerca y se corre hasta que caben justos
     api.encuadra = function (xs, ys, m, ms) {
@@ -64,7 +64,7 @@
         var s = Math.min(iw / Math.max(1, a[2] - a[0]), ih / Math.max(1, a[3] - a[1])), p = suelo(c, (a[0] + a[2]) / 2, (a[1] + a[3]) / 2), e = acota(v.e * Math.pow(s * 0.98, 0.8), MIN, MAX);
         v.x = p[0]; v.y = p[1]; v.e = e; clava(v, p, mx, my);
       }
-      v.inc = inclina(v.e); libre = true; meta = limpia(v); meta.rum = Math.round(vista.rum / 360) * 360; cancelAnimationFrame(pend); pend = 0; di(ms && !o.quieto ? { m: 'vuela', v: meta, ms: ms } : { m: 'mira', v: meta, ya: true });
+      v.inc = inclina(v.e); libre = true; meta = limpia(v); tope = Math.min(0.1, meta.e * 0.8); meta.rum = Math.round(vista.rum / 360) * 360; cancelAnimationFrame(pend); pend = 0; di(ms && !o.quieto ? { m: 'vuela', v: meta, ms: ms } : { m: 'mira', v: meta, ya: true });
     };
     // justo donde estaba el plano en el momento de cambiar
     api.empieza = function (b) { meta = { x: b.x + b.w / 2, y: b.y + b.h / 2, e: W / b.w, inc: 1, rum: 0, py: 0.5 }; vista = meta; k = camara(vista, W, H); di({ m: 'mira', v: meta, ya: true }); };

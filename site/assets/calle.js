@@ -265,9 +265,9 @@
   function margenes() {
     var hoja = sel && tamMapa()[0] < 600 && !ficha.hidden && ficha.querySelector('.oc-sheet-panel');
     if (hoja) { var fin = window.innerHeight - hoja.offsetHeight - 10 - (relojEl && !relojEl.hidden ? relojEl.offsetHeight : 0), tapa = altoCab() + mapa.clientHeight - fin; return { arriba: 44, abajo: Math.max(20, Math.min(tapa + 16, mapa.clientHeight - 170)), izq: 24, der: 68 }; }
-    var ancho = tamMapa()[0] < 600, abajo = ancho ? (sel ? Math.round(window.innerHeight * 0.42) : 84) : 96;
+    var ancho = tamMapa()[0] < 600, bajo = !ancho && mapa.clientHeight < 340, abajo = ancho ? (sel ? Math.round(window.innerHeight * 0.42) : 84) : bajo ? 30 : 96;
     if (relojEl && !relojEl.hidden) { var rm = mapa.getBoundingClientRect(), rr = relojEl.getBoundingClientRect(); if (rr.height && rr.top < rm.bottom && rr.top > rm.top + rm.height / 2) abajo = Math.max(abajo, Math.min(Math.round(rm.bottom - rr.top) + 44, Math.round(rm.height * 0.35))); } // solo si está abajo (con la ficha, en tableta, sube)
-    return { arriba: ancho ? 84 : 44, abajo: abajo, izq: ancho ? 30 : 40, der: !ancho && sel ? 400 : 68 };
+    return { arriba: ancho ? 84 : bajo ? 62 : 44, abajo: abajo, izq: ancho ? 30 : 40, der: !ancho && sel ? 400 : 68 };
   }
   function encuadrar(xs, ys, animar) {
     if (tres) { var g = margenes(); g.arriba += 44; g.der += 14; g.izq += 8; return tres.encuadra(xs, ys, g, animar && !calm ? 900 : 0); } // el medallón va por encima de su sitio
@@ -278,19 +278,19 @@
     var obj = { x: cx - w / 2, y: cy - h / 2, w: w, h: h };
     if (!animar || calm) { vb = obj; aplicarVista(true); return; }
     var de = { x: vb.x, y: vb.y, w: vb.w, h: vb.h }, t0 = performance.now();
-    (function paso(t) { var k = Math.max(0, Math.min(1, (t - t0) / 520)), e = 1 - Math.pow(1 - k, 3); for (var p in obj) vb[p] = de[p] + (obj[p] - de[p]) * e; aplicarVista(); if (k < 1) requestAnimationFrame(paso); })(t0);
+    (function paso(t) { if (tres) return; var k = Math.max(0, Math.min(1, (t - t0) / 520)), e = 1 - Math.pow(1 - k, 3); for (var p in obj) vb[p] = de[p] + (obj[p] - de[p]) * e; aplicarVista(); if (k < 1) requestAnimationFrame(paso); })(t0);
   }
 
   // ---------- gestos: arrastrar con inercia, rueda y pellizco anclados al dedo ----------
   var punteros = {}, vel = { x: 0, y: 0 }, ultimo = null, inercia = 0, inicio = null, movido = false, finArrastre = 0, toque = null, gira = false;
   function aMundo(cx, cy) { var r = rectSvg(); if (tres) return { x: cx - r.left, y: cy - r.top }; // en 3D, el punto de la pantalla
     return { x: vb.x + (cx - r.left) / r.width * vb.w, y: vb.y + (cy - r.top) / r.height * vb.h }; }
-  function zoomEn(px, py, f) { var w = Math.min(Math.max(vb.w * f, 150), anchoMax()), k = w / vb.w; vb.x = px - (px - vb.x) * k; vb.y = py - (py - vb.y) * k; vb.w = w; vb.h = vb.h * k; aplicarVista(); }
+  function zoomEn(px, py, f) { if (tres) return; var w = Math.min(Math.max(vb.w * f, 150), anchoMax()), k = w / vb.w; vb.x = px - (px - vb.x) * k; vb.y = py - (py - vb.y) * k; vb.w = w; vb.h = vb.h * k; aplicarVista(); }
   function zoomAnimado(px, py, f) {
     if (tres) return tres.zoom(1 / f, px, py);
     if (calm) return zoomEn(px, py, f);
     var de = vb.w, t0 = performance.now();
-    (function p(t) { var k = Math.max(0, Math.min(1, (t - t0) / 260)), e = 1 - Math.pow(1 - k, 3), w = de * (1 + (f - 1) * e); zoomEn(px, py, w / vb.w); if (k < 1) requestAnimationFrame(p); })(t0);
+    (function p(t) { if (tres) return; var k = Math.max(0, Math.min(1, (t - t0) / 260)), e = 1 - Math.pow(1 - k, 3), w = de * (1 + (f - 1) * e); zoomEn(px, py, w / vb.w); if (k < 1) requestAnimationFrame(p); })(t0);
   }
   // El plano no se captura al tocar: hasta que el dedo se mueve 6 px es un toque (y llega a la marca que haya debajo).
   svg.addEventListener('pointerdown', function (e) {
@@ -321,6 +321,9 @@
     svg.classList.remove('is-arrastrando');
     if (movido) finArrastre = performance.now();
     else if (e.type === 'pointerup' && !e.target.closest('.oc-c-marca')) {
+      // el nombre también es de la cofradía: se abre aunque el dedo caiga entre dos letras
+      var rn = rectSvg(), nx = e.clientX - rn.left, ny = e.clientY - rn.top, suya = posMarcas.filter(function (p) { var c = p[2].caja; return c && Math.abs((p[0] - vb.x) / Z + c[0] - nx) < c[2] + 3 && Math.abs((p[1] - vb.y) / Z + c[1] - ny) < c[3] + 6; })[0];
+      if (suya) { toque = null; return abrir(suya[2]); }
       // doble toque en el plano: acercar ahí (como en Mapas)
       var ahora = performance.now();
       if (toque && ahora - toque.t < 320 && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 30) { var c = aMundo(e.clientX, e.clientY); zoomAnimado(c.x, c.y, 0.5); toque = null; }
@@ -343,7 +346,7 @@
     if (calm) return zoomEn(c.x, c.y, w / vb.w);
     var nueva = !rueda; rueda = { w: w, x: c.x, y: c.y };
     if (nueva) requestAnimationFrame(function paso() {
-      if (!rueda) return; var f = Math.pow(rueda.w / vb.w, 0.35);
+      if (!rueda || tres) { rueda = null; return; } var f = Math.pow(rueda.w / vb.w, 0.35);
       if (Math.abs(f - 1) < 0.003) { zoomEn(rueda.x, rueda.y, rueda.w / vb.w); rueda = null; return; }
       zoomEn(rueda.x, rueda.y, f); requestAnimationFrame(paso);
     });
@@ -453,12 +456,12 @@
     capas.mundo.insertBefore(capas.nombres, sola ? capas.rutas : capas.cortejos); // en las extraordinarias, los nombres siguen debajo
     adornar(sola || (sel && sel.d === dia ? sel : null));
     var ley = $('[data-leyenda]'); if (ley) { ley.style.setProperty('--ley', sola ? sola.hc : ''); ley.classList.toggle('is-sola', !!sola); }
-    if (tres) { tres.mide(); tres.dia(hs3d(), luz3d(), T); fijos3d(sola || (sel && sel.d === dia ? sel : null)); }
+    if (tres) { pantalla3d(); tres.dia(hs3d(), luz3d(), T); fijos3d(sola || (sel && sel.d === dia ? sel : null)); }
     aMano = false; encuadrarDia(!!capas.yaEncuadrado); capas.yaEncuadrado = true; pedir3d();
   }
   // Encuadre: dónde están las que van por la calle y su próxima media hora, para verlo de cerca (con el recorrido entero de todas, el centro
   // era un montón de medallones). Sin ninguna en la calle, o con una extraordinaria sola, el recorrido entero.
-  var aMano = false, tEnc = 0; // en cuanto la persona mueve el plano, la vista es suya
+  var aMano = false, tEnc = 0, tSeg = 0; // en cuanto la persona mueve el plano, la vista es suya
   function encuadrarDia(animar) {
     var xs = [], ys = [], hs = delDia(), suma = function (p) { xs.push(p[0]); ys.push(p[1]); };
     if (!(hs.length === 1 && hs[0].x)) hs.forEach(function (h) {
@@ -472,7 +475,7 @@
   function seguir(reproduciendo) {
     if (aMano || sel) return;
     if (reproduciendo) {
-      if (performance.now() - tEnc < 2500) return; var m = margenes(), W = tamMapa()[0], H = tamMapa()[1];
+      var ahr = performance.now(); if (ahr - tEnc < 2500 || ahr - tSeg < 400) return; tSeg = ahr; var m = margenes(), W = tamMapa()[0], H = tamMapa()[1];
       if (!delDia().some(function (h) { var p = h.est0 === 'calle' && enTramo(h.t.paso || h.t.cruz, T); if (!p) return false; var u = tres && tres.pos(p.x, p.y), x = u ? u[0] : (p.x - vb.x) / Z, y = u ? u[1] : (p.y - vb.y) / Z; return x < m.izq || x > W - m.der || y < m.arriba || y > H - m.abajo; })) return;
     }
     encuadrarDia(true);
@@ -744,7 +747,8 @@
     var hoy = fechas[d] === hoyISO(), ah = ahoraMin();
     $('[data-ahora]').hidden = !hoy;
     T = hoy && ah >= L[0] - 180 ? Math.max(L[0], Math.min(L[1], ah < L[0] - 180 ? ah + 1440 : ah)) : L[0] + 60;
-    rango.value = T; medirTapas(); dibujarRutas(); actualizar(); opcionesInicio(); rParadas.textContent = '';
+    if (mia) pintarRuta(null); rParadas.textContent = ''; // la ruta era de la otra jornada
+    rango.value = T; medirTapas(); dibujarRutas(); actualizar(); opcionesInicio();
   }
   $$('[data-dia]').forEach(function (b) { b.addEventListener('click', function () { parar(); ponerDia(b.getAttribute('data-dia')); }); });
   rango.addEventListener('input', function () { parar(); T = +rango.value; actualizar(); });
@@ -775,7 +779,7 @@
   function alternar() { if (playing) parar(); else reproducir(); }
   // En el iPhone el «click» no siempre llega mientras la página cambia en cada fotograma: el botón responde al levantar el dedo
   // (pointerup) y el click que viene detrás se ignora; con teclado (Intro o Espacio) sigue valiendo el click.
-  var toqueBoton = null, ultimoToque = 0;
+  var toqueBoton = null, ultimoToque = -1e4;
   playB.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') toqueBoton = e.pointerId; });
   playB.addEventListener('pointerup', function (e) {
     if (toqueBoton !== e.pointerId) return; toqueBoton = null;
@@ -795,6 +799,8 @@
   function quiere() { try { return localStorage.getItem(llave) !== 'no'; } catch (e) { return true; } }
   function puede() { var c = navigator.connection; return !!(sec.getAttribute('data-hilo') && window.Worker && window.DecompressionStream && document.createElement('canvas').transferControlToOffscreen && !(c && c.saveData)); }
   if (b3 && puede()) { b3.hidden = false; b3.addEventListener('click', function () { try { localStorage.setItem(llave, tres ? 'no' : 'si'); } catch (e) { } if (tres) aPlano(); else { pedida = false; pedir3d(true); } }); }
+  // la que lleva dibujado su recorrido entero: la elegida o una extraordinaria sola en su jornada
+  function laSuya() { var dd = delDia(); return sel || (dd.length === 1 && dd[0].x ? dd[0] : null); }
   function pon3d(si) { if (b3) { b3.setAttribute('aria-pressed', si ? 'true' : 'false'); b3.classList.remove('is-carga'); } }
   function pedir3d(ya) {
     if (pedida || !puede() || !(ya || quiere())) return; pedida = true; if (ya && b3) b3.classList.add('is-carga');
@@ -813,39 +819,43 @@
   var prep = null;
   function arranca3d() {
     if (tres || prep || !D || !dia) return; var W = tamMapa()[0]; if (!W) { pedida = false; return; }
-    parar(); cancelAnimationFrame(inercia);
     try {
       prep = window.OCCalle3D({ caja: mapa, antes: capa, hilo: sec.getAttribute('data-hilo'), motor: sec.getAttribute('data-motor'), datos: sec.getAttribute('data-ciudad'), D: D, quieto: calm, vb: vb, hs: hs3d(), sol: luz3d(), t: T, lim: lim,
         alLlegar: llega3d, alFallar: function (p) { prep = null; sin3d(p); },
         alMover: function (sigue) { colocarMarcas(); capa.classList.toggle('en-viaje', sigue); if (!sigue) { clearTimeout(tNombres); tNombres = setTimeout(pintarNombres, 60); } } });
     } catch (e) { prep = null; sin3d(e.message); }
   }
+  // en 3D el SVG mide lo mismo que la pantalla (también al girar el móvil)
+  function pantalla3d() { var t = tamMapa(); vb = { x: 0, y: 0, w: t[0], h: t[1] }; Z = 1; vbC = null; claveRot = ''; var a = ampliada(vb); svg.setAttribute('viewBox', a.x + ' ' + a.y + ' ' + a.w + ' ' + a.h); tres.mide(); }
   function llega3d() {
     // mientras se bajaba, el plano ha podido cambiar de sitio, de hora o de jornada
-    tres = prep; prep = null; var plano = { x: vb.x, y: vb.y, w: vb.w, h: vb.h }, t = tamMapa();
-    vb = { x: 0, y: 0, w: t[0], h: t[1] }; Z = 1; vbC = null; clearTimeout(tVista); var a = ampliada(vb); svg.setAttribute('viewBox', a.x + ' ' + a.y + ' ' + a.w + ' ' + a.h); capa.style.transform = '';
-    tres.empieza(plano); tres.dia(hs3d(), luz3d(), T); mapa.classList.add('es-3d'); capas.cortejos.textContent = ''; cortejoDe = {}; capas.nombres.textContent = ''; claveRot = '';
-    var dd = delDia(); fijos3d(sel || (dd.length === 1 && dd[0].x ? dd[0] : null)); actualizar(); pon3d(true);
+    tres = prep; prep = null; var plano = { x: vb.x, y: vb.y, w: vb.w, h: vb.h };
+    clearTimeout(tVista); capa.style.transform = ''; pantalla3d(); tres.empieza(plano); tres.dia(hs3d(), luz3d(), T); mapa.classList.add('es-3d'); capas.cortejos.textContent = ''; cortejoDe = {}; capas.nombres.textContent = ''; claveRot = '';
+    fijos3d(laSuya()); actualizar(); pon3d(true);
     // primero se funde con el plano, que está igual debajo, y luego se inclina
     setTimeout(function () { if (tres && !aMano) { if (sel) { var p = sel.t.paso || sel.t.cruz; encuadrar(p.map(function (q) { return q[0]; }), p.map(function (q) { return q[1]; }), true); } else encuadrarDia(true); } else if (tres) tres.zoom(1); }, calm ? 0 : 520);
   }
   function aPlano() {
     var v = tres.vb(); tres.quita(); tres = null; pedida = true; mapa.classList.remove('es-3d'); capa.classList.remove('en-viaje'); pon3d(false);
     $$('.oc-c-marca, .oc-c-cruz').forEach(function (n) { n.style.display = ''; }); vb = v; claveRot = ''; fondoVb = null; aplicarVista(true); actualizar();
-    capas.yo.removeAttribute('transform'); var dd = delDia(); adornar(sel || (dd.length === 1 && dd[0].x ? dd[0] : null));
+    capas.yo.removeAttribute('transform'); capas.yo.style.display = ''; adornar(laSuya());
+    if (mia) { $$('.oc-c-parada').forEach(function (n, i) { var c = mia.paradas[i].c; n.style.display = ''; n.setAttribute('transform', 'translate(' + c.x.toFixed(0) + ' ' + c.y.toFixed(0) + ') scale(' + Z.toFixed(3) + ')'); }); colocarMarcas(); }
   }
   // el medallón de la que está en la calle va clavado en su sitio, por encima de las casas
   function sube(m, h) { var q = tres.pos(m.x, m.y), e = escMarca(), W = vb.w, H = vb.h; m.x = m.px = q[0]; m.y = m.py = q[1]; m.ok = q[2] && q[0] > -40 && q[0] < W + 40 && q[1] > -40 && q[1] < H + 80; if (m.viva || m.sel) m.py -= 44 * e; }
   // tramos de un recorrido por calles conocidas, entre dos sitios de la línea (lo que da enTramo)
-  function trozos(pts, de, a) {
+  // corta: dónde no se dibuja. El cortejo, como en el plano, solo salta las rectas largas sin calle conocida (y ahí, unos puntos: «huecos»)
+  function recta(a, b) { return !a[6] && !b[6] && Math.hypot(b[0] - a[0], b[1] - a[1]) > 150; }
+  function trozos(pts, de, a, corta, huecos) {
     var l = [de.x, de.y], sal = [l];
-    for (var k = de.i + 1; k <= a.i + 1; k++) { var fin = k === a.i + 1, p = fin ? [a.x, a.y] : pts[k]; if (OCRutas.sinCalle(pts[k - 1], pts[Math.min(k, pts.length - 1)])) sal.push(l = [p[0], p[1]]); else l.push(p[0], p[1]); }
+    for (var k = de.i + 1; k <= a.i + 1; k++) { var fin = k === a.i + 1, p = fin ? [a.x, a.y] : pts[k]; if (corta(pts[k - 1], pts[Math.min(k, pts.length - 1)])) { if (huecos) huecos.push(l.slice(-2).concat([p[0], p[1]])); sal.push(l = [p[0], p[1]]); } else l.push(p[0], p[1]); }
     return sal.filter(function (q) { return q.length > 2; });
   }
   function trazo3d(sale, h, pts, paso, cabeza, tc, ult) {
     var otra = sel && sel.s !== h.s, a = otra ? 0.25 : 1;
-    if (!sel) { var m = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult)); if (m && m.i >= cabeza.i && ult > tc) trozos(pts, cabeza, m).forEach(function (l, i, t) { sale.push({ p: l, c: h.hc, w: 3.4, f: 3.6, punta: i === t.length - 1 }); }); }
-    if (cabeza !== paso && cabeza.i >= paso.i) trozos(pts, paso, cabeza).forEach(function (l) { sale.push({ p: l, c: h.hc, w: 6, f: 3.4, a: a, lejos: 1 }); });
+    if (!sel) { var m = enTramo(pts, Math.min(Math.max(tc, pts[0][2]) + OCRutas.MEDIA, ult)); if (m && m.i >= cabeza.i && ult > tc) trozos(pts, cabeza, m, OCRutas.sinCalle).forEach(function (l, i, t) { sale.push({ p: l, c: h.hc, w: 3.4, f: 3.6, punta: i === t.length - 1 }); }); }
+    var hu = []; if (cabeza !== paso && cabeza.i >= paso.i) trozos(pts, paso, cabeza, recta, hu).forEach(function (l) { sale.push({ p: l, c: h.hc, w: 6, f: 3.4, a: a, lejos: 1 }); });
+    hu.forEach(function (l) { sale.push({ p: l, c: h.hc, w: 2.6, f: 2.6, d: [1, 8], a: a * 0.8 }); });
   }
   // lo que no cambia con la hora: el recorrido entero de la elegida (o el de una extraordinaria sola) y mi ruta de penitencia
   function fijos3d(h) {
@@ -990,7 +1000,8 @@
   }
   function pintarRuta(paradas) {
     rParadas.textContent = '';
-    var vieja = capas.mundo.querySelector('.oc-c-ruta-mia'); if (vieja) vieja.remove(); mia = null; claveRot = ''; if (tres) fijos3d(sel);
+    var vieja = capas.mundo.querySelector('.oc-c-ruta-mia'); if (vieja) vieja.remove(); mia = null; claveRot = ''; if (tres) fijos3d(laSuya());
+    if (!paradas) return;
     if (!paradas.length) { var li0 = document.createElement('li'); li0.className = 'oc-ruta-vacia'; li0.textContent = 'A esas horas no queda ninguna cofradía por ver. Prueba a empezar antes.'; rParadas.appendChild(li0); return; }
     var g = el('g', { 'class': 'oc-c-ruta-mia' }); capas.mundo.insertBefore(g, capas.marcas.nextSibling); // encima de los medallones: el número manda
     var mm = [];
@@ -1002,7 +1013,7 @@
       if (!ruta) return 'L' + p.c.x.toFixed(0) + ' ' + p.c.y.toFixed(0);
       return ruta.slice(1).map(function (q) { return 'L' + q[0].toFixed(0) + ' ' + q[1].toFixed(0); }).join('');
     }).join('') }));
-    mia = { p: mm, paradas: paradas }; claveRot = ''; if (tres) { fijos3d(sel); setTimeout(colocarMarcas, 0); }
+    mia = { p: mm, paradas: paradas }; claveRot = ''; if (tres) { fijos3d(laSuya()); setTimeout(colocarMarcas, 0); }
     var xs = [], ys = [];
     paradas.forEach(function (p, i) {
       xs.push(p.c.x); ys.push(p.c.y);
