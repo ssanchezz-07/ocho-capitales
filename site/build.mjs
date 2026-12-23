@@ -2285,14 +2285,14 @@ function pageQuedamos() {
 <div class="oc-qd-cita" data-qd-cita hidden>
   <div class="oc-qd-plano"><div class="oc-qd-mapa" data-qd-mapa></div><div class="oc-qd-zoom" role="group" aria-label="Plano"><button type="button" data-qd-zoom="0.6" aria-label="Acercar"><span aria-hidden="true">+</span></button><button type="button" data-qd-zoom="1.6" aria-label="Alejar"><span aria-hidden="true">−</span></button></div></div>
   <div>
-    <p class="oc-qd-cap" data-qd-c></p><h2 class="oc-qd-n" data-qd-n></h2>
+    <p class="oc-qd-cap" data-qd-c></p><h2 class="oc-qd-n" data-qd-n tabindex="-1"></h2>
     <p class="oc-qd-t" data-qd-t></p><p class="oc-qd-falta" data-qd-falta></p>
     <a class="oc-qd-h" data-qd-h hidden><img data-qd-hi alt="" width="48" height="48"><span data-qd-hn></span>${icon('arrow')}</a>
     <div class="oc-qd-acc"><a class="oc-btn" data-qd-google target="_blank" rel="noopener noreferrer">Cómo llegar · Google Maps</a><a class="oc-btn is-quiet" data-qd-apple target="_blank" rel="noopener noreferrer">Apple Maps</a><a class="oc-btn is-quiet" data-qd-plano> </a></div>
   </div>
 </div>
 <div class="oc-qd-vacio" data-qd-fallo hidden role="alert"><p>No se ha podido cargar el plano.</p><button class="oc-btn" type="button" data-qd-otra>Volver a intentarlo</button></div>
-<div class="oc-qd-vacio" data-qd-nada hidden><p data-qd-mal>A este enlace le falta el punto de encuentro o no es correcto. Pide que te lo envíen otra vez.</p><p data-qd-sin>Aquí se abre el punto de encuentro que alguien comparte contigo, con su sitio en el plano y la hora.</p><a class="oc-btn" href="${u('en-la-calle/')}">Ver los planos${icon('arrow')}</a></div>
+<div class="oc-qd-vacio" data-qd-nada hidden><p data-qd-mal>A este enlace le falta el punto de encuentro o no es correcto. Pide que te lo envíen otra vez.</p><p data-qd-fuera hidden>El punto de este enlace queda fuera del plano de su capital. Pide que te lo envíen otra vez.</p><p data-qd-sin>Aquí se abre el punto de encuentro que alguien comparte contigo, con su sitio en el plano y la hora.</p><a class="oc-btn" href="${u('en-la-calle/')}">Ver los planos${icon('arrow')}</a></div>
 <noscript><p class="oc-note">El punto de encuentro necesita JavaScript.</p></noscript></section>`;
   write('quedamos/index.html', layout({ title: 'Quedamos aquí', desc: 'Un punto de encuentro en el plano, con la hora y cómo llegar.', body, path: 'quedamos/', crumbs: [['Portada', u()], ['Quedamos aquí', '']], head: `<meta name="robots" content="noindex"><link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}"><link rel="stylesheet" href="${u('assets/quedamos.css')}?v=${HUELLA.quedamoscss}"><script src="${u('assets/plano.js')}?v=${HUELLA.plano}" defer></script><script src="${u('assets/quedamos.js')}?v=${HUELLA.quedamos}" defer></script>` }));
   const i = pages.indexOf('quedamos/'); if (i >= 0) pages.splice(i, 1);
@@ -3276,15 +3276,18 @@ async function paqueteApp() {
   const vistosA = new Set();
   for (const a of A.avisos) {
     const mal = (q) => { throw new Error(`site/data/app-v1.json: el aviso «${(a && a.id) || '?'}» ${q}`); };
-    if (!a || typeof a !== 'object' || !a.id) mal('no tiene id');
+    // Date.parse da por bueno el 30 de febrero: se comprueba que el día existe
+    const dia = (t) => { const d = new Date(`${t}T00:00:00Z`); return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === t; };
+    if (!a || typeof a !== 'object' || typeof a.id !== 'string' || !a.id) mal('no tiene id (un texto)');
+    for (const k of Object.keys(a)) if (!['id', 's', 'fecha', 'estado', 'min', 'texto', 'fuente', 'hora'].includes(k)) mal(`lleva un campo que no existe («${k}»)`);
     if (vistosA.has(a.id)) mal('repite el id de otro'); vistosA.add(a.id);
-    if (!HERM[a.s]) mal(`es de una hermandad que no existe («${a.s}»)`);
-    if (!/^\d{4}-\d\d-\d\d$/.test(a.fecha || '') || Number.isNaN(Date.parse(a.fecha))) mal('necesita fecha AAAA-MM-DD, la de la jornada');
+    if (!Object.hasOwn(HERM, a.s)) mal(`es de una hermandad que no existe («${a.s}»)`);
+    if (!/^\d{4}-\d\d-\d\d$/.test(a.fecha || '') || !dia(a.fecha)) mal('necesita fecha AAAA-MM-DD, la de la jornada');
     if (!['suspendida', 'retrasada', 'recogida', 'anulado'].includes(a.estado)) mal(`tiene un estado que no vale («${a.estado}»)`);
     if (a.estado === 'retrasada' ? !(Number.isInteger(a.min) && a.min > 0 && a.min < 600) : a.min !== undefined) mal('lleva «min» (minutos de retraso) solo, y siempre, si está retrasada');
-    if (!a.texto || [...a.texto].length > 140) mal('necesita un texto de 140 caracteres como mucho');
+    if (typeof a.texto !== 'string' || !a.texto.trim() || [...a.texto].length > 140) mal('necesita un texto de 140 caracteres como mucho');
     if (!/^https:\/\/\S+$/.test(a.fuente || '')) mal('necesita su fuente oficial (una dirección https)');
-    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?([+-]\d\d:\d\d|Z)$/.test(a.hora || '') || Number.isNaN(Date.parse(a.hora))) mal('necesita la hora de publicación de la fuente, con su zona');
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?([+-]\d\d:\d\d|Z)$/.test(a.hora || '') || !dia(a.hora.slice(0, 10)) || Number.isNaN(Date.parse(a.hora))) mal('necesita la hora de publicación de la fuente, con su zona');
   }
   if (A.aviso != null && (typeof A.aviso !== 'object' || !A.aviso.texto)) throw new Error('site/data/app-v1.json: «aviso» es null o { texto, url, desde }');
   escribe('avisos.json', { esquema: 1, avisos: A.avisos });

@@ -58,7 +58,7 @@
     // templos y casas hermandad, como edificios encima de las calles (sus nombres los rotula el plano)
     if (A.edificios) { base.appendChild(el('path', { 'class': 'oc-c-templo', d: poli(A.edificios.filter(function (e) { return e.c === 'templo'; }).map(function (e) { return e.p; })) })); base.appendChild(el('path', { 'class': 'oc-c-casa', d: poli(A.edificios.filter(function (e) { return e.c === 'casa'; }).map(function (e) { return e.p; })) })); }
     // nombres de calles e iglesias: se repintan al mover el plano (tamaño fijo en pantalla, sin solaparse)
-    // por qué calles pasa algo hoy (OCRutas, en site.js), fino y neutro; encima, el recorrido de la hermandad elegida
+    // el recorrido de la hermandad elegida (OCRutas, en site.js)
     capas.rutas = el('g', { 'class': 'oc-c-rutas' }); capas.mundo.appendChild(capas.rutas);
     capas.sentido = el('g', { 'class': 'oc-c-sentido', 'aria-hidden': 'true' }); capas.mundo.appendChild(capas.sentido);
     // los nombres, encima de los recorridos: son justo los de las calles por las que pasan

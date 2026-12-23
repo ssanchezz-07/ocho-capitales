@@ -1,6 +1,6 @@
 /* «Quedamos aquí» (assets/quedamos.js): el punto en el plano, la hora y cómo llegar */
 .oc-qd [hidden] { display: none !important; }
-.oc-qd-cita { display: grid; gap: 16px; }
+.oc-qd-cita { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .oc-qd-plano { position: relative; height: min(37svh, 400px); min-height: 220px; overflow: hidden; border-radius: 20px; background: #1f0f2f; isolation: isolate; }
 .oc-qd-mapa { position: absolute; inset: 0; --ink: #f4eff9; --bg: #14081d; --gold: #d9b560; }
 .oc-qd .oc-pl-osm { top: 10px; right: 10px; }
@@ -12,6 +12,7 @@
 .oc-qd-zoom button:focus-visible { outline: 3px solid #e2c47a; outline-offset: 2px; }
 .oc-qd-cap { margin: 0; color: var(--muted); font-weight: 600; }
 .oc-qd-n { margin: 2px 0 0; font: 400 clamp(2.1rem, 9vw, 3rem)/1.02 var(--display); overflow-wrap: anywhere; }
+.oc-qd-n:focus { outline: none; }
 .oc-qd-t { margin: 12px 0 0; font-size: 1.16rem; font-weight: 600; }
 .oc-qd-t::first-letter { text-transform: uppercase; }
 .oc-qd-falta { margin: 4px 0 0; color: var(--muted); }
@@ -20,6 +21,7 @@
 .oc-qd-h span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .oc-qd-h .oc-i { flex: none; width: 18px; height: 18px; }
 .oc-qd-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.oc-qd-acc .oc-btn { max-width: 100%; white-space: normal; text-align: center; }
 .oc-qd-vacio { max-width: 46ch; font-size: 1.1rem; }
 .oc-qd-vacio p { margin: 0 0 18px; }
 @media (min-width: 860px) {
