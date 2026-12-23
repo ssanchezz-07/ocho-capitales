@@ -301,7 +301,7 @@ const SERVIDO = (() => {
   for (const r of minificaJsComprobado(js)) { m.set(r.nombre, r.codigo); if (r.motivo) console.warn(`::warning::assets/${r.nombre} se sirve sin minificar: ${r.motivo}`); }
   return m;
 })();
-const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
 // Precarga de la página siguiente (Chrome y Edge; los demás lo ignoran): las pestañas de abajo se piden en cuanto se ven,
 // y cualquier otro enlace de la web al empezar a tocarlo. Solo se descarga el HTML (prefetch, sin ejecutar nada).
 const ESPECULA = `<script type="speculationrules">${JSON.stringify({ prefetch: [
@@ -783,7 +783,7 @@ ${menuSecciones()}
     <div class="oc-search-results" data-search-results aria-live="polite"><p class="oc-hint">Escribe al menos dos letras. Da igual con o sin tildes.</p></div>
   </div>
 </div>
-<script src="${u('assets/site.js')}?v=${HUELLA.js}" defer></script>
+<script src="${u('assets/site.js')}?v=${HUELLA.js}" data-pintor="${u('assets/plano-pintor.js')}?v=${HUELLA.pintor}" defer></script>
 </body>
 </html>`;
 }

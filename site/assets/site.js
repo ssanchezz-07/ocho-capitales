@@ -12,10 +12,106 @@
     set: function (k, v) { try { if (v == null || v === '') localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } },
     json: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   };
-  // ---------- luz de los planos (plano.js y calle.js pintan el fondo en un canvas) ----------
-  // En el CSS, --luz: «ancho r g b a pasos / …»: cada grupo son trazos cada vez más finos y casi transparentes que juntos hacen un
-  // resplandor (sin desenfoque, que en el iPhone cuesta). Con --luz-dentro: 1 se recorta a la figura: la claridad del agua en la orilla.
+  // ---------- fondo de los planos (plano.js y calle.js): lo pinta plano-pintor.js en un hilo aparte ----------
+  var URL_PINTOR = document.currentScript && document.currentScript.getAttribute('data-pintor'), hilo = null, sinHilo = false, tHilo = 0, responde = false, tareas = {}, nTarea = 0, nEscena = 0, vivas = [], pintorP = null;
+  function pintorAqui() { return pintorP || (pintorP = new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = URL_PINTOR; s.onload = function () { ok(window.OCPintor); }; s.onerror = ko; document.head.appendChild(s); })); }
+  function elHilo() {
+    if (hilo || sinHilo) return hilo;
+    try {
+      if (!window.Worker || !window.OffscreenCanvas || !OffscreenCanvas.prototype.transferToImageBitmap || !window.ImageBitmapRenderingContext) throw 0;
+      hilo = new Worker(URL_PINTOR);
+      hilo.onmessage = function (e) { responde = true; clearTimeout(tHilo); var f = tareas[e.data.n]; delete tareas[e.data.n]; if (e.data.error) return caeHilo(f); if (f) f(e.data.im); else if (e.data.im) e.data.im.close(); };
+      hilo.onerror = function () { caeHilo(); };
+    } catch (er) { sinHilo = true; hilo = null; }
+    return hilo;
+  }
+  // si el hilo falla (navegador antiguo, sin memoria…), se sigue pintando en la página
+  function caeHilo(f) { if (hilo) hilo.terminate(); hilo = null; sinHilo = true; var fs = f ? [f] : []; for (var k in tareas) fs.push(tareas[k]); tareas = {}; fs.forEach(function (g) { g(null); }); }
+  // Fondo de un plano. «padre»: donde van los lienzos (cajas de 1,5 × 1,5 la vista), delante de «antes»; «trazos»: [{ el, d, orilla, capa, fuera }];
+  // «limites»: hasta dónde llega el dibujo. Lo pintado se desliza y escala con la vista hasta que llega lo nuevo; donde aún no hay,
+  // se ve la ciudad entera pintada antes, a menos detalle: nunca asoma vacío ni se espera a nada.
+  function Fondo(o) {
+    var id = ++nEscena, W = 1, H = 1, C = null, frente = null, lejos = null, ocupado = false, cola = null, tLejos = 0, muerto = false;
+    var nuevo = function (c) { var n = document.createElement('canvas'); n.className = 'oc-pl-cv ' + c; n.setAttribute('aria-hidden', 'true'); n.style.visibility = 'hidden'; o.padre.insertBefore(n, o.antes); return { n: n, v: null, clave: '' }; };
+    function lienzos() { [lejos, frente].forEach(function (c) { if (c) c.n.remove(); }); lejos = nuevo('oc-pl-cv-lejos'); frente = nuevo('oc-pl-cv-frente'); }
+    lienzos();
+    var unicas = {}; o.trazos.forEach(function (t) { t.cl = t.el.getAttribute('class') + (t.fuera ? ' f' : ''); unicas[t.cl] = unicas[t.cl] || t.el; });
+    var escena = { mascara: o.mascara || null, arriba: !!o.arriba, trazos: o.trazos.map(function (t) { return { d: t.d, orilla: t.orilla || '', capa: t.capa, cl: t.cl, fuera: !!t.fuera }; }) };
+    // los colores y grosores, los del CSS (leídos de los trazados del SVG)
+    function estilos() {
+      var r = {}, num = function (v) { v = parseFloat(v); return isNaN(v) ? 1 : v; };
+      for (var cl in unicas) {
+        var cs = getComputedStyle(unicas[cl]); if (cs.display === 'none') continue; var op = num(cs.opacity), s = cs.stroke && cs.stroke !== 'none';
+        r[cl] = { fill: cs.fill && cs.fill !== 'none' ? cs.fill : '', fa: op * num(cs.fillOpacity), stroke: s ? cs.stroke : '', sa: op * num(cs.strokeOpacity), w: parseFloat(cs.strokeWidth) || 1, cap: cs.strokeLinecap || 'butt', join: cs.strokeLinejoin || 'miter',
+          guion: s && cs.strokeDasharray && cs.strokeDasharray !== 'none' ? cs.strokeDasharray.split(/[\s,]+/).map(parseFloat) : [], luz: (cs.getPropertyValue('--luz') || '').trim(), dentro: +cs.getPropertyValue('--luz-dentro') || 0 };
+      }
+      return r;
+    }
+    function encargar(c, v, vista, clave) {
+      ocupado = true; c.clave = clave;
+      var listo = function (im) {
+        if (muerto) { if (im && im.close) im.close(); return; }
+        if (!im) { lienzos(); return encargarAqui(c === lejos ? null : v, vista, clave); }
+        if (c.n.width !== vista.pw || c.n.height !== vista.ph) { c.n.width = vista.pw; c.n.height = vista.ph; }
+        c.n.getContext('bitmaprenderer').transferFromImageBitmap(im); puesto(c, v);
+      };
+      var h = elHilo(); if (!h) return encargarAqui(c === lejos ? null : v, vista, clave);
+      var m = { id: id, n: ++nTarea, vista: vista }; tareas[m.n] = listo;
+      if (vivas.indexOf(id) < 0) { m.escena = escena; vivas.push(id); if (vivas.length > 3) h.postMessage({ soltar: vivas.shift() }); }
+      h.postMessage(m); if (!responde) { clearTimeout(tHilo); tHilo = setTimeout(function () { if (!responde) caeHilo(); }, 7000); } // un hilo que no contesta ni falla
+    }
+    // sin hilo: en la página, sin la vista de lejos (sería otra parada)
+    function encargarAqui(v, vista, clave) {
+      if (!v) { ocupado = false; return siguiente(); }
+      ocupado = true; pintorAqui().then(function (P) { var c = frente; c.clave = clave; if (c.n.width !== vista.pw || c.n.height !== vista.ph) { c.n.width = vista.pw; c.n.height = vista.ph; } P.pintar(escena, vista, c.n.getContext('2d')); puesto(c, v); }).catch(function () { ocupado = false; });
+    }
+    function puesto(c, v) {
+      var primera = c === frente && c.n.style.visibility === 'hidden'; c.v = v; ocupado = false;
+      if (primera && !api.oculto) {
+        c.n.style.visibility = '';
+        if (!o.calm) { c.n.style.transition = 'none'; c.n.style.opacity = '0'; c.n.getBoundingClientRect(); c.n.style.transition = ''; c.n.style.opacity = ''; }
+        if (o.alLlegar) o.alLlegar();
+      }
+      colocar(); siguiente();
+    }
+    function siguiente() { if (cola && !ocupado) { var q = cola; cola = null; api.pedir(q); } else if (!ocupado && !sinHilo) { clearTimeout(tLejos); tLejos = setTimeout(pedirLejos, lejos.v ? 900 : 250); } }
+    function pedirLejos() {
+      if (ocupado || cola || api.oculto || !o.limites || !frente.v) return;
+      var L = o.limites(), w = Math.max(L[2] - L[0], (L[3] - L[1]) * W / H), h = w * H / W, g = 1400 / Math.max(W, H), pw = Math.round(W * g), ph = Math.round(H * g), k = pw / w, ax = (L[0] + L[2] - w) / 2, ay = (L[1] + L[3] - h) / 2, es = estilos(), clave = JSON.stringify([ax, ay, k, es]);
+      if (clave === lejos.clave) return;
+      encargar(lejos, { x: ax + w / 6, y: ay + h / 6, w: w / 1.5, h: h / 1.5 }, { pw: pw, ph: ph, ax: ax, ay: ay, k: k, px: 1 / k, estilos: es }, clave);
+    }
+    var pon = function (n, p, v) { if (n.style[p] !== v) n.style[p] = v; };
+    // cada lienzo, desde la vista con la que se pintó (c.v) hasta la que enseña la caja (C.a); C.v es lo que se ve de verdad
+    function colocar() {
+      if (!C) return;
+      [lejos, frente].forEach(function (c) { if (c.v) pon(c.n, 'transform', c.v.x === C.a.x && c.v.y === C.a.y && c.v.w === C.a.w ? 'none' : 'translate(' + ((c.v.x - c.v.w / 4 - C.a.x + C.a.w / 4) / C.a.w * W).toFixed(2) + 'px,' + ((c.v.y - c.v.h / 4 - C.a.y + C.a.h / 4) / C.a.w * W).toFixed(2) + 'px) scale(' + (c.v.w / C.a.w).toFixed(5) + ')'); });
+      var f = frente.v, l = lejos.v, v = C.v;
+      if (!l || api.oculto || !f) return pon(lejos.n, 'visibility', 'hidden');
+      var fx = f.x - f.w / 4, fy = f.y - f.h / 4, fw = f.w * 1.5, fh = f.h * 1.5;
+      if (fx <= v.x && fy <= v.y && fx + fw >= v.x + v.w && fy + fh >= v.y + v.h) return pon(lejos.n, 'visibility', 'hidden');
+      // el hueco de lo que ya está pintado con detalle
+      var e = W / l.w, a = ((fx - l.x + l.w / 4) * e).toFixed(1) + 'px', b = ((fy - l.y + l.h / 4) * e).toFixed(1) + 'px', c = ((fx + fw - l.x + l.w / 4) * e).toFixed(1) + 'px', d = ((fy + fh - l.y + l.h / 4) * e).toFixed(1) + 'px';
+      pon(lejos.n, 'clipPath', 'polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,' + a + ' ' + b + ',' + a + ' ' + d + ',' + c + ' ' + d + ',' + c + ' ' + b + ',' + a + ' ' + b + ')'); pon(lejos.n, 'visibility', '');
+    }
+    var api = {
+      oculto: false,
+      // a: la vista de la caja; v: la que se ve ahora
+      colocar: function (a, v, w, h) { C = { a: a, v: v }; W = w; H = h; colocar(); },
+      pedir: function (v) {
+        if (ocupado) { cola = v; return; }
+        var dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(W * 1.5 * dpr), ph = Math.round(H * 1.5 * dpr), k = pw / (v.w * 1.5), es = estilos(), clave = JSON.stringify([v.x, v.y, v.w, pw, ph, es]);
+        if (W < 2 || H < 2) return; if (clave === frente.clave && frente.v) return siguiente();
+        encargar(frente, v, { pw: pw, ph: ph, ax: v.x - v.w / 4, ay: v.y - v.h / 4, k: k, px: dpr / k, estilos: es }, clave);
+      },
+      // hasta que llegue otra imagen, nada (el vuelo de la portada enseña el SVG)
+      ocultar: function (si) { api.oculto = si; if (si) cola = null; frente.v = null; frente.clave = ''; frente.n.style.visibility = 'hidden'; colocar(); },
+      soltar: function () { muerto = true; clearTimeout(tLejos); lejos.n.remove(); frente.n.remove(); var i = vivas.indexOf(id); if (i >= 0) { vivas.splice(i, 1); if (hilo) hilo.postMessage({ soltar: id }); } }
+    };
+    return api;
+  }
   window.OCPlanoLuz = {
+    Fondo: Fondo,
     // la orilla del mar: su contorno sin los lados rectos del recuadro donde acaba el dibujo
     orilla: function (mar) {
       var a = [Infinity, Infinity, -Infinity, -Infinity], d = '';
@@ -26,15 +122,6 @@
         for (var i = 0; i < n; i += 2) { var x = l[i], y = l[i + 1], u = l[(i + 2) % n], v = l[(i + 3) % n]; if (borde(x, y) & borde(u, v)) { sigue = false; continue; } d += (sigue ? '' : 'M' + x + ' ' + y) + 'L' + u + ' ' + v; sigue = true; }
       }); });
       return d;
-    },
-    pintar: function (x, t, cs, px) {
-      if (!cs.luz) { var v = (cs.getPropertyValue('--luz') || '').trim(); cs.luz = []; if (v) v.split('/').forEach(function (c) { var q = c.trim().split(/\s+/).map(Number), n = q[5] || 1; for (var i = n; i > 0; i--) cs.luz.push([q[0] * Math.pow(i / n, 1.4), q[1], q[2], q[3], q[4] / n]); }); cs.dentro = +cs.getPropertyValue('--luz-dentro') || 0; }
-      if (!cs.luz.length) return;
-      if (t.orilla && !t.o) t.o = new Path2D(t.orilla);
-      x.save(); if (cs.dentro) x.clip(t.p, 'evenodd');
-      x.setLineDash([]); x.lineCap = 'butt'; x.lineJoin = cs.dentro ? 'round' : 'bevel'; // sin puntas redondas: son miles de calles y no se nota x.globalAlpha = 1;
-      cs.luz.forEach(function (c) { x.lineWidth = c[0] * px; x.strokeStyle = 'rgba(' + c[1] + ',' + c[2] + ',' + c[3] + ',' + c[4] + ')'; x.stroke(t.o || t.p); });
-      x.restore();
     },
     // el sitio del nombre de un agua: el que ya tenía, si aún cabe; si no, el primero de su lista que entra en la caja (en píxeles) sin pisar
     // nada de «ocupado» [x, y, medio ancho, medio alto]
@@ -50,9 +137,7 @@
       if (q.va && cabe(q.va)) return q.va;
       q.va = null; for (var i = 0; i < q.l.length && !q.va; i++) if (cabe(q.l[i])) q.va = q.l[i];
       return q.va;
-    },
-    // las calles engordan al acercarse y adelgazan al alejarse (a 10 m por píxel, el grosor del CSS)
-    grosor: function (clase, px) { return /calles|princ/.test(clase) ? Math.max(0.6, Math.min(1.6, Math.pow(10 / px, 0.3))) : 1; }
+    }
   };
   // ---------- búsqueda por palabras (filtros de los listados) ----------
   // «¡El Día del Señor!» → «el dia del senor»: sin tildes, mayúsculas ni signos

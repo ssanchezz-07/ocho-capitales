@@ -52,18 +52,6 @@
     var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, q = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
     return '#' + q.map(function (v) { return ('0' + Math.round((v + m) * 255).toString(16)).slice(-2); }).join('');
   }
-  // recuadro de un trazado (solo M, m, L, l, como los genera build.mjs), para no pintar en el canvas lo que cae fuera de la vista
-  function cajaDe(d) {
-    var t = d.match(/[MmLl]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], c = 'M', x = 0, y = 0, b = [Infinity, Infinity, -Infinity, -Infinity];
-    for (var i = 0; i < t.length; i++) {
-      if (/[MmLl]/.test(t[i])) { c = t[i]; continue; }
-      var a = +t[i], o = +t[++i]; if (c === 'M' || c === 'L') { x = a; y = o; } else { x += a; y += o; }
-      if (c === 'M') c = 'L'; else if (c === 'm') c = 'l';
-      if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y;
-    }
-    return b;
-  }
-  var mascara = null; // lienzo auxiliar del desvanecido de las calles: uno para todos los planos
   function Plano(host, D, o) {
     o = o || {};
     // Dos capas con la misma vista: abajo lo fijo (calles y recorridos) y arriba lo que se mueve (cortejos y medallones).
@@ -110,20 +98,17 @@
     // templos y casas hermandad, como edificios encima de las calles (sus nombres los rotula el plano)
     if (A.edificios) { mundo.appendChild(el('path', { 'class': 'oc-c-templo', d: poli(A.edificios.filter(function (e) { return e.c === 'templo'; }).map(function (e) { return e.p; })) })); mundo.appendChild(el('path', { 'class': 'oc-c-casa', d: poli(A.edificios.filter(function (e) { return e.c === 'casa'; }).map(function (e) { return e.p; })) })); }
     // ---- Fondo en <canvas>: calles, agua, parques, arterias y edificios ----
-    // Safari (iPhone) vuelve a pintar un SVG entero cada vez que cambia su escala (para que se vea nítido): con miles de calles,
-    // pellizcar daba tirones aunque la capa se moviera con transform. Un canvas es una imagen: se escala sin repintarse. Se pinta
-    // al fijar la vista, con los colores del CSS (leídos de los mismos elementos SVG, que siguen ahí para el vuelo de la portada:
-    // durante el vuelo se ve el SVG, como antes; fuera de él, el canvas).
+    // Safari (iPhone) vuelve a pintar un SVG entero cada vez que cambia su escala: con miles de calles, pellizcar daba tirones aunque la
+    // capa se moviera con transform. Un canvas es una imagen: se escala sin repintarse. Lo pinta otro hilo (OCPlanoLuz.Fondo en site.js y
+    // plano-pintor.js), con los colores del CSS leídos de estos mismos elementos SVG, que siguen ahí para el vuelo de la portada.
     var fondoSvg = el('g', { 'class': 'oc-pl-fondo-svg' }); while (mundo.firstChild) fondoSvg.appendChild(mundo.firstChild); mundo.appendChild(fondoSvg);
-    // 3: la luz (resplandor de las avenidas y claridad del agua junto a la orilla), entre el agua y las calles
-    var cvs = [0, 1, 2, 3].map(function (i) { var n = document.createElement('canvas'); n.className = 'oc-pl-cv' + (i === 1 ? ' oc-pl-cv-calles' : i === 3 ? ' oc-pl-cv-luz' : ''); n.setAttribute('aria-hidden', 'true'); mueve.insertBefore(n, base); return n; });
-    if (cvs[1].parentNode) mueve.insertBefore(cvs[3], cvs[1]);
-    var LUZ = window.OCPlanoLuz, trazos = [[], [], []], conPath2D = typeof Path2D === 'function';
-    if (conPath2D) {
-      Array.prototype.forEach.call(fondoSvg.querySelectorAll('path'), function (p) {
-        var c = p.getAttribute('class') || '', i = c === 'oc-pl-calles' ? 1 : /oc-pl-princ|oc-c-templo|oc-c-casa/.test(c) ? 2 : 0;
-        trazos[i].push({ orilla: c === 'oc-c-mar' && LUZ ? LUZ.orilla(A.mar) : '', el: p, p: null, b: null, fuera: !!(gFuera && p.parentNode === gFuera) }); // el trazado y su recuadro, al pintar por primera vez (crear el plano retrasaba el vuelo)
+    var conPath2D = typeof Path2D === 'function' && !!window.OCPlanoLuz, fondoCv = null;
+    function crearFondo() {
+      var ts = Array.prototype.map.call(fondoSvg.querySelectorAll('path'), function (p) {
+        var c = p.getAttribute('class') || '';
+        return { el: p, d: p.getAttribute('d') || '', orilla: c === 'oc-c-mar' ? OCPlanoLuz.orilla(A.mar) : '', capa: c === 'oc-pl-calles' ? 1 : /oc-pl-princ|oc-c-templo|oc-c-casa/.test(c) ? 2 : 0, fuera: !!(gFuera && p.parentNode === gFuera) };
       });
+      fondoCv = OCPlanoLuz.Fondo({ padre: mueve, antes: base, trazos: ts, mascara: D.limCentro ? { L: L, fx: fx, fy: fy, circulos: circulos } : null, limites: function () { return F; }, calm: calm, alLlegar: llegaCanvas });
     }
     var gR = el('g', {}, mundo), capa = el('g', {}, svg), gE = el('g', { 'class': 'oc-pl-etq', 'aria-hidden': 'true' }, capa), gC = el('g', {}, capa), gM = el('g', {}, capa), estados = {};
     var lim = [Infinity, Infinity, -Infinity, -Infinity];
@@ -166,71 +151,18 @@
       if (enCanvas) pintarCanvas();
     }
     // modo canvas (normal) o modo SVG (durante el vuelo de la portada, que necesita ver la ciudad entera al alejarse)
-    var enCanvas = false, colorPrinc = '', tNoche = 0;
+    var enCanvas = false, tNoche = 0, tLlega = 0, alPrincipio = true;
     function modoCanvas(si) {
-      si = !!si && conPath2D; if (si === enCanvas) return;
-      enCanvas = si; mueve.classList.toggle('is-cv', si);
-      if (si) { pintarCanvas(); if (!calm) { [cvs[1], cvs[3]].forEach(function (n) { n.style.transition = 'none'; n.style.opacity = '0'; n.getBoundingClientRect(); n.style.transition = ''; n.style.opacity = ''; }); } }
+      si = !!si && conPath2D; if (!si) alPrincipio = false; if (si === enCanvas) return;
+      enCanvas = si; clearTimeout(tLlega);
+      if (!si) { mueve.classList.remove('is-cv', 'is-espera'); if (fondoCv) fondoCv.ocultar(true); return; }
+      if (!fondoCv) crearFondo(); fondoCv.ocultar(false);
+      // tras un vuelo sigue a la vista el SVG (sin las calles menores) hasta que el canvas aparece encima; al abrir el plano, ni se pinta
+      mueve.classList.add(alPrincipio ? 'is-cv' : 'is-espera'); pintarCanvas();
     }
-    // la primera vez, la luz se pinta aparte, un momento después, y aparece poco a poco: así el plano no tarda más en salir
-    var luzYa = false;
-    function primeraLuz() {
-      if (luzYa || !enCanvas) return; luzYa = true; cvs[3].style.transition = 'none'; cvs[3].style.opacity = '0'; pintarCanvas(false, true); cvs[3].getBoundingClientRect(); cvs[3].style.transition = ''; cvs[3].style.opacity = '';
-    }
-    function pintarCanvas(soloArriba, soloLuz) {
-      var dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(W() * 1.5 * dpr), ph = Math.round(H() * 1.5 * dpr);
-      var ax = vb.x - vb.w / 4, ay = vb.y - vb.h / 4, k = pw / (vb.w * 1.5), px = dpr / k; // k: píxeles del canvas por metro; px: un píxel de pantalla, en metros
-      if (soloArriba && (cvs[2].width !== pw || cvs[2].height !== ph)) soloArriba = false;
-      var ctxs = cvs.map(function (c, i) {
-        if ((soloArriba && i !== 2) || (soloLuz && i !== 3) || (i === 3 && !luzYa)) return null;
-        var e = i === 3 ? 0.5 : 1, cw = Math.round(pw * e), ch = Math.round(ph * e), q = k * e; // la luz es difusa: a media resolución se ve igual y cuesta la cuarta parte
-        if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
-        var x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cw, ch); x.setTransform(q, 0, 0, q, -ax * q, -ay * q); return x;
-      });
-      var estilos = {}; // uno por clase: hay cientos de celdas de calles con la misma
-      var bx0 = ax - 12 * px, by0 = ay - 12 * px, bx1 = ax + vb.w * 1.5 + 12 * px, by1 = ay + vb.h * 1.5 + 12 * px;
-      var pintar = function (x, t) {
-        if (!t.p) { var d = t.el.getAttribute('d') || ''; t.p = new Path2D(d); t.b = cajaDe(d); }
-        if (t.b[0] > bx1 || t.b[2] < bx0 || t.b[1] > by1 || t.b[3] < by0) return false;
-        var cl = t.el.getAttribute('class') + (t.fuera ? ' f' : ''), cs = estilos[cl] || (estilos[cl] = getComputedStyle(t.el)); if (cs.display === 'none') return false;
-        var op = parseFloat(cs.opacity); if (isNaN(op)) op = 1;
-        if (LUZ && ctxs[3]) LUZ.pintar(ctxs[3], t, cs, px);
-        if (!x) return false;
-        if (cs.fill && cs.fill !== 'none') { x.globalAlpha = op * parseFloat(cs.fillOpacity || 1); x.fillStyle = cs.fill; x.fill(t.p, 'evenodd'); }
-        if (cs.stroke && cs.stroke !== 'none') {
-          var da = cs.strokeDasharray && cs.strokeDasharray !== 'none' ? cs.strokeDasharray.split(/[\s,]+/).map(function (v) { return parseFloat(v) * px; }) : [];
-          x.globalAlpha = op * parseFloat(cs.strokeOpacity || 1); x.strokeStyle = cs.stroke; x.lineWidth = parseFloat(cs.strokeWidth) * px * (LUZ ? LUZ.grosor(cl, px) : 1); x.setLineDash(da);
-          x.lineCap = cs.strokeLinecap || 'butt'; x.lineJoin = cs.strokeLinejoin || 'miter'; x.stroke(t.p);
-        }
-        x.globalAlpha = 1; return true;
-      };
-      if (soloLuz) { trazos[0].concat(trazos[2]).forEach(function (t) { pintar(null, t); }); return; }
-      if (!soloArriba) pintarAbajo();
-      if (LUZ && !luzYa) setTimeout(primeraLuz, 80);
-      trazos[2].forEach(function (t) { pintar(ctxs[2], t); });
-      var pr = trazos[2][0]; colorPrinc = pr ? getComputedStyle(pr.el).stroke : '';
-      function pintarAbajo() {
-      trazos[0].forEach(function (t) { pintar(ctxs[0], t); });
-      // calles del centro con su desvanecido (las dos máscaras: degradado y círculos de cada eje, multiplicadas) y luego las de fuera
-      var x1 = ctxs[1], hay = false;
-      trazos[1].forEach(function (t) { if (!t.fuera && pintar(x1, t)) hay = true; });
-      if (hay && D.limCentro) {
-        if (!mascara) mascara = document.createElement('canvas');
-        if (mascara.width !== pw || mascara.height !== ph) { mascara.width = pw; mascara.height = ph; }
-        var m = mascara.getContext('2d');
-        [['x', L[0], 0, L[2], 0, fx], ['y', 0, L[1], 0, L[3], fy]].forEach(function (g) {
-          m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, pw, ph); m.setTransform(k, 0, 0, k, -ax * k, -ay * k);
-          m.save(); m.beginPath(); m.rect(L[0], L[1], L[2] - L[0], L[3] - L[1]); m.clip();
-          var lg = m.createLinearGradient(g[1], g[2], g[3], g[4]); [[0, 0], [g[5], 1], [1 - g[5], 1], [1, 0]].forEach(function (st) { lg.addColorStop(st[0], 'rgba(255,255,255,' + st[1] + ')'); });
-          m.fillStyle = lg; m.fillRect(L[0], L[1], L[2] - L[0], L[3] - L[1]);
-          circulos.forEach(function (q) { var r = m.createRadialGradient(q[0], q[1], 0, q[0], q[1], 700); [[0, 1], [0.55, 1], [1, 0]].forEach(function (st) { r.addColorStop(st[0], 'rgba(255,255,255,' + st[1] + ')'); }); m.fillStyle = r; m.beginPath(); m.arc(q[0], q[1], 700, 0, 2 * Math.PI); m.fill(); });
-          m.restore();
-          x1.save(); x1.setTransform(1, 0, 0, 1, 0, 0); x1.globalCompositeOperation = 'destination-in'; x1.drawImage(mascara, 0, 0); x1.restore();
-        });
-      }
-      trazos[1].forEach(function (t) { if (t.fuera) pintar(x1, t); });
-      }
-    }
+    function llegaCanvas() { clearTimeout(tLlega); tLlega = setTimeout(function () { if (enCanvas) { mueve.classList.remove('is-espera'); mueve.classList.add('is-cv'); } }, calm ? 0 : 620); }
+    function encajarCanvas() { if (enCanvas) fondoCv.colocar(vbC, { x: vb.x, y: vb.y, w: vb.w, h: vb.h }, W(), H()); }
+    function pintarCanvas() { encajarCanvas(); fondoCv.pedir({ x: vb.x, y: vb.y, w: vb.w, h: vb.h }); }
     // en caliente: la capa ya pintada se desplaza y escala hasta la vista de ahora; si no la cubre o se ha escalado mucho, se pinta ya.
     // Lo que va encima (medallones, sedes, rótulos) se escala con ella hasta que se pinta al parar (140 ms).
     function mover() {
@@ -242,7 +174,7 @@
       if (k < 0.5 || k > 2.5 || x0 > 0 || y0 > 0 || x1 < w || y1 < h) return aplicar();
       Z = vb.w / w; if (lejanas) pista();
       mueve.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
-      reescalar();
+      encajarCanvas(); reescalar();
       clearTimeout(tVista); tVista = setTimeout(aplicar, 140);
     }
     // Tamaño de los símbolos de sede: en la portada, más pequeños al alejar (hasta un 60 %), para que la ciudad entera no quede tapada.
@@ -481,7 +413,7 @@
     }
     api.ponerHora = function (t) {
       T = t; gC.textContent = '';
-      if (enCanvas && trazos[2][0] && !tNoche) tNoche = requestAnimationFrame(function () { tNoche = 0; if (enCanvas && !mueve.style.transform && getComputedStyle(trazos[2][0].el).stroke !== colorPrinc) pintarCanvas(true); }); // en pleno gesto no: al soltar se pinta todo
+      if (enCanvas && !tNoche) tNoche = requestAnimationFrame(function () { tNoche = 0; if (enCanvas && !mueve.style.transform) pintarCanvas(); }); // en pleno gesto no: al soltar se pinta todo
       hs.forEach(function (h) {
         var pts = ruta(h), paso = enTramo(pts, T), cruz = h.t.cruz ? enTramo(h.t.cruz, T) : null, est = estado(h, T);
         if (marcas[h.s]) marcas[h.s].setAttribute('data-estado', est);

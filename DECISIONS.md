@@ -3,8 +3,10 @@
 ## 2026-12-23 · Planos: la ciudad de noche, con el agua profunda y con nombre (web)
 
 - **Qué se ve ahora:** mar y ríos en azul noche con una claridad fina junto a la costa; avenidas en dorado cálido con halo; templos encendidos; calles menores más suaves y más finas al alejar; nombres del mar y de los ríos en cursiva. Vale para el plano de sedes y para el de los recorridos.
-- **Dónde está:** `OCPlanoLuz` en `site/assets/site.js` (lo usan `plano.js` y `calle.js`). Los colores y halos se declaran en CSS con `--luz`, no en el código.
-- **Halo en un lienzo aparte, a media resolución,** y la primera vez se pinta después del plano: así el plano no tarda más en salir que antes.
+- **Dónde está:** lo usan `plano.js` y `calle.js`. Los colores y halos se declaran en CSS con `--luz`, no en el código.
+- **El fondo se pinta en otro hilo** (`site/assets/plano-pintor.js`, un Worker con OffscreenCanvas; `OCPlanoLuz.Fondo` en `site.js` lo encarga y coloca). Pablo: «sin olvidar la velocidad y eficiencia, sin cuelgues ni ralentizaciones». Antes, al parar de ampliar o arrastrar, la página se detenía mientras se pintaban miles de calles (0,6-0,9 s en un móvil lento simulado, también en la web ya publicada); ahora, menos de 0,16 s. Mientras llega lo nuevo se ve la ciudad entera pintada antes con menos detalle.
+- **Sin Worker, OffscreenCanvas o si el hilo falla o no contesta en 7 s,** se pinta en la página con el mismo archivo.
+- **Portada:** las colgaduras y la vela compilan sus efectos sin esperar, y las colgaduras suben una textura por fotograma.
 - **Nombres del agua:** `tools/itinerarios/nombres-agua.py` los escribe en `areas.nombres`. Solo salen si caben dentro del agua y no pisan otra etiqueta. Jaén no tiene.
 - **Encuadre de 13 fotos pequeñas de titulares:** `site/data/encuadres-titulares.json`; solo afecta a la ficha, no al resto de usos de la foto.
 - **Descartado:** un halo de mar más saturado (se veía a bandas y artificial).

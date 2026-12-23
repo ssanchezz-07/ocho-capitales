@@ -57,8 +57,14 @@
     var gl = lienzo.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }), S = { listo: false, falla: !gl, n: 0 }, N = 0, vaos = [], P = null, texs = {}, datos = null, paso = 0;
     if (!gl) return S;
     function prog(a, b, at) {
-      var p = gl.createProgram(); [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) S.error = gl.getShaderInfoLog(s); gl.attachShader(p, s); });
-      at.forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { S.falla = true; S.error = S.error || gl.getProgramInfoLog(p); } p.u = {}; return p;
+      var p = gl.createProgram(); [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s); });
+      at.forEach(function (n, i) { gl.bindAttribLocation(p, i, n); }); gl.linkProgram(p); p.u = {}; return p;
+    }
+    // los programas se compilan a la vez y sin esperar (preguntar cómo ha ido para la página): se pregunta cuando ya están, y de uno en uno
+    var par = gl.getExtension('KHR_parallel_shader_compile'), vistos = 0, vueltas = 0;
+    function compilados() {
+      if (par && ++vueltas < 240 && !P.every(function (p) { return gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR); })) return false;
+      var p = P[vistos]; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { S.falla = true; S.error = gl.getProgramInfoLog(p); } return ++vistos === P.length;
     }
     var U = function (p, n) { return n in p.u ? p.u[n] : p.u[n] = gl.getUniformLocation(p, n); };
     lienzo.addEventListener('webglcontextlost', function () { S.falla = true; });
@@ -71,6 +77,7 @@
     S.prepara = function (v) {
       if (S.listo || S.falla) return false; var L = [ims.cirio, ims.llama, ims.fin];
       if (paso < 1) { P = [prog(SUELO_V, SUELO_F, ['p']), prog(CHARCO_V, CHARCO_F, ['e', 'p', 'l']), prog(VELA_V, VELA_F, ['e', 'p', 'l']), prog(LUZ_V, LUZ_F, ['e', 'p', 'l'])]; paso = 1; return true; }
+      if (vistos < P.length) { compilados(); return !S.falla; }
       if (paso < 4) { var im = L[paso - 1]; if (im.complete && !im.naturalWidth) { S.falla = true; return false; } if (im.complete) { texs[paso] = textura(im, true); paso++; } return true; }
       if (!datos) return true;
       // de la más lejana a la más cercana, para cada rumbo desde el que mira la cámara mientras gira (uno por tarea)
