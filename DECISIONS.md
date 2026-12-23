@@ -1,5 +1,12 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · Servitas (Cádiz): la Virgen de la foto era la primitiva, no la titular
+
+- **Qué pasaba:** la orden tiene dos Dolorosas. La foto publicada, tomada de la web del Consejo, era la primitiva de Montes de Oca (1729): rostro muy blanco y ceño fruncido, en la hornacina de la calle Sagasta desde 1939. La que va bajo palio es la titular, anónima del XVIII.
+- **Cómo se sabe:** servitascadiz.es, página «Las imágenes», rotula a la titular en la foto con el obispo tras la coronación de 2011. En esa misma página salen las dos juntas.
+- **Ahora:** foto de la titular de la web de la orden, sin fotógrafo citado ni firma, entera y con crédito a la orden.
+- **Descartado:** «SERVITAS DE CÁDIZ.jpg» de Commons sí es la titular, pero la sube PEPE GADEIRAS y lleva la firma «© Pepe Reyes». Puede ser la misma persona; sin confirmarlo no se usa. El motivo de `fotos-retiradas.json` queda corregido.
+
 ## 2026-12-23 · Los recorridos, por donde van de verdad (Pablo: «revisa el apartado de mapas y recorridos a fondo»)
 
 - **Qué fallaba:** en más de 600 sitios el dibujo se salía hasta un punto mal situado y volvía sobre sus pasos. En Sevilla, las cofradías rodeaban la Catedral por la plaza del Triunfo en vez de cruzarla. En Huelva y Jaén, algunos trozos iban en recta por encima de las casas.

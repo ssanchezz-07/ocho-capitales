@@ -1,6 +1,7 @@
 {
  "nota": "Fotos revisadas contra su ficha de Wikimedia Commons (descripción y categorías; Málaga con Playwright el 2026-10-25, el resto con la API de Commons el 2026-10-27, más revisión a ojo de las dudosas). retiradas: el archivo no vale para nadie (otra ciudad, otra hermandad, banda o nazarenos). retiradas_en «slug|rol»: no vale para esa hermandad o ese papel. no_portada: foto de cortejo que no encabeza la ficha si hay foto de un titular. titular_corregido «slug|rol»: nombre correcto del titular de la foto. Lo aplica site/build.mjs.",
  "retiradas": {
+  "FB_IMG_1551382794536-766x1024-1.jpg": "Servitas (Cádiz), web del Consejo: es la primitiva de Montes de Oca (1729), la de la hornacina de la calle Sagasta, no la titular que va bajo palio. Estuvo publicada como titular hasta diciembre de 2026.",
   "Malaga_ig_Sn_Juan_Bautista_f11.2_-Cristo_de_los_Azotes_y_Columna_capilla.jpg": "Gitanos (Málaga), díptico: es Jesús de Azotes y Columna de las Fusionadas (categoría «Jesús de Azotes y Columna, Málaga»), no la Columna de Gitanos. Caso visto por Pablo.",
   "Nuestra_Señora_de_los_Dolores._José_María_Ponsoda_Bravo.jpg": "Huerto (Málaga), díptico: la ficha dice «Nuestra Señora de los Dolores de Sierra de Yeguas (Málaga)», no la Concepción Dolorosa del Huerto. Caso visto por Pablo.",
   "Penas_-_Trono_del_Cristo_2.jpg": "Salesianos (Málaga), díptico: categoría «Cofradía de las Penas (Málaga)», 2016 Holy Tuesday; es el trono del Cristo de las Penas (Martes Santo), no el Santo Cristo de las Penas de Salesianos.",
@@ -74,7 +75,7 @@
  "retiradas_en": {
   "servitas-cadiz|ficha": {
    "archivo": "SERVITAS_DE_CÁDIZ.jpg",
-   "motivo": "La hornacina exterior de San Lorenzo con la imagen antigua de los Servitas; no consta que sea la titular que procesiona."
+   "motivo": "Es la titular (23-dic-2026, comparada con la web de la orden), aunque Commons la rotula como la primitiva de la hornacina. No se usa por la autoría dudosa: la sube PEPE GADEIRAS y lleva la firma «© Pepe Reyes». Si se aclara que son la misma persona, vale entera, con la firma."
   },
   "la-sanidad-cadiz|sede": {
    "archivo": "Iglesia_de_Santa_Cruz.jpg",
