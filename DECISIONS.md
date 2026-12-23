@@ -1,5 +1,15 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-23 · «Enciende la vela»: un mar de velas (Pablo: «debería ser algo que funcione para todo», «y debe ser impresionante»)
+
+- **Qué fallaba:** la escena pasaba por un palio de Granada. Para quien es de otra ciudad, esa imagen no venía a cuento.
+- **La idea:** la vela que enciendes es una entre miles, y vistas desde la órbita todas esas velas son las luces de Andalucía. Sin fotos, sin nombres y sin ninguna ciudad por delante de otra.
+- **Cómo:** unas 11.000 velas, cada una donde hay una luz en la vista final (`tools/generar-velas-mar.py`), con la misma cera y la misma llama que la grande. Alrededor de la que se enciende hay más de las que tocarían, para que de cerca parezca una candelería.
+- **La ola de luz (Pablo: «transición se puede hacer más impresionante»):** al principio solo arde la tuya. Prende a las vecinas, y la luz avanza en un frente irregular, con una llamarada al pasar, hasta cubrirlo todo. La cámara ya no se aleja en línea recta: gira unos 60° mientras sube. Dura lo mismo.
+- **El relevo:** cada vela se encoge hasta quedarse en su luz real, así que no hay un momento en que se cambie una imagen por otra.
+- **Peso:** la escena baja de unos 2,6 MB a unos 260 KB en el móvil. Se retiran la foto, los 15 mapas del vuelo y las casas de Granada (siguen en el commit 70fce22).
+- **Descartado:** volver a una escena por capital.
+
 ## 2026-12-22 · «Enciende la vela», igual para todas las capitales (Pablo: «vamos a dejarlo como el principio»)
 
 - Se probó una escena por capital y, con «Todas», las ocho seguidas. **Descartado.** Vuelve la de una sola foto (Granada) y un vuelo hasta la órbita, elijas la capital que elijas.

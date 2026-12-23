@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ocho Capitales · Andalucía de noche vista desde la órbita (final de «Enciende la vela»). Escribe orbita-m/-pc.webp. Móvil (m) y ordenador
-(pc) tienen cámaras distintas; el vuelo que llega hasta aquí (tools/generar-vuelo.py, assets/vela-vuelo.js) termina en esas mismas cámaras.
+(pc) tienen cámaras distintas; el mar de velas que llega hasta aquí (tools/generar-velas-mar.py, assets/vela-mar.js) termina en esas mismas cámaras.
 Las luces son farolas puestas a lo largo de las calles reales (OpenStreetMap, teselas de OpenFreeMap) y cada una brilla lo que ahí brilla la
 imagen de la NASA («Black Marble» 2016, Suomi NPP VIIRS, por GIBS). Fuera del recuadro CAJA, la luz es la de la NASA tal cual.
 Uso: python3 tools/generar-orbita.py <carpeta de trabajo> <carpeta de salida> [m pc]
