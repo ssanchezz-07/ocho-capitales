@@ -942,3 +942,5 @@ html:has(.oc-fuentes-pag) { scroll-behavior: auto; } /* el salto al apartado, di
 /* sin JavaScript no se filtra: fuera los controles que no harían nada */
 @media (scripting: none) { :is(.nx-filtros, .oc-filters, .cx-filtros, [data-dir-more]) { display: none; } }
 .oc-fav-aviso { flex-basis: 100%; font-size: .9rem; font-weight: 600; }
+/* «Cómo llegar» se ve igual, pero se puede tocar en 44 px */
+@media (pointer: coarse) { .oc-maplink { position: relative; } .oc-maplink::after { content: ''; position: absolute; inset: -6px 0; } }
