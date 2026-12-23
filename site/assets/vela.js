@@ -1,7 +1,7 @@
 // Ocho Capitales · «Enciende la vela» (portada fuera de temporada) y la escena de «Próxima Semana Santa». Ver site/vela.mjs.
 //
 // Portada: vela apagada y a oscuras → al tocarla prende la llama y la cera se ilumina por dentro → la cámara retrocede y la vela es una
-// entre miles, hasta el horizonte → sube, y desde la órbita todas esas velas son las luces de Andalucía (assets/vela-mar.js) → entran los
+// entre miles, apagadas → su llama las prende, de una en otra → sube girando, y desde la órbita todas esas velas son las luces de Andalucía (assets/vela-mar.js) → entran los
 // textos. No hay ningún cambio de imagen: es una sola cámara. Aquí se pintan la vela grande y su llama hasta que las releva la del mar de
 // velas, en el mismo sitio. Los lienzos solo existen mientras hay movimiento; al acabar queda la vista final, en el mismo sitio exacto.
 (function () {
@@ -20,7 +20,8 @@
   var vertical = matchMedia('(max-aspect-ratio: 3/4)').matches;
   // Tiempos en ms desde que se enciende. viaje: curva de [ms, valor, velocidad por segundo] que pasa por cada punto sin pararse (Hermite):
   // de la vela (0) a la órbita (1); cada tramo igual aleja la cámara las mismas veces
-  var T = { prende: 900, luz: 1500, sale: 1500, viaje: [[1500, 0, 0], [4700, .26, .108], [9700, .745, .086], [13900, 1, 0]], abre: 3000, texto: 13000 }, FIN = 14400;
+  // ola: hasta dónde ha llegado la luz, de vela en vela (logaritmo de los km)
+  var T = { prende: 900, luz: 1500, sale: 1500, viaje: [[1500, 0, 0], [4700, .26, .108], [9700, .745, .086], [13900, 1, 0]], ola: [[2300, 1, .9], [3600, 2.2, .8], [5600, 3.35, .45], [8000, 4.1, .27], [10000, 4.68, .4], [11400, 5.5, .75], [12600, 6.5, .9], [13500, 7.5, 1.1]], abre: 3000, texto: 13000 }, FIN = 14400;
 
   var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, ss = function (a, b, x) { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   function curva(Q, t) {
@@ -97,9 +98,9 @@
     var p = curva(T.viaje, tv), ancho = V.ancho, x = V.x, y = V.y;
     velo.style.opacity = ss(T.texto - 900, FIN - 200, tv).toFixed(3);
     if (mar && mar.listo && tv > T.sale - 100) {
-      var fin = mar.fin(CUAL), z0 = 1.5 * mar.foco(CUAL, F) / V.ancho, l = z0 * Math.pow(fin.lejos / z0, p), S = mar.sitio(CUAL, F), m = ss(.12, 1, p);
-      var alza = fin.alza * l / (l + 130) * (fin.lejos + 130) / fin.lejos + (.03 + .17 * ss(4, 22, l) ) * Math.exp(-Math.pow(l / 110, 1.6)), k = p >= 1 ? 1 : Math.pow(cl((l - 40) / (fin.lejos - 40)), 1.12);
-      x = V.x + (S.x - V.x) * m; y = V.y + (S.y - V.y) * m; ancho = mar.pinta(CUAL, { lejos: l, cerca: z0, alza: alza, x: x, y: y, k: k, gira: ss(.3, 1, p) }, F, dprA, tv / 1000).ancho;
+      var fin = mar.fin(CUAL), z0 = 1.5 * mar.foco(CUAL, F) / V.ancho, l = z0 * Math.pow(fin.lejos / z0, p), S = mar.sitio(CUAL, F), m = ss(.38, 1, p);
+      var alza = fin.alza * l / (l + 130) * (fin.lejos + 130) / fin.lejos + (.03 + .17 * ss(4, 22, l)) * Math.exp(-Math.pow(l / 110, 1.6)), k = p >= 1 ? 1 : Math.pow(cl((l - 40) / (fin.lejos - 40)), 1.12);
+      x = V.x + (S.x - V.x) * m; y = V.y + (S.y - V.y) * m; ancho = mar.pinta(CUAL, { lejos: l, cerca: z0, alza: alza, x: x, y: y, k: k, luz: tv < 1900 ? 0 : Math.exp(curva(T.ola, tv)), gira: ss(.3, 1, p) }, F, dprA, tv / 1000).ancho;
       if (!limpio) sec.classList.add('is-vuelo');
     }
     var va = ss(V.ancho * .42, V.ancho * .8, ancho), aB = ss(T.sale, T.abre, tv);
