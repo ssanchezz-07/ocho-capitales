@@ -558,7 +558,11 @@
           var fin = enTramo(pts, tc) || paso; cabeza = fin;
           // por los tramos sin calle conocida (recta de más de 150 m entre puntos oficiales) el cortejo no se dibuja: unos puntos unen el medallón con lo que se ve
           for (var k = i0 + 1; k <= fin.i; k++) { var pa = pts[k - 1], pb = pts[k], salto = !pa[6] && !pb[6] && Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) > 150; if (salto) hueco += 'M' + (k === i0 + 1 ? paso.x + ' ' + paso.y : pa[0] + ' ' + pa[1]) + 'L' + pb[0] + ' ' + pb[1]; d += (salto ? 'M' : 'L') + pb[0] + ' ' + pb[1]; }
-          if (fin.i >= i0 && fin.estado === 'calle') d += 'L' + fin.x + ' ' + fin.y;
+          if (fin.i >= i0 && fin.estado === 'calle') {
+            var enRecta = pts[fin.i + 1] && recta(pts[fin.i], pts[fin.i + 1]); // la cabeza va por una recta sin calle conocida: puntos, no línea
+            if (enRecta) hueco += 'M' + (fin.i > i0 ? pts[fin.i][0] + ' ' + pts[fin.i][1] : paso.x + ' ' + paso.y) + 'L' + fin.x + ' ' + fin.y;
+            d += (enRecta ? 'M' : 'L') + fin.x + ' ' + fin.y;
+          }
           // la cruz de guía solo se une si está junto a donde acaba el cortejo (si no, sería una recta inventada a través de la ciudad)
           if (Math.hypot(fin.x - cruz.x, fin.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
         }
