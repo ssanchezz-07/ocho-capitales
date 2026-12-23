@@ -41,6 +41,13 @@
 - **Refuerzo:** más palabras de deporte y de asuntos municipales en `site/filtro-noticias.mjs`, y fuera Priego de Córdoba y San Roque, que son pueblos. De las 600 publicadas salen 43.
 - **Red de seguridad:** `tools/probar-filtro-noticias.mjs` prueba el filtro con titulares reales, los que se colaron y los que no deben perderse.
 
+## 2026-12-23 · Buscadores con IA, títulos y remates de «En la calle»
+- **Buscadores con IA, abiertos.** Pablo eligió «Abrir solo la búsqueda». Salen de la lista cerrada de robots.txt OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot y MistralAI-User. Los que recogen contenido para entrenar (GPTBot, ClaudeBot, Google-Extended, CCBot…) siguen cerrados, igual que la reserva de minería de datos y la cabecera noai. El aviso legal lo dice.
+- **Títulos con lo que busca la gente** (pestaña y Google; el título visible no cambia): «Semana Santa de X: hermandades y horarios», «Recorridos y templos de la Semana Santa de X» y «Hermandades de Semana Santa de las ocho capitales andaluzas». Lleva «templos» porque fuera de temporada la página enseña los templos.
+- **Sitemap sin `lastmod`:** no hay de dónde sacar la fecha real del cambio de cada página, y poner la de la compilación sería falso.
+- **La calidad del 3D se decide antes de enseñarlo.** Se empieza por la baja y se sube si sobra. Empezando por la media, un móvil sencillo tenía que bajar en mitad de un gesto, y ese cambio obliga a recompilar los sombreados. Si baja, ya no vuelve a subir.
+- **Ningún nombre tapa la punta de un recorrido:** es lo que dice hacia dónde va.
+
 ## 2026-12-23 · «En la calle» en 3D, a la par con la app
 - **Por qué:** Pablo preguntó si la ciudad en 3D salía también en los demás apartados con mapa y pidió: «Deben ir a la par y bien optimizados». Van en 3D «En la calle» y «Tu ruta de penitencia» (misma página). Las sedes y el mapa de Andalucía siguen planos, igual que en la app.
 - **Cómo llega:** primero sale el plano de siempre. Cuando la página está libre, `assets/calle3d.js` baja la ciudad y la funde encima con el mismo encuadre y la misma escala; después se inclina. Si tarda más de 25 s, falla, no hay WebGL2 o hay ahorro de datos, se queda el plano y el botón «3D» se esconde. El botón cambia de vista y se recuerda.

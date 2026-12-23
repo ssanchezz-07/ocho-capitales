@@ -483,18 +483,19 @@
   // posición de las marcas (se llama al cambiar la hora y al mover o ampliar el plano)
   // De lejos los medallones se encogen (hasta 44 px con su halo, que es lo que toca el dedo) para no tapar los recorridos
   var tRot = 0, tLey = 0, claveRot = '', claveCam = '', camino = [];
+  function enPantalla(px) { return camino.map(function (c) { var q = tres ? tres.pos(c[0], c[1]) : px(c[0], c[1]); return [q[0], q[1], c[2]]; }); }
   function rotularMarcas(ms, esc) {
     if (!tapas.length) return; var tm = tamMapa(), ct = Math.floor(T / 4) + dia; // no en cada fotograma: cada cuatro minutos de reloj o si cambia la vista
     var k = [ct, sel ? sel.s : '', Z.toFixed(3), Math.round(vb.x / Z / 24), Math.round(vb.y / Z / 24), ms.length, tres ? ms.map(function (m) { return Math.round(m.px / 20) + ',' + Math.round(m.py / 20); }).join() : ''].join('|'); if (k === claveRot) return;
     var ah = performance.now(); if ((playing || tres && tres.sigue) && ah - tRot < 500) return; tRot = ah; claveRot = k; // al reproducir, dos veces por segundo
     if (claveCam !== ct) {
       claveCam = ct; camino = [];
-      ms.forEach(function (m) { if (m.viva) for (var p = m.h.t.paso || m.h.t.cruz, a = 0, f = ventaja(m.h, T) + OCRutas.MEDIA; a <= f; a += 5) { var q = enTramo(p, T + a); camino.push([q.x, q.y]); } });
+      ms.forEach(function (m) { if (m.viva) for (var p = m.h.t.paso || m.h.t.cruz, a = 0, f = ventaja(m.h, T) + OCRutas.MEDIA; a <= f; a += 3) { var q = enTramo(p, T + a); camino.push([q.x, q.y]); if (a + 3 > f) { var de = enTramo(p, T + f - OCRutas.MEDIA), fin = enTramo(p, T + f), pu = de && fin && fin.i >= de.i && OCRutas.proximo(p, de, fin); if (pu) camino.push([pu.x, pu.y, 1]); } } });
     }
     var px = function (x, y) { return [(x - vb.x) / Z, (y - vb.y) / Z]; };
     var l = ms.filter(function (m) { return !sel || m.sel; }).map(function (m) { var p = px(m.px, m.py); return { t: m.h.nom, x: p[0], y: p[1], ver: m.viva || m.sel, palo: !!tres, m: m }; });
     ms.forEach(function (m) { m.h.caja = null; if (sel && !m.sel && m.h.nom.oc.pos !== -1) { m.h.nom.oc.pos = -1; m.h.nom.style.display = 'none'; } });
-    OCRutas.rotular(l, esc, tm[0], tm[1], camino.map(function (c) { return tres ? tres.pos(c[0], c[1]) : px(c[0], c[1]); }), tapas.concat(cajasParada()));
+    OCRutas.rotular(l, esc, tm[0], tm[1], enPantalla(px), tapas.concat(cajasParada()));
     l.forEach(function (q) { q.m.h.caja = q.caja; });
   }
   function escMarca() { if (tres) return tamMapa()[0] < 600 ? 0.84 : 0.95; return Math.max(0.74, Math.min(tamMapa()[0] < 600 ? 0.84 : 1, 1 - (Z - 2.5) * 0.05)); }
@@ -853,7 +854,7 @@
   function trozos(pts, de, a, corta, huecos) {
     var l = [de.x, de.y], sal = [l];
     for (var k = de.i + 1; k <= a.i + 1; k++) { var fin = k === a.i + 1, p = fin ? [a.x, a.y] : pts[k]; if (corta(pts[k - 1], pts[Math.min(k, pts.length - 1)])) { if (huecos) huecos.push(l.slice(-2).concat([p[0], p[1]])); sal.push(l = [p[0], p[1]]); } else l.push(p[0], p[1]); }
-    return sal.filter(function (q) { return q.length > 2; });
+    return sal.filter(function (q) { for (var i = 2; i < q.length; i += 2) if (Math.abs(q[i] - q[0]) + Math.abs(q[i + 1] - q[1]) > 0.5) return true; return false; }); // un tramo sin largo daría una flecha suelta
   }
   function trazo3d(sale, h, pts, paso, cabeza, tc, ult) {
     var otra = sel && sel.s !== h.s, a = otra ? 0.25 : 1;
@@ -882,8 +883,9 @@
   function nombres3d(g) {
     g.textContent = ''; if (tres.sigue) return; var W = vb.w, H = vb.h, e = tres.escala(), cajas = tapas.concat(cajasParada()), puestos = {}, n = 0, tope = Math.round(W * H / 42000) + 2, fr = document.createDocumentFragment();
     posMarcas.forEach(function (p) { var c = p[2].caja; cajas.push([p[0], p[1] + 14, 26, 42]); if (c) cajas.push([p[0] + c[0], p[1] + c[1], c[2], c[3]]); });
+    if (!sel) enPantalla().forEach(function (q) { var r = q[2] ? 11 : 5; cajas.push([q[0], q[1], r, r]); }); // ni las calles ni el río tapan por dónde van
     var pon = function (x, y, t, clase, f) {
-      var q = tres.pos(x, y), w = t.length * f + 6; if (!q[2] || q[0] < w + 4 || q[0] > W - w - 4 || q[1] < 34 || q[1] > H - 14 || cajas.some(function (c) { return Math.abs(c[0] - q[0]) < c[2] + w && Math.abs(c[1] - q[1]) < c[3] + 9; })) return false;
+      var q = tres.pos(x, y), w = t.length * f + 6; if (!q[2] || q[0] < w + 4 || q[0] > W - w - 4 || q[1] < 34 || q[1] > H - 46 || cajas.some(function (c) { return Math.abs(c[0] - q[0]) < c[2] + w && Math.abs(c[1] - q[1]) < c[3] + 9; })) return false;
       cajas.push([q[0], q[1], w + 12, 16]); var s = el('text', { 'class': clase, x: q[0].toFixed(1), y: (q[1] + 4).toFixed(1) }); s.textContent = t; fr.appendChild(s); return true;
     };
     ((D.areas || {}).nombres || []).forEach(function (a) { (a[1] || []).some(function (q) { return pon(q[0], q[1], a[0], 'oc-pl-agua-n', 4.2); }); });

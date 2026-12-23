@@ -305,7 +305,7 @@
    "nota": "Página legal (blindaje, 13-nov-2026). Condiciones de uso que fija el titular de la propia web."
   },
   {
-   "texto": "El titular se reserva expresamente la minería de textos y datos y el uso del contenido para entrenar o alimentar sistemas de inteligencia artificial (art. 67 del Real Decreto-ley 24/2021). Esta reserva también figura de forma legible por máquinas en robots.txt y en las cabeceras de la web.",
+   "texto": "El titular se reserva expresamente la minería de textos y datos y el uso del contenido para entrenar sistemas de inteligencia artificial (art. 67 del Real Decreto-ley 24/2021). Los buscadores, también los que responden con inteligencia artificial, sí pueden consultar la web para contestar a quien les pregunta. Esta reserva también figura de forma legible por máquinas en robots.txt y en las cabeceras de la web.",
    "tipo": "afirmacion",
    "fuentes": [
     "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17910"
