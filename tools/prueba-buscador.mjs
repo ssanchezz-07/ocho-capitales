@@ -53,7 +53,7 @@ export async function pruebaBuscador(p, base) {
     while (Date.now() - t < 20000) {
       await p.waitForTimeout(250);
       const x = (await p.locator('[data-dir-count]').first().textContent().catch(() => '')) || '';
-      if (/^\d+ resultados?$/.test(x) && x === antes) return +x.split(' ')[0];
+      if (/^\d{1,3}(\.?\d{3})* resultados?$/.test(x) && x === antes) return +x.split(' ')[0].replace(/\./g, ''); // «6.291 resultados»: con su punto de millar
       antes = x;
     }
     return null;

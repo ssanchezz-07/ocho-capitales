@@ -70,7 +70,7 @@ try {
       let listo = false;
       while (!listo && Date.now() - t < LIM.filtro) {
         const x = await p.locator('[data-dir-count]').first().textContent().catch(() => '');
-        listo = /^\d+ resultados?$/.test(x || '') && x !== total;
+        listo = /^\d{1,3}(\.?\d{3})* resultados?$/.test(x || '') && x !== total;
         if (!listo) await p.waitForTimeout(200);
       }
       if (!listo) e.push(`filtrar Marchas por capital no termina en ${LIM.filtro} ms`);
