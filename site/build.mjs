@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { detectarEventos, tituloDeActo, trozoDeFrase, sigueValiendo, tituloGuardado } from './eventos.mjs';
 import { clasificar, TEMAS } from './filtro-noticias.mjs';
 import { escribeSw as swDespliegue, escribeCabeceras, comprobarLimites } from './despliegue.mjs';
-import { escenaVela, cabezaVela } from './vela.mjs';
+import { escenaVela, cabezaVela, CALLES_VELA } from './vela.mjs';
 import { minificaCss, minificaJsComprobado } from './minificar.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -301,9 +301,11 @@ const SERVIDO = (() => {
   for (const r of minificaJsComprobado(js)) { m.set(r.nombre, r.codigo); if (r.motivo) console.warn(`::warning::assets/${r.nombre} se sirve sin minificar: ${r.motivo}`); }
   return m;
 })();
-const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['calle3d', 'calle3d.js'], ['ciudad3d', 'ciudad3d.js'], ['ciudad3dmotor', 'ciudad3d-motor.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['calle3d', 'calle3d.js'], ['ciudad3d', 'ciudad3d.js'], ['ciudad3dmotor', 'ciudad3d-motor.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'], ['vuelo', 'vuelo.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
 // las ciudades en 3D y los nombres de sus calles (tools/ciudad3d-web.mjs): una sola huella para todas
 const HUELLA_CIUDADES = (() => { const d = path.join(DIR, 'assets', 'ciudad3d'), h = createHash('sha256'); for (const f of fs.readdirSync(d).sort()) h.update(f).update(fs.readFileSync(path.join(d, f))); return h.digest('hex').slice(0, 10); })();
+// la calle de cada capital a la que vuela la portada (tools/calle-zoom/) y su foto: otra huella para todas
+const HUELLA_CALLES = (() => { const h = createHash('sha256'); for (const c of CALLES_VELA) for (const f of [`vuelo/${c}.bin`, `img/calle-${c}-m.webp`, `img/calle-${c}-m-900.webp`, `img/calle-${c}-pc.webp`]) h.update(f).update(fs.readFileSync(path.join(DIR, 'assets', f))); return h.digest('hex').slice(0, 10); })();
 // Precarga de la página siguiente (Chrome y Edge; los demás lo ignoran): las pestañas de abajo se piden en cuanto se ven,
 // y cualquier otro enlace de la web al empezar a tocarlo. Solo se descarga el HTML (prefetch, sin ejecutar nada).
 const ESPECULA = `<script type="speculationrules">${JSON.stringify({ prefetch: [
@@ -1112,7 +1114,7 @@ ${TEMPORADA.fuera ? seccionVela(true) : ''}
 // Los textos de siempre (año, cuenta atrás y botón) están en el HTML desde el principio; en la portada aparecen al final.
 function seccionVela(enPortada) {
   const boton = enPortada ? `<a class="oc-btn oc-vela-btn" href="${u('proxima-semana-santa/')}">Fechas y qué traerá cada capital${icon('arrow')}</a>` : `<a class="oc-btn oc-vela-btn is-abajo" href="#prox-jornadas">Las jornadas y cada capital${icon('arrow')}</a>`;
-  return escenaVela({ modo: enPortada ? 'portada' : 'proxima', anio: TEMPORADA.anio, lead: leadHoy(), boton, img: (f) => `${u('assets/img/' + f)}?v=${huellaImg(f)}`, mar: `${u('assets/vela-mar.js')}?v=${HUELLA.mar}` });
+  return escenaVela({ modo: enPortada ? 'portada' : 'proxima', anio: TEMPORADA.anio, lead: leadHoy(), boton, img: (f) => `${u('assets/img/' + f)}?v=${huellaImg(f)}`, mar: `${u('assets/vela-mar.js')}?v=${HUELLA.mar}`, vuelo: `${u('assets/vuelo.js')}?v=${HUELLA.vuelo}`, calle: Object.fromEntries([['datos', 'vuelo/*.bin'], ['m', 'img/calle-*-m.webp'], ['ms', 'img/calle-*-m-900.webp'], ['pc', 'img/calle-*-pc.webp']].map(([k, f]) => [k, `${u('assets/' + f)}?v=${HUELLA_CALLES}`])) });
 }
 const VELA_HEAD = () => cabezaVela(`${u('assets/vela.js')}?v=${HUELLA.vela}`);
 // Próxima Semana Santa (botón de la portada fuera de temporada): cuenta atrás, fechas de cada jornada y qué tendrá cada capital.

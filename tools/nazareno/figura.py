@@ -1,7 +1,7 @@
 import bpy,bmesh,math,random,sys
 from mathutils import Vector as V
 SEM=int(sys.argv[1]) if len(sys.argv)>1 else 4   # cada semilla, un nazareno con otros pliegues
-random.seed(SEM); FA=1.3 if SEM==4 else random.random()*6.28
+random.seed(SEM); FA,FB=(1.3,0) if SEM==4 else (random.random()*6.28,random.uniform(-.03,.03))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene; D=bpy.data
 def ob(n,me): o=D.objects.new(n,me); sc.collection.objects.link(o); return o
