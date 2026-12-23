@@ -12,7 +12,7 @@
 .oc-qd-zoom button:focus-visible { outline: 3px solid #e2c47a; outline-offset: 2px; }
 .oc-qd-cap { margin: 0; color: var(--muted); font-weight: 600; }
 .oc-qd-n { margin: 2px 0 0; font: 400 clamp(2.1rem, 9vw, 3rem)/1.02 var(--display); overflow-wrap: anywhere; }
-.oc-qd-n:focus { outline: none; }
+.oc-qd-n:focus, .oc-qd-vacio p:focus { outline: none; }
 .oc-qd-t { margin: 12px 0 0; font-size: 1.16rem; font-weight: 600; }
 .oc-qd-t::first-letter { text-transform: uppercase; }
 .oc-qd-falta { margin: 4px 0 0; color: var(--muted); }

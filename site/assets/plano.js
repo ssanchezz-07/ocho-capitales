@@ -516,7 +516,7 @@
     // el canvas, en el fotograma siguiente y solo si no ha empezado un vuelo (la portada llama a fijar(…, true) nada más crearlo,
     // y pintar aquí la ciudad entera retrasaba el vuelo al tocar una bandera); al llegar, fijar(…, false) lo pone
     aplicar(); requestAnimationFrame(function () { if (!enVuelo) modoCanvas(true); });
-    if (window.ResizeObserver) new ResizeObserver(function () { aplicar(true); }).observe(host);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (host.clientWidth) aplicar(true); }).observe(host); // a 0 de ancho perdería el encuadre
     return api;
   }
 

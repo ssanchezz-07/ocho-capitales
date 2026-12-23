@@ -32,8 +32,9 @@
     f.textContent = m < 0 ? 'Esta hora ya ha pasado' : m === 0 ? 'Es ahora' : m < 720 || dias === 0 ? 'Dentro de ' + (h ? h + ' h' + (r ? ' ' + r + ' min' : '') : r + ' min') : dias === 1 ? 'Es mañana' : 'Faltan ' + dias + ' días';
     f.classList.toggle('is-pasada', m < 0);
   }
-  function nada(enlace, fuera) {
+  function nada(enlace, fuera, foco) {
     cita = null; $('[data-qd-cita]').hidden = true; $('[data-qd-espera]').hidden = true; $('[data-qd-nada]').hidden = false; $('[data-qd-mal]').hidden = !enlace || !!fuera; $('[data-qd-fuera]').hidden = !fuera; $('[data-qd-sin]').hidden = !!enlace; document.title = titulo;
+    if (foco === true && enlace) { var p = $(fuera ? '[data-qd-fuera]' : '[data-qd-mal]'); p.tabIndex = -1; p.focus({ preventScroll: true }); }
   }
   function pedir(c) {
     if (!planos[c]) { planos[c] = fetch(sec.getAttribute('data-quedamos') + c + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); planos[c].catch(function () { planos[c] = null; }); }
@@ -41,12 +42,12 @@
   }
   // «foco»: al reintentar o al cambiar de enlace, el foco va al sitio nuevo y el lector de pantalla lo dice
   function abrir(foco) {
-    var q = leer(), mio = ++turno; if (!q) return nada(location.hash.length > 1);
+    var q = leer(), mio = ++turno; if (!q) return nada(location.hash.length > 1, false, foco);
     $('[data-qd-nada]').hidden = true; $('[data-qd-fallo]').hidden = true; $('[data-qd-espera]').hidden = false;
     pedir(q.c).then(function (D) {
       if (mio !== turno) return;
       var x = (q.lo - D.origen[1]) * D.kx, y = (D.origen[0] - q.la) * D.ky, L = D.lim || D.limCentro;
-      if (x < L[0] || y < L[1] || x > L[2] || y > L[3]) return nada(true, true); // fuera del plano de su capital
+      if (x < L[0] || y < L[1] || x > L[2] || y > L[3]) return nada(true, true, foco); // fuera del plano de su capital
       cita = q; pintar(D, x, y); if (foco === true) $('[data-qd-n]').focus({ preventScroll: true });
     }).catch(function (e) {
       if (mio !== turno) return; if (window.console) console.error('Quedamos aquí: ' + (e && e.message || e));
