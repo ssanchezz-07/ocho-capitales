@@ -1108,7 +1108,7 @@
   var favList = $('[data-fav-list]');
   if (favList) {
     var keys = Object.keys(favs).sort(function (a, b) { return favs[b].t - favs[a].t; });
-    var labels = { hermandad: 'Hermandad', banda: 'Banda', imaginero: 'Imaginero', capital: 'Capital' };
+    var labels = { hermandad: 'Hermandad', banda: 'Banda', imaginero: 'Imaginero', capital: 'Capital', marcha: 'Marcha', compositor: 'Compositor' };
     favList.innerHTML = keys.map(function (k) {
       var f = favs[k], type = k.split(':')[0];
       return '<li class="oc-entry is-text"><div class="oc-entry-body"><h3 class="oc-entry-title"><a href="' + esc(f.u) + '">' + esc(f.n) + '</a></h3><p class="oc-entry-meta">' + esc(labels[type] || type) + '</p></div><button type="button" class="oc-fav-quitar" data-fav-quitar="' + esc(k) + '" aria-label="Quitar ' + esc(f.n) + ' de favoritos">Quitar</button></li>';
