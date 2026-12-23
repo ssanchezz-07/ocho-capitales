@@ -3,7 +3,7 @@
    Solo se pinta cuando algo cambia (la llegada, un giro, otra hora): parada, no gasta. */
 (function () {
   'use strict';
-  var C = null, gl, lienzo, motor, W = 0, H = 0, dpr = 1, quieto = false, nivel = 'baja', forzado = false, prueba = [], techo = 9;
+  var C = null, gl, lienzo, motor, W = 0, H = 0, dpr = 1, quieto = false, nivel = 'baja', forzado = false, prueba = [], techo = 9, sube = false;
   var vista, meta, viaje = null, t = 0, hora = null, cors = [], trazos = [], fijos = [], cv2 = null, c2 = null, origen, punto, marcas = [], sol = null, der = 0, antes = 0, pide = 0, para = false, lista = false, medidas = [], px = new Uint8Array(4);
   var dice = function (o) { self.postMessage(o); };
   var falla = function (e) { para = true; dice({ m: 'falla', por: String(e && e.message || e) }); };
@@ -111,9 +111,9 @@
     // dónde cae cada cosa que la página pone encima
     var m = marcas.map(function (z) { return C.proyecta(c, z[0], z[1], z[2] || 0); });
     dice({ m: 'cuadro', p: m, va: r && !c2 ? seVe(c, r) : null, cerca: c.near, rum: vista.rum, v: vista, t: t, sigue: sigue });
-    if (mas) return otra(); // todavía no se enseña
+    if (mas) { if (viaje) viaje.ini = null; if (hora) hora.ini = null; antes = 0; return otra(); } // todavía no se enseña: la bajada de la cámara empieza cuando se vea
     if (!lista) { lista = true; dice({ m: 'lista', nivel: motor.nivel }); }
-    if (sigue) otra(); else antes = 0;
+    if (sigue) otra(); else { antes = 0; if (sube) { sube = false; if (motor.nivel === 'media' && techo > 1) { motor.calidad('alta'); medidas = []; otra(); } } }
   }
   // ---- los recorridos, dibujados encima de las casas en su propio lienzo (en «En la calle» tienen que verse siempre)
   // cada trazo: { p: [x, y, x, y…] en metros, c: color, w: grosor, f: filo oscuro, d: discontinuo, a: opacidad, flecha: cada cuántos píxeles, punta, lejos: solo de lejos }
@@ -158,7 +158,7 @@
     medidas.push(ms); if (forzado || medidas.length < 5) return; var l = medidas.slice(-4).sort(function (a, b) { return a - b; }), x = l[1]; if (medidas.length > 40) medidas = medidas.slice(-6);
     if (x > 30 && motor.nivel !== 'baja') { techo = NIV.indexOf(motor.nivel) - 1; motor.calidad(NIV[techo]); medidas = []; } // y ya no vuelve a subir
     else if (x > 60 && !quieto) { quieto = true; viaje = hora = null; vista = meta; dice({ m: 'llega' }); otra(); } // la ciudad se ve igual, pero quieta: una imagen cada vez que algo cambia
-    else if (x < 6 && motor.nivel === 'media' && techo > 1 && !viaje && !hora) { motor.calidad('alta'); medidas = []; otra(); }
+    else if (x < 6 && motor.nivel === 'media' && techo > 1) sube = true; // espera a que esté quieta: cambiar de calidad para un momento la imagen
   }
 
   function empieza(d) {

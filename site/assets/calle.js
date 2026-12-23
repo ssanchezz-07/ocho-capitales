@@ -854,7 +854,7 @@
   function trozos(pts, de, a, corta, huecos) {
     var l = [de.x, de.y], sal = [l];
     for (var k = de.i + 1; k <= a.i + 1; k++) { var fin = k === a.i + 1, p = fin ? [a.x, a.y] : pts[k]; if (corta(pts[k - 1], pts[Math.min(k, pts.length - 1)])) { if (huecos) huecos.push(l.slice(-2).concat([p[0], p[1]])); sal.push(l = [p[0], p[1]]); } else l.push(p[0], p[1]); }
-    return sal.filter(function (q) { return q.length > 2; });
+    return sal.filter(function (q) { for (var i = 2; i < q.length; i += 2) if (Math.abs(q[i] - q[0]) + Math.abs(q[i + 1] - q[1]) > 0.5) return true; return false; }); // un tramo sin largo daría una flecha suelta
   }
   function trazo3d(sale, h, pts, paso, cabeza, tc, ult) {
     var otra = sel && sel.s !== h.s, a = otra ? 0.25 : 1;

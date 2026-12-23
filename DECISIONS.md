@@ -2,7 +2,7 @@
 
 ## 2026-12-23 · Buscadores con IA, títulos y remates de «En la calle»
 - **Buscadores con IA, abiertos.** Pablo eligió «Abrir solo la búsqueda». Salen de la lista cerrada de robots.txt OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot y MistralAI-User. Los que recogen contenido para entrenar (GPTBot, ClaudeBot, Google-Extended, CCBot…) siguen cerrados, igual que la reserva de minería de datos y la cabecera noai. El aviso legal lo dice.
-- **Títulos con lo que busca la gente** (pestaña y Google; el título visible no cambia): «Semana Santa de X: hermandades y horarios», «Recorridos y templos de la Semana Santa de X» y «Hermandades de la Semana Santa de Andalucía». Lleva «templos» porque fuera de temporada la página enseña los templos.
+- **Títulos con lo que busca la gente** (pestaña y Google; el título visible no cambia): «Semana Santa de X: hermandades y horarios», «Recorridos y templos de la Semana Santa de X» y «Hermandades de Semana Santa de las ocho capitales andaluzas». Lleva «templos» porque fuera de temporada la página enseña los templos.
 - **Sitemap sin `lastmod`:** no hay de dónde sacar la fecha real del cambio de cada página, y poner la de la compilación sería falso.
 - **La calidad del 3D se decide antes de enseñarlo.** Se empieza por la baja y se sube si sobra. Empezando por la media, un móvil sencillo tenía que bajar en mitad de un gesto, y ese cambio obliga a recompilar los sombreados. Si baja, ya no vuelve a subir.
 - **Ningún nombre tapa la punta de un recorrido:** es lo que dice hacia dónde va.
