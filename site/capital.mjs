@@ -43,6 +43,10 @@ export function datosCiudad({ grupos, calles, sitio, fotos, hora, url, slugify }
   }) })) };
 }
 
+/** En la escena se va de templo en templo por la hora de salida; lo de pasada la medianoche, detrás (en la lista de abajo siguen en su orden de paso) */
+const minutos = (h) => { const m = /(\d+)\D(\d+)/.exec(h.h); return m ? ((+m[1] < 7 ? 24 : 0) + +m[1]) * 60 + +m[2] : 1e4; };
+export const porHora = (hs) => hs.map((h, i) => [minutos(h), i, h]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+
 /** La primera jornada que se ve: el Domingo de Ramos; si no sale nadie, la primera */
 export const diaPrimero = (grupos) => Math.max(0, grupos.findIndex(([d]) => d === 'Domingo de Ramos'));
 export const cuantasSalen = (n) => (n === 1 ? 'Sale una hermandad. Desliza y ve a su templo.' : `Salen ${n}. Desliza y ve de templo en templo.`);
@@ -54,7 +58,7 @@ export function cabeceraCiudad({ c, grupos, esc, slugify, favorito, attrs, img }
 <div class="cv-fondo" aria-hidden="true"><picture><source media="(min-width: 760px)" srcset="${img('pc')}" width="1920" height="1080"><img class="cv-cartel" src="${img('m')}" alt="" width="900" height="1600" fetchpriority="high" decoding="async"></picture><div class="cv-lona"></div><div class="cv-marcas"></div><div class="cv-velo"></div></div>
 <h1 class="cv-tit"><span>Semana Santa de</span> ${esc(c.nombre)}</h1>
 <div class="cv-fav">${favorito}</div>
-<div class="cv-pags" data-pags><div class="cv-pag cv-todas"><p class="cv-dia-t" data-dia>${esc(d0)}</p><p class="cv-dia-s" data-salen>${cuantasSalen(l0.length)}</p></div></div>
+<div class="cv-pags" data-pags><div class="cv-pag cv-todas" aria-live="polite"><p class="cv-dia-t" data-dia>${esc(d0)}</p><p class="cv-dia-s" data-salen>${cuantasSalen(l0.length)}</p></div></div>
 <div class="cv-mandos" hidden><button type="button" data-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="cv-cinta" aria-hidden="true"><i></i></div>
 <nav class="cv-cirios" aria-label="Elige una jornada"><ul>${grupos.map(cirio).join('')}</ul></nav>
