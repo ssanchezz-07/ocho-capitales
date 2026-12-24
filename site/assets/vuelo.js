@@ -155,7 +155,8 @@
         y = i * PASO + (l < 0 ? 1.25 : 0) + (i ? (az(i * 5.3 + l) - .5) * .5 : 0); if (l > 0 && i < 0 && i > -3) continue; var fi = i || l < 0 ? 1 + Math.floor(az(i * 9.1 + l * 3) * 2) : 0; if (i && az(i * 4.7 + l) > .72) fi = 0;
         var ta = i || l < 0 ? .95 + .1 * az(i * 2.9 + l * 11) : 1, x = l * FILA + (i ? (az(i * 7.7 + l) - .5) * .18 : 0), de = NAZ.de[fi]; N.push(x, y, 0, az(i + l * 50), ta, l > 0 ? 1 : -1, fi, az(i * 1.7 + l)); L.push(x, y - .05, (NAZ.h * (1 - de[1]) + NAZ.z0 + .06) * ta, az(i * 3 + l), .8, .62);
       }
-      for (y = 74; y > -J.antes; y -= .47) for (l = 0; l < 2; l++) for (var g = 0; g < (az(y * 3 + l) > .45 ? 2 : 1); g++) { var b = borde(y, l) - .30 - g * .16 - az(y * 5 + l) * .1, H = .16 + .42 * Math.pow(az(y * 7.3 + l * 9 + g * 3), 1.6), xx = (l ? 1 : -1) * b, yy = y + (az(y * 11 + g + l) - .5) * .3; C.push(xx, yy, H, az(y + l + g), .75 + .5 * az(y * 2.1 + g), 0, 0, az(y * 1.3 + l)); L.push(xx, yy, H + .06, az(y * 3.3 + l), .34, .50); }
+      // velas al pie de las casas; donde la calle cambia de ancho de golpe no, que quedarían dentro de una
+      for (y = 74; y > -J.antes; y -= .47) for (l = 0; l < 2; l++) if (Math.abs(borde(y - 1.6, l) - borde(y + 1.6, l)) < .9) for (var g = 0; g < (az(y * 3 + l) > .45 ? 2 : 1); g++) { var b = borde(y, l) - .30 - g * .16 - az(y * 5 + l) * .1, H = .16 + .42 * Math.pow(az(y * 7.3 + l * 9 + g * 3), 1.6), xx = (l ? 1 : -1) * b, yy = y + (az(y * 11 + g + l) - .5) * .3; C.push(xx, yy, H, az(y + l + g), .75 + .5 * az(y * 2.1 + g), 0, 0, az(y * 1.3 + l)); L.push(xx, yy, H + .06, az(y * 3.3 + l), .34, .50); }
       var bn = bufer(new Float32Array(N)), bc = bufer(new Float32Array(C)), at = function (b) { return vao([[G.q, 2, gl.FLOAT, false, 0, 0], [b, 4, gl.FLOAT, false, 32, 0, 1], [b, 4, gl.FLOAT, false, 32, 16, 1]]); }; G.nazs = N.length / 8; G.naz = at(bn); G.velas = C.length / 8; G.vela = at(bc);
       var br = lote;
       G.llamas = br(L);
