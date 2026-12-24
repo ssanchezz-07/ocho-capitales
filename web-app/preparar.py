@@ -2,8 +2,8 @@
 """Prepara lo que usa la página de descarga (web-app/public): datos, fotos, cartas, pantallas y QR.
 Uso: python3 web-app/preparar.py <carpeta de ocho-capitales-app> <carpeta con capturas de la app>
 Hace falta Pillow y segno. Se vuelve a pasar solo cuando cambian los recorridos, las cartas o las pantallas de la app."""
-import json, math, os, shutil, sys
-from PIL import Image
+import json, math, os, re, shutil, sys
+from PIL import Image, ImageDraw
 import segno
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -101,22 +101,23 @@ json.dump({'dia': DIA, 'anio': 2026, 't0': T0, 't1': T1, 'paso': PASO, 'caja': c
 # ── 2. Todas las hermandades, para «¿De qué hermandad eres?» ──
 json.dump([[h['n'], h['c'], h['d'], h.get('hora') or ''] for h in fichas if h.get('d')], open(PUB + '/datos/hermandades.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 
-# ── 3. Cartas leyenda: el arte de la app dentro de su marco, y el reverso, de la captura de la app ──
-marco = Image.open(APP + '/assets/juego/marcos/leyenda-manto.webp').convert('RGBA')
-CARTAS = [  # (nombre, arte, captura del reverso, arriba o abajo)
-    ('cachorro', 'cachorro-magna', '3-cachorro-2024-y-pasion-2026', 0), ('esperanza', 'esperanza-roma', '4-rocio-1988-y-esperanza-roma-2025', 1),
-    ('macarena', 'macarena-medallas', '2-macarena-medallas-y-triana-magna-2024', 0), ('rocio', 'rocio-1988', '4-rocio-1988-y-esperanza-roma-2025', 0),
-    ('pasion', 'pasion-leyenda', '3-cachorro-2024-y-pasion-2026', 1)]
-for n, arte, cap, fila in CARTAS:
-    a = Image.open(f'{APP}/assets/juego/arte/{arte}.webp').convert('RGB'); W, H = 646, 1082
-    k = max(W / a.width, H / a.height); a = a.resize((round(a.width * k), round(a.height * k)), Image.LANCZOS)
-    x, y = (a.width - W) // 2, (a.height - H) // 2; carta = Image.new('RGBA', marco.size, (0, 0, 0, 0))
-    carta.paste(a.crop((x, y, x + W, y + H)), (127, 141)); carta.alpha_composite(marco)
-    carta.resize((560, 840), Image.LANCZOS).save(f'{IMG}/carta-{n}.webp', quality=82)
-    y = 1250 if fila else 420
-    r = Image.open(f'{CAPT}/app-cartas-leyendas/las-12/{cap}.png').convert('RGB').crop((562, y, 1026, y + 702)).resize((560, 840), Image.LANCZOS).convert('RGBA')
-    r.putalpha(marco.split()[3].resize((560, 840)).point(lambda v: 255 if v > 90 else 0)); m = Image.new('L', (560, 840), 0); m.paste(255, (60, 60, 500, 780))
-    r.putalpha(Image.composite(m, r.split()[3], m)); r.save(f'{IMG}/reverso-{n}.webp', quality=84)
+# ── 3. Cartas: el dibujo de la app dentro del marco único (src/juego/manto.tsx), con el terciopelo de su cofradía ──
+# El reverso lo pinta la app: capturas sueltas en CARTAS_R (hoja entera, 2:3, con la blonda)
+CARTAS_R = '/mnt/project-files/web-app-descarga/cartas-24dic'
+oro = Image.open(APP + '/assets/juego/marcos/manto-oro.webp').convert('RGBA')
+cata, manto = open(APP + '/src/juego/catalogo.ts').read(), open(APP + '/src/juego/manto.tsx').read()
+colores = json.load(open(APP + '/src/juego/colores-manto.json'))
+CARTAS = [('cachorro', 'el-cachorro-sevilla.leyenda.magna-2024'), ('macarena', 'la-macarena-sevilla.leyenda.medallas-2024'), ('esperanza', 'esperanza-malaga.leyenda.roma-2025'),
+    ('rocio', 'rocio-malaga.leyenda.1988-05-21'), ('pasion', 'pasion-malaga.leyenda.2026-11-14')]
+for n, cid in CARTAS:
+    arte = re.search(re.escape(cid) + r"': require\('@/(.+?)'\)", cata)[1]; tela = re.search(r"\b'?" + colores[cid] + r"'?: '(#\w{6})'", manto)[1]
+    foco = re.search(re.escape(cid) + r"': ([\d.]+)", cata) or re.search(r'FOCO_ARTE = ([\d.]+)', cata)
+    k = 3; carta = Image.new('RGBA', (300 * k, 450 * k), (0, 0, 0, 0)); d = ImageDraw.Draw(carta)
+    d.rounded_rectangle([round(v * k) for v in (18.2, 21.2, 281.1, 431.4)], 3 * k, fill=tela)
+    a = Image.open(f'{APP}/{arte}').convert('RGB'); vw, vh = 210 * k, 356 * k; e = max(vw / a.width, vh / a.height); a = a.resize((round(a.width * e), round(a.height * e)), Image.LANCZOS)
+    x, y = (a.width - vw) // 2, round((a.height - vh) * float(foco[1])); carta.paste(a.crop((x, y, x + vw, y + vh)), (45 * k, 49 * k)); carta.alpha_composite(oro)
+    carta.resize((640, 960), Image.LANCZOS).save(f'{IMG}/carta-{n}.webp', quality=82)
+    Image.open(f'{CARTAS_R}/reverso-{os.path.basename(arte)[:-5]}.png').convert('RGBA').resize((720, 1080), Image.LANCZOS).save(f'{IMG}/reverso-{n}.webp', quality=86)
 
 # ── erCuñao: la cara de la app (src/lib/cunao/cara.json), en SVG ──
 def pieza(p):
