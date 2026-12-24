@@ -268,14 +268,6 @@
       return Promise.resolve(montar({ caja: portada, zona: fila, marca: portada, piezas: piezas, caer: caer, turno: turno })).then(function (g) { fuera(); if (g) document.addEventListener('oc-globo', function (e) { if (e.detail === 'empieza') g.recoge(); else g.suelta(); }); }, fuera);
     }).catch(fuera);
   }
-  // Capital: la suya, que cuelga de lo alto de la foto
-  var cab = document.querySelector('.oc-caphero.es-inmersiva'), una = cab && cab.querySelector('.oc-caphero-colg');
-  if (una) {
-    // si va a caer, no se ve colgada antes; si la página tarda, se queda colgada y solo la mueve la brisa
-    var puesta = function () { cab.classList.remove('tela-espera'); }, cae = scrollY < 80; if (cae) { cab.classList.add('tela-espera'); setTimeout(function () { cae = false; puesta(); }, 2200); }
-    listas([una]).then(function () { return montar({ caja: cab, zona: cab, marca: cab, piezas: [{ img: una }], caer: cae, margen: 90 }); }).then(puesta).catch(puesta);
-  }
-
   // ---------- fichas: la luz de la vela sigue al puntero sobre las imágenes ----------
   var alt = document.querySelector('.fx-hero.has-media');
   if (alt && matchMedia('(hover: hover) and (pointer: fine)').matches) {

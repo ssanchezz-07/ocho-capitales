@@ -3,6 +3,8 @@
 ## 2026-12-24 · Cada capital abre con su ciudad en 3D, de noche
 - **Por qué:** «Siguiente a mejorar» (Pablo). En la app, la misma escena le pareció «MARAVILLOSOSOOOO»; la web lleva la suya (`src/components/capital/ciudad-viva.tsx` de la app).
 - **Qué hace:** la cámara baja sobre la ciudad y enciende los templos de la jornada. Al deslizar vuela de templo en templo; al tocar un cirio cambia de jornada; «Entrar» baja al templo y abre su ficha. Lo que ya tenía la página sigue debajo.
+- **En el móvil** la vista general se ciñe a los templos del centro: con todos dentro, uno muy apartado dejaba la ciudad diminuta y con una sola foto. Se va por hora de salida; la lista de abajo sigue en su orden.
+- **Caras y encuadres** de los medallones, medidos a mano donde el automático cortaba (`site/data/caras-medallon.json`).
 - **Solo templos, sin recorridos** (regla de Pablo fuera de temporada). Las luces son las calles a menos de 74 m de cada templo; no son un itinerario.
 - **La imagen fija y la ciudad son el mismo cuadro:** `tools/ciudad3d-cartel.mjs` saca la imagen con el motor de la web, y el 3D empieza en esa vista (`site/data/ciudad-cartel.json`). Si cambia el motor, la noche o las ciudades, hay que volver a sacarlas.
 - **El mar** se cortaba a filo donde acaba el mapa (unos 3 km): en esta cabecera se va perdiendo antes (`uBor`, en `tools/ciudad3d-motor.mjs`). Y de lejos desaparecía en Cádiz, a la misma altura que el suelo: el suelo va ahora un pelo por debajo, como en la app. Eso vale para todas las ciudades en 3D.

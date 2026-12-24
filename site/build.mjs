@@ -9,7 +9,7 @@ import { clasificar, TEMAS } from './filtro-noticias.mjs';
 import { escribeSw as swDespliegue, escribeCabeceras, comprobarLimites } from './despliegue.mjs';
 import { escenaVela, cabezaVela, CALLES_VELA } from './vela.mjs';
 import { seccionesProxima } from './proxima.mjs';
-import { cabeceraCiudad, datosCiudad, fotosCiudad } from './capital.mjs';
+import { cabeceraCiudad, datosCiudad, fotosCiudad, porHora } from './capital.mjs';
 import { minificaCss, minificaJsComprobado } from './minificar.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -1262,7 +1262,8 @@ function escribeCiudad(c, groups) {
   const xy = (la, lo) => [Math.round((lo - P.origen[1]) * P.kx), Math.round((P.origen[0] - la) * P.ky)], sedes = new Map(sedesCiudad(c, P, R, xy).map((s) => [s.s, s.tp || s.cs])), templos = new Map((P.templos || []).map((t) => [normSede(t.n), [t.x, t.y]]));
   const sitio = (h) => { const q = h.extra && normSede(h.sede) !== normSede(HERM[h.slug].sede) ? templos.get(normSede(h.sede)) : sedes.get(h.slug); return q ? [q[0], q[1]] : null; };
   const J = datosCiudad({ grupos: groups, calles: [...P.calles, ...(P.callesFuera || []), ...P.principales], sitio, slugify, hora: (h) => (/\d{1,2}[:.]\d{2}/.exec(fmtHora(h.hora)) || [''])[0], url: (h) => u('hermandad/' + h.slug + '/'), fotos: (h) => fotosCiudad(h, fotoYTitSalida(h), (x, w) => u(localUrl(x, w))) });
-  J.dias.forEach((d, i) => d.h.forEach((x, j) => { const h = groups[i][1][j]; if (!h.extra && CARAS[h.slug] && x.f.length > CARAS[h.slug][0]) x.cara = CARAS[h.slug]; }));
+  J.dias.forEach((d, i) => d.h.forEach((x, j) => { const h = groups[i][1][j]; if (!h.extra && CARAS[h.slug] && x.f.length > CARAS[h.slug][0]) x.cara = CARAS[h.slug]; (!h.extra && CARAS._estampa[h.slug] || []).forEach((z, k) => { if (x.f[k]) x.f[k].foco = z; }); }));
+  J.dias.forEach((d) => { d.h = porHora(d.h); });
   const t = JSON.stringify(J), f = path.join(DIST, 'data', 'ciudad', c.slug + '.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t);
   return `${u('data/ciudad/' + c.slug + '.json')}?v=${createHash('sha256').update(t).digest('hex').slice(0, 10)}`;
 }
