@@ -130,8 +130,10 @@ cara = lee(APP, 'src', 'lib', 'cunao', 'cara.json')['piezas']
 open(IMG + '/cunao.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + ''.join(map(pieza, [p for p in cara if p.get('g') != 'mano'])) + '</svg>')
 
 # ── 4. Pantallas de la app ──
-for n, f in [('calle', 'repaso-noche-plano-ss'), ('capital', 'g-dia-capital'), ('explorar', 'b-noche-explorar'), ('ficha', 'h-dia-ficha-cartas'), ('noche', 'h-noche-es-tuya'), ('album', 'h-noche-mi-album')]:
+for n, f in [('calle', 'repaso-noche-plano-ss'), ('capital', 'g-dia-capital'), ('explorar', 'b-noche-explorar'), ('noche', 'h-noche-es-tuya')]:
     Image.open(f'{CAPT}/app-rediseno-15dic/app/{f}.jpg').convert('RGB').resize((720, 1600), Image.LANCZOS).save(f'{IMG}/pantalla-{n}.webp', quality=82)
+for n, f in [('ficha', 'ficha-la-hiniesta-cartas-dia'), ('album', 'mi-album-noche')]:  # con el marco único
+    Image.open(f'{CARTAS_R}/{f}.png').convert('RGB').resize((720, 1600), Image.LANCZOS).save(f'{IMG}/pantalla-{n}.webp', quality=82)
 Image.open(APP + '/assets/images/icono-app.png').convert('RGB').resize((256, 256), Image.LANCZOS).save(f'{IMG}/icono.png')
 Image.open(APP + '/assets/images/icono-app.png').convert('RGB').resize((720, 720), Image.LANCZOS).save(f'{IMG}/icono-grande.webp', quality=92, method=6)
 
