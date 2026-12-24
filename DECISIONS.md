@@ -1,5 +1,11 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-24 · El vuelo hasta la calle, también en el iPhone
+- **Qué pasó:** Pablo lo probó en su iPhone nada más publicarse y vio el fundido de emergencia, no el vuelo. Se preparaba después de aparecer el botón y tardaba más que él en tocar.
+- **Ahora** se descarga durante el alejamiento y se prepara en un lienzo aparte en cuanto acaba. Si se toca antes, los textos se van, la foto se acerca despacio y el vuelo sale de ahí (hasta 6 s de espera). El fundido queda solo para cuando no puede haber vuelo: sin WebGL2, con ahorro de datos o con menos de 3 GB.
+- **Solo en Safari:** las barras tapaban el vuelo (el recorte negativo de la escena no crece; se recorta el lienzo) y la llegada empezaba en negro (sin prerender, se le pasa el último cuadro por `sessionStorage`).
+- **Se prueba con WebKitGTK** (`webkit2gtk-driver`), que es el motor de Safari; no sustituye a un iPhone.
+
 ## 2026-12-23 · De la portada a «Próxima Semana Santa», volando hasta una calle de cada capital
 - **Por qué:** las dos páginas empezaban con la misma foto y los mismos textos, y al tocar «Fechas y qué traerá cada capital» parecía que no pasaba nada. Pablo: «debe tener una transición de zoom impresionante a la dicha página».
 - **Qué hace:** una sola toma a pantalla completa. Desde Andalucía en órbita se cae sobre una capital con las calles encendidas y el recorrido de una cofradía encendido, se baja a los tejados y se entra en una calle suya, entre dos filas de nazarenos y las velas de las aceras, hasta el último. «Próxima Semana Santa» empieza en ese mismo cuadro.
