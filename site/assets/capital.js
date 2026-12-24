@@ -7,7 +7,7 @@
   var q1 = function (s) { return sec.querySelector(s); }, pags = q1('[data-pags]'), marcas = q1('.cv-marcas'), caja = q1('.cv-lona'), cinta = q1('.cv-cinta i'), tit = q1('.cv-tit'), umbral = q1('.cv-umbral'), mandos = q1('.cv-mandos');
   var cirios = [].slice.call(sec.querySelectorAll('.cv-cirio')), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RAD = Math.PI / 180, mix = function (a, b, k) { return a + (b - a) * k; }, suave = function (k) { return k * k * (3 - 2 * k); }, acota = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, entre = function (a, b, v) { return suave(acota((v - a) / (b - a), 0, 1)); };
-  var APAGA = 260, VUELO = 1500, BAJADA = 520, TEJADO = 13, ALTO = 92, LLEGADA = 2600;
+  var APAGA = 260, VUELO = 1500, BAJADA = 520, TEJADO = 13, ALTO = 92, LLEGADA = 2600, CHICA = 0.74, HUECO = 42; // CHICA: el medallón en la vista de toda la jornada; HUECO: lo que se deja entre dos
   var D = null, dia = Math.max(0, cirios.findIndex(function (a) { return a.hasAttribute('aria-current'); })), W = 0, H = 0, abajo = 0, filas = [], sitios = [], luces = [], lejos = null, caben = [];
 
   // ---- la misma cámara que el motor (camara.ts de la app)
@@ -48,14 +48,14 @@
     var t = a.appendChild(el('span', 'cv-txt')), n;
     if (f.h) t.appendChild(el('b', 'cv-hora')).textContent = f.h;
     n = t.appendChild(el('strong', 'cv-nombre')); n.textContent = f.n;
-    if (f.se) t.appendChild(el('span', 'cv-sede')).textContent = f.se;
+    if (f.se) t.appendChild(el('span', 'cv-sede')).textContent = f.se.length > 36 ? f.se.replace(/ \([^)]*\)$/, '') : f.se; // lo que va entre paréntesis (el barrio) se cortaba a medias
     t.appendChild(el('span', 'cv-entrar', 'Entrar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'));
     a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || quieto || !va || lento) return; e.preventDefault(); entra(f.u); });
     return a;
   }
   function monta() {
     filas = D.dias[dia].h; var primera = pags.firstElementChild;
-    q1('[data-dia]').textContent = D.dias[dia].d; q1('[data-salen]').textContent = filas.length === 1 ? 'Sale una hermandad. Desliza y ve a su templo.' : 'Salen ' + filas.length + '. Desliza y ve de templo en templo.';
+    q1('[data-dia]').textContent = D.dias[dia].d; q1('[data-salen]').textContent = (filas.length === 1 ? 'Sale una hermandad. ' : 'Salen ' + filas.length + '. ') + (matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Pasa con las flechas ' : 'Desliza ') + (filas.length === 1 ? 'y ve a su templo.' : 'y ve de templo en templo.');
     while (primera.nextSibling) primera.nextSibling.remove(); marcas.textContent = '';
     paginas = filas.map(function (f) { return pags.appendChild(pagina(f)); });
     nodos = filas.map(function (f) { return f.x == null ? null : { l: marcas.appendChild(el('div', 'cv-lumbre')) }; }); filas.forEach(function (f, i) { if (nodos[i]) nodos[i].m = marcas.appendChild(medallon(f)); });
@@ -68,14 +68,14 @@
     var con = filas.filter(function (f) { return f.x != null; }); lejos = deLejos(con.length ? con : todas);
     sitios = filas.map(function (f) { return f.x != null ? { x: f.x, y: f.y, si: true } : { x: lejos.x, y: lejos.y }; });
     // en la vista de toda la jornada no caben todas las fotos: se decide de una vez cuáles, para que ninguna se quede a medio encoger
-    var k = camara(lejos), l = []; caben = sitios.map(function (q) { var a = proyecta(k, q.x, q.y), si = q.si && l.every(function (b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) >= 50; }); if (si) l.push(a); return si ? 1 : 0; });
+    var k = camara(lejos), l = []; caben = sitios.map(function (q) { var a = proyecta(k, q.x, q.y), si = q.si && l.every(function (b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) >= HUECO; }); if (si) l.push(a); return si ? 1 : 0; });
   }
   // el nombre, lo más grande que quepa sin partir una palabra y sin pasar de tres líneas (nombreCabe en la app)
   var regla = document.createElement('canvas').getContext('2d');
   function nombres() {
     var ancho = W > 759; regla.font = '400 100px Karantina, serif';
     paginas.forEach(function (a, i) {
-      var n = a.querySelector('.cv-nombre'), w = n.clientWidth, s = filas[i].n.length > 20 ? (ancho ? 72 : 46) : (ancho ? 104 : 64), pal = filas[i].n.split(' ').map(function (t) { return regla.measureText(t).width / 100; }), esp = regla.measureText(' ').width / 100;
+      var n = a.querySelector('.cv-nombre'), w = n.clientWidth, s = filas[i].n.length > 20 ? (ancho ? 72 : 46) : (ancho ? 104 : H < 540 ? 46 : 64), pal = filas[i].n.split(' ').map(function (t) { return regla.measureText(t).width / 100; }), esp = regla.measureText(' ').width / 100;
       if (!w) return; s = Math.min(s, w / Math.max.apply(null, pal) * 0.98);
       for (; s > 24; s -= 2) { var l = 1, x = 0; pal.forEach(function (q) { if (x && (x + esp + q) * s > w) { l++; x = q; } else x += (x ? esp : 0) + q; }); if (l <= 3) break; }
       a.style.setProperty('--t', s.toFixed(1) + 'px');
@@ -111,7 +111,7 @@
   }
   function cruza(a, b, h) { var giro = (((b.rum - a.rum) % 360) + 540) % 360 - 180; return { x: mix(a.x, b.x, h), y: mix(a.y, b.y, h), e: Math.exp(mix(Math.log(a.e), Math.log(b.e), h)), inc: mix(a.inc, b.inc, h), rum: a.rum + giro * h, py: mix(a.py, b.py, h) }; }
   /** Desde donde está hecha la imagen fija: así, al aparecer la ciudad encima, no se nota el cambio */
-  function alta() { var c = JSON.parse(sec.getAttribute('data-cartel')), pc = matchMedia('(min-width: 760px)').matches, k = pc ? c.pc : c.m; return { x: k[0], y: k[1], e: k[2] * Math.max(W / k[3], H / k[4]), inc: 4, rum: k[5], py: 0.5 }; }
+  function alta() { var c = JSON.parse(sec.getAttribute('data-cartel')), pc = matchMedia('(min-width: 760px)').matches, k = pc ? c.pc : c.m; return { x: k[0], y: k[1], e: k[2] * Math.max(W / k[4], H / k[5]), inc: 4, rum: k[3], py: 0.5 }; }
 
   function pon(n, x, y, e) { var t = e < 0.02 ? 'translate3d(-999px,-999px,0)' : 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + e.toFixed(3) + ')'; if (n.t !== t) { n.t = t; n.style.transform = t; } }
   function coloca(v) {
@@ -121,10 +121,10 @@
       var n = nodos[i]; if (!n) return;
       var cerca = poco('c' + i, p > 0 ? suave(1 - Math.min(1, Math.abs(p - i - 1))) : 0), q = proyecta(k, sitios[i].x, sitios[i].y, cerca * TEJADO);
       // se encoge antes de llegar a un borde, al titular, a los botones o a otra foto: nunca se monta ni desaparece de golpe
-      var e = mix(0.88, 1.12, cerca), alto = q[1] - ALTO * e, techo = p < 0.5 && q[0] < (ancho ? W * 0.3 : 250) ? (ancho ? 230 : 150) : 64;
+      var e = mix(CHICA, 1.12, cerca), alto = q[1] - ALTO * e, techo = p < 0.5 && q[0] < (ancho ? W * 0.3 : 250) ? (ancho ? 230 : 150) : 64;
       e *= (q[2] > k.near * 1.5 ? 1 : 0) * entre(14, 44, q[0]) * entre(14, 44, W - q[0]) * entre(techo, techo + 26, alto) * entre(piso - 30, piso - 70, q[1]) * (prendidas[i] ? 1 : 0); var luce = e;
       if (aqui && cerca < 0.5 && Math.hypot(sitios[i].x - aqui.x, sitios[i].y - aqui.y) < 60) e = 0;
-      var libre = 1; ocupado.forEach(function (o) { libre *= entre(47, 53, Math.hypot(o[0] - q[0], o[1] - q[1])); }); e *= mix(libre, caben[i], reposo);
+      var libre = 1; ocupado.forEach(function (o) { libre *= entre(HUECO - 3, HUECO + 3, Math.hypot(o[0] - q[0], o[1] - q[1])); }); e *= mix(libre, caben[i], reposo);
       var quiere = e; e = poco('m' + i, e); luce = poco('l' + i, luce); pon(n.l, q[0], q[1], luce); pon(n.m, q[0], q[1], e);
       if (e < 0.05) return; if (quiere > 0.05) ocupado.push([q[0], q[1]]); puestos.push([q[0], q[1] - ALTO * e + 27, i]);
     });

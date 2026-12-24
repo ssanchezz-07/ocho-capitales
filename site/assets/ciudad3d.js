@@ -87,7 +87,7 @@
   // la noche de las capitales: la luna algo más clara y las farolas más cálidas, para que la ciudad se lea entera desde arriba (como en la app)
   function deNoche() {
     var n = C.cielo(1290), mz = function (a, b, k) { return a.map(function (v, i) { return v + (b[i] - v) * k; }); };
-    return Object.assign({}, n, { sol: n.sol.map(function (v) { return v * 1.7; }), amb: mz(n.amb, C.hex('#8a78b8'), 0.35), hor: C.hex('#6d4a80'), far: n.far * 1.9 });
+    return Object.assign({}, n, { sol: n.sol.map(function (v) { return v * 1.7; }), amb: mz(n.amb, C.hex('#8a78b8'), 0.35), hor: C.hex('#33204c'), far: n.far * 1.9 });
   }
   // dónde poner el nombre de la cofradía: en el paso si se ve; si no, en lo primero de su cortejo que caiga en la vista
   function seVe(c, r) {
@@ -108,7 +108,7 @@
     else cors.forEach(function (q, i) { var z = C.tramo(q, t); if (z) hs.push({ i: i, a: z.a, b: z.b, v: 1, pal: z.fuera, c: q.rgb }); if (!i) r = z; });
     if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
     try {
-      motor.pinta(c, { cielo: noche || luz(t), hs: hs, ms: 1200, lluvia: 0, lineas: [] }, w, h);
+      motor.pinta(c, { cielo: noche || luz(t), hs: hs, ms: 1200, lluvia: 0, lineas: [], borde: luces ? 1 : 0 }, w, h);
       if (gl.getError() === gl.OUT_OF_MEMORY) throw new Error('sin memoria');
       var mas = false; if (!lista) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); mas = calibra(performance.now() - a); }
       else if (medidas.length < 6 || (sigue || luces) && !(medidas.n = (medidas.n || 0) + 1 & 7)) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); mide(performance.now() - a); }
