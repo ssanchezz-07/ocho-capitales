@@ -14,9 +14,12 @@
   function camara(v) { var d = 648 / v.e; return { x: v.x, y: v.y, sr: Math.sin(v.rum * RAD), cr: Math.cos(v.rum * RAD), si: Math.sin(v.inc * RAD), ci: Math.cos(v.inc * RAD), D: d, f: v.e * d, ox: W / 2, oy: H * v.py, near: d * 0.12 }; }
   function proyecta(k, x, y, z) { var a = x - k.x, b = y - k.y, X = a * k.cr - b * k.sr, Y = a * k.sr + b * k.cr, d = k.D - Y * k.si - (z || 0) * k.ci, w = Math.max(d, k.near); return [k.ox + X * k.f / w, k.oy + (Y * k.ci - (z || 0) * k.si) * k.f / w, d]; }
   /** La vista de un templo desde la calle; n: su puesto en la jornada (el lado por el que se mira va alternando) */
-  function vistaTemplo(q, n) { return { x: q.x, y: q.y, e: 1.9, inc: 60, rum: lejos.rum + (n % 2 ? 26 : -30), py: 0.4 }; }
+  function vistaTemplo(q, n) {
+    var rum = lejos.rum + (n % 2 ? 26 : -30), s = W > 900 ? W * 0.18 / 1.9 : 0; // en el ordenador, a la derecha del nombre: en el centro se quedaba detrás
+    return { x: q.x - s * Math.cos(rum * RAD), y: q.y + s * Math.sin(rum * RAD), e: 1.9, inc: 60, rum: rum, py: 0.4 };
+  }
   // hasta dónde llega lo escrito por arriba: el titular a la izquierda, los botones a la derecha
-  function techoDe(x, p) { var ancho = W > 900 && H > 520; return p < 0.5 && x < (ancho ? W * 0.3 : 250) ? (ancho ? 230 : bajoTit) : 64; }
+  function techoDe(x, p) { var ancho = W > 900 && H > 520; return p < 0.5 && x < (ancho ? W * 0.3 : 250) ? (ancho ? 230 : bajoTit) : p >= 0.5 && H > 520 && x < (W > 759 ? tit.offsetLeft + 340 : 150) ? 165 : 64; }
   /** La vista de toda la jornada. La cámara se corre y se aleja hasta que caben los templos entre el titular y los nombres; si uno muy apartado obligaba a
    *  verlo todo diminuto (en el móvil, casi siempre), se prueba a ceñirse a los del centro y se queda la vista en la que más hermandades se ven; a igualdad, la más cercana. */
   function deLejos(ps) {
