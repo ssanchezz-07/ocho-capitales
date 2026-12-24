@@ -324,23 +324,23 @@ const F_T = `in vec3 p;flat in vec2 d;out vec4 o;void main(){float id=d.x,k=d.y,
  float ld=max(0.,uDir.z);float s=uSol.r>.02?som(p,vec3(0.,0.,1.)):0.;mediump vec3 L=uSol*ld*s+uAmb*1.15;mediump vec2 C=lc(p.xy);L+=vec3(1.,.60,.24)*(C.x*exp(-p.z/3.2)*uCir*2.5)+vec3(1.,.50,.18)*(C.y*uCir*.36*exp(-p.z/14.));if(uFar>0.)L+=vec3(1.,.66,.33)*(lf(p.xy)*exp(-p.z/3.)*uFar*.75);
  mediump vec3 c=a*L;if(uLlu>0.)c=c*(1.-.28*uLlu)+uHor*(.15*uLlu*smoothstep(.48,.78,rui(p.xy*.11)));o=vec4(fin(c,p),1.);}`;
 const V_S = `layout(location=0)in vec4 aP;uniform mat4 mVP;out vec3 p;flat out float k;void main(){p=vec3(aP.xy*E,aP.z*.01);k=aP.w;gl_Position=mVP*vec4(p,1.);}`;
-const F_S = `in vec3 p;flat in float k;out vec4 o;void main(){mediump vec3 a;mediump vec2 C=lc(p.xy);mediump float F=uFar>0.?lf(p.xy):0.;
+const F_S = `uniform float uBor;in vec3 p;flat in float k;out vec4 o;void main(){float j=k,ag=0.;mediump vec3 mar=vec3(0.);mediump vec3 a;mediump vec2 C=lc(p.xy);mediump float F=uFar>0.?lf(p.xy):0.;
  if(k>11.5&&k<12.5){vec2 q=p.xy*.09;
 #if RUIDO
  float w=rui(q*vec2(1.3,3.)+uT*vec2(.25,.12))+rui(q*vec2(3.1,1.7)-uT*vec2(.2,.3))-1.;
 #else
  float w=.35*sin(q.x*1.9+q.y*4.+uT*.5)+.25*sin(q.y*2.3-q.x*3.7-uT*.4);
 #endif
- a=mix(uCen,uHor,.33+.10*w)*.62;o=vec4(fin(a+vec3(1.,.62,.28)*((F*uFar*.5+C.y*uCir*.8)*(.7+.5*w))+uSol*(pow(clamp(.5+.5*w,0.,1.),14.)*.18),p),1.);return;}
- a=k<9.5?vec3(.45,.40,.39):k<10.5?vec3(.60,.50,.40):k<11.5?vec3(.17,.25,.13):k>13.5?vec3(.74,.63,.45):vec3(.33,.31,.33);
+ a=mix(uCen,uHor,.33+.10*w)*.62;o=vec4(fin(a+vec3(1.,.62,.28)*((F*uFar*.5+C.y*uCir*.8)*(.7+.5*w))+uSol*(pow(clamp(.5+.5*w,0.,1.),14.)*.18),p),1.);ag=uBor>0.?1.-smoothstep(.55,.92,length(p.xy)/(32767.*E)):1.;if(ag>=1.)return;mar=o.rgb;j=0.;}
+ a=j<9.5?vec3(.45,.40,.39):j<10.5?vec3(.60,.50,.40):j<11.5?vec3(.17,.25,.13):j>13.5?vec3(.74,.63,.45):vec3(.33,.31,.33);
 #if RUIDO
  a*=.92+.12*h1(floor(p.xy*.8));
 #endif
  float ld=max(0.,uDir.z);float s=uSol.r>.02?som(p,vec3(0.,0.,1.)):0.;mediump vec3 L=uSol*ld*s+uAmb*1.15+vec3(1.,.60,.24)*(C.x*uCir*2.5)+vec3(1.,.50,.18)*(C.y*uCir*.36)+vec3(1.,.66,.33)*(F*uFar*.75);
 #if TAPS==0
- L*=k<11.?.8:1.;
+ L*=j<11.?.8:1.;
 #endif
- mediump vec3 c=a*L;if(uLlu>0.){float br=rui(p.xy*.11)*.6+rui(p.xy*.37)*.4;c=c*(1.-.28*uLlu)+uHor*(.27*uLlu*smoothstep(.48,.78,br))+vec3(1.,.62,.28)*(C.x*.5);}o=vec4(fin(c,p),1.);}`;
+ mediump vec3 c=a*L;if(uLlu>0.){float br=rui(p.xy*.11)*.6+rui(p.xy*.37)*.4;c=c*(1.-.28*uLlu)+uHor*(.27*uLlu*smoothstep(.48,.78,br))+vec3(1.,.62,.28)*(C.x*.5);}o=vec4(mix(fin(c,p),mar,ag),1.);}`;
 const V_A = `layout(location=0)in vec3 aC;layout(location=1)in vec4 aP;uniform mat4 mVP;out vec3 p;out vec3 n;flat out float id;void main(){float r=aP.z*.1;n=vec3(aC.xy,aC.z-.75);p=vec3(aP.xy*E+aC.xy*r,1.8+r*aC.z);id=aP.w/255.;gl_Position=mVP*vec4(p,1.);}`;
 const F_A = `in vec3 p;in vec3 n;flat in float id;out vec4 o;void main(){mediump vec3 N=normalize(n),a=mix(vec3(.10,.17,.07),vec3(.25,.33,.12),fract(id*7.7))*(.55+.5*smoothstep(0.,1.,N.z*.5+.5));float ld=max(0.,dot(N,uDir));mediump vec3 L=uSol*ld*(uSol.r>.02?som(p,N):0.)+uAmb*(.55+.6*(N.z*.5+.5))+vec3(1.,.55,.2)*(lc(p.xy).x*uCir*1.2);o=vec4(fin(a*L,p),1.);}`;
 const F_0 = `void main(){}`;
@@ -1033,7 +1033,7 @@ class Motor {
             uFar: C.far,
             uLlu: o.lluvia,
             uT: T,
-            uLej: K.D * 1.18,
+            uBor: o.borde || 0, uLej: K.D * 1.18,
             tCir: this.tC,
             tFar: this.tF,
             tSom: this.tS,
@@ -1068,8 +1068,11 @@ class Motor {
         this.usa(this.P.s, U);
         g.bindVertexArray(this.vs);
         g.drawElements(g.TRIANGLES, this.J.sec.sueI[2], this.J.i32 ? g.UNSIGNED_INT : g.UNSIGNED_SHORT, 0);
+        g.enable(g.POLYGON_OFFSET_FILL);
+        g.polygonOffset(0, 200);
         g.bindVertexArray(this.vq);
         g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+        g.disable(g.POLYGON_OFFSET_FILL);
         info.llamadas += ve.length * 3 + 2;
         g.depthMask(false);
         {

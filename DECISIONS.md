@@ -1,5 +1,18 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-24 · Cada capital abre con su ciudad en 3D, de noche
+- **Por qué:** «Siguiente a mejorar» (Pablo). En la app, la misma escena le pareció «MARAVILLOSOSOOOO»; la web lleva la suya (`src/components/capital/ciudad-viva.tsx` de la app).
+- **Qué hace:** la cámara baja sobre la ciudad y enciende los templos de la jornada. Al deslizar vuela de templo en templo; al tocar un cirio cambia de jornada; «Entrar» baja al templo y abre su ficha. Lo que ya tenía la página sigue debajo.
+- **En el móvil** la vista general se ciñe a los templos del centro: con todos dentro, uno muy apartado dejaba la ciudad diminuta y con una sola foto. Se va por hora de salida; la lista de abajo sigue en su orden.
+- **Sin partes vacías** (Pablo, al ver el vídeo: «me encanta pero el diseño podria ser algo mejor sin partes vacias no?»): banco de hornacinas con las hermandades del día, fotos más grandes, la jornada y el puesto junto a la capital, la ciudad más cerca, y debajo sigue la noche con el lema y las puertas a «En la calle» y «Calendario», donde había un hueco blanco.
+- **Caras y encuadres** de los medallones, medidos a mano donde el automático cortaba (`site/data/caras-medallon.json`).
+- **Solo templos, sin recorridos** (regla de Pablo fuera de temporada). Las luces son las calles a menos de 74 m de cada templo; no son un itinerario.
+- **La imagen fija y la ciudad son el mismo cuadro:** `tools/ciudad3d-cartel.mjs` saca la imagen con el motor de la web, y el 3D empieza en esa vista (`site/data/ciudad-cartel.json`). Si cambia el motor, la noche o las ciudades, hay que volver a sacarlas.
+- **El mar** se cortaba a filo donde acaba el mapa (unos 3 km): en esta cabecera se va perdiendo antes (`uBor`, en `tools/ciudad3d-motor.mjs`). Y de lejos desaparecía en Cádiz, a la misma altura que el suelo: el suelo va ahora un pelo por debajo, como en la app. Eso vale para todas las ciudades en 3D.
+- **Sin 3D** (sin WebGL2 en hilos, con ahorro de datos o si el aparato no puede): queda la imagen fija y se pasan las hermandades igual. Sin JavaScript, los cirios llevan a la lista de su jornada.
+- La foto de la capital y su crédito pasan a «Historia». La colgadura ya no sale en esta página.
+- Código: `site/capital.mjs`, `site/assets/capital.js` y `site/assets/capital.css`.
+
 ## 2026-12-24 · «Próxima Semana Santa»: la semana a la luz de un cirio
 - **Por qué:** Pablo, bajando por la página en su iPhone: «hay que pensar en diseños para que estar en estas seccion sea agradable mientras bajas y no se haga pesado». Eran seis pantallas de letra seguida sobre gris y ocho tarjetas iguales.
 - **Qué hace:** la página sigue de noche después de la calle. Un cirio alumbra lo que se lee y se consume al bajar; el Domingo de Resurrección amanece. Pablo lo eligió frente a una noche por tarjeta, de lado.

@@ -1,0 +1,172 @@
+/* Ocho Capitales · la cabecera de cada capital: su ciudad en 3D, de noche (site/capital.mjs, assets/capital.js). Siempre a oscuras, con tema claro o no. */
+.oc-main:has(> .cv), main:has(.cv) { overflow: visible; }
+.cv { --alto: calc(100vh - var(--header-h) - var(--tabbar-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 8px); --lado: max(18px, calc(50vw - 640px + var(--gutter))); --oro: #f0d79c;
+  position: relative; display: flex; flex-direction: column; height: clamp(max(430px, 27rem), var(--alto), max(980px, 27rem)); margin: 0 calc(50% - 50vw); overflow: hidden; isolation: isolate; color: #fbf6ee; background: #14081d; }
+@supports (height: 100svh) { .cv { --alto: calc(100svh - var(--header-h) - var(--tabbar-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 8px); } }
+@media (min-width: 960px) { .cv { --tabbar-h: -8px; } main:has(.cv) { padding-top: 0; } }
+main:has(.cv) .oc-crumbs { position: relative; z-index: 7; height: 0; overflow: visible; }
+main:has(.cv) .oc-crumbs ol { padding-top: 10px; margin: 0; color: rgb(255 255 255 / .8); font-family: var(--sans); font-size: .95rem; letter-spacing: 0; text-transform: none; }
+main:has(.cv) .oc-crumbs a, main:has(.cv) .oc-crumbs [aria-current], main:has(.cv) .oc-crumbs li:nth-last-child(2) a { color: #fff; text-shadow: 0 1px 8px rgb(12 4 20 / .7); }
+
+.cv-fondo, .cv-lona, .cv-marcas, .cv-velo, .cv-cartel { position: absolute; inset: 0; }
+.cv-fondo { z-index: -1; overflow: hidden; }
+.cv-cartel { width: 100%; height: 100%; object-fit: cover; }
+.cv-lona canvas { display: block; width: 100%; height: 100%; opacity: 0; }
+.va-3d .cv-lona canvas { opacity: 1; transition: opacity .4s linear; }
+.cv-velo { background: linear-gradient(180deg, rgb(14 5 22 / .78), rgb(14 5 22 / .36) 15%, rgb(14 5 22 / 0) 34%, rgb(14 5 22 / 0) 46%, rgb(14 5 22 / .8) 70%, #0e0516 88%); }
+/* cubre también la barra de arriba y la de abajo: al entrar en una hermandad nada aparece de golpe */
+.cv-umbral { position: fixed; z-index: 90; inset: 0; background: #0e0516; opacity: 0; visibility: hidden; pointer-events: none; }
+.cv-umbral.es-noche { opacity: 1; visibility: visible; transition: opacity .26s linear .26s; }
+
+.cv-tit { --d: 0; position: absolute; z-index: 2; left: var(--lado); top: max(50px, 3.1rem); margin: 0; font: 400 min(30vw, 7.4rem)/.8 Karantina, serif; letter-spacing: 0; color: #fff; pointer-events: none; transform-origin: 0 0; transform: scale(calc(1 - var(--d) * .54)); text-shadow: 0 2px 22px rgb(12 4 20 / .6); }
+.cv-tit span { display: block; margin-bottom: .32em; font: 500 1.02rem/1.2 var(--sans); opacity: calc(1 - var(--d) * 1.6); }
+.cv-fav { position: absolute; z-index: 6; right: max(12px, calc(var(--lado) - 6px)); top: 8px; }
+.cv .cv-fav .oc-btn { min-height: 44px; color: #fff; background: rgb(20 8 29 / .55); border-color: rgb(240 215 156 / .5); box-shadow: none; }
+.cv .cv-fav .oc-btn .oc-i { color: var(--oro); }
+
+/* las páginas: la jornada entera y, detrás, cada hermandad. Se pasan con el dedo (scroll-snap) */
+.cv-pags { position: relative; z-index: 3; flex: 1; min-height: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; transition: opacity .48s linear .2s; }
+.cv-pags::-webkit-scrollbar { display: none; }
+.cv-pags.se-va { opacity: 0; transition: opacity .26s linear; }
+.cv-pag { flex: none; width: 100%; box-sizing: border-box; padding: 0 var(--lado) 16px; scroll-snap-align: start; scroll-snap-stop: always; }
+.cv-todas { display: flex; flex-direction: column; justify-content: flex-end; }
+.cv-dia-t { margin: 0; font: 400 min(17vw, 5.4rem)/.86 Karantina, serif; color: #fff; }
+.cv-dia-s { margin: 6px 0 0; font-size: 1rem; line-height: 1.4; color: rgb(251 246 238 / .92); }
+.cv:not(.es-viva) .cv-dia-s { visibility: hidden; }
+.cv-herm { display: flex; align-items: flex-end; gap: 16px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.cv-herm:hover, .cv-herm:focus { color: inherit; }
+.cv-marco { --d: 0; flex: none; display: block; width: 128px; height: 196px; padding: 5px; box-sizing: border-box; border-radius: 6px; background: linear-gradient(150deg, #fff0c4, #c9a14a 30%, #7a5a16 55%, #d9b560 78%, #fbe9c0); box-shadow: 0 16px 30px rgb(0 0 0 / .65); }
+.es-par .cv-marco { width: 158px; }
+.cv-herm .cv-marco { transform: perspective(700px) translateX(calc(var(--d) * -34px)) rotateY(calc(var(--d) * 46deg)); }
+.cv-herm { --d: 0; } .cv-herm .cv-marco { --d: inherit; }
+.cv-marco > span { display: flex; gap: 2px; height: 100%; box-sizing: border-box; overflow: hidden; border: 1.5px solid #2a1030; border-radius: 3px; background: #c9a14a; }
+.cv-marco img { flex: 1; min-width: 0; width: 0; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.cv-txt { display: block; flex: 1; min-width: 0; text-shadow: 0 0 3px rgb(14 5 22 / .75), 0 1px 14px rgb(14 5 22 / .9); padding-bottom: 2px; transform: translateX(calc(var(--d) * -110px)); opacity: calc(1 - max(var(--d), -1 * var(--d)) * 1.7); }
+.cv-hora { display: block; font: 400 2.75rem/.92 Karantina, serif; font-variant-numeric: tabular-nums; color: var(--oro); }
+.cv-nombre { display: block; font: 400 var(--t, 3.6rem)/.88 Karantina, serif; color: #fff; text-wrap: balance; }
+.cv-sede { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 5px; font-size: .95rem; line-height: 1.32; color: rgb(251 246 238 / .92); }
+.cv-entrar { display: inline-flex; align-items: center; gap: 6px; height: 40px; margin-top: 11px; padding: 0 16px; border: 1px solid rgb(240 215 156 / .6); border-radius: 20px; font-weight: 600; font-size: .95rem; color: #fff; background: #4a2175; }
+.cv-entrar svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cv-herm:focus-visible { outline: 0; } .cv-herm:focus-visible .cv-entrar { outline: 3px solid var(--oro); outline-offset: 3px; }
+
+/* medallones y resplandores: los coloca capital.js donde dice la cámara; el punto es el pie */
+.cv-marcas { pointer-events: none; contain: strict; }
+.cv-marcas > * { position: absolute; left: 0; top: 0; will-change: transform; transform: translate3d(-999px, -999px, 0); }
+.cv-lumbre { width: 140px; height: 140px; margin: -70px 0 0 -70px; background: radial-gradient(circle, rgb(255 206 120 / .75), rgb(255 170 70 / .3) 28%, rgb(255 150 50 / .08) 52%, rgb(255 150 50 / 0) 70%); }
+.cv-medalla { width: 62px; height: 92px; margin: -92px 0 0 -31px; transform-origin: 50% 100%; }
+.cv-medalla > div { position: relative; box-sizing: border-box; width: 62px; height: 62px; display: grid; place-items: center; overflow: hidden; border: 3px solid #d2ab56; border-radius: 50%; font: 400 2.1rem/1 Karantina, serif; color: var(--oro); background: var(--c); box-shadow: 0 0 0 1px #7a5a16, 0 8px 18px rgb(0 0 0 / .6); }
+.cv-medalla img { position: absolute; max-width: none; object-fit: cover; }
+.cv-medalla > i { display: block; width: 2px; height: 30px; margin: 0 auto; background: linear-gradient(#f6e2a8, rgb(246 226 168 / .35)); }
+
+.cv-mandos { position: absolute; z-index: 5; right: var(--lado); bottom: calc(158px + var(--sube, 0px)); display: none; gap: 10px; }
+.cv-mandos[hidden] { display: none !important; }
+.cv-mandos button { width: 48px; height: 48px; padding: 0; border: 1px solid rgb(240 215 156 / .6); border-radius: 50%; color: #fff; background: rgb(20 8 29 / .72); cursor: pointer; }
+.cv-mandos button:hover { background: #4a2175; } .cv-mandos button:disabled { opacity: .35; cursor: default; }
+.cv-mandos svg { display: block; width: 22px; height: 22px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) and (pointer: fine) { .cv-mandos { display: flex; } }
+.cv-cinta { position: relative; z-index: 4; flex: none; height: 2px; margin: 0 var(--lado); background: rgb(240 215 156 / .2); }
+.cv-cinta i { display: block; height: 100%; background: var(--oro); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* la candelería: cada jornada, un cirio, más alto cuantas más hermandades salen */
+.cv-cirios { position: relative; z-index: 4; flex: none; margin-top: 8px; }
+.cv-cirios ul { position: relative; display: flex; margin: 0; padding: 0 calc(var(--lado) - 8px) 12px; list-style: none; overflow: auto hidden; scrollbar-width: none; }
+.cv-cirios ul::-webkit-scrollbar { display: none; }
+.cv-cirios li { flex: none; margin: 0; }
+.cv-cirio { display: block; width: 78px; text-align: center; text-decoration: none; color: rgb(251 246 238 / .84); }
+.cv-cera { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 78px; border-bottom: 3px solid #c9a14a; border-image: linear-gradient(#f0d79c, #c9a14a 40%, #7a5a16) 1; }
+.cv-cera > span { position: relative; width: 20px; height: calc(41px + 28px * var(--n)); overflow: hidden; }
+.cv-cera > span i { position: absolute; left: 0; top: 0; width: 20px; height: 76px; background: url("img/cirio-apagado.webp") 0 0 / 100% 100%; }
+.cv-cera > span i:nth-child(2) { background-image: url("img/cirio-encendido.webp"); opacity: 0; transition: opacity .16s linear; }
+.cv-cera > span i:nth-child(3) { background-image: url("img/cirio-llama.webp"); opacity: 0; transform: scale(.5, .2); transform-origin: 50% 21px; transition: opacity .16s linear, transform .16s linear; }
+.cv-halo { position: absolute; left: 50%; bottom: calc(-20px + 28px * var(--n)); width: 104px; height: 104px; margin-left: -52px; background: radial-gradient(circle, rgb(255 190 96 / .42), rgb(255 160 70 / .14) 36%, rgb(255 150 60 / 0) 68%); opacity: 0; transition: opacity .3s linear; pointer-events: none; }
+.cv-cirio[aria-current] .cv-halo, .cv-cirio[aria-current] .cv-cera > span i { opacity: 1; transform: none; transition: opacity .52s var(--ease-out) .09s, transform .52s var(--ease-out) .09s; }
+.cv-dia { display: block; min-height: 36px; padding: 7px 4px 0; font: 400 1.25rem/.9 Karantina, serif; }
+.cv-cirio[aria-current] { color: var(--oro); }
+.cv-cirio:focus-visible { outline: 0; } .cv-cirio:focus-visible .cv-dia { outline: 2px solid var(--oro); outline-offset: 2px; border-radius: 4px; }
+/* erCuñao taparía los cirios: mientras se ve la ciudad, espera */
+html:has(.cv.se-ve) .oc-cunao-btn { display: none; }
+
+@media (min-width: 760px) {
+  .cv-tit { font-size: clamp(8rem, 13vw, 14rem); top: 60px; transform: scale(calc(1 - var(--d) * .62)); }
+  .cv-tit span { font-size: 1.35rem; margin-bottom: .5em; }
+  .cv-velo { background: linear-gradient(90deg, rgb(14 5 22 / .72), rgb(14 5 22 / .2) 38%, rgb(14 5 22 / 0) 60%), linear-gradient(180deg, rgb(14 5 22 / .5), rgb(14 5 22 / 0) 26%, rgb(14 5 22 / 0) 62%, rgb(14 5 22 / .9) 90%); }
+  .cv-herm { gap: 28px; } .cv-marco { width: 196px; height: 292px; padding: 7px; } .es-par .cv-marco { width: 268px; }
+  .cv-txt { max-width: 560px; } .cv-hora { font-size: 3.8rem; } .cv-sede { font-size: 1.08rem; } .cv-entrar { height: 44px; border-radius: 22px; padding: 0 20px; }
+  .cv-cirios ul { padding-inline: var(--lado); }
+  .cv-cirios li { flex: 1 0 88px; } .cv-cirio { width: auto; }
+}
+@media (max-height: 640px) {
+  .cv-marco { height: 140px; width: 96px; } .es-par .cv-marco { width: 118px; } .cv-hora { font-size: 2.1rem; } .cv-dia-s { font-size: .95rem; } .cv-pag { padding-bottom: 12px; }
+  .cv-tit { font-size: min(24vw, 6rem); top: max(46px, 2.9rem); } .cv-dia-t { font-size: min(14vw, 4.4rem); } .cv-mandos { bottom: calc(134px + var(--sube, 0px)); }
+  .cv-cera { height: 60px; } .cv-cera > span { height: calc(32px + 20px * var(--n)); } .cv-halo { bottom: calc(-29px + 20px * var(--n)); } .cv-cirios ul { padding-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .cv *, .cv-umbral { transition: none !important; } .cv-herm .cv-marco, .cv-txt { transform: none; opacity: 1; } }
+
+/* apaisado: titular a la izquierda, la ciudad a la derecha y los cirios más cortos, para que quepa todo */
+@media (max-height: 480px) and (min-width: 560px) {
+  .cv { height: clamp(max(300px, 19rem), var(--alto), 980px); }
+  .cv-tit { font-size: 4.2rem; top: 42px; } .cv-tit span { font-size: .95rem; margin-bottom: .3em; } .cv-dia-t { font-size: 3.1rem; } .cv-hora { font-size: 1.8rem; } .cv-marco { height: 118px; width: 82px; } .es-par .cv-marco { width: 104px; } .cv-herm { gap: 14px; }
+  .cv-entrar { margin-top: 6px; } .cv-sede { -webkit-line-clamp: 1; } .cv-mandos { bottom: 96px; }
+  .cv-cirios { margin-top: 4px; } .cv-cera { height: 44px; } .cv-cera > span { height: calc(22px + 14px * var(--n)); } .cv-halo { bottom: calc(-38px + 14px * var(--n)); } .cv-dia { min-height: 24px; padding-top: 4px; font-size: 1.1rem; white-space: nowrap; } .cv-cirio { width: 104px; } .cv-cirios ul { padding-bottom: 4px; }
+}
+
+/* debajo sigue la noche: el lema, la cifra y las dos puertas, sin un hueco blanco entre medias */
+.cv-pie { position: relative; display: grid; gap: 22px; margin: 0 calc(50% - 50vw) 30px; padding: 26px var(--lado) 30px; color: #fbf6ee; background: linear-gradient(#0e0516, #21102f); }
+.cv-pie, .cv { --lado: max(18px, calc(50vw - 640px + var(--gutter))); }
+.cv-pie .cv-lema { margin: 0; font: 400 2.05rem/1.02 Karantina, serif; text-wrap: pretty; }
+.cv-pie .cv-meta { margin: 10px 0 0; color: #f0d79c; }
+.cv-puertas { display: grid; gap: 12px; }
+.cv-puertas .oc-calle-acceso { margin: 0; border: 1px solid rgb(240 215 156 / .45); border-radius: 6px; box-shadow: none; }
+.cv-puertas .oc-calle-acceso:focus-visible { outline: 3px solid #f0d79c; outline-offset: 3px; }
+@media (min-width: 760px) { .cv-pie { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px; padding-block: 34px 40px; } .cv-pie .cv-lema { font-size: 2.7rem; } .cv-puertas { grid-template-columns: 1fr 1fr; } .cv-puertas .oc-calle-acceso { flex-direction: column; align-items: flex-start; gap: 10px; } }
+.cv-foto { margin: 0 0 18px; } .cv-foto img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 6px; }
+
+/* el banco del retablo: las hermandades de la jornada, cada una en su hornacina */
+.cv-tira { display: flex; justify-content: space-between; } .cv-tira.es-ancha { justify-content: flex-start; }
+.cv-tira.es-dentro { gap: 4px; height: 86px; margin-top: 12px; } .cv-tira.es-fuera { display: none; }
+.cv-nicho { flex: 1 1 0; min-width: 0; max-width: 64px; padding: 0; border: 0; background: none; color: #fbf6ee; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cv-arco { position: relative; display: grid; place-items: center; height: 64px; overflow: hidden; box-sizing: border-box; border: 2px solid #c9a14a; border-radius: 40px 40px 3px 3px; font: 400 1.8rem/1 Karantina, serif; color: var(--oro); background: var(--c); }
+.cv-cara { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1; transform: translateX(-50%); display: grid; place-items: center; }
+.cv-cara img { position: absolute; max-width: none; object-fit: cover; }
+.cv-nicho b { display: block; font: 400 min(1.2rem, 21px)/1 Karantina, serif; padding-top: 3px; font-variant-numeric: tabular-nums; color: var(--oro); }
+.cv-nicho-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cv-nicho-s { display: none; }
+/* con pocas hermandades, el nombre cabe al lado */
+.es-ancha .cv-nicho { max-width: 340px; display: flex; align-items: center; gap: 10px; text-align: left; } .es-ancha .cv-arco { flex: none; width: 56px; } .es-ancha .cv-nicho-n { position: static; display: block; width: auto; height: auto; clip-path: none; white-space: normal; font: 400 1.25rem/.9 Karantina, serif; }
+.es-dentro.es-ancha { height: 68px; } .es-dentro.es-ancha .cv-nicho { flex: 1 1 auto; }
+.cv-nicho:focus-visible { outline: 0; } .cv-nicho:focus-visible .cv-arco { outline: 3px solid var(--oro); outline-offset: 2px; }
+.cv-donde { position: absolute; z-index: 2; left: var(--lado); top: calc(max(50px, 3.1rem) + min(4.2rem, 76px)); max-width: 7.6rem; margin: 0; font: 400 min(1.35rem, 24px)/.95 Karantina, serif; color: #fff; opacity: 0; pointer-events: none; text-shadow: 0 1px 10px rgb(12 4 20 / .8); }
+.cv-donde span { display: block; margin-top: 3px; color: var(--oro); }
+.cv-tits { display: none; }
+/* en la pantalla de un móvil corriente, todo un punto más bajo: que entre los titulares se vea la ciudad */
+@media (max-width: 480px) and (max-height: 760px) {
+  .cv-tit { font-size: min(25vw, 6.4rem); } .cv-tit span { margin-bottom: .2em; } .cv-dia-t { font-size: min(14.5vw, 4.6rem); } .cv-dia-s { margin-top: 3px; font-size: .95rem; }
+  .cv-tira.es-dentro { height: 78px; margin-top: 8px; } .es-dentro .cv-arco { height: 58px; } .es-dentro .cv-nicho b { font-size: min(1.1rem, 20px); } .es-dentro.es-ancha { height: 60px; } .cv-todas { padding-bottom: 8px; }
+  .cv-cera { height: 66px; } .cv-cera > span { height: calc(33px + 24px * var(--n)); } .cv-halo { bottom: calc(-28px + 24px * var(--n)); } .cv-cirios { margin-top: 4px; } .cv-cirios ul { padding-bottom: 6px; }
+}
+@media (max-height: 480px) and (min-width: 560px) { .cv-tira.es-dentro, .cv-donde { display: none; } }
+.cv .cv-tira:empty { visibility: hidden; } .cv.va-sola .cv-tira { display: none; }
+@media (min-width: 760px) { .cv-donde { top: calc(60px + .7rem); max-width: none; font-size: min(1.9rem, 32px); } }
+@media (scripting: none) { .cv-tira { display: none !important; } }
+@media (min-width: 760px) and (min-height: 690px) {
+  .cv-tira.es-dentro { display: none; }
+  .cv-tira.es-fuera { position: relative; z-index: 4; flex: none; display: flex; gap: 10px; height: 160px; margin: 4px var(--lado) 0; }
+  .es-fuera .cv-nicho { max-width: none; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; text-align: left; border-top: 1px solid rgb(240 215 156 / .3); padding-top: 12px; }
+  .es-fuera .cv-arco { flex: none; width: 62px; height: 74px; transition: border-color .2s linear; }
+  .es-fuera .cv-nicho b { font-size: 1.5rem; padding-top: 6px; }
+  .es-fuera .cv-nicho-n { position: static; display: block; width: auto; height: auto; clip-path: none; white-space: normal; font: 400 1.3rem/.9 Karantina, serif; }
+  .es-fuera.es-ancha { height: 104px; } .es-fuera.es-ancha .cv-nicho { flex-direction: row; align-items: center; } .son-pocas .cv-nicho-s { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 5px; font: 500 .95rem/1.3 var(--sans); color: rgb(251 246 238 / .85); } .es-ancha .cv-nicho { gap: 12px; } .es-fuera.es-ancha .cv-nicho b { padding: 0; font-size: 1.8rem; } .es-fuera.es-ancha .cv-arco { width: 66px; } .es-fuera.es-ancha .cv-nicho-n { font-size: 1.6rem; }
+  .es-fuera .cv-nicho:hover .cv-arco, .es-fuera [aria-current] .cv-arco { border-color: #fff0c4; }
+  .es-fuera [aria-current] { border-top-color: var(--oro); box-shadow: 0 -2px 0 var(--oro); }
+  .cv-cinta { display: none; }
+  .cv-marco { --al: clamp(180px, calc(62svh - 96px - var(--tira, 104px)), 430px); height: var(--al); width: calc(var(--al) * .68); } .es-par .cv-marco { width: calc(var(--al) * .92); }
+  .cv-tits { display: block; margin-top: 4px; max-width: 30rem; font-size: 1rem; line-height: 1.35; color: rgb(251 246 238 / .8); }
+}
+
+/* portátiles bajos: la foto y el nombre no llegan al titular */
+@media (min-width: 760px) and (min-height: 690px) and (max-height: 800px) { .cv-hora { font-size: 3rem; } .es-fuera .cv-arco { height: 62px; width: 56px; } .es-fuera.es-ancha .cv-arco { width: 56px; } .cv-tira.es-fuera { height: 138px; } .es-fuera .cv-nicho-n { font-size: 1.2rem; } .cv-tira.es-fuera.es-ancha { height: 86px; } }
+
+@media (min-width: 760px) and (min-height: 690px) and (max-height: 740px) { .cv-tits { display: none; } .son-pocas .cv-nicho-s { -webkit-line-clamp: 1; } }
+@media (max-width: 1000px) { .son-pocas .cv-nicho-s { display: none; } }
+/* en una ventana estrecha con ratón, las flechas no pisan las frases */
+@media (hover: hover) and (pointer: fine) and (max-width: 759px) { .cv-dia-s { padding-right: 118px; } .cv-mandos { bottom: calc(144px + var(--sube, 0px)); } }
