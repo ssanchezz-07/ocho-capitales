@@ -18,11 +18,11 @@
   // hasta dónde llega lo escrito por arriba: el titular a la izquierda, los botones a la derecha
   function techoDe(x, p) { var ancho = W > 900 && H > 520; return p < 0.5 && x < (ancho ? W * 0.3 : 250) ? (ancho ? 230 : 150) : 64; }
   /** La vista de toda la jornada. La cámara se corre y se aleja hasta que caben los templos entre el titular y los nombres; si uno muy apartado obligaba a
-   *  verlo todo diminuto (en el móvil, casi siempre), se prueba a ceñirse a los del centro y se queda la vista en la que más hermandades se ven. */
+   *  verlo todo diminuto (en el móvil, casi siempre), se prueba a ceñirse a los del centro y se queda la vista en la que más hermandades se ven; a igualdad, la más cercana. */
   function deLejos(ps) {
     var med = function (l) { return l.slice().sort(function (a, b) { return a - b; })[l.length >> 1] || 0; }, cx = med(ps.map(function (p) { return p.x; })), cy = med(ps.map(function (p) { return p.y; }));
     var lej = function (p) { return Math.hypot(p.x - cx, p.y - cy); }, cerca = ps.filter(function (p) { return lej(p) < 3200; }).sort(function (a, b) { return lej(a) - lej(b); }), mejor = null;
-    [1, 0.86, 0.72, 0.58, 0.44].forEach(function (z) { var n = Math.max(2, Math.ceil(cerca.length * z)), v = encaja(cerca.slice(0, n), cx, cy), c = seVen(v, ps).filter(Boolean).length; if (!mejor || c > mejor.c) mejor = { v: v, c: c }; });
+    [1, 0.86, 0.72, 0.58, 0.44, 0.3].forEach(function (z) { var n = Math.max(2, Math.ceil(cerca.length * z)), v = encaja(cerca.slice(0, n), cx, cy), c = seVen(v, ps).filter(Boolean).length + Math.min(0.9, Math.log(v.e / 0.05) * 0.8); if (!mejor || c > mejor.c) mejor = { v: v, c: c }; });
     return mejor.v;
   }
   function encaja(cerca, cx, cy) {
@@ -32,14 +32,14 @@
     for (var n = 0; n < 24; n++) {
       var k = camara(v), a = 1e9, b = -1e9, c = 1e9, d = -1e9; cerca.forEach(function (p) { var q = proyecta(k, p.x, p.y); a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); });
       v.x += ((a + b) / 2 - (x0 + x1) / 2) / v.e * 0.6; v.y += ((c + d) / 2 - (y0 + y1) / 2) / v.e * 0.6;
-      v.e = acota(v.e * Math.pow(Math.min((x1 - x0) / Math.max(1, b - a), (y1 - y0) / Math.max(1, d - c)), 0.6), 0.05, 0.42);
+      v.e = acota(v.e * Math.pow(Math.min((x1 - x0) / Math.max(1, b - a), (y1 - y0) / Math.max(1, d - c)), 0.6), 0.05, W < 480 ? 0.15 : 0.42);
     }
     return v;
   }
   /** Cuáles se ven enteras desde esa vista, sin pisar lo escrito ni otra foto */
   function seVen(v, ps) {
-    var k = camara(v), l = [], piso = H - abajo;
-    return ps.map(function (p) { var q = p.si === false ? null : proyecta(k, p.x, p.y), si = q && q[0] > 34 && q[0] < W - 34 && q[1] - ALTO * CHICA > techoDe(q[0], 0) + 16 && q[1] < piso - 56 && l.every(function (b) { return Math.hypot(q[0] - b[0], q[1] - b[1]) >= HUECO; }); if (si) l.push(q); return si ? 1 : 0; });
+    var k = camara(v), l = [], piso = H - abajo, letras = q1('[data-dia]'), dx = letras.offsetWidth ? 24 + Math.min(W * 0.95, letras.textContent.length * parseFloat(getComputedStyle(letras).fontSize) * 0.36) : 0, dy = piso - (letras.offsetHeight + q1('[data-salen]').offsetHeight + 26);
+    return ps.map(function (p) { var q = p.si === false ? null : proyecta(k, p.x, p.y), si = q && q[0] > 34 && q[0] < W - 34 && q[1] - ALTO * CHICA > techoDe(q[0], 0) + 16 && q[1] < (q[0] < dx + (W > 1280 ? (W - 1280) / 2 : 0) ? dy : piso - 56) && l.every(function (b) { return Math.hypot(q[0] - b[0], q[1] - b[1]) >= HUECO; }); if (si) l.push(q); return si ? 1 : 0; });
   }
 
   // ---- la jornada: páginas, medallones y resplandores
@@ -79,7 +79,7 @@
     encuadra(); nombres();
   }
   function encuadra() {
-    W = sec.clientWidth; H = sec.clientHeight; abajo = q1('.cv-cirios').offsetHeight + 12;
+    W = sec.clientWidth; H = sec.clientHeight; var movil = W < 480 || H < 520; CHICA = movil ? 0.64 : 0.74; HUECO = movil ? 37 : 42; abajo = q1('.cv-cirios').offsetHeight + 12;
     var todas = []; D.dias.forEach(function (d) { d.h.forEach(function (f) { if (f.x != null) todas.push(f); }); });
     var con = filas.filter(function (f) { return f.x != null; }); lejos = deLejos(con.length ? con : todas);
     sitios = filas.map(function (f) { return f.x != null ? { x: f.x, y: f.y, si: true } : { x: lejos.x, y: lejos.y, si: false }; });
@@ -89,9 +89,9 @@
   // el nombre, lo más grande que quepa sin partir una palabra y sin pasar de tres líneas (nombreCabe en la app)
   var regla = document.createElement('canvas').getContext('2d');
   function nombres() {
-    var ancho = W > 759; regla.font = '400 100px Karantina, serif';
+    var ancho = W > 759 && H > 480; regla.font = '400 100px Karantina, serif';
     paginas.forEach(function (a, i) {
-      var n = a.querySelector('.cv-nombre'), w = n.clientWidth, s = filas[i].n.length > 20 ? (ancho ? 72 : 46) : (ancho ? 104 : H < 540 ? 46 : 64), pal = filas[i].n.split(' ').map(function (t) { return regla.measureText(t).width / 100; }), esp = regla.measureText(' ').width / 100;
+      var n = a.querySelector('.cv-nombre'), w = n.clientWidth, s = H < 400 ? 40 : filas[i].n.length > 20 ? (ancho ? 72 : 46) : (ancho ? 104 : H < 540 ? 46 : 64), pal = filas[i].n.split(' ').map(function (t) { return regla.measureText(t).width / 100; }), esp = regla.measureText(' ').width / 100;
       if (!w) return; s = Math.min(s, w / Math.max.apply(null, pal) * 0.98);
       for (; s > 24; s -= 2) { var l = 1, x = 0; pal.forEach(function (q) { if (x && (x + esp + q) * s > w) { l++; x = q; } else x += (x ? esp : 0) + q; }); if (l <= 3) break; }
       a.style.setProperty('--t', s.toFixed(1) + 'px');

@@ -43,9 +43,12 @@ export function datosCiudad({ grupos, calles, sitio, fotos, hora, url, slugify }
   }) })) };
 }
 
-/** En la escena se va de templo en templo por la hora de salida; lo de pasada la medianoche, detrás (en la lista de abajo siguen en su orden de paso) */
-const minutos = (h) => { const m = /(\d+)\D(\d+)/.exec(h.h); return m ? ((+m[1] < 7 ? 24 : 0) + +m[1]) * 60 + +m[2] : 1e4; };
-export const porHora = (hs) => hs.map((h, i) => [minutos(h), i, h]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+/** En la escena se va de templo en templo por la hora de salida; lo de pasada la medianoche, detrás, salvo si la jornada empieza de madrugada (la
+ *  Madrugá; el Sábado Santo de Cádiz, a la 01:00). La lista de abajo sigue en su orden de paso. */
+export function porHora(hs) {
+  const min = (h) => { const m = /(\d+)\D(\d+)/.exec(h.h); return m ? +m[1] * 60 + +m[2] : null; }, noche = (m) => m !== null && m < 420, suma = hs[0] && noche(min(hs[0])) ? 0 : 1440;
+  return hs.map((h, i) => { const m = min(h); return [m === null ? 1e4 : m + (noche(m) ? suma : 0), i, h]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+}
 
 /** La primera jornada que se ve: el Domingo de Ramos; si no sale nadie, la primera */
 export const diaPrimero = (grupos) => Math.max(0, grupos.findIndex(([d]) => d === 'Domingo de Ramos'));

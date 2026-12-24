@@ -105,7 +105,7 @@ html:has(.cv.se-ve) .oc-cunao-btn { display: none; }
 /* apaisado: titular a la izquierda, la ciudad a la derecha y los cirios más cortos, para que quepa todo */
 @media (max-height: 480px) and (min-width: 560px) {
   .cv { height: clamp(max(300px, 19rem), var(--alto), 980px); }
-  .cv-tit { font-size: 4.6rem; } .cv-dia-t { font-size: 3.4rem; } .cv-marco { height: 118px; width: 82px; } .es-par .cv-marco { width: 104px; } .cv-herm { gap: 14px; }
+  .cv-tit { font-size: 4.2rem; top: 42px; } .cv-tit span { font-size: .95rem; margin-bottom: .3em; } .cv-dia-t { font-size: 3.1rem; } .cv-hora { font-size: 1.8rem; } .cv-marco { height: 118px; width: 82px; } .es-par .cv-marco { width: 104px; } .cv-herm { gap: 14px; }
   .cv-entrar { margin-top: 6px; } .cv-sede { -webkit-line-clamp: 1; } .cv-mandos { bottom: 96px; }
   .cv-cirios { margin-top: 4px; } .cv-cera { height: 44px; } .cv-cera > span { height: calc(22px + 14px * var(--n)); } .cv-halo { bottom: calc(-38px + 14px * var(--n)); } .cv-dia { min-height: 24px; padding-top: 4px; font-size: 1.1rem; white-space: nowrap; } .cv-cirio { width: 104px; } .cv-cirios ul { padding-bottom: 4px; }
 }
