@@ -66,7 +66,7 @@
     if (de === tiraDe) return; tiraDe = de; tiraEn = en; c[0].textContent = c[1].textContent = ''; en.classList.toggle('es-ancha', ancha); en.classList.toggle('son-pocas', filas.length < 4); sec.classList.toggle('va-sola', filas.length < 2); // con una sola, el banco repetía lo que ya se ve
     tira = filas.map(function (f, i) {
       var b = tiraEn.appendChild(el('button', 'cv-nicho')), cara = medallon(f).firstChild; b.type = 'button'; cara.className = 'cv-cara'; b.appendChild(el('span', 'cv-arco')).appendChild(cara);
-      var t = b.appendChild(el('span')); if (f.h) t.appendChild(el('b')).textContent = f.h; t.appendChild(el('span', 'cv-nicho-n')).textContent = f.n.replace(/ \([^)]*\)$/, ''); b.setAttribute('aria-label', (f.h ? f.h + ', ' : '') + f.n);
+      var t = b.appendChild(el('span')); if (f.h) t.appendChild(el('b')).textContent = f.h; t.appendChild(el('span', 'cv-nicho-n')).textContent = f.n.replace(/ \([^)]*\)$/, ''); var mas = / \([^)]*\)$/.exec(f.n); if (mas) t.appendChild(el('span', 'oc-sr')).textContent = mas[0];
       if (f.se) t.appendChild(el('span', 'cv-nicho-s')).textContent = f.se.replace(/ \([^)]*\)$/, '');
       b.addEventListener('click', function (e) { e.stopPropagation(); vuela(i + 1, !e.detail && tiraEn.parentNode !== sec); }); return b;
     });
