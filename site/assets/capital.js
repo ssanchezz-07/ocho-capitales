@@ -38,8 +38,8 @@
   }
   /** Cuáles se ven enteras desde esa vista, sin pisar lo escrito ni otra foto */
   function seVen(v, ps) {
-    var k = camara(v), l = [], piso = H - abajo;
-    return ps.map(function (p) { var q = p.si === false ? null : proyecta(k, p.x, p.y), si = q && q[0] > 34 && q[0] < W - 34 && q[1] - ALTO * CHICA > techoDe(q[0], 0) + 16 && q[1] < piso - 56 && l.every(function (b) { return Math.hypot(q[0] - b[0], q[1] - b[1]) >= HUECO; }); if (si) l.push(q); return si ? 1 : 0; });
+    var k = camara(v), l = [], piso = H - abajo, letras = q1('[data-dia]'), dx = letras.offsetWidth ? 24 + Math.min(W * 0.95, letras.textContent.length * parseFloat(getComputedStyle(letras).fontSize) * 0.36) : 0, dy = piso - (letras.offsetHeight + q1('[data-salen]').offsetHeight + 26);
+    return ps.map(function (p) { var q = p.si === false ? null : proyecta(k, p.x, p.y), si = q && q[0] > 34 && q[0] < W - 34 && q[1] - ALTO * CHICA > techoDe(q[0], 0) + 16 && q[1] < (q[0] < dx + (W > 1280 ? (W - 1280) / 2 : 0) ? dy : piso - 56) && l.every(function (b) { return Math.hypot(q[0] - b[0], q[1] - b[1]) >= HUECO; }); if (si) l.push(q); return si ? 1 : 0; });
   }
 
   // ---- la jornada: páginas, medallones y resplandores
