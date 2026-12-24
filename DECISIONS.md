@@ -1,5 +1,14 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-24 · «Próxima Semana Santa»: la semana a la luz de un cirio
+- **Por qué:** Pablo, bajando por la página en su iPhone: «hay que pensar en diseños para que estar en estas seccion sea agradable mientras bajas y no se haga pesado». Eran seis pantallas de letra seguida sobre gris y ocho tarjetas iguales.
+- **Qué hace:** la página sigue de noche después de la calle. Un cirio alumbra lo que se lee y se consume al bajar; el Domingo de Resurrección amanece. Pablo lo eligió frente a una noche por tarjeta, de lado.
+- **Por jornadas, no por capitales:** cada noche junta su fecha, su luna (la fase real) y lo que ya se sabe de cada capital. El orden de las cofradías se abre al tocarlo. Lo pendiente va aparte. Los datos son los mismos (`site/data/semana-santa-2027.json`).
+- **Las ocho capitales**, en foto y en fila; en pantalla ancha, en cuadrícula.
+- **Gotas de cera** (Pablo: «Que le salgan y caigan gotitas de cera»): `site/assets/proxima.js`, en un lienzo del tamaño del cirio que solo se pinta mientras alguna gota se mueve.
+- **Sin JavaScript, salvo la cera:** el cirio va con `animation-timeline`. Donde no lo hay, o con «reducir movimiento», se queda quieto.
+- Código: `site/proxima.mjs` y `site/assets/proxima.css`.
+
 ## 2026-12-24 · El vuelo hasta la calle, también en el iPhone
 - **Qué pasó:** Pablo lo probó en su iPhone nada más publicarse y vio el fundido de emergencia, no el vuelo. Se preparaba después de aparecer el botón y tardaba más que él en tocar.
 - **Ahora** se descarga durante el alejamiento y se prepara en un lienzo aparte en cuanto acaba. Si se toca antes, los textos se van, la foto se acerca despacio y el vuelo sale de ahí (hasta 6 s de espera). El fundido queda solo para cuando no puede haber vuelo: sin WebGL2, con ahorro de datos o con menos de 3 GB.
