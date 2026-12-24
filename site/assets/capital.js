@@ -50,7 +50,10 @@
     n = t.appendChild(el('strong', 'cv-nombre')); n.textContent = f.n;
     if (f.se) t.appendChild(el('span', 'cv-sede')).textContent = f.se.length > 36 ? f.se.replace(/ \([^)]*\)$/, '') : f.se; // lo que va entre paréntesis (el barrio) se cortaba a medias
     t.appendChild(el('span', 'cv-entrar', 'Entrar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'));
-    a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || quieto || !va || lento) return; e.preventDefault(); entra(f.u); });
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      try { history.replaceState(Object.assign({}, history.state, { cv: [dia, filas.indexOf(f) + 1] }), ''); } catch (x) { /* al volver, la jornada de siempre */ }
+      if (quieto || !va || lento) return; e.preventDefault(); entra(f.u); });
     return a;
   }
   function monta() {
@@ -180,10 +183,12 @@
   function entra(url) { if (dentro) return; dentro = -1; pide(); umbral.classList.add('es-noche'); setTimeout(function () { location.href = url; }, BAJADA + 10); }
 
   addEventListener('pageshow', function (e) { if (!e.persisted) return; dentro = 0; umbral.classList.remove('es-noche'); pide(); });
+  // al volver de una hermandad, donde estaba
+  var vuelve = history.state && history.state.cv; if (vuelve && cirios[vuelve[0]]) dia = vuelve[0]; else vuelve = null;
   marcaDia(false);
   fetch(sec.dataset.ciudad).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     return (document.fonts ? document.fonts.load('100px Karantina', 'Aé') : Promise.resolve()).then(function () { return j; }, function () { return j; }); }).then(function (j) {
-    D = j; monta(); sec.classList.add('es-viva'); mandos.hidden = false; alPasar();
+    D = j; monta(); sec.classList.add('es-viva'); mandos.hidden = false; if (vuelve) aPagina(Math.min(vuelve[1], filas.length)); alPasar();
     pags.addEventListener('scroll', alPasar, { passive: true }); pags.addEventListener('click', alTocar);
     mandos.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) aPagina(Math.round(pags.scrollLeft / pags.clientWidth) + +b.dataset.paso, true); });
     cirios.forEach(function (a, i) { a.addEventListener('click', function (e) { otroDia(i, e); }); });

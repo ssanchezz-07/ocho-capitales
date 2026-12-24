@@ -57,7 +57,7 @@ export function cabeceraCiudad({ c, grupos, esc, slugify, favorito, attrs, img }
 <div class="cv-pags" data-pags><div class="cv-pag cv-todas"><p class="cv-dia-t" data-dia>${esc(d0)}</p><p class="cv-dia-s" data-salen>${cuantasSalen(l0.length)}</p></div></div>
 <div class="cv-mandos" hidden><button type="button" data-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="cv-cinta" aria-hidden="true"><i></i></div>
-<nav class="cv-cirios" aria-label="Jornadas de ${esc(c.nombre)}"><ul>${grupos.map(cirio).join('')}</ul></nav>
+<nav class="cv-cirios" aria-label="Elige una jornada"><ul>${grupos.map(cirio).join('')}</ul></nav>
 <div class="cv-umbral" aria-hidden="true"></div>
 </header>`;
 }
