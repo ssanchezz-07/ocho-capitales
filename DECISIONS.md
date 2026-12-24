@@ -4,6 +4,7 @@
 - **Por qué:** «Siguiente a mejorar» (Pablo). En la app, la misma escena le pareció «MARAVILLOSOSOOOO»; la web lleva la suya (`src/components/capital/ciudad-viva.tsx` de la app).
 - **Qué hace:** la cámara baja sobre la ciudad y enciende los templos de la jornada. Al deslizar vuela de templo en templo; al tocar un cirio cambia de jornada; «Entrar» baja al templo y abre su ficha. Lo que ya tenía la página sigue debajo.
 - **En el móvil** la vista general se ciñe a los templos del centro: con todos dentro, uno muy apartado dejaba la ciudad diminuta y con una sola foto. Se va por hora de salida; la lista de abajo sigue en su orden.
+- **Sin partes vacías** (Pablo, al ver el vídeo: «me encanta pero el diseño podria ser algo mejor sin partes vacias no?»): banco de hornacinas con las hermandades del día, fotos más grandes, la jornada y el puesto junto a la capital, la ciudad más cerca, y debajo sigue la noche con el lema y las puertas a «En la calle» y «Calendario», donde había un hueco blanco.
 - **Caras y encuadres** de los medallones, medidos a mano donde el automático cortaba (`site/data/caras-medallon.json`).
 - **Solo templos, sin recorridos** (regla de Pablo fuera de temporada). Las luces son las calles a menos de 74 m de cada templo; no son un itinerario.
 - **La imagen fija y la ciudad son el mismo cuadro:** `tools/ciudad3d-cartel.mjs` saca la imagen con el motor de la web, y el 3D empieza en esa vista (`site/data/ciudad-cartel.json`). Si cambia el motor, la noche o las ciudades, hay que volver a sacarlas.

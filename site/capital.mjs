@@ -35,11 +35,11 @@ export function enLasCalles(q, calles) {
 
 /** Lo que pide assets/capital.js: { dias: [{ d, id, h: [{ s, n, h, se, u, x, y, l, f }] }], t: todos los sitios }.
  *  grupos: [[día, hermandades]]; sitio(h): [x, y] en metros o null si no se sabe de dónde sale; fotos(h): [{ src, foco, ar, w, h }] (Cristo y Virgen) */
-export function datosCiudad({ grupos, calles, sitio, fotos, hora, url, slugify }) {
+export function datosCiudad({ grupos, calles, sitio, fotos, hora, url, titulares, slugify }) {
   const luz = new Map(), luces = (q) => { const k = q.join(); if (!luz.has(k)) luz.set(k, enLasCalles(q, calles)); return luz.get(k); };
   return { dias: grupos.map(([d, hs]) => ({ d, id: slugify(d), h: hs.map((h) => {
     const q = sitio(h);
-    return { n: h.nombre, h: hora(h), se: h.sede || '', u: url(h), f: fotos(h), ...(q ? { x: q[0], y: q[1], l: luces(q) } : {}) };
+    return { n: h.nombre, h: hora(h), se: h.sede || '', ti: titulares(h), u: url(h), f: fotos(h), ...(q ? { x: q[0], y: q[1], l: luces(q) } : {}) };
   }) })) };
 }
 
@@ -60,8 +60,10 @@ export function cabeceraCiudad({ c, grupos, esc, slugify, favorito, attrs, img }
   return `<header class="cv" ${attrs} style="--c:${c.color}">
 <div class="cv-fondo" aria-hidden="true"><picture><source media="(min-width: 760px)" srcset="${img('pc')}" width="1920" height="1080"><img class="cv-cartel" src="${img('m')}" alt="" width="900" height="1600" fetchpriority="high" decoding="async"></picture><div class="cv-lona"></div><div class="cv-marcas"></div><div class="cv-velo"></div></div>
 <h1 class="cv-tit"><span>Semana Santa de</span> ${esc(c.nombre)}</h1>
+<p class="cv-donde" aria-hidden="true"></p>
 <div class="cv-fav">${favorito}</div>
-<div class="cv-pags" data-pags><div class="cv-pag cv-todas" aria-live="polite"><p class="cv-dia-t" data-dia>${esc(d0)}</p><p class="cv-dia-s" data-salen>${cuantasSalen(l0.length)}</p></div></div>
+<div class="cv-pags" data-pags><div class="cv-pag cv-todas"><div aria-live="polite"><p class="cv-dia-t" data-dia>${esc(d0)}</p><p class="cv-dia-s" data-salen>${cuantasSalen(l0.length)}</p></div><div class="cv-tira es-dentro" role="group" aria-label="Hermandades de la jornada"></div></div></div>
+<div class="cv-tira es-fuera" role="group" aria-label="Hermandades de la jornada"></div>
 <div class="cv-mandos" hidden><button type="button" data-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="cv-cinta" aria-hidden="true"><i></i></div>
 <nav class="cv-cirios" aria-label="Elige una jornada"><ul>${grupos.map(cirio).join('')}</ul></nav>
