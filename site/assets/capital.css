@@ -128,21 +128,22 @@ html:has(.cv.se-ve) .oc-cunao-btn { display: none; }
 .cv-arco { position: relative; display: grid; place-items: center; height: 64px; overflow: hidden; box-sizing: border-box; border: 2px solid #c9a14a; border-radius: 40px 40px 3px 3px; font: 400 1.8rem/1 Karantina, serif; color: var(--oro); background: var(--c); }
 .cv-cara { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1; transform: translateX(-50%); display: grid; place-items: center; }
 .cv-cara img { position: absolute; max-width: none; object-fit: cover; }
-.cv-nicho b { display: block; font: 400 1.2rem/1 Karantina, serif; padding-top: 3px; font-variant-numeric: tabular-nums; color: var(--oro); }
+.cv-nicho b { display: block; font: 400 min(1.2rem, 21px)/1 Karantina, serif; padding-top: 3px; font-variant-numeric: tabular-nums; color: var(--oro); }
 .cv-nicho-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* con pocas hermandades, el nombre cabe al lado */
 .es-ancha .cv-nicho { max-width: 340px; display: flex; align-items: center; gap: 10px; text-align: left; } .es-ancha .cv-arco { flex: none; width: 56px; } .es-ancha .cv-nicho-n { position: static; display: block; width: auto; height: auto; clip-path: none; white-space: normal; font: 400 1.25rem/.9 Karantina, serif; }
 .es-dentro.es-ancha { height: 68px; } .es-dentro.es-ancha .cv-nicho { flex: 1 1 auto; }
 .cv-nicho:focus-visible { outline: 0; } .cv-nicho:focus-visible .cv-arco { outline: 3px solid var(--oro); outline-offset: 2px; }
-.cv-donde { position: absolute; z-index: 2; left: var(--lado); top: calc(max(50px, 3.1rem) + 4.2rem); max-width: 7.6rem; margin: 0; font: 400 1.35rem/.95 Karantina, serif; color: #fff; opacity: 0; pointer-events: none; text-shadow: 0 1px 10px rgb(12 4 20 / .8); }
+.cv-donde { position: absolute; z-index: 2; left: var(--lado); top: calc(max(50px, 3.1rem) + min(4.2rem, 76px)); max-width: 7.6rem; margin: 0; font: 400 min(1.35rem, 24px)/.95 Karantina, serif; color: #fff; opacity: 0; pointer-events: none; text-shadow: 0 1px 10px rgb(12 4 20 / .8); }
 .cv-donde span { display: block; margin-top: 3px; color: var(--oro); }
 .cv-tits { display: none; }
 /* en la pantalla de un móvil corriente, todo un punto más bajo: que entre los titulares se vea la ciudad */
 @media (max-width: 480px) and (max-height: 760px) {
   .cv-tit { font-size: min(25vw, 6.4rem); } .cv-tit span { margin-bottom: .2em; } .cv-dia-t { font-size: min(14.5vw, 4.6rem); } .cv-dia-s { margin-top: 3px; font-size: .95rem; }
-  .cv-tira.es-dentro { height: 78px; margin-top: 8px; } .es-dentro .cv-arco { height: 58px; } .es-dentro .cv-nicho b { font-size: 1.1rem; } .es-dentro.es-ancha { height: 60px; } .cv-todas { padding-bottom: 8px; }
+  .cv-tira.es-dentro { height: 78px; margin-top: 8px; } .es-dentro .cv-arco { height: 58px; } .es-dentro .cv-nicho b { font-size: min(1.1rem, 20px); } .es-dentro.es-ancha { height: 60px; } .cv-todas { padding-bottom: 8px; }
   .cv-cera { height: 66px; } .cv-cera > span { height: calc(33px + 24px * var(--n)); } .cv-halo { bottom: calc(-28px + 24px * var(--n)); } .cv-cirios { margin-top: 4px; } .cv-cirios ul { padding-bottom: 6px; }
 }
+@media (max-height: 480px) and (min-width: 560px) { .cv-tira.es-dentro, .cv-donde { display: none; } }
 @media (scripting: none) { .cv-tira { display: none !important; } }
 @media (min-width: 760px) and (min-height: 641px) {
   .cv-tira.es-dentro { display: none; }

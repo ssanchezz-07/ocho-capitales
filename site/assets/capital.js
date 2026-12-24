@@ -58,7 +58,7 @@
   /** El banco del retablo: las hermandades de la jornada en sus hornacinas, por hora de salida. Dentro de la primera página en el móvil; en el ordenador, siempre a la vista */
   var tira = [], tiraEn = null;
   function banco() {
-    var c = sec.querySelectorAll('.cv-tira'); tiraEn = c[1].offsetHeight ? c[1] : c[0]; c[0].textContent = c[1].textContent = ''; tiraEn.classList.toggle('es-ancha', filas.length < (tiraEn === c[1] ? 7 : 4));
+    var c = sec.querySelectorAll('.cv-tira'); tiraEn = c[1].offsetHeight ? c[1] : c[0]; c[0].textContent = c[1].textContent = ''; tiraEn.classList.toggle('es-ancha', filas.length < (tiraEn === c[1] ? Math.min(7, sec.clientWidth / 200) : 4));
     tira = filas.map(function (f, i) {
       var b = tiraEn.appendChild(el('button', 'cv-nicho')), cara = medallon(f).firstChild; b.type = 'button'; cara.className = 'cv-cara'; b.appendChild(el('span', 'cv-arco')).appendChild(cara);
       var t = b.appendChild(el('span')); if (f.h) t.appendChild(el('b')).textContent = f.h; t.appendChild(el('span', 'cv-nicho-n')).textContent = f.n;
