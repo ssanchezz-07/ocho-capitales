@@ -252,6 +252,9 @@
   .oc-vuela :is(.oc-header, .oc-tabbar, .oc-tabpill, .oc-vela *), .oc-llega :is(.oc-tabpill, .oc-vela *) { view-transition-name: none !important; }
   :is(.oc-llega, .oc-vuela)::view-transition-old(root) { animation: oc-vuelo-queda .2s linear both; }
   :is(.oc-llega, .oc-vuela)::view-transition-new(root) { animation: oc-vuelo-funde .18s linear both; mix-blend-mode: normal; }
+  /* sin la página abierta de antemano, el último cuadro del vuelo se queda un poco más: lo que tarda en estar la imagen */
+  .oc-llega.oc-sinprevia::view-transition-old(root) { animation-duration: .5s; }
+  .oc-llega.oc-sinprevia::view-transition-new(root) { animation-delay: .3s; }
   .oc-llega::view-transition-new(oc-header) { animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
   /* la cabecera y las migas bajan juntas, como una hoja, sobre la misma noche del vuelo; y la barra de abajo sube sobre las velas */
   .oc-llega .oc-crumbs { position: relative; z-index: 8; background: var(--bg); box-shadow: 50vw 0 var(--bg), -50vw 0 var(--bg); animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }

@@ -266,7 +266,7 @@
   }
   // Sin la otra página abierta de antemano (Safari, Firefox, o tocando muy pronto), al llegar habría un instante a oscuras: se le pasa el último cuadro, y empieza con él
   function guarda() {
-    if (enlace.hasAttribute('data-previa') && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) return;
+    if (enlace.hasAttribute('data-previa') && 'prerendering' in document) return; // Safari entiende las reglas, pero solo descarga: no abre la página
     vuelo(sb, ultimo / 1000, 0); var q = aire.getBoundingClientRect(), l = document.createElement('canvas'), e = Math.min(1, 900 / Math.max(aire.width, 1)); l.width = Math.round(aire.width * e); l.height = Math.round(aire.height * e);
     l.getContext('2d').drawImage(aire, 0, 0, l.width, l.height); sessionStorage.setItem('oc-cuadro', Math.round(q.width) + '|' + Math.round(q.height) + '|' + l.toDataURL('image/jpeg', .8));
   }
