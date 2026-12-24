@@ -101,7 +101,7 @@
     var todas = []; D.dias.forEach(function (d) { d.h.forEach(function (f) { if (f.x != null) todas.push(f); }); });
     var con = filas.filter(function (f) { return f.x != null; }); lejos = deLejos(con.length ? con : todas);
     sitios = filas.map(function (f) { return f.x != null ? { x: f.x, y: f.y, si: true } : { x: lejos.x, y: lejos.y, si: false }; });
-    sec.style.setProperty('--tira', q1('.es-fuera').offsetHeight + 'px'); sec.style.setProperty('--sube', tiraEn.offsetHeight + 'px');
+    sec.style.setProperty('--tira', q1('.es-fuera').offsetHeight + 'px'); subeN = tiraEn.offsetHeight; flechas();
     // en la vista de toda la jornada no caben todas las fotos: se decide de una vez cuáles, para que ninguna se quede a medio encoger
     caben = seVen(lejos, sitios);
   }
@@ -196,8 +196,11 @@
     tit.style.setProperty('--d', Math.min(1, pag).toFixed(3)); cinta.style.transform = 'scaleX(' + Math.max(0.02, pag / filas.length).toFixed(4) + ')';
     if (!quieto) paginas.forEach(function (a, i) { var d = x - i - 1; if (Math.abs(d) > 1.1) return; a.style.setProperty('--d', acota(d, -1, 1).toFixed(3)); });
     if (n !== nicho) marcaNicho(n); donde.style.opacity = acota(pag * 2.5 - 1.5, 0, 1).toFixed(2);
-    mandos.firstElementChild.disabled = n <= 0; mandos.lastElementChild.disabled = n >= filas.length; pide();
+    flechas(); mandos.firstElementChild.disabled = n <= 0; mandos.lastElementChild.disabled = n >= filas.length; pide();
   }
+  // las flechas, por encima del banco mientras se ve; si va dentro de la primera página, bajan con ella
+  var subeN = 0;
+  function flechas() { mandos.style.setProperty('--sube', (tiraEn.parentNode === sec ? subeN : subeN * (1 - Math.min(1, pag))).toFixed(1) + 'px'); }
   var nicho = -1;
   function marcaNicho(n) {
     nicho = n; tira.forEach(function (b, i) { if (i === n - 1) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
