@@ -134,11 +134,12 @@ export function escribeCabeceras({ DIST, BASE, SITE, redirecciones = [] }) {
     // siempre se piden con ?v=<huella> (build.mjs): una versión nueva es otra URL
     // todo lo que se pide con ?v=<huella> (HUELLA en build.mjs): si cambia, cambia la dirección. Antes vida.css, portada.css y los
     // del globo iban con max-age=0: en cada visita, una ida y vuelta para preguntar si habían cambiado (vida.css, además, frena el pintado)
-    ...['site.css', 'site.js', 'calle.js', 'plano.js', 'plano-pintor.js', 'sedes.js', 'sedes.css', 'cunao.js', 'cunao-ui.js', 'cunao-pinta.js', 'juegos.js', 'colabora.js', 'vida.css', 'portada.css', 'noticias.js', 'vela.js', 'vela-mar.js', 'tela.js', 'impacto.css', 'globo.js', 'globo-datos.json']
+    ...['site.css', 'site.js', 'calle.js', 'plano.js', 'plano-pintor.js', 'sedes.js', 'sedes.css', 'cunao.js', 'cunao-ui.js', 'cunao-pinta.js', 'juegos.js', 'colabora.js', 'vida.css', 'portada.css', 'noticias.js', 'vela.js', 'vela-mar.js', 'vuelo.js', 'tela.js', 'impacto.css', 'globo.js', 'globo-datos.json']
       .map((f) => [b + 'assets/' + f, ['Cache-Control: ' + fijo]]),
     [b + 'assets/vendor/*', ['Cache-Control: ' + fijo]],
     [b + 'assets/fonts/*', ['Cache-Control: ' + fijo]],
     [b + 'assets/ciudad3d/*', ['Cache-Control: ' + fijo]], // se piden con ?v=<huella>
+    [b + 'assets/vuelo/*', ['Cache-Control: ' + fijo]], // igual
     // imágenes con nombre fijo: una semana, y renovación en segundo plano durante un mes
     // fotos de assets/img: todas se piden con ?v=<huella> (localUrl y los logos de banda), así que pueden guardarse un año como el
     // CSS y el JS (PageSpeed, 14-nov). La única sin huella es la textura img/grano.png de vida.css, que no cambia.

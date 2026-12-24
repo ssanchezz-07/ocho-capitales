@@ -386,28 +386,9 @@
   }
   // la cruz de guía ya está en la calle y el paso aún no ha salido
   function soloCruz(h, t) { return !!(h.t.cruz && h.t.paso && t >= h.t.cruz[0][2] && t < h.t.paso[0][2]); }
-  // Minutos que la cruz de guía le lleva al paso a la hora t, contados por hora: en la salida, en la entrada y en cada sitio por el
-  // que pasan las dos con hora oficial (la carrera oficial, la catedral…), la diferencia entre sus horas; entre dos de esos sitios,
-  // repartida según la hora de la cruz (el cortejo se estira o se encoge por el camino). Sin cruz, o si los datos dicen que la cruz
-  // va detrás, 0: el cortejo se queda en el paso.
-  function refsVentaja(c, p) {
-    var r = [[c[0][2], p[0][2] - c[0][2]]];
-    for (var i = 1; i < c.length - 1; i++) {
-      var a = c[i]; if (a[6] || !a[4]) continue; // punto oficial de la cruz con su hora exacta
-      for (var j = 1; j < p.length - 1; j++) { var b = p[j]; if (!b[6] && b[4] && b[2] >= a[2] && b[2] - a[2] < 240 && Math.hypot(b[0] - a[0], b[1] - a[1]) < 40) { r.push([a[2], b[2] - a[2]]); break; } }
-    }
-    r.push([c[c.length - 1][2], p[p.length - 1][2] - c[c.length - 1][2]]);
-    return r.sort(function (x, y) { return x[0] - y[0]; });
-  }
-  function ventaja(h, t) {
-    var c = h.t.cruz, p = h.t.paso; if (!c || !p || !c.length || !p.length) return 0;
-    var r = h.vref || (h.vref = refsVentaja(c, p)), k = 0;
-    if (t <= r[0][0]) return Math.max(0, r[0][1]);
-    while (k < r.length - 1 && r[k + 1][0] < t) k++;
-    if (k === r.length - 1) return Math.max(0, r[k][1]);
-    var f = r[k + 1][0] > r[k][0] ? (t - r[k][0]) / (r[k + 1][0] - r[k][0]) : 0;
-    return Math.max(0, r[k][1] + (r[k + 1][1] - r[k][1]) * f);
-  }
+  // Minutos que la cruz de guía le lleva al paso a la hora t: lo que tardará él en llegar a donde está ella (OCRutas.cabeza). Cambia por el
+  // camino. Sin cruz, o si los datos dicen que va detrás, 0: el cortejo se queda en el paso.
+  function ventaja(h, t) { return OCRutas.cabeza(h, t) - t; }
   var delDia = function () { return D.hermandades.filter(function (h) { return h.d === dia; }).sort(function (a, b) { return (a.o || 0) - (b.o || 0); }); };
   function limites() { var a = Infinity, b = -Infinity; delDia().forEach(function (h) { for (var k in h.t) { var p = h.t[k]; a = Math.min(a, p[0][2]); b = Math.max(b, p[p.length - 1][2]); } }); return [a - 30, b + 30]; }
 
@@ -466,7 +447,7 @@
     var xs = [], ys = [], hs = delDia(), suma = function (p) { xs.push(p[0]); ys.push(p[1]); };
     if (!(hs.length === 1 && hs[0].x)) hs.forEach(function (h) {
       var pts = h.t.paso || h.t.cruz, a = enTramo(pts, T), c = h.t.cruz && enTramo(h.t.cruz, T); if (!a || (a.estado !== 'calle' && !(c && c.estado === 'calle'))) return;
-      var t1 = Math.min(Math.max(T, pts[0][2]) + ventaja(h, T) + OCRutas.MEDIA, pts[pts.length - 1][2]), z = enTramo(pts, t1); suma([a.x, a.y]); if (z) { for (var k = a.i + 1; k <= z.i; k++) suma(pts[k]); suma([z.x, z.y]); }
+      var t1 = Math.min(Math.max(T + ventaja(h, T), pts[0][2]) + OCRutas.MEDIA, pts[pts.length - 1][2]), z = enTramo(pts, t1); suma([a.x, a.y]); if (z) { for (var k = a.i + 1; k <= z.i; k++) suma(pts[k]); suma([z.x, z.y]); }
     });
     if (!xs.length) hs.forEach(function (h) { (h.t.paso || h.t.cruz).forEach(suma); });
     tEnc = performance.now(); if (xs.length) encuadrar(xs, ys, animar);
@@ -507,8 +488,8 @@
       var g = capas.marcas.querySelector('.oc-c-marca[data-s="' + h.s + '"]'), cz = capas.marcas.querySelector('[data-cruz="' + h.s + '"]');
       if (g && paso) ms.push({ g: g, h: h, x: paso.x, y: paso.y, px: paso.x, py: paso.y, sel: g.classList.contains('is-sel'), viva: paso.estado === 'calle' || !!(cruz && cruz.estado === 'calle') });
       if (tres && ms.length && ms[ms.length - 1].h === h) sube(ms[ms.length - 1], h);
-      if (tres && cz && cruz) { var qz = tres.pos(cruz.x, cruz.y); cz.style.display = qz[2] && tres.escala() > 0.45 ? '' : 'none'; cz.setAttribute('cx', qz[0].toFixed(1)); cz.setAttribute('cy', qz[1].toFixed(1)); cz.setAttribute('r', '4.6'); }
-      else if (cz && cruz) { cz.setAttribute('cx', cruz.x.toFixed(1)); cz.setAttribute('cy', cruz.y.toFixed(1)); cz.setAttribute('r', (4.6 * Z).toFixed(2)); }
+      if (tres && cz && cruz) { var qz = tres.pos(cruz.x, cruz.y); cz.style.display = qz[2] && tres.escala() > 0.45 && !OCRutas.detras(h, T) ? '' : 'none'; cz.setAttribute('cx', qz[0].toFixed(1)); cz.setAttribute('cy', qz[1].toFixed(1)); cz.setAttribute('r', '4.6'); }
+      else if (cz && cruz) { cz.style.display = OCRutas.detras(h, T) ? 'none' : ''; cz.setAttribute('cx', cruz.x.toFixed(1)); cz.setAttribute('cy', cruz.y.toFixed(1)); cz.setAttribute('r', (4.6 * Z).toFixed(2)); }
     });
     var e = Z * escMarca(), R = Math.max(46 * e, 40 * Z), hayUna = !!sel; // diámetro del medallón con su galón, en metros a este zoom
     for (var it = 0; it < 8; it++) for (var a = 0; a < ms.length; a++) for (var b = a + 1; b < ms.length; b++) {
@@ -565,7 +546,7 @@
             d += (enRecta ? 'M' : 'L') + fin.x + ' ' + fin.y;
           }
           // la cruz de guía solo se une si está junto a donde acaba el cortejo (si no, sería una recta inventada a través de la ciudad)
-          if (Math.hypot(fin.x - cruz.x, fin.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
+          if (!OCRutas.detras(h, T) && Math.hypot(fin.x - cruz.x, fin.y - cruz.y) < 80) d += 'L' + cruz.x + ' ' + cruz.y;
         }
         if (trz) trazo3d(trz, h, pts, paso, cabeza, tc, ult);
         else {
