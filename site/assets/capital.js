@@ -36,7 +36,7 @@
     for (var n = 0; n < 24; n++) {
       var k = camara(v), a = 1e9, b = -1e9, c = 1e9, d = -1e9; cerca.forEach(function (p) { var q = proyecta(k, p.x, p.y); a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); });
       v.x += ((a + b) / 2 - (x0 + x1) / 2) / v.e * 0.6; v.y += ((c + d) / 2 - (y0 + y1) / 2) / v.e * 0.6;
-      v.e = acota(v.e * Math.pow(Math.min((x1 - x0) / Math.max(1, b - a), (y1 - y0) / Math.max(1, d - c)), 0.6), W < 480 ? 0.125 : 0.05, W < 480 ? 0.2 : 0.42);
+      v.e = acota(v.e * Math.pow(Math.min((x1 - x0) / Math.max(1, b - a), (y1 - y0) / Math.max(1, d - c)), 0.6), W < 480 ? 0.125 : 0.05, W < 480 && cerca.length > 1 ? 0.2 : 0.42);
     }
     return v;
   }
