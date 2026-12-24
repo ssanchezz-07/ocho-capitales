@@ -145,6 +145,8 @@ html:has(.cv.se-ve) .oc-cunao-btn { display: none; }
   .cv-cera { height: 66px; } .cv-cera > span { height: calc(33px + 24px * var(--n)); } .cv-halo { bottom: calc(-28px + 24px * var(--n)); } .cv-cirios { margin-top: 4px; } .cv-cirios ul { padding-bottom: 6px; }
 }
 @media (max-height: 480px) and (min-width: 560px) { .cv-tira.es-dentro, .cv-donde { display: none; } }
+.cv .cv-tira:empty { visibility: hidden; } .cv.va-sola .cv-tira { display: none; }
+@media (min-width: 760px) { .cv-donde { top: calc(60px + .7rem); max-width: none; font-size: min(1.9rem, 32px); } }
 @media (scripting: none) { .cv-tira { display: none !important; } }
 @media (min-width: 760px) and (min-height: 690px) {
   .cv-tira.es-dentro { display: none; }
@@ -157,7 +159,6 @@ html:has(.cv.se-ve) .oc-cunao-btn { display: none; }
   .es-fuera .cv-nicho:hover .cv-arco, .es-fuera [aria-current] .cv-arco { border-color: #fff0c4; }
   .es-fuera [aria-current] { border-top-color: var(--oro); box-shadow: 0 -2px 0 var(--oro); }
   .cv-cinta { display: none; }
-  .cv-donde { top: calc(60px + .7rem); max-width: none; font-size: 1.9rem; }
   .cv-marco { --al: clamp(180px, calc(62svh - 96px - var(--tira, 104px)), 430px); height: var(--al); width: calc(var(--al) * .68); } .es-par .cv-marco { width: calc(var(--al) * .92); }
   .cv-tits { display: block; margin-top: 4px; max-width: 30rem; font-size: 1rem; line-height: 1.35; color: rgb(251 246 238 / .8); }
 }

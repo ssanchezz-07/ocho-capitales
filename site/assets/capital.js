@@ -58,8 +58,8 @@
   /** El banco del retablo: las hermandades de la jornada en sus hornacinas, por hora de salida. Dentro de la primera página en el móvil; en el ordenador, siempre a la vista */
   var tira = [], tiraEn = null, tiraDe = '';
   function banco() {
-    var c = sec.querySelectorAll('.cv-tira'), en = c[1].offsetWidth ? c[1] : c[0], ancha = filas.length < (en === c[1] ? Math.min(7, sec.clientWidth / 200) : 4), de = [dia, en === c[1], ancha].join();
-    if (de === tiraDe) return; tiraDe = de; tiraEn = en; c[0].textContent = c[1].textContent = ''; en.classList.toggle('es-ancha', ancha); en.classList.toggle('son-pocas', filas.length < 4);
+    var c = sec.querySelectorAll('.cv-tira'), en = matchMedia('(min-width: 760px) and (min-height: 690px)').matches ? c[1] : c[0], ancha = filas.length < (en === c[1] ? Math.min(7, sec.clientWidth / 200) : 4), de = [dia, en === c[1], ancha].join();
+    if (de === tiraDe) return; tiraDe = de; tiraEn = en; c[0].textContent = c[1].textContent = ''; en.classList.toggle('es-ancha', ancha); en.classList.toggle('son-pocas', filas.length < 4); sec.classList.toggle('va-sola', filas.length < 2); // con una sola, el banco repetía lo que ya se ve
     tira = filas.map(function (f, i) {
       var b = tiraEn.appendChild(el('button', 'cv-nicho')), cara = medallon(f).firstChild; b.type = 'button'; cara.className = 'cv-cara'; b.appendChild(el('span', 'cv-arco')).appendChild(cara);
       var t = b.appendChild(el('span')); if (f.h) t.appendChild(el('b')).textContent = f.h; t.appendChild(el('span', 'cv-nicho-n')).textContent = f.n.replace(/ \([^)]*\)$/, ''); b.setAttribute('aria-label', (f.h ? f.h + ', ' : '') + f.n);
@@ -93,7 +93,7 @@
   }
   function encuadra() {
     W = sec.clientWidth; H = sec.clientHeight; var movil = W < 480 || H < 520; CHICA = movil ? 0.64 : 0.74; HUECO = movil ? 37 : 42; banco(); marcaNicho(Math.round(pag)); abajo = q1('.cv-cirios').offsetHeight + q1('.es-fuera').offsetHeight + 12;
-    bajoTit = Math.min(190, tit.offsetTop + tit.offsetHeight + 2); donde.style.left = q1('.es-fuera').offsetWidth ? tit.offsetLeft + tit.offsetWidth * 0.38 + 26 + 'px' : '';
+    bajoTit = Math.min(190, tit.offsetTop + tit.offsetHeight + 2); donde.style.left = W > 759 ? tit.offsetLeft + tit.offsetWidth * 0.38 + 26 + 'px' : '';
     var todas = []; D.dias.forEach(function (d) { d.h.forEach(function (f) { if (f.x != null) todas.push(f); }); });
     var con = filas.filter(function (f) { return f.x != null; }); lejos = deLejos(con.length ? con : todas);
     sitios = filas.map(function (f) { return f.x != null ? { x: f.x, y: f.y, si: true } : { x: lejos.x, y: lejos.y, si: false }; });
