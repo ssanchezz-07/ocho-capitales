@@ -237,22 +237,27 @@
 /* volando a «Próxima Semana Santa»: el lienzo ocupa la pantalla entera, por encima de las barras, y se abre desde el hueco de la escena */
 .oc-vela.is-lista .oc-vela-vuelo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 5; visibility: hidden; pointer-events: none; }
 @supports (height: 100lvh) { .oc-vela.is-lista .oc-vela-vuelo { height: 100%; } }
-.oc-vela.is-final.is-lista.is-baja .oc-vela-vuelo { visibility: visible; opacity: 1; transition: none; }
-.oc-vela.is-baja .oc-vela-escena { clip-path: var(--corte); transition: clip-path .75s cubic-bezier(.5, 0, .15, 1); }
-.oc-vela.is-baja.is-llena .oc-vela-escena { clip-path: var(--lleno); }
+.oc-vela.is-final.is-lista.is-baja .oc-vela-vuelo { visibility: visible; opacity: 1; transition: clip-path .75s cubic-bezier(.5, 0, .15, 1); }
+.oc-vela.is-baja .oc-vela-vuelo { clip-path: var(--corte); }
+.oc-vela.is-baja.is-llena .oc-vela-vuelo { clip-path: inset(0); }
+.oc-vela.is-baja .oc-vela-escena { overflow: visible; background: none; }
+.oc-vela.is-baja :is(.oc-vela-foto, .oc-vela-velo) { visibility: hidden; }
 .oc-quieta { overflow: hidden; touch-action: none; } /* mientras se vuela, la página no se mueve */
 .oc-vela.is-baja { position: relative; z-index: 60; }
 .oc-vela.is-baja .oc-vela-txt { z-index: 6; }
 .oc-vela.is-baja .oc-vela-luz { animation: none; opacity: 0; }
-.oc-vela-js .oc-vela:is(.is-baja, .is-cae) :is(.oc-vela-frase, .oc-vela-cab > *) { opacity: 0 !important; transform: translateY(-10px); transition: opacity .32s ease, transform .4s ease-in; }
+.oc-vela-js .oc-vela:is(.is-baja, .is-cae, .is-parte) :is(.oc-vela-frase, .oc-vela-cab > *) { opacity: 0 !important; transform: translateY(-10px); transition: opacity .32s ease, transform .4s ease-in; }
 /* la llegada: el último fotograma del vuelo y la página están en el mismo sitio; se funden, bajan las barras y entran los textos */
 @media (prefers-reduced-motion: no-preference) {
   .oc-vuela :is(.oc-header, .oc-tabbar, .oc-tabpill, .oc-vela *), .oc-llega :is(.oc-tabpill, .oc-vela *) { view-transition-name: none !important; }
   :is(.oc-llega, .oc-vuela)::view-transition-old(root) { animation: oc-vuelo-queda .2s linear both; }
   :is(.oc-llega, .oc-vuela)::view-transition-new(root) { animation: oc-vuelo-funde .18s linear both; mix-blend-mode: normal; }
+  /* sin la página abierta de antemano, el último cuadro del vuelo se queda un poco más: lo que tarda en estar la imagen */
+  .oc-llega.oc-sinprevia::view-transition-old(root) { animation-duration: .5s; }
+  .oc-llega.oc-sinprevia::view-transition-new(root) { animation-delay: .3s; }
   .oc-llega::view-transition-new(oc-header) { animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
   /* la cabecera y las migas bajan juntas, como una hoja, sobre la misma noche del vuelo; y la barra de abajo sube sobre las velas */
-  .oc-llega .oc-crumbs { position: relative; z-index: 8; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .oc-llega .oc-crumbs { position: relative; z-index: 8; background: var(--bg); box-shadow: 50vw 0 var(--bg), -50vw 0 var(--bg); animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
   .oc-llega .oc-vela[data-vela="proxima"] .oc-vela-escena { box-shadow: 0 -96px #04020b; }
   /* el vuelo no lleva el velo de los textos: entra con ellos */
   .oc-llega .oc-vela .oc-vela-velo { animation: oc-vuelo-velo 1.1s ease-in-out .15s both; }
@@ -269,7 +274,12 @@
 @keyframes oc-vuelo-hoja { from { transform: translateY(calc(-50px - var(--header-h))); } }
 @keyframes oc-vuelo-sube { from { transform: translateY(100%); } }
 @keyframes oc-vuelo-texto { from { opacity: 0; transform: translateY(22px); } }
-/* sin WebGL (o si aún no está listo), un acercamiento de la foto */
+/* el último cuadro del vuelo, mientras llega la foto de esta página (Safari y Firefox) */
+.oc-cuadro { position: fixed; z-index: 1; top: 0; left: 0; max-width: none; pointer-events: none; transition: opacity .2s linear; }
+.oc-cuadro.is-ida { opacity: 0; }
+/* tocado antes de que el vuelo esté listo: ya se empieza a caer */
+.oc-vela.is-parte .oc-vela-foto { transform: scale(1.12); transition: transform 3s cubic-bezier(.4, 0, .5, 1); transform-origin: 52% 74%; }
+/* sin WebGL, un acercamiento de la foto */
 .oc-vela.is-cae .oc-vela-foto { transform: scale(3.4); opacity: .25; transition: transform .8s cubic-bezier(.5, 0, .7, .4), opacity .8s ease-in; transform-origin: 52% 74%; }
 /* hasta el final del alejamiento, la foto y los textos esperan */
 .oc-vela-js [data-vela="portada"]:not(.is-final, .is-vuelo) .oc-vela-foto { visibility: hidden; }
