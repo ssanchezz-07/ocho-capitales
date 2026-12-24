@@ -93,7 +93,7 @@
   }
   function encuadra() {
     W = sec.clientWidth; H = sec.clientHeight; var movil = W < 480 || H < 520; CHICA = movil ? 0.64 : 0.74; HUECO = movil ? 37 : 42; banco(); marcaNicho(Math.round(pag)); abajo = q1('.cv-cirios').offsetHeight + q1('.es-fuera').offsetHeight + 12;
-    bajoTit = Math.min(190, tit.offsetTop + tit.offsetHeight + 2); donde.style.left = W > 759 && H > 640 ? tit.offsetLeft + tit.offsetWidth * 0.38 + 26 + 'px' : '';
+    bajoTit = Math.min(190, tit.offsetTop + tit.offsetHeight + 2); donde.style.left = q1('.es-fuera').offsetWidth ? tit.offsetLeft + tit.offsetWidth * 0.38 + 26 + 'px' : '';
     var todas = []; D.dias.forEach(function (d) { d.h.forEach(function (f) { if (f.x != null) todas.push(f); }); });
     var con = filas.filter(function (f) { return f.x != null; }); lejos = deLejos(con.length ? con : todas);
     sitios = filas.map(function (f) { return f.x != null ? { x: f.x, y: f.y, si: true } : { x: lejos.x, y: lejos.y, si: false }; });
