@@ -254,7 +254,7 @@
   :is(.oc-llega, .oc-vuela)::view-transition-new(root) { animation: oc-vuelo-funde .18s linear both; mix-blend-mode: normal; }
   .oc-llega::view-transition-new(oc-header) { animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
   /* la cabecera y las migas bajan juntas, como una hoja, sobre la misma noche del vuelo; y la barra de abajo sube sobre las velas */
-  .oc-llega .oc-crumbs { position: relative; z-index: 8; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .oc-llega .oc-crumbs { position: relative; z-index: 8; background: var(--bg); box-shadow: 50vw 0 var(--bg), -50vw 0 var(--bg); animation: oc-vuelo-hoja .7s cubic-bezier(.2, .8, .2, 1) both; }
   .oc-llega .oc-vela[data-vela="proxima"] .oc-vela-escena { box-shadow: 0 -96px #04020b; }
   /* el vuelo no lleva el velo de los textos: entra con ellos */
   .oc-llega .oc-vela .oc-vela-velo { animation: oc-vuelo-velo 1.1s ease-in-out .15s both; }
