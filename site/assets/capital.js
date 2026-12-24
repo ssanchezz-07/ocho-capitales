@@ -56,13 +56,15 @@
     return m;
   }
   /** El banco del retablo: las hermandades de la jornada en sus hornacinas, por hora de salida. Dentro de la primera página en el móvil; en el ordenador, siempre a la vista */
-  var tira = [], tiraEn = null;
+  var tira = [], tiraEn = null, tiraDe = '';
   function banco() {
-    var c = sec.querySelectorAll('.cv-tira'); tiraEn = c[1].offsetHeight ? c[1] : c[0]; c[0].textContent = c[1].textContent = ''; tiraEn.classList.toggle('es-ancha', filas.length < (tiraEn === c[1] ? Math.min(7, sec.clientWidth / 200) : 4));
+    var c = sec.querySelectorAll('.cv-tira'), en = c[1].offsetWidth ? c[1] : c[0], ancha = filas.length < (en === c[1] ? Math.min(7, sec.clientWidth / 200) : 4), de = [dia, en === c[1], ancha].join();
+    if (de === tiraDe) return; tiraDe = de; tiraEn = en; c[0].textContent = c[1].textContent = ''; en.classList.toggle('es-ancha', ancha); en.classList.toggle('son-pocas', filas.length < 4);
     tira = filas.map(function (f, i) {
       var b = tiraEn.appendChild(el('button', 'cv-nicho')), cara = medallon(f).firstChild; b.type = 'button'; cara.className = 'cv-cara'; b.appendChild(el('span', 'cv-arco')).appendChild(cara);
-      var t = b.appendChild(el('span')); if (f.h) t.appendChild(el('b')).textContent = f.h; t.appendChild(el('span', 'cv-nicho-n')).textContent = f.n;
-      b.addEventListener('click', function (e) { e.stopPropagation(); vuela(i + 1); }); return b;
+      var t = b.appendChild(el('span')); if (f.h) t.appendChild(el('b')).textContent = f.h; t.appendChild(el('span', 'cv-nicho-n')).textContent = f.n.replace(/ \([^)]*\)$/, ''); b.setAttribute('aria-label', (f.h ? f.h + ', ' : '') + f.n);
+      if (f.se) t.appendChild(el('span', 'cv-nicho-s')).textContent = f.se.replace(/ \([^)]*\)$/, '');
+      b.addEventListener('click', function (e) { e.stopPropagation(); vuela(i + 1, !e.detail && tiraEn.parentNode !== sec); }); return b;
     });
   }
   function pagina(f) {
@@ -87,15 +89,15 @@
     paginas = filas.map(function (f) { return pags.appendChild(pagina(f)); });
     nodos = filas.map(function (f) { return f.x == null ? null : { l: marcas.appendChild(el('div', 'cv-lumbre')) }; }); filas.forEach(function (f, i) { if (nodos[i]) nodos[i].m = marcas.appendChild(medallon(f)); });
     luces = []; filas.forEach(function (f, t) { (f.l || []).forEach(function (p, k) { luces.push({ t: t, k: k, p: p }); }); });
-    banco(); encuadra(); nombres();
+    encuadra(); nombres();
   }
   function encuadra() {
-    W = sec.clientWidth; H = sec.clientHeight; var movil = W < 480 || H < 520; CHICA = movil ? 0.64 : 0.74; HUECO = movil ? 37 : 42; abajo = q1('.cv-cirios').offsetHeight + q1('.es-fuera').offsetHeight + 12; if ((q1('.es-fuera').offsetHeight ? 1 : 0) !== (tiraEn === q1('.es-fuera') ? 1 : 0)) { banco(); marcaNicho(-1); }
+    W = sec.clientWidth; H = sec.clientHeight; var movil = W < 480 || H < 520; CHICA = movil ? 0.64 : 0.74; HUECO = movil ? 37 : 42; banco(); marcaNicho(Math.round(pag)); abajo = q1('.cv-cirios').offsetHeight + q1('.es-fuera').offsetHeight + 12;
     bajoTit = Math.min(190, tit.offsetTop + tit.offsetHeight + 2); donde.style.left = W > 759 && H > 640 ? tit.offsetLeft + tit.offsetWidth * 0.38 + 26 + 'px' : '';
     var todas = []; D.dias.forEach(function (d) { d.h.forEach(function (f) { if (f.x != null) todas.push(f); }); });
     var con = filas.filter(function (f) { return f.x != null; }); lejos = deLejos(con.length ? con : todas);
     sitios = filas.map(function (f) { return f.x != null ? { x: f.x, y: f.y, si: true } : { x: lejos.x, y: lejos.y, si: false }; });
-    sec.style.setProperty('--tira', q1('.es-fuera').offsetHeight + 'px');
+    sec.style.setProperty('--tira', q1('.es-fuera').offsetHeight + 'px'); sec.style.setProperty('--sube', tiraEn.offsetHeight + 'px');
     // en la vista de toda la jornada no caben todas las fotos: se decide de una vez cuáles, para que ninguna se quede a medio encoger
     caben = seVen(lejos, sitios);
   }
@@ -104,9 +106,9 @@
   function nombres() {
     var ancho = W > 759 && H > 480; regla.font = '400 100px Karantina, serif';
     paginas.forEach(function (a, i) {
-      var n = a.querySelector('.cv-nombre'), w = n.clientWidth, s = H < 400 ? 40 : filas[i].n.length > 20 ? (ancho ? 72 : 46) : (ancho ? 104 : H < 540 ? 46 : 64), pal = filas[i].n.split(' ').map(function (t) { return regla.measureText(t).width / 100; }), esp = regla.measureText(' ').width / 100;
+      var n = a.querySelector('.cv-nombre'), w = n.clientWidth, s = H < 400 ? 40 : filas[i].n.length > 20 ? (ancho ? (H < 740 ? 58 : 72) : 46) : (ancho ? (H < 740 ? 78 : 104) : H < 540 ? 46 : 64), pal = filas[i].n.split(' ').map(function (t) { return regla.measureText(t).width / 100; }), esp = regla.measureText(' ').width / 100;
       if (!w) return; s = Math.min(s, w / Math.max.apply(null, pal) * 0.98);
-      for (; s > 24; s -= 2) { var l = 1, x = 0; pal.forEach(function (q) { if (x && (x + esp + q) * s > w) { l++; x = q; } else x += (x ? esp : 0) + q; }); if (l <= 3) break; }
+      for (; s > 24; s -= 2) { var l = 1, x = 0; pal.forEach(function (q) { if (x && (x + esp + q) * s > w) { l++; x = q; } else x += (x ? esp : 0) + q; }); if (l <= (ancho && H < 740 ? 2 : 3)) break; }
       a.style.setProperty('--t', s.toFixed(1) + 'px');
     });
   }
@@ -197,19 +199,19 @@
     nicho = n; tira.forEach(function (b, i) { if (i === n - 1) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     if (n > 0) { donde.textContent = D.dias[dia].d; donde.appendChild(el('span')).textContent = n + ' de ' + filas.length; }
   }
-  function vuela(n) {
-    if (apagando || n === Math.round(pag)) return;
-    pags.classList.add('se-va'); clearTimeout(anima); anima = setTimeout(function () { pideVuelo = true; aPagina(n); alPasar(); pags.classList.remove('se-va'); }, quieto ? 0 : APAGA);
+  function vuela(n, foco) {
+    if (apagando) return; if (n === Math.round(pag)) { clearTimeout(anima); pags.classList.remove('se-va'); return; }
+    pags.classList.add('se-va'); clearTimeout(anima); anima = setTimeout(function () { pideVuelo = true; aPagina(n); alPasar(); pags.classList.remove('se-va'); if (foco) paginas[n - 1].focus({ preventScroll: true }); }, quieto ? 0 : APAGA);
   }
   // tocar un medallón lleva derecho a su templo
   function alTocar(e) {
     if (e.target.closest('a, button') || apagando) return; var r = sec.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = null; puestos.forEach(function (q) { var d = Math.hypot(q[0] - x, q[1] - y); if (d < 44 && (!m || d < m[0])) m = [d, q[2]]; }); if (m) vuela(m[1] + 1);
   }
   function otroDia(n, e) {
-    if (e) e.preventDefault(); if (n === dia) { aPagina(0, true); return; } dia = n; marcaDia(true);
+    if (e) e.preventDefault(); if (n === dia) { if (!apagando) { clearTimeout(anima); pags.classList.remove('se-va'); } aPagina(0, true); return; } dia = n; marcaDia(true);
     // nada cambia de golpe: primero se apaga el que está y entonces entra el nuevo, con la cámara volando
     apagando = true; pags.classList.add('se-va'); pide(); clearTimeout(anima);
-    anima = setTimeout(function () { apagando = false; vivos = {}; falta = false; nicho = -1; monta(); aPagina(0); llega = 0; pideVuelo = true; if (hilo) hilo.postMessage({ m: 'corros', hs: corros() }); alPasar(); pags.classList.remove('se-va'); }, quieto ? 0 : APAGA + 40);
+    anima = setTimeout(function () { apagando = false; vivos = {}; falta = false; pag = 0; monta(); aPagina(0); llega = 0; pideVuelo = true; if (hilo) hilo.postMessage({ m: 'corros', hs: corros() }); alPasar(); pags.classList.remove('se-va'); }, quieto ? 0 : APAGA + 40);
   }
   function marcaDia(mueve) {
     cirios.forEach(function (a, i) { if (i === dia) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
