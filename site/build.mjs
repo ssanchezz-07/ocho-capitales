@@ -8,6 +8,7 @@ import { detectarEventos, tituloDeActo, trozoDeFrase, sigueValiendo, tituloGuard
 import { clasificar, TEMAS } from './filtro-noticias.mjs';
 import { escribeSw as swDespliegue, escribeCabeceras, comprobarLimites } from './despliegue.mjs';
 import { escenaVela, cabezaVela, CALLES_VELA } from './vela.mjs';
+import { seccionesProxima } from './proxima.mjs';
 import { minificaCss, minificaJsComprobado } from './minificar.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -301,7 +302,7 @@ const SERVIDO = (() => {
   for (const r of minificaJsComprobado(js)) { m.set(r.nombre, r.codigo); if (r.motivo) console.warn(`::warning::assets/${r.nombre} se sirve sin minificar: ${r.motivo}`); }
   return m;
 })();
-const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['calle3d', 'calle3d.js'], ['ciudad3d', 'ciudad3d.js'], ['ciudad3dmotor', 'ciudad3d-motor.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'], ['vuelo', 'vuelo.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['calle3d', 'calle3d.js'], ['ciudad3d', 'ciudad3d.js'], ['ciudad3dmotor', 'ciudad3d-motor.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['proxima', 'proxima.css'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'], ['vuelo', 'vuelo.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
 // las ciudades en 3D y los nombres de sus calles (tools/ciudad3d-web.mjs): una sola huella para todas
 const HUELLA_CIUDADES = (() => { const d = path.join(DIR, 'assets', 'ciudad3d'), h = createHash('sha256'); for (const f of fs.readdirSync(d).sort()) h.update(f).update(fs.readFileSync(path.join(d, f))); return h.digest('hex').slice(0, 10); })();
 // la calle de cada capital a la que vuela la portada (tools/calle-zoom/) y su foto: otra huella para todas
@@ -1124,21 +1125,22 @@ const VELA_HEAD = () => cabezaVela(`${u('assets/vela.js')}?v=${HUELLA.vela}`);
 const APROBADO = (() => { const f = path.join(DIR, 'data', `semana-santa-${TEMPORADA.anio}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).capitales : {}; })();
 const fuenteAprobado = (s) => (APROBADO[s] ? `<ul class="oc-fuentes">${APROBADO[s].fuentes.map((x) => `<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(nombreWeb(x))}</a><span>lo aprobado para ${TEMPORADA.anio}</span></li>`).join('')}</ul>` : '');
 function pageProxima() {
-  const A = TEMPORADA.anio, e = easter(A), f = (off, o = { weekday: 'long', day: 'numeric', month: 'long' }) => fmtDay(e + off * 864e5, o);
-  const jornadas = SLOTS.map((s) => `<li><span>${esc(s.label)}</span><time datetime="${isoDay(e + s.off * 864e5)}">${esc(slotDate(s, A))}</time></li>`).join('');
-  const caps = D.capitales.map((c) => {
-    const plano = tieneSedes(c.slug) && fs.existsSync(path.join(DIR, 'data', 'planos', c.slug + '.json'));
-    return `<li class="oc-prox-cap" id="${c.slug}" style="--c:${c.color}"><h3><i aria-hidden="true"></i>${esc(c.nombre)}</h3><p>${cifraCap(c)}.</p><p class="oc-prox-links">${plano ? `<a class="oc-link" href="${u('en-la-calle/' + c.slug + '/')}">Sus hermandades en el plano${icon('arrow')}</a>` : ''}<a class="oc-link" href="${capHref(c)}">Su Semana Santa${icon('arrow')}</a></p></li>`;
-  }).join('');
-  const aprobado = D.capitales.filter((c) => APROBADO[c.slug]).map((c) => `<section class="oc-prox-apr" style="--c:${c.color}" aria-labelledby="apr-${c.slug}"><h3 id="apr-${c.slug}"><i aria-hidden="true"></i>${esc(c.nombre)}</h3><dl>${APROBADO[c.slug].puntos.map(([d, t]) => `<div><dt>${esc(d)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl><p>${esc(APROBADO[c.slug].pendiente)}</p></section>`).join('');
+  const A = TEMPORADA.anio, e = easter(A), H = 36e5;
+  const secciones = seccionesProxima({
+    anio: A, aprobado: APROBADO, esc, icono: icon('arrow'), calendario: u('calendario/'), img: (f) => `${u('assets/img/' + f)}?v=${huellaImg(f)}`,
+    // la luna de las nueve de la noche (en Vísperas, la del sábado) y, en la Madrugá, la de las tres
+    slots: SLOTS.map((s) => ({ id: s.id, label: s.label, fecha: slotDate(s, A), iso: isoDay(e + s.off * 864e5), noche: e + (s.off + (s.span || 1) - 1) * 24 * H + (s.id === 'madruga' ? 2 : 20) * H })),
+    capitales: D.capitales.map((c) => ({
+      slug: c.slug, nombre: c.nombre, color: c.color, cifra: cifraCap(c), enlace: capHref(c),
+      plano: tieneSedes(c.slug) && fs.existsSync(path.join(DIR, 'data', 'planos', c.slug + '.json')) ? u('en-la-calle/' + c.slug + '/') : '',
+      foto: imgTag(c.imagen, '', { sizes: c.imagen ? `${Math.round(340 * Math.max(.8, c.imagen.w / c.imagen.h))}px` : '', widths: [480, 960] }),
+    })),
+  });
   const body = `<div class="oc-proxima" data-proxima>
 ${seccionVela(false)}
-<section aria-labelledby="prox-jornadas"><h2 class="oc-h2" id="prox-jornadas">Las jornadas</h2><ol class="oc-prox-jornadas">${jornadas}</ol></section>
-${aprobado ? `<section aria-labelledby="prox-apr"><h2 class="oc-h2" id="prox-apr">Lo que ya se sabe</h2><div class="oc-prox-aprs">${aprobado}</div></section>` : ''}
-<section aria-labelledby="prox-caps"><h2 class="oc-h2" id="prox-caps">Qué tendrá cada capital</h2><p class="oc-prox-nota">Los recorridos y horarios de ${A} llegarán a cada capital en cuanto se publiquen sus itinerarios oficiales.</p><ul class="oc-prox-caps">${caps}</ul></section>
-<p class="oc-note">Mientras tanto, las salidas extraordinarias anunciadas están en el plano de cada ciudad (portada) y en el <a href="${u('calendario/')}">calendario cofrade</a>.</p>
+${secciones}
 </div>`;
-  write('proxima-semana-santa/index.html', layout({ title: `Semana Santa ${A}: fechas y cuenta atrás`, desc: `Fechas de cada jornada de la Semana Santa ${A} en las ocho capitales andaluzas y cuenta atrás para el Domingo de Ramos.`, body, path: 'proxima-semana-santa/', head: `${VELA_HEAD()}<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}">`, crumbs: [['Portada', u()], [`Semana Santa ${A}`, '']] }));
+  write('proxima-semana-santa/index.html', layout({ title: `Semana Santa ${A}: fechas y cuenta atrás`, desc: `Fechas de cada jornada de la Semana Santa ${A} en las ocho capitales andaluzas y cuenta atrás para el Domingo de Ramos.`, body, path: 'proxima-semana-santa/', head: `${VELA_HEAD()}<link rel="stylesheet" href="${u('assets/portada.css')}?v=${HUELLA.portada}"><link rel="stylesheet" href="${u('assets/proxima.css')}?v=${HUELLA.proxima}">`, crumbs: [['Portada', u()], [`Semana Santa ${A}`, '']] }));
 }
 // Hoy: qué sale en cada jornada en las ocho capitales (antes en la portada), con la cuenta atrás y la curiosidad del día.
 function pageHoy() {

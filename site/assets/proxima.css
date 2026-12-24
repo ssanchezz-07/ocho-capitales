@@ -1,0 +1,102 @@
+/* Ocho Capitales · «Próxima Semana Santa»: la semana, noche a noche (site/proxima.mjs).
+   Se llega de la calle a oscuras: la página sigue de noche, un cirio alumbra lo que se lee y se consume al bajar, y el Domingo de
+   Resurrección amanece. Nada se mueve solo: el cirio va con el dedo (animation-timeline) y, donde no lo hay, se queda quieto. */
+.oc-proxima > section.px-semana:not(.oc-vela) { --hora: #0b0610; --cirio: 40px; --tinta: #f6efe2; --suave: #c9bdcf; --raya: rgb(255 236 205 / .13);
+  position: relative; margin: 0 calc(50% - 50vw); padding: 40px var(--lado) 0; color: var(--tinta); background: linear-gradient(#04020b, #0b0610 120px); overflow: clip; view-timeline: --semana block; }
+.px-semana .oc-h2 { margin-left: calc(var(--cirio) + 18px); color: var(--tinta); border: 0; }
+.px-semana .oc-h2::before, .px-semana .oc-h2::after { display: none; }
+.oc-proxima > .oc-vela { margin-bottom: 0; }
+.px-dias { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0 0 0 calc(var(--cirio) + 18px); }
+
+.oc-proxima { --lado: max(var(--gutter), calc(50vw - 640px + var(--gutter))); }
+
+/* ---- el cirio ---- */
+.px-cirio { position: absolute; z-index: 0; inset: 0 0 0 var(--lado); pointer-events: none; }
+.px-cirio-caja { --alto: calc(100vh - var(--header-h) - var(--tabbar-h)); position: sticky; top: var(--header-h); height: var(--alto); }
+@supports (height: 100svh) { .px-cirio-caja { --alto: calc(100svh - var(--header-h) - var(--tabbar-h)); } }
+.px-cirio-baja { position: absolute; inset: 0; transform: translateY(24%); }
+.px-cera { position: absolute; left: 0; top: 0; width: var(--cirio); height: 110%; background: var(--cera) 0 0 / 100% auto no-repeat; }
+.px-cera::before { content: ""; position: absolute; inset: 26px 0 0; background: var(--cera) 0 100% / 100% 104% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 90px); mask-image: linear-gradient(transparent, #000 90px); }
+.px-llama { position: absolute; left: calc(var(--cirio) * .5 - 21px); top: -70px; width: 46px; height: auto; }
+.px-halo { position: absolute; left: calc(var(--cirio) * .5); top: -34px; width: min(1100px, 260vw); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(255 176 84 / .30), rgb(226 128 52 / .13) 34%, rgb(160 84 48 / .05) 64%, transparent); }
+
+/* ---- cada noche ---- */
+.px-dia { padding: 26px 0 30px; border-top: 1px solid var(--raya); }
+.px-dia:first-child { border-top: 0; padding-top: 10px; }
+.px-cab { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 14px; }
+.px-cab h3 { margin: 0; font: 700 clamp(44px, 12vw, 64px)/.86 Karantina, serif; letter-spacing: .005em; color: var(--tinta); }
+.px-cab p { grid-row: 2; margin: 8px 0 0; font-weight: 500; color: #e9c98a; font-variant-numeric: tabular-nums; }
+.px-luna { grid-row: 1 / 3; grid-column: 2; align-self: center; width: 34px; height: 34px; }
+.px-luna svg { display: block; width: 100%; height: 100%; }
+.px-luna-s { fill: rgb(255 240 215 / .09); }
+.px-luna-l { fill: #efe6d2; }
+.px-dato { margin-top: 20px; max-width: 60ch; }
+.px-dato h4 { display: flex; align-items: center; flex-wrap: wrap; gap: 0 9px; margin: 0; font: 600 1rem/1.4 Heebo, system-ui, sans-serif; color: var(--tinta); }
+.px-dato h4 span { font-weight: 400; color: var(--suave); }
+.px-dato h4 i, .px-falta b i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #d9b560; }
+.px-dato p { margin: 4px 0 0; line-height: 1.55; color: var(--suave); }
+.px-dato summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; color: var(--tinta); cursor: pointer; list-style: none; }
+.px-dato summary::-webkit-details-marker { display: none; }
+.px-dato summary::after { content: ""; width: 7px; height: 7px; border: solid #e9c98a; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease-out); }
+.px-dato details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.px-dato summary:focus-visible { outline: 2px solid #e9c98a; outline-offset: 3px; border-radius: 6px; }
+.px-dato ol { margin: 2px 0 6px; padding: 0; list-style: none; counter-reset: o; columns: 2; column-gap: 20px; }
+.px-dato ol li { counter-increment: o; break-inside: avoid; display: flex; gap: 9px; padding: 5px 0; line-height: 1.3; }
+.px-dato ol li::before { content: counter(o); min-width: 1ch; font: 700 1.3rem/1 Karantina, serif; color: #e9c98a; }
+.px-dia.is-solo { padding-block: 20px 22px; }
+
+/* ---- la Madrugá: la noche más honda, y la más grande ---- */
+.px-dia.px-madruga { padding-block: 72px 76px; }
+.px-madruga h3 { font-size: clamp(76px, 23vw, 128px); }
+
+/* ---- y amanece ---- */
+.px-dia.px-resurreccion { --tinta: #2b1140; position: relative; margin: 60px calc(50% - 50vw) 0; margin-inline: calc(-1 * (var(--cirio) + 18px) - var(--lado)) calc(-1 * var(--lado)); padding: 78vh var(--lado) 64px; border: 0; background: var(--alba, linear-gradient(transparent, #1c1226 14%, #3b2536 28%, #74504f 42%, #b98f74 55%, #e2ccb2 68%, #efe6da 82%, var(--bg))); }
+.px-resurreccion .px-cab { display: block; text-align: center; }
+.px-resurreccion h3 { font-size: clamp(60px, 17vw, 112px); }
+.px-resurreccion .px-cab p { color: var(--fecha, #5b3a1c); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .px-resurreccion { --tinta: #fff4df; --fecha: #ffe3b4; --alba: linear-gradient(transparent, #1c1226 20%, #3b2536 44%, #75494a 66%, #5a3548 82%, var(--bg)); } }
+:root[data-theme="dark"] .px-resurreccion { --tinta: #fff4df; --fecha: #ffe3b4; --alba: linear-gradient(transparent, #1c1226 20%, #3b2536 44%, #75494a 66%, #5a3548 82%, var(--bg)); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .px-cirio-baja { animation: px-consume linear both; animation-timeline: --semana; animation-range: contain 0% contain 88%; }
+    .px-halo, .px-llama, .px-cera { animation: px-apaga linear both; animation-timeline: --semana; animation-range: contain 84% contain 96%; }
+  }
+}
+@keyframes px-consume { from { transform: translateY(24%); } to { transform: translateY(88%); } }
+@keyframes px-apaga { to { opacity: 0; } }
+
+/* ---- lo que falta ---- */
+.px-falta ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.px-falta li { color: var(--muted); line-height: 1.55; }
+.px-falta b { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+
+/* ---- las ocho capitales, en fila ---- */
+.px-caps-fila { list-style: none; margin: 0 calc(50% - 50vw); padding: 4px var(--lado) 8px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--lado); scrollbar-width: none; }
+.px-caps-fila::-webkit-scrollbar { display: none; }
+.px-cap { flex: none; width: min(68vw, 270px); scroll-snap-align: start; }
+.px-cap-foto { position: relative; display: block; height: 340px; border-radius: 18px; overflow: hidden; color: #fff; text-decoration: none; background: var(--c); }
+.px-cap-foto img { width: 100%; height: 100%; object-fit: cover; }
+.px-cap-foto > div { position: absolute; inset: auto 0 0; padding: 70px 16px 14px; background: linear-gradient(transparent, rgb(12 4 20 / .55) 45%, rgb(12 4 20 / .88)); }
+.px-cap h3 { margin: 0; font: 700 46px/.9 Karantina, serif; color: #fff; }
+.px-cap small { display: block; margin-top: 4px; font-size: .92rem; line-height: 1.35; color: #ece4f2; }
+.px-cap > .oc-link { min-height: 44px; }
+
+/* ---- en pantalla ancha: la noche a la izquierda y lo que se sabe a la derecha ---- */
+@media (min-width: 960px) {
+  .oc-proxima > section.px-semana:not(.oc-vela) { --cirio: 64px; }
+  .px-semana .oc-h2, .px-dias { margin-left: 0; padding-left: 0; }
+  .px-semana .oc-h2 { margin-left: 130px; }
+  .px-dias { padding-left: 130px; }
+  .px-llama { left: -5px; top: -112px; width: 74px; }
+  .px-halo { top: -54px; }
+  .px-dia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: start; padding-block: 40px 44px; }
+  .px-cab { grid-row: 1 / 9; grid-template-columns: auto 1fr; column-gap: 26px; }
+  .px-cab .px-luna { width: 46px; height: 46px; }
+  .px-dato { grid-column: 2; margin: 0 0 24px; }
+  .px-dato:last-child { margin-bottom: 0; }
+  .px-dia.px-madruga { padding-block: 110px 120px; }
+  .px-dia.px-resurreccion { display: block; margin-left: calc(-130px - var(--lado)); }
+  .px-caps-fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 16px; overflow: visible; }
+  .px-cap { width: auto; }
+}
