@@ -51,12 +51,14 @@ Código: `site/assets/site.css` (el bloque «Colgaduras», al final, manda sobre
 - **Monograma**: inicial en Karantina dorada sobre el terciopelo de su capital, con anillo de oro. Se usa cuando no hay foto (listas, buscador, plano).
 - **Buscador**: resultados con miniatura o monograma; al abrirlo, recientes (solo en este navegador) y sugerencias.
 - **Menú «Secciones»** (diseño C «Mosaico», 13-nov): arriba, «En la calle» con un trozo de plano real. Enseña la salida extraordinaria que toca o, sin ninguna, las sedes de una capital; en Semana Santa, las cofradías de la jornada que están en la calle (o la primera en salir), con sus recorridos y una destacada con su halo.
+- **Listas de sección** (24-dic): el contenido va primero. Cabecera de una línea con la cifra en el móvil, píldoras que filtran, buscador pegado arriba y filas planas con filete. Ninguna tarjeta ni carrusel delante de la lista.
+- **Fichas largas** (24-dic): índice de apartados (`.fx-indice`) y, en el móvil, historia plegada con «Seguir leyendo».
 - **erCuñao**: mascota flotante abajo a la derecha. En el móvil abre una hoja y en el escritorio un panel de 420 px.
 
 ## 5. Movimiento
 - Curvas: `--ease-out` `cubic-bezier(0.23, 1, 0.32, 1)` para entradas y respuestas; `cubic-bezier(.32,.72,0,1)` para hojas y carruseles. Nunca `ease-in` en la interfaz.
 - Duraciones: pulsar 100–160 ms (`scale(.95–.97)`), hojas 150–320 ms y cambios de altura 260 ms.
-- Transiciones entre páginas con `@view-transition`; revelado al hacer scroll con `animation-timeline: view()` (desactivado dentro de carruseles).
+- Transiciones entre páginas con `@view-transition`; revelado al hacer scroll con `animation-timeline: view()` (desactivado dentro de carruseles y, desde el 24-dic, en listas, fichas, Hoy y Calendario).
 - **Cámara de la portada** (de Andalucía a la ciudad, 820–900 ms): es un viaje por el espacio, así que usa `ease-in-out` cúbico. El centro avanza en línea y la escala en exponencial, y se puede interrumpir.
   - Las banderas se recogen en 460 ms `--ease-out`, escalonadas cada 20 ms.
   - El hilo se dibuja en 420 ms.

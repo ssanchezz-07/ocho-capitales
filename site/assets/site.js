@@ -1464,14 +1464,27 @@
     });
   })();
 
+  // ---------- fichas: las historias largas se leen de entrada por el principio (24-dic, «Claridad») ----------
+  $$('.fx-prosa.is-larga').forEach(function (p) {
+    if (!matchMedia('(max-width: 760px)').matches || p.offsetHeight < 520) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'fx-leer'; b.textContent = 'Seguir leyendo'; b.setAttribute('aria-expanded', 'false');
+    p.classList.add('is-plegada'); p.after(b);
+    b.addEventListener('click', function () {
+      var abierta = !p.classList.toggle('is-plegada');
+      b.textContent = abierta ? 'Leer menos' : 'Seguir leyendo'; b.setAttribute('aria-expanded', String(abierta));
+      if (!abierta) p.parentNode.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+    p.addEventListener('focusin', function () { if (p.classList.contains('is-plegada')) b.click(); }); // un enlace de la parte plegada, con el teclado
+  });
+
   // ---------- directorios ----------
   // Tarjetas «Por capital» y «Por tipo» de los listados (marchas, bandas…): filtran el listado de abajo
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-filtro-ciudad], [data-filtro-tipo]'); if (!b) return;
     var porTipo = b.hasAttribute('data-filtro-tipo'), sel = document.getElementById(porTipo ? 'ft' : 'fc'); if (!sel) return;
-    var md = document.querySelector('[data-morefilters]'); if (md) md.open = true;
-    sel.value = b.getAttribute(porTipo ? 'data-filtro-tipo' : 'data-filtro-ciudad'); sel.dispatchEvent(new Event('change', { bubbles: true }));
-    var bar = document.querySelector('[data-dir-filters]'); if (bar) bar.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    // son píldoras (vida.css, «Claridad»): se quitan volviendo a tocarlas, no despliegan los filtros ni mueven la página
+    var val = b.getAttribute(porTipo ? 'data-filtro-tipo' : 'data-filtro-ciudad');
+    sel.value = sel.value === val ? '' : val; sel.dispatchEvent(new Event('change', { bubbles: true }));
   });
   $$('[data-dir-filters]').forEach(function (bar) {
     var scope = bar.parentNode;
@@ -1586,6 +1599,11 @@
       }, 600);
     }
     var urlT;
+    // La píldora o tarjeta elegida, siempre igual que el desplegable (también al volver atrás o con la dirección compartida)
+    var pilas = $$('[data-filtro-ciudad], [data-filtro-tipo]', scope), pinta = function () {
+      pilas.forEach(function (p) { var tipo = p.hasAttribute('data-filtro-tipo'), f = tipo ? fields.tipo : fields.ciudad; p.setAttribute('aria-pressed', f && f.value === p.getAttribute(tipo ? 'data-filtro-tipo' : 'data-filtro-ciudad') ? 'true' : 'false'); });
+    };
+    pinta(); bar.addEventListener('change', pinta);
     Object.keys(fields).forEach(function (k) {
       fields[k].addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { limit = PAGE; conResto(apply); }, restoUrl ? 180 : 80); }); // con 10.000 marchas, se espera a que se deje de teclear
       fields[k].addEventListener('change', function () { limit = PAGE; conResto(apply); });
@@ -1598,7 +1616,7 @@
       });
     });
     var reset = $('[data-dir-reset]', scope);
-    if (reset) reset.addEventListener('click', function () { Object.keys(fields).forEach(function (k) { fields[k].value = ''; }); limit = PAGE; conResto(apply); fields.q && fields.q.focus(); });
+    if (reset) reset.addEventListener('click', function () { Object.keys(fields).forEach(function (k) { fields[k].value = ''; }); pinta(); limit = PAGE; conResto(apply); fields.q && fields.q.focus(); });
     if (restoUrl && Object.keys(fields).some(function (k) { return fields[k].value; })) conResto(apply); else apply();
     window.OC_DIR = 1; // el listado ya manda: sin esta marca, la cabecera quita oc-js al cargar y se ven todas (build.mjs)
   });

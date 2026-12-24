@@ -1413,8 +1413,10 @@ function pageHerm(h) {
   const news = newsFor(c.slug, 3);
   // ---- Ficha con el lenguaje de Noticias (oc-diseno, 27-oct): repostero de terciopelo con la imagen protagonista,
   // datos en tarjetas, titulares y marchas como fichas. Estilos .fx-* en assets/vida.css.
-  const sec = (titulo, inner, cls = '') => (inner && inner.trim() ? `<section class="oc-section fx-sec${cls ? ' ' + cls : ''}"><h2 class="nx-h">${titulo}</h2>${inner}</section>` : '');
-  const media = dipticoHtml(h, c) || (im ? `<figure class="oc-figure${im.escudo ? ' is-escudo' : ''}">${imgTag(im, im.escudo ? 'Escudo de la hermandad ' + h.nombre : h.nombre + ', Semana Santa de ' + c.nombre, { sizes: '(max-width: 960px) 100vw, 44vw', widths: [500, 960], eager: true })}<figcaption>${credit(im)}</figcaption></figure>` : '');
+  const sec = (titulo, inner, cls = '') => (inner && inner.trim() ? `<section class="oc-section fx-sec${cls ? ' ' + cls : ''}" id="${slugify(titulo)}"><h2 class="nx-h">${titulo}</h2>${inner}</section>` : '');
+  // Índice de la ficha (24-dic, «Claridad»): qué hay más abajo y un toque para llegar. Sale de las secciones ya pintadas, con su mismo título
+  const indiceFx = (html) => { const l = [...html.matchAll(/<section class="oc-section fx-sec[^"]*" id="([^"]+)"><h2 class="nx-h">([^<]+)<\/h2>/g)]; return l.length > 2 ? `<nav class="fx-indice" aria-label="En esta ficha"><ul>${l.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav>` : ''; };
+  const media =dipticoHtml(h, c) || (im ? `<figure class="oc-figure${im.escudo ? ' is-escudo' : ''}">${imgTag(im, im.escudo ? 'Escudo de la hermandad ' + h.nombre : h.nombre + ', Semana Santa de ' + c.nombre, { sizes: '(max-width: 960px) 100vw, 44vw', widths: [500, 960], eager: true })}<figcaption>${credit(im)}</figcaption></figure>` : '');
   const orden = vecinos.length > 1 ? `${idx + 1}.ª de ${vecinos.length}` : '';
   // el orden es el de carrera oficial, que no siempre es el de salida: la Macarena sale antes que el Silencio y pasa después
   const deOrden = h.hora_carrera ? ' en carrera oficial' : ' del día';
@@ -1509,24 +1511,26 @@ function pageHerm(h) {
   const musicaHtml = (max) => (h.acompanamiento ? acompHtml(h.acompanamiento, max, h) : (musicaOf || (h.musica ? `<div class="oc-prose">${para(h.musica)}</div>` : ''))) + (!h.acompanamiento && bandas.length ? '<h3 class="oc-h3">Bandas en Ocho Capitales</h3>' + chips(bandas.slice(0, max)) : '');
   const musicaFicha = musicaHtml(MAX_B) + (cortaB ? verTodas(musicaUrl + '#bandas', 'Ver todas las bandas') : '');
   const enlaces = (() => { const q = encodeURIComponent(h.nombre + ' ' + c.nombre + ' Semana Santa'); const e = [['Ver en YouTube', 'https://www.youtube.com/results?search_query=' + q], ['Marchas en Spotify', 'https://open.spotify.com/search/' + encodeURIComponent(h.nombre + ' marchas procesionales')], ...(h.web ? [[/^https?:\/\/(www\.)?(instagram|facebook|twitter|x)\.com\//.test(h.web) ? 'Perfil oficial' : 'Web oficial', h.web]] : [['Buscar su web oficial', 'https://www.google.com/search?q=' + q + '+web+oficial']])]; return sec('Escúchala y síguela', `<ul class="oc-linklist fx-enlaces">${e.map(([l, hr]) => `<li><a class="oc-btn is-quiet" href="${esc(hr)}" target="_blank" rel="noopener nofollow">${esc(l)}${icon('out')}</a></li>`).join('')}</ul>`); })();
+  const secciones = `${h.historia ? sec('Historia', `<div class="oc-prose fx-prosa${h.historia.length > 700 ? ' is-larga' : ''}">${h.historia.split(/\n\n+/).map(para).join('')}</div>${lineaWiki([...(h.historia_fuentes || []), ...Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'historia').map(([, v]) => v)])}`) : ''}
+${sec('Titulares e imagineros', titCards)}
+${sec('Pasos y cortejo', (h.pasos || []).length ? `<div class="oc-prose fx-pasos"><ul>${h.pasos.map((p) => `<li><b>${esc(p.nombre)}.</b> ${esc(p.texto)}</li>`).join('')}</ul>${h.cortejo ? `<p><b>Cortejo.</b> ${esc(h.cortejo)}</p>` : ''}</div>${lineaWiki(h.paso_fuentes)}` : h.paso ? `<div class="oc-prose">${para(h.paso)}</div>${lineaWiki(Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'paso').map(([, v]) => v))}` : '')}
+${sec('Música', musicaFicha, 'fx-musica')}
+${habito}
+${marchasSec}
+${enlaces}`;
   const body = `<article class="oc-ficha fx" style="--c:${c.color}">
 <header class="fx-hero es-inmersiva${media ? ' has-media' : ' is-estampa'}">
   <div class="fx-hero-txt">
     <p class="fx-kicker"><a href="${u('semana-santa/' + c.slug + '/')}">${esc(c.nombre)}</a></p>
-    <h1 class="fx-title${h.nombre.length > 34 ? ' is-long' : ''}">${esc(h.nombre)}</h1>
+    <h1 class="fx-title${h.nombre.length > 34? ' is-long' : ''}">${esc(h.nombre)}</h1>
     ${h.nombre_oficial ? `<p class="fx-oficial">${esc(h.nombre_oficial)}</p>` : ''}
     <div class="oc-actions fx-acc">${favBtn('hermandad', h.slug, h.nombre + ' (' + c.nombre + ')')}${shareBtn()}</div>
   </div>
   <div class="fx-media">${media || estampaHtml(h, c)}</div>
 </header>
 ${datos ? `<dl class="fx-datos" aria-label="Datos de la hermandad">${datos}</dl>` : ''}
-${h.historia ? sec('Historia', `<div class="oc-prose fx-prosa${h.historia.length > 700 ? ' is-larga' : ''}">${h.historia.split(/\n\n+/).map(para).join('')}</div>${lineaWiki([...(h.historia_fuentes || []), ...Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'historia').map(([, v]) => v)])}`) : ''}
-${sec('Titulares e imagineros', titCards)}
-${sec('Pasos y cortejo', (h.pasos || []).length ? `<div class="oc-prose fx-pasos"><ul>${h.pasos.map((p) => `<li><b>${esc(p.nombre)}.</b> ${esc(p.texto)}</li>`).join('')}</ul>${h.cortejo ? `<p><b>Cortejo.</b> ${esc(h.cortejo)}</p>` : ''}</div>${lineaWiki(h.paso_fuentes)}` : h.paso ? `<div class="oc-prose">${para(h.paso)}</div>${lineaWiki(Object.entries(h.relleno_fuentes || {}).filter(([k]) => k === 'paso').map(([, v]) => v))}` : '')}
-${sec('Música', musicaFicha, 'fx-musica')}
-${habito}
-${marchasSec}
-${enlaces}
+${indiceFx(secciones)}
+${secciones}
 ${fuente ? enlaceFuentes(`acerca/fuentes/${h.ciudad}/`, h.slug) : ''}
 </article>
 ${prev || next ? `<nav class="oc-prevnext fx-prevnext" aria-label="Hermandades del mismo día" style="--c:${c.color}">${prev ? `<a class="is-prev" href="${u('hermandad/' + prev.slug + '/')}"><span>Anterior ${esc(elDia(h.dia))}</span><strong>${esc(prev.nombre)}</strong></a>` : '<span></span>'}${next ? `<a class="is-next" href="${u('hermandad/' + next.slug + '/')}"><span>Siguiente ${esc(elDia(h.dia))}</span><strong>${esc(next.nombre)}</strong></a>` : ''}</nav>` : ''}
@@ -1850,8 +1854,8 @@ function pageDirMarchas() {
   const topAut = [...AUTORES.values()].sort((x, y) => y.marchas.length - x.marchas.length || x.nombre.localeCompare(y.nombre, 'es')).slice(0, 12);
   const body = `<header class="nx-head vx-head"><div class="nx-head-in"><h1 class="oc-title nx-title">Marchas</h1><p class="nx-lead">Las marchas que suenan detrás de los pasos: quién las compuso, en qué año, para qué formación y a quién van dedicadas.</p><p class="nx-pulso"><span><b>${mil(MARCHAS.length)}</b> marchas</span><span><b>${mil(AUTORES.size)}</b> compositores</span><span><b>${mil(conVideo)}</b> con grabación</span><span><b>${mil(conHerm)}</b> dedicadas a hermandades del portal</span></p></div></header>
 ${porCap.length ? `<section class="nx-caps" aria-labelledby="vx-caps-t"><h2 class="nx-h" id="vx-caps-t">Por capital</h2><ul>${porCap.map(({ c, n, ej }) => `<li class="nx-cap vida-entra" style="--c:${c.color}"><button type="button" class="nx-cap-nombre" data-filtro-ciudad="${c.slug}" aria-label="Ver las ${mil(n)} marchas de ${esc(c.nombre)}"><span>${esc(c.nombre)}</span><b>${mil(n)}</b></button>${ej ? `<h3 class="nx-cap-tit"><a class="nx-a" href="${u('marcha/' + ej.slug + '/')}">${esc(ej.titulo)}</a></h3><p class="nx-meta"><span class="nx-src">${esc(ej.autor || '')}</span>${ej.video ? '<span class="vx-play">Grabación</span>' : ''}</p>` : ''}</li>`).join('')}</ul></section>` : ''}
-${topAut.length ? `<section class="vx-autores" aria-labelledby="vx-aut-t"><h2 class="nx-h" id="vx-aut-t">Compositores con más marchas</h2><ul>${topAut.map((a) => `<li><a href="${u('compositor/' + a.slug + '/')}"><span class="vx-sello" aria-hidden="true"><span>${esc(inicialesM(a.nombre))}</span></span><span class="vx-aut-n">${esc(a.nombre)}</span><b>${a.marchas.length}</b></a></li>`).join('')}</ul></section>` : ''}
-<h2 class="nx-h vx-todas">Todas las marchas</h2>${dirFilters(false, tipos, MARCHAS.length, false, 'Título, compositor, hermandad…')}<h2 class="oc-sr">Resultados</h2><ul class="oc-entries vx-grid" data-dir data-resto="marchas/resto.json" data-extra="${Math.max(0, items.length - PRIMERAS)}">${items.slice(0, PRIMERAS).join('')}</ul>${dirMore}${dirEmpty}`;
+<h2 class="nx-h vx-todas">Todas las marchas</h2>${dirFilters(false, tipos, MARCHAS.length, false, 'Título, compositor, hermandad…')}<h2 class="oc-sr">Resultados</h2><ul class="oc-entries vx-grid" data-dir data-resto="marchas/resto.json" data-extra="${Math.max(0, items.length - PRIMERAS)}">${items.slice(0, PRIMERAS).join('')}</ul>${dirMore}${dirEmpty}
+${topAut.length ? `<section class="vx-autores" aria-labelledby="vx-aut-t"><h2 class="nx-h" id="vx-aut-t">Compositores con más marchas</h2><ul>${topAut.map((a) => `<li><a href="${u('compositor/' + a.slug + '/')}"><span class="vx-sello" aria-hidden="true"><span>${esc(inicialesM(a.nombre))}</span></span><span class="vx-aut-n">${esc(a.nombre)}</span><b>${a.marchas.length}</b></a></li>`).join('')}</ul></section>` : ''}`;
   write('marchas/index.html', layout({ title: 'Marchas', desc: 'Catálogo de marchas procesionales: compositor, año, formación, a quién está dedicada y enlace para escucharla.', body, path: 'marchas/', active: 'marchas/', crumbs: [['Portada', u()], ['Marchas', '']] }));
 }
 function dirFilters(withDay, tipos, total, bandas = false, ph = 'Nombre, sede, titular…', etqTipo = 'Tipo') {

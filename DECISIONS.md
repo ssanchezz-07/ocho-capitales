@@ -3220,3 +3220,11 @@ Empiezan cuando Pablo diga «sigue». Cada bloque se sube por separado: rebase j
   - Una regla solo por cobertura de palabras: los nombres oficiales largos nombran titulares de gloria que el portal no tiene, y fallaba en las dos direcciones.
   - Arreglar caso a caso en `marchas-revision.json`: eran cientos y volverían a salir mal en cada regeneración.
   - Dar de alta ya las marchas que ahora ligarían: son contenido nuevo y van aparte.
+
+## 2026-12-24 · Claridad en listas, fichas y calendario
+- **Encargo de Pablo:** «Para la web y app entera que a veces la veo fea, confusa y no deja ver las cosas bien».
+- **Causa medida (390 px):** las cabeceras de terciopelo y los carruseles iban delante del contenido. La primera hermandad salía tras casi dos pantallas, el buscador quedaba enterrado, y las historias largas y el pie alargaban cada página.
+- **Elegido:** lo que Pablo ya eligió para Noticias (cabecera de una línea y barra de filtros fina), llevado a Hermandades, Bandas, Marchas e Imagineros. Las tarjetas «Por capital / tipo / época» pasan a píldoras que filtran, el buscador se queda pegado arriba y las filas van separadas por una línea, sin sombra.
+- **Fichas:** índice de apartados bajo los datos; en el móvil, la historia larga se pliega con «Seguir leyendo».
+- **Modo oscuro:** la opción elegida va en oro; antes casi no se distinguía.
+- **Fuera:** la aparición al desplazar en listas y fichas. Dejaba siempre medio borradas las filas de abajo.
