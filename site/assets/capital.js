@@ -26,16 +26,17 @@
     var med = function (l) { return l.slice().sort(function (a, b) { return a - b; })[l.length >> 1] || 0; }, cx = med(ps.map(function (p) { return p.x; })), cy = med(ps.map(function (p) { return p.y; }));
     var lej = function (p) { return Math.hypot(p.x - cx, p.y - cy); }, cerca = ps.filter(function (p) { return lej(p) < 3200; }).sort(function (a, b) { return lej(a) - lej(b); }), mejor = null;
     [1, 0.86, 0.72, 0.58, 0.44, 0.3].forEach(function (z) { var n = Math.max(2, Math.ceil(cerca.length * z)), v = encaja(cerca.slice(0, n), cx, cy), c = seVen(v, ps).filter(Boolean).length + Math.min(2.4, Math.log(v.e / 0.05) * (W > 900 ? 0.9 : 1.5)); if (!mejor || c > mejor.c) mejor = { v: v, c: c }; });
-    return mejor.v;
+    // en el móvil, con todos muy apartados, no se veía ninguno: se va al del centro
+    return cerca.length && !seVen(mejor.v, ps).some(Boolean) ? encaja(cerca.slice(0, 1), cx, cy) : mejor.v;
   }
   function encaja(cerca, cx, cy) {
     var v = { x: cx, y: cy, e: 0.2, inc: 38, rum: -14, py: 0.42 }, ancho = W > 900 && H > 520, bajo = !ancho && H < 520 && W > 560;
     var x0 = ancho ? W * 0.3 : bajo ? W * 0.46 : 44, x1 = W - (ancho ? W * 0.12 : 44), y0 = ancho ? 170 : bajo ? 148 : bajoTit + 20 + ALTO * CHICA, y1 = Math.max(y0 + 24, H - abajo - (ancho ? 60 : bajo ? 54 : q1('[data-dia]').parentNode.offsetHeight + q1('.es-dentro').offsetHeight + 40));
-    if (cerca.length < 2) { v.e = 0.42; return v; }
+    if (!cerca.length) { v.e = 0.42; return v; }
     for (var n = 0; n < 24; n++) {
       var k = camara(v), a = 1e9, b = -1e9, c = 1e9, d = -1e9; cerca.forEach(function (p) { var q = proyecta(k, p.x, p.y); a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); });
       v.x += ((a + b) / 2 - (x0 + x1) / 2) / v.e * 0.6; v.y += ((c + d) / 2 - (y0 + y1) / 2) / v.e * 0.6;
-      v.e = acota(v.e * Math.pow(Math.min((x1 - x0) / Math.max(1, b - a), (y1 - y0) / Math.max(1, d - c)), 0.6), W < 480 ? 0.125 : 0.05, W < 480 ? 0.2 : 0.42);
+      v.e = acota(v.e * Math.pow(Math.min((x1 - x0) / Math.max(1, b - a), (y1 - y0) / Math.max(1, d - c)), 0.6), W < 480 ? 0.125 : 0.05, W < 480 && cerca.length > 1 ? 0.2 : 0.42);
     }
     return v;
   }
@@ -61,7 +62,7 @@
   /** El banco del retablo: las hermandades de la jornada en sus hornacinas, por hora de salida. Dentro de la primera página en el móvil; en el ordenador, siempre a la vista */
   var tira = [], tiraEn = null, tiraDe = '';
   function banco() {
-    var c = sec.querySelectorAll('.cv-tira'), en = matchMedia('(min-width: 760px) and (min-height: 690px)').matches ? c[1] : c[0], ancha = filas.length < (en === c[1] ? Math.min(7, sec.clientWidth / 200) : 4), de = [dia, en === c[1], ancha].join();
+    var c = sec.querySelectorAll('.cv-tira'), en = matchMedia('(min-width: 760px) and (min-height: 690px)').matches ? c[1] : c[0], ancha = filas.length < (en === c[1] ? Math.min(7, sec.clientWidth / 200) : 3), de = [dia, en === c[1], ancha].join();
     if (de === tiraDe) return; tiraDe = de; tiraEn = en; c[0].textContent = c[1].textContent = ''; en.classList.toggle('es-ancha', ancha); en.classList.toggle('son-pocas', filas.length < 4); sec.classList.toggle('va-sola', filas.length < 2); // con una sola, el banco repetía lo que ya se ve
     tira = filas.map(function (f, i) {
       var b = tiraEn.appendChild(el('button', 'cv-nicho')), cara = medallon(f).firstChild; b.type = 'button'; cara.className = 'cv-cara'; b.appendChild(el('span', 'cv-arco')).appendChild(cara);
@@ -203,7 +204,7 @@
     if (n > 0) { donde.textContent = D.dias[dia].d; donde.appendChild(el('span')).textContent = n + ' de ' + filas.length; }
   }
   function vuela(n, foco) {
-    if (apagando) return; if (n === Math.round(pag)) { clearTimeout(anima); pags.classList.remove('se-va'); return; }
+    if (apagando) return; destino = n; tocado = performance.now(); if (n === Math.round(pag)) { clearTimeout(anima); pags.classList.remove('se-va'); return; }
     pags.classList.add('se-va'); clearTimeout(anima); anima = setTimeout(function () { pideVuelo = true; aPagina(n); alPasar(); pags.classList.remove('se-va'); if (foco) paginas[n - 1].focus({ preventScroll: true }); }, quieto ? 0 : APAGA);
   }
   // tocar un medallón lleva derecho a su templo
