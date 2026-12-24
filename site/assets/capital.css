@@ -169,4 +169,4 @@ html:has(.cv.se-ve) .oc-cunao-btn { display: none; }
 @media (min-width: 760px) and (min-height: 690px) and (max-height: 740px) { .cv-tits { display: none; } .son-pocas .cv-nicho-s { -webkit-line-clamp: 1; } }
 @media (max-width: 1000px) { .son-pocas .cv-nicho-s { display: none; } }
 /* en una ventana estrecha con ratón, las flechas no pisan las frases */
-@media (hover: hover) and (pointer: fine) and (max-width: 759px) { .cv-dia-s { padding-right: 118px; } }
+@media (hover: hover) and (pointer: fine) and (max-width: 759px) { .cv-dia-s { padding-right: 118px; } .cv-mandos { bottom: calc(144px + var(--sube, 0px)); } }

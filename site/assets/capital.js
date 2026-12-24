@@ -200,7 +200,7 @@
   }
   // las flechas, por encima del banco mientras se ve; si va dentro de la primera página, bajan con ella
   var subeN = 0;
-  function flechas() { mandos.style.setProperty('--sube', (tiraEn.parentNode === sec ? subeN : subeN * (1 - Math.min(1, pag))).toFixed(1) + 'px'); }
+  function flechas() { mandos.style.setProperty('--sube', (tiraEn.parentNode === sec ? subeN : (subeN && subeN + 20) * (1 - Math.min(1, pag))).toFixed(1) + 'px'); }
   var nicho = -1;
   function marcaNicho(n) {
     nicho = n; tira.forEach(function (b, i) { if (i === n - 1) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
