@@ -1,10 +1,10 @@
-/* Ocho Capitales · la ciudad en 3D de «Quedamos aquí» y de «En la calle», entera en un hilo aparte (Worker + OffscreenCanvas): bajar, abrir y pintar la
-   ciudad no detiene la página. La abren quedamos.js y calle3d.js, que se quedan con el plano de siempre si esto no puede.
+/* Ocho Capitales · la ciudad en 3D de «Quedamos aquí», de «En la calle» y de la cabecera de cada capital, entera en un hilo aparte (Worker + OffscreenCanvas): bajar, abrir y pintar la
+   ciudad no detiene la página. La abren quedamos.js, calle3d.js y capital.js, que se quedan con el plano de siempre si esto no puede.
    Solo se pinta cuando algo cambia (la llegada, un giro, otra hora): parada, no gasta. */
 (function () {
   'use strict';
   var C = null, gl, lienzo, motor, W = 0, H = 0, dpr = 1, quieto = false, nivel = 'baja', forzado = false, prueba = [], techo = 9, sube = false;
-  var vista, meta, viaje = null, t = 0, hora = null, cors = [], trazos = [], fijos = [], cv2 = null, c2 = null, origen, punto, marcas = [], sol = null, der = 0, antes = 0, pide = 0, para = false, lista = false, medidas = [], px = new Uint8Array(4);
+  var vista, meta, viaje = null, t = 0, hora = null, cors = [], trazos = [], fijos = [], cv2 = null, c2 = null, origen, punto, marcas = [], sol = null, der = 0, antes = 0, pide = 0, para = false, lista = false, luces = null, noche = null, medidas = [], px = new Uint8Array(4);
   var dice = function (o) { self.postMessage(o); };
   var falla = function (e) { para = true; dice({ m: 'falla', por: String(e && e.message || e) }); };
 
@@ -84,6 +84,11 @@
     var c = C.cielo(t, 0, C.sol(((t + sol.mas) % 1440 + 1440) % 1440, sol.dec, origen[1], origen[0])), n = Math.max(0, Math.min(1, (4 - c.s.alt) / 10));
     c.amb = c.amb.map(function (v) { return v * (1 + 0.12 * n); }); return c;
   }
+  // la noche de las capitales: la luna algo más clara y las farolas más cálidas, para que la ciudad se lea entera desde arriba (como en la app)
+  function deNoche() {
+    var n = C.cielo(1290), mz = function (a, b, k) { return a.map(function (v, i) { return v + (b[i] - v) * k; }); };
+    return Object.assign({}, n, { sol: n.sol.map(function (v) { return v * 1.7; }), amb: mz(n.amb, C.hex('#8a78b8'), 0.35), hor: C.hex('#6d4a80'), far: n.far * 1.9 });
+  }
   // dónde poner el nombre de la cofradía: en el paso si se ve; si no, en lo primero de su cortejo que caiga en la vista
   function seVe(c, r) {
     var cor = cors[0]; for (var s = r.a, i = 0; s <= r.b && i < 60; s += 15, i++) { var e = C.enS(cor, s); if (e[4]) continue; var q = C.proyecta(c, e[0], e[1]); if (q[2] > c.near * 2 && q[0] > 62 && q[0] < W - der - 62 && q[1] > 200 && q[1] < H - (der ? 110 : 150)) return q; }
@@ -99,13 +104,14 @@
     if (hora) { if (hora.ini == null) hora.ini = ms; var kh = Math.min(1, (ms - hora.ini) / hora.ms); t = hora.de + (hora.a - hora.de) * suave(kh); if (kh < 1) sigue = true; else hora = null; }
     var c = C.camara(vista, W, H); c.ox = (W - der) / 2; // en ancho, la papeleta tapa la derecha: el punto va al centro de lo que queda
     var esc = Math.min(dpr, C.CALIDAD[motor.nivel].esc), w = Math.round(W * esc), h = Math.round(H * esc), a = performance.now(), hs = [], r = null;
-    cors.forEach(function (q, i) { var z = C.tramo(q, t); if (z) hs.push({ i: i, a: z.a, b: z.b, v: 1, pal: z.fuera, c: q.rgb }); if (!i) r = z; });
+    if (luces) luces.forEach(function (l) { if (cors[l[0]]) hs.push({ i: l[0], a: 0, b: cors[l[0]].largo, v: l[1], pal: false, c: cors[l[0]].rgb }); }); // la cabecera de una capital: cirios en las calles de cada templo
+    else cors.forEach(function (q, i) { var z = C.tramo(q, t); if (z) hs.push({ i: i, a: z.a, b: z.b, v: 1, pal: z.fuera, c: q.rgb }); if (!i) r = z; });
     if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
     try {
-      motor.pinta(c, { cielo: luz(t), hs: hs, ms: 1200, lluvia: 0, lineas: [] }, w, h);
+      motor.pinta(c, { cielo: noche || luz(t), hs: hs, ms: 1200, lluvia: 0, lineas: [] }, w, h);
       if (gl.getError() === gl.OUT_OF_MEMORY) throw new Error('sin memoria');
       var mas = false; if (!lista) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); mas = calibra(performance.now() - a); }
-      else if (medidas.length < 6 || sigue && !(medidas.n = (medidas.n || 0) + 1 & 7)) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); mide(performance.now() - a); }
+      else if (medidas.length < 6 || (sigue || luces) && !(medidas.n = (medidas.n || 0) + 1 & 7)) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); mide(performance.now() - a); }
       if (c2) traza(c);
     } catch (e) { return falla(e); }
     // dónde cae cada cosa que la página pone encima
@@ -165,6 +171,7 @@
     importScripts(d.motor); C = self.OCCiudad; // el motor, con su huella en la dirección
     lienzo = d.lienzo; W = d.W; H = d.H; dpr = d.dpr; quieto = d.quieto; origen = d.origen; punto = d.punto; t = d.t; marcas = d.marcas; sol = d.sol || { dec: 3.45, mas: 0 }; der = d.der || 0; if (d.nivel) { nivel = d.nivel; forzado = true; }
     if (d.lienzo2) { cv2 = d.lienzo2; c2 = cv2.getContext('2d'); trazos = d.trazos || []; fijos = d.fijos || []; salen(d.hs); }
+    if (d.luces) { luces = d.luces; noche = deNoche(); if (!d.lienzo2) salen(d.hs); }
     var rum = 18;
     if (d.h) {
       salen([d.h]); var cor = cors[0];
@@ -188,6 +195,8 @@
     else if (d.m === 'dia') { salen(d.hs); sol = d.sol; hora = null; t = d.t; trazos = []; fijos = []; }
     else if (d.m === 'traza') { if (d.fijos) fijos = d.fijos; if (d.trazos) trazos = d.trazos; if (d.t != null) { t = d.t; hora = null; } }
     else if (d.m === 'hora') { if (quieto || !d.ms) { t = d.t; hora = null; } else hora = { de: t, a: d.t, ms: d.ms, ini: null }; }
+    else if (d.m === 'escena') { viaje = null; vista = meta = d.v; luces = d.luces; }
+    else if (d.m === 'corros') { luces = []; salen(d.hs); }
     else if (d.m === 'para') { para = true; return; } else if (d.m === 'sigue') { para = false; antes = 0; }
     otra();
   };

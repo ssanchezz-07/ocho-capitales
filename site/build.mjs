@@ -9,6 +9,7 @@ import { clasificar, TEMAS } from './filtro-noticias.mjs';
 import { escribeSw as swDespliegue, escribeCabeceras, comprobarLimites } from './despliegue.mjs';
 import { escenaVela, cabezaVela, CALLES_VELA } from './vela.mjs';
 import { seccionesProxima } from './proxima.mjs';
+import { cabeceraCiudad, datosCiudad, fotosCiudad } from './capital.mjs';
 import { minificaCss, minificaJsComprobado } from './minificar.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -302,7 +303,7 @@ const SERVIDO = (() => {
   for (const r of minificaJsComprobado(js)) { m.set(r.nombre, r.codigo); if (r.motivo) console.warn(`::warning::assets/${r.nombre} se sirve sin minificar: ${r.motivo}`); }
   return m;
 })();
-const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['calle3d', 'calle3d.js'], ['ciudad3d', 'ciudad3d.js'], ['ciudad3dmotor', 'ciudad3d-motor.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['proxima', 'proxima.css'], ['cera', 'proxima.js'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'], ['vuelo', 'vuelo.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
+const HUELLA = Object.fromEntries([['css', 'site.css'], ['js', 'site.js'],['calle', 'calle.js'], ['plano', 'plano.js'], ['pintor', 'plano-pintor.js'],['sedes', 'sedes.js'], ['sedescss', 'sedes.css'], ['quedamos', 'quedamos.js'], ['calle3d', 'calle3d.js'], ['ciudad3d', 'ciudad3d.js'], ['ciudad3dmotor', 'ciudad3d-motor.js'], ['quedamoscss', 'quedamos.css'], ['cunao', 'cunao.js'], ['cunaoui', 'cunao-ui.js'], ['cunaopinta', 'cunao-pinta.js'], ['noticias', 'noticias.js'], ['vida', 'vida.css'], ['portada', 'portada.css'], ['proxima', 'proxima.css'], ['cera', 'proxima.js'], ['globo', 'globo.js'], ['mundo', 'globo-datos.json'], ['relieve1', 'img/globo-mundo.webp'], ['relieve2', 'img/globo-europa.webp'], ['relieve3', 'img/globo-zona.webp'], ['mapa1', 'img/mapa-tierra.webp'], ['mapa2', 'img/mapa-luces.webp'], ['mapa1m', 'img/mapa-tierra-m.webp'], ['mapa2m', 'img/mapa-luces-m.webp'], ['d3a', 'vendor/d3-array.min.js'], ['d3g', 'vendor/d3-geo.min.js'], ['vela', 'vela.js'], ['mar', 'vela-mar.js'], ['vuelo', 'vuelo.js'],['tela', 'tela.js'], ['impacto', 'impacto.css'], ['capital', 'capital.js'], ['capitalcss', 'capital.css'], ['colabora', 'colabora.js'], ['juegos', 'juegos.js']].map(([k, f]) => [k, createHash('sha256').update(SERVIDO.has(f) ? SERVIDO.get(f) : fs.readFileSync(path.join(DIR, 'assets', f))).digest('hex').slice(0, 10)]));
 // las ciudades en 3D y los nombres de sus calles (tools/ciudad3d-web.mjs): una sola huella para todas
 const HUELLA_CIUDADES = (() => { const d = path.join(DIR, 'assets', 'ciudad3d'), h = createHash('sha256'); for (const f of fs.readdirSync(d).sort()) h.update(f).update(fs.readFileSync(path.join(d, f))); return h.digest('hex').slice(0, 10); })();
 // la calle de cada capital a la que vuela la portada (tools/calle-zoom/) y su foto: otra huella para todas
@@ -1230,14 +1231,11 @@ function pageCapital(c) {
   // sus fuentes, en su página de «Fuentes y metodología»
   fuentesCapDe(c.slug).capital = fuentesCap(c) + (c.datos.length ? fuentesDe(c.datos_fuentes || [], 'datos clave') : '') + (c.claves.length ? fuentesDe(c.claves_fuentes || [], 'imprescindibles') : '');
   const news = newsFor(c.slug, 6);
-  // Portada de capital «Colgaduras»: la foto a sangre, su colgadura colgando del balcón (la misma de la portada, que viaja con
-  // la transición de página) y el titular sobre un velo nazareno. El crédito de la foto va justo debajo.
-  const body = `<header class="oc-caphero es-inmersiva${c.imagen ? ' has-img' : ''}${c.imagen && c.imagen.h > c.imagen.w ? ' es-vertical' : ''}${c.slug === 'cadiz' && c.imagen ? ' es-rostro' : ''}" style="--c:${c.color};--c-plate:${fondoLegible(c.color)}">
-  ${c.imagen ? `<div class="oc-caphero-img">${imgTag(c.imagen, c.imagen.alt || 'Semana Santa en ' + c.nombre, { sizes: SIZES_SANGRE, widths: ANCHOS_CABECERA, eager: true })}</div>` : ''}
-  <img class="oc-caphero-colg" src="${u('assets/plates/colgadura-' + c.slug + '.webp')}" alt="" width="265" height="971" style="view-transition-name:colg-${c.slug}">
-  <div class="oc-caphero-text"><h1 class="oc-caphero-title"><span>Semana Santa de</span> ${esc(c.nombre)}</h1><p class="oc-caphero-lema">${esc(c.lema)}</p><p class="oc-caphero-meta">${cifraCap(c)} · ${plural(groups.length, 'jornada', 'jornadas')}</p><div class="oc-actions">${favBtn('capital', c.slug, 'Semana Santa de ' + c.nombre)}<a class="oc-btn is-quiet" href="${u('calendario/#cal-' + c.slug)}">${icon('cal')}<span>Calendario</span></a></div></div>
-</header>
-${c.imagen ? `<p class="oc-caphero-credit">${credit(c.imagen)}</p>` : ''}
+  // La cabecera es su ciudad en 3D, de noche (capital.mjs, Pablo, 24-dic); la foto de la capital abre su historia, con el crédito debajo
+  const carteles = ['m', 'pc'].map((k) => `assets/img/ciudad-${c.slug}-${k}.webp`), huella = (f) => `${u(f)}?v=${huellaImg(path.basename(f))}`;
+  const body = `${cabeceraCiudad({ c, grupos: groups, esc, slugify, favorito: favBtn('capital', c.slug, 'Semana Santa de ' + c.nombre), img: (k) => huella(carteles[k === 'm' ? 0 : 1]),
+    attrs: `data-ciudad="${escribeCiudad(c, groups)}" data-bin="${u('assets/ciudad3d/' + c.slug + '.bin')}?v=${HUELLA_CIUDADES}" data-hilo="${u('assets/ciudad3d.js')}?v=${HUELLA.ciudad3d}" data-motor="${u('assets/ciudad3d-motor.js')}?v=${HUELLA.ciudad3dmotor}" data-cartel='${JSON.stringify(CARTELES[c.slug])}'` })}
+<div class="cv-pie"><p class="cv-lema">${esc(c.lema)}</p><p class="cv-meta">${cifraCap(c)} · ${plural(groups.length, 'jornada', 'jornadas')}</p><p class="oc-actions"><a class="oc-btn is-quiet" href="${u('calendario/#cal-' + c.slug)}">${icon('cal')}<span>Calendario</span></a></p></div>
 ${fs.existsSync(path.join(DIR, 'data', 'recorridos', c.slug + '.json')) ? `<a class="oc-calle-acceso" href="${u('en-la-calle/' + c.slug + '/')}"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path d="M18 7v29M30 12v29"/><circle cx="24" cy="22" r="4" fill="currentColor" stroke="none"/></svg><div><strong>En la calle</strong><span>Recorridos sobre el plano y dónde va cada cofradía, hora a hora</span></div></a>` : ''}
 <nav class="oc-daynav" aria-label="Jornadas de ${esc(c.nombre)}"><ul>${groups.map(([d]) => `<li><a href="#${slugify(d)}">${esc(d)}</a></li>`).join('')}</ul></nav>
 <div class="oc-split">
@@ -1245,7 +1243,7 @@ ${fs.existsSync(path.join(DIR, 'data', 'recorridos', c.slug + '.json')) ? `<a cl
 ${groups.map(([d, list]) => `<section class="oc-section oc-day" id="${slugify(d)}"><h2 class="oc-h2">${esc(d)} <small>${plural(list.length, 'hermandad', 'hermandades')}</small></h2><ol class="oc-entries is-ordered">${list.map((h) => entryHerm(h, '', true)).join('')}</ol></section>`).join('')}
 </div>
 <aside class="oc-split-side">
-<section class="oc-section"><h2 class="oc-h2">Historia</h2><div class="oc-prose">${c.intro.map(para).join('')}</div>${lineaWiki(c.intro_fuentes)}</section>
+<section class="oc-section"><h2 class="oc-h2">Historia</h2>${c.imagen ? `<figure class="cv-foto">${imgTag(c.imagen, c.imagen.alt || 'Semana Santa en ' + c.nombre, { sizes: '(max-width: 1000px) 100vw, 380px', widths: ANCHOS_CABECERA })}<figcaption class="oc-caphero-credit">${credit(c.imagen)}</figcaption></figure>` : ''}<div class="oc-prose">${c.intro.map(para).join('')}</div>${lineaWiki(c.intro_fuentes)}</section>
 ${section('Datos clave', datos)}
 ${section('Imprescindibles', claves)}
 ${section('Bandas y música', chipsVerMas(bandasTop.map((b) => [b.nombre, u('banda/' + b.slug + '/')]), u('bandas/?ciudad=' + c.slug + '#todas'), `Ver las ${bandas.length} bandas de ${esc(c.nombre)}`))}
@@ -1254,7 +1252,19 @@ ${fuentesCapDe(c.slug).capital ? enlaceFuentes(`acerca/fuentes/${c.slug}/`, 'cap
 </aside>
 </div>
 ${news.length ? section('Últimas noticias de ' + esc(c.nombre), `<div class="oc-newsgrid">${news.map((n) => newsItem(n, { ciudad: false })).join('')}</div><p><a class="oc-btn is-quiet" href="${u('noticias/?ciudad=' + c.slug)}">Más noticias de ${esc(c.nombre)}${icon('arrow')}</a></p>`) : ''}`;
-  write(`semana-santa/${c.slug}/index.html`, layout({ title: `Semana Santa de ${c.nombre}: hermandades y horarios`, desc: `${c.lema} Sus hermandades por días, con su historia, titulares, imagineros y bandas.`, body, path: `semana-santa/${c.slug}/`, image: ogOf(c.imagen), active: 'capitales/', head: heroPreload(c.imagen, SIZES_SANGRE, ANCHOS_CABECERA) + INMERSIVA(), crumbs: [['Portada', u()], ['Capitales', u('capitales/')], [c.nombre, '']] }));
+  write(`semana-santa/${c.slug}/index.html`, layout({ title: `Semana Santa de ${c.nombre}: hermandades y horarios`, desc: `${c.lema} Sus hermandades por días, con su historia, titulares, imagineros y bandas.`, body, path: `semana-santa/${c.slug}/`, image: ogOf(c.imagen), active: 'capitales/', head: `<link rel="preload" as="image" href="${huella(carteles[0])}" media="(max-width: 759px)" fetchpriority="high"><link rel="preload" as="image" href="${huella(carteles[1])}" media="(min-width: 760px)" fetchpriority="high"><link rel="stylesheet" href="${u('assets/capital.css')}?v=${HUELLA.capitalcss}"><script src="${u('assets/capital.js')}?v=${HUELLA.capital}" defer></script>`, crumbs: [['Portada', u()], ['Capitales', u('capitales/')], [c.nombre, '']] }));
+}
+// Los templos de cada jornada para la ciudad en 3D: /data/ciudad/<capital>.json. Devuelve su dirección, con la huella de lo que lleva.
+// Una salida de vísperas desde otro templo solo se sitúa si el plano trae ese templo; si no, va sin medallón: no se inventa el sitio.
+const CARTELES = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'ciudad-cartel.json'), 'utf8')), CARAS = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'caras-medallon.json'), 'utf8'));
+function escribeCiudad(c, groups) {
+  const P = conAfueras(c.slug, JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'planos', c.slug + '.json'), 'utf8'))), R = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'recorridos', c.slug + '.json'), 'utf8'));
+  const xy = (la, lo) => [Math.round((lo - P.origen[1]) * P.kx), Math.round((P.origen[0] - la) * P.ky)], sedes = new Map(sedesCiudad(c, P, R, xy).map((s) => [s.s, s.tp || s.cs])), templos = new Map((P.templos || []).map((t) => [normSede(t.n), [t.x, t.y]]));
+  const sitio = (h) => { const q = h.extra && normSede(h.sede) !== normSede(HERM[h.slug].sede) ? templos.get(normSede(h.sede)) : sedes.get(h.slug); return q ? [q[0], q[1]] : null; };
+  const J = datosCiudad({ grupos: groups, calles: [...P.calles, ...(P.callesFuera || []), ...P.principales], sitio, slugify, hora: (h) => (/\d{1,2}[:.]\d{2}/.exec(fmtHora(h.hora)) || [''])[0], url: (h) => u('hermandad/' + h.slug + '/'), fotos: (h) => fotosCiudad(h, fotoYTitSalida(h), (x, w) => u(localUrl(x, w))) });
+  J.dias.forEach((d, i) => d.h.forEach((x, j) => { const h = groups[i][1][j]; if (!h.extra && CARAS[h.slug] && x.f.length > CARAS[h.slug][0]) x.cara = CARAS[h.slug]; }));
+  const t = JSON.stringify(J), f = path.join(DIST, 'data', 'ciudad', c.slug + '.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t);
+  return `${u('data/ciudad/' + c.slug + '.json')}?v=${createHash('sha256').update(t).digest('hex').slice(0, 10)}`;
 }
 
 const IGUSER = (r) => String(r).replace(/^@/, '');
