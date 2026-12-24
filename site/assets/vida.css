@@ -944,3 +944,107 @@ html:has(.oc-fuentes-pag) { scroll-behavior: auto; } /* el salto al apartado, di
 .oc-fav-aviso { flex-basis: 100%; font-size: .9rem; font-weight: 600; }
 /* «Cómo llegar» se ve igual, pero se puede tocar en 44 px */
 @media (pointer: coarse) { .oc-maplink { position: relative; } .oc-maplink::after { content: ''; position: absolute; inset: -6px 0; } }
+
+/* ---------- 13. Claridad (Pablo, 24-dic-2026: «a veces la veo fea, confusa y no deja ver las cosas bien») ----------
+   Lo mismo que se hizo con Noticias el 13-nov, en el resto de listas: en el móvil lo primero que se ve es lo que se ha venido a
+   buscar. Antes, Hermandades gastaba 1,9 pantallas en cabecera, tarjetas y rótulos antes de la primera hermandad.
+   - cabecera en una línea: el nombre y cuántas hay;
+   - las tarjetas «Por capital», «Por tipo» y «Por época» pasan a ser píldoras que filtran (site.js marca la elegida);
+   - el buscador, pegado arriba al bajar;
+   - una sola lista con filetes, sin una tarjeta con sombra por fila, y cada fila con tres cosas: nombre, cuándo o de quién, y dónde;
+   - nada llega a medio aclarar: las filas se ven enteras desde que asoman. */
+.fx-indice ul { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fx-indice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 .95rem/1 var(--sans); white-space: nowrap; text-decoration: none; transition: transform var(--m-suelta) var(--e-salida); }
+.fx-indice a:active { transform: scale(.96); transition-duration: var(--m-toque); }
+@media (hover: hover) and (pointer: fine) { .fx-indice a:hover { border-color: var(--primary); } }
+.fx-indice { margin: 14px 0 0; }
+.fx .fx-sec { scroll-margin-top: calc(var(--header-h, 64px) + 12px); }
+
+/* historias largas: se lee el principio y el resto se abre (site.js pone el botón; sin JavaScript, el texto entero) */
+.fx-prosa.is-plegada { position: relative; max-height: 15.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 5em), transparent); mask-image: linear-gradient(#000 calc(100% - 5em), transparent); }
+.fx-leer { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 8px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--primary); font: 600 .98rem/1 var(--sans); cursor: pointer; }
+.fx-leer::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
+.fx-leer[aria-expanded="true"]::after { transform: rotate(-135deg) translate(-2px, -2px); }
+
+/* tarjetas de filtro → píldoras */
+.nx-caps:has([data-filtro-ciudad], [data-filtro-tipo]) { margin-bottom: 14px; }
+.nx-caps:has([data-filtro-ciudad], [data-filtro-tipo]) > .nx-h, .vx-todas { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nx-caps:has([data-filtro-ciudad], [data-filtro-tipo]) ul { gap: 8px; padding-block: 2px; scroll-snap-type: x proximity; }
+.nx-cap:has(> [data-filtro-ciudad], > [data-filtro-tipo]) { flex: none; overflow: visible; border-radius: 999px; background: none; box-shadow: none; animation: none; }
+.nx-cap:has(> [data-filtro-ciudad], > [data-filtro-tipo]) > :not(.nx-cap-nombre) { display: none; }
+.nx-cap-nombre:is([data-filtro-ciudad], [data-filtro-tipo]) { width: auto; min-height: 44px; padding: 0 15px; gap: 7px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); box-shadow: none; }
+.nx-cap-nombre:is([data-filtro-ciudad], [data-filtro-tipo])::before, .nx-cap-nombre:is([data-filtro-ciudad], [data-filtro-tipo])::after { display: none; }
+.nx-cap-nombre:is([data-filtro-ciudad], [data-filtro-tipo]) span { font: 600 .95rem/1 var(--sans); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.nx-cap-nombre:is([data-filtro-ciudad], [data-filtro-tipo]) b { display: inline; min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; color: var(--muted); font: 500 .88rem/1 var(--sans); }
+.nx-cap-nombre[data-filtro-ciudad]::before { content: ""; display: block; position: static; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.nx-cap-nombre[aria-pressed="true"] { border-color: transparent; background: var(--tc); color: #fbf6ee; box-shadow: inset 0 0 0 1px rgb(236 211 147 / .55); }
+.nx-cap-nombre[aria-pressed="true"] b { color: var(--oro-claro); }
+.nx-cap-nombre[aria-pressed="true"]::before { background: var(--oro-claro); }
+@media (min-width: 761px) { .nx-caps:has([data-filtro-ciudad], [data-filtro-tipo]) ul { display: flex; flex-wrap: wrap; } }
+@media (hover: hover) and (pointer: fine) { .nx-cap:has(> [data-filtro-ciudad], > [data-filtro-tipo]):hover { transform: none; box-shadow: none; } .nx-cap-nombre:is([data-filtro-ciudad], [data-filtro-tipo]):hover { border-color: var(--primary); } }
+
+/* de noche, lo elegido se distingue: oro sobre lo oscuro (antes, morado sobre morado) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.nx-chips:not(.is-tema) button, .nx-cap-nombre)[aria-pressed="true"] { background: var(--oro-claro); color: #1d1030; } :root:not([data-theme="light"]) :is(.nx-chips:not(.is-tema) button i, .nx-cap-nombre b)[aria-pressed="true"] { color: #1d1030; } }
+:root[data-theme="dark"] :is(.nx-chips:not(.is-tema) button, .nx-cap-nombre)[aria-pressed="true"] { background: var(--oro-claro); color: #1d1030; }
+
+/* en el ordenador, la cabecera sigue siendo de terciopelo pero en una franja: la lista asoma en la primera pantalla */
+@media (min-width: 761px) {
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) { margin-bottom: 30px; padding: 26px clamp(28px, 3.4vw, 48px) 34px; }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-title { font-size: clamp(3.4rem, 5vw, 4.8rem); }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-lead { margin-bottom: 0; }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-pulso { display: none; }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-head-in::after { width: 170px; }
+}
+
+@media (max-width: 760px) {
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) { margin: 2px 0 14px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); overflow: visible; }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head)::before,
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head)::after,
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-head-in::after,
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-title::after,
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-lead,
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-pulso span + span { display: none; }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-head-in { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; max-width: none; }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-title { margin: 0; font-size: 3rem; line-height: .9; color: var(--ink); text-shadow: none; }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-pulso span { min-height: 0; padding: 0; gap: 5px; border: 0; background: none; color: var(--muted); font-size: .95rem; }
+  .nx-head.vx-head:not(.hy-head, .sx-head, .fv-head, .cl-head, .ix-head) .nx-pulso b { font: 600 .95rem/1 var(--sans); color: var(--ink); }
+
+  /* buscador y «Más filtros» en una línea, pegados arriba */
+  .oc-filters[data-dir-filters] { position: sticky; top: calc(var(--header-h) - 1px); z-index: 15; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 calc(var(--gutter) * -1); padding: 8px var(--gutter); background: var(--bg); }
+  .oc-filters[data-dir-filters]:has(details[open]) { position: static; }
+  .oc-filters[data-dir-filters] .oc-field-grow { flex: 1 1 0; min-width: 0; }
+  .oc-filters[data-dir-filters] .oc-field-grow label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .oc-filters[data-dir-filters] .oc-morefilters { flex: none; }
+  .oc-filters[data-dir-filters] .oc-morefilters[open] { flex: 1 1 100%; }
+  .oc-count[data-dir-count] { margin: 4px 0 6px; font-size: .9rem; }
+
+  /* la lista: un solo plano y filetes */
+  .oc-entries.vx-grid { gap: 0; }
+  .oc-entry.vx-m, .oc-entry.vx-m.ix-obra { padding: 13px 0; border-radius: 0; border-bottom: 1px solid var(--line); background: none; box-shadow: none; }
+  .oc-entry.vx-m::after { display: none; }
+  .oc-entry.vx-m .nx-tema { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; letter-spacing: 0; text-transform: none; }
+  .oc-entry.vx-m .vx-tit { margin-bottom: 3px; font-size: 1.12rem; }
+  .oc-entry.vx-m .vx-meta { gap: 2px 10px; font-size: .93rem; }
+  .oc-entry.vx-m .vx-ded { margin-top: 3px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
+  .oc-entry.vx-m .vx-ded.vx-toca { -webkit-line-clamp: 3; line-clamp: 3; }
+  .oc-entry.vx-m .vx-pie { margin-top: 4px; }
+  .oc-entry.vx-m .vx-pie:has(.oc-city:nth-child(4)) { flex-wrap: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .oc-entry.vx-m .vx-pie > * { flex: none; }
+
+  /* calendario: los dos filtros sin rótulo (el lector de pantalla los sigue diciendo) y el mes más bajo, para que asome el primer acto */
+  .cx-filtros { gap: 8px; margin-bottom: 16px; }
+  .cx-etq { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .cx-rejilla { gap: 22px; }
+  .cx-mes .oc-mday { min-height: 38px; }
+
+  /* índice de la ficha: una fila que se desliza */
+  .fx-indice ul { margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .fx-indice ul::-webkit-scrollbar { display: none; }
+
+  /* el pie: lo mismo en la mitad de alto */
+  .oc-footer { padding-top: 26px; }
+  .oc-footer-grid { gap: 18px 16px; }
+}
+/* las listas se ven enteras desde que asoman: con el revelado, las dos últimas filas de la pantalla salían siempre a medio aclarar */
+.oc-entry, .oc-evs > li, :is(.cx-lista, .oc-miss) .oc-evs > li, .ix .ix-obras > li, .fx .fx-marchas > li, .fx-dato, .fx-titulares li, .sx-dir li, .hy-cap, .cx-dia, .fx-musica .oc-acomp > div, .fx-sec > .nx-h { animation: none; }
+.vx-autores:last-child { margin-top: 48px; }
