@@ -4,11 +4,11 @@
 (function () {
   'use strict';
   var sec = document.querySelector('.cv'); if (!sec || !window.fetch) return;
-  var q1 = function (s) { return sec.querySelector(s); }, pags = q1('[data-pags]'), marcas = q1('.cv-marcas'), caja = q1('.cv-lona'), cinta = q1('.cv-cinta i'), tit = q1('.cv-tit'), umbral = q1('.cv-umbral'), mandos = q1('.cv-mandos');
+  var q1 = function (s) { return sec.querySelector(s); }, pags = q1('[data-pags]'), marcas = q1('.cv-marcas'), caja = q1('.cv-lona'), cinta = q1('.cv-cinta i'), tit = q1('.cv-tit'), umbral = q1('.cv-umbral'), donde = q1('.cv-donde'), mandos = q1('.cv-mandos');
   var cirios = [].slice.call(sec.querySelectorAll('.cv-cirio')), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RAD = Math.PI / 180, mix = function (a, b, k) { return a + (b - a) * k; }, suave = function (k) { return k * k * (3 - 2 * k); }, acota = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, entre = function (a, b, v) { return suave(acota((v - a) / (b - a), 0, 1)); };
   var APAGA = 260, VUELO = 1500, BAJADA = 520, TEJADO = 13, ALTO = 92, LLEGADA = 2600, CHICA = 0.74, HUECO = 42; // CHICA: el medallón en la vista de toda la jornada; HUECO: lo que se deja entre dos
-  var D = null, dia = Math.max(0, cirios.findIndex(function (a) { return a.hasAttribute('aria-current'); })), W = 0, H = 0, abajo = 0, filas = [], sitios = [], luces = [], lejos = null, caben = [];
+  var D = null, dia = Math.max(0, cirios.findIndex(function (a) { return a.hasAttribute('aria-current'); })), W = 0, H = 0, abajo = 0, bajoTit = 150, filas = [], sitios = [], luces = [], lejos = null, caben = [];
 
   // ---- la misma cámara que el motor (camara.ts de la app)
   function camara(v) { var d = 648 / v.e; return { x: v.x, y: v.y, sr: Math.sin(v.rum * RAD), cr: Math.cos(v.rum * RAD), si: Math.sin(v.inc * RAD), ci: Math.cos(v.inc * RAD), D: d, f: v.e * d, ox: W / 2, oy: H * v.py, near: d * 0.12 }; }
@@ -16,29 +16,29 @@
   /** La vista de un templo desde la calle; n: su puesto en la jornada (el lado por el que se mira va alternando) */
   function vistaTemplo(q, n) { return { x: q.x, y: q.y, e: 1.9, inc: 60, rum: lejos.rum + (n % 2 ? 26 : -30), py: 0.4 }; }
   // hasta dónde llega lo escrito por arriba: el titular a la izquierda, los botones a la derecha
-  function techoDe(x, p) { var ancho = W > 900 && H > 520; return p < 0.5 && x < (ancho ? W * 0.3 : 250) ? (ancho ? 230 : 150) : 64; }
+  function techoDe(x, p) { var ancho = W > 900 && H > 520; return p < 0.5 && x < (ancho ? W * 0.3 : 250) ? (ancho ? 230 : bajoTit) : 64; }
   /** La vista de toda la jornada. La cámara se corre y se aleja hasta que caben los templos entre el titular y los nombres; si uno muy apartado obligaba a
    *  verlo todo diminuto (en el móvil, casi siempre), se prueba a ceñirse a los del centro y se queda la vista en la que más hermandades se ven; a igualdad, la más cercana. */
   function deLejos(ps) {
     var med = function (l) { return l.slice().sort(function (a, b) { return a - b; })[l.length >> 1] || 0; }, cx = med(ps.map(function (p) { return p.x; })), cy = med(ps.map(function (p) { return p.y; }));
     var lej = function (p) { return Math.hypot(p.x - cx, p.y - cy); }, cerca = ps.filter(function (p) { return lej(p) < 3200; }).sort(function (a, b) { return lej(a) - lej(b); }), mejor = null;
-    [1, 0.86, 0.72, 0.58, 0.44, 0.3].forEach(function (z) { var n = Math.max(2, Math.ceil(cerca.length * z)), v = encaja(cerca.slice(0, n), cx, cy), c = seVen(v, ps).filter(Boolean).length + Math.min(0.9, Math.log(v.e / 0.05) * 0.8); if (!mejor || c > mejor.c) mejor = { v: v, c: c }; });
+    [1, 0.86, 0.72, 0.58, 0.44, 0.3].forEach(function (z) { var n = Math.max(2, Math.ceil(cerca.length * z)), v = encaja(cerca.slice(0, n), cx, cy), c = seVen(v, ps).filter(Boolean).length + Math.min(2.4, Math.log(v.e / 0.05) * (W > 900 ? 0.9 : 1.5)); if (!mejor || c > mejor.c) mejor = { v: v, c: c }; });
     return mejor.v;
   }
   function encaja(cerca, cx, cy) {
     var v = { x: cx, y: cy, e: 0.2, inc: 38, rum: -14, py: 0.42 }, ancho = W > 900 && H > 520, bajo = !ancho && H < 520 && W > 560;
-    var x0 = ancho ? W * 0.3 : bajo ? W * 0.46 : 44, x1 = W - (ancho ? W * 0.12 : 44), y0 = ancho ? 170 : bajo ? 148 : acota(H * 0.38, 190, 268), y1 = Math.max(y0 + 60, H - abajo - (ancho ? 60 : bajo ? 54 : H < 540 ? 100 : 130));
+    var x0 = ancho ? W * 0.3 : bajo ? W * 0.46 : 44, x1 = W - (ancho ? W * 0.12 : 44), y0 = ancho ? 170 : bajo ? 148 : bajoTit + 20 + ALTO * CHICA, y1 = Math.max(y0 + 24, H - abajo - (ancho ? 60 : bajo ? 54 : q1('[data-dia]').parentNode.offsetHeight + q1('.es-dentro').offsetHeight + 40));
     if (cerca.length < 2) { v.e = 0.42; return v; }
     for (var n = 0; n < 24; n++) {
       var k = camara(v), a = 1e9, b = -1e9, c = 1e9, d = -1e9; cerca.forEach(function (p) { var q = proyecta(k, p.x, p.y); a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); });
       v.x += ((a + b) / 2 - (x0 + x1) / 2) / v.e * 0.6; v.y += ((c + d) / 2 - (y0 + y1) / 2) / v.e * 0.6;
-      v.e = acota(v.e * Math.pow(Math.min((x1 - x0) / Math.max(1, b - a), (y1 - y0) / Math.max(1, d - c)), 0.6), 0.05, W < 480 ? 0.15 : 0.42);
+      v.e = acota(v.e * Math.pow(Math.min((x1 - x0) / Math.max(1, b - a), (y1 - y0) / Math.max(1, d - c)), 0.6), W < 480 ? 0.125 : 0.05, W < 480 ? 0.2 : 0.42);
     }
     return v;
   }
   /** Cuáles se ven enteras desde esa vista, sin pisar lo escrito ni otra foto */
   function seVen(v, ps) {
-    var k = camara(v), l = [], piso = H - abajo, letras = q1('[data-dia]'), dx = letras.offsetWidth ? 24 + Math.min(W * 0.95, letras.textContent.length * parseFloat(getComputedStyle(letras).fontSize) * 0.36) : 0, dy = piso - (letras.offsetHeight + q1('[data-salen]').offsetHeight + 26);
+    var k = camara(v), l = [], piso = H - abajo, letras = q1('[data-dia]'), dx = letras.offsetWidth ? 24 + Math.min(W * 0.95, letras.textContent.length * parseFloat(getComputedStyle(letras).fontSize) * 0.36) : 0, dy = piso - (letras.offsetHeight + q1('[data-salen]').offsetHeight + q1('.es-dentro').offsetHeight + 26);
     return ps.map(function (p) { var q = p.si === false ? null : proyecta(k, p.x, p.y), si = q && q[0] > 34 && q[0] < W - 34 && q[1] - ALTO * CHICA > techoDe(q[0], 0) + 16 && q[1] < (q[0] < dx + (W > 1280 ? (W - 1280) / 2 : 0) ? dy : piso - 56) && l.every(function (b) { return Math.hypot(q[0] - b[0], q[1] - b[1]) >= HUECO; }); if (si) l.push(q); return si ? 1 : 0; });
   }
 
@@ -55,6 +55,16 @@
     else { var z = im.h > im.w * 1.15 ? 0.4 : 0, o = (im.foco || '50% 25%').split(' '); i.style.cssText = 'width:' + pc(1 + z) + ';height:' + pc(1 + z) + ';left:' + pc(-z * parseFloat(o[0]) / 100) + ';top:' + pc(-z * parseFloat(o[1] || '25') / 100) + ';object-position:' + (im.foco || '50% 25%'); }
     return m;
   }
+  /** El banco del retablo: las hermandades de la jornada en sus hornacinas, por hora de salida. Dentro de la primera página en el móvil; en el ordenador, siempre a la vista */
+  var tira = [], tiraEn = null;
+  function banco() {
+    var c = sec.querySelectorAll('.cv-tira'); tiraEn = c[1].offsetHeight ? c[1] : c[0]; c[0].textContent = c[1].textContent = ''; tiraEn.classList.toggle('es-ancha', filas.length < (tiraEn === c[1] ? 7 : 4));
+    tira = filas.map(function (f, i) {
+      var b = tiraEn.appendChild(el('button', 'cv-nicho')), cara = medallon(f).firstChild; b.type = 'button'; cara.className = 'cv-cara'; b.appendChild(el('span', 'cv-arco')).appendChild(cara);
+      var t = b.appendChild(el('span')); if (f.h) t.appendChild(el('b')).textContent = f.h; t.appendChild(el('span', 'cv-nicho-n')).textContent = f.n;
+      b.addEventListener('click', function (e) { e.stopPropagation(); vuela(i + 1); }); return b;
+    });
+  }
   function pagina(f) {
     var a = el('a', 'cv-pag cv-herm' + (f.f.length ? '' : ' sin-foto') + (f.f.length > 1 ? ' es-par' : '')); a.href = f.u; a.draggable = false;
     if (f.f.length) { var m = a.appendChild(el('span', 'cv-marco')), d = m.appendChild(el('span')); f.f.forEach(function (x) { d.appendChild(foto(x)); }); }
@@ -62,6 +72,7 @@
     if (f.h) t.appendChild(el('b', 'cv-hora')).textContent = f.h;
     n = t.appendChild(el('strong', 'cv-nombre')); n.textContent = f.n;
     if (f.se) t.appendChild(el('span', 'cv-sede')).textContent = f.se.length > 36 ? f.se.replace(/ \([^)]*\)$/, '') : f.se; // lo que va entre paréntesis (el barrio) se cortaba a medias
+    if (f.ti) t.appendChild(el('span', 'cv-tits')).textContent = f.ti;
     t.appendChild(el('span', 'cv-entrar', 'Entrar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'));
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -76,13 +87,15 @@
     paginas = filas.map(function (f) { return pags.appendChild(pagina(f)); });
     nodos = filas.map(function (f) { return f.x == null ? null : { l: marcas.appendChild(el('div', 'cv-lumbre')) }; }); filas.forEach(function (f, i) { if (nodos[i]) nodos[i].m = marcas.appendChild(medallon(f)); });
     luces = []; filas.forEach(function (f, t) { (f.l || []).forEach(function (p, k) { luces.push({ t: t, k: k, p: p }); }); });
-    encuadra(); nombres();
+    banco(); encuadra(); nombres();
   }
   function encuadra() {
-    W = sec.clientWidth; H = sec.clientHeight; var movil = W < 480 || H < 520; CHICA = movil ? 0.64 : 0.74; HUECO = movil ? 37 : 42; abajo = q1('.cv-cirios').offsetHeight + 12;
+    W = sec.clientWidth; H = sec.clientHeight; var movil = W < 480 || H < 520; CHICA = movil ? 0.64 : 0.74; HUECO = movil ? 37 : 42; abajo = q1('.cv-cirios').offsetHeight + q1('.es-fuera').offsetHeight + 12; if ((q1('.es-fuera').offsetHeight ? 1 : 0) !== (tiraEn === q1('.es-fuera') ? 1 : 0)) { banco(); marcaNicho(-1); }
+    bajoTit = Math.min(190, tit.offsetTop + tit.offsetHeight + 2); donde.style.left = W > 759 && H > 640 ? tit.offsetLeft + tit.offsetWidth * 0.38 + 26 + 'px' : '';
     var todas = []; D.dias.forEach(function (d) { d.h.forEach(function (f) { if (f.x != null) todas.push(f); }); });
     var con = filas.filter(function (f) { return f.x != null; }); lejos = deLejos(con.length ? con : todas);
     sitios = filas.map(function (f) { return f.x != null ? { x: f.x, y: f.y, si: true } : { x: lejos.x, y: lejos.y, si: false }; });
+    sec.style.setProperty('--tira', q1('.es-fuera').offsetHeight + 'px');
     // en la vista de toda la jornada no caben todas las fotos: se decide de una vez cuáles, para que ninguna se quede a medio encoger
     caben = seVen(lejos, sitios);
   }
@@ -176,18 +189,27 @@
     var x = pags.scrollLeft / (pags.clientWidth || 1), n = Math.round(x); pag = acota(x, 0, filas.length);
     tit.style.setProperty('--d', Math.min(1, pag).toFixed(3)); cinta.style.transform = 'scaleX(' + Math.max(0.02, pag / filas.length).toFixed(4) + ')';
     if (!quieto) paginas.forEach(function (a, i) { var d = x - i - 1; if (Math.abs(d) > 1.1) return; a.style.setProperty('--d', acota(d, -1, 1).toFixed(3)); });
+    if (n !== nicho) marcaNicho(n); donde.style.opacity = acota(pag * 2.5 - 1.5, 0, 1).toFixed(2);
     mandos.firstElementChild.disabled = n <= 0; mandos.lastElementChild.disabled = n >= filas.length; pide();
+  }
+  var nicho = -1;
+  function marcaNicho(n) {
+    nicho = n; tira.forEach(function (b, i) { if (i === n - 1) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (n > 0) { donde.textContent = D.dias[dia].d; donde.appendChild(el('span')).textContent = n + ' de ' + filas.length; }
+  }
+  function vuela(n) {
+    if (apagando || n === Math.round(pag)) return;
+    pags.classList.add('se-va'); clearTimeout(anima); anima = setTimeout(function () { pideVuelo = true; aPagina(n); alPasar(); pags.classList.remove('se-va'); }, quieto ? 0 : APAGA);
   }
   // tocar un medallón lleva derecho a su templo
   function alTocar(e) {
-    if (e.target.closest('a') || apagando) return; var r = sec.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = null; puestos.forEach(function (q) { var d = Math.hypot(q[0] - x, q[1] - y); if (d < 44 && (!m || d < m[0])) m = [d, q[2]]; }); if (!m) return;
-    pags.classList.add('se-va'); clearTimeout(anima); anima = setTimeout(function () { pideVuelo = true; aPagina(m[1] + 1); alPasar(); pags.classList.remove('se-va'); }, quieto ? 0 : APAGA);
+    if (e.target.closest('a, button') || apagando) return; var r = sec.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = null; puestos.forEach(function (q) { var d = Math.hypot(q[0] - x, q[1] - y); if (d < 44 && (!m || d < m[0])) m = [d, q[2]]; }); if (m) vuela(m[1] + 1);
   }
   function otroDia(n, e) {
     if (e) e.preventDefault(); if (n === dia) { aPagina(0, true); return; } dia = n; marcaDia(true);
     // nada cambia de golpe: primero se apaga el que está y entonces entra el nuevo, con la cámara volando
     apagando = true; pags.classList.add('se-va'); pide(); clearTimeout(anima);
-    anima = setTimeout(function () { apagando = false; vivos = {}; falta = false; monta(); aPagina(0); llega = 0; pideVuelo = true; if (hilo) hilo.postMessage({ m: 'corros', hs: corros() }); alPasar(); pags.classList.remove('se-va'); }, quieto ? 0 : APAGA + 40);
+    anima = setTimeout(function () { apagando = false; vivos = {}; falta = false; nicho = -1; monta(); aPagina(0); llega = 0; pideVuelo = true; if (hilo) hilo.postMessage({ m: 'corros', hs: corros() }); alPasar(); pags.classList.remove('se-va'); }, quieto ? 0 : APAGA + 40);
   }
   function marcaDia(mueve) {
     cirios.forEach(function (a, i) { if (i === dia) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
