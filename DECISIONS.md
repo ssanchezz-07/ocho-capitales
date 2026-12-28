@@ -1,5 +1,11 @@
 # Decisiones de diseño y técnicas
 
+## 2026-12-28 · Semana Santa de 2027: el Martes Santo de Sevilla
+
+- Las ocho hermandades firmaron el orden el 23-dic, con el visto bueno de la Sección de Penitencia, y el Consejo lo confirmó en un comunicado en su web, que es la fuente.
+- En un punto de esa página, «Orden: …» va siempre al final: la web convierte en lista todo lo que sigue.
+- Cádiz sigue fuera: el Consejo no ha vuelto a publicar los horarios que anuló el 21-dic.
+
 ## 2026-12-24 · «Próxima Semana Santa»: la semana a la luz de un cirio
 - **Por qué:** Pablo, bajando por la página en su iPhone: «hay que pensar en diseños para que estar en estas seccion sea agradable mientras bajas y no se haga pesado». Eran seis pantallas de letra seguida sobre gris y ocho tarjetas iguales.
 - **Qué hace:** la página sigue de noche después de la calle. Un cirio alumbra lo que se lee y se consume al bajar; el Domingo de Resurrección amanece. Pablo lo eligió frente a una noche por tarjeta, de lado.
